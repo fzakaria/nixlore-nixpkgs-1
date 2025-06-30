@@ -1,30 +1,30 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] diffutils: Fix gnulib test failure on ppc64
-Date: Mon, 30 Jun 2025 15:48:04 +0000
-Message-ID: <421280.patch.925dd278acbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gnugrep: Fix gnulib test failure on ppc64
+Date: Mon, 30 Jun 2025 15:48:05 +0000
+Message-ID: <421280.patch.7c333704cf26@nixpkgs.nixlore.dev>
 In-Reply-To: <421280@nixpkgs.nixlore.dev>
 References: <421280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280/commits/925dd278acbd888f29d4e7a59dceb6c3b21cb2c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280/commits/7c333704cf26f96e1ca71f1624ba06eb699db435
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/diffutils/default.nix         |   7 +
+ pkgs/tools/text/gnugrep/default.nix           |   7 +
  ...loat-h-tests-port-to-C23-PowerPC-GCC.patch | 230 ++++++++++++++++++
  2 files changed, 237 insertions(+)
- create mode 100644 pkgs/tools/text/diffutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
+ create mode 100644 pkgs/tools/text/gnugrep/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
 
-diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
-index 3f7429eb749b..916dc2255576 100644
---- a/pkgs/tools/text/diffutils/default.nix
-+++ b/pkgs/tools/text/diffutils/default.nix
-@@ -26,6 +26,13 @@ stdenv.mkDerivation rec {
-     "info"
-   ];
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index d4bb7bd9d23e..ea0deac1bb2d 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -28,6 +28,13 @@ stdenv.mkDerivation {
+     hash = "sha256-JkmyfA6Q5jLq3NdXvgbG6aT0jZQd5R58D4P/dkCKB7k=";
+   };
  
 +  patches = [
 +    # Fixes test-float-h failure on ppc64 with C23
@@ -33,14 +33,14 @@ index 3f7429eb749b..916dc2255576 100644
 +    ./gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
 +  ];
 +
-   nativeBuildInputs = [
-     updateAutotoolsGnuConfigScriptsHook
-     (lib.getBin xz)
-diff --git a/pkgs/tools/text/diffutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch b/pkgs/tools/text/diffutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
+   # Some gnulib tests fail
+   # - on Musl: https://github.com/NixOS/nixpkgs/pull/228714
+   # - on x86_64-darwin: https://github.com/NixOS/nixpkgs/pull/228714#issuecomment-1576826330
+diff --git a/pkgs/tools/text/gnugrep/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch b/pkgs/tools/text/gnugrep/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
 new file mode 100644
-index 000000000000..615fc646393b
+index 000000000000..26e0765e7bcf
 --- /dev/null
-+++ b/pkgs/tools/text/diffutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
++++ b/pkgs/tools/text/gnugrep/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
 @@ -0,0 +1,230 @@
 +Applies the following incremental gnulib commits:
 +
@@ -49,7 +49,7 @@ index 000000000000..615fc646393b
 +- ce8e9de0bf34bc63dffc67ab384334c509175f64
 +- 6164b4cb0887b5331a4e64449107decd37d32735
 +
-+With adjustments specific to the structure & differences in diffutils:
++With adjustments specific to the structure & differences in gnugrep:
 +
 +- gnulib code is completely contained in gnulib-tests (flat, no separate lib directory)
 +- A Makefile.in is used for the test flags instead of the fancy automake modules
@@ -58,7 +58,7 @@ index 000000000000..615fc646393b
 +---
 +diff '--color=auto' -ruN a/gnulib-tests/float.c b/gnulib-tests/float.c
 +--- a/gnulib-tests/float.c	2025-01-02 03:33:12.000000000 +0100
-++++ b/gnulib-tests/float.c	2025-07-09 21:20:34.116794411 +0200
+++++ b/gnulib-tests/float.c	2025-07-09 06:45:05.176372632 +0200
 +@@ -23,7 +23,7 @@
 + #if GNULIB_defined_long_double_union
 + # if (defined _ARCH_PPC || defined _POWER) && (defined _AIX || defined __linux__) && (LDBL_MANT_DIG == 106) && defined __GNUC__
@@ -70,7 +70,7 @@ index 000000000000..615fc646393b
 +   { { 0xFFFFFFFF, 0xFFFFFFFF, 32766 } };
 +diff '--color=auto' -ruN a/gnulib-tests/float.in.h b/gnulib-tests/float.in.h
 +--- a/gnulib-tests/float.in.h	2025-01-02 03:33:12.000000000 +0100
-++++ b/gnulib-tests/float.in.h	2025-07-09 21:20:34.117010190 +0200
+++++ b/gnulib-tests/float.in.h	2025-07-09 06:44:02.203541534 +0200
 +@@ -113,44 +113,38 @@
 + # define LDBL_MAX_10_EXP 4932
 + #endif
@@ -181,20 +181,20 @@ index 000000000000..615fc646393b
 + #ifndef LDBL_SNAN
 + /* For sh, beware of <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=111814>.  */
 +diff '--color=auto' -ruN a/gnulib-tests/Makefile.in b/gnulib-tests/Makefile.in
-+--- a/gnulib-tests/Makefile.in	2025-04-09 04:36:30.000000000 +0200
-++++ b/gnulib-tests/Makefile.in	2025-07-09 21:20:45.260378342 +0200
-+@@ -1059,7 +1059,7 @@
-+ test_filenamecat_DEPENDENCIES = $(am__DEPENDENCIES_2)
++--- a/gnulib-tests/Makefile.in	2025-04-10 17:51:23.000000000 +0200
+++++ b/gnulib-tests/Makefile.in	2025-07-09 06:35:48.276939180 +0200
++@@ -1056,7 +1056,7 @@
++ 	../lib/libgreputils.a libtests.a $(am__DEPENDENCIES_1)
 + test_float_h_SOURCES = test-float-h.c
 + test_float_h_OBJECTS = test-float-h.$(OBJEXT)
 +-test_float_h_LDADD = $(LDADD)
 ++test_float_h_LDADD = $(LDADD) -lm
-+ test_float_h_DEPENDENCIES = libtests.a ../lib/libdiffutils.a \
-+ 	libtests.a ../lib/libdiffutils.a libtests.a \
++ test_float_h_DEPENDENCIES = libtests.a ../lib/libgreputils.a \
++ 	libtests.a ../lib/libgreputils.a libtests.a \
 + 	$(am__DEPENDENCIES_1)
 +diff '--color=auto' -ruN a/gnulib-tests/test-float-h.c b/gnulib-tests/test-float-h.c
 +--- a/gnulib-tests/test-float-h.c	2025-01-02 03:33:12.000000000 +0100
-++++ b/gnulib-tests/test-float-h.c	2025-07-09 21:20:34.117248712 +0200
+++++ b/gnulib-tests/test-float-h.c	2025-07-09 06:54:02.794407115 +0200
 +@@ -101,6 +101,8 @@
 + 
 + /* ------------------------------------------------------------------------- */

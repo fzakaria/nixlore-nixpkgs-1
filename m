@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] papermc: add 1.21.6-47 support
-Date: Mon, 30 Jun 2025 09:44:06 +0000
-Message-ID: <421192.c3018492077@nixpkgs.nixlore.dev>
-In-Reply-To: <421192@nixpkgs.nixlore.dev>
-References: <421192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] path-of-building.data: 2.54.0 -> 2.55.1
+Date: Mon, 30 Jun 2025 09:46:30 +0000
+Message-ID: <421199.merged.1751276790@nixpkgs.nixlore.dev>
+In-Reply-To: <421199@nixpkgs.nixlore.dev>
+References: <421199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421192#issuecomment-3018492077
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421199
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also do not clean up the PR template, maintainers should see how much testing you did (+ a self-check that you read the contributing docs)
+Merged into master as 9673b37be1d7e468489522e798d18ededfa255c3.

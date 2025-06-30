@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duplicati: 2.1.0.2 -> 2.1.0.5
-Date: Mon, 30 Jun 2025 08:58:33 +0000
-Message-ID: <412906.rc2174576939@nixpkgs.nixlore.dev>
-In-Reply-To: <412906.patch.c8ca634107be@nixpkgs.nixlore.dev>
-References: <412906@nixpkgs.nixlore.dev> <412906.patch.c8ca634107be@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 09:03:51 +0000
+Message-ID: <412906.rc2174587740@nixpkgs.nixlore.dev>
+In-Reply-To: <412906.rc2174576939@nixpkgs.nixlore.dev>
+References: <412906@nixpkgs.nixlore.dev> <412906.rc2174576939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2174576939
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2174587740
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  channel = "stable";
 > +  buildDate = "2025-03-04";
 
-This should be in the `let/in` statement or you need to use `finalAttrs.` to access them.
+They use finalAttrs, through `url = with finalAttrs; "..."`

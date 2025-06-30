@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calico-pod2daemon: 3.30.0 -> 3.30.2
+Subject: Re: [PATCH 0/1] calico-typha: 3.30.0 -> 3.30.2
 Date: Mon, 30 Jun 2025 08:53:30 +0000
-Message-ID: <418341.closed.1751273610@nixpkgs.nixlore.dev>
-In-Reply-To: <418341@nixpkgs.nixlore.dev>
-References: <418341@nixpkgs.nixlore.dev>
+Message-ID: <418342.closed.1751273610@nixpkgs.nixlore.dev>
+In-Reply-To: <418342@nixpkgs.nixlore.dev>
+References: <418342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418342
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

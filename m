@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] balsa: 2.6.4 -> 2.6.5, modernize
-Date: Mon, 30 Jun 2025 11:30:40 +0000
-Message-ID: <420401.c3018801720@nixpkgs.nixlore.dev>
-In-Reply-To: <420401@nixpkgs.nixlore.dev>
-References: <420401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netsurf-browser,dillo: add fgaz to maintainers
+Date: Mon, 30 Jun 2025 11:56:11 +0000
+Message-ID: <420285.merged.1751284571@nixpkgs.nixlore.dev>
+In-Reply-To: <420285@nixpkgs.nixlore.dev>
+References: <420285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420401#issuecomment-3018801720
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420285
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you don't want to anymore, I can take over. Should I remove you and add myself in this PR?
-
-Please, do that.
+Merged into master as 52d3d40668db6d7d0582678150f849841fc77151.

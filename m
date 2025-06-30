@@ -1,32 +1,28 @@
 From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] postgresql_18: init at 18beta1
-Date: Mon, 30 Jun 2025 07:31:33 +0000
-Message-ID: <411958.rc2174415169@nixpkgs.nixlore.dev>
-In-Reply-To: <411958.rc2174361722@nixpkgs.nixlore.dev>
-References: <411958@nixpkgs.nixlore.dev> <411958.rc2174361722@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 07:32:37 +0000
+Message-ID: <411958.rc2174417107@nixpkgs.nixlore.dev>
+In-Reply-To: <411958.rc2174363188@nixpkgs.nixlore.dev>
+References: <411958@nixpkgs.nixlore.dev> <411958.rc2174363188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#discussion_r2174415169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#discussion_r2174417107
 X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -135,6 +141,9 @@ let
->        olderThan = lib.versionOlder version;
->        lz4Enabled = atLeast "14";
->        zstdEnabled = atLeast "15";
-> +      libcurlEnabled = atLeast "18" && curlSupport;
-> +      libnumaEnabled = atLeast "18" && stdenv'.hostPlatform.isLinux;
-> +      liburingEnabled = atLeast "18" && stdenv'.hostPlatform.isLinux;
+> diff --git a/pkgs/servers/sql/postgresql/18.nix b/pkgs/servers/sql/postgresql/18.nix
+> @@ -0,0 +1,15 @@
+> +{ self, ... }@args:
+> +self.lib.warn "PostgreSQL 18 is currently in beta" (
 
-[`e6e4604` (#411958)](https://github.com/NixOS/nixpkgs/pull/411958/commits/e6e46042b10f6491cb2db849a30d1f6a04ec3e78)
+Hopefully that works, I generalized it to work with any beta/rc versions.
 
-Edit:
+[`10f8126` (#411958)](https://github.com/NixOS/nixpkgs/pull/411958/commits/10f8126b5dd484359e1451da8415b9d7553a284f)
 
-> Instead of stdenv'.hostPlatform.isLinux it might still be better to say something like lib.meta.availableOn stdenv'.hostPlatform numactl, for both liburing and numactl?
+While working on that, I found some odd code and corrected it:
 
-~~Working on that..~~ Here:
+[`2aa5373` (#411958)](https://github.com/NixOS/nixpkgs/pull/411958/commits/2aa53734a4a224dd1370228d22e33417fbc14b04)
 
-[`df77417` (#411958)](https://github.com/NixOS/nixpkgs/pull/411958/commits/df774176ba1197e41b4d53160aaeeb700aa57473)
+My logic is that it's always best to use the final package binary to perform checks. Who knows if JIT/extensions can affect the config checking behavior? It's better not to risk that.

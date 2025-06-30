@@ -1,48 +1,66 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "Elian Doran" <contact@eliandoran.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
-Date: Mon, 30 Jun 2025 12:13:46 +0000
-Message-ID: <421228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] librenms-agent: init at 1.2.6b5
+Date: Mon, 30 Jun 2025 12:13:47 +0000
+Message-ID: <421228.patch.eaa386b58768@nixpkgs.nixlore.dev>
+In-Reply-To: <421228@nixpkgs.nixlore.dev>
+References: <421228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421228/commits/eaa386b587682b9149da693893b6af679215cceb
 X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pbsds edit: closes https://github.com/NixOS/nixpkgs/pull/271427
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/li/librenms-agent/package.nix | 41 ++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/li/librenms-agent/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421228
-base-commit: 7d1be29603f0cfa865343ab270db00c152725bb0
+diff --git a/pkgs/by-name/li/librenms-agent/package.nix b/pkgs/by-name/li/librenms-agent/package.nix
+new file mode 100644
+index 000000000000..284b0f9272cd
+--- /dev/null
++++ b/pkgs/by-name/li/librenms-agent/package.nix
+@@ -0,0 +1,41 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  testers,
++  librenms-agent,
++}:
++
++stdenv.mkDerivation {
++  pname = "librenms-agent";
++  version = "1.2.6b5";
++
++  src = fetchFromGitHub {
++    owner = "librenms";
++    repo = "librenms-agent";
++    # upstream provides no git tags
++    rev = "def5f830b3672526c4353a92a1804485f645733c";
++    hash = "sha256-rzwSYJlor1LMGWDP4i/UYmuRccH0NflMC/fXDNd7QXA=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m 0750 check_mk_agent -t $out/bin/
++
++    runHook postInstall
++  '';
++
++  passthru.tests = {
++    version = testers.testVersion { package = librenms-agent; };
++  };
++
++  meta = {
++    description = "Agent that provides data to LibreNMS";
++    homepage = "https://github.com/librenms/librenms-agent";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.Nebucatnetzer ];
++    platforms = lib.platforms.linux;
++    mainProgram = "check_mk_agent";
++  };
++}

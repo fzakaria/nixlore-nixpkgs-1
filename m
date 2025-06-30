@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.3.144 -> 0.3.145
-Date: Mon, 30 Jun 2025 15:43:21 +0000
-Message-ID: <420670.c3019698011@nixpkgs.nixlore.dev>
-In-Reply-To: <420670@nixpkgs.nixlore.dev>
-References: <420670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cirrus-cli: 0.144.3 -> 0.145.1
+Date: Mon, 30 Jun 2025 15:44:27 +0000
+Message-ID: <420650.r2971775491@nixpkgs.nixlore.dev>
+In-Reply-To: <420650@nixpkgs.nixlore.dev>
+References: <420650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420670#issuecomment-3019698011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420650#pullrequestreview-2971775491
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #421278
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

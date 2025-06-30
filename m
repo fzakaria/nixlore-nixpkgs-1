@@ -1,48 +1,79 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "osbm" <osmanfbayram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.kernels: init at 0.6.2
-Date: Mon, 30 Jun 2025 17:59:08 +0000
-Message-ID: <421304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.kernels: init at 0.6.2
+Date: Mon, 30 Jun 2025 17:59:09 +0000
+Message-ID: <421304.patch.a48bbdf64d75@nixpkgs.nixlore.dev>
+In-Reply-To: <421304@nixpkgs.nixlore.dev>
+References: <421304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421304/commits/a48bbdf64d758fdb4dd42ffa692b1ac6a2e46e09
 X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add a huggingface python package [kernels](https://github.com/huggingface/kernels)
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/kernels/default.nix        | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kernels/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421304
-base-commit: a590f56a6b1133cb0226903764646da065bee7fd
+diff --git a/pkgs/development/python-modules/kernels/default.nix b/pkgs/development/python-modules/kernels/default.nix
+new file mode 100644
+index 000000000000..b4fb9cf0308b
+--- /dev/null
++++ b/pkgs/development/python-modules/kernels/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  huggingface-hub,
++  setuptools,
++}:
++buildPythonPackage rec {
++  pname = "kernels";
++  version = "0.6.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "huggingface";
++    repo = "kernels";
++    tag = "v${version}";
++    hash = "sha256-Akd1gbWcWfxkrhdN6NQ8qRDPRFAPuqy7a3bj2Z+BxF4=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    huggingface-hub
++  ];
++
++  # Tests require pervasive internet access
++  doCheck = false;
++
++  pythonImportsCheck = [ "kernels" ];
++
++  meta = {
++    description = "Load compute kernels from the Huggingface Hub";
++    homepage = "https://github.com/huggingface/kernels";
++    changelog = "https://github.com/huggingface/kernels/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ osbm ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5d3262b216a4..2831aea2b237 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7590,6 +7590,8 @@ self: super: with self; {
+ 
+   kerberos = callPackage ../development/python-modules/kerberos { };
+ 
++  kernels = callPackage ../development/python-modules/kernels { };
++
+   kestra = callPackage ../development/python-modules/kestra { };
+ 
+   keyboard = callPackage ../development/python-modules/keyboard { };

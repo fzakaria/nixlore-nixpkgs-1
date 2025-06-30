@@ -1,49 +1,72 @@
-From: "ananthb" <ananthb@users.noreply.github.com>
+From: "Ananth Bhaskararaman" <antsub@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add ananthb
-Date: Mon, 30 Jun 2025 11:24:52 +0000
-Message-ID: <421217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add ananthb
+Date: Mon, 30 Jun 2025 11:24:53 +0000
+Message-ID: <421217.patch.f4da30f8803b@nixpkgs.nixlore.dev>
+In-Reply-To: <421217@nixpkgs.nixlore.dev>
+References: <421217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421217/commits/f4da30f8803bf8380e698fffca661a110bed2539
 X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Adds ananthb (myself) to maintainers to that he can maintain the tsnet-serve package.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ maintainers/maintainer-list.nix | 22 +++++++---------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421217
-base-commit: b4ef55eddf303b1f2a2859d4dd6b283bbac12f60
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3913b641ace1..94c5e8018f98 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1475,6 +1475,12 @@
+     github = "an-empty-string";
+     githubId = 681716;
+   };
++  ananthb = {
++    email = "nixos-maint@devhuman.net";
++    github = "ananthb";
++    githubId = 3133350;
++    name = "Ananth Bhaskararaman";
++  };
+   anas = {
+     email = "anas.elgarhy.dev@gmail.com";
+     github = "0x61nas";
+@@ -9308,12 +9314,6 @@
+     githubId = 1447245;
+     name = "Robin Gloster";
+   };
+-  globule655 = {
+-    email = "globule655@gmail.com";
+-    github = "globule655";
+-    githubId = 47015416;
+-    name = "globule655";
+-  };
+   gm6k = {
+     email = "nix@quidecco.pl";
+     name = "Isidor Zeuner";
+@@ -10552,11 +10552,6 @@
+     github = "id3v1669";
+     githubId = 57532211;
+   };
+-  idabzo = {
+-    github = "idabzo";
+-    githubId = 12761234;
+-    name = "Ida Bzowska";
+-  };
+   idlip = {
+     name = "Dilip";
+     email = "igoldlip@gmail.com";
+@@ -22917,10 +22912,7 @@
+     github = "ShadowRZ";
+     githubId = 23130178;
+     name = "夜坂雅";
+-    keys = [
+-      { fingerprint = "3237 D49E 8F81 5A45 2133  64EA 4FF3 5790 F405 53A9"; }
+-      { fingerprint = "AC59 7AD3 89D1 CC56 18AD  1ED9 B712 3A2B 6B0A E434"; }
+-    ];
++    keys = [ { fingerprint = "3237 D49E 8F81 5A45 2133  64EA 4FF3 5790 F405 53A9"; } ];
+   };
+   shadows_withal = {
+     email = "shadows@with.al";

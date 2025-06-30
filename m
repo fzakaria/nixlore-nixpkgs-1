@@ -1,56 +1,329 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet_{8,9}.stage0.vmr: fix build failure due to compiler optimizations
-Date: Mon, 30 Jun 2025 19:36:48 +0000
-Message-ID: <421326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnet_{8,9}.stage0.vmr: fix build failure due to compiler optimizations
+Date: Mon, 30 Jun 2025 19:36:49 +0000
+Message-ID: <421326.patch.b0ed1e14d163@nixpkgs.nixlore.dev>
+In-Reply-To: <421326@nixpkgs.nixlore.dev>
+References: <421326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421326/commits/b0ed1e14d1634e83aa68747a422d2a69bf064b74
 X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building dotnet_{8,9}.stage0.vmr when using a non-standard nixpkgs.localSystem.gcc.arch system config value (such as "znver1") can lead to the following issue: dotnet/runtime#109611
+Building dotnet_{8,9}.stage0.vmr when using a non-standard
+nixpkgs.localSystem.gcc.arch system config value (such as "znver1")
+can lead to the following issue: dotnet/runtime#109611
 
-This PR applies the fix in dotnet/runtime#110554 to dotnet_9 and also backports it to dotnet_8.
+This PR applies the fix in dotnet/runtime#110554 to dotnet_9 and also
+backports it to dotnet_8.
 
 dotnet_10 doesn't need this patch because it's already upstreamed.
 
 Fixes #414786
-
-cc @corngood
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../dotnet/vmr-compiler-opt-v8.patch          |  49 ++++
+ .../dotnet/vmr-compiler-opt-v9.patch          | 220 ++++++++++++++++++
+ pkgs/development/compilers/dotnet/vmr.nix     |   2 +
+ 3 files changed, 271 insertions(+)
+ create mode 100644 pkgs/development/compilers/dotnet/vmr-compiler-opt-v8.patch
+ create mode 100644 pkgs/development/compilers/dotnet/vmr-compiler-opt-v9.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421326
-base-commit: 66a9307db3d85bbc17f297569720fbc6b157c4c6
+diff --git a/pkgs/development/compilers/dotnet/vmr-compiler-opt-v8.patch b/pkgs/development/compilers/dotnet/vmr-compiler-opt-v8.patch
+new file mode 100644
+index 000000000000..f1d45e0a0137
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/vmr-compiler-opt-v8.patch
+@@ -0,0 +1,49 @@
++diff --git a/src/runtime/src/native/corehost/corehost.cpp b/src/runtime/src/native/corehost/corehost.cpp
++index 5edc2fbf5d5..1b3f5b1a23a 100644
++--- a/src/runtime/src/native/corehost/corehost.cpp
+++++ b/src/runtime/src/native/corehost/corehost.cpp
++@@ -40,14 +40,27 @@
++ #define EMBED_HASH_LO_PART_UTF8 "74e592c2fa383d4a3960714caef0c4f2"
++ #define EMBED_HASH_FULL_UTF8    (EMBED_HASH_HI_PART_UTF8 EMBED_HASH_LO_PART_UTF8) // NUL terminated
++ 
+++// This avoids compiler optimization which cause EMBED_HASH_HI_PART_UTF8 EMBED_HASH_LO_PART_UTF8
+++// to be placed adjacent causing them to match EMBED_HASH_FULL_UTF8 when searched for replacing.
+++// See https://github.com/dotnet/runtime/issues/109611 for more details.
+++static bool compare_memory_nooptimization(volatile const char* a, volatile const char* b, size_t length)
+++{
+++    for (size_t i = 0; i < length; i++)
+++    {
+++        if (*a++ != *b++)
+++            return false;
+++    }
+++    return true;
+++}
+++
++ bool is_exe_enabled_for_execution(pal::string_t* app_dll)
++ {
++     constexpr int EMBED_SZ = sizeof(EMBED_HASH_FULL_UTF8) / sizeof(EMBED_HASH_FULL_UTF8[0]);
++     constexpr int EMBED_MAX = (EMBED_SZ > 1025 ? EMBED_SZ : 1025); // 1024 DLL name length, 1 NUL
++ 
++     // Contains the EMBED_HASH_FULL_UTF8 value at compile time or the managed DLL name replaced by "dotnet build".
++-    // Must not be 'const' because std::string(&embed[0]) below would bind to a const string ctor plus length
++-    // where length is determined at compile time (=64) instead of the actual length of the string at runtime.
+++    // Must not be 'const' because strlen below could be determined at compile time (=64) instead of the actual
+++    // length of the string at runtime.
++     static char embed[EMBED_MAX] = EMBED_HASH_FULL_UTF8;     // series of NULs followed by embed hash string
++ 
++     static const char hi_part[] = EMBED_HASH_HI_PART_UTF8;
++@@ -64,10 +77,10 @@ bool is_exe_enabled_for_execution(pal::string_t* app_dll)
++     size_t hi_len = (sizeof(hi_part) / sizeof(hi_part[0])) - 1;
++     size_t lo_len = (sizeof(lo_part) / sizeof(lo_part[0])) - 1;
++ 
++-    std::string binding(&embed[0]);
++-    if ((binding.size() >= (hi_len + lo_len)) &&
++-        binding.compare(0, hi_len, &hi_part[0]) == 0 &&
++-        binding.compare(hi_len, lo_len, &lo_part[0]) == 0)
+++    size_t binding_len = strlen(&embed[0]);
+++    if ((binding_len >= (hi_len + lo_len))
+++         && compare_memory_nooptimization(&embed[0], hi_part, hi_len) == 0
+++         && compare_memory_nooptimization(&embed[hi_len], lo_part, lo_len))
++     {
++         trace::error(_X("This executable is not bound to a managed DLL to execute. The binding value is: '%s'"), app_dll->c_str());
++         return false;
+diff --git a/pkgs/development/compilers/dotnet/vmr-compiler-opt-v9.patch b/pkgs/development/compilers/dotnet/vmr-compiler-opt-v9.patch
+new file mode 100644
+index 000000000000..cffa4be25310
+--- /dev/null
++++ b/pkgs/development/compilers/dotnet/vmr-compiler-opt-v9.patch
+@@ -0,0 +1,220 @@
++From 4e333377f97ab8f0f47ba7606844c34cb61d1db0 Mon Sep 17 00:00:00 2001
++From: Omair Majid <omajid@redhat.com>
++Date: Mon, 9 Dec 2024 17:44:10 -0500
++Subject: [PATCH 1/4] Avoid all compiler optimization on embedded apphost hash
++
++We assume that there is a single copy of the apphost hash in the apphost
++binary. And that it hasn't been modified by the compiler. However, the
++compiler can optimize the hash multiple ways, including re-ordering
++elements of the hash  or duplicating the contents of the hash. This can
++currently happen under certain compiler versions and optimization flags.
++
++Try and avoid that by marking the hash as a volatile string and
++implementing comparisons/copying/initialization that respects that.
++
++Fixes: #109611
++---
++ src/runtime/src/native/corehost/corehost.cpp | 31 ++++++++++++++++++++++++++-----
++ 1 file changed, 26 insertions(+), 5 deletions(-)
++
++diff --git a/src/runtime/src/native/corehost/corehost.cpp b/src/runtime/src/native/corehost/corehost.cpp
++index 6de7acfbd08576..6d40a337d574a2 100644
++--- a/src/runtime/src/native/corehost/corehost.cpp
+++++ b/src/runtime/src/native/corehost/corehost.cpp
++@@ -40,6 +40,24 @@
++ #define EMBED_HASH_LO_PART_UTF8 "74e592c2fa383d4a3960714caef0c4f2"
++ #define EMBED_HASH_FULL_UTF8    (EMBED_HASH_HI_PART_UTF8 EMBED_HASH_LO_PART_UTF8) // NUL terminated
++ 
+++void to_non_volatile(volatile const char* cstr, char* output, size_t length)
+++{
+++    for (size_t i = 0; i < length; i++)
+++    {
+++        output[i] = cstr[i];
+++    }
+++}
+++
+++bool compare_memory_nooptimization(volatile const char* a, volatile const char* b, size_t length)
+++{
+++    for (size_t i = 0; i < length; i++)
+++    {
+++        if (*a++ != *b++)
+++            return false;
+++    }
+++    return true;
+++}
+++
++ bool is_exe_enabled_for_execution(pal::string_t* app_dll)
++ {
++     constexpr int EMBED_SZ = sizeof(EMBED_HASH_FULL_UTF8) / sizeof(EMBED_HASH_FULL_UTF8[0]);
++@@ -48,18 +66,21 @@ bool is_exe_enabled_for_execution(pal::string_t* app_dll)
++     // Contains the EMBED_HASH_FULL_UTF8 value at compile time or the managed DLL name replaced by "dotnet build".
++     // Must not be 'const' because std::string(&embed[0]) below would bind to a const string ctor plus length
++     // where length is determined at compile time (=64) instead of the actual length of the string at runtime.
++-    static char embed[EMBED_MAX] = EMBED_HASH_FULL_UTF8;     // series of NULs followed by embed hash string
+++    volatile static char embed[EMBED_MAX] = EMBED_HASH_FULL_UTF8;     // series of NULs followed by embed hash string
++ 
++     static const char hi_part[] = EMBED_HASH_HI_PART_UTF8;
++     static const char lo_part[] = EMBED_HASH_LO_PART_UTF8;
++ 
++-    if (!pal::clr_palstring(embed, app_dll))
+++    char working_copy_embed[EMBED_MAX];
+++    to_non_volatile(embed, working_copy_embed, EMBED_MAX);
+++
+++    if (!pal::clr_palstring(&working_copy_embed[0], app_dll))
++     {
++         trace::error(_X("The managed DLL bound to this executable could not be retrieved from the executable image."));
++         return false;
++     }
++ 
++-    std::string binding(&embed[0]);
+++    std::string binding(&working_copy_embed[0]);
++ 
++     // Check if the path exceeds the max allowed size
++     if (binding.size() > EMBED_MAX - 1) // -1 for null terminator
++@@ -74,8 +95,8 @@ bool is_exe_enabled_for_execution(pal::string_t* app_dll)
++     size_t hi_len = (sizeof(hi_part) / sizeof(hi_part[0])) - 1;
++     size_t lo_len = (sizeof(lo_part) / sizeof(lo_part[0])) - 1;
++     if (binding.size() >= (hi_len + lo_len)
++-        && binding.compare(0, hi_len, &hi_part[0]) == 0
++-        && binding.compare(hi_len, lo_len, &lo_part[0]) == 0)
+++        && compare_memory_nooptimization(binding.c_str(), hi_part, hi_len)
+++        && compare_memory_nooptimization(binding.substr(hi_len).c_str(), lo_part, lo_len))
++     {
++         trace::error(_X("This executable is not bound to a managed DLL to execute. The binding value is: '%s'"), app_dll->c_str());
++         return false;
++
++From 2c67debff3f84519b7b5cba49232aaa2396a9f3e Mon Sep 17 00:00:00 2001
++From: Aaron R Robinson <arobins@microsoft.com>
++Date: Wed, 26 Mar 2025 20:40:51 -0700
++Subject: [PATCH 2/4] Apply feedback
++
++---
++ src/runtime/src/native/corehost/corehost.cpp | 20 ++++++--------------
++ 1 file changed, 6 insertions(+), 14 deletions(-)
++
++diff --git a/src/runtime/src/native/corehost/corehost.cpp b/src/runtime/src/native/corehost/corehost.cpp
++index 6d40a337d574a2..9d2648c0ba84fa 100644
++--- a/src/runtime/src/native/corehost/corehost.cpp
+++++ b/src/runtime/src/native/corehost/corehost.cpp
++@@ -40,14 +40,9 @@
++ #define EMBED_HASH_LO_PART_UTF8 "74e592c2fa383d4a3960714caef0c4f2"
++ #define EMBED_HASH_FULL_UTF8    (EMBED_HASH_HI_PART_UTF8 EMBED_HASH_LO_PART_UTF8) // NUL terminated
++ 
++-void to_non_volatile(volatile const char* cstr, char* output, size_t length)
++-{
++-    for (size_t i = 0; i < length; i++)
++-    {
++-        output[i] = cstr[i];
++-    }
++-}
++-
+++// This is a workaround for a compiler workaround that
+++// causes issues with inserting multiple static strings.
+++// See https://github.com/dotnet/runtime/issues/109611 for more details.
++ bool compare_memory_nooptimization(volatile const char* a, volatile const char* b, size_t length)
++ {
++     for (size_t i = 0; i < length; i++)
++@@ -66,21 +61,18 @@ bool is_exe_enabled_for_execution(pal::string_t* app_dll)
++     // Contains the EMBED_HASH_FULL_UTF8 value at compile time or the managed DLL name replaced by "dotnet build".
++     // Must not be 'const' because std::string(&embed[0]) below would bind to a const string ctor plus length
++     // where length is determined at compile time (=64) instead of the actual length of the string at runtime.
++-    volatile static char embed[EMBED_MAX] = EMBED_HASH_FULL_UTF8;     // series of NULs followed by embed hash string
+++    static char embed[EMBED_MAX] = EMBED_HASH_FULL_UTF8;     // series of NULs followed by embed hash string
++ 
++     static const char hi_part[] = EMBED_HASH_HI_PART_UTF8;
++     static const char lo_part[] = EMBED_HASH_LO_PART_UTF8;
++ 
++-    char working_copy_embed[EMBED_MAX];
++-    to_non_volatile(embed, working_copy_embed, EMBED_MAX);
++-
++-    if (!pal::clr_palstring(&working_copy_embed[0], app_dll))
+++    if (!pal::clr_palstring(embed, app_dll))
++     {
++         trace::error(_X("The managed DLL bound to this executable could not be retrieved from the executable image."));
++         return false;
++     }
++ 
++-    std::string binding(&working_copy_embed[0]);
+++    std::string binding(&embed[0]);
++ 
++     // Check if the path exceeds the max allowed size
++     if (binding.size() > EMBED_MAX - 1) // -1 for null terminator
++
++From 854143d39e7725d82547032f1ab47ea5da062b9f Mon Sep 17 00:00:00 2001
++From: Aaron R Robinson <arobins@microsoft.com>
++Date: Thu, 27 Mar 2025 19:04:09 -0700
++Subject: [PATCH 3/4] Feedback
++
++---
++ src/runtime/src/native/corehost/corehost.cpp | 16 ++++++++--------
++ 1 file changed, 8 insertions(+), 8 deletions(-)
++
++diff --git a/src/runtime/src/native/corehost/corehost.cpp b/src/runtime/src/native/corehost/corehost.cpp
++index 9d2648c0ba84fa..36902ccfa56c04 100644
++--- a/src/runtime/src/native/corehost/corehost.cpp
+++++ b/src/runtime/src/native/corehost/corehost.cpp
++@@ -40,10 +40,10 @@
++ #define EMBED_HASH_LO_PART_UTF8 "74e592c2fa383d4a3960714caef0c4f2"
++ #define EMBED_HASH_FULL_UTF8    (EMBED_HASH_HI_PART_UTF8 EMBED_HASH_LO_PART_UTF8) // NUL terminated
++ 
++-// This is a workaround for a compiler workaround that
++-// causes issues with inserting multiple static strings.
+++// This avoids compiler optimization which cause EMBED_HASH_HI_PART_UTF8 EMBED_HASH_LO_PART_UTF8
+++// to be placed adjacent causing them to match EMBED_HASH_FULL_UTF8 when searched for replacing.
++ // See https://github.com/dotnet/runtime/issues/109611 for more details.
++-bool compare_memory_nooptimization(volatile const char* a, volatile const char* b, size_t length)
+++static bool compare_memory_nooptimization(volatile const char* a, volatile const char* b, size_t length)
++ {
++     for (size_t i = 0; i < length; i++)
++     {
++@@ -72,10 +72,10 @@ bool is_exe_enabled_for_execution(pal::string_t* app_dll)
++         return false;
++     }
++ 
++-    std::string binding(&embed[0]);
+++    size_t binding_len = strlen(&embed[0]);
++ 
++     // Check if the path exceeds the max allowed size
++-    if (binding.size() > EMBED_MAX - 1) // -1 for null terminator
+++    if (binding_len > EMBED_MAX - 1) // -1 for null terminator
++     {
++         trace::error(_X("The managed DLL bound to this executable is longer than the max allowed length (%d)"), EMBED_MAX - 1);
++         return false;
++@@ -86,9 +86,9 @@ bool is_exe_enabled_for_execution(pal::string_t* app_dll)
++     // So use two parts of the string that will be unaffected by the edit.
++     size_t hi_len = (sizeof(hi_part) / sizeof(hi_part[0])) - 1;
++     size_t lo_len = (sizeof(lo_part) / sizeof(lo_part[0])) - 1;
++-    if (binding.size() >= (hi_len + lo_len)
++-        && compare_memory_nooptimization(binding.c_str(), hi_part, hi_len)
++-        && compare_memory_nooptimization(binding.substr(hi_len).c_str(), lo_part, lo_len))
+++    if (binding_len >= (hi_len + lo_len)
+++        && compare_memory_nooptimization(&embed[0], hi_part, hi_len)
+++        && compare_memory_nooptimization(&embed[hi_len], lo_part, lo_len))
++     {
++         trace::error(_X("This executable is not bound to a managed DLL to execute. The binding value is: '%s'"), app_dll->c_str());
++         return false;
++
++From 842d62e499ce6511abf948cf5da8023cc6be8212 Mon Sep 17 00:00:00 2001
++From: Aaron R Robinson <arobins@microsoft.com>
++Date: Fri, 28 Mar 2025 15:44:47 -0700
++Subject: [PATCH 4/4] Feedback
++
++---
++ src/runtime/src/native/corehost/corehost.cpp | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/src/runtime/src/native/corehost/corehost.cpp b/src/runtime/src/native/corehost/corehost.cpp
++index 36902ccfa56c04..54eb128cb486bb 100644
++--- a/src/runtime/src/native/corehost/corehost.cpp
+++++ b/src/runtime/src/native/corehost/corehost.cpp
++@@ -59,8 +59,8 @@ bool is_exe_enabled_for_execution(pal::string_t* app_dll)
++     constexpr int EMBED_MAX = (EMBED_SZ > 1025 ? EMBED_SZ : 1025); // 1024 DLL name length, 1 NUL
++ 
++     // Contains the EMBED_HASH_FULL_UTF8 value at compile time or the managed DLL name replaced by "dotnet build".
++-    // Must not be 'const' because std::string(&embed[0]) below would bind to a const string ctor plus length
++-    // where length is determined at compile time (=64) instead of the actual length of the string at runtime.
+++    // Must not be 'const' because strlen below could be determined at compile time (=64) instead of the actual
+++    // length of the string at runtime.
++     static char embed[EMBED_MAX] = EMBED_HASH_FULL_UTF8;     // series of NULs followed by embed hash string
++ 
++     static const char hi_part[] = EMBED_HASH_HI_PART_UTF8;
+diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
+index 702e0fe43606..f474d3309783 100644
+--- a/pkgs/development/compilers/dotnet/vmr.nix
++++ b/pkgs/development/compilers/dotnet/vmr.nix
+@@ -136,9 +136,11 @@ stdenv.mkDerivation rec {
+   patches =
+     lib.optionals (lib.versionAtLeast version "9" && lib.versionOlder version "10") [
+       ./UpdateNuGetConfigPackageSourcesMappings-don-t-add-em.patch
++      ./vmr-compiler-opt-v9.patch
+     ]
+     ++ lib.optionals (lib.versionOlder version "9") [
+       ./fix-aspnetcore-portable-build.patch
++      ./vmr-compiler-opt-v8.patch
+     ]
+     ++ lib.optionals (lib.versionAtLeast version "10") [
+       # src/repos/projects/Directory.Build.targets(106,5): error MSB4018: The "AddSourceToNuGetConfig" task failed unexpectedly.

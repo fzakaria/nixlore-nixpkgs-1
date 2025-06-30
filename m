@@ -2,14 +2,14 @@ From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quickshell: add support for webp images
 Date: Mon, 30 Jun 2025 20:16:14 +0000
-Message-ID: <421222.c3020561605@nixpkgs.nixlore.dev>
+Message-ID: <421222.closed.1751314574@nixpkgs.nixlore.dev>
 In-Reply-To: <421222@nixpkgs.nixlore.dev>
 References: <421222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421222#issuecomment-3020561605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421222
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sounds good.
+Closed without merging.

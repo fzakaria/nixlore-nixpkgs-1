@@ -1,15 +1,30 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Mon, 30 Jun 2025 16:06:17 +0000
-Message-ID: <419604.c3019785380@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] similarity: init at 0.2.4
+Date: Mon, 30 Jun 2025 16:09:48 +0000
+Message-ID: <419901.rc2175441557@nixpkgs.nixlore.dev>
+In-Reply-To: <419901.patch.91fa73c0a8ac@nixpkgs.nixlore.dev>
+References: <419901@nixpkgs.nixlore.dev> <419901.patch.91fa73c0a8ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3019785380
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419901#discussion_r2175441557
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/NixOS/nixpkgs/issues/255890#issuecomment-2454094945 the node cache makes `node_modules` non-deterministic. I added the `--no-cache` flag and updated the hashes.
+> diff --git a/pkgs/by-name/si/similarity/package.nix b/pkgs/by-name/si/similarity/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Code similarity detection tool";
+> +    homepage = "https://github.com/mizchi/similarity";
+> +    changelog = "https://github.com/mizchi/similarity/blob/${finalAttrs.version}/CHANGELOG.md";
+
+The link is wrong:
+The `v` is missing from before finalAttrs.version.
+(You could also use finalAttrs.src.rev or finalAttrs.src.tag directly)
+I don't really care which one you go with.

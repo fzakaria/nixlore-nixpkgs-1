@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reactive-resume: init at 4.4.4
-Date: Mon, 30 Jun 2025 09:35:47 +0000
-Message-ID: <421196.rc2174650445@nixpkgs.nixlore.dev>
-In-Reply-To: <421196.patch.767c2fbf4b69@nixpkgs.nixlore.dev>
-References: <421196@nixpkgs.nixlore.dev> <421196.patch.767c2fbf4b69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix `regenerate-hackage-packages`
+Date: Mon, 30 Jun 2025 09:36:02 +0000
+Message-ID: <421127.c3018467121@nixpkgs.nixlore.dev>
+In-Reply-To: <421127@nixpkgs.nixlore.dev>
+References: <421127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421196#discussion_r2174650445
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421127#issuecomment-3018467121
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reactive-resume/package.nix b/pkgs/by-name/re/reactive-resume/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir --parents "$out"
-> +    cp --recursive dist/. "$out"
-
-```suggestion
-    install -T dist $out
-```
+@peterbecich The issue you were seeing must have been due to another issue. Nothing in the commit range of the update of `cabal2nix-unstable` fixes such a failure. In fact, cabal2nix doesn't implement parsing cabal files, so all other things being equal, updating it would never make a difference.

@@ -1,17 +1,19 @@
-From: "flemzord" <flemzord@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 1.37.3 -> 1.38.0
-Date: Mon, 30 Jun 2025 21:14:42 +0000
-Message-ID: <420692.r2972758882@nixpkgs.nixlore.dev>
-In-Reply-To: <420692@nixpkgs.nixlore.dev>
-References: <420692@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: program not starting
+Date: Mon, 30 Jun 2025 21:19:36 +0000
+Message-ID: <421018.c3020799108@nixpkgs.nixlore.dev>
+In-Reply-To: <421018@nixpkgs.nixlore.dev>
+References: <421018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420692#pullrequestreview-2972758882
-X-GitHub-Login: flemzord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421018#issuecomment-3020799108
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can you give the kernel log? `sudo dmesg` Since the status code is 139, the error should be in there.
 
-Reviewed-by: flemzord <flemzord@users.noreply.github.com>
+nothing here :<
+
+![Image](https://github.com/user-attachments/assets/cceecf31-9cf2-4088-b037-bd4a2c53fcc9)

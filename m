@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdkafka: 2.10.0 -> 2.10.1
-Date: Mon, 30 Jun 2025 19:35:08 +0000
-Message-ID: <415881.merged.1751312108@nixpkgs.nixlore.dev>
-In-Reply-To: <415881@nixpkgs.nixlore.dev>
-References: <415881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudlog: 2.6.18 -> 2.6.19
+Date: Mon, 30 Jun 2025 20:18:33 +0000
+Message-ID: <416016.merged.1751314713@nixpkgs.nixlore.dev>
+In-Reply-To: <416016@nixpkgs.nixlore.dev>
+References: <416016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416016
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66a9307db3d85bbc17f297569720fbc6b157c4c6.
+Merged into master as 3d0f490669b928f73fa00d401b0e46d2c4a7ff03.

@@ -1,52 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskellPackages.cabal-cargs: remove dependence on location of source
-Date: Mon, 30 Jun 2025 11:34:50 +0000
-Message-ID: <421219.patch.08161d592a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskellPackages.geomancy-layout: disable tests due to missing data
+Date: Mon, 30 Jun 2025 11:34:51 +0000
+Message-ID: <421219.patch.17926080cd31@nixpkgs.nixlore.dev>
 In-Reply-To: <421219@nixpkgs.nixlore.dev>
 References: <421219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421219/commits/08161d592a6ae1115d7455bb657bb0eee94a5c2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421219/commits/17926080cd31f2f46e819ff0937680fec004da23
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9b85d839e7aa..1349f367b47d 100644
+index 1349f367b47d..f7e81758c311 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -176,6 +176,29 @@ with haskellLib;
-     guardian
-     ;
+@@ -2013,6 +2013,10 @@ with haskellLib;
+   # https://github.com/mpickering/hs-speedscope/issues/16
+   hs-speedscope = doJailbreak super.hs-speedscope;
  
-+  # Expected test output for these accidentally checks the absolute location of the source directory
-+  # https://github.com/dan-t/cabal-cargs/issues/9
-+  cabal-cargs = overrideCabal (drv: {
-+    testFlags = drv.testFlags or [ ] ++ [
-+      "-p"
-+      "!/FindCabalFilePure withoutSandbox/"
-+      "-p"
-+      "!/FromCabalFilePure withoutSandbox/"
-+      "-p"
-+      "!/FromLibSrcPure withoutSandbox/"
-+      "-p"
-+      "!/FromExeSrcFilePure withoutSandbox/"
-+      "-p"
-+      "!/FindCabalFilePure withSandbox/"
-+      "-p"
-+      "!/FromCabalFilePure withSandbox/"
-+      "-p"
-+      "!/FromLibSrcPure withSandbox/"
-+      "-p"
-+      "!/FromExeSrcFilePure withSandbox/"
-+    ];
-+  }) super.cabal-cargs;
++  # Missing test files in sdist tarball:
++  # https://gitlab.com/dpwiz/geomancy-layout/-/issues/1
++  geomancy-layout = dontCheck super.geomancy-layout;
 +
-   # Extensions wants the latest version of Cabal for its list of Haskell
-   # language extensions.
-   # 2025-02-10: jailbreak to allow hspec-hedgehog 0.3.0.0 and hedgehog 1.5
+   # 2025-02-11: Too strict bounds on base < 4.19, bytestring < 0.12, tasty < 1.5, tasty-quickcheck < 0.11
+   blake2 = doJailbreak super.blake2;
+ 

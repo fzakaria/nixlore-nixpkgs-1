@@ -1,34 +1,15 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] waybar: fix crash when tray element has no default icon
-Date: Mon, 30 Jun 2025 13:51:25 +0000
-Message-ID: <421229.c3019251528@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 13:51:43 +0000
+Message-ID: <421229.merged.1751291503@nixpkgs.nixlore.dev>
 In-Reply-To: <421229@nixpkgs.nixlore.dev>
 References: <421229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421229#issuecomment-3019251528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421229
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421229`
-Commit: `91a31867a6f8b45a165011c6ad1d7d43ef9a4abd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- waybar
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- waybar
+Merged into master as ce36e98f4b60bdb966084e05f74e2ba930a87ebe.

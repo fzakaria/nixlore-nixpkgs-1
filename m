@@ -1,62 +1,46 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] coreutils: Fix gnulib test failure on ppc64
-Date: Mon, 30 Jun 2025 15:48:03 +0000
-Message-ID: <421280.patch.e23d64222a95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] diffutils: Fix gnulib test failure on ppc64
+Date: Mon, 30 Jun 2025 15:48:04 +0000
+Message-ID: <421280.patch.925dd278acbd@nixpkgs.nixlore.dev>
 In-Reply-To: <421280@nixpkgs.nixlore.dev>
 References: <421280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280/commits/e23d64222a95a6a982727fc37fb5d3ebad332d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280/commits/925dd278acbd888f29d4e7a59dceb6c3b21cb2c3
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Causes a new test failure though, so still need to disable one test.
 ---
- pkgs/tools/misc/coreutils/default.nix         |  15 +-
+ pkgs/tools/text/diffutils/default.nix         |   7 +
  ...loat-h-tests-port-to-C23-PowerPC-GCC.patch | 230 ++++++++++++++++++
- 2 files changed, 244 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/misc/coreutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
+ 2 files changed, 237 insertions(+)
+ create mode 100644 pkgs/tools/text/diffutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 8b0177f03fbe..db19693c2b0d 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -59,6 +59,11 @@ stdenv.mkDerivation rec {
-     # Heap buffer overflow that's been here since coreutils 7.2 in 2009:
-     # https://www.openwall.com/lists/oss-security/2025/05/27/2
-     ./CVE-2025-5278.patch
-+
+diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
+index 3f7429eb749b..916dc2255576 100644
+--- a/pkgs/tools/text/diffutils/default.nix
++++ b/pkgs/tools/text/diffutils/default.nix
+@@ -26,6 +26,13 @@ stdenv.mkDerivation rec {
+     "info"
+   ];
+ 
++  patches = [
 +    # Fixes test-float-h failure on ppc64 with C23
 +    # https://lists.gnu.org/archive/html/bug-gnulib/2025-07/msg00021.html
 +    # Multiple upstream commits squashed with adjustments, see header
 +    ./gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
-   ];
- 
-   postPatch =
-@@ -118,7 +123,15 @@ stdenv.mkDerivation rec {
-     + (optionalString stdenv.hostPlatform.isAarch64 ''
-       # Sometimes fails: https://github.com/NixOS/nixpkgs/pull/143097#issuecomment-954462584
-       sed '2i echo Skipping cut huge range test && exit 77' -i ./tests/cut/cut-huge-range.sh
--    '');
-+    '')
-+    + (optionalString stdenv.hostPlatform.isPower64
-+      # test command fails to parse long fraction part on ppc64
-+      # When fraction parsing is fixed, still wrong output due to fraction length mismatch
-+      # https://debbugs.gnu.org/cgi/bugreport.cgi?bug=78985
-+      ''
-+        sed '2i echo Skipping float sort-ing test && exit 77' -i ./tests/sort/sort-float.sh
-+      ''
-+    );
- 
-   outputs = [
-     "out"
-diff --git a/pkgs/tools/misc/coreutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch b/pkgs/tools/misc/coreutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
++  ];
++
+   nativeBuildInputs = [
+     updateAutotoolsGnuConfigScriptsHook
+     (lib.getBin xz)
+diff --git a/pkgs/tools/text/diffutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch b/pkgs/tools/text/diffutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
 new file mode 100644
-index 000000000000..1b1e210efadd
+index 000000000000..615fc646393b
 --- /dev/null
-+++ b/pkgs/tools/misc/coreutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
++++ b/pkgs/tools/text/diffutils/gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
 @@ -0,0 +1,230 @@
 +Applies the following incremental gnulib commits:
 +
@@ -65,108 +49,16 @@ index 000000000000..1b1e210efadd
 +- ce8e9de0bf34bc63dffc67ab384334c509175f64
 +- 6164b4cb0887b5331a4e64449107decd37d32735
 +
-+With adjustments specific to the structure & differences in coreutils:
++With adjustments specific to the structure & differences in diffutils:
 +
-+- gnulib code is split across lib and gnulib-tests
++- gnulib code is completely contained in gnulib-tests (flat, no separate lib directory)
 +- A Makefile.in is used for the test flags instead of the fancy automake modules
 +  in the upstream gnulib project, so we add -lm to the float test there.
 +  Surrounding texts in this file are slightly different in every project.
 +---
-+diff '--color=auto' -ruN a/gnulib-tests/Makefile.in b/gnulib-tests/Makefile.in
-+--- a/gnulib-tests/Makefile.in	2025-04-09 10:05:54.000000000 +0000
-++++ b/gnulib-tests/Makefile.in	2025-07-09 10:00:23.767927263 +0000
-+@@ -1496,7 +1496,7 @@
-+ 	$(am__DEPENDENCIES_1)
-+ test_float_h_SOURCES = test-float-h.c
-+ test_float_h_OBJECTS = test-float-h.$(OBJEXT)
-+-test_float_h_LDADD = $(LDADD)
-++test_float_h_LDADD = $(LDADD) -lm
-+ test_float_h_DEPENDENCIES = libtests.a ../lib/libcoreutils.a \
-+ 	libtests.a ../lib/libcoreutils.a libtests.a \
-+ 	$(am__DEPENDENCIES_1)
-+diff '--color=auto' -ruN a/gnulib-tests/test-float-h.c b/gnulib-tests/test-float-h.c
-+--- a/gnulib-tests/test-float-h.c	2025-01-01 09:32:30.000000000 +0000
-++++ b/gnulib-tests/test-float-h.c	2025-07-09 10:00:13.837937094 +0000
-+@@ -101,6 +101,8 @@
-+ 
-+ /* ------------------------------------------------------------------------- */
-+ 
-++#include <math.h>
-++
-+ #include "fpucw.h"
-+ #include "isnanf-nolibm.h"
-+ #include "isnand-nolibm.h"
-+@@ -396,6 +398,44 @@
-+ 
-+ /* -------------------- Check macros for 'long double' -------------------- */
-+ 
-++static int
-++test_isfinitel (long double volatile x)
-++{
-++  if (x != x)
-++    return 0;
-++  long double volatile zero = x * 0;
-++  return zero == 0;
-++}
-++
-++/* Return X after normalization.  This makes a difference on platforms
-++   where long double can represent unnormalized values.  For example,
-++   suppose x = 1 + 2**-106 on PowerPC with IBM long double where
-++   FLT_RADIX = 2, LDBL_MANT_DIG = 106, and LDBL_EPSILON = 2**-105.
-++   Then 1 < x < 1 + LDBL_EPSILON, and normalize_long_double (x) returns 1.  */
-++static long double
-++normalize_long_double (long double volatile x)
-++{
-++  if (FLT_RADIX == 2 && test_isfinitel (x))
-++    {
-++      int xexp;
-++      long double volatile
-++        frac = frexpl (x, &xexp),
-++        significand = frac * pow2l (LDBL_MANT_DIG),
-++        normalized_significand = truncl (significand),
-++        normalized_x = normalized_significand * pow2l (xexp - LDBL_MANT_DIG);
-++
-++      /* The test_isfinitel defends against PowerPC with IBM long double,
-++         which fritzes out near LDBL_MAX.  */
-++      if (test_isfinitel (normalized_x))
-++        x = normalized_x;
-++    }
-++  else
-++    {
-++      /* Hope that X is already normalized.  */
-++    }
-++  return x;
-++}
-++
-+ static void
-+ test_long_double (void)
-+ {
-+@@ -455,7 +495,7 @@
-+     for (n = 0; n <= 2 * LDBL_MANT_DIG; n++)
-+       {
-+         volatile long double half_n = pow2l (- n); /* 2^-n */
-+-        volatile long double x = me - half_n;
-++        volatile long double x = normalize_long_double (me - half_n);
-+         if (x < me)
-+           ASSERT (x <= 1.0L);
-+       }
-+@@ -483,8 +523,12 @@
-+   ASSERT (!LDBL_IS_IEC_60559);
-+ #endif
-+ 
-++  printf("LDBL_NORM_MAX: %LF\n", LDBL_NORM_MAX);
-++  printf("LDBL_MAX: %LF\n", LDBL_MAX);
-++  printf("normalize_long_double(LDBL_MAX): %LF\n", normalize_long_double(LDBL_MAX));
-++
-+   /* Check the value of LDBL_NORM_MAX.  */
-+-  ASSERT (LDBL_NORM_MAX == LDBL_MAX);
-++  ASSERT (LDBL_NORM_MAX == normalize_long_double (LDBL_MAX));
-+ 
-+   /* Check the value of LDBL_SNAN.  */
-+   ASSERT (isnanl (LDBL_SNAN));
-+diff '--color=auto' -ruN a/lib/float.c b/lib/float.c
-+--- a/lib/float.c	2025-01-01 09:32:29.000000000 +0000
-++++ b/lib/float.c	2025-07-09 10:00:13.837937094 +0000
++diff '--color=auto' -ruN a/gnulib-tests/float.c b/gnulib-tests/float.c
++--- a/gnulib-tests/float.c	2025-01-02 03:33:12.000000000 +0100
+++++ b/gnulib-tests/float.c	2025-07-09 21:20:34.116794411 +0200
 +@@ -23,7 +23,7 @@
 + #if GNULIB_defined_long_double_union
 + # if (defined _ARCH_PPC || defined _POWER) && (defined _AIX || defined __linux__) && (LDBL_MANT_DIG == 106) && defined __GNUC__
@@ -176,9 +68,9 @@ index 000000000000..1b1e210efadd
 + # elif defined __i386__
 + const union gl_long_double_union gl_LDBL_MAX =
 +   { { 0xFFFFFFFF, 0xFFFFFFFF, 32766 } };
-+diff '--color=auto' -ruN a/lib/float.in.h b/lib/float.in.h
-+--- a/lib/float.in.h	2025-01-01 09:32:29.000000000 +0000
-++++ b/lib/float.in.h	2025-07-09 10:00:13.837937094 +0000
++diff '--color=auto' -ruN a/gnulib-tests/float.in.h b/gnulib-tests/float.in.h
++--- a/gnulib-tests/float.in.h	2025-01-02 03:33:12.000000000 +0100
+++++ b/gnulib-tests/float.in.h	2025-07-09 21:20:34.117010190 +0200
 +@@ -113,44 +113,38 @@
 + # define LDBL_MAX_10_EXP 4932
 + #endif
@@ -288,3 +180,95 @@ index 000000000000..1b1e210efadd
 + #endif
 + #ifndef LDBL_SNAN
 + /* For sh, beware of <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=111814>.  */
++diff '--color=auto' -ruN a/gnulib-tests/Makefile.in b/gnulib-tests/Makefile.in
++--- a/gnulib-tests/Makefile.in	2025-04-09 04:36:30.000000000 +0200
+++++ b/gnulib-tests/Makefile.in	2025-07-09 21:20:45.260378342 +0200
++@@ -1059,7 +1059,7 @@
++ test_filenamecat_DEPENDENCIES = $(am__DEPENDENCIES_2)
++ test_float_h_SOURCES = test-float-h.c
++ test_float_h_OBJECTS = test-float-h.$(OBJEXT)
++-test_float_h_LDADD = $(LDADD)
+++test_float_h_LDADD = $(LDADD) -lm
++ test_float_h_DEPENDENCIES = libtests.a ../lib/libdiffutils.a \
++ 	libtests.a ../lib/libdiffutils.a libtests.a \
++ 	$(am__DEPENDENCIES_1)
++diff '--color=auto' -ruN a/gnulib-tests/test-float-h.c b/gnulib-tests/test-float-h.c
++--- a/gnulib-tests/test-float-h.c	2025-01-02 03:33:12.000000000 +0100
+++++ b/gnulib-tests/test-float-h.c	2025-07-09 21:20:34.117248712 +0200
++@@ -101,6 +101,8 @@
++ 
++ /* ------------------------------------------------------------------------- */
++ 
+++#include <math.h>
+++
++ #include "fpucw.h"
++ #include "isnanf-nolibm.h"
++ #include "isnand-nolibm.h"
++@@ -396,6 +398,44 @@
++ 
++ /* -------------------- Check macros for 'long double' -------------------- */
++ 
+++static int
+++test_isfinitel (long double volatile x)
+++{
+++  if (x != x)
+++    return 0;
+++  long double volatile zero = x * 0;
+++  return zero == 0;
+++}
+++
+++/* Return X after normalization.  This makes a difference on platforms
+++   where long double can represent unnormalized values.  For example,
+++   suppose x = 1 + 2**-106 on PowerPC with IBM long double where
+++   FLT_RADIX = 2, LDBL_MANT_DIG = 106, and LDBL_EPSILON = 2**-105.
+++   Then 1 < x < 1 + LDBL_EPSILON, and normalize_long_double (x) returns 1.  */
+++static long double
+++normalize_long_double (long double volatile x)
+++{
+++  if (FLT_RADIX == 2 && test_isfinitel (x))
+++    {
+++      int xexp;
+++      long double volatile
+++        frac = frexpl (x, &xexp),
+++        significand = frac * pow2l (LDBL_MANT_DIG),
+++        normalized_significand = truncl (significand),
+++        normalized_x = normalized_significand * pow2l (xexp - LDBL_MANT_DIG);
+++
+++      /* The test_isfinitel defends against PowerPC with IBM long double,
+++         which fritzes out near LDBL_MAX.  */
+++      if (test_isfinitel (normalized_x))
+++        x = normalized_x;
+++    }
+++  else
+++    {
+++      /* Hope that X is already normalized.  */
+++    }
+++  return x;
+++}
+++
++ static void
++ test_long_double (void)
++ {
++@@ -455,7 +495,7 @@
++     for (n = 0; n <= 2 * LDBL_MANT_DIG; n++)
++       {
++         volatile long double half_n = pow2l (- n); /* 2^-n */
++-        volatile long double x = me - half_n;
+++        volatile long double x = normalize_long_double (me - half_n);
++         if (x < me)
++           ASSERT (x <= 1.0L);
++       }
++@@ -483,8 +523,12 @@
++   ASSERT (!LDBL_IS_IEC_60559);
++ #endif
++ 
+++  printf("LDBL_NORM_MAX: %LF\n", LDBL_NORM_MAX);
+++  printf("LDBL_MAX: %LF\n", LDBL_MAX);
+++  printf("normalize_long_double(LDBL_MAX): %LF\n", normalize_long_double(LDBL_MAX));
+++
++   /* Check the value of LDBL_NORM_MAX.  */
++-  ASSERT (LDBL_NORM_MAX == LDBL_MAX);
+++  ASSERT (LDBL_NORM_MAX == normalize_long_double (LDBL_MAX));
++ 
++   /* Check the value of LDBL_SNAN.  */
++   ASSERT (isnanl (LDBL_SNAN));

@@ -1,49 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.torrent-preview init at 0-unstable-2025-05-22
-Date: Sun, 29 Jun 2025 00:51:18 +0000
-Message-ID: <409954.c3016193903@nixpkgs.nixlore.dev>
-In-Reply-To: <409954@nixpkgs.nixlore.dev>
-References: <409954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Add CPE fields to meta
+Date: Mon, 30 Jun 2025 06:16:34 +0000
+Message-ID: <409797.rc2174304116@nixpkgs.nixlore.dev>
+In-Reply-To: <409797.patch.b0ce3dc09f51@nixpkgs.nixlore.dev>
+References: <409797@nixpkgs.nixlore.dev> <409797.patch.b0ce3dc09f51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409954#issuecomment-3016193903
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#discussion_r2174304116
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -623,6 +628,50 @@ let
+> [...]
+> +              {
+> +                version = null;
+> +                update = null;
+> +              }
+> +            else if versionMatch == null then
+> +              {
+> +                version = attrs.version or null;
+> +                update = "";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 409954`
-
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/15949831391
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.torrent-preview
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.torrent-preview
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.torrent-preview
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.torrent-preview
+wildcard here as well

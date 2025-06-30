@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alterware-launcher: init at 0.11.2
-Date: Wed, 25 Jun 2025 06:29:01 +0000
-Message-ID: <392449.merged.1750832941@nixpkgs.nixlore.dev>
-In-Reply-To: <392449@nixpkgs.nixlore.dev>
-References: <392449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xrdp: use --replace-fail with substituteInPlace, try #2
+Date: Mon, 30 Jun 2025 12:37:42 +0000
+Message-ID: <392512.c3018993844@nixpkgs.nixlore.dev>
+In-Reply-To: <392512@nixpkgs.nixlore.dev>
+References: <392512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392449
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392512#issuecomment-3018993844
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f892edcd78cfd1b451bf40d9695f4ef4b8f582b.
+@spiage yep, I think so. So this worked from your side?

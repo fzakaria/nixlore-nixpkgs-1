@@ -1,12 +1,12 @@
 From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] theia-ide: init at 1.63.200
-Date: Mon, 30 Jun 2025 20:20:09 +0000
-Message-ID: <421273.rc2175825025@nixpkgs.nixlore.dev>
-In-Reply-To: <421273.rc2175693603@nixpkgs.nixlore.dev>
-References: <421273@nixpkgs.nixlore.dev> <421273.rc2175693603@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 20:20:21 +0000
+Message-ID: <421273.rc2175825344@nixpkgs.nixlore.dev>
+In-Reply-To: <421273.rc2175692136@nixpkgs.nixlore.dev>
+References: <421273@nixpkgs.nixlore.dev> <421273.rc2175692136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421273#discussion_r2175825025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421273#discussion_r2175825344
 X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,20 +15,36 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/th/theia/package.nix b/pkgs/by-name/th/theia/package.nix
 > @@ -0,0 +1,305 @@
 > [...]
-> +    xorg.libXcomposite
-> +    xorg.libXdamage
-> +    xorg.libXext
-> +    xorg.libXfixes
-> +    xorg.libXrandr
-> +    libgbm
-> +    expat
-> +    xorg.libxcb  # DONE ABOVE
+> +    makeWrapper
+> +    copyDesktopItems
+> +
+> +    ## Needed for Compiling the native modules
+> +    pkg-config
+> +    libsecret
+> +    xorg.libxkbfile
+> +    xorg.libX11
 
-tried this, and it seems to work well :smiley::+1: 
+> they don't belong in `nativeBuildInputs`. Consider moving to `buildInputs`
 
-also, it seems to have made the build command (both of `nix-build -A theia` and `nix build`) extremely fast, like it's using cache from previous runs or something.  earlier, it used to _always_ build.  
+hi!  thanks for taking a look.
 
-is it causal or just coincidence?  what can be the reason for this?
+i tried removing these & the process fails at `buildPhase` with following error:
 
-----
-P.S: just for my own curiousity, no, `libxslt`, `libxkbcommon` do _not_ belong to `xorg`
+```console
+$ nix build   # Enable electron-rebuild debug env-var;  Ran in theia dir using flake.nix
+$ nix log /nix/store/...-theia-ide-...drv
+⠇ Building module: native-keymap, Completed: 3
+Package xkbfile was not found in the pkg-config search path.
+Perhaps you should add the directory containing `xkbfile.pc'
+to the PKG_CONFIG_PATH environment variable
+No package 'xkbfile' found
+gyp: Call to '${PKG_CONFIG:-pkg-config} x11 xkbfile --libs' returned exit status 1 while in binding.gyp. while trying to load binding.gyp
+✖ Rebuild Failed
+
+An unhandled error occurred inside electron-rebuild
+node-gyp failed to rebuild '/build/source/node_modules/native-keymap'.
+For more information, rerun with the DEBUG environment variable set to "electron-rebuild".
+
+Error: `gyp` failed with exit code: 1
+
+```

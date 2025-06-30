@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sellout" <sellout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regsync: 0.8.3 -> 0.9.0
-Date: Mon, 30 Jun 2025 19:04:49 +0000
-Message-ID: <421318.patch.f0b4f33120d6@nixpkgs.nixlore.dev>
-In-Reply-To: <421318@nixpkgs.nixlore.dev>
-References: <421318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 0.5.41 -> 0.5.42
+Date: Mon, 30 Jun 2025 19:05:06 +0000
+Message-ID: <421285.r2972343961@nixpkgs.nixlore.dev>
+In-Reply-To: <421285@nixpkgs.nixlore.dev>
+References: <421285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421318/commits/f0b4f33120d6cc49b295a8e9415060df99bd359f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421285#pullrequestreview-2972343961
+X-GitHub-Login: sellout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index 919e154a60df..03cd1b939861 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -18,16 +18,16 @@ in
- 
- buildGoModule rec {
-   pname = "regclient";
--  version = "0.8.3";
-+  version = "0.9.0";
-   tag = "v${version}";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     rev = tag;
--    sha256 = "sha256-vuZPd51nzCasV3WWulbKCQnqVkupMu5jQhQypvTKGvk=";
-+    sha256 = "sha256-FVXTEP1CNlKmuorNxRE2SeiA90u2rz8sXELBtfRm9z0=";
-   };
--  vendorHash = "sha256-ad7IPiOMG4G80BdAZz7IN0hBPJgUIVdO9oFlM7IDmp8=";
-+  vendorHash = "sha256-MP/drjUbST5s3NKQ6omVOLSvl4rdPSfVaM0zlF/9Cq0=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+Reviewed-by: sellout <sellout@users.noreply.github.com>

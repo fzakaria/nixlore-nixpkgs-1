@@ -1,31 +1,121 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea: loosen SENDMAIL_PATH type
-Date: Mon, 30 Jun 2025 12:27:06 +0000
-Message-ID: <421230.patch.41c3c329c87e@nixpkgs.nixlore.dev>
-In-Reply-To: <421230@nixpkgs.nixlore.dev>
-References: <421230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport 25.05] [python3Packages.]ruff: 0.11.10 -> 0.11.13
+Date: Mon, 30 Jun 2025 12:27:29 +0000
+Message-ID: <421101.c3018964091@nixpkgs.nixlore.dev>
+In-Reply-To: <421101@nixpkgs.nixlore.dev>
+References: <421101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421230/commits/41c3c329c87e3581b2737fc81a29fd82956bb25e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421101#issuecomment-3018964091
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitea.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index d3b7e3b2e766..160e777f1f80 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -464,7 +464,7 @@ in
-                 };
- 
-                 SENDMAIL_PATH = lib.mkOption {
--                  type = lib.types.path;
-+                  type = lib.types.str;
-                   # somewhat duplicated with useSendmail but cannot be deduped because of infinite recursion
-                   default =
-                     if config.mailer.ENABLED && config.mailer.PROTOCOL == "sendmail" then
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421101`
+Commit: `e2e83dfc06ad03dbf477d46ac3519bd45985de7e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 95 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- home-assistant-component-tests.mcp
+- home-assistant-component-tests.mcp_server
+- litellm
+- litellm.dist
+- maigret
+- maigret.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- nixpkgs-openjdk-updater
+- nixpkgs-openjdk-updater.dist
+- openapi-python-client
+- openapi-python-client.dist
+- oterm
+- oterm.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.ifcopenshell
+- python312Packages.mcp
+- python312Packages.mcp.dist
+- python312Packages.mcpadapt
+- python312Packages.mcpadapt.dist
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.pytest-ruff
+- python312Packages.pytest-ruff.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
+- python312Packages.ruff
+- python312Packages.ruff.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.ifcopenshell
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.mcpadapt
+- python313Packages.mcpadapt.dist
+- python313Packages.mypy-boto3-builder
+- python313Packages.mypy-boto3-builder.dist
+- python313Packages.pyhanko
+- python313Packages.pyhanko.dist
+- python313Packages.pytest-examples
+- python313Packages.pytest-examples.dist
+- python313Packages.pytest-ruff
+- python313Packages.pytest-ruff.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist
+- python313Packages.ruff
+- python313Packages.ruff.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
+- python313Packages.xsdata
+- python313Packages.xsdata.dist
+- rembg
+- rembg.dist
+- ruff
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references
+- vectorcode
+- vectorcode.dist
+- vscode-extensions.charliermarsh.ruff
+- vunnel
+- vunnel.dist

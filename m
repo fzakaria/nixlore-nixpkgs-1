@@ -1,29 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "lhanson" <lhanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team: update marketing team members and github team
-Date: Sun, 29 Jun 2025 17:34:50 +0000
-Message-ID: <393408.rc2173840286@nixpkgs.nixlore.dev>
-In-Reply-To: <393408.patch.538360f6e3eb@nixpkgs.nixlore.dev>
-References: <393408@nixpkgs.nixlore.dev> <393408.patch.538360f6e3eb@nixpkgs.nixlore.dev>
+Subject: Re: vcv-rack 2.6.0: Fails to launch with segfault
+Date: Mon, 30 Jun 2025 20:14:17 +0000
+Message-ID: <393113.c3020556939@nixpkgs.nixlore.dev>
+In-Reply-To: <393113@nixpkgs.nixlore.dev>
+References: <393113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393408#discussion_r2173840286
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393113#issuecomment-3020556939
+X-GitHub-Login: lhanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -761,10 +761,15 @@ with lib.maintainers;
-> [...]
->    marketing = {
->      members = [
-> +      idabzo
-> +      thilobillerbeck
-> +      flyfloh
-> +      djacu
->        tomberek
->      ];
+> I found that running either using Gnome on Xorg or through the command "env -u WAYLAND_DISPLAY Rack" immediately solved my issue (for Rack 2.6.0).
 
-This list does not match the list at https://github.com/orgs/NixOS/teams/marketing-team.
-
-`flyfloh` is not in the GH team, and `albertchae` is not listed here.
+This also works for me, I'm running sway.

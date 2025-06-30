@@ -1,45 +1,17 @@
-From: "jthulhu" <adrien.lc.mathieu@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean4: 4.20.0 -> 4.21.0
-Date: Mon, 30 Jun 2025 13:18:50 +0000
-Message-ID: <421243.patch.b7188305480b@nixpkgs.nixlore.dev>
-In-Reply-To: <421243@nixpkgs.nixlore.dev>
-References: <421243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add Soveu
+Date: Mon, 30 Jun 2025 13:19:10 +0000
+Message-ID: <421190.c3019128836@nixpkgs.nixlore.dev>
+In-Reply-To: <421190@nixpkgs.nixlore.dev>
+References: <421190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421243/commits/b7188305480b3d6c5b48466d33d8f2b688525ebf
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421190#issuecomment-3019128836
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-- https://github.com/leanprover/lean4/releases/tag/v4.21.0-rc1
-- https://github.com/leanprover/lean4/releases/tag/v4.21.0-rc2
-- https://github.com/leanprover/lean4/releases/tag/v4.21.0-rc3
-- https://github.com/leanprover/lean4/releases/tag/v4.21.0
----
- pkgs/by-name/le/lean4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We generally don't want to merge maintainers entries without them being a maintainer of a package immediately. So this should go in with a PR where you actually become maintainer. Consider the flip-side: When we remove a maintainer from a package, and this maintainer doesn't maintain any packages anymore... we'd remove that maintainer entry, *too*. So in this case.. your maintainer entry would have to be removed immediately again ;)
 
-diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
-index d47474effe06..931573dad309 100644
---- a/pkgs/by-name/le/lean4/package.nix
-+++ b/pkgs/by-name/le/lean4/package.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lean4";
--  version = "4.20.0";
-+  version = "4.21.0";
- 
-   # Using a vendored version rather than nixpkgs' version to match the exact version required by
-   # Lean.  Apparently, even a slight version change can impact greatly the final performance.
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "leanprover";
-     repo = "lean4";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1V3Uk96wdNJ3IP+hvXb5Hep8w8QK8GjqaeTVG+KUqXU=";
-+    hash = "sha256-IZSx7KmkLMEob8BmK/Bi4sS5nh78NHPQPJYgedv2+6Y=";
-   };
- 
-   postPatch =
+Note that you don't need to be listed in the maintainers file to do valuable contributions to Nixpkgs, far from it! So once you become want to become a maintainer somewhere, just pick this commit up - and in the meantime keep contributing! Thank you :)

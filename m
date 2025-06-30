@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_21.0.0-unstable-2025-06-22_?= =?utf-8?q?->_21.0.0-unstable-2025-=E2=80=A6?=
-Date: Mon, 30 Jun 2025 07:02:53 +0000
-Message-ID: <421173.merged.1751266973@nixpkgs.nixlore.dev>
-In-Reply-To: <421173@nixpkgs.nixlore.dev>
-References: <421173@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_21.0.0?= =?utf-8?q?-unstable-2025-06-22_->_21.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 30 Jun 2025 07:03:50 +0000
+Message-ID: <421174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421173
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421174
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d74a76be1d3332ecc506a4808f70d1047fc34476.
+Bot-based backport to `release-25.05`, triggered by a label in #421173.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421174
+base-commit: e410afb41ba16a2ceeaeff85c536d35f10bbbdcf

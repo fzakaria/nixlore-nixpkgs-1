@@ -1,27 +1,34 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.geotorch: init at 0.3.0
-Date: Mon, 30 Jun 2025 20:20:02 +0000
-Message-ID: <421275.rc2175824903@nixpkgs.nixlore.dev>
-In-Reply-To: <421275.rc2175824510@nixpkgs.nixlore.dev>
-References: <421275@nixpkgs.nixlore.dev> <421275.rc2175824510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] theia-ide: init at 1.63.200
+Date: Mon, 30 Jun 2025 20:20:09 +0000
+Message-ID: <421273.rc2175825025@nixpkgs.nixlore.dev>
+In-Reply-To: <421273.rc2175693603@nixpkgs.nixlore.dev>
+References: <421273@nixpkgs.nixlore.dev> <421273.rc2175693603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421275#discussion_r2175824903
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421273#discussion_r2175825025
+X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/geotorch/default.nix b/pkgs/development/python-modules/geotorch/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/by-name/th/theia/package.nix b/pkgs/by-name/th/theia/package.nix
+> @@ -0,0 +1,305 @@
 > [...]
-> +  build-system = [ setuptools ];
-> +
-> +  pythonImportsCheck = [ "geotorch" ];
-> +
-> +  dependencies = [
-> +    torch
-> +  ];
-> +
+> +    xorg.libXcomposite
+> +    xorg.libXdamage
+> +    xorg.libXext
+> +    xorg.libXfixes
+> +    xorg.libXrandr
+> +    libgbm
+> +    expat
+> +    xorg.libxcb  # DONE ABOVE
 
-nit (order)
+tried this, and it seems to work well :smiley::+1: 
+
+also, it seems to have made the build command (both of `nix-build -A theia` and `nix build`) extremely fast, like it's using cache from previous runs or something.  earlier, it used to _always_ build.  
+
+is it causal or just coincidence?  what can be the reason for this?
+
+----
+P.S: just for my own curiousity, no, `libxslt`, `libxkbcommon` do _not_ belong to `xorg`

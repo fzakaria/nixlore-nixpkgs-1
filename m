@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/installer: ship the minimal ISO with networkmanager
-Date: Mon, 30 Jun 2025 01:23:23 +0000
-Message-ID: <421082.rc2174053385@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 01:24:02 +0000
+Message-ID: <421082.rc2174053795@nixpkgs.nixlore.dev>
 In-Reply-To: <421082.rc2173896982@nixpkgs.nixlore.dev>
 References: <421082@nixpkgs.nixlore.dev> <421082.rc2173896982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421082#discussion_r2174053385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421082#discussion_r2174053795
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  networking.wireless.enable = lib.mkImageMediaOverride false;
 
-`nixos/modules/profiles/installation-device.nix` sets it. Let’s fix that (and the advice in `services.getty.helpLine`) and remove the overrides from the other installer modules.
+In particular this whole config should probably just move there.

@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "licebmi" <licebmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat-with-bedrock: 0.84.0 -> 0.85.0
+Subject: Re: Build failure: texliveFull
 Date: Mon, 30 Jun 2025 21:39:14 +0000
-Message-ID: <420661.closed.1751319554@nixpkgs.nixlore.dev>
-In-Reply-To: <420661@nixpkgs.nixlore.dev>
-References: <420661@nixpkgs.nixlore.dev>
+Message-ID: <421014.c3020884452@nixpkgs.nixlore.dev>
+In-Reply-To: <421014@nixpkgs.nixlore.dev>
+References: <421014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420661
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421014#issuecomment-3020884452
+X-GitHub-Login: licebmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I can confirm your branch builds ok on aarch-darwin. Thanks.

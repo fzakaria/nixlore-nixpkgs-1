@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.craft-application: 5.3.0 -> 5.2.1
-Date: Mon, 30 Jun 2025 00:21:08 +0000
-Message-ID: <421145.patch.c6629c643972@nixpkgs.nixlore.dev>
-In-Reply-To: <421145@nixpkgs.nixlore.dev>
-References: <421145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Lix CVE-2025-46415 (critical) bugfixes
+Date: Mon, 30 Jun 2025 00:21:50 +0000
+Message-ID: <421138.c3017329053@nixpkgs.nixlore.dev>
+In-Reply-To: <421138@nixpkgs.nixlore.dev>
+References: <421138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421145/commits/c6629c64397287b9284b276137aec4a09654e4f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421138#issuecomment-3017329053
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/craft-application/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/craft-application/default.nix b/pkgs/development/python-modules/craft-application/default.nix
-index ec71f3dd4b4c..6656b69b66be 100644
---- a/pkgs/development/python-modules/craft-application/default.nix
-+++ b/pkgs/development/python-modules/craft-application/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "craft-application";
--  version = "5.3.0";
-+  version = "5.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = "craft-application";
-     tag = version;
--    hash = "sha256-6iD35ql3/vUzILh5VMWiFwBKPoGPfCUgEKD4g7s55Y0=";
-+    hash = "sha256-oBs7SGjhzqYXTlLR2NM2ca+ChAOQBCIa/DMhDpBuGBI=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421138`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- lixStatic
+- lixStatic.dev
+
+  :white_check_mark: 33 packages built:
+
+- lix (lixPackageSets.lix_2_91.lix)
+- lix.debug (lixPackageSets.lix_2_91.lix.debug)
+- lix.dev (lixPackageSets.lix_2_91.lix.dev)
+- lix.devdoc (lixPackageSets.lix_2_91.lix.devdoc)
+- lix.doc (lixPackageSets.lix_2_91.lix.doc)
+- lix.man (lixPackageSets.lix_2_91.lix.man)
+- lixPackageSets.latest.colmena
+- lixPackageSets.latest.lix
+- lixPackageSets.latest.lix.debug
+- lixPackageSets.latest.lix.dev
+- lixPackageSets.latest.lix.devdoc
+- lixPackageSets.latest.lix.doc
+- lixPackageSets.latest.lix.man
+- lixPackageSets.latest.nix-direnv
+- lixPackageSets.latest.nix-eval-jobs
+- lixPackageSets.latest.nix-fast-build
+- lixPackageSets.latest.nix-fast-build.dist
+- lixPackageSets.lix_2_91.colmena
+- lixPackageSets.lix_2_91.nix-direnv
+- lixPackageSets.lix_2_91.nix-eval-jobs
+- lixPackageSets.lix_2_91.nix-fast-build
+- lixPackageSets.lix_2_91.nix-fast-build.dist
+- lixPackageSets.lix_2_92.colmena
+- lixPackageSets.lix_2_92.lix
+- lixPackageSets.lix_2_92.lix.debug
+- lixPackageSets.lix_2_92.lix.dev
+- lixPackageSets.lix_2_92.lix.devdoc
+- lixPackageSets.lix_2_92.lix.doc
+- lixPackageSets.lix_2_92.lix.man
+- lixPackageSets.lix_2_92.nix-direnv
+- lixPackageSets.lix_2_92.nix-eval-jobs
+- lixPackageSets.lix_2_92.nix-fast-build
+- lixPackageSets.lix_2_92.nix-fast-build.dist

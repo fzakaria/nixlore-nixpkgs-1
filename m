@@ -1,49 +1,15 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] star: add aarch64 and darwin support
-Date: Mon, 30 Jun 2025 05:59:52 +0000
-Message-ID: <421164.c3017902539@nixpkgs.nixlore.dev>
-In-Reply-To: <421164@nixpkgs.nixlore.dev>
-References: <421164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcx: 2025.05.09 -> 2025.06.30
+Date: Mon, 30 Jun 2025 06:07:24 +0000
+Message-ID: <421146.c3017915998@nixpkgs.nixlore.dev>
+In-Reply-To: <421146@nixpkgs.nixlore.dev>
+References: <421146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421164#issuecomment-3017902539
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421146#issuecomment-3017915998
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 421164`
-
-Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/15964982808
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- star
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- star
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- star
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- star
+:+1: This is working perfectly for me, thank you Sapphire

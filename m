@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.blosc2: 3.4.0 -> 3.5.0
-Date: Mon, 30 Jun 2025 22:10:19 +0000
-Message-ID: <420907.merged.1751321419@nixpkgs.nixlore.dev>
-In-Reply-To: <420907@nixpkgs.nixlore.dev>
-References: <420907@nixpkgs.nixlore.dev>
+Subject: Re: Workrave: Installed GNOME extension does not work with current GNOME shell
+Date: Mon, 30 Jun 2025 22:54:48 +0000
+Message-ID: <420671.c3021086415@nixpkgs.nixlore.dev>
+In-Reply-To: <420671@nixpkgs.nixlore.dev>
+References: <420671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420907
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420671#issuecomment-3021086415
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f21b0d9a5d69d6cc998dd71391a68852ba823d8a.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/trying-to-get-the-workrave-gnome-extension-working-without-changing-global-environment-variables/66271/1

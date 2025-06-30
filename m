@@ -1,26 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-fast-build: added bashInteractive as runtime dependency
-Date: Mon, 30 Jun 2025 19:17:51 +0000
-Message-ID: <420988.rc2175738352@nixpkgs.nixlore.dev>
-In-Reply-To: <420988.patch.88dd9182a347@nixpkgs.nixlore.dev>
-References: <420988@nixpkgs.nixlore.dev> <420988.patch.88dd9182a347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ase: fix build
+Date: Mon, 30 Jun 2025 19:17:52 +0000
+Message-ID: <420916.r2972368847@nixpkgs.nixlore.dev>
+In-Reply-To: <420916@nixpkgs.nixlore.dev>
+References: <420916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420988#discussion_r2175738352
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420916#pullrequestreview-2972368847
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-fast-build/package.nix b/pkgs/by-name/ni/nix-fast-build/package.nix
-> @@ -22,6 +23,8 @@ python3Packages.buildPythonApplication rec {
->  
->    build-system = [ python3Packages.setuptools ];
->  
-> +  propagatedBuildInputs = [ bashInteractive ];
-> +
->    makeWrapperArgs = [
->      "--prefix PATH : ${
->        lib.makeBinPath (
+Changes requested.
 
-I would rather add this to the PATH below than to propagatedBuildInputs.
+From my perspective looks reasonable and good. I've just added two minor comments and of course cleaning up commit history should be done as you've already said yourself :)

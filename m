@@ -1,50 +1,61 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.conda-souschef: init at 2.2.3
-Date: Mon, 30 Jun 2025 17:48:10 +0000
-Message-ID: <421301.patch.e3487fa19e92@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] grayskull: init at 2.9.1
+Date: Mon, 30 Jun 2025 17:48:11 +0000
+Message-ID: <421301.patch.6a1a115f2119@nixpkgs.nixlore.dev>
 In-Reply-To: <421301@nixpkgs.nixlore.dev>
 References: <421301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421301/commits/e3487fa19e92b6a20e48c5001277cf00f3005276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421301/commits/6a1a115f2119f19e3fb46e607429146beabc40f5
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/conda-souschef/default.nix | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/conda-souschef/default.nix
+ pkgs/by-name/gr/grayskull/package.nix | 64 +++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/gr/grayskull/package.nix
 
-diff --git a/pkgs/development/python-modules/conda-souschef/default.nix b/pkgs/development/python-modules/conda-souschef/default.nix
+diff --git a/pkgs/by-name/gr/grayskull/package.nix b/pkgs/by-name/gr/grayskull/package.nix
 new file mode 100644
-index 000000000000..b40d05cef330
+index 000000000000..092f0fcdae71
 --- /dev/null
-+++ b/pkgs/development/python-modules/conda-souschef/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/gr/grayskull/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  buildPythonApplication ? python3Packages.buildPythonApplication,
 +  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-+  ruamel-yaml,
-+  ruamel-yaml-jinja2,
++  setuptools ? python3Packages.setuptools,
++  setuptools-scm ? python3Packages.setuptools-scm,
++  beautifulsoup4 ? python3Packages.beautifulsoup4,
++  colorama ? python3Packages.colorama,
++  conda-souschef ? python3Packages.conda-souschef,
++  pip ? python3Packages.pip,
++  pkginfo ? python3Packages.pkginfo,
++  progressbar2 ? python3Packages.progressbar2,
++  rapidfuzz ? python3Packages.rapidfuzz,
++  requests ? python3Packages.requests,
++  ruamel-yaml ? python3Packages.ruamel-yaml,
++  ruamel-yaml-jinja2 ? python3Packages.ruamel-yaml-jinja2,
++  stdlib-list ? python3Packages.stdlib-list,
++  tomli-w ? python3Packages.tomli-w,
 +  nix-update-script,
++
++  python3Packages,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "conda-souschef";
-+  version = "2.2.3";
++buildPythonApplication rec {
++  pname = "grayskull";
++  version = "2.9.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "marcelotrevisani";
-+    repo = "souschef";
++    owner = "conda";
++    repo = "grayskull";
 +    tag = "v${version}";
-+    hash = "sha256-CxlXwZH1BQq4rZ+jVExd2IZqtyexC9f8Xj4glSY8dkI=";
++    hash = "sha256-94lt8WgOtossAxAbx+hRxR+o8D12LmetCi6RbH18R64=";
 +  };
 +
 +  build-system = [
@@ -52,31 +63,27 @@ index 000000000000..b40d05cef330
 +    setuptools-scm
 +  ];
 +  dependencies = [
++    beautifulsoup4
++    colorama
++    conda-souschef
++    pip
++    pkginfo
++    progressbar2
++    rapidfuzz
++    requests
 +    ruamel-yaml
 +    ruamel-yaml-jinja2
++    stdlib-list
++    tomli-w
 +  ];
 +
-+  pythonImportsCheck = [ "souschef" ];
-+
-+  passthru.updateScript = nix-update-script { };
++  passthru.update-script = nix-update-script { };
 +
 +  meta = {
-+    description = "Library to easily manipulate conda recipes";
-+    homepage = "https://github.com/marcelotrevisani/souschef";
++    description = "Recipe generator for Conda";
++    homepage = "https://conda.github.io/grayskull/";
++    mainProgram = "grayskull";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ pandapip1 ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bcea3d6c4249..e8b882e15e13 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2841,6 +2841,8 @@ self: super: with self; {
- 
-   conda-package-streaming = callPackage ../development/python-modules/conda-package-streaming { };
- 
-+  conda-souschef = callPackage ../development/python-modules/conda-souschef { };
-+
-   condense-json = callPackage ../development/python-modules/condense-json { };
- 
-   conduit = callPackage ../development/python-modules/conduit { };

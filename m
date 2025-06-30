@@ -1,48 +1,143 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python3Packages.ruamel-yaml: some improvements
-Date: Mon, 30 Jun 2025 18:35:14 +0000
-Message-ID: <421313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python3Packages.ruamel-yaml: fix Nix-specific bug and dependency error
+Date: Mon, 30 Jun 2025 18:35:15 +0000
+Message-ID: <421313.patch.bd279282663d@nixpkgs.nixlore.dev>
+In-Reply-To: <421313@nixpkgs.nixlore.dev>
+References: <421313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421313/commits/bd279282663da0c09f802b1e5ec49a531a01c8bc
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split off from https://github.com/NixOS/nixpkgs/pull/421301 after it became clear that ruamel-yaml, while not requiring world to be rebuilt, causes a significant (>5000) amount of rebuilds. The main fix, https://github.com/NixOS/nixpkgs/pull/421301/commits/58bf870cbfef09c6fde1714bb1a4234af9680c0c, is present in both.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../ruamel-yaml/automagic-detect.patch        | 89 +++++++++++++++++++
+ .../python-modules/ruamel-yaml/default.nix    | 13 ++-
+ 2 files changed, 99 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ruamel-yaml/automagic-detect.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421313
-base-commit: 616025c1804b79ce2c88caf3301c27088e2d7e06
+diff --git a/pkgs/development/python-modules/ruamel-yaml/automagic-detect.patch b/pkgs/development/python-modules/ruamel-yaml/automagic-detect.patch
+new file mode 100644
+index 000000000000..a9cbe167783f
+--- /dev/null
++++ b/pkgs/development/python-modules/ruamel-yaml/automagic-detect.patch
+@@ -0,0 +1,89 @@
++From c870efed8a11b744429ae26b3c9f2dd3976e4906 Mon Sep 17 00:00:00 2001
++From: Gavin John <gavinnjohn@gmail.com>
++Date: Mon, 30 Jun 2025 13:36:05 -0400
++Subject: [PATCH] Automagic plugin detection with sys.path
++
++---
++ main.py | 48 +++++++++++++++++++++++++++++-------------------
++ 1 file changed, 29 insertions(+), 19 deletions(-)
++
++diff --git a/main.py b/main.py
++index 06f1a17..38e8e59 100644
++--- a/main.py
+++++ b/main.py
++@@ -5,6 +5,7 @@
++ import os
++ import warnings
++ import glob
+++import importlib.util
++ from importlib import import_module
++ 
++ 
++@@ -38,7 +39,7 @@
++ if False:  # MYPY
++     from typing import List, Set, Dict, Tuple, Union, Any, Callable, Optional, Text, Type  # NOQA
++     from ruamel.yaml.compat import StreamType, StreamTextType, VersionType  # NOQA
++-    from types import TracebackType
+++    from types import TracebackType, ModuleType
++     from pathlib import Path
++ 
++ try:
++@@ -81,10 +82,11 @@ def __init__(
++         self._output = output
++         self._context_manager: Any = None
++ 
++-        self.plug_ins: List[Any] = []
++-        for pu in ([] if plug_ins is None else plug_ins) + self.official_plug_ins():
++-            file_name = pu.replace(os.sep, '.')
++-            self.plug_ins.append(import_module(file_name))
+++        self.plug_ins: List[Any] = self.find_plug_ins()
+++        if plug_ins is not None:
+++            for pu in plug_ins:
+++                file_name = pu.replace(os.sep, '.')
+++                self.plug_ins.append(import_module(file_name))
++         self.Resolver: Any = ruamel.yaml.resolver.VersionedResolver
++         self.allow_unicode = True
++         self.Reader: Any = None
++@@ -758,20 +760,28 @@ def seq(self, *args: Any) -> Any:
++             return list(*args)
++ 
++     # helpers
++-    def official_plug_ins(self) -> Any:
++-        """search for list of subdirs that are plug-ins, if __file__ is not available, e.g.
++-        single file installers that are not properly emulating a file-system (issue 324)
++-        no plug-ins will be found. If any are packaged, you know which file that are
++-        and you can explicitly provide it during instantiation:
++-            yaml = ruamel.yaml.YAML(plug_ins=['ruamel/yaml/jinja2/__plug_in__'])
++-        """
++-        try:
++-            bd = os.path.dirname(__file__)
++-        except NameError:
++-            return []
++-        gpbd = os.path.dirname(os.path.dirname(bd))
++-        res = [x.replace(gpbd, "")[1:-3] for x in glob.glob(bd + '/*/__plug_in__.py')]
++-        return res
+++    def find_plug_ins(self) -> list[ModuleType]:
+++        """search for list of subdirs that are plug-ins, using sys.path"""
+++        plugins: list[ModuleType] = []
+++        for base in sys.path:
+++            yaml_dir = os.path.join(base, "ruamel", "yaml")
+++            if not os.path.isdir(yaml_dir):
+++                continue
+++            for name in os.listdir(yaml_dir):
+++                plugin_path = os.path.join(yaml_dir, name, "__plug_in__.py")
+++                if not os.path.isfile(plugin_path):
+++                    continue
+++                spec = importlib.util.spec_from_file_location(
+++                    name = f"ruamel.yaml.{name}.__plug_in__",
+++                    location = plugin_path,
+++                    submodule_search_locations = [ os.path.dirname(plugin_path) ]
+++                )
+++                if spec and spec.loader:
+++                    mod = importlib.util.module_from_spec(spec)
+++                    spec.loader.exec_module(mod)
+++                    plugins.append(mod)
+++    
+++        return plugins
++ 
++     def register_class(self, cls: Any) -> Any:
++         """
+diff --git a/pkgs/development/python-modules/ruamel-yaml/default.nix b/pkgs/development/python-modules/ruamel-yaml/default.nix
+index 9d1aee84809d..eb799bc079a1 100644
+--- a/pkgs/development/python-modules/ruamel-yaml/default.nix
++++ b/pkgs/development/python-modules/ruamel-yaml/default.nix
+@@ -19,13 +19,20 @@ buildPythonPackage rec {
+     hash = "sha256-IMhqsprCFT+ApCjhJUqK32htM4PfBEkFFMo7eaNi21g=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  patches = [
++    # TODO: Upstream
++    ./automagic-detect.patch
++  ];
++
++  build-system = [ setuptools ];
++  dependencies = [
++    setuptools # pkg_resources
++    ruamel-base
++  ] ++ lib.optionals (!isPyPy) [ ruamel-yaml-clib ];
+ 
+   # Tests use relative paths
+   doCheck = false;
+ 
+-  propagatedBuildInputs = [ ruamel-base ] ++ lib.optional (!isPyPy) ruamel-yaml-clib;
+-
+   pythonImportsCheck = [ "ruamel.yaml" ];
+ 
+   meta = with lib; {

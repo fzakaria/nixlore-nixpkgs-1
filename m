@@ -1,27 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
-Date: Mon, 30 Jun 2025 07:17:39 +0000
-Message-ID: <388514.rc2174391553@nixpkgs.nixlore.dev>
-In-Reply-To: <388514.rc2172116291@nixpkgs.nixlore.dev>
-References: <388514@nixpkgs.nixlore.dev> <388514.rc2172116291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.memories: package by hand to remove pre-compiled binaries; nextcloud31Packages.apps.recognize: more cleanup
+Date: Mon, 30 Jun 2025 16:05:18 +0000
+Message-ID: <388067.rc2175434268@nixpkgs.nixlore.dev>
+In-Reply-To: <388067.rc2028187301@nixpkgs.nixlore.dev>
+References: <388067@nixpkgs.nixlore.dev> <388067.rc2028187301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#discussion_r2174391553
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#discussion_r2175434268
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/fw-fanctrl.nix b/nixos/modules/hardware/fw-fanctrl.nix
-> @@ -0,0 +1,132 @@
+> diff --git a/pkgs/servers/nextcloud/packages/apps/memories-paths.diff b/pkgs/servers/nextcloud/packages/apps/memories-paths.diff
+> @@ -0,0 +1,31 @@
 > [...]
-> +    };
-> +
-> +    config = lib.mkOption {
-> +      default = { };
-> +      description = ''
-> +        Additional config entries for the fw-fanctrl service (documentation: https://github.com/TamtamHero/fw-fanctrl/blob/main/doc/configuration.md)
-> +      '';
-> +      type = lib.types.submodule {
+> +@@ -154,6 +161,12 @@ public static function get(string $key, mixed $default = null): mixed
+> +      */
+> +     public static function set(string $key, mixed $value): void
+> +     {
+> ++        // Ignore those paths and always use the nix paths.
+> ++        // We cannot return a proper error message except a 500 here without changing the code to much.
+> ++        if (in_array($key, array("memories.exiftool", "memories.vod.ffmpeg", "memories.vod.ffprobe", "memories.vod.path"))) {
+> ++            return;
 
-The only documentation I know of is this section in the NixOS manual: https://nixos.org/manual/nixos/unstable/#sec-freeform-modules
+Was that pop up always there? I am not sure anymore but it is better to fail loud than quiet.

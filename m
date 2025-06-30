@@ -1,27 +1,29 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nexusmods-app: fix desktop entry
-Date: Mon, 30 Jun 2025 15:09:31 +0000
-Message-ID: <421259.rc2175313703@nixpkgs.nixlore.dev>
-In-Reply-To: <421259.patch.8d70e8957ef0@nixpkgs.nixlore.dev>
-References: <421259@nixpkgs.nixlore.dev> <421259.patch.8d70e8957ef0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] test-driver: Parallelize OCR
+Date: Mon, 30 Jun 2025 15:10:18 +0000
+Message-ID: <421233.rc2175315294@nixpkgs.nixlore.dev>
+In-Reply-To: <421233.rc2175275140@nixpkgs.nixlore.dev>
+References: <421233@nixpkgs.nixlore.dev> <421233.rc2175275140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421259#discussion_r2175313703
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421233#discussion_r2175315294
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-> @@ -75,11 +73,16 @@ buildDotnetModule (finalAttrs: {
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/ocr.py b/nixos/lib/test-driver/src/test_driver/machine/ocr.py
+> @@ -0,0 +1,110 @@
 > [...]
-> +    }
+> +import shutil
+> +import subprocess
 > +
->      # Desktop entry
->      # As per #308324, use mainProgram from PATH, instead of $out/bin/NexusMods.App
->      install -D -m 444 -t $out/share/applications src/NexusMods.App/com.nexusmods.app.desktop
->      substituteInPlace $out/share/applications/com.nexusmods.app.desktop \
-> -      --replace-fail '${"$"}{INSTALL_EXEC}' "${finalAttrs.meta.mainProgram}"
-> +      --replace-fail "$(template INSTALL_EXEC)" "${finalAttrs.meta.mainProgram}" \
+> +from test_driver.errors import MachineError
+> +
+> +
+> +def perform_ocr_on_screenshot(screenshot_path: str) -> str:
+> +    return perform_ocr_variants_on_screenshot(screenshot_path, False)[0]
 
-Doesn't `substituteInPlace` support escaping of dollar signs by doing something like `\\''${INSTALL_EXEC}`? I feel like that would be simpler than the current solution. If not, could we set `INSTALL_EXEC` and use `envsubst`?
+i didn't like how the caller on the Machine side has to know that in the single-variant mode (second parameter being `False`) has to know that there is a list with only one item. this way these semantics are placed on the layer of software that implements this.
+
+however, of course we can remove it, i am not super attached to this.

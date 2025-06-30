@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: network.target depends on netdev service directly
-Date: Mon, 30 Jun 2025 05:56:01 +0000
-Message-ID: <421010.rc2174280124@nixpkgs.nixlore.dev>
-In-Reply-To: <421010.patch.076f59fd5455@nixpkgs.nixlore.dev>
-References: <421010@nixpkgs.nixlore.dev> <421010.patch.076f59fd5455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acsccid: 1.1.8 -> 1.1.11
+Date: Mon, 30 Jun 2025 06:11:08 +0000
+Message-ID: <420911.c3017922815@nixpkgs.nixlore.dev>
+In-Reply-To: <420911@nixpkgs.nixlore.dev>
+References: <420911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421010#discussion_r2174280124
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420911#issuecomment-3017922815
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-> @@ -300,6 +300,7 @@ let
->              bindsTo = optional (!config.boot.isContainer) "dev-net-tun.device";
->              after = optional (!config.boot.isContainer) "dev-net-tun.device" ++ [ "network-pre.target" ];
->              wantedBy = [
-> +              "network.target"
->                "network-setup.service"
+## `nixpkgs-review` result
 
-Is network-setup not part of network.target? If it is: would it be risky to replace it?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420911`
+Commit: `9208e282fb8f3e912fccdacddd0b0050f2bd9436`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- acsccid

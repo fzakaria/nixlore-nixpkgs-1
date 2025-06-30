@@ -1,24 +1,20 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.{plotly,chart-studio}: fixes
-Date: Mon, 30 Jun 2025 18:33:48 +0000
-Message-ID: <421308.rc2175662470@nixpkgs.nixlore.dev>
-In-Reply-To: <421308.patch.7d913af5abb6@nixpkgs.nixlore.dev>
-References: <421308@nixpkgs.nixlore.dev> <421308.patch.7d913af5abb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] sonarr: 4.0.14.2939 -> 4.0.15.2941
+Date: Mon, 30 Jun 2025 18:35:04 +0000
+Message-ID: <421312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421308#discussion_r2175662470
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-> @@ -34,18 +34,21 @@
->    statsmodels,
->    which,
->    xarray,
-> +
-> +  # update script
-> +  gitUpdater,
+Bot-based backport to `release-25.05`, triggered by a label in #419064.
 
-Nit: I strongly prefer `nix-update-script`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421312
+base-commit: 8735bd145cf815ca9e864855a0ddd0c44ecc098b

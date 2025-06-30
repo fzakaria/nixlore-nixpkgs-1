@@ -1,17 +1,26 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocqPackages.parseque init at 0.3.0
-Date: Mon, 30 Jun 2025 06:34:26 +0000
-Message-ID: <420742.c3017967435@nixpkgs.nixlore.dev>
-In-Reply-To: <420742@nixpkgs.nixlore.dev>
-References: <420742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: cleanup and enable other Unix platforms
+Date: Mon, 30 Jun 2025 06:37:32 +0000
+Message-ID: <420855.rc2174330676@nixpkgs.nixlore.dev>
+In-Reply-To: <420855.rc2174182798@nixpkgs.nixlore.dev>
+References: <420855@nixpkgs.nixlore.dev> <420855.rc2174182798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420742#issuecomment-3017967435
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420855#discussion_r2174330676
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we'll have to maintain it until a significant part of packages are in rocqPackages. We are clearly not there yet.
+> diff --git a/pkgs/by-name/st/star/package.nix b/pkgs/by-name/st/star/package.nix
+> @@ -44,7 +40,10 @@ stdenv.mkDerivation rec {
+>      description = "Spliced Transcripts Alignment to a Reference";
+>      homepage = "https://github.com/alexdobin/STAR";
+>      license = licenses.gpl3Plus;
+> -    platforms = [ "x86_64-linux" ];
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "x86_64-darwin"
+> +    ];
 
-Note that your current solution is making two separate packages in rocqPackages and coqPackages. To avoid duplication and further maintenance, you may want the latter to just be a compatibility wrapper for the former when Coq >= 9.
+See https://github.com/arcadio/nixpkgs/pull/1 and https://github.com/NixOS/nixpkgs/pull/421164 instead of applying this change separately.

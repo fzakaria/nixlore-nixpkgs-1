@@ -1,22 +1,16 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{libcomps,libdnf,libmodulemd}: remove overrideAttrs
-Date: Mon, 30 Jun 2025 12:29:07 +0000
-Message-ID: <421212.rc2174959765@nixpkgs.nixlore.dev>
-In-Reply-To: <421212.rc2174904883@nixpkgs.nixlore.dev>
-References: <421212@nixpkgs.nixlore.dev> <421212.rc2174904883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: change JDK version to 21
+Date: Mon, 30 Jun 2025 12:30:09 +0000
+Message-ID: <421209.c3018971627@nixpkgs.nixlore.dev>
+In-Reply-To: <421209@nixpkgs.nixlore.dev>
+References: <421209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421212#discussion_r2174959765
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421209#issuecomment-3018971627
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libmodulemd/package.nix b/pkgs/by-name/li/libmodulemd/package.nix
-> @@ -15,20 +15,24 @@
->    docbook-xsl-nons,
->    docbook_xml_dtd_412,
->    glib,
-> +  withPython ? true,
-
-Eh, probably not worth, removed.
+Successfully created backport PR for `release-25.05`:
+- #421231

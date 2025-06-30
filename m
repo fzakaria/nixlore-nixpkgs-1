@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] uv: 0.7.16 -> 0.7.17
-Date: Mon, 30 Jun 2025 14:26:07 +0000
-Message-ID: <421234.merged.1751293567@nixpkgs.nixlore.dev>
-In-Reply-To: <421234@nixpkgs.nixlore.dev>
-References: <421234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.35.0 -> 1.35.1
+Date: Mon, 30 Jun 2025 14:26:23 +0000
+Message-ID: <421246.r2971452466@nixpkgs.nixlore.dev>
+In-Reply-To: <421246@nixpkgs.nixlore.dev>
+References: <421246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421234
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421246#pullrequestreview-2971452466
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 7de12fa58598281899b559007cee3227b4a0ad69.
+Approved.
+
+Build the package myself and tested if it worked. All seems fine.
+
+```
+./result/bin/scalingo --version
+Scalingo Client version 1.35.1
+```
+
+Reviewed-by: cimm <cimm@users.noreply.github.com>

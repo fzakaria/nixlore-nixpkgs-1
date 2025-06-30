@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.7.16 -> 0.7.17
-Date: Mon, 30 Jun 2025 01:56:12 +0000
-Message-ID: <421016.c3017497360@nixpkgs.nixlore.dev>
-In-Reply-To: <421016@nixpkgs.nixlore.dev>
-References: <421016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1n1: init at 1.4.21
+Date: Mon, 30 Jun 2025 02:18:29 +0000
+Message-ID: <420888.c3017535640@nixpkgs.nixlore.dev>
+In-Reply-To: <420888@nixpkgs.nixlore.dev>
+References: <420888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421016#issuecomment-3017497360
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888#issuecomment-3017535640
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes, I wish we could have maintainer self-merges for backport PRs.
+I decided to go with a minimum-required approach and greatly reduced the complexity of this derivation builder, using the Fedora RPM build as my model.

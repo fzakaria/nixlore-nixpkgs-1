@@ -1,60 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Lix CVE-2025-46415 (critical) bugfixes
-Date: Mon, 30 Jun 2025 01:09:17 +0000
-Message-ID: <421138.c3017405483@nixpkgs.nixlore.dev>
-In-Reply-To: <421138@nixpkgs.nixlore.dev>
-References: <421138@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Package_=E2=80=98dpkg-1.22.19=E2=80=99_is_marked_as_broken,?= =?utf-8?q?_refusing_to_evaluate.?=
+Date: Mon, 30 Jun 2025 01:13:17 +0000
+Message-ID: <421057.c3017413849@nixpkgs.nixlore.dev>
+In-Reply-To: <421057@nixpkgs.nixlore.dev>
+References: <421057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421138#issuecomment-3017405483
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421057#issuecomment-3017413849
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Looks like it was marked as broken in https://github.com/NixOS/nixpkgs/pull/370245 due to both a build failure as well as a reproducibility issue.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Running `NIXPKGS_ALLOW_BROKEN=1 nix build --print-out-paths --system "aarch64-darwin" .#dpkg --impure` produces a build and outpath `/nix/store/hdz7qimlv4j512v22vdbb9mqdjbi4wbm-dpkg-1.22.20`.
 
-Command: `nixpkgs-review pr 421138`
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- lixStatic
-- lixStatic.dev
-
-  :white_check_mark: 30 packages built:
-
-- lix (lixPackageSets.lix_2_91.lix)
-- lix.dev (lixPackageSets.lix_2_91.lix.dev)
-- lix.devdoc (lixPackageSets.lix_2_91.lix.devdoc)
-- lix.doc (lixPackageSets.lix_2_91.lix.doc)
-- lix.man (lixPackageSets.lix_2_91.lix.man)
-- lixPackageSets.latest.colmena
-- lixPackageSets.latest.lix
-- lixPackageSets.latest.lix.dev
-- lixPackageSets.latest.lix.devdoc
-- lixPackageSets.latest.lix.doc
-- lixPackageSets.latest.lix.man
-- lixPackageSets.latest.nix-direnv
-- lixPackageSets.latest.nix-eval-jobs
-- lixPackageSets.latest.nix-fast-build
-- lixPackageSets.latest.nix-fast-build.dist
-- lixPackageSets.lix_2_91.colmena
-- lixPackageSets.lix_2_91.nix-direnv
-- lixPackageSets.lix_2_91.nix-eval-jobs
-- lixPackageSets.lix_2_91.nix-fast-build
-- lixPackageSets.lix_2_91.nix-fast-build.dist
-- lixPackageSets.lix_2_92.colmena
-- lixPackageSets.lix_2_92.lix
-- lixPackageSets.lix_2_92.lix.dev
-- lixPackageSets.lix_2_92.lix.devdoc
-- lixPackageSets.lix_2_92.lix.doc
-- lixPackageSets.lix_2_92.lix.man
-- lixPackageSets.lix_2_92.nix-direnv
-- lixPackageSets.lix_2_92.nix-eval-jobs
-- lixPackageSets.lix_2_92.nix-fast-build
-- lixPackageSets.lix_2_92.nix-fast-build.dist
+It may be possible assuming the reproducibility issue isn't still present to disable the broken attribute for darwin

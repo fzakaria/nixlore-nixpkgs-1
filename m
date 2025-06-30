@@ -1,85 +1,90 @@
 From: "Sebastian Kowalak" <skowalak@phoenixcontact-sb.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] paisa: add nixos-tests
-Date: Mon, 30 Jun 2025 12:42:09 +0000
-Message-ID: <421235.patch.322ba968e168@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] paisa: implement feedback
+Date: Mon, 30 Jun 2025 12:42:10 +0000
+Message-ID: <421235.patch.a5531469e5d8@nixpkgs.nixlore.dev>
 In-Reply-To: <421235@nixpkgs.nixlore.dev>
 References: <421235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421235/commits/322ba968e168cd5aa2429672a7ceb200cbae4e8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421235/commits/a5531469e5d8da98017dd1b29b1b5f2dfe1ada98
 X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix         |  1 +
- nixos/tests/paisa.nix             | 23 +++++++++++++++++++++++
- pkgs/by-name/pa/paisa/package.nix |  5 +++++
- 3 files changed, 29 insertions(+)
- create mode 100644 nixos/tests/paisa.nix
+ nixos/tests/paisa.nix             |  4 ++--
+ pkgs/by-name/pa/paisa/package.nix | 20 +++++++++-----------
+ 2 files changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 95b0e1fab956..eda7bf60b7a6 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1049,6 +1049,7 @@ in
-   overlayfs = runTest ./overlayfs.nix;
-   pacemaker = runTest ./pacemaker.nix;
-   packagekit = runTest ./packagekit.nix;
-+  paisa = runTest ./paisa.nix;
-   pam-file-contents = runTest ./pam/pam-file-contents.nix;
-   pam-oath-login = runTest ./pam/pam-oath-login.nix;
-   pam-u2f = runTest ./pam/pam-u2f.nix;
 diff --git a/nixos/tests/paisa.nix b/nixos/tests/paisa.nix
-new file mode 100644
-index 000000000000..a1ffb02a1d5f
---- /dev/null
+index a1ffb02a1d5f..0a16990606e3 100644
+--- a/nixos/tests/paisa.nix
 +++ b/nixos/tests/paisa.nix
-@@ -0,0 +1,23 @@
-+{ ... }:
-+{
-+  name = "paisa";
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      systemd.services.paisa = {
-+        description = "Paisa";
-+        wantedBy = [ "multi-user.target" ];
-+        serviceConfig.ExecStart = "${pkgs.paisa}/bin/paisa serve";
-+      };
-+    };
-+  testScript = ''
-+    start_all()
-+
-+    machine.systemctl("start network-online.target")
-+    machine.wait_for_unit("network-online.target")
-+    machine.wait_for_unit("paisa.service")
-+    machine.wait_for_open_port(7500)
-+
-+    machine.succeed("curl --location --fail http://localhost:7500")
-+  '';
-+}
+@@ -2,12 +2,12 @@
+ {
+   name = "paisa";
+   nodes.machine =
+-    { pkgs, ... }:
++    { pkgs, lib, ... }:
+     {
+       systemd.services.paisa = {
+         description = "Paisa";
+         wantedBy = [ "multi-user.target" ];
+-        serviceConfig.ExecStart = "${pkgs.paisa}/bin/paisa serve";
++        serviceConfig.ExecStart = "${lib.getExe pkgs.paisa} serve";
+       };
+     };
+   testScript = ''
 diff --git a/pkgs/by-name/pa/paisa/package.nix b/pkgs/by-name/pa/paisa/package.nix
-index a05727c833e6..cfb7c438c935 100644
+index cfb7c438c935..2e92515d2873 100644
 --- a/pkgs/by-name/pa/paisa/package.nix
 +++ b/pkgs/by-name/pa/paisa/package.nix
-@@ -16,6 +16,7 @@
-   librsvg,
-   pango,
-   pixman,
-+  nixosTests,
- }:
+@@ -3,11 +3,10 @@
+   buildGoModule,
+   buildNpmPackage,
+   fetchFromGitHub,
+-  # nodejs_22,
+   nodejs_20,
+   versionCheckHook,
+   node-gyp,
+-  python311,
++  python3,
+   pkg-config,
+   cairo,
+   giflib,
+@@ -59,11 +58,7 @@ buildGoModule (finalAttrs: {
+     ];
  
- let
-@@ -83,6 +84,10 @@ buildGoModule (finalAttrs: {
+     nativeBuildInputs = [
+-      # building node-canvas with node-gyp will fail if using a newer python
+-      # version:
+-      # File "/build/source/node_modules/node-gyp/gyp/gyp_main.py", line 42, in
+-      # <module> npm error ModuleNotFoundError: No module named 'distutils'
+-      python311
++      (python3.withPackages (ps: with ps; [ distutils ]))
+       pkg-config
+       node-gyp
+     ];
+@@ -84,14 +79,17 @@ buildGoModule (finalAttrs: {
    ];
    versionCheckProgramArg = "version";
  
-+  passthru.tests = {
-+    inherit (nixosTests) paisa;
-+  };
-+
+-  passthru.tests = {
+-    inherit (nixosTests) paisa;
+-  };
+-
    preBuild = ''
      cp -r ${finalAttrs.frontend}/web/static ./web
    '';
+ 
++  passthru = {
++    inherit (finalAttrs) frontend;
++    tests = {
++      inherit (nixosTests) paisa;
++    };
++  };
++
+   meta = {
+     homepage = "https://paisa.fyi/";
+     changelog = "https://github.com/ananthakumaran/paisa/releases/tag/v${finalAttrs.version}";

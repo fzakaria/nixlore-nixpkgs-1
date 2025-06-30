@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-leaflet: 0.31.0 -> 0.32.0
-Date: Sat, 28 Jun 2025 20:57:03 +0000
-Message-ID: <408707.merged.1751144223@nixpkgs.nixlore.dev>
-In-Reply-To: <408707@nixpkgs.nixlore.dev>
-References: <408707@nixpkgs.nixlore.dev>
+Subject: Re: postgresql: missing `pg_config` executable in nixos-unstable and nixos-2505
+Date: Mon, 30 Jun 2025 02:14:21 +0000
+Message-ID: <408785.c3017524112@nixpkgs.nixlore.dev>
+In-Reply-To: <408785@nixpkgs.nixlore.dev>
+References: <408785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408707
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408785#issuecomment-3017524112
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be11e8bad474364157cab60e727cef73081d3f4c.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/i-cannot-for-the-life-of-me-find-the-package-that-has-pg-config/66244/2

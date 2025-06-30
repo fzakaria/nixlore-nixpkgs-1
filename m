@@ -1,26 +1,17 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star: cleanup and enable other Unix platforms
-Date: Mon, 30 Jun 2025 06:37:32 +0000
-Message-ID: <420855.rc2174330676@nixpkgs.nixlore.dev>
-In-Reply-To: <420855.rc2174182798@nixpkgs.nixlore.dev>
-References: <420855@nixpkgs.nixlore.dev> <420855.rc2174182798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] networkmanager: drop hard dependency on openconnect and cleanup plugin handling
+Date: Mon, 30 Jun 2025 06:40:28 +0000
+Message-ID: <421042.c3017979913@nixpkgs.nixlore.dev>
+In-Reply-To: <421042@nixpkgs.nixlore.dev>
+References: <421042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420855#discussion_r2174330676
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042#issuecomment-3017979913
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/star/package.nix b/pkgs/by-name/st/star/package.nix
-> @@ -44,7 +40,10 @@ stdenv.mkDerivation rec {
->      description = "Spliced Transcripts Alignment to a Reference";
->      homepage = "https://github.com/alexdobin/STAR";
->      license = licenses.gpl3Plus;
-> -    platforms = [ "x86_64-linux" ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "x86_64-darwin"
-> +    ];
+> We definitely need to communicate this properly 
 
-See https://github.com/arcadio/nixpkgs/pull/1 and https://github.com/NixOS/nixpkgs/pull/421164 instead of applying this change separately.
+Release notes and Discourse post, what else?

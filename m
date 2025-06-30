@@ -1,15 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
-Date: Mon, 30 Jun 2025 21:00:00 +0000
-Message-ID: <421201.c3020700609@nixpkgs.nixlore.dev>
-In-Reply-To: <421201@nixpkgs.nixlore.dev>
-References: <421201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: disable broken/flaky tests
+Date: Mon, 30 Jun 2025 21:04:33 +0000
+Message-ID: <421324.rc2175950992@nixpkgs.nixlore.dev>
+In-Reply-To: <421324.patch.99ed3aeed2c5@nixpkgs.nixlore.dev>
+References: <421324@nixpkgs.nixlore.dev> <421324.patch.99ed3aeed2c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#issuecomment-3020700609
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421324#discussion_r2175950992
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also think it's a problem when you outlaw/discourage something that's so heavily used across nixpkgs, including by what I'd call "exemplar" packages. What are we then saying to people who are trying to learn from other, well regarded, packages? "We wouldn't accept this today"? Well then we wouldn't be accepting some of our core packages like LLVM either. Does the alternative we're proposing to people *actually* lead to a better situation, if it's even a sufficient replacement? If not, we're just leaving people in limbo.
+> diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+> @@ -359,6 +365,12 @@ buildPythonPackage rec {
+>        "test_log_media_prefixed_with_multiple_slashes"
+>        "test_log_media_saves_to_run_directory"
+>        "test_log_media_with_path_traversal"
+> +
+> +      # HandleAbandonedError / SystemExit when run in sandbox
+> +      "test_makedirs_raises_oserror__uses_temp_dir"
+> +
+> +      #  AssertionError: Not all requests have been executed
+
+```suggestion
+      # AssertionError: Not all requests have been executed
+```
+nit

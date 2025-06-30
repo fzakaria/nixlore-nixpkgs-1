@@ -1,44 +1,48 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.libmodulemd: remove overrideAttrs
-Date: Mon, 30 Jun 2025 10:54:36 +0000
-Message-ID: <421212.patch.d48981a3a150@nixpkgs.nixlore.dev>
-In-Reply-To: <421212@nixpkgs.nixlore.dev>
-References: <421212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: change JDK version to 21
+Date: Mon, 30 Jun 2025 10:55:13 +0000
+Message-ID: <421209.c3018700851@nixpkgs.nixlore.dev>
+In-Reply-To: <421209@nixpkgs.nixlore.dev>
+References: <421209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421212/commits/d48981a3a15065334343dff671b93ca0edfda937
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421209#issuecomment-3018700851
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 15 +--------------
- 1 file changed, 1 insertion(+), 14 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 660bd8d0b21f..615ccd54745a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7985,20 +7985,7 @@ self: super: with self; {
- 
-   libmambapy = callPackage ../development/python-modules/libmambapy { };
- 
--  libmodulemd = lib.pipe pkgs.libmodulemd [
--    toPythonModule
--    (
--      p:
--      p.overrideAttrs (super: {
--        meta = super.meta // {
--          outputsToInstall = [ "py" ]; # The package always builds python3 bindings
--          broken = (super.meta.broken or false) || !isPy3k;
--        };
--      })
--    )
--    (p: p.override { python3 = python; })
--    (p: p.py)
--  ];
-+  libmodulemd = toPythonModule (pkgs.libmodulemd.override { python3 = python; }).py;
- 
-   libmr = callPackage ../development/python-modules/libmr { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421209`
+Commit: `d01fb762053157aa2f53ef3be5bad8bc0c7ff677`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dbeaver-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dbeaver-bin
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dbeaver-bin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dbeaver-bin

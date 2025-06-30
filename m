@@ -1,17 +1,27 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add prependConfig options
-Date: Mon, 30 Jun 2025 14:10:39 +0000
-Message-ID: <416411.r2971397133@nixpkgs.nixlore.dev>
-In-Reply-To: <416411@nixpkgs.nixlore.dev>
-References: <416411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: init
+Date: Mon, 30 Jun 2025 17:39:20 +0000
+Message-ID: <416148.rc2175584519@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.rc2172165673@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.rc2172165673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416411#pullrequestreview-2971397133
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2175584519
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+> @@ -0,0 +1,617 @@
+> [...]
+> +        };
+> +        log = {
+> +          level = "INFO";
+> +          format = "common";
+> +        };
+> +        certificatesResolvers = {
+> +          letsencrypt = {
+> +            acme =
 
-Reviewed-by: Zaczero <Zaczero@users.noreply.github.com>
+This turned out to be more difficult than expected, so it's best to leave it for a future refactor.

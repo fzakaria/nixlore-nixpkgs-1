@@ -1,136 +1,86 @@
 From: "Elian Doran" <contact@eliandoran.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/librenms-agent: init
-Date: Mon, 30 Jun 2025 12:13:48 +0000
-Message-ID: <421228.patch.d2ba22800f44@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/librenms-agent: add nixos test
+Date: Mon, 30 Jun 2025 12:13:49 +0000
+Message-ID: <421228.patch.9be9f909b193@nixpkgs.nixlore.dev>
 In-Reply-To: <421228@nixpkgs.nixlore.dev>
 References: <421228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421228/commits/d2ba22800f441f1db352324dcfdfc6e29e114a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421228/commits/9be9f909b193721175e9a7d12646a1e93816388c
 X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2511.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../services/monitoring/librenms-agent.nix    | 84 +++++++++++++++++++
- 3 files changed, 87 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/librenms-agent.nix
+ nixos/tests/all-tests.nix                  |  1 +
+ nixos/tests/librenms-agent.nix             | 27 ++++++++++++++++++++++
+ pkgs/by-name/li/librenms-agent/package.nix |  2 ++
+ 3 files changed, 30 insertions(+)
+ create mode 100644 nixos/tests/librenms-agent.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 87bb02820f9f..5547c62c06da 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -192,6 +192,8 @@
- 
- - [nixbit](https://github.com/pbek/nixbit), a GUI application for updating your NixOS system from a Nix Flakes Git repository. Available as [programs.nixbit](#opt-programs.nixbit.enable).
- 
-+- [librenms-agent](https://github.com/librenms/librenms-agent), the agent for the monitoring tool LibreNMS. Available as [services.librenms-agent](#opt-services.librenms-agent.enable).
-+
- ## Backward Incompatibilities {#sec-release-25.11-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index de5978a41e78..7c627ed74ef3 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1005,6 +1005,7 @@
-   ./services/monitoring/kapacitor.nix
-   ./services/monitoring/karma.nix
-   ./services/monitoring/kthxbye.nix
-+  ./services/monitoring/librenms-agent.nix
-   ./services/monitoring/librenms.nix
-   ./services/monitoring/loki.nix
-   ./services/monitoring/longview.nix
-diff --git a/nixos/modules/services/monitoring/librenms-agent.nix b/nixos/modules/services/monitoring/librenms-agent.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 77853f70dbc3..5ad86054a7bd 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -843,6 +843,7 @@ in
+   lemurs-xorg-script = runTest ./lemurs/lemurs-xorg-script.nix;
+   libinput = runTest ./libinput.nix;
+   librenms = runTest ./librenms.nix;
++  librenms-agent = runTest ./librenms-agent.nix;
+   libresprite = runTest ./libresprite.nix;
+   libreswan = runTest ./libreswan.nix;
+   libreswan-nat = runTest ./libreswan-nat.nix;
+diff --git a/nixos/tests/librenms-agent.nix b/nixos/tests/librenms-agent.nix
 new file mode 100644
-index 000000000000..1434a70ef8cc
+index 000000000000..05c24cf61398
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/librenms-agent.nix
-@@ -0,0 +1,84 @@
-+{
-+  pkgs,
-+  config,
-+  lib,
-+  ...
-+}:
-+
++++ b/nixos/tests/librenms-agent.nix
+@@ -0,0 +1,27 @@
++{ pkgs, ... }:
 +let
-+  cfg = config.services.librenms-agent;
++  host = "127.0.0.1";
++  port = 6557;
 +in
 +{
-+  options.services.librenms-agent = {
-+    enable = lib.mkEnableOption "LibreNMS agent";
++  name = "librenms-agent";
 +
-+    package = lib.mkPackageOption pkgs "librenms-agent" { };
++  nodes.librenms-agent = {
++    environment.systemPackages = with pkgs; [
++      inetutils
++    ];
 +
-+    extraPackages = lib.mkOption {
-+      type = lib.types.listOf lib.types.package;
-+      default = [ ];
-+      description = "Extra packages to add to the services' path.";
++    services.librenms-agent = {
++      enable = true;
++      port = port;
++      ipAddressAllow = [ host ];
++      openFirewall = true;
 +    };
-+
-+    port = lib.mkOption {
-+      type = lib.types.port;
-+      default = 6556;
-+      description = "Port where the LibreNMS Agent will listen.";
-+    };
-+
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Open port for LibreNMS Agent.
-+      '';
-+    };
-+
-+    ipAddressAllow = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-+      example = [ "192.168.1.0/24" ];
-+      # Setting a secure and reasonable default is not possible
-+      description = ''
-+        Allows access to the LibreNMS Agent only for the given addresses.
-+        An empty list will allow all.
-+      '';
-+    };
-+
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    systemd.sockets.librenms-agent = {
-+      description = "Check_MK LibreNMS Agent Socket";
-+      wantedBy = [ "sockets.target" ];
-+      socketConfig = {
-+        ListenStream = toString cfg.port;
-+        Accept = "yes";
-+      };
-+    };
-+
-+    systemd.services."librenms-agent@" = {
-+      description = "Check_MK LibreNMS Agent Service";
-+      after = [
-+        "network.target"
-+        "librenms-agent.socket"
-+      ];
-+      path = cfg.extraPackages;
-+      requires = [ "librenms-agent.socket" ];
-+      serviceConfig = lib.mkMerge [
-+        {
-+          ExecStart = lib.getExe cfg.package;
-+          StandardOutput = "socket";
-+        }
-+        (lib.mkIf (cfg.ipAddressAllow != [ ]) {
-+          IPAddressDeny = "any";
-+          IPAddressAllow = cfg.ipAddressAllow;
-+        })
-+      ];
-+    };
-+
-+    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
-+  };
-+
-+  meta.maintainers = [ lib.maintainers.Nebucatnetzer ];
-+
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("sockets.target")
++    machine.succeed("telnet ${host} ${toString port} | grep AgentOS");
++  '';
 +}
+diff --git a/pkgs/by-name/li/librenms-agent/package.nix b/pkgs/by-name/li/librenms-agent/package.nix
+index 284b0f9272cd..721fc7bb1d86 100644
+--- a/pkgs/by-name/li/librenms-agent/package.nix
++++ b/pkgs/by-name/li/librenms-agent/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  nixosTests,
+   testers,
+   librenms-agent,
+ }:
+@@ -27,6 +28,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   passthru.tests = {
++    nixos = nixosTests.librenms-agent;
+     version = testers.testVersion { package = librenms-agent; };
+   };
+ 

@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargoSetupHook, rustc: Force frame pointers for !isx86_32
-Date: Mon, 30 Jun 2025 07:42:46 +0000
-Message-ID: <420797.rc2174434808@nixpkgs.nixlore.dev>
-In-Reply-To: <420797.rc2173884697@nixpkgs.nixlore.dev>
-References: <420797@nixpkgs.nixlore.dev> <420797.rc2173884697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perses: 0.51.0 -> 0.51.1
+Date: Mon, 30 Jun 2025 07:44:08 +0000
+Message-ID: <420564.c3018132471@nixpkgs.nixlore.dev>
+In-Reply-To: <420564@nixpkgs.nixlore.dev>
+References: <420564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420797#discussion_r2174434808
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420564#issuecomment-3018132471
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -522,7 +522,7 @@ let
->              #
->              # https://github.com/rust-lang/cargo/pull/9169
->              # https://github.com/rust-lang/cargo/issues/8285#issuecomment-634202431
-> -            cargoEnvVarTarget = replaceString "-" "_" (toUpper final.rust.cargoShortTarget);
-> +            cargoEnvVarTarget = replaceString "-" "_" (toUpper final.rust.rustcTarget);
-
-It sure looks from the code I linked like that's how it works…
+@NixOS/nixpkgs-merge-bot merge

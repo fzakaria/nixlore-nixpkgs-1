@@ -1,35 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka-unwrapped: 1.12.200 -> 1.12.206
-Date: Mon, 30 Jun 2025 21:56:48 +0000
-Message-ID: <417432.c3020932497@nixpkgs.nixlore.dev>
-In-Reply-To: <417432@nixpkgs.nixlore.dev>
-References: <417432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maiko: 250201-55e20ea9 -> 250616-de1fafba
+Date: Mon, 30 Jun 2025 22:03:18 +0000
+Message-ID: <417462.merged.1751320998@nixpkgs.nixlore.dev>
+In-Reply-To: <417462@nixpkgs.nixlore.dev>
+References: <417462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417432#issuecomment-3020932497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417462
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 417432`
-Commit: `11205c6d76b18807062ab59b9dfd743fc0106d7c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- babashka
-- babashka-unwrapped
-- bbin
-- keylight-cli
-- neil
-- tests.writers.bin.babashka
-- tests.writers.simple.babashka
-- tests.writers.wrapping.babashka
-- tests.writers.wrapping.babashka-bin
+Merged into master as 1d62a79b0d8970ef2f2c833d4e2311ce12a84e37.

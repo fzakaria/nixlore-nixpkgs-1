@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-error-reporting: 1.11.1 -> 1.12.0
-Date: Mon, 30 Jun 2025 00:03:02 +0000
-Message-ID: <420150.merged.1751241782@nixpkgs.nixlore.dev>
-In-Reply-To: <420150@nixpkgs.nixlore.dev>
-References: <420150@nixpkgs.nixlore.dev>
+Subject: Re: kata-runtime: networking fails silently
+Date: Mon, 30 Jun 2025 01:06:19 +0000
+Message-ID: <420414.c3017402761@nixpkgs.nixlore.dev>
+In-Reply-To: <420414@nixpkgs.nixlore.dev>
+References: <420414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420150
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420414#issuecomment-3017402761
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ab56f9c96ae655daf0c181d1bd7423f4dcbd1e0.
+I'm not sure, I use `kata-runtime` with Kubernetes via K3S. I haven't tried Docker, this might be a Docker problem.

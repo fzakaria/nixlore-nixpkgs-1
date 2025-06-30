@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-mcp-server init at 0.1.0
-Date: Mon, 30 Jun 2025 22:47:55 +0000
-Message-ID: <420036.c3021070532@nixpkgs.nixlore.dev>
-In-Reply-To: <420036@nixpkgs.nixlore.dev>
-References: <420036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] input-leap: build on Darwin at 3.0.3
+Date: Mon, 30 Jun 2025 23:10:27 +0000
+Message-ID: <420038.c3021115198@nixpkgs.nixlore.dev>
+In-Reply-To: <420038@nixpkgs.nixlore.dev>
+References: <420038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420036#issuecomment-3021070532
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420038#issuecomment-3021115198
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> All right, tried it and it works the same.
+
+OK. Sorry to be so intensive test-wise, I just want to make sure we cover all goalposts.
+
+@Aleksanaa I'm happy for this PR to be merged now it's been rebased against the Input Leap v3.0.3 PR of mine.

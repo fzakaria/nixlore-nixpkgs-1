@@ -1,17 +1,17 @@
-From: "kkflt" <kkflt@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dam: init at 0-unstable-2025-04-20
-Date: Mon, 30 Jun 2025 21:09:20 +0000
-Message-ID: <421263.c3020746430@nixpkgs.nixlore.dev>
-In-Reply-To: <421263@nixpkgs.nixlore.dev>
-References: <421263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-blackbox-exporter: 0.26.0 -> 0.27.0
+Date: Mon, 30 Jun 2025 21:13:21 +0000
+Message-ID: <421323.r2972755530@nixpkgs.nixlore.dev>
+In-Reply-To: <421323@nixpkgs.nixlore.dev>
+References: <421323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421263#issuecomment-3020746430
-X-GitHub-Login: kkflt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421323#pullrequestreview-2972755530
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And the most important one: read the docs on how to properly order commits. The rest of the recipe looks great tho
+Approved.
 
-will do, thanks :+1:
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

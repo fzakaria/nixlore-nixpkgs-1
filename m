@@ -1,27 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duplicati: 2.1.0.2 -> 2.1.0.5
-Date: Mon, 30 Jun 2025 08:40:56 +0000
-Message-ID: <412906.rc2174542580@nixpkgs.nixlore.dev>
-In-Reply-To: <412906.patch.0fc73e51010d@nixpkgs.nixlore.dev>
-References: <412906@nixpkgs.nixlore.dev> <412906.patch.0fc73e51010d@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 08:58:33 +0000
+Message-ID: <412906.rc2174576939@nixpkgs.nixlore.dev>
+In-Reply-To: <412906.patch.c8ca634107be@nixpkgs.nixlore.dev>
+References: <412906@nixpkgs.nixlore.dev> <412906.patch.c8ca634107be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2174542580
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412906#discussion_r2174576939
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/duplicati.nix b/nixos/modules/services/backup/duplicati.nix
-> @@ -53,37 +53,81 @@ in
+> diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
+> @@ -2,44 +2,70 @@
 > [...]
-> +      };
->      };
->    };
-> 
-> -  config = lib.mkIf cfg.enable {
-> -    environment.systemPackages = [ cfg.package ];
-> +  config =
-> +    let
+> +  # TODO build duplicati from source https://github.com/duplicati/duplicati/blob/master/.github/workflows/build-packages.yml
+>    pname = "duplicati";
+> -  version = "2.1.0.2";
+> -  channel = "beta";
+> -  build_date = "2024-11-29";
+> +  version = "2.1.0.5";
+> +  channel = "stable";
+> +  buildDate = "2025-03-04";
 
-Can you move these into the `let`-block at the top of the module to reduce the module diff? Then this should be good to go, pinky promise
+This should be in the `let/in` statement or you need to use `finalAttrs.` to access them.

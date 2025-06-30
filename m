@@ -1,46 +1,55 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "Julien Dehos" <dehos@univ-littoral.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bayesian-optimization: 2.0.4 -> 3.0.0
-Date: Mon, 30 Jun 2025 10:31:18 +0000
-Message-ID: <421207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bayesian-optimization: 2.0.4 -> 3.0.0
+Date: Mon, 30 Jun 2025 10:31:19 +0000
+Message-ID: <421207.patch.df24b5c8a814@nixpkgs.nixlore.dev>
+In-Reply-To: <421207@nixpkgs.nixlore.dev>
+References: <421207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421207/commits/df24b5c8a8144c49775f3d47cf14991c44e0a961
 X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/bayesian-optimization/default.nix        | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421207
-base-commit: d2a7d4065042073387ad319f2c1511a22d04f617
+diff --git a/pkgs/development/python-modules/bayesian-optimization/default.nix b/pkgs/development/python-modules/bayesian-optimization/default.nix
+index 8683c1c8dd85..3be4d88b8cf8 100644
+--- a/pkgs/development/python-modules/bayesian-optimization/default.nix
++++ b/pkgs/development/python-modules/bayesian-optimization/default.nix
+@@ -12,6 +12,7 @@
+   numpy,
+   scipy,
+   colorama,
++  packaging,
+ 
+   # tests
+   jupyter,
+@@ -23,14 +24,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "bayesian-optimization";
+-  version = "2.0.4";
++  version = "3.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bayesian-optimization";
+     repo = "BayesianOptimization";
+     tag = "v${version}";
+-    hash = "sha256-F1+M5znfI7lHGJRRTgmQxrLTYZmLc90Q0TCvpRoSVTU=";
++    hash = "sha256-ruMxuMTXVpS5oaZk994xIjgUnhpybrvhvy69nvU5feE=";
+   };
+ 
+   build-system = [ poetry-core ];
+@@ -40,6 +41,7 @@ buildPythonPackage rec {
+     numpy
+     scipy
+     colorama
++    packaging
+   ];
+ 
+   nativeCheckInputs = [

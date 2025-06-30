@@ -1,17 +1,25 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: New online installer/launcher has been proposed
-Date: Mon, 30 Jun 2025 07:13:00 +0000
-Message-ID: <420834.c3018054611@nixpkgs.nixlore.dev>
-In-Reply-To: <420834@nixpkgs.nixlore.dev>
-References: <420834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargoSetupHook, rustc: Force frame pointers for !isx86_32
+Date: Mon, 30 Jun 2025 07:15:29 +0000
+Message-ID: <420797.rc2174388239@nixpkgs.nixlore.dev>
+In-Reply-To: <420797.rc2173884697@nixpkgs.nixlore.dev>
+References: <420797@nixpkgs.nixlore.dev> <420797.rc2173884697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420834#issuecomment-3018054611
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420797#discussion_r2174388239
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just want to ack that I'm aware, thanks for double checking!
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -522,7 +522,7 @@ let
+>              #
+>              # https://github.com/rust-lang/cargo/pull/9169
+>              # https://github.com/rust-lang/cargo/issues/8285#issuecomment-634202431
+> -            cargoEnvVarTarget = replaceString "-" "_" (toUpper final.rust.cargoShortTarget);
+> +            cargoEnvVarTarget = replaceString "-" "_" (toUpper final.rust.rustcTarget);
 
-Updating the nixpkgs build process for it takes some work, and I only got through some of it, so I'm not yet sure exactly how much work it'll be total. I'm hoping to have time to finish going through that soon
+Have you tested this beyond eval? I'm not sure it's right. Looking at Cargo's code it looks a lot like the name used for configuration (which can be set in the environment) is derived from the JSON path:
+
+https://github.com/rust-lang/cargo/blob/930b4f62cfcd1f0eabdb30a56d91bf6844b739bf/src/cargo/core/compiler/compile_kind.rs#L192-L209

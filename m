@@ -1,19 +1,30 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.model-checker: 0.9.21 -> 0.9.26
-Date: Mon, 30 Jun 2025 14:45:02 +0000
-Message-ID: <421171.r2971517096@nixpkgs.nixlore.dev>
-In-Reply-To: <421171@nixpkgs.nixlore.dev>
-References: <421171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autocorrect: 2.14.0 -> 2.14.1, add definfo as maintainer
+Date: Mon, 30 Jun 2025 14:46:40 +0000
+Message-ID: <421070.rc2175255896@nixpkgs.nixlore.dev>
+In-Reply-To: <421070.patch.0f53b0157532@nixpkgs.nixlore.dev>
+References: <421070@nixpkgs.nixlore.dev> <421070.patch.0f53b0157532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421171#pullrequestreview-2971517096
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421070#discussion_r2175255896
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/au/autocorrect/package.nix b/pkgs/by-name/au/autocorrect/package.nix
+> @@ -4,24 +4,19 @@
+> [...]
+> +  version = "2.14.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "huacnlee";
+>      repo = "autocorrect";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-Tqg0awxRtzqAVTTVrmN0RDTQvYJllejx8V94jTreZyI=";
+> +    rev = "5af1bc295d48b0fd04f7dbc35ea99d479f682e78";
 
-LGTM
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+A tag is available in the repo, so we should use it. :smile: 
+```suggestion
+    tag = "v${finalAttrs.version}";
+```

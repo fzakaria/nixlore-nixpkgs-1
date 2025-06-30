@@ -1,25 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gotify-server{,.ui}: modernize; remove Go reference
-Date: Mon, 30 Jun 2025 12:06:32 +0000
-Message-ID: <421071.rc2174919983@nixpkgs.nixlore.dev>
-In-Reply-To: <421071.patch.895138d1b713@nixpkgs.nixlore.dev>
-References: <421071@nixpkgs.nixlore.dev> <421071.patch.895138d1b713@nixpkgs.nixlore.dev>
+Subject: Re: flutter: clang++ is not able to compile a simple test program.
+Date: Mon, 30 Jun 2025 12:06:41 +0000
+Message-ID: <421223.c3018902769@nixpkgs.nixlore.dev>
+In-Reply-To: <421223@nixpkgs.nixlore.dev>
+References: <421223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421071#discussion_r2174919983
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421223#issuecomment-3018902769
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gotify-server/package.nix b/pkgs/by-name/go/gotify-server/package.nix
-> @@ -51,15 +52,18 @@ buildGoModule rec {
->    subPackages = [ "." ];
->  
->    ldflags = [
+Hello,
 
-```suggestion
-  # Based on LD_FLAGS in upstream's .github/workflows/build.yml:
-  # https://github.com/gotify/server/blob/v2.6.3/.github/workflows/build.yml#L33
-  ldflags = [
-```
+You are probably running into issues by installing compilers and other development tools system-wide.
+
+Such tools are not intended to be used in this way on Nix - they are meant to be put in a derivation (which is often one specifically made for `nix-shell`). By omitting this step, you are preventing important features like setup hooks from working correctly.
+
+Please try removing everything development-related from your global system. `flutter` is wrapped with access to all the dependencies it needs.
+
+`flutter` is intended to be used in a derivation as well, but at the time of writing, it may be also be installed system wide. That's more of a coincidence than an intended feature.

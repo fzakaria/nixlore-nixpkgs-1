@@ -1,15 +1,15 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mitra: 4.5.0 -> 4.5.1
-Date: Mon, 30 Jun 2025 15:53:49 +0000
-Message-ID: <420713.c3019743347@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 15:54:03 +0000
+Message-ID: <420713.merged.1751298843@nixpkgs.nixlore.dev>
 In-Reply-To: <420713@nixpkgs.nixlore.dev>
 References: <420713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420713#issuecomment-3019743347
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420713
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b7333fdfd6af3a0ef62cd2fda9bd88656f7c6133.

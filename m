@@ -1,72 +1,81 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.tsv: init at 1.2
-Date: Mon, 30 Jun 2025 18:04:43 +0000
-Message-ID: <421305.patch.ce00c9e1ae26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.rebiber: init at 1.3.0
+Date: Mon, 30 Jun 2025 18:04:44 +0000
+Message-ID: <421305.patch.726f5db11721@nixpkgs.nixlore.dev>
 In-Reply-To: <421305@nixpkgs.nixlore.dev>
 References: <421305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421305/commits/ce00c9e1ae262e1472c8d6888c9ea60ef308d9df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421305/commits/726f5db117214a5ed60d0a7b23cd170e91653489
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/adamnovak/tsv
+https://github.com/yuchenlin/rebiber
 ---
- .../python-modules/tsv/default.nix            | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/tsv/default.nix
+ .../python-modules/rebiber/default.nix        | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rebiber/default.nix
 
-diff --git a/pkgs/development/python-modules/tsv/default.nix b/pkgs/development/python-modules/tsv/default.nix
+diff --git a/pkgs/development/python-modules/rebiber/default.nix b/pkgs/development/python-modules/rebiber/default.nix
 new file mode 100644
-index 000000000000..de77aab6f7dc
+index 000000000000..6714e9fbc3cf
 --- /dev/null
-+++ b/pkgs/development/python-modules/tsv/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/rebiber/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  hatchling,
++  bibtexparser,
++  requests,
++  tqdm,
 +}:
 +
-+buildPythonPackage {
-+  pname = "tsv";
-+  version = "1.2";
++buildPythonPackage (finalAttrs: {
++  pname = "rebiber";
++  version = "1.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "adamnovak";
-+    repo = "tsv";
-+    rev = "379189e9da4c1b65d0587bb32f3b51e6a7c936c8"; # No Git Tags
-+    hash = "sha256-Axs597Ir7h4mB07Vfy3Xiqwag2rimqBAnodPrO1Lxa4=";
++    owner = "yuchenlin";
++    repo = "rebiber";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-feV6xVb9g2rDG7cPYvccVmJsJMGpevVTYDD82OCcR6Y=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    hatchling
 +  ];
 +
-+  pythonImportsCheck = [ "tsv" ];
++  dependencies = [
++    bibtexparser
++    requests
++    tqdm
++  ];
++
++  pythonImportsCheck = [ "rebiber" ];
 +
 +  meta = {
-+    description = "Tab-Separated Value IO Library";
-+    homepage = "https://github.com/adamnovak/tsv";
++    description = "Simple tool to update bib entries with their official information (e.g., DBLP or the ACL anthology)";
++    homepage = "https://github.com/yuchenlin/rebiber";
 +    license = with lib.licenses; [ mit ];
 +    maintainers = with lib.maintainers; [ Luflosi ];
 +  };
-+}
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d61c14f995ef..82df39eb5e79 100644
+index 82df39eb5e79..f5486f4cda23 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21263,6 +21263,8 @@ self: super: with self; {
+@@ -17886,6 +17886,8 @@ self: super: with self; {
  
-   tstr = callPackage ../development/python-modules/tstr { };
+   realtime = callPackage ../development/python-modules/realtime { };
  
-+  tsv = callPackage ../development/python-modules/tsv { };
++  rebiber = callPackage ../development/python-modules/rebiber { };
 +
-   tt-flash = callPackage ../development/python-modules/tt-flash { };
+   rebulk = callPackage ../development/python-modules/rebulk { };
  
-   tt-perf-report = callPackage ../development/python-modules/tt-perf-report { };
+   recipe-scrapers = callPackage ../development/python-modules/recipe-scrapers { };

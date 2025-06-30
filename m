@@ -1,36 +1,56 @@
 From: "e-v-o-l-v-e" <megninpreiss.ivanoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add e-v-o-l-v-e
-Date: Mon, 30 Jun 2025 19:48:29 +0000
-Message-ID: <421331.patch.19a4a85ba838@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] local-content-share: init at 31
+Date: Mon, 30 Jun 2025 19:48:30 +0000
+Message-ID: <421331.patch.9ffc4b48305c@nixpkgs.nixlore.dev>
 In-Reply-To: <421331@nixpkgs.nixlore.dev>
 References: <421331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421331/commits/19a4a85ba838ecc9dfd8a607277509f6ebe6a3bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421331/commits/9ffc4b48305c4d2646f210ed7f38377795387b87
 X-GitHub-Login: e-v-o-l-v-e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../lo/local-content-share/package.nix        | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/lo/local-content-share/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0948ed79fad0..fdb419aed5fd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7010,6 +7010,13 @@
-     githubId = 757125;
-     name = "Dzmitry Lahoda";
-   };
-+  e-v-o-l-v-e = {
-+    name = "Ivanoe Megnin-Preiss";
-+    email = "megninpreiss.ivanoe@gmail.com";
-+    github = "e-v-o-l-v-e";
-+    githubId = 84813895;
-+    matrix = "@evolve:matrix.imp-network.com";
+diff --git a/pkgs/by-name/lo/local-content-share/package.nix b/pkgs/by-name/lo/local-content-share/package.nix
+new file mode 100644
+index 000000000000..40ed96947db4
+--- /dev/null
++++ b/pkgs/by-name/lo/local-content-share/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "local-content-share";
++  version = "31";
++
++  src = fetchFromGitHub {
++    owner = "Tanq16";
++    repo = "local-content-share";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BVO804Ndjbg4uEE1bufZcGZxEVdraV29LJ6yBWXTakA=";
 +  };
-   e1mo = {
-     email = "nixpkgs@e1mo.de";
-     matrix = "@e1mo:chaos.jetzt";
++
++  vendorHash = null;
++
++  # no test file in upstream
++  doCheck = false;
++
++  meta = {
++    description = "Storing/sharing text/files in your local network with no setup on client devices";
++    homepage = "https://github.com/Tanq16/local-content-share";
++    license = lib.licenses.mit;
++    mainProgram = "local-content-share";
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ e-v-o-l-v-e ];
++  };
++})

@@ -1,17 +1,17 @@
-From: "airRnot1106" <airRnot1106@users.noreply.github.com>
+From: "tjenssen" <tjenssen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] similarity: init at 0.2.4
-Date: Mon, 30 Jun 2025 15:09:39 +0000
-Message-ID: <419901.c3019547487@nixpkgs.nixlore.dev>
-In-Reply-To: <419901@nixpkgs.nixlore.dev>
-References: <419901@nixpkgs.nixlore.dev>
+Subject: Re: [Package request] Qt Design Studio
+Date: Mon, 30 Jun 2025 15:18:16 +0000
+Message-ID: <419978.c3019582977@nixpkgs.nixlore.dev>
+In-Reply-To: <419978@nixpkgs.nixlore.dev>
+References: <419978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419901#issuecomment-3019547487
-X-GitHub-Login: airRnot1106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419978#issuecomment-3019582977
+X-GitHub-Login: tjenssen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v0.2.4 will be the stable version, so I will resume the PR.
-Similarity can now detect Rust and Python as well as JavaScript/TypeScript.
-I have made changes accordingly.
+Please use https://codereview.qt-project.org/gitweb?p=qt-creator/qt-creator.git;a=shortlog;h=refs/heads/qds/4.7
+
+or look at https://github.com/flathub/io.qt.qtdesignstudio/blob/master/io.qt.qtdesignstudio.yaml how to build it

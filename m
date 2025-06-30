@@ -1,38 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gotify-server{,.ui}: modernize; remove Go reference
-Date: Mon, 30 Jun 2025 14:12:58 +0000
-Message-ID: <421071.rc2175181857@nixpkgs.nixlore.dev>
-In-Reply-To: <421071.rc2174921911@nixpkgs.nixlore.dev>
-References: <421071@nixpkgs.nixlore.dev> <421071.rc2174921911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nexusmods-app: fix desktop entry
+Date: Mon, 30 Jun 2025 14:15:55 +0000
+Message-ID: <421259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421071#discussion_r2175181857
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421259
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gotify-server/package.nix b/pkgs/by-name/go/gotify-server/package.nix
-> @@ -28,20 +28,19 @@ buildGoModule (finalAttrs: {
->      sqlite
->    ];
->  
-> -  ui = callPackage ./ui.nix { };
-> +  ui = callPackage ./ui.nix { inherit (finalAttrs) src version; };
->  
->    preBuild = ''
-> -    if [ -n "$ui" ] # to make the preBuild a no-op inside the goModules fixed-output derivation, where it would fail
+Since https://github.com/Nexus-Mods/NexusMods.App/pull/3215 (v0.12.0), the upstream desktop entry added a `TryExec` field with a template value. The template value is not valid and must be replaced by downstream packagers.
 
-Oh I see now. I checkout out the PR locally and ran:
+- General cleanup related to the desktop entry
+- Fixes https://github.com/NixOS/nixpkgs/issues/421241
+- Adds a regression test to catch future desktop entry issues
 
-```
-nix build -Lf. gotify-server.goModules --rebuild
-```
+## Things done
 
-And noticed that the `ui` derivation is a dependency of the `goModules` fixed-output derivation - something which doesn't break now the FOD hash (when in the past it might have braked it). However, this dependency is still unnecessary IMO. Ideally it would have been possible to avoid this dependency in a slightly more declared manner, but I'm not sure if it is possible. See:
+- nexusmods-app: remove `copyDesktopItems` hook
+- nexusmods-app: refactor desktop entry template
+- nexusmods-app: set `INSTALL_TRYEXEC` in desktop entry
+- nexusmods-app: validate desktop entry
 
-https://github.com/NixOS/nixpkgs/blob/9c7bbf0a96471de4d601e415050b1a52ea2ed040/pkgs/build-support/go/module.nix#L102-L110
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Tested installing the package adds the menu entry (tested with `nix profile install` and a reboot)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-https://github.com/NixOS/nixpkgs/blob/9c7bbf0a96471de4d601e415050b1a52ea2ed040/pkgs/build-support/go/module.nix#L131-L135
+---
 
-I tend to argue we should keep the bash `$ui` check as is.
+cc @l0b0 @Henry-Hiles
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421259
+base-commit: 90dcc7c129a4e0803b9e9325e0276dd7e4500581

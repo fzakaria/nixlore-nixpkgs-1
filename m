@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.ar: init at 1.0.0
-Date: Mon, 30 Jun 2025 17:12:48 +0000
-Message-ID: <421298.patch.3ba66059e38c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.json-flatten: init at 0.3.1
+Date: Mon, 30 Jun 2025 17:12:49 +0000
+Message-ID: <421298.patch.dfdbb66ccae4@nixpkgs.nixlore.dev>
 In-Reply-To: <421298@nixpkgs.nixlore.dev>
 References: <421298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421298/commits/3ba66059e38c5e2230c1b37e4dca4092cb20da7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421298/commits/dfdbb66ccae411c5bc9aefa2b2b5e985159cd19f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,76 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../development/python-modules/ar/default.nix | 49 +++++++++++++++++++
+ .../python-modules/json-flatten/default.nix   | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/ar/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/json-flatten/default.nix
 
-diff --git a/pkgs/development/python-modules/ar/default.nix b/pkgs/development/python-modules/ar/default.nix
+diff --git a/pkgs/development/python-modules/json-flatten/default.nix b/pkgs/development/python-modules/json-flatten/default.nix
 new file mode 100644
-index 000000000000..50b9cb39874f
+index 000000000000..6a75d872560a
 --- /dev/null
-+++ b/pkgs/development/python-modules/ar/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/json-flatten/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatchling,
-+  hatch-vcs,
++  setuptools,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ar";
-+  version = "1.0.0";
++  pname = "json-flatten";
++  version = "0.3.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "vidstige";
-+    repo = "ar";
-+    tag = "v${version}";
-+    hash = "sha256-azbqlSO5YE6zMrDoVNLDyGeed5H4mSyNEE02AmoZIDs=";
++    owner = "simonw";
++    repo = "json-flatten";
++    tag = version;
++    hash = "sha256-zAaunWuFAokC16FwHRHgyvq27pNUEGXJfSqTQ1wvXE8=";
 +  };
 +
 +  build-system = [
-+    hatchling
++    setuptools
 +  ];
 +
-+  dependencies = [
-+    hatch-vcs
++  nativeCheckInputs = [
++    pytestCheckHook
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "ar" ];
-+
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    "test_list"
-+    "test_read_content"
-+    "test_read_binary"
-+    "test_read_content_ext"
-+    "test_read_binary_ext"
++  pythonImportsCheck = [
++    "json_flatten"
 +  ];
 +
 +  meta = {
-+    description = "Implementation of the ar archive format";
-+    homepage = "https://github.com/vidstige/ar";
++    description = "Functions for flattening a JSON object to a single dictionary of pairs";
 +    license = lib.licenses.asl20;
++    homepage = "https://github.com/simonw/json-flatten";
 +    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    changelog = "https://github.com/simonw/json-flatten/releases/tag/${version}";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7291fcd58710..b5ee91d70e2b 100644
+index b5ee91d70e2b..ced7ec904600 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -829,6 +829,8 @@ self: super: with self; {
+@@ -7308,6 +7308,8 @@ self: super: with self; {
  
-   aqualogic = callPackage ../development/python-modules/aqualogic { };
+   json-api-doc = callPackage ../development/python-modules/json-api-doc { };
  
-+  ar = callPackage ../development/python-modules/ar { };
++  json-flatten = callPackage ../development/python-modules/json-flatten { };
 +
-   arabic-reshaper = callPackage ../development/python-modules/arabic-reshaper { };
+   json-home-client = callPackage ../development/python-modules/json-home-client { };
  
-   aranet4 = callPackage ../development/python-modules/aranet4 { };
+   json-logging = callPackage ../development/python-modules/json-logging { };

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-llms-ollama: 0.5.6 -> 0.6.2
-Date: Sun, 29 Jun 2025 22:11:39 +0000
-Message-ID: <413894.closed.1751235099@nixpkgs.nixlore.dev>
-In-Reply-To: <413894@nixpkgs.nixlore.dev>
-References: <413894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beammp-launcher: init at 2.4.0
+Date: Mon, 30 Jun 2025 00:06:07 +0000
+Message-ID: <413940.c3017301712@nixpkgs.nixlore.dev>
+In-Reply-To: <413940@nixpkgs.nixlore.dev>
+References: <413940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413894
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413940#issuecomment-3017301712
+X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Also, I will test this throughly with BeamNG installed, once I find the time in the following days..
+
+I had a very similar derivation for this program and it worked until their root certificate problem hit. We just have to wait for them/Cloudflare to fix the issue

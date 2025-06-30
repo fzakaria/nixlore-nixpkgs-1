@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D7TUN6" <D7TUN6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakatime-cli: 1.115.4 -> 1.115.6
-Date: Mon, 30 Jun 2025 09:15:17 +0000
-Message-ID: <421191.patch.86cc08329cc6@nixpkgs.nixlore.dev>
-In-Reply-To: <421191@nixpkgs.nixlore.dev>
-References: <421191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] papermc: add 1.21.6-47 support
+Date: Mon, 30 Jun 2025 09:16:10 +0000
+Message-ID: <421192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421191/commits/86cc08329cc64516246e4e2f163491322a4f659a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421192
+X-GitHub-Login: D7TUN6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wakatime-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## PaperMC 1.21.6-47 support.
 
-diff --git a/pkgs/by-name/wa/wakatime-cli/package.nix b/pkgs/by-name/wa/wakatime-cli/package.nix
-index dda168242f2f..6bb1e23f026d 100644
---- a/pkgs/by-name/wa/wakatime-cli/package.nix
-+++ b/pkgs/by-name/wa/wakatime-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "wakatime-cli";
--  version = "1.115.4";
-+  version = "1.115.6";
- 
-   src = fetchFromGitHub {
-     owner = "wakatime";
-     repo = "wakatime-cli";
-     tag = "v${version}";
--    hash = "sha256-AgVpmlP6LcFAteV+fSDwTfG/TmujOxYLdP3wU6PBCh8=";
-+    hash = "sha256-kLvYU+mu9vXD0mfgrvpMFeeLTJcp4NxY4Z3n0ks5RC4=";
-   };
- 
--  vendorHash = "sha256-4eaVVcwAQPiF4YhW32JHrqEePDFPHKRN8nWJb/WgUb4=";
-+  vendorHash = "sha256-jyFUauK+CAuSv+dKUyVtuoTizeGkKnNquZLA96oq1BM=";
- 
-   ldflags = [
-     "-s"
+My PR adds support for PaperMC 1.21.6-47 server version. This is my first PR - critics and advice are welcome.
+
+### Changes.
+- Added PaperMC 1.21.6-47 build.
+- Updated SHA256 hash for the new version.
+- Added myself to maintainers list
+- Updated derivation maintainers field
+
+### Verification.
+- Built package locally: `nix-build -A papermc`.
+- Server starts and shows correct version: `./result/bin/minecraft-server --version`.
+- Server starts successfully with result/bin/minecraft-server
+
+### Maintainer Addition.
+I'm adding myself as maintainer to ensure timely updates for PaperMC in the future. I will monitor and update PaperMC regularly.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421192
+base-commit: 9673b37be1d7e468489522e798d18ededfa255c3

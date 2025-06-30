@@ -1,15 +1,20 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickshell: add support for webp images
-Date: Mon, 30 Jun 2025 20:16:14 +0000
-Message-ID: <421222.closed.1751314574@nixpkgs.nixlore.dev>
-In-Reply-To: <421222@nixpkgs.nixlore.dev>
-References: <421222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.mkdocs-redoc-tag: 0.1.0 -> 0.2.0
+Date: Mon, 30 Jun 2025 20:17:59 +0000
+Message-ID: <421337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421222
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421337
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-25.05`, triggered by a label in #420756.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421337
+base-commit: 32bd9b9bf9dd95eafff1e83da314c96719908657

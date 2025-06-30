@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oku: init at 0.1.1
-Date: Mon, 30 Jun 2025 18:08:18 +0000
-Message-ID: <416833.merged.1751306898@nixpkgs.nixlore.dev>
-In-Reply-To: <416833@nixpkgs.nixlore.dev>
-References: <416833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.langgraph*: 250614 update
+Date: Mon, 30 Jun 2025 19:58:45 +0000
+Message-ID: <416756.c3020517156@nixpkgs.nixlore.dev>
+In-Reply-To: <416756@nixpkgs.nixlore.dev>
+References: <416756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416833
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416756#issuecomment-3020517156
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af4584da4fb7e9ad06aab3be0430f17c44c9b41d.
+Going to close and reissue after certain prerequisites are fixed.

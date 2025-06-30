@@ -1,100 +1,47 @@
 From: "goyalyashpal" <yashpalgoyal1304@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/30] fix: Replace all instances of pname with custom variable
-Date: Mon, 30 Jun 2025 15:14:49 +0000
-Message-ID: <421273.patch.1f933b15660d@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/30] theia-ide: from 1.62.200 -> 1.63.200
+Date: Mon, 30 Jun 2025 15:14:50 +0000
+Message-ID: <421273.patch.627c3fbfa052@nixpkgs.nixlore.dev>
 In-Reply-To: <421273@nixpkgs.nixlore.dev>
 References: <421273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421273/commits/1f933b15660dc1f4a6caef6cfe7ea62362d46c75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421273/commits/627c3fbfa0524dc838bb49de186af0e083494ec6
 X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/theia-ide/package.nix | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/by-name/th/theia-ide/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/th/theia-ide/package.nix b/pkgs/by-name/th/theia-ide/package.nix
-index e5afa8290925..13193cd4714e 100644
+index 13193cd4714e..d892bfde9601 100644
 --- a/pkgs/by-name/th/theia-ide/package.nix
 +++ b/pkgs/by-name/th/theia-ide/package.nix
-@@ -57,17 +57,19 @@
- 
- let
-   nodejs = nodejs_22;
-+  artifactName = "theia-ide";
- in
- 
+@@ -63,7 +63,7 @@ in
  stdenv.mkDerivation rec {
-+  # Do NOT use this anywhere other than nixpkgs related things
+   # Do NOT use this anywhere other than nixpkgs related things
    pname = "theia-ide";
-   version = "1.62.200";
+-  version = "1.62.200";
++  version = "1.63.200";
  
--  # executableName = pname;  # "TheiaIDE" ?
-+  # executableName = artifactName;  # "TheiaIDE" ?
+   # executableName = artifactName;  # "TheiaIDE" ?
  
-   src = fetchFromGitHub {
+@@ -71,13 +71,13 @@ stdenv.mkDerivation rec {
      owner = "eclipse-theia";
--    repo = "theia-ide"; # Do NOT use pname here.
-+    repo = "theia-ide";
+     repo = "theia-ide";
      tag = "v${version}";
-     hash = "sha256-hjg+UEu+c4Mt7M34KZGxoYcHVR6hzs38/vZzOYPttJs=";
+-    hash = "sha256-hjg+UEu+c4Mt7M34KZGxoYcHVR6hzs38/vZzOYPttJs=";
++    hash = "sha256-jVEJF1Z+NUf5UJEbRpinZVO/eZNVA3Y0iJw/QCvvS6g=";
    };
-@@ -171,30 +173,30 @@ stdenv.mkDerivation rec {
-     pushd ./applications/electron/dist/linux-unpacked
+   # src = ./.;
  
-     # Create directory
--    install --directory --mode 755 "$out/opt/$pname"
-+    install --directory --mode 755 "$out/opt/${artifactName}"
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    hash = "sha256-/EdYMau3I+xgmbU6IuKRa6cNDyvqJLPVgHkPn0yS46I=";
++    hash = "sha256-zbUegHSYrN3fDdlFBGh5DS1ohMuqb6GaaG67uQFDZJc=";
+   };
  
-     # Source code (command-line symlinks dereferenced, if any) and plugins
-     cp --recursive -H --no-preserve=ownership --preserve=mode \
-       ./* \
--      "$out/opt/$pname" \
-+      "$out/opt/${artifactName}" \
-       ;
-       # lib node_modules package.json \
-       # plugins \
- 
-     install --verbose -D --mode 444 \
-       ./resources/app/resources/icons/WindowIcon/512-512.png \
--      "$out/share/pixmaps/$pname.png" \
-+      "$out/share/pixmaps/${artifactName}.png" \
-       ;
- 
-     popd
- 
-     install --verbose -D --mode 444 \
--      --target-directory "$out/share/licenses/$pname" \
-+      --target-directory "$out/share/licenses/${artifactName}" \
-       LICENSE* \
-       ;
- 
-     makeWrapper '${electron}/bin/electron' "$out/bin/theia-ide" \
--      --add-flags "$out/opt/$pname/resources/app/" \
-+      --add-flags "$out/opt/${artifactName}/resources/app/" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-       --set-default ELECTRON_RUN_AS_NODE 1 \
-       --set-default ELECTRON_NO_ASAR 1 \
-@@ -203,7 +205,7 @@ stdenv.mkDerivation rec {
- 
-     ln --verbose --symbolic \
-       --target-directory $out/bin/ \
--      $out/opt/$pname/theia-ide-electron-app{,.bin} \
-+      $out/opt/${artifactName}/theia-ide-electron-app{,.bin} \
-       ;
- 
-     runHook postInstall
-@@ -229,8 +231,8 @@ stdenv.mkDerivation rec {
-       ## value: Abstracted attribute set (attrset) of names
-       {
-         exec = "theia-ide";
--        # pname is specified for icon in installPhase, hence same here
--        icon = "${pname}";
-+        # artifactName is specified for icon in installPhase, hence same here
-+        icon = "${artifactName}";
-         long = "Theia IDE";
-         short = "theia-ide";
-       }
+   env = {

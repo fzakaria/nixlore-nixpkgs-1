@@ -1,20 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] nixVersions.nix_2_3: add knownVulnerabilities
-Date: Mon, 30 Jun 2025 08:27:39 +0000
-Message-ID: <421183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] release.nix: pass lib-tests to tarball
+Date: Mon, 30 Jun 2025 08:27:40 +0000
+Message-ID: <421183.patch.abf6c295aaf4@nixpkgs.nixlore.dev>
+In-Reply-To: <421183@nixpkgs.nixlore.dev>
+References: <421183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421183/commits/abf6c295aaf4c5229830768dfbeddd1a0366e726
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #420974.
+It doesn't make sense for release.nix to run these twice; once
+directly, and once as part of the tarball job.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1063473001bb85bf3af2fe21f3a76011ea8c558b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/421183
-base-commit: b4975996968ae865888cb4af21bd66c9167f256c
+ pkgs/top-level/release.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 61218537e7e3..21555a3e03d0 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -95,8 +95,15 @@ let
+     "aarch64"
+   ] (arch: elem "${arch}-darwin" supportedSystems);
+ 
+-  nonPackageJobs = {
+-    tarball = import ./make-tarball.nix { inherit pkgs nixpkgs officialRelease; };
++  nonPackageJobs = rec {
++    tarball = import ./make-tarball.nix {
++      inherit
++        pkgs
++        lib-tests
++        nixpkgs
++        officialRelease
++        ;
++    };
+ 
+     release-checks = import ./nixpkgs-basic-release-checks.nix {
+       inherit pkgs nixpkgs supportedSystems;

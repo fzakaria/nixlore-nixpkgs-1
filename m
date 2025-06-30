@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/newt: init
-Date: Mon, 30 Jun 2025 17:43:43 +0000
-Message-ID: <414337.rc2175591114@nixpkgs.nixlore.dev>
-In-Reply-To: <414337.patch.9501130c3886@nixpkgs.nixlore.dev>
-References: <414337@nixpkgs.nixlore.dev> <414337.patch.9501130c3886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tree-sitter: 0.25.4 -> 0.25.6, update grammars
+Date: Mon, 30 Jun 2025 18:19:11 +0000
+Message-ID: <414233.c3020253385@nixpkgs.nixlore.dev>
+In-Reply-To: <414233@nixpkgs.nixlore.dev>
+References: <414233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414337#discussion_r2175591114
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414233#issuecomment-3020253385
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/newt.nix b/nixos/modules/services/networking/newt.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "network.target" ];
-> +
-> +      environment = {
-> +        HOME = "/var/lib/private/newt";
-> +      };
-> +      # the flag values will all be overwritten if also defined in the env file
-> +      script = ''
+Bisect says `b0ca5ddc9916f66d40648f20757ed7f56b33d501` `tree-sitter: 0.25.4 -> 0.25.6` broke hash checks in `staging` as:
 
-Can we use ExecStart directly?
+```
+$ nix build nixpkgs/staging#tree-sitter -L
+...
+tree-sitter> Fetching https://crates.io/api/v1/crates/yoke-derive/0.7.5/download -> tarballs/yoke-derive-0.7.5.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/dxyarsk54pxzjfkv2wwbmcng4zz2yy41-tree-sitter-0.25.6-vendor-staging.drv':
+         specified: sha256-/KCvLsbb6DullLpRoSYbxtSsm/TMc6o0Y/QmK6BN748=
+            got:    sha256-sGh16M7cbT5ct1sT2FcUUoIQFcoOftTuQ0aSCjtkTEs=
+```

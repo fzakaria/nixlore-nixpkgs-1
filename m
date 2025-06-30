@@ -1,64 +1,28 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-jwt: 1.4 -> 1.5
-Date: Mon, 30 Jun 2025 14:21:52 +0000
-Message-ID: <421262.patch.437f2274265d@nixpkgs.nixlore.dev>
-In-Reply-To: <421262@nixpkgs.nixlore.dev>
-References: <421262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gotify-server{,.ui}: modernize; remove Go reference
+Date: Mon, 30 Jun 2025 14:23:38 +0000
+Message-ID: <421071.rc2175204022@nixpkgs.nixlore.dev>
+In-Reply-To: <421071.rc2174921911@nixpkgs.nixlore.dev>
+References: <421071@nixpkgs.nixlore.dev> <421071.rc2174921911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421262/commits/437f2274265d3e4d672ce01dab4b6c8a84a5cee1
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421071#discussion_r2175204022
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpp-jwt/fix-version.patch | 12 ------------
- pkgs/by-name/cp/cpp-jwt/package.nix       |  7 ++-----
- 2 files changed, 2 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/by-name/cp/cpp-jwt/fix-version.patch
+> diff --git a/pkgs/by-name/go/gotify-server/package.nix b/pkgs/by-name/go/gotify-server/package.nix
+> @@ -28,20 +28,19 @@ buildGoModule (finalAttrs: {
+>      sqlite
+>    ];
+>  
+> -  ui = callPackage ./ui.nix { };
+> +  ui = callPackage ./ui.nix { inherit (finalAttrs) src version; };
+>  
+>    preBuild = ''
+> -    if [ -n "$ui" ] # to make the preBuild a no-op inside the goModules fixed-output derivation, where it would fail
 
-diff --git a/pkgs/by-name/cp/cpp-jwt/fix-version.patch b/pkgs/by-name/cp/cpp-jwt/fix-version.patch
-deleted file mode 100644
-index d04525e15464..000000000000
---- a/pkgs/by-name/cp/cpp-jwt/fix-version.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 2f35431..f08eb22 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -1,5 +1,5 @@
-- cmake_minimum_required(VERSION 3.5.0)
---project(cpp-jwt VERSION 1.2.0)
--+project(cpp-jwt VERSION 1.4.0)
-- 
-- option(CPP_JWT_BUILD_EXAMPLES "build examples" ON)
-- option(CPP_JWT_BUILD_TESTS "build tests" ON)
-- 
-\ No newline at end of file
-diff --git a/pkgs/by-name/cp/cpp-jwt/package.nix b/pkgs/by-name/cp/cpp-jwt/package.nix
-index 838916f65566..05dc6730104f 100644
---- a/pkgs/by-name/cp/cpp-jwt/package.nix
-+++ b/pkgs/by-name/cp/cpp-jwt/package.nix
-@@ -10,18 +10,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpp-jwt";
--  version = "1.4";
-+  version = "1.5";
- 
-   src = fetchFromGitHub {
-     owner = "arun11299";
-     repo = "cpp-jwt";
-     rev = "v${version}";
--    sha256 = "sha256-5hVsFanTCT/uLLXrnb2kMvmL6qs9RXVkvxdWaT6m4mk=";
-+    sha256 = "sha256-l1FevNhGX7vouKmGh/ypCcmZQLMpHJ4JFUp5dnNMEwg=";
-   };
- 
--  # fix reported version
--  patches = [ ./fix-version.patch ];
--
-   cmakeFlags = [
-     "-DCPP_JWT_USE_VENDORED_NLOHMANN_JSON=OFF"
-     "-DCPP_JWT_BUILD_EXAMPLES=OFF"
+> How about putting these in `preConfigure`? This seems to avoid `goModules` depending on `ui`.
+
+According to `nix derivation show -Lf. gotify-server.goModules | jq '.[].env'` the `configurePhase` runs it too :(.

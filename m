@@ -1,23 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmtp: fix built against `gettext-0.25`
-Date: Mon, 30 Jun 2025 07:08:08 +0000
-Message-ID: <421167.rc2174376558@nixpkgs.nixlore.dev>
-In-Reply-To: <421167.rc2174353133@nixpkgs.nixlore.dev>
-References: <421167@nixpkgs.nixlore.dev> <421167.rc2174353133@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_21?= =?utf-8?q?.0.0-unstable-2025-06-22_->_21.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 30 Jun 2025 07:16:12 +0000
+Message-ID: <421174.merged.1751267772@nixpkgs.nixlore.dev>
+In-Reply-To: <421174@nixpkgs.nixlore.dev>
+References: <421174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421167#discussion_r2174376558
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421174
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libmtp/package.nix b/pkgs/by-name/li/libmtp/package.nix
-> @@ -41,7 +56,7 @@ stdenv.mkDerivation rec {
->  
->    propagatedBuildInputs = [ libusb1 ];
->  
-> -  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
-> +  preConfigure = "autopoint -f; NOCONFIGURE=1 ./autogen.sh";
-
-Sounds good. Switched to command per line
+Merged into release-25.05 as 9d8010ec2bfd9bdce8dfdb37932e19fba8a417ff.

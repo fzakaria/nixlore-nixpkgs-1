@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.consolekit: 1.7.2 -> 1.9.0
-Date: Sun, 29 Jun 2025 23:54:40 +0000
-Message-ID: <407335.merged.1751241280@nixpkgs.nixlore.dev>
-In-Reply-To: <407335@nixpkgs.nixlore.dev>
-References: <407335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wyoming-piper: 1.5.2 -> 1.5.4
+Date: Mon, 30 Jun 2025 14:55:25 +0000
+Message-ID: <407209.closed.1751295325@nixpkgs.nixlore.dev>
+In-Reply-To: <407209@nixpkgs.nixlore.dev>
+References: <407209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407335
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407209
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afc2ff0f4c4f9b7b4197a8cb7afdc4ab1a49aa0b.
+Closed without merging.

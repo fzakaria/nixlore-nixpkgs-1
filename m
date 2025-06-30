@@ -1,25 +1,50 @@
-From: "sestrella" <sestrella@users.noreply.github.com>
+From: "MarcEichler" <MarcEichler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] semantic-release: 24.2.5 -> 24.2.7
-Date: Mon, 30 Jun 2025 14:57:42 +0000
-Message-ID: <421091.r2971570754@nixpkgs.nixlore.dev>
-In-Reply-To: <421091@nixpkgs.nixlore.dev>
-References: <421091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentrack: add neuralnet tracker by incuding onnxruntime
+Date: Mon, 30 Jun 2025 15:08:49 +0000
+Message-ID: <421270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421091#pullrequestreview-2971570754
-X-GitHub-Login: sestrella
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421270
+X-GitHub-Login: MarcEichler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+OpenTrack provides a NeuralNet tracker that does not require any hardware besides a webcam. According to posts about building opentrack on other distros, cmake automatically includes the neuralnet if it finds the onnxruntime during building, so I included it in buildInputs and it built fine. The tracker is then selectable from the Input drop down menu and works fine out of the box.
 
-Locally, it works fine:
+This is my first PR in the NixOS ecosystem, I am not entirely sure if my approach is the best solution. Any feedback is appreciated!
 
-```sh
-❯ nix build github:r-ryantm/nixpkgs/4e3861985f73afd0c2828b649c946e2bb7b87651#semantic-release
-❯ ./result/bin/semantic-release --version
-24.2.6
-```
+## Things done
 
-Reviewed-by: sestrella <sestrella@users.noreply.github.com>
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421270
+base-commit: 767e5148be0c2c9715b2c911947fbafe38ca643e

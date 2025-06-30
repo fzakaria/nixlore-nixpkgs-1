@@ -1,15 +1,44 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Mon, 30 Jun 2025 20:12:26 +0000
-Message-ID: <419604.c3020552747@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 20:21:23 +0000
+Message-ID: <419604.c3020572514@nixpkgs.nixlore.dev>
 In-Reply-To: <419604@nixpkgs.nixlore.dev>
 References: <419604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3020552747
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3020572514
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.1.169
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-419604-9]$ opencode
+Error: Unexpected error, check log file at /home/repparw/.local/share/opencode/log/2025-06-30T201906.log for more details
+24 |     "dist/extend.*",
+         ^
+warn: wildcard sideEffects are not supported yet, which means this package will be deoptimized
+   at /nix/store/a3vj4jd2hxrn9la7dqdfxbkc0w38qnqj-opencode-0.1.162-node-modules/node_modules/zod-openapi/package.json:24:5
+```
+
+```
+INFO  2025-06-30T20:19:39 +38ms service=default version=dev args= opencode
+INFO  2025-06-30T20:19:39 +0ms service=app cwd=/nix/store/j07hs2cgvq44s49lb0b37z9s28afx4ky-opencode-0.1.162 creating
+INFO  2025-06-30T20:19:39 +0ms service=app git
+INFO  2025-06-30T20:19:39 +1ms service=bus type=storage.write subscribing
+INFO  2025-06-30T20:19:39 +0ms service=app name=bus registering service
+INFO  2025-06-30T20:19:39 +0ms service=format init
+INFO  2025-06-30T20:19:39 +0ms service=bus type=file.edited subscribing
+INFO  2025-06-30T20:19:39 +0ms service=config.hooks init
+INFO  2025-06-30T20:19:39 +0ms service=bus type=file.edited subscribing
+INFO  2025-06-30T20:19:39 +0ms service=bus type=session.idle subscribing
+INFO  2025-06-30T20:19:39 +0ms service=app name=provider registering service
+INFO  2025-06-30T20:19:39 +1ms service=app name=config registering service
+INFO  2025-06-30T20:19:39 +2ms service=config $schema=https://opencode.ai/config.json theme=system provider=[object Object] experimental=[object Object] loaded
+INFO  2025-06-30T20:19:39 +1ms service=models.dev refreshing
+INFO  2025-06-30T20:19:39 +0ms service=provider init
+INFO  2025-06-30T20:19:39 +1ms service=provider providerID=google-cloud-code found
+ERROR 2025-06-30T20:19:39 +3ms service=default name=Error message=Executable not found in $PATH: "go" fatal
+```
+
+should go be a dep?

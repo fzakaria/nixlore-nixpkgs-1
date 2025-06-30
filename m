@@ -1,17 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "miniBill" <miniBill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: clang++ is not able to compile a simple test program.
-Date: Mon, 30 Jun 2025 13:00:59 +0000
-Message-ID: <421223.c3019066237@nixpkgs.nixlore.dev>
-In-Reply-To: <421223@nixpkgs.nixlore.dev>
-References: <421223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/installing-pxe: fix formatting
+Date: Mon, 30 Jun 2025 13:03:06 +0000
+Message-ID: <421239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421223#issuecomment-3019066237
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421239
+X-GitHub-Login: miniBill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is there a way to make it default to gcc/g++ as it can compile code on my system unlike clang/clang++ ?
+Fix formatting.
 
-No, Flutter is designed to specifically call clang only and we will not patch that behavior out.
+This is not a package change so the rest of the template is irrelevant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421239
+base-commit: 5de2d661db05a85630810999fcf7b87b6c7a1b95

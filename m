@@ -1,80 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.geotorch: init at 0.3.0
-Date: Mon, 30 Jun 2025 15:30:11 +0000
-Message-ID: <421275.patch.114fa50a1e2d@nixpkgs.nixlore.dev>
-In-Reply-To: <421275@nixpkgs.nixlore.dev>
-References: <421275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-augeas: update download URLs for debian patches
+Date: Mon, 30 Jun 2025 15:33:32 +0000
+Message-ID: <421267.c3019649328@nixpkgs.nixlore.dev>
+In-Reply-To: <421267@nixpkgs.nixlore.dev>
+References: <421267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421275/commits/114fa50a1e2d14068e66969c5f75331b28a18550
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421267#issuecomment-3019649328
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/geotorch/default.nix       | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/geotorch/default.nix
-
-diff --git a/pkgs/development/python-modules/geotorch/default.nix b/pkgs/development/python-modules/geotorch/default.nix
-new file mode 100644
-index 000000000000..12c4e14c5941
---- /dev/null
-+++ b/pkgs/development/python-modules/geotorch/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  torch,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "geotorch";
-+  version = "0.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "lezcano";
-+    repo = "geotorch";
-+    tag = version;
-+    hash = "sha256-kkn0PZzQRodXCeX3RcajVvrp1TrhSVgKYwyJGAMuvLM=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    torch
-+  ];
-+
-+  pythonImportsCheck = [ "geotorch" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "Constrained optimization toolkit for PyTorch";
-+    homepage = "https://github.com/lezcano/geotorch";
-+    changelog = "https://github.com/lezcano/geotorch/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ flokli ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d3262b216a4..901ca5fc5fa0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5673,6 +5673,8 @@ self: super: with self; {
- 
-   georss-wa-dfes-client = callPackage ../development/python-modules/georss-wa-dfes-client { };
- 
-+  geotorch = callPackage ../development/python-modules/geotorch { };
-+
-   gepetto-gui = toPythonModule (gepetto-viewer.withPlugins [ gepetto-viewer-corba ]);
- 
-   gepetto-viewer = toPythonModule (pkgs.gepetto-viewer.override { python3Packages = self; });
+Would fetching from https://salsa.debian.org/debian/ocaml-augeas/-/tree/debian/master/debian/patches?ref_type=heads avoid those kind of issues in the future?

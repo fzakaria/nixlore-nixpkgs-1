@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mephistophiles" <Mephistophiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mdtraj: 1.10.3 -> 1.11.0
-Date: Mon, 30 Jun 2025 20:40:56 +0000
-Message-ID: <421340.patch.9ed4d39184a7@nixpkgs.nixlore.dev>
-In-Reply-To: <421340@nixpkgs.nixlore.dev>
-References: <421340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-http-server: 0.6.12 -> 0.6.13
+Date: Mon, 30 Jun 2025 20:41:25 +0000
+Message-ID: <421319.r2972614364@nixpkgs.nixlore.dev>
+In-Reply-To: <421319@nixpkgs.nixlore.dev>
+References: <421319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421340/commits/9ed4d39184a707e50dd41711fae02e84392cdedf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421319#pullrequestreview-2972614364
+X-GitHub-Login: Mephistophiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mdtraj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mdtraj/default.nix b/pkgs/development/python-modules/mdtraj/default.nix
-index 6d8afed4ab34..fcbc8f4c931c 100644
---- a/pkgs/development/python-modules/mdtraj/default.nix
-+++ b/pkgs/development/python-modules/mdtraj/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "mdtraj";
--  version = "1.10.3";
-+  version = "1.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mdtraj";
-     repo = "mdtraj";
-     tag = version;
--    hash = "sha256-xmxVPF6GhZpyuTxdmxB7mkfrDb1FIh9Z3obgUOdQmrw=";
-+    hash = "sha256-Re8noXZGT+WEW8HzdoHSsr52R06TzLPzfPzHdvweRdQ=";
-   };
- 
-   patches = [
+Reviewed-by: Mephistophiles <Mephistophiles@users.noreply.github.com>

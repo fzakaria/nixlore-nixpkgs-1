@@ -1,48 +1,53 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
-Date: Mon, 30 Jun 2025 09:42:30 +0000
-Message-ID: <421201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
+Date: Mon, 30 Jun 2025 09:42:31 +0000
+Message-ID: <421201.patch.0ca42f896882@nixpkgs.nixlore.dev>
+In-Reply-To: <421201@nixpkgs.nixlore.dev>
+References: <421201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201/commits/0ca42f8968829457405d0c8a7e0528aa8f66ff01
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This comes up quite a lot in review, and we've just had a close call with a known vulnerable library version almost being reintroduced without appropriate knownVulnerabilities markings in an override in the expression for a leaf package.  Let's take the first step towards preventing that sort of thing happening again.
+This comes up quite a lot in review, and we've just had a close call
+with a known vulnerable library version almost being reintroduced
+without appropriate knownVulnerabilities markings in an override in
+the expression for a leaf package.  Let's take the first step towards
+preventing that sort of thing happening again.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
+ pkgs/README.md | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421201
-base-commit: e67134f8d74cd61716e79b607fdc84a7e2972b76
+diff --git a/pkgs/README.md b/pkgs/README.md
+index ee98b2e7de35..ac6363002e49 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -454,6 +454,23 @@ See the Nixpkgs manual for more details on [standard meta-attributes](https://ni
+ 
+ Import From Derivation can be worked around in some cases by committing generated intermediate files to version control and reading those instead.
+ 
++## `overrideAttrs` and `overridePythonAttrs`
++
++Please do not introduce new uses of `overrideAttrs` or `overridePythonAttrs` in Nixpkgs.
++These functions are useful for out-of-tree code because they allow easy overriding a package without changing its source in Nixpkgs, but when contributing to Nixpkgs you *can* change the source of other packages. So instead of using the escape hatch that is overriding, you should try to provide proper support for the functionality you need, in ways that are visible and can be understood and accounted for by the maintainers of the patched package.
++Using `overrideAttrs` and `overridePythonAttrs` in Nixpkgs causes maintainability problems:
++
++* It's easy for multiple packages to end up duplicating basically the same override without noticing.
++* It's not clear when working on an overridden package that it's being overridden elsewhere in Nixpkgs, so `overrideAttrs` and `overridePythonAttrs` are fragile and can break accidentally when the overridden package is changed.
++* Package maintainers will not be requested for review of overrides, even though they are likely to have important knowledge about the package.
++* It is easy for overridden packages to be forgotten and remain around long after they are no longer necessary.
++* Dependency closures end up being bigger than necessary due to unnecessarily including multiple versions of the same package.
++
++Instead, keep all instances of the same package next to each other, and try to minimize how many different instances of a package are in Nixpkgs.
++If you need a patch applied to a dependency, discuss with the maintainer of that dependency whether it would be acceptable to apply to the main version of the package.
++If you need a different version of a dependency, first try modifying your package to work with the version in Nixpkgs — it's often not very hard! — and if that's not possible, try to factor out a function that can build multiple versions of the package, including the main version.
++If you need to enable or disable optional functionality of a dependency, add an explicit flag to the package and use `override` instead.
++
+ ## Sources
+ 
+ Always fetch source files using [Nixpkgs fetchers](https://nixos.org/manual/nixpkgs/unstable/#chap-pkgs-fetchers).

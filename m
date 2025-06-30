@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.flashinfer: Respect NIX_BUILD_CORES
-Date: Mon, 30 Jun 2025 01:46:44 +0000
-Message-ID: <421155.closed.1751248004@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 01:46:45 +0000
+Message-ID: <421155.reopened.1751248005@nixpkgs.nixlore.dev>
 In-Reply-To: <421155@nixpkgs.nixlore.dev>
 References: <421155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

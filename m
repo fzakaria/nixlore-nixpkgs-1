@@ -1,43 +1,42 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nexusmods-app: remove copyDesktopItems hook
-Date: Mon, 30 Jun 2025 14:15:56 +0000
-Message-ID: <421259.patch.64e4a7426bbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nexusmods-app: refactor desktop entry template
+Date: Mon, 30 Jun 2025 14:15:57 +0000
+Message-ID: <421259.patch.0b4733d8e3ad@nixpkgs.nixlore.dev>
 In-Reply-To: <421259@nixpkgs.nixlore.dev>
 References: <421259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421259/commits/64e4a7426bbe08621afb7ac21c930c52bee45d79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421259/commits/0b4733d8e3ad49e1397c67a4cad327560937a2b8
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need this hook, because the desktop entries come from `src` and
-don't need to be copied from `desktopItems` inputs.
-
-See https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-makeDesktopItem
-for valid usage of `copyDesktopItems`.
+Use `toShellVars` to make it easier to write the `${template}` strings
+needed for the desktop entry substitution.
 ---
- pkgs/by-name/ne/nexusmods-app/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/ne/nexusmods-app/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index 1319e1f40166..b007391f716d 100644
+index b007391f716d..db80cd831a8e 100644
 --- a/pkgs/by-name/ne/nexusmods-app/package.nix
 +++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -2,7 +2,6 @@
-   _7zz,
-   avalonia,
-   buildDotnetModule,
--  copyDesktopItems,
-   desktop-file-utils,
-   dotnetCorePackages,
-   fetchgit,
-@@ -51,7 +50,6 @@ buildDotnetModule (finalAttrs: {
-   nativeCheckInputs = [ _7zz ];
- 
-   nativeBuildInputs = [
--    copyDesktopItems
-     imagemagick # For resizing SVG icon in postInstall
+@@ -73,11 +73,16 @@ buildDotnetModule (finalAttrs: {
    ];
  
+   postInstall = ''
++    ${lib.strings.toShellVars {
++      inherit (finalAttrs.meta) mainProgram;
++      INSTALL_EXEC = "\${INSTALL_EXEC}";
++    }}
++
+     # Desktop entry
+     # As per #308324, use mainProgram from PATH, instead of $out/bin/NexusMods.App
+     install -D -m 444 -t $out/share/applications src/NexusMods.App/com.nexusmods.app.desktop
+     substituteInPlace $out/share/applications/com.nexusmods.app.desktop \
+-      --replace-fail '${"$"}{INSTALL_EXEC}' "${finalAttrs.meta.mainProgram}"
++      --replace-fail "$INSTALL_EXEC" "$mainProgram"
+ 
+     # AppStream metadata
+     install -D -m 444 -t $out/share/metainfo src/NexusMods.App/com.nexusmods.app.metainfo.xml

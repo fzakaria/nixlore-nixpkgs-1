@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmlive: 5.5.8-unstable-2025-04-06 -> 5.6.0-unstable-2025-06-21
-Date: Mon, 30 Jun 2025 13:10:38 +0000
-Message-ID: <420389.merged.1751289038@nixpkgs.nixlore.dev>
-In-Reply-To: <420389@nixpkgs.nixlore.dev>
-References: <420389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-24.11] Kernel updates for 2025-06-27
+Date: Mon, 30 Jun 2025 13:30:44 +0000
+Message-ID: <420508.merged.1751290244@nixpkgs.nixlore.dev>
+In-Reply-To: <420508@nixpkgs.nixlore.dev>
+References: <420508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420389
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420508
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0710bede4f5cb2cc51eaf3ed6b236ac355c51be1.
+Merged into release-24.11 as 5ab036a8d97cb9476fbe81b09076e6e91d15e1b6.

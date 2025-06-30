@@ -1,49 +1,17 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] star: add aarch64 and darwin support
-Date: Mon, 30 Jun 2025 05:24:22 +0000
-Message-ID: <421164.c3017844946@nixpkgs.nixlore.dev>
-In-Reply-To: <421164@nixpkgs.nixlore.dev>
-References: <421164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: 0.113 -> 0.115
+Date: Mon, 30 Jun 2025 05:27:09 +0000
+Message-ID: <421072.r2969939695@nixpkgs.nixlore.dev>
+In-Reply-To: <421072@nixpkgs.nixlore.dev>
+References: <421072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421164#issuecomment-3017844946
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421072#pullrequestreview-2969939695
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 421164`
-
-Logs: https://github.com/cameronraysmith/nixpkgs-review-gha/actions/runs/15964510548
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- star
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- star
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- star
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- star
+Reviewed-by: afh <afh@users.noreply.github.com>

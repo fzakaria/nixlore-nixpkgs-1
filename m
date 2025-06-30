@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "connerohnesorge" <connerohnesorge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-leap: build on Darwin at 3.0.3
-Date: Mon, 30 Jun 2025 21:44:28 +0000
-Message-ID: <420038.c3020904999@nixpkgs.nixlore.dev>
-In-Reply-To: <420038@nixpkgs.nixlore.dev>
-References: <420038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-mcp-server init at 0.1.0
+Date: Mon, 30 Jun 2025 22:40:39 +0000
+Message-ID: <420036.c3021052812@nixpkgs.nixlore.dev>
+In-Reply-To: <420036@nixpkgs.nixlore.dev>
+References: <420036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420038#issuecomment-3020904999
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420036#issuecomment-3021052812
+X-GitHub-Login: connerohnesorge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All right, tried it and it works the same.
+thanks @drupol, I hadn't really used finalAttrs yet!

@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] privatebin: 1.7.6 -> 1.7.8
-Date: Mon, 30 Jun 2025 16:56:33 +0000
-Message-ID: <421294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] privatebin: 1.7.6 -> 1.7.8
+Date: Mon, 30 Jun 2025 16:56:34 +0000
+Message-ID: <421294.patch.02951f8e7ea3@nixpkgs.nixlore.dev>
+In-Reply-To: <421294@nixpkgs.nixlore.dev>
+References: <421294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421294/commits/02951f8e7ea3170ecf6292cd2f47ee4fb50c905b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #420847.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/PrivateBin/PrivateBin/releases/tag/1.7.8
+Diff: https://github.com/PrivateBin/PrivateBin/compare/1.7.6...1.7.8
+(cherry picked from commit 7255241a519ca50e5bd9453cf59d625da9f2bcc0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/421294
-base-commit: bd8e95f548d5bf7c965b7cbe311bb75a976df7f9
+ pkgs/by-name/pr/privatebin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/privatebin/package.nix b/pkgs/by-name/pr/privatebin/package.nix
+index 1c9f228d0376..caa8fb582a4a 100644
+--- a/pkgs/by-name/pr/privatebin/package.nix
++++ b/pkgs/by-name/pr/privatebin/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "privatebin";
+-  version = "1.7.6";
++  version = "1.7.8";
+ 
+   src = fetchFromGitHub {
+     owner = "PrivateBin";
+     repo = "PrivateBin";
+     tag = finalAttrs.version;
+-    hash = "sha256-tKzuPpll1GOMlaIDfs5udXrHcTko6jmWJq4dPuPYy6Y=";
++    hash = "sha256-/28uzEDVEn7uy8c6/oCMFjKDJFPyHH50f890cc6fmjg=";
+   };
+ 
+   installPhase = ''

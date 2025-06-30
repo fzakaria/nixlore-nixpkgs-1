@@ -1,35 +1,37 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-05-30 -> 0-unstable-2025-06-30
-Date: Mon, 30 Jun 2025 04:00:38 +0000
-Message-ID: <420986.c3017697126@nixpkgs.nixlore.dev>
-In-Reply-To: <420986@nixpkgs.nixlore.dev>
-References: <420986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: cleanup and enable other Unix platforms
+Date: Mon, 30 Jun 2025 04:17:52 +0000
+Message-ID: <420855.rc2174182450@nixpkgs.nixlore.dev>
+In-Reply-To: <420855.patch.350b666a7332@nixpkgs.nixlore.dev>
+References: <420855@nixpkgs.nixlore.dev> <420855.patch.350b666a7332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420986#issuecomment-3017697126
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420855#discussion_r2174182450
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/st/star/package.nix b/pkgs/by-name/st/star/package.nix
+> @@ -19,10 +19,6 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  postPatch = ''
+> -    substituteInPlace Makefile --replace "/bin/rm" "rm"
+> -  '';
+> -
+>    nativeBuildInputs = [ xxd ];
+>  
+>    buildInputs = [ zlib ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```suggestion
+  buildInputs = [ zlib ] ++ lib.optionals stdenv.isDarwin [ llvmPackages.openmp ];
 
-Command: `nixpkgs-review pr 420986`
+  makeFlags = [ 
+    "CXXFLAGS_SIMD="
+  ];
 
-Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/15963050531
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ieda
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ieda
+  preBuild = ''
+    export CXXFLAGS="-std=c++14${lib.optionalString stdenv.isDarwin " -DSHM_NORESERVE=0"}"
+  '';
+```

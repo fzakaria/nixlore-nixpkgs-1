@@ -1,50 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pypy3Packages.celery.tests: fix the eval
-Date: Mon, 30 Jun 2025 20:04:10 +0000
-Message-ID: <421336.patch.ef6f34ec9d42@nixpkgs.nixlore.dev>
-In-Reply-To: <421336@nixpkgs.nixlore.dev>
-References: <421336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20250626 -> 20250630-2
+Date: Mon, 30 Jun 2025 20:04:55 +0000
+Message-ID: <421311.c3020531791@nixpkgs.nixlore.dev>
+In-Reply-To: <421311@nixpkgs.nixlore.dev>
+References: <421311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421336/commits/ef6f34ec9d429959bda626a25225d52d161451f6
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421311#issuecomment-3020531791
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change test eval vails as:
+## `nixpkgs-review` result
 
-    $ nix build --no-link -f. pypy3Packages.celery.tests
-    error:
-       … while evaluating the attribute 'sourcehut'
-         at pkgs/development/python-modules/celery/default.nix:122:26:
-          121|   passthru.tests = {
-          122|     inherit (nixosTests) sourcehut;
-             |                          ^
-          123|   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       error: attribute 'sourcehut' missing
-       at pkgs/development/python-modules/celery/default.nix:122:26:
-          121|   passthru.tests = {
-          122|     inherit (nixosTests) sourcehut;
-             |                          ^
-          123|   };
+Command: `nixpkgs-review pr 421311`
+Commit: `7db138cd3f949a141b94a081066e1f4d6860d552`
+
 ---
- pkgs/development/python-modules/celery/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index 3c76c588435a..3b3a3f584b05 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -118,10 +118,6 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "celery" ];
- 
--  passthru.tests = {
--    inherit (nixosTests) sourcehut;
--  };
--
-   meta = with lib; {
-     description = "Distributed task queue";
-     homepage = "https://github.com/celery/celery/";
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools

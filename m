@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appium-inspector: use electron_36
-Date: Mon, 30 Jun 2025 10:57:54 +0000
-Message-ID: <419966.c3018708476@nixpkgs.nixlore.dev>
-In-Reply-To: <419966@nixpkgs.nixlore.dev>
-References: <419966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron_34-bin: mark as insecure because it's EOL; electron-source.electron_34: remove as it's EOL
+Date: Mon, 30 Jun 2025 12:14:13 +0000
+Message-ID: <419903.c3018925685@nixpkgs.nixlore.dev>
+In-Reply-To: <419903@nixpkgs.nixlore.dev>
+References: <419903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419966#issuecomment-3018708476
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419903#issuecomment-3018925685
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #421214
+Could someone also merge #420519 before users start getting warnings about electron?

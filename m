@@ -1,17 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.systems: introduce toolchain, cc, and bintools attributes
-Date: Sun, 29 Jun 2025 20:25:25 +0000
-Message-ID: <365057.c3017074082@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 07:20:48 +0000
+Message-ID: <365057.c3018073538@nixpkgs.nixlore.dev>
 In-Reply-To: <365057@nixpkgs.nixlore.dev>
 References: <365057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#issuecomment-3017074082
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#issuecomment-3018073538
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but it is possible we could do better and make this less error‐prone – e.g. expose something `stdenv.hostPlatform.cxxlib == lib.toolchain.cxxlib.libcxx` to compare against, or `lib.toolchain.isLibcxx stdenv.hostPlatform`.
+> Maybe the existing `lib.systems.inspect` functionality offers everything we need here and we can just define patterns? But I think we should figure out what we want these checks to look like before migrating them across the tree. @alyssais Do you have any opinions on this?
 
-100% agree on this
+Not especially, although reusing an existing mechanism sounds nice if it's workable.

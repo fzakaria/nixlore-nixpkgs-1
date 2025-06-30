@@ -1,19 +1,23 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "sokai" <sokai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update cross-compilation.chapter.md
-Date: Mon, 30 Jun 2025 20:09:48 +0000
-Message-ID: <420549.c3020544427@nixpkgs.nixlore.dev>
-In-Reply-To: <420549@nixpkgs.nixlore.dev>
-References: <420549@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: devenv
+Date: Mon, 30 Jun 2025 20:45:38 +0000
+Message-ID: <420134.c3020636552@nixpkgs.nixlore.dev>
+In-Reply-To: <420134@nixpkgs.nixlore.dev>
+References: <420134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420549#issuecomment-3020544427
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420134#issuecomment-3020636552
+X-GitHub-Login: sokai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there was discussion over the glibc target triple in [the original PR for these docs](https://github.com/NixOS/nixpkgs/pull/166991#discussion_r841844677).
+FYI: https://github.com/cachix/devenv/issues/1957#issuecomment-3017322393
+> **Status update**
+> 
+> nixos-unstable: [resolved](https://status.nixos.org/)
+> nixpkgs-unstable: [resolved](https://status.nixos.org/)
+> nixos-25.05: waiting on https://github.com/NixOS/nixpkgs/pull/420262
+> […]
 
-`(bar, bar, *)` glibc does raise an eyebrow, because that would represent a derivation that the build machine may be incapable of realizing. i expect you're right in changing this to `(foo, bar, *)`.
-
-tagging @Ericson2314 to confirm or advise, per your involvement in the original docs here.
+_#ty!_

@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.setuptools: CVE-2025-47273
-Date: Mon, 30 Jun 2025 21:16:04 +0000
-Message-ID: <421343.closed.1751318164@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 21:16:05 +0000
+Message-ID: <421343.reopened.1751318165@nixpkgs.nixlore.dev>
 In-Reply-To: <421343@nixpkgs.nixlore.dev>
 References: <421343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

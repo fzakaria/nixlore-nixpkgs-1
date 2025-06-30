@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perses: 0.51.0 -> 0.51.1
-Date: Mon, 30 Jun 2025 07:44:19 +0000
-Message-ID: <420564.c3018132907@nixpkgs.nixlore.dev>
-In-Reply-To: <420564@nixpkgs.nixlore.dev>
-References: <420564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargoSetupHook, rustc: Force frame pointers for !isx86_32
+Date: Mon, 30 Jun 2025 07:45:24 +0000
+Message-ID: <420797.rc2174439243@nixpkgs.nixlore.dev>
+In-Reply-To: <420797.rc2174432284@nixpkgs.nixlore.dev>
+References: <420797@nixpkgs.nixlore.dev> <420797.rc2174432284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420564#issuecomment-3018132907
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420797#discussion_r2174439243
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -105,8 +111,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +  ${
+> +    if stdenv.hostPlatform.rust.cargoEnvVarTarget != stdenv.targetPlatform.rust.cargoEnvVarTarget then
+> +      "CARGO_TARGET_${stdenv.targetPlatform.rust.cargoEnvVarTarget}_RUSTFLAGS"
+> +    else
+> +      null
+> +  } =
+> +    rustFlagsFor stdenv.targetPlatform;
+
+oooh, i completely missed that option somehow. i'll take a look

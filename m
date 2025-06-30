@@ -1,22 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] postgresql_18: init at 18beta1
-Date: Mon, 30 Jun 2025 06:59:18 +0000
-Message-ID: <411958.rc2174363188@nixpkgs.nixlore.dev>
-In-Reply-To: <411958.patch.6cdfc25ae47e@nixpkgs.nixlore.dev>
-References: <411958@nixpkgs.nixlore.dev> <411958.patch.6cdfc25ae47e@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 07:02:12 +0000
+Message-ID: <411958.rc2174367521@nixpkgs.nixlore.dev>
+In-Reply-To: <411958.rc2174361722@nixpkgs.nixlore.dev>
+References: <411958@nixpkgs.nixlore.dev> <411958.rc2174361722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#discussion_r2174363188
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#discussion_r2174367521
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/18.nix b/pkgs/servers/sql/postgresql/18.nix
-> @@ -0,0 +1,15 @@
-> +{ self, ... }@args:
-> +self.lib.warn "PostgreSQL 18 is currently in beta" (
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -135,6 +141,9 @@ let
+>        olderThan = lib.versionOlder version;
+>        lz4Enabled = atLeast "14";
+>        zstdEnabled = atLeast "15";
+> +      libcurlEnabled = atLeast "18" && curlSupport;
+> +      libnumaEnabled = atLeast "18" && stdenv'.hostPlatform.isLinux;
+> +      liburingEnabled = atLeast "18" && stdenv'.hostPlatform.isLinux;
 
-This will fail CI's eval, because warnings are not allowed.
+> We will also need to test various other builds like pkgsStatic
 
-The warning I meant was in the NixOS module, not in the package.
+While at this, is there a better way to test my builds? I currently do:
+
+`nix build -L --rebuild .#postgresql_18`

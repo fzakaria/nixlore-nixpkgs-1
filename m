@@ -1,34 +1,17 @@
-From: "airRnot1106" <airRnot1106@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] similarity: init at 0.2.4
-Date: Mon, 30 Jun 2025 15:51:01 +0000
-Message-ID: <419901.c3019733360@nixpkgs.nixlore.dev>
-In-Reply-To: <419901@nixpkgs.nixlore.dev>
-References: <419901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
+Date: Mon, 30 Jun 2025 16:00:59 +0000
+Message-ID: <419604.c3019767102@nixpkgs.nixlore.dev>
+In-Reply-To: <419604@nixpkgs.nixlore.dev>
+References: <419604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419901#issuecomment-3019733360
-X-GitHub-Login: airRnot1106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3019767102
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I agree. Let's hope for `buildBunModule`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419901`
-Commit: `4e48e3571beacafacb8a0c298e707e75677b1a29`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- similarity
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- similarity
+seems pretty stale, sadly

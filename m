@@ -1,60 +1,35 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dowhen: init at 0.1.0
-Date: Mon, 30 Jun 2025 18:55:23 +0000
-Message-ID: <421315.c3020355166@nixpkgs.nixlore.dev>
-In-Reply-To: <421315@nixpkgs.nixlore.dev>
-References: <421315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dam: init at 0-unstable-2025-04-20
+Date: Mon, 30 Jun 2025 18:57:06 +0000
+Message-ID: <421263.rc2175699954@nixpkgs.nixlore.dev>
+In-Reply-To: <421263.patch.d4f30bd00bb3@nixpkgs.nixlore.dev>
+References: <421263@nixpkgs.nixlore.dev> <421263.patch.d4f30bd00bb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421315#issuecomment-3020355166
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421263#discussion_r2175699954
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/da/dam/package.nix b/pkgs/by-name/da/dam/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://codeberg.org/sewn/dam";
+> +    description = "Dam is a itsy-bitsy dwm-esque bar for river";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ kkflt ];
+> +    platforms = platforms.linux;
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421315`
-Commit: `9bac0fac14835bc0c6abc3ae59f0d2988e0b0e69`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.dowhen
-- python312Packages.dowhen.dist
-- python313Packages.dowhen
-- python313Packages.dowhen.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.dowhen
-- python312Packages.dowhen.dist
-- python313Packages.dowhen
-- python313Packages.dowhen.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.dowhen
-- python312Packages.dowhen.dist
-- python313Packages.dowhen
-- python313Packages.dowhen.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.dowhen
-- python312Packages.dowhen.dist
-- python313Packages.dowhen
-- python313Packages.dowhen.dist
+```suggestion
+  meta = {
+    homepage = "https://codeberg.org/sewn/dam";
+    description = "Itsy-bitsy dwm-esque bar for river";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ kkflt ];
+    platforms = lib.platforms.linux;
+  };
+```

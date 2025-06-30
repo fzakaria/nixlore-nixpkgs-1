@@ -1,27 +1,17 @@
-From: "Redlonghead" <Redlonghead@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pakku: init at 1.2.1
-Date: Mon, 30 Jun 2025 02:01:11 +0000
-Message-ID: <421153.c3017504309@nixpkgs.nixlore.dev>
-In-Reply-To: <421153@nixpkgs.nixlore.dev>
-References: <421153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.17.1 -> 0.21.0
+Date: Mon, 30 Jun 2025 02:03:00 +0000
+Message-ID: <421154.c3017506778@nixpkgs.nixlore.dev>
+In-Reply-To: <421154@nixpkgs.nixlore.dev>
+References: <421154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421153#issuecomment-3017504309
-X-GitHub-Login: Redlonghead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421154#issuecomment-3017506778
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Superseded by #417968 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421153`
-Commit: `ceb9cde7d10522fbfb29603e5e5efba90f2f5399`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pakku
+This uses the previous package expression, which was sourcing from PyPI. The updated package expression in the linked PR changes it to source from GitHub, since upstream now correctly vendors the `Cargo.lock` file.

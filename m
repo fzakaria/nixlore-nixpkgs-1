@@ -1,15 +1,25 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh: Cannot override HISTFILE in .zshenv
-Date: Mon, 30 Jun 2025 05:00:03 +0000
-Message-ID: <421160.c3017804985@nixpkgs.nixlore.dev>
-In-Reply-To: <421160@nixpkgs.nixlore.dev>
-References: <421160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] star: add aarch64 and darwin support
+Date: Mon, 30 Jun 2025 05:00:05 +0000
+Message-ID: <421164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421160#issuecomment-3017804985
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421164
+X-GitHub-Login: cameronraysmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zsh history is purely an interactive feature, try setting that variable in zshrc instead
+Adds support for aarch64-linux and darwin to the star package.
+
+Stacked on 
+
+- #420855
+
+Resolves 
+
+- #420249
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421164
+base-commit: ca3a2f060a76c364d621a69a65b765e9606be911

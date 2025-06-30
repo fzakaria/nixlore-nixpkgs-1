@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] tclPackages.rl_json: 0.15.2 -> 0.15.3
-Date: Mon, 30 Jun 2025 11:58:11 +0000
-Message-ID: <421225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tclPackages.rl_json: 0.15.2 -> 0.15.3
+Date: Mon, 30 Jun 2025 11:58:12 +0000
+Message-ID: <421225.patch.e2d9617895e2@nixpkgs.nixlore.dev>
+In-Reply-To: <421225@nixpkgs.nixlore.dev>
+References: <421225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421225/commits/e2d9617895e25c54c38f0ceba5c50d40fcb22210
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #420288.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Diff: https://github.com/RubyLane/rl_json/compare/0.15.2...0.15.3
+(cherry picked from commit 11c5ba8107f031783f337967f92c29895c24319e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/421225
-base-commit: 8fc2228d96320a8c734c068ba706787f572057fc
+ pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
+index 7a10f70c8d5d..fd67dfc347f9 100644
+--- a/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
++++ b/pkgs/development/tcl-modules/by-name/rl/rl_json/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rl_json";
+-  version = "0.15.2";
++  version = "0.15.3";
+ 
+   src = fetchFromGitHub {
+     owner = "RubyLane";
+     repo = "rl_json";
+     rev = finalAttrs.version;
+-    hash = "sha256-y62N4DK80baJx7tQ562ZWOEpKcDldKS1pEwR7NpzuZQ=";
++    hash = "sha256-JyJBf8lMrO/P5grOMojqs1PRoMPRsPWGQYS33eB7bRI=";
+     fetchSubmodules = true;
+   };
+ 

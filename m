@@ -1,15 +1,15 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: asciinema_3: Please add man page
-Date: Mon, 30 Jun 2025 07:33:34 +0000
-Message-ID: <417852.c3018105009@nixpkgs.nixlore.dev>
-In-Reply-To: <417852@nixpkgs.nixlore.dev>
-References: <417852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: 1.45.1 -> 1.46.0
+Date: Mon, 30 Jun 2025 08:34:52 +0000
+Message-ID: <417831.merged.1751272492@nixpkgs.nixlore.dev>
+In-Reply-To: <417831@nixpkgs.nixlore.dev>
+References: <417831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417852#issuecomment-3018105009
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417831
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay, I still keep this issue in mind but I've been busy quite a lot. If anything important doesn't come up, I could look into it this week.
+Merged into master as 0bdc8e8174a179cfce853947b1b69d1b2ad7e5da.

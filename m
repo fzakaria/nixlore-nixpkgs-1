@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: ship the minimal ISO with networkmanager
-Date: Mon, 30 Jun 2025 07:39:59 +0000
-Message-ID: <421082.rc2174429539@nixpkgs.nixlore.dev>
-In-Reply-To: <421082.rc2173896982@nixpkgs.nixlore.dev>
-References: <421082@nixpkgs.nixlore.dev> <421082.rc2173896982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmtp: fix built against `gettext-0.25`
+Date: Mon, 30 Jun 2025 07:43:23 +0000
+Message-ID: <421167.c3018130590@nixpkgs.nixlore.dev>
+In-Reply-To: <421167@nixpkgs.nixlore.dev>
+References: <421167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421082#discussion_r2174429539
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421167#issuecomment-3018130590
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-> @@ -52,5 +52,13 @@
-> [...]
->  
-> +  # Provide networkmanager for easy network configuration.
-> +  networking.networkmanager = {
-> +    enable = true;
-> +    # Ship without the VPN plugins
-> +    enableDefaultPlugins = false;
-> +  };
-> +  networking.wireless.enable = lib.mkImageMediaOverride false;
-
-Updated, thanks.
+@OfBorg build libmtp

@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wipeout-rewrite: 0-unstable-2025-04-26 -> 0-unstable-2025-06-14
-Date: Mon, 30 Jun 2025 01:28:24 +0000
-Message-ID: <421151.patch.13071503d2f1@nixpkgs.nixlore.dev>
-In-Reply-To: <421151@nixpkgs.nixlore.dev>
-References: <421151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squashfsTools: update hash to latest changes on 4.6.1 tag
+Date: Mon, 30 Jun 2025 01:29:17 +0000
+Message-ID: <421152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421151/commits/13071503d2f1898acb47bdedee087c3c87d312c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421152
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wipeout-rewrite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+While bootstrapping NixOS from source, I found that this package no longer builds without the cache. Update the hash to make nixpkgs more reproducible from source
 
-diff --git a/pkgs/by-name/wi/wipeout-rewrite/package.nix b/pkgs/by-name/wi/wipeout-rewrite/package.nix
-index 61c3285e0316..80dd8d6324e0 100644
---- a/pkgs/by-name/wi/wipeout-rewrite/package.nix
-+++ b/pkgs/by-name/wi/wipeout-rewrite/package.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wipeout-rewrite";
--  version = "0-unstable-2025-04-26";
-+  version = "0-unstable-2025-06-14";
- 
-   src = fetchFromGitHub {
-     owner = "phoboslab";
-     repo = "wipeout-rewrite";
--    rev = "38159b447c53fe9d0e3a02c82f2c20eb21138afb";
--    hash = "sha256-dB90khtdj2386SYiHxE3OYt8iJjy640/4VRXGjqh1ww=";
-+    rev = "e510130d893f24f9524c1413a4587996b9ff867c";
-+    hash = "sha256-qKtOdDzRP0IjwS6dXEya06nJ9AMCpUNLwtf4RF3o9r4=";
-   };
- 
-   enableParallelBuilding = true;
+- [x] check source diff against cache (thank you @ruuda!)
+- [x] check release ISO builds before/after
+
+Steps to reproduce:
+```
+rm -ri /nix/store/*squashfs* # DANGER
+nix-build --option build-use-substitutes false -A pkgs.squashfsTools
+````
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421152
+base-commit: 8fea775134c1bb287044a81e4a4cd6d9506cfcfb

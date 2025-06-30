@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecapture: 1.2.0 -> 1.3.1
-Date: Mon, 30 Jun 2025 22:04:36 +0000
-Message-ID: <421353.patch.74a86de1216b@nixpkgs.nixlore.dev>
-In-Reply-To: <421353@nixpkgs.nixlore.dev>
-References: <421353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: 0-nightly-2025-06-21 -> 0-nightly-2025-06-30
+Date: Mon, 30 Jun 2025 22:09:27 +0000
+Message-ID: <421303.r2972901466@nixpkgs.nixlore.dev>
+In-Reply-To: <421303@nixpkgs.nixlore.dev>
+References: <421303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421353/commits/74a86de1216b0b57d413d7df065de69ce165e4d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421303#pullrequestreview-2972901466
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecapture/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
-index 2e588fbe8d06..32dd635acf1b 100644
---- a/pkgs/by-name/ec/ecapture/package.nix
-+++ b/pkgs/by-name/ec/ecapture/package.nix
-@@ -22,13 +22,13 @@
- 
- buildGoModule rec {
-   pname = "ecapture";
--  version = "1.2.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "gojue";
-     repo = "ecapture";
-     tag = "v${version}";
--    hash = "sha256-4cdjdTJjblI6ywpVE1/ZuM4gGkD2uZdfwfFx2gtr5yE=";
-+    hash = "sha256-SY7Q8WlxE473An6/MntjPaIT3mFE/u9JJS6nb8BWiuQ=";
-     fetchSubmodules = true;
-   };
- 
+Reviewed-by: jchv <jchv@users.noreply.github.com>

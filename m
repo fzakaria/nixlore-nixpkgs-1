@@ -1,17 +1,18 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "cipharius" <cipharius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Package_=E2=80=98dpkg-1.22.19=E2=80=99_is_marked_as_broken,?= =?utf-8?q?_refusing_to_evaluate.?=
-Date: Mon, 30 Jun 2025 05:45:26 +0000
-Message-ID: <421057.c3017879138@nixpkgs.nixlore.dev>
-In-Reply-To: <421057@nixpkgs.nixlore.dev>
-References: <421057@nixpkgs.nixlore.dev>
+Subject: Re: arcan: disable tracy
+Date: Mon, 30 Jun 2025 05:47:36 +0000
+Message-ID: <421103.c3017882530@nixpkgs.nixlore.dev>
+In-Reply-To: <421103@nixpkgs.nixlore.dev>
+References: <421103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421057#issuecomment-3017879138
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421103#issuecomment-3017882530
+X-GitHub-Login: cipharius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please provide more information or use the build failure issue template so that we can attempt to reproduce this.
+> Is there a doc somewhere that mentions the disabled by default stuff?
 
-Sorry that I'm not so fluent in Nix. I got this failure after I updated my current unmodified Nix configuration with upstream changes. If you could provide some debugging steps, I am glad to use them and share the results here.
+Defaults are defined and documented in the CMakeLists so users see the configuration options and defaults when they run `cmake`.
+<https://chiselapp.com/user/letoram/repository/arcan/file?ci=tip&name=src/CMakeLists.txt&ln=184-195>

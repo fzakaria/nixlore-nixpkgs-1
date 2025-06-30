@@ -1,19 +1,31 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Lix CVE-2025-46415 (critical) bugfixes
-Date: Mon, 30 Jun 2025 00:25:50 +0000
-Message-ID: <421138.c3017340624@nixpkgs.nixlore.dev>
-In-Reply-To: <421138@nixpkgs.nixlore.dev>
-References: <421138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
+Date: Mon, 30 Jun 2025 00:29:39 +0000
+Message-ID: <421104.rc2174024638@nixpkgs.nixlore.dev>
+In-Reply-To: <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
+References: <421104@nixpkgs.nixlore.dev> <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421138#issuecomment-3017340624
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2174024638
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff looks good, built lix_2_9{1,2,3} on x86_64-linux ✔️
-> 
-> Assuming that the upstream release is fine (did not test for the actual big being fixed here)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -50,99 +52,102 @@ This section describes in some detail how changes can be made and proposed with
+> [...]
+>  
+>  ### Pull request template
+>  [pr-template]: #pull-request-template
+>  
+> -The pull request template helps determine what steps have been made for a contribution so far, and will help guide maintainers on the status of a change.
+> -The motivation section of the PR should include any extra details the title does not address and link any existing issues related to the pull request.
+> +The pull request template helps to determine which steps have been taken so far.
+> +The motivation section should include details the title does not address and link existing related issues.
 
-We did a lot of QA and testing, we believe the big thing is fixed (we pray for no other big things but we are confident).
+```suggestion
+Details not covered by the title and any links to existing related issues should go at the top.
+```
+
+The "Motivation" header has been removed

@@ -1,17 +1,20 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Freecad: fix build with vtk 9.5
-Date: Mon, 30 Jun 2025 16:56:45 +0000
-Message-ID: <421276.c3020004574@nixpkgs.nixlore.dev>
-In-Reply-To: <421276@nixpkgs.nixlore.dev>
-References: <421276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] fflogs: 8.17.13 -> 8.17.18
+Date: Mon, 30 Jun 2025 16:58:51 +0000
+Message-ID: <421295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421276#issuecomment-3020004574
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421295
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vtk 9.5 draft pr is here. https://github.com/NixOS/nixpkgs/pull/417613.
+Bot-based backport to `release-25.05`, triggered by a label in #412461.
 
-No idea why CI is failing.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421295
+base-commit: bd8e95f548d5bf7c965b7cbe311bb75a976df7f9

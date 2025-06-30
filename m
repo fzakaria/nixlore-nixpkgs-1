@@ -1,15 +1,20 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: 4.0.8 -> 4.0.10
-Date: Mon, 30 Jun 2025 12:47:50 +0000
-Message-ID: <419969.merged.1751287670@nixpkgs.nixlore.dev>
-In-Reply-To: <419969@nixpkgs.nixlore.dev>
-References: <419969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
+Date: Mon, 30 Jun 2025 13:34:33 +0000
+Message-ID: <420043.c3019187367@nixpkgs.nixlore.dev>
+In-Reply-To: <420043@nixpkgs.nixlore.dev>
+References: <420043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419969
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#issuecomment-3019187367
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca3a2f060a76c364d621a69a65b765e9606be911.
+<https://github.com/linux-audit/audit-userspace/issues/469#issuecomment-3018860492>
+> A new release is planned for next Monday
+
+if this isn't merged by then, i'll bump to 4.0.6 (assuming that is the next release tag) instead of fetching the patch.
+
+It might also make sense to test service restarting in the VM test, though i did so by adding that on my local branch and it "just worked", so chances are we are unaffected by that.

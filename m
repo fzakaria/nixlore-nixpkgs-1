@@ -1,31 +1,91 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nexusmods-app: fix desktop entry
-Date: Mon, 30 Jun 2025 17:17:01 +0000
-Message-ID: <421259.rc2175551772@nixpkgs.nixlore.dev>
-In-Reply-To: <421259.rc2175313703@nixpkgs.nixlore.dev>
-References: <421259@nixpkgs.nixlore.dev> <421259.rc2175313703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ase: fix broken build in sandbox
+Date: Mon, 30 Jun 2025 17:17:04 +0000
+Message-ID: <421290.c3020077506@nixpkgs.nixlore.dev>
+In-Reply-To: <421290@nixpkgs.nixlore.dev>
+References: <421290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421259#discussion_r2175551772
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421290#issuecomment-3020077506
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-> @@ -75,11 +73,16 @@ buildDotnetModule (finalAttrs: {
-> [...]
-> +    }
-> +
->      # Desktop entry
->      # As per #308324, use mainProgram from PATH, instead of $out/bin/NexusMods.App
->      install -D -m 444 -t $out/share/applications src/NexusMods.App/com.nexusmods.app.desktop
->      substituteInPlace $out/share/applications/com.nexusmods.app.desktop \
-> -      --replace-fail '${"$"}{INSTALL_EXEC}' "${finalAttrs.meta.mainProgram}"
-> +      --replace-fail "$(template INSTALL_EXEC)" "${finalAttrs.meta.mainProgram}" \
+## `nixpkgs-review` result
 
-> something like `\\''${INSTALL_EXEC}`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Looking more closely, you're right that would work. It'd render as the bash literal `\${INSTALL_EXEC}`, meaning we wouldn't need single quotes around the shell arg.
+Command: `nixpkgs-review pr 421290`
+Commit: `86b0b391d6e08bc6d06d11641a60b5aa917b546b`
 
-Personally, I think I prefer the `toShellVars` approach though... It removes all ambiguity regarding what's being escaped for nix and what's being escaped for bash :thinking:
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- python312Packages.pymatgen
+- python312Packages.pymatgen.dist
+- python312Packages.simple-dftd3
+- python312Packages.simple-dftd3.dist
+- python312Packages.sumo
+- python312Packages.sumo.dist
+- python313Packages.simple-dftd3
+- python313Packages.simple-dftd3.dist
+
+  :white_check_mark: 28 packages built:
+
+- molbar (python313Packages.molbar)
+- molbar.dist (python313Packages.molbar.dist)
+- python312Packages.ase
+- python312Packages.ase.dist
+- python312Packages.boltztrap2
+- python312Packages.boltztrap2.dist
+- python312Packages.dscribe
+- python312Packages.dscribe.dist
+- python312Packages.gpaw
+- python312Packages.gpaw.dist
+- python312Packages.molbar
+- python312Packages.molbar.dist
+- python312Packages.nglview
+- python312Packages.nglview.dist
+- python312Packages.qcengine
+- python312Packages.qcengine.dist
+- python313Packages.ase
+- python313Packages.ase.dist
+- python313Packages.boltztrap2
+- python313Packages.boltztrap2.dist
+- python313Packages.dscribe
+- python313Packages.dscribe.dist
+- python313Packages.gpaw
+- python313Packages.gpaw.dist
+- python313Packages.nglview
+- python313Packages.nglview.dist
+- python313Packages.qcengine
+- python313Packages.qcengine.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python312Packages.pymatgen
+<pre>SKIPPED [1] tests/transformations/test_advanced_transformations.py:549: enum_lib not present.
+SKIPPED [1] tests/transformations/test_advanced_transformations.py:607: mcsqs not present.
+SKIPPED [1] tests/io/test_phonopy.py:244: Phonopy not present
+SKIPPED [1] tests/transformations/test_advanced_transformations.py:617: mcsqs not present.
+SKIPPED [1] tests/transformations/test_advanced_transformations.py:638: mcsqs not present.
+SKIPPED [1] tests/transformations/test_advanced_transformations.py:670: icet not installed.
+SKIPPED [1] tests/transformations/test_advanced_transformations.py:656: icet not installed.
+SKIPPED [1] tests/transformations/test_advanced_transformations.py:681: icet not installed.
+SKIPPED [1] tests/transformations/test_advanced_transformations.py:874: hiphive not present
+SKIPPED [1] tests/transformations/test_site_transformations.py:214: enum_lib not present.
+SKIPPED [1] tests/phonon/test_gruneisen.py:139: Phonopy not present
+SKIPPED [1] tests/transformations/test_standard_transformations.py:237: enum_lib not present.
+SKIPPED [1] tests/transformations/test_standard_transformations.py:254: enum_lib not present.
+SKIPPED [1] tests/transformations/test_standard_transformations.py:272: enum_lib not present.
+SKIPPED [1] tests/transformations/test_standard_transformations.py:278: enum_lib not present.
+SKIPPED [1] tests/transformations/test_advanced_transformations.py:158: enum_lib not present.
+SKIPPED [1] tests/transformations/test_advanced_transformations.py:188: enum_lib not present.
+SKIPPED [3] tests/analysis/test_bond_dissociation.py:17: could not import 'openbabel': No module named 'openbabel'
+SKIPPED [1] tests/core/test_surface.py:700: This test relies on neighbor orders and is hard coded. Disable temporarily
+5 failed, 2881 passed, 198 skipped, 456717 warnings in 156.67s (0:02:36)</pre>

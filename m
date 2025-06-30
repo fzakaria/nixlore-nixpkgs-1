@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh got broken by Nix 2.25 or 2.26
-Date: Mon, 30 Jun 2025 14:06:56 +0000
-Message-ID: <400784.c3019306734@nixpkgs.nixlore.dev>
-In-Reply-To: <400784@nixpkgs.nixlore.dev>
-References: <400784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp3: add meta.changelog, modernize
+Date: Mon, 30 Jun 2025 17:58:22 +0000
+Message-ID: <400618.c3020197675@nixpkgs.nixlore.dev>
+In-Reply-To: <400618@nixpkgs.nixlore.dev>
+References: <400618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400784#issuecomment-3019306734
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400618#issuecomment-3020197675
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My Nix daemon is the latest Lix now and this problem still persists.
+This has mostly trivial changes, three approvals - and a merge conflict.

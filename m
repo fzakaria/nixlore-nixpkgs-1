@@ -1,15 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_34-bin: mark as insecure because it's EOL; electron-source.electron_34: remove as it's EOL
-Date: Mon, 30 Jun 2025 12:14:13 +0000
-Message-ID: <419903.c3018925685@nixpkgs.nixlore.dev>
-In-Reply-To: <419903@nixpkgs.nixlore.dev>
-References: <419903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emscripten: 4.0.8 -> 4.0.10
+Date: Mon, 30 Jun 2025 12:32:13 +0000
+Message-ID: <419969.r2971053628@nixpkgs.nixlore.dev>
+In-Reply-To: <419969@nixpkgs.nixlore.dev>
+References: <419969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419903#issuecomment-3018925685
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419969#pullrequestreview-2971053628
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone also merge #420519 before users start getting warnings about electron?
+Approved.
+
+Reviewed-by: starsep <starsep@users.noreply.github.com>

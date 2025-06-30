@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "szkiba" <szkiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtfutil: 0.43.0 -> 0.44.1
-Date: Mon, 30 Jun 2025 03:40:16 +0000
-Message-ID: <420779.c3017666536@nixpkgs.nixlore.dev>
-In-Reply-To: <420779@nixpkgs.nixlore.dev>
-References: <420779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xk6: 1.0.0 -> 1.0.1
+Date: Mon, 30 Jun 2025 03:53:01 +0000
+Message-ID: <420801.r2969818539@nixpkgs.nixlore.dev>
+In-Reply-To: <420801@nixpkgs.nixlore.dev>
+References: <420801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420779#issuecomment-3017666536
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420801#pullrequestreview-2969818539
+X-GitHub-Login: szkiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+LGTM
+
+Reviewed-by: szkiba <szkiba@users.noreply.github.com>

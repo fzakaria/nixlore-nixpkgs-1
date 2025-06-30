@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speakersafetyd: reapply 1.0.2 -> 1.1.2 bump, fix startup
-Date: Sun, 29 Jun 2025 23:59:24 +0000
-Message-ID: <420996.r2969594934@nixpkgs.nixlore.dev>
-In-Reply-To: <420996@nixpkgs.nixlore.dev>
-References: <420996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-core: 0.3.65 -> 0.3.66
+Date: Mon, 30 Jun 2025 00:01:51 +0000
+Message-ID: <420699.merged.1751241711@nixpkgs.nixlore.dev>
+In-Reply-To: <420699@nixpkgs.nixlore.dev>
+References: <420699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420996#pullrequestreview-2969594934
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420699
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into master as 6a82bac79c11f63ab13c0d34eb23efdea313e09a.

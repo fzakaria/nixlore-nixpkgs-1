@@ -1,8 +1,8 @@
 From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skim: 0.20.1 -> 0.20.2
-Date: Mon, 30 Jun 2025 04:39:30 +0000
-Message-ID: <421162.closed.1751258370@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jun 2025 04:39:33 +0000
+Message-ID: <421162.reopened.1751258373@nixpkgs.nixlore.dev>
 In-Reply-To: <421162@nixpkgs.nixlore.dev>
 References: <421162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

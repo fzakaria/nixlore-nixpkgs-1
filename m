@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GNOME updates 2025-06-28
-Date: Mon, 30 Jun 2025 13:47:37 +0000
-Message-ID: <420737.merged.1751291257@nixpkgs.nixlore.dev>
-In-Reply-To: <420737@nixpkgs.nixlore.dev>
-References: <420737@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: texliveFull
+Date: Mon, 30 Jun 2025 13:53:17 +0000
+Message-ID: <421014.c3019257918@nixpkgs.nixlore.dev>
+In-Reply-To: <421014@nixpkgs.nixlore.dev>
+References: <421014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420737
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421014#issuecomment-3019257918
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8459d97bfc1d9723f91bafab5f8e12f326542d3.
+I think I'm almost there actually. I still have some tests running in a VM and will open a PR after that. If you could verify that PR afterwards, that would be great.

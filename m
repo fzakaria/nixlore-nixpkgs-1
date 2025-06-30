@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "outfoxxed" <outfoxxed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regbot: 0.8.3 -> 0.9.0
-Date: Mon, 30 Jun 2025 19:13:21 +0000
-Message-ID: <421322.patch.f1bb8ebfc10c@nixpkgs.nixlore.dev>
-In-Reply-To: <421322@nixpkgs.nixlore.dev>
-References: <421322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: add support for webp images
+Date: Mon, 30 Jun 2025 19:14:41 +0000
+Message-ID: <421222.c3020415361@nixpkgs.nixlore.dev>
+In-Reply-To: <421222@nixpkgs.nixlore.dev>
+References: <421222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421322/commits/f1bb8ebfc10c332e49d691fff16fe7efe4772c62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421222#issuecomment-3020415361
+X-GitHub-Login: outfoxxed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is not a dependency and I don't think it makes sense to treat it as one. Adding this to your system's Qt path should work equally well.
 
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index 919e154a60df..03cd1b939861 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -18,16 +18,16 @@ in
- 
- buildGoModule rec {
-   pname = "regclient";
--  version = "0.8.3";
-+  version = "0.9.0";
-   tag = "v${version}";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     rev = tag;
--    sha256 = "sha256-vuZPd51nzCasV3WWulbKCQnqVkupMu5jQhQypvTKGvk=";
-+    sha256 = "sha256-FVXTEP1CNlKmuorNxRE2SeiA90u2rz8sXELBtfRm9z0=";
-   };
--  vendorHash = "sha256-ad7IPiOMG4G80BdAZz7IN0hBPJgUIVdO9oFlM7IDmp8=";
-+  vendorHash = "sha256-MP/drjUbST5s3NKQ6omVOLSvl4rdPSfVaM0zlF/9Cq0=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+A better solution might be to list this, as well as qt5compat and qtmultimedia on the wiki.

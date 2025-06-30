@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gautier DI FOLCO" <gautier.difolco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nixos/prometheus.alertmanagerIrcRelay: fix network-online.target ordering but not depending warning
-Date: Mon, 30 Jun 2025 10:27:05 +0000
-Message-ID: <421206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus.alertmanagerIrcRelay: fix network-online.target ordering but not depending warning
+Date: Mon, 30 Jun 2025 10:27:06 +0000
+Message-ID: <421206.patch.fa645578068c@nixpkgs.nixlore.dev>
+In-Reply-To: <421206@nixpkgs.nixlore.dev>
+References: <421206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421206/commits/fa645578068cbc9ddaa27e7bcca9ef9e9ad4c9db
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #358851.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c689716d48cfa92995ccee73e04cef402ac13965)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/421206
-base-commit: 71dd9cc0b0de6d3dc61aed83e4c094469a5fc6ef
+ .../services/monitoring/prometheus/alertmanager-irc-relay.nix    | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager-irc-relay.nix b/nixos/modules/services/monitoring/prometheus/alertmanager-irc-relay.nix
+index c0268941dde7..a5659c3bfbd9 100644
+--- a/nixos/modules/services/monitoring/prometheus/alertmanager-irc-relay.nix
++++ b/nixos/modules/services/monitoring/prometheus/alertmanager-irc-relay.nix
+@@ -58,6 +58,7 @@ in
+ 
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network-online.target" ];
++      wants = [ "network-online.target" ];
+ 
+       serviceConfig = {
+         ExecStart = ''

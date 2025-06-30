@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sourcepawn-studio: 8.1.6 -> 8.1.7
-Date: Mon, 30 Jun 2025 20:36:28 +0000
-Message-ID: <421339.patch.a0d3df39a9d1@nixpkgs.nixlore.dev>
-In-Reply-To: <421339@nixpkgs.nixlore.dev>
-References: <421339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.20.0 -> 4.21.0
+Date: Mon, 30 Jun 2025 20:39:50 +0000
+Message-ID: <421243.r2972608972@nixpkgs.nixlore.dev>
+In-Reply-To: <421243@nixpkgs.nixlore.dev>
+References: <421243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421339/commits/a0d3df39a9d1d1d8dfc460141e999fa8ef0dd218
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421243#pullrequestreview-2972608972
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sourcepawn-studio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/so/sourcepawn-studio/package.nix b/pkgs/by-name/so/sourcepawn-studio/package.nix
-index 1a9d6f9d8be0..1b7e0087dfc5 100644
---- a/pkgs/by-name/so/sourcepawn-studio/package.nix
-+++ b/pkgs/by-name/so/sourcepawn-studio/package.nix
-@@ -8,17 +8,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sourcepawn-studio";
--  version = "8.1.6";
-+  version = "8.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "Sarrus1";
-     repo = "sourcepawn-studio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XDvVOY1BueavFe9pHMGLDZRaKbDq78xQAUMPVNKG04M=";
-+    hash = "sha256-f7mBsBITBmgoGfiAzdQpZQnSY/9WYJ91uCJxCu755tU=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-o4mGOsoayR39gyV5Jit3ZEkdDllqNklfaHs0Oxw+tDc=";
-+  cargoHash = "sha256-NQHetE5z8pgTtPjbc9PK3X4FEw7fL7n+ZGyzmQ5JBPM=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

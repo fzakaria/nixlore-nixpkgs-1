@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Chan-Siu-Man" <Chan-Siu-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlt: 7.30.0 -> 7.32.0
-Date: Sun, 29 Jun 2025 23:44:16 +0000
-Message-ID: <412941.c3017281920@nixpkgs.nixlore.dev>
-In-Reply-To: <412941@nixpkgs.nixlore.dev>
-References: <412941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docbook2x: add `opensp` to `nativeBuildInputs`
+Date: Mon, 30 Jun 2025 03:30:21 +0000
+Message-ID: <412736.c3017647009@nixpkgs.nixlore.dev>
+In-Reply-To: <412736@nixpkgs.nixlore.dev>
+References: <412736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412941#issuecomment-3017281920
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412736#issuecomment-3017647009
+X-GitHub-Login: Chan-Siu-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#411302
+Obsoleted by https://github.com/NixOS/nixpkgs/pull/416216, which is better and has been merged.

@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage: Build failure if package depends on package in git repo that uses workspace inheritance
-Date: Sun, 29 Jun 2025 23:06:52 +0000
-Message-ID: <406228.c3017247844@nixpkgs.nixlore.dev>
-In-Reply-To: <406228@nixpkgs.nixlore.dev>
-References: <406228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bangla: 0.0.2 -> 0.0.5
+Date: Mon, 30 Jun 2025 08:58:48 +0000
+Message-ID: <406268.merged.1751273928@nixpkgs.nixlore.dev>
+In-Reply-To: <406268@nixpkgs.nixlore.dev>
+References: <406268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406228#issuecomment-3017247844
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406268
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll hold off on pinging the rust team right now, since I don't know if that is necessary right away, but I think this is something to get eyes on at some point. This might be an unusual package, but a valid one to `crates.io` nonetheless, so we should support it.
+Merged into master as 23e35f02b3602852d7fb7404ad46ebc8e8f2e107.

@@ -1,53 +1,32 @@
-From: "PerchunPak" <git@perchun.it>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver-bin: change JDK version to 21
-Date: Mon, 30 Jun 2025 10:45:19 +0000
-Message-ID: <421209.patch.d01fb7620531@nixpkgs.nixlore.dev>
-In-Reply-To: <421209@nixpkgs.nixlore.dev>
-References: <421209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add knownVulnerabilities to old libxml2
+Date: Mon, 30 Jun 2025 10:45:49 +0000
+Message-ID: <421204.rc2174780215@nixpkgs.nixlore.dev>
+In-Reply-To: <421204.patch.ce31d25ace77@nixpkgs.nixlore.dev>
+References: <421204@nixpkgs.nixlore.dev> <421204.patch.ce31d25ace77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421209/commits/d01fb762053157aa2f53ef3be5bad8bc0c7ff677
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421204#discussion_r2174780215
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbeaver-bin/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+> @@ -90,13 +90,18 @@ let
+>      '';
+>    };
+>  
+> -  libxml2' = libxml2.overrideAttrs rec {
+> +  libxml2' = libxml2.overrideAttrs (oldAttrs: rec {
+>      version = "2.13.8";
+>      src = fetchurl {
+>        url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
 
-diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
-index c60136a1eaec..56ac135ba770 100644
---- a/pkgs/by-name/db/dbeaver-bin/package.nix
-+++ b/pkgs/by-name/db/dbeaver-bin/package.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   undmg,
-   makeWrapper,
--  openjdk17,
-+  openjdk21,
-   gnused,
-   autoPatchelfHook,
-   wrapGAppsHook3,
-@@ -76,8 +76,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         mkdir -p $out/opt/dbeaver $out/bin
-         cp -r * $out/opt/dbeaver
-         makeWrapper $out/opt/dbeaver/dbeaver $out/bin/dbeaver \
--          --prefix PATH : "${openjdk17}/bin" \
--          --set JAVA_HOME "${openjdk17.home}" \
-+          --prefix PATH : "${openjdk21}/bin" \
-+          --set JAVA_HOME "${openjdk21.home}" \
-           --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
-           --prefix LD_LIBRARY_PATH : "$out/lib:${
-             lib.makeLibraryPath [
-@@ -109,8 +109,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         mkdir -p $out/{Applications/dbeaver.app,bin}
-         cp -R . $out/Applications/dbeaver.app
-         makeWrapper $out/{Applications/dbeaver.app/Contents/MacOS,bin}/dbeaver \
--          --prefix PATH : "${openjdk17}/bin" \
--          --set JAVA_HOME "${openjdk17.home}"
-+          --prefix PATH : "${openjdk21}/bin" \
-+          --set JAVA_HOME "${openjdk21.home}"
- 
-         runHook postInstall
-       '';
+Can also do this
+```suggestion
+  libxml2' = libxml2.overrideAttrs (finalAttrs: oldAttrs: {
+    version = "2.13.8";
+    src = fetchurl {
+      url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${finalAttrs.version}.tar.xz";
+```

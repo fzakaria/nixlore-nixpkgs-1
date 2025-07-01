@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jq: 1.8.0 -> 1.8.1
-Date: Tue, 01 Jul 2025 14:14:41 +0000
-Message-ID: <421497.closed.1751379281@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 14:14:43 +0000
+Message-ID: <421497.reopened.1751379283@nixpkgs.nixlore.dev>
 In-Reply-To: <421497@nixpkgs.nixlore.dev>
 References: <421497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

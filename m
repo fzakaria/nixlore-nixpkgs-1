@@ -1,50 +1,128 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "Sean Gilligan" <sean@msgilligan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zulu25: init at 25.0.0-beta.34
-Date: Tue, 01 Jul 2025 02:52:17 +0000
-Message-ID: <421377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zulu25: init at 25.0.0-beta.34
+Date: Tue, 01 Jul 2025 02:52:18 +0000
+Message-ID: <421377.patch.7081ee3b78fd@nixpkgs.nixlore.dev>
+In-Reply-To: <421377@nixpkgs.nixlore.dev>
+References: <421377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421377/commits/7081ee3b78fde36a55b33d9bcda3b9175e030ded
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add zulu25, currently the latest EA version seen using the API at: https://api.azul.com/metadata/v1/zulu/packages
+Add zulu25, currently the latest EA version seen using the API at:
+https://api.azul.com/metadata/v1/zulu/packages is 25.0.0-beta.34
 
-Builds with JavaFX  are not available yet.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+JavaFX version is not available yet.
 ---
+ pkgs/development/compilers/zulu/25.nix     | 58 ++++++++++++++++++++++
+ pkgs/development/compilers/zulu/common.nix |  9 +++-
+ pkgs/top-level/all-packages.nix            |  1 +
+ 3 files changed, 67 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/zulu/25.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421377
-base-commit: 252726f4b7b33bcc2ef262629aaf84cc96cd5ab0
+diff --git a/pkgs/development/compilers/zulu/25.nix b/pkgs/development/compilers/zulu/25.nix
+new file mode 100644
+index 000000000000..7d73af125f09
+--- /dev/null
++++ b/pkgs/development/compilers/zulu/25.nix
+@@ -0,0 +1,58 @@
++{
++  callPackage,
++  enableJavaFX ? false,
++  ...
++}@args:
++
++let
++  # For Zulu 25-EA, FX and non-FX versions can differ (but are currently the same)
++  zuluVersion = if enableJavaFX then "25.0.47" else "25.0.47";
++in
++callPackage ./common.nix (
++  {
++    # Details from https://www.azul.com/downloads/?version=java-24&package=jdk
++    # Note that the latest build may differ by platform
++    dists = {
++      x86_64-linux = {
++        inherit zuluVersion;
++        jdkVersion = "25.0.0-beta.34";
++        hash =
++          if enableJavaFX then
++            throw "JavaFX not currently available in 25(EA)"
++          else
++            "sha256-sRwmddaZfT/L7y1CBwiuTx3cl/9CRsEqOKTJ+NA1rR4=";
++      };
++
++      aarch64-linux = {
++        inherit zuluVersion;
++        jdkVersion = "25.0.0-beta.34";
++        hash =
++          if enableJavaFX then
++            throw "JavaFX not currently available in 25(EA)"
++          else
++            "sha256-qPZd3Kmt/bEqauSWhP56c35kdDRapMclYQ5G0G6qe7k=";
++      };
++
++      x86_64-darwin = {
++        inherit zuluVersion;
++        jdkVersion = "25.0.0-beta.34";
++        hash =
++          if enableJavaFX then
++            throw "JavaFX not currently available in 25(EA)"
++          else
++            "sha256-6gZ1BEzMe96qIlGvRBgQVRJsrr1txXciwLk952PRYEs=";
++      };
++
++      aarch64-darwin = {
++        inherit zuluVersion;
++        jdkVersion = "25.0.0-beta.34";
++        hash =
++          if enableJavaFX then
++            throw "JavaFX not currently available in 25(EA)"
++          else
++            "sha256-7XjZfOsa50dPHFEXu4Dfr2r6M1YaCU3ffNR3NscpEnk=";
++      };
++    };
++  }
++  // builtins.removeAttrs args [ "callPackage" ]
++)
+diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
+index c5e99ae91acc..c18cbecb806a 100644
+--- a/pkgs/development/compilers/zulu/common.nix
++++ b/pkgs/development/compilers/zulu/common.nix
+@@ -5,6 +5,7 @@
+   setJavaClassPath,
+   testers,
+   enableJavaFX ? false,
++  earlyAccess ? false,
+   dists,
+   # minimum dependencies
+   unzip,
+@@ -68,7 +69,13 @@ let
+     hash = "sha256-gCGii4ysQbRPFCH9IQoKCCL8r4jWLS5wo1sv9iioZ1o=";
+   };
+ 
+-  javaPackage = if enableJavaFX then "ca-fx-jdk" else "ca-jdk";
++  javaPackage =
++    if enableJavaFX then
++      "ca-fx-jdk"
++    else if earlyAccess then
++      "beta-jdk"
++    else
++      "ca-jdk";
+ 
+   isJdk8 = lib.versions.major dist.jdkVersion == "8";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a866b05ad036..3d02eb674c3b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5812,6 +5812,7 @@ with pkgs;
+   zulu21 = callPackage ../development/compilers/zulu/21.nix { };
+   zulu23 = callPackage ../development/compilers/zulu/23.nix { };
+   zulu24 = callPackage ../development/compilers/zulu/24.nix { };
++  zulu25 = callPackage ../development/compilers/zulu/25.nix { earlyAccess = true; };
+   zulu = zulu21;
+ 
+   ### DEVELOPMENT / INTERPRETERS

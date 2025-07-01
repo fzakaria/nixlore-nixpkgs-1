@@ -1,48 +1,82 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.tt-kmd: init at 2.0.0
-Date: Tue, 01 Jul 2025 04:09:40 +0000
-Message-ID: <421385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.tt-kmd: init at 2.0.0
+Date: Tue, 01 Jul 2025 04:09:41 +0000
+Message-ID: <421385.patch.37f9f51c1071@nixpkgs.nixlore.dev>
+In-Reply-To: <421385@nixpkgs.nixlore.dev>
+References: <421385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421385/commits/37f9f51c1071cf78ab40fce9ca2f9df449d44e15
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds the Tenstorrent kernel module
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/os-specific/linux/tt-kmd/default.nix | 43 +++++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix          |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/tt-kmd/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421385
-base-commit: fd79f3a70994406047251682b8fbeeca10cf3eec
+diff --git a/pkgs/os-specific/linux/tt-kmd/default.nix b/pkgs/os-specific/linux/tt-kmd/default.nix
+new file mode 100644
+index 000000000000..9de08e1c1824
+--- /dev/null
++++ b/pkgs/os-specific/linux/tt-kmd/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  kernel,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tt-kmd";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "tenstorrent";
++    repo = "tt-kmd";
++    tag = "ttkmd-${finalAttrs.version}";
++    hash = "sha256-Y85857oWzsltRyRWpK8Wi0H38mBFwqM3+iXkwVK4DPY=";
++  };
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  buildFlags = [
++    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++  ];
++
++  installFlags = finalAttrs.buildFlags ++ [
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=misc"
++  ];
++
++  installTargets = [ "modules_install" ];
++
++  postInstall = ''
++    mkdir -p $out/lib/udev/rules.d
++    cp udev-50-tenstorrent.rules $out/lib/udev/rules.d/50-tenstorrent.rules
++  '';
++
++  meta = {
++    description = "Tenstorrent Kernel Module";
++    homepage = "https://github.com/tenstorrent/tt-kmd";
++    maintainers = with lib.maintainers; [ RossComputerGuy ];
++    license = with lib.licenses; [ gpl2Only ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 9bd2dfa75fd1..b9b170c08426 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -624,6 +624,8 @@ in
+ 
+         tp_smapi = callPackage ../os-specific/linux/tp_smapi { };
+ 
++        tt-kmd = callPackage ../os-specific/linux/tt-kmd { };
++
+         turbostat = callPackage ../os-specific/linux/turbostat { };
+ 
+         corefreq = callPackage ../os-specific/linux/corefreq { };

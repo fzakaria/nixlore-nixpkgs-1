@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.05] linuxPackages_ham: fold into standard kernels
-Date: Tue, 01 Jul 2025 13:23:05 +0000
-Message-ID: <420276.c3024006762@nixpkgs.nixlore.dev>
-In-Reply-To: <420276@nixpkgs.nixlore.dev>
-References: <420276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutgen: 0.12.1 -> 1.0.0
+Date: Tue, 01 Jul 2025 13:43:54 +0000
+Message-ID: <420112.r2975516183@nixpkgs.nixlore.dev>
+In-Reply-To: <420112@nixpkgs.nixlore.dev>
+References: <420112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420276#issuecomment-3024006762
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420112#pullrequestreview-2975516183
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason this doesn't target `staging-25.05`?
+Approved.
+
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>

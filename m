@@ -1,24 +1,80 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
-Date: Tue, 01 Jul 2025 22:35:42 +0000
-Message-ID: <421201.rc2178658408@nixpkgs.nixlore.dev>
-In-Reply-To: <421201.rc2178473104@nixpkgs.nixlore.dev>
-References: <421201@nixpkgs.nixlore.dev> <421201.rc2178473104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.16 -> 0.11.18
+Date: Tue, 01 Jul 2025 22:36:19 +0000
+Message-ID: <421413.c3025750206@nixpkgs.nixlore.dev>
+In-Reply-To: <421413@nixpkgs.nixlore.dev>
+References: <421413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#discussion_r2178658408
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421413#issuecomment-3025750206
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -454,6 +454,23 @@ See the Nixpkgs manual for more details on [standard meta-attributes](https://ni
->  
->  Import From Derivation can be worked around in some cases by committing generated intermediate files to version control and reading those instead.
->  
-> +## `overrideAttrs` and `overridePythonAttrs`
-> +
-> +Please do not introduce new uses of `overrideAttrs` or `overridePythonAttrs` in Nixpkgs.
+## `nixpkgs-review` result
 
-It would be better to introduce an `.override` parameter to select between the versions, or to have some other internal logic for it like a generic builder function. Actually I can’t remember seeing many instances of `overrideAttrs` being used this way at all; maybe it’s more common in the Python package set.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421413`
+Commit: `27874455ad8dae31bbda8eedb2c1d9e600f646f6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 54 packages built:
+
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist

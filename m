@@ -1,36 +1,43 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] firefox-beta-unwrapped: 141.0b2 -> 141.0b4
-Date: Tue, 01 Jul 2025 19:44:32 +0000
-Message-ID: <421599.patch.23470836ddd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] sourcepawn-studio: 8.1.6 -> 8.1.7
+Date: Tue, 01 Jul 2025 19:44:33 +0000
+Message-ID: <421599.patch.a0d3df39a9d1@nixpkgs.nixlore.dev>
 In-Reply-To: <421599@nixpkgs.nixlore.dev>
 References: <421599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/23470836ddd46de9f2a87175ddd4ce8e68277f34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/a0d3df39a9d1d1d8dfc460141e999fa8ef0dd218
 X-GitHub-Login: EduardoPazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/so/sourcepawn-studio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-index cd821d6f21ef..5646485d61e0 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-@@ -10,11 +10,11 @@
- buildMozillaMach rec {
-   pname = "firefox-beta";
-   binaryName = pname;
--  version = "141.0b2";
-+  version = "141.0b4";
-   applicationName = "Firefox Beta";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "edbdc261c1c2cb3bcbe85cec81ec064da10955766dabb1580a38b5d07c5cf11904614ca61b5b09a176e9c618387d70eb41fbfd6deb178753b38c296f41a42431";
-+    sha512 = "89a5e3fdc7fa3ec7ba91930baea05f231354c2b2f44d6b3cb82e15575a5a05812ef6eda29605ce652a72145733d2bd7cd84e22942e566e0434b0fed116922e0b";
+diff --git a/pkgs/by-name/so/sourcepawn-studio/package.nix b/pkgs/by-name/so/sourcepawn-studio/package.nix
+index 1a9d6f9d8be0..1b7e0087dfc5 100644
+--- a/pkgs/by-name/so/sourcepawn-studio/package.nix
++++ b/pkgs/by-name/so/sourcepawn-studio/package.nix
+@@ -8,17 +8,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sourcepawn-studio";
+-  version = "8.1.6";
++  version = "8.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Sarrus1";
+     repo = "sourcepawn-studio";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XDvVOY1BueavFe9pHMGLDZRaKbDq78xQAUMPVNKG04M=";
++    hash = "sha256-f7mBsBITBmgoGfiAzdQpZQnSY/9WYJ91uCJxCu755tU=";
    };
  
-   meta = {
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-o4mGOsoayR39gyV5Jit3ZEkdDllqNklfaHs0Oxw+tDc=";
++  cargoHash = "sha256-NQHetE5z8pgTtPjbc9PK3X4FEw7fL7n+ZGyzmQ5JBPM=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 

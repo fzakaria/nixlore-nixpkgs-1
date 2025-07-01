@@ -1,27 +1,20 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vim: assert that both enable and defaultEditor is set
-Date: Tue, 01 Jul 2025 11:12:01 +0000
-Message-ID: <421449.rc2177293169@nixpkgs.nixlore.dev>
-In-Reply-To: <421449.patch.0aaa8960cb14@nixpkgs.nixlore.dev>
-References: <421449@nixpkgs.nixlore.dev> <421449.patch.0aaa8960cb14@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] breitbandmessung: 3.8.0 -> 3.9.0, update electron, move to by-name
+Date: Tue, 01 Jul 2025 11:12:48 +0000
+Message-ID: <421469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421449#discussion_r2177293169
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421469
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
-> @@ -17,10 +17,12 @@ in
-> [...]
->  
-> -  # TODO: convert it into assert after 24.11 release
->    config = lib.mkIf (cfg.enable || cfg.defaultEditor) {
-> -    warnings = lib.mkIf (cfg.defaultEditor && !cfg.enable) [
-> -      "programs.vim.defaultEditor will only work if programs.vim.enable is enabled, which will be enforced after the 24.11 release"
-> +    assertions = [
-> +      {
-> +        assertion = cfg.defaultEditor && cfg.enable;
+Bot-based backport to `release-25.05`, triggered by a label in #420158.
 
-would this complain if it's enabled but not the default editor?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421469
+base-commit: d1502a99b2d4c7350dcc4fb702ad4a8bf65dd770

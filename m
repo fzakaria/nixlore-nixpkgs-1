@@ -1,24 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Vulkan 1.4.313
-Date: Tue, 01 Jul 2025 10:08:41 +0000
-Message-ID: <404696.c3023149366@nixpkgs.nixlore.dev>
-In-Reply-To: <404696@nixpkgs.nixlore.dev>
-References: <404696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-dns: 1.2.11 -> 1.3.4
+Date: Tue, 01 Jul 2025 16:55:35 +0000
+Message-ID: <404982.c3024825220@nixpkgs.nixlore.dev>
+In-Reply-To: <404982@nixpkgs.nixlore.dev>
+References: <404982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404696#issuecomment-3023149366
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404982#issuecomment-3024825220
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm wondering if we can find a way to keep an eye on this and related packages so we notice such regressions quicker. Note that we shouldn't block merging on these bindings since maintenance has been spotty (if I recall correctly), but it would be nice if we could immediately contact upstream about any issues.
+> @felbinger with netbox 4.3 in unstable, do you see a path for this version bump to be merged? With netbox 4.2 marked as unsafe/EOL, my expectation would be that it is not a supported version anymore. This also affects `netbox-qrcode`, which has yet to be updated to `0.0.18` and lacks netbox 4.3 support.
+> 
+> I have tested this update for 1.3.3 on our 4.3 instance at `$work` and it works fine. However, for our build, I also needed to add `netaddr` as python dependencies. `netbox-qrcode` just required a version bump of the source.
 
-As a generic solution, I would like to work towards grouping rebuilds differently. The total number is nice to know for hydra, but useless for review purposes. But if we let CI spit out a list of:
-- immediately touched packages
-- direct reverse dependencies of those
-- other transitive reverse dependencies
-
-Then we could more reasonably run tests for 1 and 2 on these PRs.
-
-I think the 2nd step might not be too hard, but it needs the first step first... and that's not too easy, yet. Not a short-term solution.
+I'm kinda busy at the moment. But feel free to do it, feel free to ping me for review

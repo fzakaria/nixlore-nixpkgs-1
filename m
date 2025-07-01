@@ -1,34 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strain: init at 0.1.4
-Date: Tue, 01 Jul 2025 14:02:35 +0000
-Message-ID: <421472.c3024166984@nixpkgs.nixlore.dev>
-In-Reply-To: <421472@nixpkgs.nixlore.dev>
-References: <421472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: 1.8.0 -> 1.8.1
+Date: Tue, 01 Jul 2025 14:03:55 +0000
+Message-ID: <421497.c3024176150@nixpkgs.nixlore.dev>
+In-Reply-To: <421497@nixpkgs.nixlore.dev>
+References: <421497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421472#issuecomment-3024166984
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421497#issuecomment-3024176150
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421472`
-Commit: `5601c4a255d528a9674ef42ddc6de89aa303ce25`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strain
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strain
+hm good point, not sure what the 'intended' meaning of that is tbh... I was thinking in the direction of "If we have to revert this, better to have the version bump be a separate commit so your maintainer addition doesn't get reverted with it" - but realistically I don't see that happening

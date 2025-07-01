@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kbd: 2.7.1 -> 2.8.0
-Date: Mon, 30 Jun 2025 20:11:30 +0000
-Message-ID: <412833.c3020550409@nixpkgs.nixlore.dev>
-In-Reply-To: <412833@nixpkgs.nixlore.dev>
-References: <412833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jetbrains: rename pycharm-professional to pycharm, prepare community deprecation
+Date: Tue, 01 Jul 2025 08:19:16 +0000
+Message-ID: <412971.c3022546128@nixpkgs.nixlore.dev>
+In-Reply-To: <412971@nixpkgs.nixlore.dev>
+References: <412971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412833#issuecomment-3020550409
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412971#issuecomment-3022546128
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5629
+I have not gotten a response from Jetbrains yet, internal issue is IJPL-190285. I will update this PR once I get a reply or something is clarified publicly.

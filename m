@@ -1,15 +1,15 @@
-From: "adithyagenie" <adithyagenie@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: 0.12.6 -> 0.17.0
-Date: Tue, 01 Jul 2025 00:37:18 +0000
-Message-ID: <414929.c3021283126@nixpkgs.nixlore.dev>
-In-Reply-To: <414929@nixpkgs.nixlore.dev>
-References: <414929@nixpkgs.nixlore.dev>
+Subject: Re: dotnet-runtime: build failure
+Date: Tue, 01 Jul 2025 01:57:06 +0000
+Message-ID: <414786.closed.1751335026@nixpkgs.nixlore.dev>
+In-Reply-To: <414786@nixpkgs.nixlore.dev>
+References: <414786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414929#issuecomment-3021283126
-X-GitHub-Login: adithyagenie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414786
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Closed.

@@ -1,41 +1,40 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] breitbandmessung: update electron to electron_36
-Date: Tue, 01 Jul 2025 11:12:50 +0000
-Message-ID: <421469.patch.ed4f2e54c84e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] breitbandmessung: 3.8.0 -> 3.9.0
+Date: Tue, 01 Jul 2025 11:12:51 +0000
+Message-ID: <421469.patch.52b48349bb66@nixpkgs.nixlore.dev>
 In-Reply-To: <421469@nixpkgs.nixlore.dev>
 References: <421469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421469/commits/ed4f2e54c84e9a34d2dd901118f7c86438747cf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421469/commits/52b48349bb66ab2fceff93991be7a64679031257
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35c7cfd372e6cc4d0eede8785f6b712e834cc756)
+(cherry picked from commit 5ed76df627278fce113279cfaffdc2de4413703a)
 ---
- pkgs/by-name/br/breitbandmessung/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/br/breitbandmessung/sources.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/br/breitbandmessung/package.nix b/pkgs/by-name/br/breitbandmessung/package.nix
-index 56d020e0d00a..938e069e5f61 100644
---- a/pkgs/by-name/br/breitbandmessung/package.nix
-+++ b/pkgs/by-name/br/breitbandmessung/package.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   asar,
-   dpkg,
--  electron_34,
-+  electron_36,
-   makeWrapper,
-   nixosTests,
-   undmg,
-@@ -13,7 +13,7 @@
- let
-   inherit (stdenv.hostPlatform) system;
- 
--  electron = electron_34;
-+  electron = electron_36;
- 
-   sources = import ./sources.nix;
- 
+diff --git a/pkgs/by-name/br/breitbandmessung/sources.nix b/pkgs/by-name/br/breitbandmessung/sources.nix
+index c93d42c237ae..c51230b75f07 100644
+--- a/pkgs/by-name/br/breitbandmessung/sources.nix
++++ b/pkgs/by-name/br/breitbandmessung/sources.nix
+@@ -1,11 +1,11 @@
+ {
+-  version = "3.8.0";
++  version = "3.9.0";
+   x86_64-linux = {
+-    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.8.0-linux.deb";
+-    sha256 = "sha256-0smSLq8PAwEWK9yf4GeUjXcKlKVRoqfb+qd8w3ppQqA=";
++    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.9.0-linux.deb";
++    sha256 = "sha256-OG+oZr5UHIjrQOxPmLs/DzGJuUAd5pAyvLuTOvhC+20=";
+   };
+   x86_64-darwin = {
+-    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.8.0-mac.dmg";
+-    sha256 = "sha256-lysO25oDNDs86Es2VO3XSafVpZU5mcKAZXEdkn0AHig=";
++    url = "https://download.breitbandmessung.de/bbm/Breitbandmessung-3.9.0-mac.dmg";
++    sha256 = "sha256-Tvb2Cum/Bavu+VAVS/1O7pxSIVLdP2XzTG27fhgIh9E=";
+   };
+ }

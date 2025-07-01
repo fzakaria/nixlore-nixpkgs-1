@@ -1,51 +1,81 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sentence-transformers: 4.1.0 -> 5.0.0
-Date: Tue, 01 Jul 2025 22:05:34 +0000
-Message-ID: <421623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sentence-transformers: 4.1.0 -> 5.0.0
+Date: Tue, 01 Jul 2025 22:05:35 +0000
+Message-ID: <421623.patch.8fc4a3c33839@nixpkgs.nixlore.dev>
+In-Reply-To: <421623@nixpkgs.nixlore.dev>
+References: <421623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421623/commits/8fc4a3c338393fa279bcab449fd372ba2cd4f072
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/UKPLab/sentence-transformers/compare/refs/tags/v4.1.0...refs/tags/v5.0.0
+
 Changelog: https://github.com/UKPLab/sentence-transformers/releases/tag/v5.0.0
-
-cc @dit7ya
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../sentence-transformers/default.nix         | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421623
-base-commit: 13437b1bff077e37381eb22eb4ac72be46549f69
+diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
+index eee47d3f3969..78da5b8823f4 100644
+--- a/pkgs/development/python-modules/sentence-transformers/default.nix
++++ b/pkgs/development/python-modules/sentence-transformers/default.nix
+@@ -26,14 +26,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "sentence-transformers";
+-  version = "4.1.0";
++  version = "5.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "UKPLab";
+     repo = "sentence-transformers";
+     tag = "v${version}";
+-    hash = "sha256-9Mg3+7Yxf195h4cUNLP/Z1PrauxanHJfS8OV2JIwRj4=";
++    hash = "sha256-7HdeNyB3hMJEwHenN2hUEGG2MdQ++nF3nyAYJv7jhyA=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -76,14 +76,26 @@ buildPythonPackage rec {
+     "test_initialization_with_embedding_dim"
+     "test_initialization_with_embedding_weights"
+     "test_loading_model2vec"
++    "test_mine_hard_negatives_with_prompt"
+     "test_model_card_base"
+     "test_model_card_reuse"
+     "test_nanobeir_evaluator"
+     "test_paraphrase_mining"
+     "test_pretrained_model"
++    "test_router_as_middle_module"
++    "test_router_backwards_compatibility"
++    "test_router_encode"
++    "test_router_load_with_config"
++    "test_router_save_load"
++    "test_router_save_load_with_custom_default_route"
++    "test_router_save_load_with_multiple_modules_per_route"
++    "test_router_save_load_without_default_route"
++    "test_router_with_trainer"
++    "test_router_with_trainer_without_router_mapping"
+     "test_save_and_load"
+     "test_simple_encode"
+     "test_tokenize"
++    "test_train_stsb"
+     "test_trainer"
+     "test_trainer_invalid_column_names"
+     "test_trainer_multi_dataset_errors"
+@@ -94,6 +106,11 @@ buildPythonPackage rec {
+     "tests/cross_encoder/test_cross_encoder.py"
+     "tests/cross_encoder/test_train_stsb.py"
+     "tests/evaluation/test_information_retrieval_evaluator.py"
++    "tests/sparse_encoder/models/test_csr.py"
++    "tests/sparse_encoder/models/test_sparse_static_embedding.py"
++    "tests/sparse_encoder/test_opensearch_models.py"
++    "tests/sparse_encoder/test_pretrained.py"
++    "tests/sparse_encoder/test_sparse_encoder.py"
+     "tests/test_compute_embeddings.py"
+     "tests/test_model_card_data.py"
+     "tests/test_multi_process.py"

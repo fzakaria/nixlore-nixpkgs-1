@@ -1,27 +1,41 @@
-From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] parallel-launcher: init at 8.2.0
-Date: Mon, 30 Jun 2025 19:35:49 +0000
-Message-ID: <405452.rc2175762067@nixpkgs.nixlore.dev>
-In-Reply-To: <405452.rc2173716315@nixpkgs.nixlore.dev>
-References: <405452@nixpkgs.nixlore.dev> <405452.rc2173716315@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 13:26:53 +0000
+Message-ID: <405452.rc2177607918@nixpkgs.nixlore.dev>
+In-Reply-To: <405452.patch.52e82b0b04df@nixpkgs.nixlore.dev>
+References: <405452@nixpkgs.nixlore.dev> <405452.patch.52e82b0b04df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405452#discussion_r2175762067
-X-GitHub-Login: WheelsForReals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405452#discussion_r2177607918
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/parallel-launcher/parallel-n64-next.nix b/pkgs/by-name/pa/parallel-launcher/parallel-n64-next.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/by-name/pa/parallel-launcher/package.nix b/pkgs/by-name/pa/parallel-launcher/package.nix
+> @@ -0,0 +1,168 @@
 > [...]
-> +  pkg-config,
-> +  libretro,
-> +}:
-> +let
-> +  # Converts a version string like x.y.z to vx.y-z
-> +  reformatVersion = v: "v${lib.versions.majorMinor v}-${lib.versions.patch v}";
-> +in
-> +libretro.parallel-n64.overrideAttrs (
+> +  reformatVersion' = lib.replaceStrings [ "." ] [ ", " ];
+> +
+> +  parallel-n64-core-default = (callPackage ./parallel-n64-next.nix { });
+> +
+> +  parallel-n64-core' =
+> +    if parallel-n64-core == null then parallel-n64-core-default else parallel-n64-core;
+> +
+> +  retroArchAssetsPath = "${retroarch-assets}/share/retroarch/assets";
 
-Fair point! I had thought about this too. I've addressed this concern in the most recent changes.
+Small nit:
+```suggestion
+  # Allow overrides for RetroArch cores and declarative settings
+  parallel-n64-core ? (callPackage ./parallel-n64-next.nix { }),
+  extraRetroArchSettings ? { },
+}:
+let
+  # Converts a version string like x.y.z to vx.y-z
+  reformatVersion = v: "v${lib.versions.majorMinor v}-${lib.versions.patch v}";
+
+  # Converts a version string like x.y.z to x, y, z
+  reformatVersion' = lib.replaceStrings [ "." ] [ ", " ];
+
+  retroArchAssetsPath = "${retroarch-assets}/share/retroarch/assets";
+```

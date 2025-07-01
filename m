@@ -1,30 +1,19 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: build from source
-Date: Mon, 30 Jun 2025 21:45:48 +0000
-Message-ID: <417048.rc2176023705@nixpkgs.nixlore.dev>
-In-Reply-To: <417048.rc2149132822@nixpkgs.nixlore.dev>
-References: <417048@nixpkgs.nixlore.dev> <417048.rc2149132822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] shader-slang: 2025.8.1 -> 2025.12.1
+Date: Tue, 01 Jul 2025 01:57:55 +0000
+Message-ID: <416790.c3021435332@nixpkgs.nixlore.dev>
+In-Reply-To: <416790@nixpkgs.nixlore.dev>
+References: <416790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#discussion_r2176023705
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416790#issuecomment-3021435332
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
-> @@ -1,26 +1,187 @@
-> [...]
-> +  pango,
-> +  cairo,
-> +  pixman,
-> +  libsecret,
-> +  electron,
-> +  xcbuild,
-> +  buildPackages,
-> +  callPackage,
 
-Another thought on this: packages that use `fetchYarnBerryDeps` apparently land on cache.nixos.org for Darwin just fine. So only building it locally, with sandbox enabled, won't work (only if the offlineCache would change even, otherwise e.g. overriding the package should be completely fine too). I think that doesn't actually need to be a blocker for replacing the binary package completely.
+nix-build failed. Push commits to this branch and mark as "ready for review"
+once the build issues have been resolved.
 
-The other problem I mentioned is probably still relevant until the fix lands in master: https://nixpk.gs/pr-tracker.html?pr=416077
-(Unless hydra builds darwin packages with sandbox disabled)
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/15987844560)

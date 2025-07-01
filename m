@@ -1,30 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/documentation: add nixpkgs-help
-Date: Sun, 29 Jun 2025 09:35:18 +0000
-Message-ID: <400381.rc2173678813@nixpkgs.nixlore.dev>
-In-Reply-To: <400381.patch.5116dffccb98@nixpkgs.nixlore.dev>
-References: <400381@nixpkgs.nixlore.dev> <400381.patch.5116dffccb98@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_znc:_1.8.2_=E2=86=92_1.9.1?=
+Date: Tue, 01 Jul 2025 12:12:16 +0000
+Message-ID: <400492.c3023736472@nixpkgs.nixlore.dev>
+In-Reply-To: <400492@nixpkgs.nixlore.dev>
+References: <400492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400381#discussion_r2173678813
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400492#issuecomment-3023736472
+X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -197,8 +195,43 @@ let
-> [...]
-> +        )"
-> +        if [ -z "$browser" ]; then
-> +          browser="$(type -P xdg-open || true)"
-> +          if [ -z "$browser" ]; then
-> +            browser="${pkgs.w3m-nographics}/bin/w3m"
-> +          fi
-> +        fi
-> +        exec "$browser" ${pkgs.nixpkgs-manual}/share/doc/nixpkgs/manual.html
-
-```suggestion
-        exec "$browser" ${pkgs.nixpkgs-manual}/share/doc/nixpkgs/index.html
-```
-All links lead to `index.html`, even ones in `manual.html`
+@wegank @CyberShadow why was #413804 merged and I received no communication for this PR?

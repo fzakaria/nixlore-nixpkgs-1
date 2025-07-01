@@ -1,27 +1,84 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdd: init at 0.2.0
-Date: Tue, 01 Jul 2025 10:04:21 +0000
-Message-ID: <421426.rc2177092933@nixpkgs.nixlore.dev>
-In-Reply-To: <421426.rc2177001764@nixpkgs.nixlore.dev>
-References: <421426@nixpkgs.nixlore.dev> <421426.rc2177001764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.gpu-vulkan-middle: 0.1.0.75 -> 0.1.0.76
+Date: Tue, 01 Jul 2025 10:05:10 +0000
+Message-ID: <421444.r2974618970@nixpkgs.nixlore.dev>
+In-Reply-To: <421444@nixpkgs.nixlore.dev>
+References: <421444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421426#discussion_r2177092933
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421444#pullrequestreview-2974618970
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jd/jdd/package.nix b/pkgs/by-name/jd/jdd/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-Qeir6tY0Ws1cgY6yIrESeK9XEdI7Um66HDCSelgtIDU=";
-> +
-> +  subPackages = [ "cmd/daemon" ];
-> +
-> +  postInstall = ''
-> +    mv $out/bin/daemon $out/bin/jdd
+Approved.
 
-or `-o bin/jdd` in GOFLAGS
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421444`
+Commit: `de746fbecefc41d1b1127e8daef7e66cff321c36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.gpu-vulkan-middle
+- haskellPackages.gpu-vulkan-middle-khr-surface
+- haskellPackages.gpu-vulkan-middle-khr-surface-glfw
+- haskellPackages.gpu-vulkan-middle-khr-surface-glfw.doc
+- haskellPackages.gpu-vulkan-middle-khr-surface.doc
+- haskellPackages.gpu-vulkan-middle-khr-swapchain
+- haskellPackages.gpu-vulkan-middle-khr-swapchain.doc
+- haskellPackages.gpu-vulkan-middle.data
+- haskellPackages.gpu-vulkan-middle.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.gpu-vulkan-middle
+- haskellPackages.gpu-vulkan-middle-khr-surface
+- haskellPackages.gpu-vulkan-middle-khr-surface-glfw
+- haskellPackages.gpu-vulkan-middle-khr-surface-glfw.doc
+- haskellPackages.gpu-vulkan-middle-khr-surface.doc
+- haskellPackages.gpu-vulkan-middle-khr-swapchain
+- haskellPackages.gpu-vulkan-middle-khr-swapchain.doc
+- haskellPackages.gpu-vulkan-middle.data
+- haskellPackages.gpu-vulkan-middle.doc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.gpu-vulkan-middle
+- haskellPackages.gpu-vulkan-middle-khr-surface
+- haskellPackages.gpu-vulkan-middle-khr-surface-glfw
+- haskellPackages.gpu-vulkan-middle-khr-surface-glfw.doc
+- haskellPackages.gpu-vulkan-middle-khr-surface.doc
+- haskellPackages.gpu-vulkan-middle-khr-swapchain
+- haskellPackages.gpu-vulkan-middle-khr-swapchain.doc
+- haskellPackages.gpu-vulkan-middle.data
+- haskellPackages.gpu-vulkan-middle.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- haskellPackages.gpu-vulkan-middle
+- haskellPackages.gpu-vulkan-middle-khr-surface
+- haskellPackages.gpu-vulkan-middle-khr-surface-glfw
+- haskellPackages.gpu-vulkan-middle-khr-surface-glfw.doc
+- haskellPackages.gpu-vulkan-middle-khr-surface.doc
+- haskellPackages.gpu-vulkan-middle-khr-swapchain
+- haskellPackages.gpu-vulkan-middle-khr-swapchain.doc
+- haskellPackages.gpu-vulkan-middle.data
+- haskellPackages.gpu-vulkan-middle.doc
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

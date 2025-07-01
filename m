@@ -1,55 +1,142 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] patchShebangs: fix crash on read-only files
-Date: Tue, 01 Jul 2025 05:27:41 +0000
-Message-ID: <421389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] patchShebangs: add more tests
+Date: Tue, 01 Jul 2025 05:27:42 +0000
+Message-ID: <421389.patch.f2f55c52673a@nixpkgs.nixlore.dev>
+In-Reply-To: <421389@nixpkgs.nixlore.dev>
+References: <421389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421389/commits/f2f55c52673a963f8417ab30215d0c14c7a135f5
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a regression introduced by https://github.com/NixOS/nixpkgs/pull/414448 which makes patchShebangs crash if a file is read-only.
-See comment on that PR for details: https://github.com/NixOS/nixpkgs/pull/414448#issuecomment-3016010151
-
-This also adds a bunch of tests which would have cought that.
-
-To test this change, execute:
-```
-nix build .#tests.stdenv.hooks.patch-shebangs
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+- Add test to ensure ability to patch read-only-files (see https://github.com/NixOS/nixpkgs/pull/414448#issuecomment-3016010151)
+- Add test to ensure the timestamp is preserved
+- Add test to ensure read-only permissions are preserved
 ---
+ pkgs/test/stdenv/patch-shebangs.nix | 103 ++++++++++++++++++++++++++++
+ 1 file changed, 103 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421389
-base-commit: 91e8f6bbc7c3f4d51231c941749457e7e719423d
+diff --git a/pkgs/test/stdenv/patch-shebangs.nix b/pkgs/test/stdenv/patch-shebangs.nix
+index 78b177593e86..392f9630a1d1 100644
+--- a/pkgs/test/stdenv/patch-shebangs.nix
++++ b/pkgs/test/stdenv/patch-shebangs.nix
+@@ -105,6 +105,105 @@ let
+         assertion = "grep '^#!/usr/bin/builtin' $out/bin/test > /dev/null";
+       };
+     };
++
++    read-only-script =
++      (derivation {
++        name = "read-only-script";
++        system = stdenv.buildPlatform.system;
++        builder = "${stdenv.__bootPackages.stdenv.__bootPackages.bashNonInteractive}/bin/bash";
++        initialPath = [
++          stdenv.__bootPackages.stdenv.__bootPackages.coreutils
++        ];
++        strictDeps = false;
++        args = [
++          "-c"
++          ''
++            set -euo pipefail
++            . ${../../stdenv/generic/setup.sh}
++            . ${../../build-support/setup-hooks/patch-shebangs.sh}
++            mkdir -p $out/bin
++            echo "#!/bin/bash" > $out/bin/test
++            echo "echo -n hello" >> $out/bin/test
++            chmod 555 $out/bin/test
++            patchShebangs $out/bin/test
++          ''
++        ];
++        assertion = "grep '^#!${stdenv.shell}' $out/bin/test > /dev/null";
++      })
++      // {
++        meta = { };
++      };
++
++    preserves-read-only =
++      (derivation {
++        name = "preserves-read-only";
++        system = stdenv.buildPlatform.system;
++        builder = "${stdenv.__bootPackages.stdenv.__bootPackages.bashNonInteractive}/bin/bash";
++        initialPath = [
++          stdenv.__bootPackages.stdenv.__bootPackages.coreutils
++        ];
++        strictDeps = false;
++        args = [
++          "-c"
++          ''
++            set -euo pipefail
++            . ${../../stdenv/generic/setup.sh}
++            . ${../../build-support/setup-hooks/patch-shebangs.sh}
++            mkdir -p $out/bin
++            echo "#!/bin/bash" > $out/bin/test
++            echo "echo -n hello" >> $out/bin/test
++            chmod 555 $out/bin/test
++            original_perms=$(stat -c %a $out/bin/test)
++            patchShebangs $out/bin/test
++            new_perms=$(stat -c %a $out/bin/test)
++            if ! [ "$original_perms" = "$new_perms" ]; then
++              echo "Permissions changed from $original_perms to $new_perms"
++              exit 1
++            fi
++          ''
++        ];
++        assertion = "grep '^#!${stdenv.shell}' $out/bin/test > /dev/null";
++      })
++      // {
++        meta = { };
++      };
++
++    # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33281
++    preserves-timestamp =
++      (derivation {
++        name = "preserves-timestamp";
++        system = stdenv.buildPlatform.system;
++        builder = "${stdenv.__bootPackages.stdenv.__bootPackages.bashNonInteractive}/bin/bash";
++        initialPath = [
++          stdenv.__bootPackages.stdenv.__bootPackages.coreutils
++        ];
++        strictDeps = false;
++        args = [
++          "-c"
++          ''
++            set -euo pipefail
++            . ${../../stdenv/generic/setup.sh}
++            . ${../../build-support/setup-hooks/patch-shebangs.sh}
++            mkdir -p $out/bin
++            echo "#!/bin/bash" > $out/bin/test
++            echo "echo -n hello" >> $out/bin/test
++            chmod +x $out/bin/test
++            # Set a specific timestamp (2000-01-01 00:00:00)
++            touch -t 200001010000 $out/bin/test
++            original_timestamp=$(stat -c %Y $out/bin/test)
++            patchShebangs $out/bin/test
++            new_timestamp=$(stat -c %Y $out/bin/test)
++            if ! [ "$original_timestamp" = "$new_timestamp" ]; then
++              echo "Timestamp changed from $original_timestamp to $new_timestamp"
++              exit 1
++            fi
++          ''
++        ];
++        assertion = "grep '^#!${stdenv.shell}' $out/bin/test > /dev/null";
++      })
++      // {
++        meta = { };
++      };
+   };
+ in
+ stdenv.mkDerivation {
+@@ -116,6 +215,10 @@ stdenv.mkDerivation {
+       updates-nix-store
+       split-string
+       without-trailing-newline
++      dont-patch-builtins
++      read-only-script
++      preserves-read-only
++      preserves-timestamp
+       ;
+   };
+   buildCommand = ''

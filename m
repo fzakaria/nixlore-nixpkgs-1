@@ -1,37 +1,38 @@
 From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] vintagestory: remove redundant string append
-Date: Tue, 01 Jul 2025 09:08:06 +0000
-Message-ID: <421434.patch.08de24126e76@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] vintagestory: remove `with lib`
+Date: Tue, 01 Jul 2025 09:08:07 +0000
+Message-ID: <421434.patch.ec07fafa26d1@nixpkgs.nixlore.dev>
 In-Reply-To: <421434@nixpkgs.nixlore.dev>
 References: <421434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421434/commits/08de24126e76e47fe635ab528a18d04720f647a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421434/commits/ec07fafa26d1236a36020eb72a546d1a83f52164
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f34a492c5f9bf3bf155c1d4c5de450dc897c4358)
+(cherry picked from commit 36bfba5d65cc1aa744de16a0a1439deffdc9e65d)
 ---
- pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vi/vintagestory/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index f2ea4e54f62f..2e3af6ae08ea 100644
+index 2e3af6ae08ea..5ddb0af88ff2 100644
 --- a/pkgs/by-name/vi/vintagestory/package.nix
 +++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -82,11 +82,11 @@ stdenv.mkDerivation rec {
-       makeWrapper ${dotnet-runtime_7}/bin/dotnet $out/bin/vintagestory \
-         --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
-         --add-flags $out/share/vintagestory/Vintagestory.dll
-+
-       makeWrapper ${dotnet-runtime_7}/bin/dotnet $out/bin/vintagestory-server \
-         --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
-         --add-flags $out/share/vintagestory/VintagestoryServer.dll
--    ''
--    + ''
-+
-       find "$out/share/vintagestory/assets/" -not -path "*/fonts/*" -regex ".*/.*[A-Z].*" | while read -r file; do
-         local filename="$(basename -- "$file")"
-         ln -sf "$filename" "''${file%/*}"/"''${filename,,}"
+@@ -93,11 +93,11 @@ stdenv.mkDerivation rec {
+       done
+     '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "In-development indie sandbox game about innovation and exploration";
+     homepage = "https://www.vintagestory.at/";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
+       artturin
+       gigglesquid
+       niraethm

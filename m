@@ -1,52 +1,61 @@
-From: =?utf-8?q?Bogdan-Cristian_T=C4=83t=C4=83roiu?= <b.tataroiu@gmail.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-initrd: Fix fsck.xfs failing due to missing sh
-Date: Tue, 01 Jul 2025 15:57:09 +0000
-Message-ID: <421544.patch.35b1c349e3a1@nixpkgs.nixlore.dev>
-In-Reply-To: <421544@nixpkgs.nixlore.dev>
-References: <421544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.103.1 -> 1.106.0
+Date: Tue, 01 Jul 2025 15:58:47 +0000
+Message-ID: <421218.c3024624073@nixpkgs.nixlore.dev>
+In-Reply-To: <421218@nixpkgs.nixlore.dev>
+References: <421218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421544/commits/35b1c349e3a12762c1c1b95db425b24bcc61f20e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421218#issuecomment-3024624073
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running with a xfs root partition and using systemd for stage 1
-initrd, I noticed in journalctl that fsck.xfs always failed to execute.
+## `nixpkgs-review` result
 
-The issue is that it is trying to use the below sh interpreter:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-`#!/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/sh -f`
+Command: `nixpkgs-review pr 421218`
 
-but the file does not exist in the initrd image.
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/16004159310
 
-/nix/store/xy4jjgw87sbgwylm5kn047d9gkbhsr9x-bash-5.2p37/bin/**bash**
-exists since it gets pulled in by some package, but the rest of the
-directory is not being pulled in.
-
-boot/systemd/initrd.nix mentions that xfs_progs references the sh
-interpreter and seems to explicitly try to address this by adding
-${pkgs.bash}/bin to storePaths, but that's the wrong bash package.
-
-Update the `storePaths` value to pull in `pkgs.bashNonInteractive`
-rather than `pkgs.bash`.
-
-(cherry picked from commit 3332613adda6c22f06d17002db812ba47f239772)
 ---
- nixos/modules/system/boot/systemd/initrd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux` (sandbox = true)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 8057ecba1241..c57425179aec 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -538,7 +538,7 @@ in
-           # required for services generated with writeShellScript and friends
-           pkgs.runtimeShell
-           # some tools like xfs still want the sh symlink
--          "${pkgs.bash}/bin"
-+          "${pkgs.bashNonInteractive}/bin"
- 
-           # so NSS can look up usernames
-           "${pkgs.glibc}/lib/libnss_files.so.2"
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist

@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] html2text: fix build with gettext 0.25; 2.2.3 -> 2.3.0
-Date: Tue, 01 Jul 2025 19:06:57 +0000
-Message-ID: <420957.merged.1751396817@nixpkgs.nixlore.dev>
-In-Reply-To: <420957@nixpkgs.nixlore.dev>
-References: <420957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babeltrace2: 2.0.6 -> 2.1.1
+Date: Tue, 01 Jul 2025 19:56:29 +0000
+Message-ID: <420904.r2976782235@nixpkgs.nixlore.dev>
+In-Reply-To: <420904@nixpkgs.nixlore.dev>
+References: <420904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420957
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420904#pullrequestreview-2976782235
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b50248846724cff9e72b037db26d7ba1391889d.
+Approved.
+
+LGTM. Tested CLI with my traces and the library with the programs I use. All seems working.
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>

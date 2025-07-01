@@ -1,42 +1,39 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] sudo: 1.9.17 -> 1.9.17p1
-Date: Tue, 01 Jul 2025 19:43:59 +0000
-Message-ID: <421599.patch.12319d98674c@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] vacuum-go: 0.17.0 -> 0.17.1
+Date: Tue, 01 Jul 2025 19:44:00 +0000
+Message-ID: <421599.patch.39b0485b23a6@nixpkgs.nixlore.dev>
 In-Reply-To: <421599@nixpkgs.nixlore.dev>
 References: <421599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/12319d98674cf9426d0eababe66e75ce4102ebed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/39b0485b23a6af93784b9ee7b672a7320a23184c
 X-GitHub-Login: EduardoPazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-32462 and CVE-2025-32463.
-
-Changes:
-https://www.sudo.ws/releases/stable/#1.9.17p1
 ---
- pkgs/by-name/su/sudo/package.nix | 4 ++--
+ pkgs/by-name/va/vacuum-go/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/sudo/package.nix b/pkgs/by-name/su/sudo/package.nix
-index 34b1a8e98e16..d7394649a5f0 100644
---- a/pkgs/by-name/su/sudo/package.nix
-+++ b/pkgs/by-name/su/sudo/package.nix
-@@ -17,13 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "sudo";
-   # be sure to check if nixos/modules/security/sudo.nix needs updating when bumping
-   # e.g. links to man pages, value constraints etc.
--  version = "1.9.17";
-+  version = "1.9.17p1";
+diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
+index 49920bddcc35..673958c802bc 100644
+--- a/pkgs/by-name/va/vacuum-go/package.nix
++++ b/pkgs/by-name/va/vacuum-go/package.nix
+@@ -7,14 +7,14 @@
  
-   __structuredAttrs = true;
+ buildGoModule (finalAttrs: {
+   pname = "vacuum-go";
+-  version = "0.17.0";
++  version = "0.17.1";
  
-   src = fetchurl {
-     url = "https://www.sudo.ws/dist/sudo-${finalAttrs.version}.tar.gz";
--    hash = "sha256-PyEsadU01YIrSS0JmrsCpZP5HKmfWv3ly5vT4dza0Gk=";
-+    hash = "sha256-/2B+pxcHIZdzinj3eGks1t+afj5ARWX1HeBjyidFXTI=";
+   src = fetchFromGitHub {
+     owner = "daveshanley";
+     repo = "vacuum";
+     # using refs/tags because simple version gives: 'the given path has multiple possibilities' error
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IpJI+RD5TNsYaZhf3U/VD2CqW5ebutKvZRUOrwD2rGU=";
++    hash = "sha256-zWnYBDNsOoyc28JB8/dbommIxKUU2XGOHHYsR2q1hj0=";
    };
  
-   prePatch = ''
+   vendorHash = "sha256-4cYG8ilWSI+bSoEBpohN6Fr3kmsBUNmbz0iyHmiCDgw=";

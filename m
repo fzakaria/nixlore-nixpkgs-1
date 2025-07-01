@@ -1,29 +1,48 @@
-From: "Gurjaka" <Gurjaka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.{qtile,qtile-extras}: Seperate to distint tests
-Date: Tue, 01 Jul 2025 11:00:03 +0000
-Message-ID: <421427.c3023408020@nixpkgs.nixlore.dev>
-In-Reply-To: <421427@nixpkgs.nixlore.dev>
-References: <421427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/glitchtip: add nginx options
+Date: Tue, 01 Jul 2025 11:05:30 +0000
+Message-ID: <421466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421427#issuecomment-3023408020
-X-GitHub-Login: Gurjaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421466
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One of(?) the tests seems to have timed out on ofborg.
-> 
-> Is the intent to add more assertions about the behaviors of the extras, or is it merely to make sure it still starts and performs basic functions despite having the extras? In the latter case you could use `imports` _at the test level_ to reuse all of the non-extras test file, and then succinctly add the extras. If you're going to add more assertions, such indirections are not worth it and a bit of duplication helps with clarity.
+This requires changing the depends/requires/after a bit, so that the main service and the worker share a RuntimeDirectory. Most of the the code has been copied from paperless which also uses django+gunicorn.
 
-The main goal of this PR is to separate the tests because Qtile and Qtile-Extras are separate projects and should be tested independently. Currently, Qtile has its own flake and CI running nix flake check, but it’s common for those tests to fail if Qtile core is updated but Qtile-Extras isn’t synced yet (see https://github.com/qtile/qtile/pull/5302 and https://github.com/qtile/qtile/pull/5304).
+## Things done
 
-We had two options:
-1) Make a PR to nixpkgs to separate Qtile and Qtile-Extras tests — which is the ideal and more future-proof solution.
-2) Use a temporary overlay in Qtile’s flake to ignore Qtile-Extras test failures, but that became tedious as it required constant updates.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-Before this PR, I tried option 2, but it created unnecessary overhead because the existing tests assumed Qtile and Qtile-Extras would always be bumped together and tested jointly.
+---
 
-We discussed on Discord and agreed it’s better for Qtile not to depend on Qtile-Extras in passthru tests. The unified test setup was added originally by @Sigmanificient with good intent, but separating them makes maintenance cleaner and avoids these flaky failures.
+Add a :+1: [reaction] to [pull requests you find important].
 
-So this PR is primarily about decoupling tests rather than adding more assertions about extras behavior.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421466
+base-commit: 5f80e84354c082848fdd6face80de409321ebd00

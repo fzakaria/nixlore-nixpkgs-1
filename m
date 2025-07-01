@@ -1,60 +1,15 @@
 From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 138.0.7204.49 -> 138.0.7204.92
-Date: Tue, 01 Jul 2025 12:37:08 +0000
-Message-ID: <421479.c3023840371@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 12:37:19 +0000
+Message-ID: <421479.merged.1751373439@nixpkgs.nixlore.dev>
 In-Reply-To: <421479@nixpkgs.nixlore.dev>
 References: <421479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421479#issuecomment-3023840371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421479
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421479`
-Commit: `f126f57182a20c262e121d38a9c1e7ba10f18501`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- archivebox
-- archivebox.dist
-
-  :white_check_mark: 24 packages built:
-
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- chromium.sandbox
-- decktape
-- fast-cli
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- percollate
-- puppeteer-cli
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- sitespeed-io
-- undetected-chromedriver
-- vhs
-- wayback
-
-~~~bash
-# nix-build -A nixosTests.chromium
-/nix/store/54y11ll9bj6wqzbqh3ivbqwqgv2r53ih-vm-test-run-chromium-stable
-~~~
+Merged into release-25.05 as 2c9abb11f4780e7954cd76c7d85441003da21fc8.

@@ -1,21 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_18: init at 18beta1
-Date: Tue, 01 Jul 2025 09:25:40 +0000
-Message-ID: <411958.r2974477894@nixpkgs.nixlore.dev>
-In-Reply-To: <411958@nixpkgs.nixlore.dev>
-References: <411958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.05] haskell.compiler.ghc94: don't roundtrip C compilation via assembly
+Date: Tue, 01 Jul 2025 09:29:37 +0000
+Message-ID: <411716.r2974502351@nixpkgs.nixlore.dev>
+In-Reply-To: <411716@nixpkgs.nixlore.dev>
+References: <411716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#pullrequestreview-2974477894
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411716#pullrequestreview-2974502351
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-re usage of `postgresql_18` attribute,
+@wolfgangwalther can we trust the rebuild count for aarch64 now as well? If so, feel free to merge.
 
-we have similar pattern happening for `go` rc releases and `ruby` preview releases.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

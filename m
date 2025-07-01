@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Quoorex" <Quoorex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghc902Binary: init at 9.0.2
-Date: Tue, 01 Jul 2025 11:49:39 +0000
-Message-ID: <411397.c3023630194@nixpkgs.nixlore.dev>
-In-Reply-To: <411397@nixpkgs.nixlore.dev>
-References: <411397@nixpkgs.nixlore.dev>
+Subject: Re: nixos/xkeyboard_config: eu keyboard layout not available
+Date: Tue, 01 Jul 2025 17:33:26 +0000
+Message-ID: <411484.c3024943008@nixpkgs.nixlore.dev>
+In-Reply-To: <411484@nixpkgs.nixlore.dev>
+References: <411484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411397#issuecomment-3023630194
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411484#issuecomment-3024943008
+X-GitHub-Login: Quoorex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#421477
+I'm fairly sure it used to work. But anyway, using the default keyboard variant works just fine.

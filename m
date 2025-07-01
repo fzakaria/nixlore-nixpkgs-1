@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixVersions.nix: 2.24.14 -> 2.24.15, 2.28.2 -> 2.28.4
-Date: Tue, 01 Jul 2025 12:38:13 +0000
-Message-ID: <420263.closed.1751373493@nixpkgs.nixlore.dev>
-In-Reply-To: <420263@nixpkgs.nixlore.dev>
-References: <420263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.05] linuxPackages_ham: fold into standard kernels
+Date: Tue, 01 Jul 2025 13:23:05 +0000
+Message-ID: <420276.c3024006762@nixpkgs.nixlore.dev>
+In-Reply-To: <420276@nixpkgs.nixlore.dev>
+References: <420276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420263
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420276#issuecomment-3024006762
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there a reason this doesn't target `staging-25.05`?

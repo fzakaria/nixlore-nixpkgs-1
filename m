@@ -1,49 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 13.0.10 -> 14.0.5
-Date: Tue, 01 Jul 2025 02:59:24 +0000
-Message-ID: <421369.c3021567123@nixpkgs.nixlore.dev>
-In-Reply-To: <421369@nixpkgs.nixlore.dev>
-References: <421369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu25: init at 25.0.0-beta.34
+Date: Tue, 01 Jul 2025 02:59:51 +0000
+Message-ID: <421377.c3021568251@nixpkgs.nixlore.dev>
+In-Reply-To: <421377@nixpkgs.nixlore.dev>
+References: <421377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421369#issuecomment-3021567123
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421377#issuecomment-3021568251
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Note that `aarch64-darwin` is unavailable because for some reason the current version of 25 EA for `aarch64-darwin` is only available as a `.zip`, whereas the other 3 arch-os pairs successfully use `.tar.gz`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 421369`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15988458251
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- super-productivity
+See: https://www.azul.com/downloads/?version=java-25-ea&os=macos&package=jdk#zulu

@@ -1,80 +1,202 @@
-From: "Gurjaka" <esartia.gurika@gmail.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.{qtile,qtile-extras}: Seperate to distint tests
-Date: Tue, 01 Jul 2025 08:38:55 +0000
-Message-ID: <421427.patch.9200c874c54a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.{qtile,qtile-extras}: Use startup hook to determine when wm is ready
+Date: Tue, 01 Jul 2025 08:38:56 +0000
+Message-ID: <421427.patch.344f2b103d09@nixpkgs.nixlore.dev>
 In-Reply-To: <421427@nixpkgs.nixlore.dev>
 References: <421427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421427/commits/9200c874c54a477c6e5060f67de7dff3d56f5405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421427/commits/344f2b103d097c1acc5dc779e1e962a6c2b7c499
 X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                     |  3 +-
- nixos/tests/qtile-extras/add-widget.patch     | 19 +++++++
- nixos/tests/qtile-extras/config.nix           | 27 +++++++++
- nixos/tests/qtile-extras/default.nix          | 56 +++++++++++++++++++
- nixos/tests/qtile.nix                         | 46 +++++++++++++++
- nixos/tests/qtile/add-widget.patch            | 19 -------
- nixos/tests/qtile/config.nix                  | 24 --------
- nixos/tests/qtile/default.nix                 | 52 -----------------
- .../python-modules/qtile-extras/default.nix   |  4 +-
- 9 files changed, 153 insertions(+), 97 deletions(-)
- create mode 100644 nixos/tests/qtile-extras/add-widget.patch
- create mode 100644 nixos/tests/qtile-extras/config.nix
- create mode 100644 nixos/tests/qtile-extras/default.nix
- create mode 100644 nixos/tests/qtile.nix
- delete mode 100644 nixos/tests/qtile/add-widget.patch
- delete mode 100644 nixos/tests/qtile/config.nix
- delete mode 100644 nixos/tests/qtile/default.nix
+ nixos/tests/all-tests.nix                     |  2 +-
+ .../tests/qtile-extras/add-startup-hook.patch | 22 ++++++
+ nixos/tests/qtile-extras/config.nix           |  5 +-
+ nixos/tests/qtile-extras/default.nix          |  9 +++
+ nixos/tests/qtile.nix                         | 46 -------------
+ nixos/tests/qtile/add-startup-hook.patch      | 22 ++++++
+ nixos/tests/qtile/config.nix                  | 27 ++++++++
+ nixos/tests/qtile/default.nix                 | 68 +++++++++++++++++++
+ 8 files changed, 153 insertions(+), 48 deletions(-)
+ create mode 100644 nixos/tests/qtile-extras/add-startup-hook.patch
+ delete mode 100644 nixos/tests/qtile.nix
+ create mode 100644 nixos/tests/qtile/add-startup-hook.patch
+ create mode 100644 nixos/tests/qtile/config.nix
+ create mode 100644 nixos/tests/qtile/default.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 76867b74b49d..99ddff4a4813 100644
+index 99ddff4a4813..21b03dfb31c1 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -1250,7 +1250,8 @@ in
+@@ -1250,7 +1250,7 @@ in
    qgis = handleTest ./qgis.nix { package = pkgs.qgis; };
    qgis-ltr = handleTest ./qgis.nix { package = pkgs.qgis-ltr; };
    qownnotes = runTest ./qownnotes.nix;
--  qtile = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./qtile/default.nix;
-+  qtile = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./qtile.nix;
-+  qtile-extras = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./qtile-extras/default.nix;
+-  qtile = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./qtile.nix;
++  qtile = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./qtile/default.nix;
+   qtile-extras = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./qtile-extras/default.nix;
    quake3 = runTest ./quake3.nix;
    quicktun = runTest ./quicktun.nix;
-   quickwit = runTest ./quickwit.nix;
-diff --git a/nixos/tests/qtile-extras/add-widget.patch b/nixos/tests/qtile-extras/add-widget.patch
+diff --git a/nixos/tests/qtile-extras/add-startup-hook.patch b/nixos/tests/qtile-extras/add-startup-hook.patch
 new file mode 100644
-index 000000000000..622ba35a1999
+index 000000000000..ea10209e4b5c
 --- /dev/null
-+++ b/nixos/tests/qtile-extras/add-widget.patch
-@@ -0,0 +1,19 @@
-+--- a/config.py	2024-05-31 14:49:23.852287845 +0200
-++++ b/config.py	2024-05-31 14:51:00.935182266 +0200
-+@@ -29,6 +29,8 @@
++++ b/nixos/tests/qtile-extras/add-startup-hook.patch
+@@ -0,0 +1,22 @@
++--- a/config.py	2025-08-03 00:37:13.058374602 +0200
+++++ b/config.py	2025-08-03 00:45:51.869382363 +0200
++@@ -24,10 +24,18 @@
++ # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ # SOFTWARE.
++ 
++-from libqtile import bar, layout, qtile, widget
+++from libqtile import bar, layout, qtile, widget, hook
++ from libqtile.config import Click, Drag, Group, Key, Match, Screen
 + from libqtile.lazy import lazy
 + from libqtile.utils import guess_terminal
-+ 
-++from qtile_extras import widget
+++from libqtile.log_utils import logger
 ++
+++
+++@hook.subscribe.startup
+++def print_ready():
+++    logger.warning("ready!") # warning to make it always visible
+++
+++
++ 
 + mod = "mod4"
 + terminal = guess_terminal()
-+ 
-+@@ -162,6 +164,7 @@
-+                 # NB Systray is incompatible with Wayland, consider using StatusNotifier instead
-+                 # widget.StatusNotifier(),
-+                 widget.Systray(),
-++                widget.AnalogueClock(),
-+                 widget.Clock(format="%Y-%m-%d %a %I:%M %p"),
-+                 widget.QuickExit(),
-+             ],
 diff --git a/nixos/tests/qtile-extras/config.nix b/nixos/tests/qtile-extras/config.nix
-new file mode 100644
-index 000000000000..b3756b1fe449
---- /dev/null
+index b3756b1fe449..177431fabd68 100644
+--- a/nixos/tests/qtile-extras/config.nix
 +++ b/nixos/tests/qtile-extras/config.nix
+@@ -15,7 +15,10 @@ stdenvNoCC.mkDerivation {
+     cp $src config.py
+   '';
+ 
+-  patches = [ ./add-widget.patch ];
++  patches = [
++    ./add-widget.patch
++    ./add-startup-hook.patch
++  ];
+ 
+   dontUnpack = true;
+   dontBuild = true;
+diff --git a/nixos/tests/qtile-extras/default.nix b/nixos/tests/qtile-extras/default.nix
+index de2a17db1fbf..759408a9b540 100644
+--- a/nixos/tests/qtile-extras/default.nix
++++ b/nixos/tests/qtile-extras/default.nix
+@@ -40,6 +40,8 @@
+     };
+ 
+   testScript = ''
++    from pathlib import Path
++
+     with subtest("ensure x starts"):
+         machine.wait_for_x()
+         machine.wait_for_file("/home/alice/.Xauthority")
+@@ -48,6 +50,13 @@
+     with subtest("ensure client is available"):
+         machine.succeed("qtile --version")
+ 
++    with subtest("Qtile signals that it is ready"):
++        qtile_logfile = Path("/home/alice/.local/share/qtile/qtile.log")
++
++        machine.succeed(f"mkdir -p {qtile_logfile.parent}")
++        machine.succeed(f"touch {qtile_logfile}")
++        machine.succeed(f"sh -c 'tail -f {qtile_logfile} | grep --line-buffered \'ready\' -m 1'")
++
+     with subtest("ensure we can open a new terminal"):
+         machine.send_key("meta_l-ret")
+         machine.wait_for_window(r"alice.*?machine")
+diff --git a/nixos/tests/qtile.nix b/nixos/tests/qtile.nix
+deleted file mode 100644
+index 55c4a4769aa1..000000000000
+--- a/nixos/tests/qtile.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{ lib, ... }:
+-{
+-  name = "qtile";
+-
+-  meta = {
+-    maintainers = with lib.maintainers; [
+-      sigmanificient
+-      gurjaka
+-    ];
+-  };
+-
+-  nodes.machine =
+-    {
+-      pkgs,
+-      lib,
+-      ...
+-    }:
+-    {
+-      imports = [
+-        ./common/x11.nix
+-        ./common/user-account.nix
+-      ];
+-      test-support.displayManager.auto.user = "alice";
+-
+-      services.xserver.windowManager.qtile.enable = true;
+-
+-      services.displayManager.defaultSession = lib.mkForce "qtile";
+-
+-      environment.systemPackages = [ pkgs.kitty ];
+-    };
+-
+-  testScript = ''
+-    with subtest("ensure x starts"):
+-        machine.wait_for_x()
+-        machine.wait_for_file("/home/alice/.Xauthority")
+-        machine.succeed("xauth merge ~alice/.Xauthority")
+-
+-    with subtest("ensure client is available"):
+-        machine.succeed("qtile --version")
+-
+-    with subtest("ensure we can open a new terminal"):
+-        machine.send_key("meta_l-ret")
+-        machine.wait_for_window(r"alice.*?machine")
+-        machine.screenshot("terminal")
+-  '';
+-}
+diff --git a/nixos/tests/qtile/add-startup-hook.patch b/nixos/tests/qtile/add-startup-hook.patch
+new file mode 100644
+index 000000000000..ea10209e4b5c
+--- /dev/null
++++ b/nixos/tests/qtile/add-startup-hook.patch
+@@ -0,0 +1,22 @@
++--- a/config.py	2025-08-03 00:37:13.058374602 +0200
+++++ b/config.py	2025-08-03 00:45:51.869382363 +0200
++@@ -24,10 +24,18 @@
++ # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ # SOFTWARE.
++ 
++-from libqtile import bar, layout, qtile, widget
+++from libqtile import bar, layout, qtile, widget, hook
++ from libqtile.config import Click, Drag, Group, Key, Match, Screen
++ from libqtile.lazy import lazy
++ from libqtile.utils import guess_terminal
+++from libqtile.log_utils import logger
+++
+++
+++@hook.subscribe.startup
+++def print_ready():
+++    logger.warning("ready!") # warning to make it always visible
+++
+++
++ 
++ mod = "mod4"
++ terminal = guess_terminal()
+diff --git a/nixos/tests/qtile/config.nix b/nixos/tests/qtile/config.nix
+new file mode 100644
+index 000000000000..c2d74b95f35a
+--- /dev/null
++++ b/nixos/tests/qtile/config.nix
 @@ -0,0 +1,27 @@
 +{
 +  stdenvNoCC,
@@ -93,7 +215,7 @@ index 000000000000..b3756b1fe449
 +    cp $src config.py
 +  '';
 +
-+  patches = [ ./add-widget.patch ];
++  patches = [ ./add-startup-hook.patch ];
 +
 +  dontUnpack = true;
 +  dontBuild = true;
@@ -103,74 +225,12 @@ index 000000000000..b3756b1fe449
 +    cp config.py $out/config.py
 +  '';
 +}
-diff --git a/nixos/tests/qtile-extras/default.nix b/nixos/tests/qtile-extras/default.nix
+diff --git a/nixos/tests/qtile/default.nix b/nixos/tests/qtile/default.nix
 new file mode 100644
-index 000000000000..de2a17db1fbf
+index 000000000000..cf0d932b9f16
 --- /dev/null
-+++ b/nixos/tests/qtile-extras/default.nix
-@@ -0,0 +1,56 @@
-+{ lib, ... }:
-+{
-+  name = "qtile-extras";
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      sigmanificient
-+      gurjaka
-+    ];
-+  };
-+
-+  nodes.machine =
-+    {
-+      pkgs,
-+      lib,
-+      ...
-+    }:
-+    let
-+      # We create a custom Qtile configuration file that adds a widget from
-+      # qtile-extras to the bar. This ensure that the qtile-extras package
-+      # also works, and that extraPackages behave as expected.
-+      config-deriv = pkgs.callPackage ./config.nix { };
-+    in
-+    {
-+      imports = [
-+        ../common/x11.nix
-+        ../common/user-account.nix
-+      ];
-+      test-support.displayManager.auto.user = "alice";
-+
-+      services.xserver.windowManager.qtile = {
-+        enable = true;
-+        configFile = "${config-deriv}/config.py";
-+        extraPackages = ps: [ ps.qtile-extras ];
-+      };
-+
-+      services.displayManager.defaultSession = lib.mkForce "qtile";
-+
-+      environment.systemPackages = [ pkgs.kitty ];
-+    };
-+
-+  testScript = ''
-+    with subtest("ensure x starts"):
-+        machine.wait_for_x()
-+        machine.wait_for_file("/home/alice/.Xauthority")
-+        machine.succeed("xauth merge ~alice/.Xauthority")
-+
-+    with subtest("ensure client is available"):
-+        machine.succeed("qtile --version")
-+
-+    with subtest("ensure we can open a new terminal"):
-+        machine.send_key("meta_l-ret")
-+        machine.wait_for_window(r"alice.*?machine")
-+        machine.screenshot("terminal")
-+  '';
-+}
-diff --git a/nixos/tests/qtile.nix b/nixos/tests/qtile.nix
-new file mode 100644
-index 000000000000..55c4a4769aa1
---- /dev/null
-+++ b/nixos/tests/qtile.nix
-@@ -0,0 +1,46 @@
++++ b/nixos/tests/qtile/default.nix
+@@ -0,0 +1,68 @@
 +{ lib, ... }:
 +{
 +  name = "qtile";
@@ -188,21 +248,36 @@ index 000000000000..55c4a4769aa1
 +      lib,
 +      ...
 +    }:
++    let
++      # We create a custom Qtile configuration file that adds a
++      # startup hook to qtile. This ensure we can reproducibly check
++      # when Qtile is truly ready to receive our inputs
++      config-deriv = pkgs.callPackage ./config.nix { };
++    in
 +    {
 +      imports = [
-+        ./common/x11.nix
-+        ./common/user-account.nix
++        ../common/x11.nix
++        ../common/user-account.nix
 +      ];
 +      test-support.displayManager.auto.user = "alice";
 +
-+      services.xserver.windowManager.qtile.enable = true;
++      services.xserver.windowManager.qtile = {
++        enable = true;
++        configFile = "${config-deriv}/config.py";
++        extraPackages = ps: [ ps.qtile-extras ];
++      };
 +
 +      services.displayManager.defaultSession = lib.mkForce "qtile";
 +
-+      environment.systemPackages = [ pkgs.kitty ];
++      environment.systemPackages = [
++        pkgs.kitty
++        pkgs.xorg.xwininfo
++      ];
 +    };
 +
 +  testScript = ''
++    from pathlib import Path
++
 +    with subtest("ensure x starts"):
 +        machine.wait_for_x()
 +        machine.wait_for_file("/home/alice/.Xauthority")
@@ -211,145 +286,16 @@ index 000000000000..55c4a4769aa1
 +    with subtest("ensure client is available"):
 +        machine.succeed("qtile --version")
 +
++    with subtest("Qtile signals that it is ready"):
++        qtile_logfile = Path("/home/alice/.local/share/qtile/qtile.log")
++
++        machine.succeed(f"mkdir -p {qtile_logfile.parent}")
++        machine.succeed(f"touch {qtile_logfile}")
++        machine.succeed(f"sh -c 'tail -f {qtile_logfile} | grep --line-buffered \'ready\' -m 1'")
++
 +    with subtest("ensure we can open a new terminal"):
 +        machine.send_key("meta_l-ret")
 +        machine.wait_for_window(r"alice.*?machine")
 +        machine.screenshot("terminal")
 +  '';
 +}
-diff --git a/nixos/tests/qtile/add-widget.patch b/nixos/tests/qtile/add-widget.patch
-deleted file mode 100644
-index 622ba35a1999..000000000000
---- a/nixos/tests/qtile/add-widget.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
----- a/config.py	2024-05-31 14:49:23.852287845 +0200
--+++ b/config.py	2024-05-31 14:51:00.935182266 +0200
--@@ -29,6 +29,8 @@
-- from libqtile.lazy import lazy
-- from libqtile.utils import guess_terminal
-- 
--+from qtile_extras import widget
--+
-- mod = "mod4"
-- terminal = guess_terminal()
-- 
--@@ -162,6 +164,7 @@
--                 # NB Systray is incompatible with Wayland, consider using StatusNotifier instead
--                 # widget.StatusNotifier(),
--                 widget.Systray(),
--+                widget.AnalogueClock(),
--                 widget.Clock(format="%Y-%m-%d %a %I:%M %p"),
--                 widget.QuickExit(),
--             ],
-diff --git a/nixos/tests/qtile/config.nix b/nixos/tests/qtile/config.nix
-deleted file mode 100644
-index 2536b9e2a8ae..000000000000
---- a/nixos/tests/qtile/config.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ stdenvNoCC, fetchurl }:
--stdenvNoCC.mkDerivation {
--  name = "qtile-config";
--  version = "0.0.1";
--
--  src = fetchurl {
--    url = "https://raw.githubusercontent.com/qtile/qtile/v0.28.1/libqtile/resources/default_config.py";
--    hash = "sha256-Y5W277CWVNSi4BdgEW/f7Px/MMjnN9W9TDqdOncVwPc=";
--  };
--
--  prePatch = ''
--    cp $src config.py
--  '';
--
--  patches = [ ./add-widget.patch ];
--
--  dontUnpack = true;
--  dontBuild = true;
--
--  installPhase = ''
--    mkdir -p $out
--    cp config.py $out/config.py
--  '';
--}
-diff --git a/nixos/tests/qtile/default.nix b/nixos/tests/qtile/default.nix
-deleted file mode 100644
-index edd2cb3409da..000000000000
---- a/nixos/tests/qtile/default.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{ lib, ... }:
--{
--  name = "qtile";
--
--  meta = {
--    maintainers = with lib.maintainers; [ sigmanificient ];
--  };
--
--  nodes.machine =
--    { pkgs, lib, ... }:
--    let
--      # We create a custom Qtile configuration file that adds a widget from
--      # qtile-extras to the bar. This ensure that the qtile-extras package
--      # also works, and that extraPackages behave as expected.
--
--      config-deriv = pkgs.callPackage ./config.nix { };
--    in
--    {
--      imports = [
--        ../common/x11.nix
--        ../common/user-account.nix
--      ];
--      test-support.displayManager.auto.user = "alice";
--
--      services.xserver.windowManager.qtile = {
--        enable = true;
--        configFile = "${config-deriv}/config.py";
--        extraPackages = ps: [ ps.qtile-extras ];
--      };
--
--      services.displayManager.defaultSession = lib.mkForce "qtile";
--
--      environment.systemPackages = [ pkgs.kitty ];
--    };
--
--  testScript = ''
--    with subtest("ensure x starts"):
--        machine.wait_for_x()
--        machine.wait_for_file("/home/alice/.Xauthority")
--        machine.succeed("xauth merge ~alice/.Xauthority")
--
--    with subtest("ensure client is available"):
--        machine.succeed("qtile --version")
--
--    with subtest("ensure we can open a new terminal"):
--        machine.sleep(2)
--        machine.send_key("meta_l-ret")
--        machine.wait_for_window(r"alice.*?machine")
--        machine.sleep(2)
--        machine.screenshot("terminal")
--  '';
--}
-diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-index 5162bb758304..2f99629d1164 100644
---- a/pkgs/development/python-modules/qtile-extras/default.nix
-+++ b/pkgs/development/python-modules/qtile-extras/default.nix
-@@ -17,8 +17,8 @@
-   requests,
-   setuptools-scm,
-   xorgserver,
-+  nixosTests,
- }:
--
- buildPythonPackage rec {
-   pname = "qtile-extras";
-   version = "0.33.0";
-@@ -86,6 +86,8 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "qtile_extras" ];
- 
-+  passthru.tests.qtile-extras = nixosTests.qtile-extras;
-+
-   meta = with lib; {
-     description = "Extra modules and widgets for the Qtile tiling window manager";
-     homepage = "https://github.com/elParaguayo/qtile-extras";

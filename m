@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: 0.9.0 -> 0.9.1
-Date: Tue, 01 Jul 2025 05:36:17 +0000
-Message-ID: <421361.c3021852101@nixpkgs.nixlore.dev>
-In-Reply-To: <421361@nixpkgs.nixlore.dev>
-References: <421361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README.md: encourage notifying maintainers
+Date: Tue, 01 Jul 2025 05:36:35 +0000
+Message-ID: <421387.r2973564147@nixpkgs.nixlore.dev>
+In-Reply-To: <421387@nixpkgs.nixlore.dev>
+References: <421387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421361#issuecomment-3021852101
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421387#pullrequestreview-2973564147
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>

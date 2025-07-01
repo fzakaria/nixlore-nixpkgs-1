@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Tue, 01 Jul 2025 02:43:47 +0000
-Message-ID: <421104.rc2176304420@nixpkgs.nixlore.dev>
-In-Reply-To: <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
-References: <421104@nixpkgs.nixlore.dev> <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 02:45:25 +0000
+Message-ID: <421104.rc2176305604@nixpkgs.nixlore.dev>
+In-Reply-To: <421104.rc2176304420@nixpkgs.nixlore.dev>
+References: <421104@nixpkgs.nixlore.dev> <421104.rc2176304420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2176304420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2176305604
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +GitHub provides sort filters to see the [most recently updated](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc) pull requests.
 > +We highly encourage looking at [this list of ready to merge, unreviewed pull requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr%20is%3Aopen%20review%3Anone%20status%3Asuccess%20no%3Aproject%20no%3Aassignee%20no%3Amilestone%20).
 
-This changed url redirects back
+It is also missing the `-label:"2.status: work-in-progress"` in the search field, making any changes the search loose that search term

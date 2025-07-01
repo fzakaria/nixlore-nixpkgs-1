@@ -1,28 +1,20 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: 3.59.0 -> 3.61.0
-Date: Tue, 01 Jul 2025 14:59:45 +0000
-Message-ID: <421364.c3024415036@nixpkgs.nixlore.dev>
-In-Reply-To: <421364@nixpkgs.nixlore.dev>
-References: <421364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] dependency-track: use protogen_30 to fix build
+Date: Tue, 01 Jul 2025 14:59:53 +0000
+Message-ID: <421525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421364#issuecomment-3024415036
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #419507.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421364`
-Commit: `e0b8a3577fc453f19d03a8d129abb134cac6187b`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- oci-cli
-- oci-cli.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/421525
+base-commit: 7697424bda46e62ade691e903a67e7115b0a87cf

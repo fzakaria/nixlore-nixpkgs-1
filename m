@@ -1,73 +1,76 @@
-From: "Johan Herland" <johan@herland.net>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.calmsize: init at 0.1.3
-Date: Tue, 01 Jul 2025 10:16:21 +0000
-Message-ID: <421451.patch.af6922a69c39@nixpkgs.nixlore.dev>
-In-Reply-To: <421451@nixpkgs.nixlore.dev>
-References: <421451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aravis: 0.8.34 -> 0.8.35
+Date: Tue, 01 Jul 2025 10:17:16 +0000
+Message-ID: <421452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421451/commits/af6922a69c39cfe04f219eb29263cd5e6e4fe6f6
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421452
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/calmsize/default.nix       | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/calmsize/default.nix
+* Release/Changelog: https://github.com/AravisProject/aravis/releases/tag/0.8.35
+* Diff: https://github.com/AravisProject/aravis/compare/0.8.34...0.8.35
 
-diff --git a/pkgs/development/python-modules/calmsize/default.nix b/pkgs/development/python-modules/calmsize/default.nix
-new file mode 100644
-index 000000000000..10a55e2e2ff1
---- /dev/null
-+++ b/pkgs/development/python-modules/calmsize/default.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "calmsize";
-+  version = "0.1.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Stonesjtu";
-+    repo = "calmsize";
-+    tag = version;
-+    hash = "sha256-D4UMzgYq++w6+Od0t9mDP4S+3Tc/ME5++NOlozXXALQ=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "calmsize" ];
-+
-+  meta = {
-+    description = "Take a number of bytes and return a human-readable string";
-+    homepage = "https://github.com/Stonesjtu/calmsize";
-+    changelog = "https://github.com/Stonesjtu/calmsize/blob/${version}/CHANGES.md";
-+    license = lib.licenses.zpl21;
-+    maintainers = with lib.maintainers; [ jherland ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d3262b216a4..5f4d3895fc5a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2233,6 +2233,8 @@ self: super: with self; {
- 
-   calmjs-types = callPackage ../development/python-modules/calmjs-types { };
- 
-+  calmsize = callPackage ../development/python-modules/calmsize { };
-+
-   calver = callPackage ../development/python-modules/calver { };
- 
-   calysto = callPackage ../development/python-modules/calysto { };
+Closes #364433
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `529b502073dd55694b4d432e59861c386b50f01c`
+
+---
+
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- aravis
+- aravis.bin
+- aravis.dev
+- aravis.lib
+- indi-3rdparty.indi-gige
+- indi-full
+- indi-full-nonfree
+- kstars
+- phd2
+- tiscamera
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421452
+base-commit: 0f50a14681c8f1dfaa5fd6f8510a0e636ccade80

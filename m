@@ -1,17 +1,60 @@
 From: "itpropro" <itpropro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailwindcss-language-server: Causes local nodejs build
-Date: Tue, 01 Jul 2025 23:21:39 +0000
-Message-ID: <421556.c3025829314@nixpkgs.nixlore.dev>
-In-Reply-To: <421556@nixpkgs.nixlore.dev>
-References: <421556@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_oxlint_1.3.0_=E2=86=92_1.4.0?=
+Date: Tue, 01 Jul 2025 23:22:22 +0000
+Message-ID: <421636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421556#issuecomment-3025829314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421636
 X-GitHub-Login: itpropro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe this will be fixed once [#420937](https://github.com/NixOS/nixpkgs/pull/420937) is merged.
+### Nixpkgs version
 
-I still think it makes sense to reference the LTS versions of node and pnpm in general.
+Please select a version.
+
+### Package name
+
+oxlint
+
+### Upstream version
+
+1.4.0 
+
+### Nixpkgs version
+
+1.3.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/421636

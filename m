@@ -1,20 +1,39 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.05] atlas: 0.33.0 -> 0.35.0
-Date: Tue, 01 Jul 2025 09:12:56 +0000
-Message-ID: <421436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] atlas: 0.33.0 -> 0.33.1
+Date: Tue, 01 Jul 2025 09:12:57 +0000
+Message-ID: <421436.patch.7cbff5ad2d44@nixpkgs.nixlore.dev>
+In-Reply-To: <421436@nixpkgs.nixlore.dev>
+References: <421436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421436/commits/7cbff5ad2d44d89419833406d18a761e3af0af79
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #410393 #413522 #420882 to `release-25.05`.
-
-- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 568b9ae4f7199e9779a7156894bac96a6e0d55d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/421436
-base-commit: 3f11596be9f295b14ba137a2ad3f06c04aaea9c0
+ pkgs/by-name/at/atlas/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/at/atlas/package.nix b/pkgs/by-name/at/atlas/package.nix
+index 2f25507a51a3..7b51a249213f 100644
+--- a/pkgs/by-name/at/atlas/package.nix
++++ b/pkgs/by-name/at/atlas/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "atlas";
+-  version = "0.33.0";
++  version = "0.33.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ariga";
+     repo = "atlas";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-uMINAdoHYRVaZ7QdxZ0G03cOTRe6ObnIuxo3ic+tMnE=";
++    hash = "sha256-Io7FnPxvr3XIj+Tbf1yVxjTnqoRzQZnaVlImcwBjwXE=";
+   };
+ 
+   modRoot = "cmd/atlas";

@@ -1,57 +1,50 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "MXfive" <MXfive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nexusmods-app: run tests in a passthru
-Date: Tue, 01 Jul 2025 10:35:25 +0000
-Message-ID: <421459.patch.3a661a77f76e@nixpkgs.nixlore.dev>
-In-Reply-To: <421459@nixpkgs.nixlore.dev>
-References: <421459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wezterm: 0-unstable-2025-06-24 -> 0-unstable-2025-07-10, fix update script
+Date: Tue, 01 Jul 2025 10:37:02 +0000
+Message-ID: <421460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421459/commits/3a661a77f76e64276f9da1c55785ed4af1392fb1
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421460
+X-GitHub-Login: MXfive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid running `dotnet test` in the main package:
-- The test-suite is slow
-- Some tests fail intermittently
-- The package is often uncached; especially the unfree variant
+## Things done
 
-Instead, we can enable tests in a `passthru.tests` override.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/ne/nexusmods-app/package.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index 35a6aa834ef2..70b90ec17b02 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -118,7 +118,12 @@ buildDotnetModule (finalAttrs: {
-     "--property:DefineConstants=${lib.strings.concatStringsSep "%3B" constants}"
-   ];
- 
--  doCheck = true;
-+  # Avoid running `dotnet test` in the main package:
-+  # - The test-suite is slow
-+  # - Some tests fail intermittently
-+  # - The package is often uncached; especially the unfree variant
-+  # - We can enable tests in a `passthru.tests` override
-+  doCheck = false;
- 
-   dotnetTestFlags = [
-     "--environment=USER=nobody"
-@@ -174,6 +179,14 @@ buildDotnetModule (finalAttrs: {
-     runHook postInstallCheck
-   '';
- 
-+  passthru.tests = {
-+    # Build the package and run `dotnet test`
-+    app = finalAttrs.finalPackage.overrideAttrs {
-+      pname = "${finalAttrs.pname}-tested";
-+      doCheck = true;
-+    };
-+  };
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+Auto updates don't run because `cargoHash` can change, but isn't auto updated.  Added a custom update script that handles this.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421460
+base-commit: 6a56b14976d469a9f943400698244a4c1a4c1608

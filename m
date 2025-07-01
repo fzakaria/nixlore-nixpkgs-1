@@ -1,50 +1,149 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Jennifer Graul" <jgraul@relaix.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nxwitness-client: init at 6.0.3.40736
-Date: Tue, 01 Jul 2025 17:58:35 +0000
-Message-ID: <421568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nxwitness-client: init at 6.0.3.40736
+Date: Tue, 01 Jul 2025 17:58:36 +0000
+Message-ID: <421568.patch.c7526f423c8b@nixpkgs.nixlore.dev>
+In-Reply-To: <421568@nixpkgs.nixlore.dev>
+References: <421568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421568/commits/c7526f423c8bdc82c8d6983c3f1d475b140c3e5b
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Nx Witness Desktop Client.
-
-I've never packaged an Unfree Debian package for Nix before, so correct me if I've done something stupid somewhere :D
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/nx/nxwitness-client/package.nix | 124 +++++++++++++++++++
+ 1 file changed, 124 insertions(+)
+ create mode 100644 pkgs/by-name/nx/nxwitness-client/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421568
-base-commit: 12d516726903aae3c89fe2b6b65a6880c7101c25
+diff --git a/pkgs/by-name/nx/nxwitness-client/package.nix b/pkgs/by-name/nx/nxwitness-client/package.nix
+new file mode 100644
+index 000000000000..e8fbdf169cab
+--- /dev/null
++++ b/pkgs/by-name/nx/nxwitness-client/package.nix
+@@ -0,0 +1,124 @@
++{
++  stdenv,
++  lib,
++  autoPatchelfHook,
++  buildFHSEnv,
++  dpkg,
++  fetchurl,
++  glib,
++  gst_all_1,
++  libGL,
++  libgudev,
++  libudev-zero,
++  libxcb,
++  libxkbfile,
++  libxml2,
++  libxslt,
++  openal,
++  qt6Packages,
++  wayland,
++  xcbutilimage,
++  xcbutilkeysyms,
++  xcbutilrenderutil,
++  xcbutilwm,
++}:
++let
++  version = "6.0.3";
++  build = "40736";
++
++  libxml2_13 = libxml2.overrideAttrs (oldAttrs: rec {
++    version = "2.13.8";
++    src = fetchurl {
++      url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
++      hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
++    };
++    meta = oldAttrs.meta // {
++      knownVulnerabilities = oldAttrs.meta.knownVulnerabilities or [ ] ++ [
++        "CVE-2025-6021"
++      ];
++    };
++  });
++
++  buildInputs = [
++    glib
++    gst_all_1.gst-plugins-base
++    gst_all_1.gstreamer
++    libGL
++    libgudev
++    libudev-zero
++    libxcb
++    libxkbfile
++    libxml2_13
++    libxslt
++    openal
++    qt6Packages.qtbase
++    qt6Packages.qtquicktimeline
++    qt6Packages.qtwayland
++    qt6Packages.qtwebengine
++    qt6Packages.qtwebsockets
++    qt6Packages.qtwebview
++    wayland
++    xcbutilimage
++    xcbutilkeysyms
++    xcbutilrenderutil
++    xcbutilwm
++  ];
++
++  meta = {
++    description = "Desktop Client for Nx Witness Video Systems";
++    homepage = "https://nxvms.com/";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ netali ];
++    platforms = [ "x86_64-linux" ];
++  };
++
++  nxwitness_client = stdenv.mkDerivation (finalAttrs: {
++    inherit buildInputs meta;
++    pname = "nxwitness-client";
++    version = "${version}.${build}";
++
++    src = fetchurl {
++      url = "https://updates.networkoptix.com/default/${build}/linux/nxwitness-client-${finalAttrs.version}-linux_x64.deb";
++      hash = "sha256-flOTNKklovpvtFDWE64clL3Jk1cmT4SVgs1NQZZaXpc=";
++    };
++
++    nativeBuildInputs = [
++      autoPatchelfHook
++      dpkg
++    ];
++
++    dontUnpack = true;
++    dontWrapQtApps = true;
++
++    installPhase = ''
++      dpkg -x $src $out
++      rm -r $out/usr
++      mv $out/opt/networkoptix/client/${finalAttrs.version}/* $out/
++      rm -r $out/opt
++
++      # remove as many vendored libs as we can
++      rm $out/lib/libgst*
++      rm $out/lib/libxkb*
++      rm $out/lib/libxcb*
++      rm $out/lib/libhidapi*
++      rm $out/lib/libopenal*
++      rm $out/lib/libXss*
++      rm -r $out/lib/stdcpp
++      rm -r $out/lib/opengl
++      rm -r $out/lib/libva-drivers
++    '';
++  });
++in
++# only runs in an FHS env for some reason
++buildFHSEnv {
++  inherit (nxwitness_client) pname version meta;
++  targetPkgs = (
++    pkgs:
++    [
++      nxwitness_client
++    ]
++    ++ buildInputs
++  );
++  runScript = "nxwitness_client";
++}

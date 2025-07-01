@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo-unwrapped: 2.5.3 -> 2.5.4
-Date: Mon, 30 Jun 2025 20:53:01 +0000
-Message-ID: <418159.merged.1751316781@nixpkgs.nixlore.dev>
-In-Reply-To: <418159@nixpkgs.nixlore.dev>
-References: <418159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_latest-libre: 19812 -> 19835
+Date: Tue, 01 Jul 2025 00:47:49 +0000
+Message-ID: <418293.c3021299189@nixpkgs.nixlore.dev>
+In-Reply-To: <418293@nixpkgs.nixlore.dev>
+References: <418293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418159
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418293#issuecomment-3021299189
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1920451192c61abcd983f565ef20707e938dcfff.
+Alyssa: the :x: is for splitting the commit and nothing else, correct?

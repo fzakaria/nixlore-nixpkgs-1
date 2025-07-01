@@ -1,28 +1,87 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: fix darwin build
-Date: Tue, 01 Jul 2025 09:26:43 +0000
-Message-ID: <421260.rc2176991169@nixpkgs.nixlore.dev>
-In-Reply-To: <421260.rc2176712398@nixpkgs.nixlore.dev>
-References: <421260@nixpkgs.nixlore.dev> <421260.rc2176712398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] apko: 0.27.9 -> 0.29.1
+Date: Tue, 01 Jul 2025 09:27:44 +0000
+Message-ID: <421282.c3022952411@nixpkgs.nixlore.dev>
+In-Reply-To: <421282@nixpkgs.nixlore.dev>
+References: <421282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421260#discussion_r2176991169
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421282#issuecomment-3022952411
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -389,6 +389,10 @@ rec {
->          url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?att=1;bug=1009196;filename=lua_fixed_hash.patch;msg=45";
->          sha256 = "sha256-FTu1eRd3AUU7IRs2/7e7uwHuvZsrzTBPypbcEZkU7y4=";
->        })
-> +      # LuaJIT version number was already truncated by TexLive from
+## `nixpkgs-review` result
 
-The `367` stems from https://github.com/NixOS/nixpkgs/issues/388423#issuecomment-2709793267. Originally I simply copied it from there, but here is my understanding after digging into this a bit more:
-- The original patch version number of LuaJIT is a unit timestamp of the git commit (see [this comment in the main package](https://github.com/NixOS/nixpkgs/blob/3016b4b15d13f3089db8a41ef937b13a9e33a8df/pkgs/development/interpreters/luajit/2.1.nix#L9))
-- Truncating to the last 5 digits as done in TexLive is non-monotonic, because it rolls over every 1.1 days
-- We need a version number <= 1023, so going for the first digits would give us only `173`, which would only change every 115 days
-- By going for digits `3-5` (counting from the left), we end up with a number that changes every 1.1 days and only rolls over (becomes non-monotonic) after 3.2 years
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I guess it might make sense to add this explanation in the comments as well, so whoever is jumping through these hoops next time has it easier.
+Command: `nixpkgs-review pr 421282`
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/15995180882
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- apko
+
+---
+
+Error logs: `x86_64-darwin`
+
+apko
+<pre>2025/07/01 09:27:18 INFO installing pretend-baselayout (1.0.0-r0)
+2025/07/01 09:27:18 INFO installing replayout (1.0.0-r0)
+2025/07/01 09:27:18 INFO Building 1 layers with budget 2
+2025/07/01 09:27:18 INFO   layer[0]:
+2025/07/01 09:27:18 INFO     - pretend-baselayout=1.0.0-r0
+2025/07/01 09:27:18 INFO     - replayout=1.0.0-r0
+2025/07/01 09:27:18 INFO installing pretend-baselayout (1.0.0-r0)
+2025/07/01 09:27:18 INFO installing replayout (1.0.0-r0)
+2025/07/01 09:27:18 WARN /etc/group is missing
+2025/07/01 09:27:18 WARN /etc/group is missing
+2025/07/01 09:27:18 INFO installing pretend-baselayout (1.0.0-r0)
+2025/07/01 09:27:18 INFO installing replayout (1.0.0-r0)
+2025/07/01 09:27:18 INFO installing pretend-baselayout (1.0.0-r0)
+2025/07/01 09:27:18 INFO installing replayout (1.0.0-r0)
+2025/07/01 09:27:18 WARN The lock file does not contain checksum of the config. Please regenerate.
+--- FAIL: TestAuth_good (0.01s)
+    build_test.go:211: initializing apk: failed to initialize apk keyring: failed to fetch apk key: Get "http://127.0.0.1:50547/melange.rsa.pub": unable to write to cache file: unexpected EOF
+FAIL
+FAIL	chainguard.dev/apko/pkg/build	0.076s
+FAIL</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- apko
+
+---
+
+Error logs: `aarch64-darwin`
+
+apko
+<pre>2025/07/01 09:25:55 INFO installing pretend-baselayout (1.0.0-r0)
+2025/07/01 09:25:55 INFO installing replayout (1.0.0-r0)
+2025/07/01 09:25:55 INFO Building 1 layers with budget 2
+2025/07/01 09:25:55 INFO   layer[0]:
+2025/07/01 09:25:55 INFO     - pretend-baselayout=1.0.0-r0
+2025/07/01 09:25:55 INFO     - replayout=1.0.0-r0
+2025/07/01 09:25:55 INFO installing pretend-baselayout (1.0.0-r0)
+2025/07/01 09:25:55 INFO installing replayout (1.0.0-r0)
+2025/07/01 09:25:55 WARN /etc/group is missing
+2025/07/01 09:25:55 WARN /etc/group is missing
+2025/07/01 09:25:55 INFO installing pretend-baselayout (1.0.0-r0)
+2025/07/01 09:25:55 INFO installing replayout (1.0.0-r0)
+2025/07/01 09:25:55 INFO installing pretend-baselayout (1.0.0-r0)
+2025/07/01 09:25:55 INFO installing replayout (1.0.0-r0)
+2025/07/01 09:25:55 WARN The lock file does not contain checksum of the config. Please regenerate.
+--- FAIL: TestAuth_good (0.00s)
+    build_test.go:211: initializing apk: failed to initialize apk keyring: failed to fetch apk key: Get "http://127.0.0.1:50555/melange.rsa.pub": unable to write to cache file: unexpected EOF
+FAIL
+FAIL	chainguard.dev/apko/pkg/build	0.041s
+FAIL</pre>

@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "thrix" <thrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: mark broken on darwin
-Date: Mon, 30 Jun 2025 23:51:44 +0000
-Message-ID: <420458.merged.1751327504@nixpkgs.nixlore.dev>
-In-Reply-To: <420458@nixpkgs.nixlore.dev>
-References: <420458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toolhive: init at 0.0.47
+Date: Tue, 01 Jul 2025 02:02:46 +0000
+Message-ID: <420384.rc2176251520@nixpkgs.nixlore.dev>
+In-Reply-To: <420384.rc2170771807@nixpkgs.nixlore.dev>
+References: <420384@nixpkgs.nixlore.dev> <420384.rc2170771807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420458
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420384#discussion_r2176251520
+X-GitHub-Login: thrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1db604e23f47297c241f315b8dd0955e0698cc3.
+> diff --git a/pkgs/by-name/to/toolhive/package.nix b/pkgs/by-name/to/toolhive/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +      ToolHive is an open-source tool for deploying Model Context Protocol (MCP)
+> +      servers with a focus on security and ease of use. It provides a CLI to
+> +      discover and deploy MCP servers, run servers in isolated containers,
+> +      manage server configurations, and auto-configure clients like GitHub Copilot.
+> +    '';
+> +    homepage = "https://github.com/stacklok/toolhive";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ thrix ];
+
+resolved

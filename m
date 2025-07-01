@@ -1,18 +1,15 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 2.0.22 -> 2.1.1
-Date: Tue, 01 Jul 2025 15:07:15 +0000
-Message-ID: <421519.c3024444588@nixpkgs.nixlore.dev>
-In-Reply-To: <421519@nixpkgs.nixlore.dev>
-References: <421519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.17 -> 1.9.17p1
+Date: Tue, 01 Jul 2025 15:07:58 +0000
+Message-ID: <421314.c3024447074@nixpkgs.nixlore.dev>
+In-Reply-To: <421314@nixpkgs.nixlore.dev>
+References: <421314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421519#issuecomment-3024444588
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421314#issuecomment-3024447074
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be backported to stable because of https://lunatask.app/releases/2.1.0
-
-> Note on release procedure
-> Once any of your devices is on v2.1, all your other devices not yet on v2.1 will display "This version is no longer supported, please update" and will not allow you to use the app.
+The hydra job is not, but the inclusion in the channel-scripts is

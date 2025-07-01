@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ase: fix build
-Date: Tue, 01 Jul 2025 17:31:19 +0000
-Message-ID: <420916.rc2178177422@nixpkgs.nixlore.dev>
-In-Reply-To: <420916.rc2178174031@nixpkgs.nixlore.dev>
-References: <420916@nixpkgs.nixlore.dev> <420916.rc2178174031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] html2text: fix build with gettext 0.25; 2.2.3 -> 2.3.0
+Date: Tue, 01 Jul 2025 19:06:57 +0000
+Message-ID: <420957.merged.1751396817@nixpkgs.nixlore.dev>
+In-Reply-To: <420957@nixpkgs.nixlore.dev>
+References: <420957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420916#discussion_r2178177422
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420957
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-
-Also, the formatter sees trailing whitespace in `pyscf`
+Merged into master as 8b50248846724cff9e72b037db26d7ba1391889d.

@@ -1,19 +1,22 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
-Date: Tue, 01 Jul 2025 05:59:34 +0000
-Message-ID: <421200.r2973621015@nixpkgs.nixlore.dev>
-In-Reply-To: <421200@nixpkgs.nixlore.dev>
-References: <421200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyscf: fixes
+Date: Tue, 01 Jul 2025 06:02:52 +0000
+Message-ID: <421373.rc2176499890@nixpkgs.nixlore.dev>
+In-Reply-To: <421373.patch.147d2f07d142@nixpkgs.nixlore.dev>
+References: <421373@nixpkgs.nixlore.dev> <421373.patch.147d2f07d142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#pullrequestreview-2973621015
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421373#discussion_r2176499890
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+> @@ -87,6 +93,11 @@ buildPythonPackage rec {
+>      "test_collinear_kgks_gga"
+>      "test_libxc_gga_deriv4"
+>      "test_sacasscf_grad"
+> +    "test_rdm_trace"
 
-Can you squash your commits so that the maintainer commit comes first, then the added package?
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+Those are also fixed by #420916 and I think the latter two don't need to be disabled with its fix.

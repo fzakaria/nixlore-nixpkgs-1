@@ -1,22 +1,15 @@
-From: "0david0mp" <0david0mp@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: get gtk dialogs working
-Date: Tue, 01 Jul 2025 16:01:50 +0000
-Message-ID: <421226.rc2177996237@nixpkgs.nixlore.dev>
-In-Reply-To: <421226.rc2177751185@nixpkgs.nixlore.dev>
-References: <421226@nixpkgs.nixlore.dev> <421226.rc2177751185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add knownVulnerabilities to old libxml2
+Date: Tue, 01 Jul 2025 16:03:00 +0000
+Message-ID: <421204.c3024639554@nixpkgs.nixlore.dev>
+In-Reply-To: <421204@nixpkgs.nixlore.dev>
+References: <421204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421226#discussion_r2177996237
-X-GitHub-Login: 0david0mp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421204#issuecomment-3024639554
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pc/pcsx2/package.nix b/pkgs/by-name/pc/pcsx2/package.nix
-> @@ -23,6 +24,7 @@
->    vulkan-headers,
->    vulkan-loader,
->    wayland,
-> +  wrapGAppsHook4,
-
-sorry, i didnt read the [manual](https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks) 🤦
+@wolfgangwalther what do you want to happen here? I'm spending my time and energy cleaning up after a mistake here, I only have so much of that I can dedicate, and it's running pretty thin. Would you like to open a PR after this is merged to unify them? Why is it on me to do additional package cleanup work just because I volunteered to sort the unmarked vulnerabilities?

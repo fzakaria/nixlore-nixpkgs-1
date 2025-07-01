@@ -1,15 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv4: protobuf_21 -> protobuf
-Date: Tue, 01 Jul 2025 02:37:04 +0000
-Message-ID: <419335.c3021528620@nixpkgs.nixlore.dev>
-In-Reply-To: <419335@nixpkgs.nixlore.dev>
-References: <419335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.178.0 -> 1.180.0
+Date: Tue, 01 Jul 2025 04:32:23 +0000
+Message-ID: <419381.c3021719539@nixpkgs.nixlore.dev>
+In-Reply-To: <419381@nixpkgs.nixlore.dev>
+References: <419381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419335#issuecomment-3021528620
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419381#issuecomment-3021719539
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see also https://github.com/NixOS/nixpkgs/pull/386339
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419381`
+Commit: `9d7a13589ef8d38e057ce72317c24d389a562f62`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atmos

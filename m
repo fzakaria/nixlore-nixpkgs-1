@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-codspeed: 2.10.1 -> 3.0.1
-Date: Tue, 01 Jul 2025 06:26:14 +0000
-Message-ID: <421395.patch.e5566b5ec572@nixpkgs.nixlore.dev>
-In-Reply-To: <421395@nixpkgs.nixlore.dev>
-References: <421395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.192.7 -> 0.192.8
+Date: Tue, 01 Jul 2025 06:28:46 +0000
+Message-ID: <421374.c3022036415@nixpkgs.nixlore.dev>
+In-Reply-To: <421374@nixpkgs.nixlore.dev>
+References: <421374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421395/commits/e5566b5ec572f39a9836748ce117401fc6f0067a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421374#issuecomment-3022036415
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-codspeed/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-codspeed/package.nix b/pkgs/by-name/ca/cargo-codspeed/package.nix
-index ab6749d0a401..c09a859ceefd 100644
---- a/pkgs/by-name/ca/cargo-codspeed/package.nix
-+++ b/pkgs/by-name/ca/cargo-codspeed/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-codspeed";
--  version = "2.10.1";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "CodSpeedHQ";
-     repo = "codspeed-rust";
-     rev = "v${version}";
--    hash = "sha256-eKZDoOI9mbJC6lbO6Q8tTMj5RtHqOs9YCvTmn7/I/9w=";
-+    hash = "sha256-RlI4kfq9FS6f3o4mp6FF27S7ScK5oa61B+4+1f6XH1U=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-JX6Y7qh3cyGPqBRfFvUM/sNx5aoMappQcnlPTFWTH2w=";
-+  cargoHash = "sha256-Fu3A9v8Q6wSG8zmhIjQdWhbL1ygeFjOPY9lbQGnXFI8=";
- 
-   nativeBuildInputs = [
-     curl
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421374`
+Commit: `067f317fe6ba44f417c556155afe15ffd8dae015`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor.remote_server

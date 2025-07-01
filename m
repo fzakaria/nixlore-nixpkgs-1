@@ -1,15 +1,17 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] duplicity: 3.0.4.1 -> 3.0.5.1
-Date: Tue, 01 Jul 2025 01:54:51 +0000
-Message-ID: <421368.merged.1751334891@nixpkgs.nixlore.dev>
-In-Reply-To: <421368@nixpkgs.nixlore.dev>
-References: <421368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet_{8,9}.stage0.vmr: fix build failure due to compiler optimizations
+Date: Tue, 01 Jul 2025 01:55:44 +0000
+Message-ID: <421326.r2973232172@nixpkgs.nixlore.dev>
+In-Reply-To: <421326@nixpkgs.nixlore.dev>
+References: <421326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421326#pullrequestreview-2973232172
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as c11550127aa5c17fde47b5f3a7db015efee5f9fa.
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

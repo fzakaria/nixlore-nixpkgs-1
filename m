@@ -1,35 +1,31 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/36] azure-cli-extensions.aks-preview: 18.0.0b7 -> 18.0.0b15
-Date: Tue, 01 Jul 2025 06:58:12 +0000
-Message-ID: <421401.patch.b3f65e16df5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/36] azure-cli-extensions.dev-spaces: 1.0.6 -> 1.0.6
+Date: Tue, 01 Jul 2025 06:58:13 +0000
+Message-ID: <421401.patch.161dc9609425@nixpkgs.nixlore.dev>
 In-Reply-To: <421401@nixpkgs.nixlore.dev>
 References: <421401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421401/commits/b3f65e16df5e80c7b14d1f46bc4343aaa653ad97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421401/commits/161dc9609425e4a2b1ffbbc337a38119602138fd
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/az/azure-cli/extensions-generated.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/az/azure-cli/extensions-generated.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 81d62edefac6..0d2c1457ba7f 100644
+index 0d2c1457ba7f..97d10a0eef3c 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -50,9 +50,9 @@
+@@ -366,7 +366,7 @@
+   "dev-spaces": {
+     "pname": "dev-spaces",
+     "version": "1.0.6",
+-    "url": "https://azurecliprod.blob.core.windows.net/cli-extensions/dev_spaces-1.0.6-py2.py3-none-any.whl",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dev_spaces-1.0.6-py2.py3-none-any.whl",
+     "hash": "sha256-cQQYCLJ82dM/2QXFCAyX9hKRgW8t3dbc2y5muftuv1k=",
+     "description": "Dev Spaces provides a rapid, iterative Kubernetes development experience for teams"
    },
-   "aks-preview": {
-     "pname": "aks-preview",
--    "version": "18.0.0b7",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-18.0.0b7-py2.py3-none-any.whl",
--    "hash": "sha256-5xRE/WGe/PbTavC/b9MrrXMwXVsBoEEog44A8YJu9cY=",
-+    "version": "18.0.0b15",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-18.0.0b15-py2.py3-none-any.whl",
-+    "hash": "sha256-YjRPELWfLshLQHgZTa7jXS96nyYiZ7h2Gu25/wKvw7c=",
-     "description": "Provides a preview for upcoming AKS features"
-   },
-   "akshybrid": {

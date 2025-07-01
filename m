@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/boot.initrd.systemd: /sysroot/run bind mount destroys systemd credentials
-Date: Tue, 01 Jul 2025 17:59:14 +0000
-Message-ID: <421388.c3025016445@nixpkgs.nixlore.dev>
-In-Reply-To: <421388@nixpkgs.nixlore.dev>
-References: <421388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wivrn: 25.6 -> 25.6.1
+Date: Tue, 01 Jul 2025 18:01:48 +0000
+Message-ID: <421505.r2976485695@nixpkgs.nixlore.dev>
+In-Reply-To: <421505@nixpkgs.nixlore.dev>
+References: <421505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421388#issuecomment-3025016445
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421505#pullrequestreview-2976485695
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, this doesn't exist in 25.05 yet. I tried to backport the PR to 25.05, but the test still seems to fail. Checking...
+Approved.
+
+Reviewed-by: ImSapphire <ImSapphire@users.noreply.github.com>

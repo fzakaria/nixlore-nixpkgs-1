@@ -1,10 +1,12 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 1.132.0 -> 1.133.0
-Date: Tue, 01 Jul 2025 15:49:55 +0000
-Message-ID: <421538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.132.0 -> 1.133.0
+Date: Tue, 01 Jul 2025 15:49:56 +0000
+Message-ID: <421538.patch.377932895f18@nixpkgs.nixlore.dev>
+In-Reply-To: <421538@nixpkgs.nixlore.dev>
+References: <421538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421538/commits/377932895f1871aa3091d79a21d2700b619f44da
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Release notes: https://github.com/element-hq/synapse/releases/tag/v1.133.0
 Full changelog: https://github.com/element-hq/synapse/compare/v1.132.0...v1.133.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421538
-base-commit: 3863e264345d2e45d86ceed967d6bb68207ef099
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index 2b0914ba526f..8aca766ce6cf 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -18,14 +18,14 @@ let
+ in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.132.0";
++  version = "1.133.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-yKoBYwd2djHAawBJRcbdrJH16+MHpYQnU7h39SvWqYE=";
++    hash = "sha256-SCpLM/4sxE9xA781tgjrNNXpScCQOtgKnZKq64eCay8=";
+   };
+ 
+   patches = [
+@@ -39,7 +39,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-9VJnn8aPkShqK2wYGFr+S5koIjma7VOr+LkLXwStL1E=";
++    hash = "sha256-qgQU041VlAFFgEg2RhbK6g+aike+HN0FYuvHYtufzW8=";
+   };
+ 
+   postPatch = ''

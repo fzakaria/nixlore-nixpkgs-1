@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6: prevent Xcode version sniffing
-Date: Tue, 01 Jul 2025 08:26:51 +0000
-Message-ID: <421405.c3022596701@nixpkgs.nixlore.dev>
-In-Reply-To: <421405@nixpkgs.nixlore.dev>
-References: <421405@nixpkgs.nixlore.dev>
+Subject: Re: emmet-language-server: Requires node in running environment
+Date: Tue, 01 Jul 2025 08:27:55 +0000
+Message-ID: <421287.c3022603318@nixpkgs.nixlore.dev>
+In-Reply-To: <421287@nixpkgs.nixlore.dev>
+References: <421287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421405#issuecomment-3022596701
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421287#issuecomment-3022603318
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked there as b00e3c0797e5
+Thanks for the report!
+
+dc8c2503673afb97dfcf0c8ffa71b78e200537e1 is the first bad commit
+
+I'll submit a fix soon :)

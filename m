@@ -1,17 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: 1.8.0 -> 1.8.1
-Date: Tue, 01 Jul 2025 17:08:55 +0000
-Message-ID: <421497.c3024875141@nixpkgs.nixlore.dev>
-In-Reply-To: <421497@nixpkgs.nixlore.dev>
-References: <421497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcepawn-studio: 8.1.6 -> 8.1.7
+Date: Tue, 01 Jul 2025 17:12:05 +0000
+Message-ID: <421339.c3024884782@nixpkgs.nixlore.dev>
+In-Reply-To: <421339@nixpkgs.nixlore.dev>
+References: <421339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421497#issuecomment-3024875141
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421339#issuecomment-3024884782
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Splitting the commit would make rollbacks easier, so indeed splitting is good practice. But documentation about that isn't particularly clear i suppose.
-
-And in this context, i don't really expect a git revert either.
+@NixOS/nixpkgs-merge-bot merge

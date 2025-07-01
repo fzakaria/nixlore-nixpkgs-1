@@ -1,27 +1,15 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sillytavern: add it
-Date: Tue, 01 Jul 2025 18:36:46 +0000
-Message-ID: <418452.rc2178308800@nixpkgs.nixlore.dev>
-In-Reply-To: <418452.rc2178143074@nixpkgs.nixlore.dev>
-References: <418452@nixpkgs.nixlore.dev> <418452.rc2178143074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-25.05 iteration 1 - 2025-06-20
+Date: Tue, 01 Jul 2025 20:12:39 +0000
+Message-ID: <418358.merged.1751400759@nixpkgs.nixlore.dev>
+In-Reply-To: <418358@nixpkgs.nixlore.dev>
+References: <418358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418452#discussion_r2178308800
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/sillytavern.nix b/nixos/modules/services/web-apps/sillytavern.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +          Port on which SillyTavern will listen.
-> +        '';
-> +      };
-> +
-> +      listenAddressIPv4 = lib.mkOption {
-> +        type = lib.types.nullOr lib.types.str;
-> +        default = null;
-> +        example = true;
-
-Done.
+Merged into release-25.05 as 39c739f6ef3eb6add480166b2ce98db21c65234c.

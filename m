@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_pcre: 8.0.3 -> 8.0.4
-Date: Tue, 01 Jul 2025 18:56:42 +0000
-Message-ID: <419109.merged.1751396202@nixpkgs.nixlore.dev>
-In-Reply-To: <419109@nixpkgs.nixlore.dev>
-References: <419109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seafile: remove myself from maintainers
+Date: Tue, 01 Jul 2025 20:15:02 +0000
+Message-ID: <419249.c3025369054@nixpkgs.nixlore.dev>
+In-Reply-To: <419249@nixpkgs.nixlore.dev>
+References: <419249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419109
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419249#issuecomment-3025369054
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 909740f29dcaf4c572627111aa3cfad0bed86acf.
+Successfully created backport PR for `release-25.05`:
+- #421604

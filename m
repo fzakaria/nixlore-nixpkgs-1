@@ -1,54 +1,46 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] bruno-cli: fix runtime error
-Date: Tue, 01 Jul 2025 18:40:24 +0000
-Message-ID: <421577.patch.1cb15c9696eb@nixpkgs.nixlore.dev>
-In-Reply-To: <421577@nixpkgs.nixlore.dev>
-References: <421577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wmutils-opt: 1.0 -> 1.0-unstable-2024-09-09
+Date: Tue, 01 Jul 2025 18:40:45 +0000
+Message-ID: <421578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421577/commits/1cb15c9696eb1f64479274546cc800cddd6d904e
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421578
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes 'Cannot find module .../node_modules/@usebruno/converters/dist/cjs/index.js'
+## Things done
 
-(cherry picked from commit 2bcec7c804c964dee148b22fd71a0119239ee2d5)
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/br/bruno-cli/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/br/bruno-cli/package.nix b/pkgs/by-name/br/bruno-cli/package.nix
-index 343ebd315164..3f7e1f9cfddf 100644
---- a/pkgs/by-name/br/bruno-cli/package.nix
-+++ b/pkgs/by-name/br/bruno-cli/package.nix
-@@ -30,6 +30,11 @@ buildNpmPackage {
-     pango
-   ];
- 
-+  postConfigure = ''
-+    # sh: line 1: /build/source/packages/bruno-converters/node_modules/.bin/rimraf: cannot execute: required file not found
-+    patchShebangs packages/*/node_modules
-+  '';
-+
-   ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
- 
-   buildPhase = ''
-@@ -37,6 +42,7 @@ buildNpmPackage {
- 
-     npm run build --workspace=packages/bruno-common
-     npm run build --workspace=packages/bruno-graphql-docs
-+    npm run build --workspace=packages/bruno-converters
-     npm run build --workspace=packages/bruno-query
-     npm run build --workspace=packages/bruno-requests
- 
-@@ -59,7 +65,7 @@ buildNpmPackage {
-     rm node_modules/@usebruno/{app,tests,toml,schema}
- 
-     # heavy dependencies that seem to be unused
--    rm -rf node_modules/{@tabler,pdfjs-dist,*redux*,*babel*,prettier,@types*,*react*,*graphiql*}
-+    rm -rf node_modules/{@tabler,pdfjs-dist,*redux*,prettier,@types*,*react*,*graphiql*}
-     rm -r node_modules/.bin
- 
-     # unused file types
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421578
+base-commit: a908e779add4e59f29c2745e3c91512e785b821d

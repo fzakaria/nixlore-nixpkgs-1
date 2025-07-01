@@ -1,15 +1,16 @@
-From: "amezin" <amezin@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bash: reset title bar when logging out from remote NixOS system
-Date: Fri, 27 Jun 2025 09:19:17 +0000
-Message-ID: <394498.c3012317898@nixpkgs.nixlore.dev>
-In-Reply-To: <394498@nixpkgs.nixlore.dev>
-References: <394498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] cmake: 3.31.7 -> 4.1.1
+Date: Tue, 01 Jul 2025 10:13:53 +0000
+Message-ID: <394444.c3023178085@nixpkgs.nixlore.dev>
+In-Reply-To: <394444@nixpkgs.nixlore.dev>
+References: <394444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394498#issuecomment-3012317898
-X-GitHub-Login: amezin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444#issuecomment-3023178085
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke Vagrant a bit. `\e]0;\a` gets appended to program output, and parsing then fails [here](https://github.com/hashicorp/vagrant/blob/c70e8ab32cd3505637e3ada6de589758bf4fbf92/plugins/communicators/ssh/communicator.rb#L874). Maybe the same checks as in `promptInit` are needed here too?
+Since CMake 4 is not really backward compatible with older versions and there are far too many breakages because of that, can we go with introducing a separate `cmake_4`?
+Aside from speeding up builds, it finally has [support for `import std;` with GCC](https://gitlab.kitware.com/cmake/cmake/-/merge_requests/10023).

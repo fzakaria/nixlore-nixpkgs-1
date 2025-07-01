@@ -1,15 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vacuum-go: 0.17.0 -> 0.17.1
-Date: Tue, 01 Jul 2025 15:22:53 +0000
-Message-ID: <421317.c3024502206@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 15:23:01 +0000
+Message-ID: <421317.merged.1751383381@nixpkgs.nixlore.dev>
 In-Reply-To: <421317@nixpkgs.nixlore.dev>
 References: <421317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421317#issuecomment-3024502206
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421317
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 6445eabef27a633d272e887bf762094c44e49af1.

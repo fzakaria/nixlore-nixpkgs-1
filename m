@@ -1,32 +1,17 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/trivial: update oldestSupportedRelease to 2505
-Date: Tue, 01 Jul 2025 13:59:44 +0000
-Message-ID: <421510.patch.c62f1861276e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/trivial: update oldestSupportedRelease to 2505
+Date: Tue, 01 Jul 2025 14:00:13 +0000
+Message-ID: <421510.c3024150563@nixpkgs.nixlore.dev>
 In-Reply-To: <421510@nixpkgs.nixlore.dev>
 References: <421510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421510/commits/c62f1861276e3de48ea3fc4089013a0ebc786c1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421510#issuecomment-3024150563
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-24.11 is deprecated now
----
- lib/trivial.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is broken as `pkgs/by-name/ap/apple-sdk/common/plists.nix` and `pkgs/build-support/make-darwin/bundle/write-darwin-bundle.nix` uses `lib.generators.toPlist` without `escape = true`.
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 2364002668a9..2dc8516d8ed1 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -409,7 +409,7 @@ in
-   */
-   oldestSupportedRelease =
-     # Update on master only. Do not backport.
--    2411;
-+    2505;
- 
-   /**
-     Whether a feature is supported in all supported releases (at the time of
+I'd suggest to change the default but want an acknowledge from your side :) @NixOS/darwin-core I don't know rebuild amount of such a change.

@@ -1,24 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
-Date: Tue, 01 Jul 2025 20:38:26 +0000
-Message-ID: <421201.rc2178473104@nixpkgs.nixlore.dev>
-In-Reply-To: <421201.patch.0ca42f896882@nixpkgs.nixlore.dev>
-References: <421201@nixpkgs.nixlore.dev> <421201.patch.0ca42f896882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: disable broken/flaky tests
+Date: Tue, 01 Jul 2025 20:46:46 +0000
+Message-ID: <421324.r2976893266@nixpkgs.nixlore.dev>
+In-Reply-To: <421324@nixpkgs.nixlore.dev>
+References: <421324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#discussion_r2178473104
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421324#pullrequestreview-2976893266
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -454,6 +454,23 @@ See the Nixpkgs manual for more details on [standard meta-attributes](https://ni
->  
->  Import From Derivation can be worked around in some cases by committing generated intermediate files to version control and reading those instead.
->  
-> +## `overrideAttrs` and `overridePythonAttrs`
-> +
-> +Please do not introduce new uses of `overrideAttrs` or `overridePythonAttrs` in Nixpkgs.
+Approved.
 
-I don't see why we wouldn't allow them for the specific use case of defining versioned attributes. Should we rather duplicate an entire expression even if only version and hash need to be changed?
+Reviewed-by: samuela <samuela@users.noreply.github.com>

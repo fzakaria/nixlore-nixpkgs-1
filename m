@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alterware-launcher: 0.11.2 -> 0.11.3
-Date: Tue, 01 Jul 2025 00:40:34 +0000
-Message-ID: <421367.patch.2d3f4f410db3@nixpkgs.nixlore.dev>
-In-Reply-To: <421367@nixpkgs.nixlore.dev>
-References: <421367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmrig-mo: 6.23.0-mo1 -> 6.24.0-mo1
+Date: Tue, 01 Jul 2025 00:42:14 +0000
+Message-ID: <421220.r2973144643@nixpkgs.nixlore.dev>
+In-Reply-To: <421220@nixpkgs.nixlore.dev>
+References: <421220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421367/commits/2d3f4f410db3182854194e37ce199e09edbe88e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421220#pullrequestreview-2973144643
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alterware-launcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/al/alterware-launcher/package.nix b/pkgs/by-name/al/alterware-launcher/package.nix
-index 7d9ea7565c29..8068abffe357 100644
---- a/pkgs/by-name/al/alterware-launcher/package.nix
-+++ b/pkgs/by-name/al/alterware-launcher/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "alterware-launcher";
--  version = "0.11.2";
-+  version = "0.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "alterware";
-     repo = "alterware-launcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DFIiVNYom3LvU9IFA9w9FvXwm9gqfACDs8KaFKQR9Qs=";
-+    hash = "sha256-qxAHnyjcb1ee6kZ4emBg7CN+z4UJXW5zjoY+TkXRwtc=";
-   };
- 
--  cargoHash = "sha256-/2i6GyBTKLf2oNFkizaBUHcLcCPgsy3g0p31D6cO+xg=";
-+  cargoHash = "sha256-FZcfUBRzgyMwGKi/7d76UNNr6SwRogyJKy7P7HNMNz0=";
- 
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [ pkg-config ];
+Reviewed-by: Redhawk18 <Redhawk18@users.noreply.github.com>

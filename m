@@ -1,57 +1,70 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 138.0.7204.49-1 -> 138.0.7204.96-1
-Date: Tue, 01 Jul 2025 16:04:51 +0000
-Message-ID: <421546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 138.0.7204.49-1 -> 138.0.7204.96-1
+Date: Tue, 01 Jul 2025 16:04:52 +0000
+Message-ID: <421546.patch.6d211b6f7719@nixpkgs.nixlore.dev>
+In-Reply-To: <421546@nixpkgs.nixlore.dev>
+References: <421546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421546/commits/6d211b6f7719fab38e9e282ee90b867b441f7061
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same underlying changes as #421351
-
-See https://github.com/ungoogled-software/ungoogled-chromium/pull/3369#issuecomment-3023914877 regarding the minor version mismatch.
-
 https://chromereleases.googleblog.com/2025/06/stable-channel-update-for-desktop_30.html
 
-This update includes 1 security fix. Google is aware that an exploit for CVE-2025-6554 exists in the wild.
+This update includes 1 security fix. Google is aware that an exploit for
+CVE-2025-6554 exists in the wild.
 
 CVEs:
 CVE-2025-6554
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../networking/browsers/chromium/info.json         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421546
-base-commit: 88f45f110b80aa3ea6b2e3fb3c168984e47e296a
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index 482dd0da54e9..7f6ee37d61a7 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -802,7 +802,7 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "138.0.7204.49",
++    "version": "138.0.7204.96",
+     "deps": {
+       "depot_tools": {
+         "rev": "a8900cc0f023d6a662eb66b317e8ddceeb113490",
+@@ -813,16 +813,16 @@
+         "hash": "sha256-UB9a7Fr1W0yYld6WbXyRR8dFqWsj/zx4KumDZ5JQKSM="
+       },
+       "ungoogled-patches": {
+-        "rev": "138.0.7204.49-1",
+-        "hash": "sha256-lfaYQjeyM0fAcqayyiL3wcnp1vifYa5RRBOI3mRGUxQ="
++        "rev": "138.0.7204.96-1",
++        "hash": "sha256-tOQSvdwK3lMN/7l23rbw7txJ/ovRguSXe9oMeol63Cs="
+       },
+       "npmHash": "sha256-8d5VTHutv51libabhxv7SqPRcHfhVmGDSOvTSv013rE="
+     },
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "d2b48fd5f7813ed477a2d68fa232b8178fa4fb1e",
+-        "hash": "sha256-n2jSVXpV0mqdTdLpE+N3yJhutJTOE1fez0BleU0+VSU=",
++        "rev": "f01343ee86bdb55cc999f82381f038cdbf20db62",
++        "hash": "sha256-9Ryxv2DvnIKVk4ZvjXegubFDUNzJ3YXGPuYHlntC3RU=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -1597,8 +1597,8 @@
+       },
+       "src/v8": {
+         "url": "https://chromium.googlesource.com/v8/v8.git",
+-        "rev": "0ea9b0813581826a94b45324e746f9ab57f0f843",
+-        "hash": "sha256-jGx1jafKyh9BrrJwWKU78sKlwkX9KYHzhggx6TzRel4="
++        "rev": "e5b4c78b54e8b033b2701db3df0bf67d3030e4c1",
++        "hash": "sha256-5y/yNZopnwtDrG+BBU6fMEi0yJJoYvsygQR+fl6vS/Y="
+       }
+     }
+   }

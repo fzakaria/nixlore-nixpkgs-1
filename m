@@ -1,17 +1,34 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squashfsTools: 4.6.1 -> 4.7.2
-Date: Mon, 30 Jun 2025 02:00:58 +0000
-Message-ID: <415303.c3017504069@nixpkgs.nixlore.dev>
-In-Reply-To: <415303@nixpkgs.nixlore.dev>
-References: <415303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unicon: 11.7 -> 13.2-unstable-2025-06-02
+Date: Tue, 01 Jul 2025 04:50:29 +0000
+Message-ID: <415118.c3021760560@nixpkgs.nixlore.dev>
+In-Reply-To: <415118@nixpkgs.nixlore.dev>
+References: <415118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415303#issuecomment-3017504069
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415118#issuecomment-3021760560
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ruuda I ran into a bootstrapping bug with squashfsTools (with a custom Nix store), so I opened #421152 just in case.
+## `nixpkgs-review` result
 
-But this PR would also fix my issue, so feel to close if needed. Thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415118`
+Commit: `97227efc3bf4316edbc9223d114b8b14bcb4c5d0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unicon-lang
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unicon-lang

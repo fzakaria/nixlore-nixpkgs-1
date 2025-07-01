@@ -1,35 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxwitness-client: init at 6.0.3.40736
-Date: Tue, 01 Jul 2025 19:06:06 +0000
-Message-ID: <421568.rc2178350697@nixpkgs.nixlore.dev>
-In-Reply-To: <421568.patch.c7526f423c8b@nixpkgs.nixlore.dev>
-References: <421568@nixpkgs.nixlore.dev> <421568.patch.c7526f423c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-4 -> GE-Proton10-7
+Date: Tue, 01 Jul 2025 19:07:06 +0000
+Message-ID: <421584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421568#discussion_r2178350697
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421584
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nx/nxwitness-client/package.nix b/pkgs/by-name/nx/nxwitness-client/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +    qt6Packages.qtwebview
-> +    wayland
-> +    xorg.libxcb
-> +    xorg.libxkbfile
-> +    xorg.xcbutilimage
-> +    xorg.xcbutilkeysyms
-> +    xorg.xcbutilrenderutil
-> +    xorg.xcbutilwm
+Bot-based backport to `release-25.05`, triggered by a label in #421391.
 
-```suggestion
-    libxcb
-    libxkbfile
-    xcbutilimage
-    xcbutilkeysyms
-    xcbutilrenderutil
-    xcbutilwm
-```
-X libs are available at top-level inside package recipes
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421584
+base-commit: 967ffd2dee74c0b8064c7d8c62786239ff993fd2

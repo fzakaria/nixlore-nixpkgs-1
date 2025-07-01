@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oci-cli: 3.59.0 -> 3.61.0
-Date: Tue, 01 Jul 2025 00:04:18 +0000
-Message-ID: <421364.patch.e0b8a3577fc4@nixpkgs.nixlore.dev>
-In-Reply-To: <421364@nixpkgs.nixlore.dev>
-References: <421364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kurve: init at 0.4.0
+Date: Tue, 01 Jul 2025 00:05:00 +0000
+Message-ID: <421352.rc2176165989@nixpkgs.nixlore.dev>
+In-Reply-To: <421352.rc2176123217@nixpkgs.nixlore.dev>
+References: <421352@nixpkgs.nixlore.dev> <421352.rc2176123217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421364/commits/e0b8a3577fc453f19d03a8d129abb134cac6187b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421352#discussion_r2176165989
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/oci-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ku/kurva/package.nix b/pkgs/by-name/ku/kurva/package.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  kdePackages,
+> +}:
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
-index aeca69b75ce4..d25e41148db8 100644
---- a/pkgs/by-name/oc/oci-cli/package.nix
-+++ b/pkgs/by-name/oc/oci-cli/package.nix
-@@ -25,14 +25,14 @@ in
- 
- py.pkgs.buildPythonApplication rec {
-   pname = "oci-cli";
--  version = "3.59.0";
-+  version = "3.61.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "oracle";
-     repo = "oci-cli";
-     tag = "v${version}";
--    hash = "sha256-V3YaGYrBDzKSZ9Cx0FEA9uGnPK+CX08b5tKaJ5pHGJA=";
-+    hash = "sha256-/Dl7y4asXDJiqAF5uvffrCnVWlObQt2cemQ23OKL0Xc=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+How do you know this? Is there some easy benchmark I can run for this?
+
+(Note: I ask out of curiosity. I think `finalAttrs` also recursively propagates overrides while `rec` doesn't)

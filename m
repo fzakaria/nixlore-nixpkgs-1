@@ -1,19 +1,27 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-4 -> GE-Proton10-7
-Date: Tue, 01 Jul 2025 09:31:38 +0000
-Message-ID: <421391.r2974515895@nixpkgs.nixlore.dev>
-In-Reply-To: <421391@nixpkgs.nixlore.dev>
-References: <421391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yt-dlp: use fetchFromGitHub, use `nix-update-script`, generate manpages with pandoc
+Date: Tue, 01 Jul 2025 09:33:11 +0000
+Message-ID: <421372.rc2177008848@nixpkgs.nixlore.dev>
+In-Reply-To: <421372.rc2176447946@nixpkgs.nixlore.dev>
+References: <421372@nixpkgs.nixlore.dev> <421372.rc2176447946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421391#pullrequestreview-2974515895
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421372#discussion_r2177008848
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+> @@ -1,29 +1,30 @@
+> [...]
+> -    inherit version;
+> -    pname = "yt_dlp";
+> -    hash = "sha256-JCtkjhoYqwS91MwXWjF/6Ow619AXXu6fmBkSYks9bIs=";
+> +  src = fetchFromGitHub {
+> +    owner = "yt-dlp";
+> +    repo = "yt-dlp";
+> +    tag = version;
+> +    hash = "sha256-dwBe6oXh7G67kfiI6BqiC0ZHzleR7QlfMiTVXWYW85I=";
 
-diff LGTM
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+pkgs/README doesn't specify that 🤔

@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/installing-pxe: fix formatting
-Date: Tue, 01 Jul 2025 12:02:33 +0000
-Message-ID: <421239.c3023692767@nixpkgs.nixlore.dev>
-In-Reply-To: <421239@nixpkgs.nixlore.dev>
-References: <421239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-modules: 0.24.2 -> 0.24.3
+Date: Tue, 01 Jul 2025 12:06:17 +0000
+Message-ID: <421448.r2975144747@nixpkgs.nixlore.dev>
+In-Reply-To: <421448@nixpkgs.nixlore.dev>
+References: <421448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421239#issuecomment-3023692767
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421448#pullrequestreview-2975144747
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, thanks! Will merge once CI is through.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,17 +1,18 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: build from source
-Date: Tue, 01 Jul 2025 11:27:09 +0000
-Message-ID: <417048.c3023528436@nixpkgs.nixlore.dev>
-In-Reply-To: <417048@nixpkgs.nixlore.dev>
-References: <417048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fluidd: add support for base url
+Date: Tue, 01 Jul 2025 19:20:36 +0000
+Message-ID: <416850.c3025238784@nixpkgs.nixlore.dev>
+In-Reply-To: <416850@nixpkgs.nixlore.dev>
+References: <416850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#issuecomment-3023528436
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416850#issuecomment-3025238784
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if this is actually a failure from the new build or from some configuration with local plugins...
-
-Seems like you are running joplin-desktop 2.14.17 there for some reason, not this one
+As mentioned on Matrix, the justifications are as follows:
+1. This is software for controlling manufacturing equipment - it should never be exposed to the public internet.
+2. Support for this has been added by Fluidd: [#1206](https://github.com/fluidd-core/fluidd/issues/1206)
+3. While it is possible to perform this with DNS and different subdomains on a network, serving the printer at a subpath is a valid solution for print farms or say, hackerspaces. In fact, it looks to me as if the nginx configuration for Moonraker should actually exist in that service, such that many printers could be accessed from a single Fluidd instance if the users desired.

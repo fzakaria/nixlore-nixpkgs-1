@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] breitbandmessung: 3.8.0 -> 3.9.0, update electron, move to by-name
-Date: Tue, 01 Jul 2025 11:13:22 +0000
-Message-ID: <421469.c3023473329@nixpkgs.nixlore.dev>
-In-Reply-To: <421469@nixpkgs.nixlore.dev>
-References: <421469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vim: assert that both enable and defaultEditor is set
+Date: Tue, 01 Jul 2025 11:13:33 +0000
+Message-ID: <421449.rc2177296920@nixpkgs.nixlore.dev>
+In-Reply-To: <421449.rc2177293169@nixpkgs.nixlore.dev>
+References: <421449@nixpkgs.nixlore.dev> <421449.rc2177293169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421469#issuecomment-3023473329
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421449#discussion_r2177296920
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport for https://github.com/NixOS/nixpkgs/pull/421203
+> diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
+> @@ -17,10 +17,12 @@ in
+> [...]
+>  
+> -  # TODO: convert it into assert after 24.11 release
+>    config = lib.mkIf (cfg.enable || cfg.defaultEditor) {
+> -    warnings = lib.mkIf (cfg.defaultEditor && !cfg.enable) [
+> -      "programs.vim.defaultEditor will only work if programs.vim.enable is enabled, which will be enforced after the 24.11 release"
+> +    assertions = [
+> +      {
+> +        assertion = cfg.defaultEditor && cfg.enable;
+
+Yup, should use an arrow instead

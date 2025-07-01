@@ -1,59 +1,15 @@
-From: "Sean Gilligan" <sean@msgilligan.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zulu: Fix passthru.tests
-Date: Tue, 01 Jul 2025 23:32:28 +0000
-Message-ID: <421637.patch.93cc932ee66d@nixpkgs.nixlore.dev>
-In-Reply-To: <421637@nixpkgs.nixlore.dev>
-References: <421637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox-guest-modules-mainline: init
+Date: Tue, 01 Jul 2025 23:34:01 +0000
+Message-ID: <421602.c3025845233@nixpkgs.nixlore.dev>
+In-Reply-To: <421602@nixpkgs.nixlore.dev>
+References: <421602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421637/commits/93cc932ee66da799dabd036a5e957443ed6a8172
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421602#issuecomment-3025845233
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Eliminate duplicate passthru definition by moving "tests.version"
-* Only compare major version (because the ".0.0" can be truncated
-* Special case major version 8 to "1.8" for the comparison
----
- pkgs/development/compilers/zulu/common.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
-index 60b090c1f2f9..361c90dfbd68 100644
---- a/pkgs/development/compilers/zulu/common.nix
-+++ b/pkgs/development/compilers/zulu/common.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   setJavaClassPath,
-+  testers,
-   enableJavaFX ? false,
-   dists,
-   # minimum dependencies
-@@ -141,11 +142,6 @@ let
-         fi
-       '';
- 
--  passthru.tests.version = testers.testVersion {
--    package = jdk;
--    command = "java -version";
--    version = ''openjdk version "${if lib.versions.major version == "23" then "23" else version}"'';
--  };
-     preFixup =
-       ''
-         # Propagate the setJavaClassPath setup hook from the ${if isJdk8 then "JRE" else "JDK"} so that
-@@ -188,6 +184,13 @@ let
-       })
-       // {
-         home = jdk;
-+        tests.version = testers.testVersion {
-+          package = jdk;
-+          command = "java -version";
-+          version = ''openjdk version \""${
-+            if lib.versions.major version == "8" then "1.8" else lib.versions.major version
-+          }"'';
-+        };
-       }
-       // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-         bundle = "${jdk}/Library/Java/JavaVirtualMachines/zulu-${lib.versions.major version}.jdk";
+I guess the best thing to do is to enable the in-tree modules by default and rename the out-of-tree modules, but not sure if it works just like that. So the users need to blacklist the in-tree modules when needed. Though, that might cause some mess for people using the out-of-tree modules. So this should get a fair note in the release notes. My approach providing both and letting the users choose allows a deprecation process, if that's wanted.

@@ -1,15 +1,17 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AnyDesk: cannot open display: :1
-Date: Thu, 19 Jun 2025 15:38:24 +0000
-Message-ID: <371813.closed.1750347504@nixpkgs.nixlore.dev>
-In-Reply-To: <371813@nixpkgs.nixlore.dev>
-References: <371813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware: add FreeJoy udev rules
+Date: Tue, 01 Jul 2025 14:28:29 +0000
+Message-ID: <371566.c3024291068@nixpkgs.nixlore.dev>
+In-Reply-To: <371566@nixpkgs.nixlore.dev>
+References: <371566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371813
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371566#issuecomment-3024291068
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5631

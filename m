@@ -1,142 +1,49 @@
 From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] patchShebangs: add more tests
-Date: Tue, 01 Jul 2025 05:27:42 +0000
-Message-ID: <421389.patch.f2f55c52673a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] patchShebangs: fix crash on read-only files
+Date: Tue, 01 Jul 2025 05:27:43 +0000
+Message-ID: <421389.patch.2029515f40f7@nixpkgs.nixlore.dev>
 In-Reply-To: <421389@nixpkgs.nixlore.dev>
 References: <421389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421389/commits/f2f55c52673a963f8417ab30215d0c14c7a135f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421389/commits/2029515f40f7289793da95972bd4b81ff25053d2
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add test to ensure ability to patch read-only-files (see https://github.com/NixOS/nixpkgs/pull/414448#issuecomment-3016010151)
-- Add test to ensure the timestamp is preserved
-- Add test to ensure read-only permissions are preserved
+Fixes a regression introduced by c1cc6ff0c0680ae6d8228953ebba93c131e04775 where patchShebangs would crash if a file is read-only
 ---
- pkgs/test/stdenv/patch-shebangs.nix | 103 ++++++++++++++++++++++++++++
- 1 file changed, 103 insertions(+)
+ pkgs/build-support/setup-hooks/patch-shebangs.sh | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/test/stdenv/patch-shebangs.nix b/pkgs/test/stdenv/patch-shebangs.nix
-index 78b177593e86..392f9630a1d1 100644
---- a/pkgs/test/stdenv/patch-shebangs.nix
-+++ b/pkgs/test/stdenv/patch-shebangs.nix
-@@ -105,6 +105,105 @@ let
-         assertion = "grep '^#!/usr/bin/builtin' $out/bin/test > /dev/null";
-       };
-     };
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index 316803dd4dd0..7fb6dc86c87a 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -72,12 +72,25 @@ patchShebangs() {
+     _sponge() {
+         local content
+         local target
++        local restoreReadOnly
+         content=""
+         target="$1"
 +
-+    read-only-script =
-+      (derivation {
-+        name = "read-only-script";
-+        system = stdenv.buildPlatform.system;
-+        builder = "${stdenv.__bootPackages.stdenv.__bootPackages.bashNonInteractive}/bin/bash";
-+        initialPath = [
-+          stdenv.__bootPackages.stdenv.__bootPackages.coreutils
-+        ];
-+        strictDeps = false;
-+        args = [
-+          "-c"
-+          ''
-+            set -euo pipefail
-+            . ${../../stdenv/generic/setup.sh}
-+            . ${../../build-support/setup-hooks/patch-shebangs.sh}
-+            mkdir -p $out/bin
-+            echo "#!/bin/bash" > $out/bin/test
-+            echo "echo -n hello" >> $out/bin/test
-+            chmod 555 $out/bin/test
-+            patchShebangs $out/bin/test
-+          ''
-+        ];
-+        assertion = "grep '^#!${stdenv.shell}' $out/bin/test > /dev/null";
-+      })
-+      // {
-+        meta = { };
-+      };
++        # Make file writable if it is read-only
++        if [[ ! -w "$target" ]]; then
++            chmod +w "$target"
++            restoreReadOnly=true
++        fi
 +
-+    preserves-read-only =
-+      (derivation {
-+        name = "preserves-read-only";
-+        system = stdenv.buildPlatform.system;
-+        builder = "${stdenv.__bootPackages.stdenv.__bootPackages.bashNonInteractive}/bin/bash";
-+        initialPath = [
-+          stdenv.__bootPackages.stdenv.__bootPackages.coreutils
-+        ];
-+        strictDeps = false;
-+        args = [
-+          "-c"
-+          ''
-+            set -euo pipefail
-+            . ${../../stdenv/generic/setup.sh}
-+            . ${../../build-support/setup-hooks/patch-shebangs.sh}
-+            mkdir -p $out/bin
-+            echo "#!/bin/bash" > $out/bin/test
-+            echo "echo -n hello" >> $out/bin/test
-+            chmod 555 $out/bin/test
-+            original_perms=$(stat -c %a $out/bin/test)
-+            patchShebangs $out/bin/test
-+            new_perms=$(stat -c %a $out/bin/test)
-+            if ! [ "$original_perms" = "$new_perms" ]; then
-+              echo "Permissions changed from $original_perms to $new_perms"
-+              exit 1
-+            fi
-+          ''
-+        ];
-+        assertion = "grep '^#!${stdenv.shell}' $out/bin/test > /dev/null";
-+      })
-+      // {
-+        meta = { };
-+      };
+         while IFS= read -r line || [[ -n "$line" ]]; do
+             content+="$line"$'\n'
+         done
+         printf '%s' "$content" > "$target"
 +
-+    # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33281
-+    preserves-timestamp =
-+      (derivation {
-+        name = "preserves-timestamp";
-+        system = stdenv.buildPlatform.system;
-+        builder = "${stdenv.__bootPackages.stdenv.__bootPackages.bashNonInteractive}/bin/bash";
-+        initialPath = [
-+          stdenv.__bootPackages.stdenv.__bootPackages.coreutils
-+        ];
-+        strictDeps = false;
-+        args = [
-+          "-c"
-+          ''
-+            set -euo pipefail
-+            . ${../../stdenv/generic/setup.sh}
-+            . ${../../build-support/setup-hooks/patch-shebangs.sh}
-+            mkdir -p $out/bin
-+            echo "#!/bin/bash" > $out/bin/test
-+            echo "echo -n hello" >> $out/bin/test
-+            chmod +x $out/bin/test
-+            # Set a specific timestamp (2000-01-01 00:00:00)
-+            touch -t 200001010000 $out/bin/test
-+            original_timestamp=$(stat -c %Y $out/bin/test)
-+            patchShebangs $out/bin/test
-+            new_timestamp=$(stat -c %Y $out/bin/test)
-+            if ! [ "$original_timestamp" = "$new_timestamp" ]; then
-+              echo "Timestamp changed from $original_timestamp to $new_timestamp"
-+              exit 1
-+            fi
-+          ''
-+        ];
-+        assertion = "grep '^#!${stdenv.shell}' $out/bin/test > /dev/null";
-+      })
-+      // {
-+        meta = { };
-+      };
-   };
- in
- stdenv.mkDerivation {
-@@ -116,6 +215,10 @@ stdenv.mkDerivation {
-       updates-nix-store
-       split-string
-       without-trailing-newline
-+      dont-patch-builtins
-+      read-only-script
-+      preserves-read-only
-+      preserves-timestamp
-       ;
-   };
-   buildCommand = ''
++        # Restore read-only if it was read-only before
++        if [[ -n "${restoreReadOnly:-}" ]]; then
++            chmod -w "$target"
++        fi
+     }
+ 
+     local f

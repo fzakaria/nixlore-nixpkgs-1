@@ -1,37 +1,37 @@
-From: "Duck" <36255460+Duckuk@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] vintagestory: 1.20.9 -> 1.20.11
-Date: Tue, 01 Jul 2025 09:08:05 +0000
-Message-ID: <421434.patch.5f2e700bc515@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] vintagestory: remove redundant string append
+Date: Tue, 01 Jul 2025 09:08:06 +0000
+Message-ID: <421434.patch.08de24126e76@nixpkgs.nixlore.dev>
 In-Reply-To: <421434@nixpkgs.nixlore.dev>
 References: <421434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421434/commits/5f2e700bc515c18eec5d6df4ea6e80ff3465363f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421434/commits/08de24126e76e47fe635ab528a18d04720f647a1
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4196e2ce85413d7f21a7ac932bfcf0ad70d2ef01)
+(cherry picked from commit f34a492c5f9bf3bf155c1d4c5de450dc897c4358)
 ---
  pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index 9babd3729e7f..f2ea4e54f62f 100644
+index f2ea4e54f62f..2e3af6ae08ea 100644
 --- a/pkgs/by-name/vi/vintagestory/package.nix
 +++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -21,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vintagestory";
--  version = "1.20.9";
-+  version = "1.20.11";
- 
-   src = fetchurl {
-     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${version}.tar.gz";
--    hash = "sha256-pia2Dv0FY28nkATOk60GqiAEnZmxgZvZfvkM8U/bZzU=";
-+    hash = "sha256-IOreg6j/jLhOK8jm2AgSnYQrql5R6QxsshvPs8OUcQA=";
-   };
- 
-   nativeBuildInputs = [
+@@ -82,11 +82,11 @@ stdenv.mkDerivation rec {
+       makeWrapper ${dotnet-runtime_7}/bin/dotnet $out/bin/vintagestory \
+         --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
+         --add-flags $out/share/vintagestory/Vintagestory.dll
++
+       makeWrapper ${dotnet-runtime_7}/bin/dotnet $out/bin/vintagestory-server \
+         --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
+         --add-flags $out/share/vintagestory/VintagestoryServer.dll
+-    ''
+-    + ''
++
+       find "$out/share/vintagestory/assets/" -not -path "*/fonts/*" -regex ".*/.*[A-Z].*" | while read -r file; do
+         local filename="$(basename -- "$file")"
+         ln -sf "$filename" "''${file%/*}"/"''${filename,,}"

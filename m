@@ -1,29 +1,15 @@
-From: "JamesDuncanNz" <JamesDuncanNz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 525.0.0 -> 529.0.0
-Date: Tue, 01 Jul 2025 14:39:30 +0000
-Message-ID: <421511.c3024332498@nixpkgs.nixlore.dev>
-In-Reply-To: <421511@nixpkgs.nixlore.dev>
-References: <421511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2025.6.25 -> 2025.6.30
+Date: Tue, 01 Jul 2025 14:41:17 +0000
+Message-ID: <421494.merged.1751380877@nixpkgs.nixlore.dev>
+In-Reply-To: <421494@nixpkgs.nixlore.dev>
+References: <421494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421511#issuecomment-3024332498
-X-GitHub-Login: JamesDuncanNz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421494
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421511`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- cve-bin-tool
-- cve-bin-tool.dist
-- google-cloud-sdk
-- nixpkgs-manual
+Merged into master as 993589317ca4af5106d18b1a1946d2fff27ca156.

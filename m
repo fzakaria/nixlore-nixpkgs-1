@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv4: protobuf_21 -> protobuf
-Date: Tue, 01 Jul 2025 10:06:35 +0000
-Message-ID: <419335.c3023141693@nixpkgs.nixlore.dev>
-In-Reply-To: <419335@nixpkgs.nixlore.dev>
-References: <419335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sundials: 7.3.0 -> 7.4.0
+Date: Tue, 01 Jul 2025 13:32:05 +0000
+Message-ID: <419350.merged.1751376725@nixpkgs.nixlore.dev>
+In-Reply-To: <419350@nixpkgs.nixlore.dev>
+References: <419350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419335#issuecomment-3023141693
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419350
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like opencv sets a default in many places https://github.com/opencv/opencv/issues/23752
-
-I think the compilers have an inbuilt default, I don't think we set that by default but it could also be burried somewhere deep. Maybe see https://github.com/NixOS/nixpkgs/pull/218671 and https://github.com/NixOS/nixpkgs/pull/255979
+Merged into master as b2b8c842f26e233493db73ed9a3c57e29cc5cb30.

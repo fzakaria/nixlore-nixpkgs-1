@@ -1,62 +1,31 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nexusmods-app: validate desktop entry
-Date: Tue, 01 Jul 2025 00:59:02 +0000
-Message-ID: <421371.patch.34eaec35db96@nixpkgs.nixlore.dev>
-In-Reply-To: <421371@nixpkgs.nixlore.dev>
-References: <421371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 13.0.10 -> 14.0.5
+Date: Tue, 01 Jul 2025 01:02:41 +0000
+Message-ID: <421369.rc2176203866@nixpkgs.nixlore.dev>
+In-Reply-To: <421369.patch.6a20d8aed09d@nixpkgs.nixlore.dev>
+References: <421369@nixpkgs.nixlore.dev> <421369.patch.6a20d8aed09d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421371/commits/34eaec35db962cc5b8090021b3fe1393412024a8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421369#discussion_r2176203866
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoid future regressions related to new desktop entry templates by
-validating the final desktop entry file doesn't contain any "$" chars.
+> diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
+> @@ -7,25 +7,62 @@
+> [...]
+>  
+> -  npmDepsHash = "sha256-l9P11ZvLYiTu/cVPQIw391ZTJ0K+cNPUzoVMsdze2uo=";
+> +  # Use custom fetcher for deps because super-productivity uses multiple
+> +  # package-lock.json files to manage plugins.  It checks all lock
+> +  # files and produces a merged output.  This should still be compatible
+> +  # with nix-update.
+> +  npmDeps = stdenv.mkDerivation {
+> +    pname = pname + "-deps";
 
-Additionally, validate using `desktop-file-validate` from
-desktop-file-utils.
+nit: I think [reuse of pname is discouraged](https://github.com/NixOS/nixpkgs/issues/277994)
 
-(cherry picked from commit 8d70e8957ef0e3733d38fa09ce759980c01302c5)
----
- pkgs/by-name/ne/nexusmods-app/package.nix | 26 +++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
-
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index f386b51ecb15..35a6aa834ef2 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -148,6 +148,32 @@ buildDotnetModule (finalAttrs: {
-       "NexusMods.Games.FOMOD.Tests.FomodXmlInstallerTests.InstallsFilesSimple_UsingRar"
-     ];
- 
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [
-+    desktop-file-utils
-+  ];
-+
-+  # Upstream use ${...} templates in the desktop entry, so assert that we haven't missed any
-+  # See https://github.com/NixOS/nixpkgs/issues/421241
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    echo 'Checking for issues in $out/share/applications/com.nexusmods.app.desktop'
-+    (
-+      cd $out/share/applications
-+      desktop-file-validate com.nexusmods.app.desktop
-+      if grep '\$' com.nexusmods.app.desktop \
-+        --with-filename --line-number
-+      then
-+        echo 'error: unexpected "$"'
-+        exit 1
-+      fi
-+    ) &>/dev/stderr
-+
-+    runHook postInstallCheck
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+```suggestion
+    pname = "super-productivity-deps";
+```

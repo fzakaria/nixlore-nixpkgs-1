@@ -1,13 +1,13 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Freecad: fix build with vtk 9.5
-Date: Tue, 01 Jul 2025 06:21:23 +0000
-Message-ID: <421276.rc2176523973@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 06:24:02 +0000
+Message-ID: <421276.rc2176527472@nixpkgs.nixlore.dev>
 In-Reply-To: <421276.rc2176520444@nixpkgs.nixlore.dev>
 References: <421276@nixpkgs.nixlore.dev> <421276.rc2176520444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421276#discussion_r2176523973
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421276#discussion_r2176527472
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        "-Wno-dev" # turns off warnings which otherwise makes it hard to see what is going on
 > -      "-DBUILD_FLAT_MESH:BOOL=ON"
 
-Duplicated cmakeFlags, see two lines below.
+Ah okay fair, would have probably spotted that after diffoscoping the output but this is easier

@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.ruamel-yaml: some improvements
-Date: Tue, 01 Jul 2025 18:28:28 +0000
-Message-ID: <421313.c3025106445@nixpkgs.nixlore.dev>
-In-Reply-To: <421313@nixpkgs.nixlore.dev>
-References: <421313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.6.10 -> 0.6.16
+Date: Tue, 01 Jul 2025 18:35:07 +0000
+Message-ID: <421521.merged.1751394907@nixpkgs.nixlore.dev>
+In-Reply-To: <421521@nixpkgs.nixlore.dev>
+References: <421521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421313#issuecomment-3025106445
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421521
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For some reason, lib.extendMkDerivation doesn't automatically wrap with lib.makeOverridable.
-
-Why custom `override` f you have a working `overrideAttrs`?
+Merged into master as c9c3197261188df2fbafcf0c9007c0f945956488.

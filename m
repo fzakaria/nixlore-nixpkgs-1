@@ -1,18 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weidu: add mainProgram and cleanups
-Date: Tue, 01 Jul 2025 10:03:53 +0000
-Message-ID: <421419.c3023132110@nixpkgs.nixlore.dev>
-In-Reply-To: <421419@nixpkgs.nixlore.dev>
-References: <421419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdd: init at 0.2.0
+Date: Tue, 01 Jul 2025 10:04:21 +0000
+Message-ID: <421426.rc2177092933@nixpkgs.nixlore.dev>
+In-Reply-To: <421426.rc2177001764@nixpkgs.nixlore.dev>
+References: <421426@nixpkgs.nixlore.dev> <421426.rc2177001764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421419#issuecomment-3023132110
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421426#discussion_r2177092933
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> cmakeFlags = [ “-Wno-dev” ]; # it vomits warnings that only upstream cares about
->> Are they not useful in Nix build logs?
+> diff --git a/pkgs/by-name/jd/jdd/package.nix b/pkgs/by-name/jd/jdd/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-Qeir6tY0Ws1cgY6yIrESeK9XEdI7Um66HDCSelgtIDU=";
+> +
+> +  subPackages = [ "cmd/daemon" ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/daemon $out/bin/jdd
 
-If you happen to be working on the application, it makes a lot of sense but as a downstream consumer, it’s just noise.
+or `-o bin/jdd` in GOFLAGS

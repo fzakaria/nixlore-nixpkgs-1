@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m1n1: init at 1.4.21
-Date: Tue, 01 Jul 2025 12:06:05 +0000
-Message-ID: <420888.c3023709750@nixpkgs.nixlore.dev>
-In-Reply-To: <420888@nixpkgs.nixlore.dev>
-References: <420888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forge-mtg: 1.6.65 -> 2.0.05
+Date: Tue, 01 Jul 2025 12:16:06 +0000
+Message-ID: <420657.c3023760834@nixpkgs.nixlore.dev>
+In-Reply-To: <420657@nixpkgs.nixlore.dev>
+References: <420657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888#issuecomment-3023709750
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420657#issuecomment-3023760834
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My first pass for branding via `nixos-icons`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Can we just include the `customLogo` code from `nixos-apple-silicon` for now? People might want to use their own logo, we can add a NixOS-specific branding later, and it can just reuse that mechanism.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5630

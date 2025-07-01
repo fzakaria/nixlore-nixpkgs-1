@@ -1,17 +1,34 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aider-chat: 0.84.0 -> 0.85.0, update homepage
-Date: Tue, 01 Jul 2025 01:30:16 +0000
-Message-ID: <421269.c3021377459@nixpkgs.nixlore.dev>
-In-Reply-To: <421269@nixpkgs.nixlore.dev>
-References: <421269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paisa: init at 0.7.3
+Date: Tue, 01 Jul 2025 01:31:51 +0000
+Message-ID: <421235.c3021380084@nixpkgs.nixlore.dev>
+In-Reply-To: <421235@nixpkgs.nixlore.dev>
+References: <421235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421269#issuecomment-3021377459
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421235#issuecomment-3021380084
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried adding a `pname` for each variant and used `rec` with `mkIf pname nix-update-script {}`, but all variants still ended up getting the script. My guess is that it's due to the use of `rec`, while Python packages don’t support `finalAttrs` yet.
+## `nixpkgs-review` result
 
-The only workaround I can think of is moving `updateScript` to `all-packages.nix`, but that feels quite ugly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421235`
+Commit: `980d5c5ac97e8003ff0788299dfba5f08edb315c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paisa
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paisa

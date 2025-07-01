@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 138.0.7204.49-1 -> 138.0.7204.96-1
-Date: Tue, 01 Jul 2025 16:26:54 +0000
-Message-ID: <421546.c3024732874@nixpkgs.nixlore.dev>
-In-Reply-To: <421546@nixpkgs.nixlore.dev>
-References: <421546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paisa: init at 0.7.3
+Date: Tue, 01 Jul 2025 16:27:44 +0000
+Message-ID: <421235.rc2178043013@nixpkgs.nixlore.dev>
+In-Reply-To: <421235.rc2178009590@nixpkgs.nixlore.dev>
+References: <421235@nixpkgs.nixlore.dev> <421235.rc2178009590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421546#issuecomment-3024732874
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421235#discussion_r2178043013
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #421551
+> diff --git a/pkgs/by-name/pa/paisa/package.nix b/pkgs/by-name/pa/paisa/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +    ];
+> +
+> +    nativeBuildInputs = [
+> +      # building node-canvas with node-gyp will fail if using a newer python
+> +      # version:
+> +      # File "/build/source/node_modules/node-gyp/gyp/gyp_main.py", line 42, in
+> +      # <module> npm error ModuleNotFoundError: No module named 'distutils'
+> +      python311
+
+it does, thanks, did not think of that

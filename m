@@ -1,25 +1,24 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/corteza: init, nixosTests.corteza: init
-Date: Tue, 01 Jul 2025 11:16:47 +0000
-Message-ID: <420428.rc2177305083@nixpkgs.nixlore.dev>
-In-Reply-To: <420428.patch.354d9d798638@nixpkgs.nixlore.dev>
-References: <420428@nixpkgs.nixlore.dev> <420428.patch.354d9d798638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-desktop: 2025.5.1 -> 2025.6.0
+Date: Tue, 01 Jul 2025 11:19:12 +0000
+Message-ID: <420516.c3023496262@nixpkgs.nixlore.dev>
+In-Reply-To: <420516@nixpkgs.nixlore.dev>
+References: <420516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420428#discussion_r2177305083
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420516#issuecomment-3023496262
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/corteza.nix b/nixos/tests/corteza.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, ... }:
-> +let
-> +  port = 8080;
-> +in
-> +{
-> +  name = "corteza";
-> +  meta.maintainers = with lib.maintainers; [ prince213 ];
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Maybe add the NGI maintainers here and in the module, so all of us get pinged in case something breaks.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-420516-to-release-25.05 origin/release-25.05
+cd .worktree/backport-420516-to-release-25.05
+git switch --create backport-420516-to-release-25.05
+git cherry-pick -x 7dab3f1b3662b5b43bbb1e3a10f40b8c3fb9521b 52f1b45583d1877ca09e522c0928bd7b3370c775
+```

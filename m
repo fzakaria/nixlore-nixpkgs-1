@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
-Date: Tue, 01 Jul 2025 13:52:44 +0000
-Message-ID: <421115.r2975550602@nixpkgs.nixlore.dev>
-In-Reply-To: <421115@nixpkgs.nixlore.dev>
-References: <421115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mark 24.11 as unmaintained
+Date: Tue, 01 Jul 2025 13:58:06 +0000
+Message-ID: <421486.merged.1751378286@nixpkgs.nixlore.dev>
+In-Reply-To: <421486@nixpkgs.nixlore.dev>
+References: <421486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#pullrequestreview-2975550602
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421486
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This definitely needs to go to staging now. Generally looks okayish to me but someone else more familar with compilers should have a look, too.
+Merged into master as f5a3df6a093fe4efa25a2ef859c920f14d3b9d21.

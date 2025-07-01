@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freejoy-configurator-qt: init at 1.7.1b5
-Date: Tue, 01 Jul 2025 14:28:30 +0000
-Message-ID: <371548.c3024291105@nixpkgs.nixlore.dev>
-In-Reply-To: <371548@nixpkgs.nixlore.dev>
-References: <371548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware: add ST-Link udev rules
+Date: Tue, 01 Jul 2025 14:29:42 +0000
+Message-ID: <371538.c3024296012@nixpkgs.nixlore.dev>
+In-Reply-To: <371538@nixpkgs.nixlore.dev>
+References: <371538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371548#issuecomment-3024291105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371538#issuecomment-3024296012
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

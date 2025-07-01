@@ -1,56 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] apko: 0.27.9 -> 0.29.1
-Date: Tue, 01 Jul 2025 15:54:54 +0000
-Message-ID: <421282.rc2177971176@nixpkgs.nixlore.dev>
-In-Reply-To: <421282.patch.56eea6911fec@nixpkgs.nixlore.dev>
-References: <421282@nixpkgs.nixlore.dev> <421282.patch.56eea6911fec@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/systemd-initrd: Fix fsck.xfs failing due to missing sh
+Date: Tue, 01 Jul 2025 15:57:08 +0000
+Message-ID: <421544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421282#discussion_r2177971176
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-> @@ -42,14 +44,18 @@ buildGoModule rec {
-> [...]
-> +  # skip tests on darwin due to some local networking failures
-> +  # `__darwinAllowLocalNetworking = true;` wasn't sufficient for
-> +  # aarch64 or x86_64
-> +  doCheck = !stdenv.isDarwin;
->    preCheck = ''
->      # some tests require a writable HOME
-> -    export HOME=$(mktemp -d)
-> +    export HOME="$(mktemp -d)"
+Bot-based backport to `release-25.05`, triggered by a label in #420745.
 
-In the time that passed since I initially added that line, `writableTmpDirAsHomeHook` was added to nixpkgs and that should be used instead of arguing about the need of quotes here.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```diff
-diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-index 3877102f9758..a7e7cbcaa8d2 100644
---- a/pkgs/by-name/ap/apko/package.nix
-+++ b/pkgs/by-name/ap/apko/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   installShellFiles,
-   versionCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -48,10 +49,10 @@ buildGoModule (finalAttrs: {
-   # `__darwinAllowLocalNetworking = true;` wasn't sufficient for
-   # aarch64 or x86_64
-   doCheck = !stdenv.isDarwin;
--  preCheck = ''
--    # some tests require a writable HOME
--    export HOME="$(mktemp -d)"
- 
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  preCheck = ''
-     # some test data include SOURCE_DATE_EPOCH (which is different from our default)
-     # and the default version info which we get by unsetting our ldflags
-     export SOURCE_DATE_EPOCH=0
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421544
+base-commit: 7697424bda46e62ade691e903a67e7115b0a87cf

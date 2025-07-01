@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] marktext: fix typo
-Date: Tue, 01 Jul 2025 13:17:10 +0000
-Message-ID: <421501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marktext: fix typo
+Date: Tue, 01 Jul 2025 13:17:11 +0000
+Message-ID: <421501.patch.a5d33ee504d1@nixpkgs.nixlore.dev>
+In-Reply-To: <421501@nixpkgs.nixlore.dev>
+References: <421501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421501/commits/a5d33ee504d15e7bacb07374b87f079cd695be59
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #421044.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4e47396634a9321b2e14af7e12a5bc377848ddb9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/421501
-base-commit: 2c9abb11f4780e7954cd76c7d85441003da21fc8
+ pkgs/by-name/ma/marktext/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ma/marktext/package.nix b/pkgs/by-name/ma/marktext/package.nix
+index 6f4dcac1317c..fd433457c330 100644
+--- a/pkgs/by-name/ma/marktext/package.nix
++++ b/pkgs/by-name/ma/marktext/package.nix
+@@ -136,7 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     mkdir -p $out/opt/marktext $out/bin
+ 
+-    install -Dm644 resources/linux/marktext.desktop $out/share/application/marktext.desktop
++    install -Dm644 resources/linux/marktext.desktop $out/share/applications/marktext.desktop
+ 
+     pushd resources/icons/
+ 

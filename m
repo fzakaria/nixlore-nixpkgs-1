@@ -1,50 +1,47 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-25.05] bruno: 2.2.0 -> 2.6.1, fix version in side bar and about page (2nd attempt)
-Date: Tue, 01 Jul 2025 18:40:17 +0000
-Message-ID: <421577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] bruno: 2.2.0 -> 2.3.0
+Date: Tue, 01 Jul 2025 18:40:18 +0000
+Message-ID: <421577.patch.ee2ff00ec4e7@nixpkgs.nixlore.dev>
+In-Reply-To: <421577@nixpkgs.nixlore.dev>
+References: <421577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421577/commits/ee2ff00ec4e75f04737bcb35d7f09df2f9d69b17
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as https://github.com/NixOS/nixpkgs/pull/420164 which had CI failing for apparently no reason, maybe in a new PR it will be fixed?
-
-Closes #420164
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+(cherry picked from commit a2c9efeb40a141b1fec3c42235fd988ae398ed85)
 ---
+ pkgs/by-name/br/bruno/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421577
-base-commit: 35dcca489f0f2b3912c91c653a485d1a77063525
+diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
+index 3f3a71d9c14f..b7a9bb82e1a8 100644
+--- a/pkgs/by-name/br/bruno/package.nix
++++ b/pkgs/by-name/br/bruno/package.nix
+@@ -17,20 +17,20 @@
+ 
+ buildNpmPackage rec {
+   pname = "bruno";
+-  version = "2.2.0";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "usebruno";
+     repo = "bruno";
+     tag = "v${version}";
+-    hash = "sha256-4SIOLVXVxRSaSmZcje//+o/dyLINDAM2CvLQGEAykq0=";
++    hash = "sha256-ch8xqa4XZJvK6HDrDidgL+z8E9rezDkAqcpgBRy4E9E=";
+ 
+     postFetch = ''
+       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+     '';
+   };
+ 
+-  npmDepsHash = "sha256-W4qF2/AAcygqykB4zcBjb8KhfVaMrj8FLgadalDNF+0=";
++  npmDepsHash = "sha256-ZUZZWnp10Z4vQTZTTPenAXXpez6WbmB/S1VBiARuNP4=";
+   npmFlags = [ "--legacy-peer-deps" ];
+ 
+   nativeBuildInputs =

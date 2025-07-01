@@ -1,17 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rofi-{emoji,rbw}: move to pkgs/by-name, update and remove some antipatterns
-Date: Tue, 01 Jul 2025 17:06:58 +0000
-Message-ID: <410737.c3024867412@nixpkgs.nixlore.dev>
-In-Reply-To: <410737@nixpkgs.nixlore.dev>
-References: <410737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/dovecot: add settings option (RFC42)
+Date: Tue, 01 Jul 2025 17:27:49 +0000
+Message-ID: <410912.rc2178171875@nixpkgs.nixlore.dev>
+In-Reply-To: <410912.rc2177859047@nixpkgs.nixlore.dev>
+References: <410912@nixpkgs.nixlore.dev> <410912.rc2177859047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410737#issuecomment-3024867412
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410912#discussion_r2178171875
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ight, now that both `rofi-wayland` and `rofi-wayland-unwrapped` are just one-line overrides, should I move them both to `top-level/all-packages`? or to `by-name`?
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -272,22 +211,195 @@ let
+> [...]
+> +          );
+> +
+> +          primitiveType = oneOf [
+> +            int
+> +            str
+> +            bool
+> +            section
+> +          ];
 
-upd: Will move all the overrides to `by-name`, draft until finished
+Oh what, you can actually use a path in place of a submodule? I thought that might be what was happening but I’ve never seen that actually done anywhere so that was just a theory. I thought it was only possible in imports.
+
+https://gist.github.com/2xsaiko/93b5a91c8e43109a15a865f7e000399d

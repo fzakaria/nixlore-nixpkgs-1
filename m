@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Gurjaka" <Gurjaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juicity: 0.4.3 -> 0.5.0
-Date: Tue, 01 Jul 2025 13:17:31 +0000
-Message-ID: <421384.c3023986744@nixpkgs.nixlore.dev>
-In-Reply-To: <421384@nixpkgs.nixlore.dev>
-References: <421384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.{qtile,qtile-extras}: Seperate to distint tests
+Date: Tue, 01 Jul 2025 13:19:09 +0000
+Message-ID: <421427.c3023993251@nixpkgs.nixlore.dev>
+In-Reply-To: <421427@nixpkgs.nixlore.dev>
+References: <421427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421384#issuecomment-3023986744
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421427#issuecomment-3023993251
+X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> Yes, that is quicker when you have a checkout :) Anyway, ofborg ran it, and `qtile`'s fine, but `qtile-extras` times out. I don't see an relevant obvious error in the log. Maybe running it interactively could show what's wrong?
+
+I think it's because of this 
+![image](https://github.com/user-attachments/assets/fd236ae0-39d5-4690-b70d-8bac85ce1bf6)
+
+instead of `qtile-extras` I have `qtile`

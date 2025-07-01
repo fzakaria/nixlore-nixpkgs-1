@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ocis: add settings
-Date: Tue, 01 Jul 2025 17:30:37 +0000
-Message-ID: <421382.c3024935443@nixpkgs.nixlore.dev>
-In-Reply-To: <421382@nixpkgs.nixlore.dev>
-References: <421382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] xen: patch with XSA-470
+Date: Tue, 01 Jul 2025 17:31:49 +0000
+Message-ID: <421545.merged.1751391109@nixpkgs.nixlore.dev>
+In-Reply-To: <421545@nixpkgs.nixlore.dev>
+References: <421545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421382#issuecomment-3024935443
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421545
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You didn't remove the merge tho, nor edited the commits or code
+Merged into release-25.05 as 4b5387e9cac77098fc2f624c5861b5fe3a14bbd0.

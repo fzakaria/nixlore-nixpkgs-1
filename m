@@ -1,48 +1,81 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felix.singer@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox-guest-modules-mainline: init
-Date: Tue, 01 Jul 2025 19:57:07 +0000
-Message-ID: <421602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox-guest-modules-mainline: init
+Date: Tue, 01 Jul 2025 19:57:08 +0000
+Message-ID: <421602.patch.50f9941d9489@nixpkgs.nixlore.dev>
+In-Reply-To: <421602@nixpkgs.nixlore.dev>
+References: <421602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421602/commits/50f9941d9489b79b0e893fd5b0db926a6552c0f2
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Virtualbox guest modules in mainline Linux have the same names as the 3rd party ones and thus they conflict. So create a dedicated package for the mainline modules.
+The Virtualbox guest modules in mainline Linux have the same names as
+the 3rd party ones and thus they conflict. So create a dedicated package
+for the mainline modules.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Felix Singer <felix.singer@secunet.com>
 ---
+ .../default.nix                               | 37 +++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/virtualbox-guest-modules-mainline/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421602
-base-commit: 0e46647a1dc711ff1c065b71b7a57f9ba2815086
+diff --git a/pkgs/os-specific/linux/virtualbox-guest-modules-mainline/default.nix b/pkgs/os-specific/linux/virtualbox-guest-modules-mainline/default.nix
+new file mode 100644
+index 000000000000..a8992ef59627
+--- /dev/null
++++ b/pkgs/os-specific/linux/virtualbox-guest-modules-mainline/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  stdenv,
++  kernel,
++  kernelModuleMakeFlags,
++}:
++
++stdenv.mkDerivation {
++  pname = "virtualbox-guest-modules-mainline";
++  inherit (kernel) src version postPatch nativeBuildInputs;
++
++  kernel_dev = kernel.dev;
++  kernelVersion = kernel.modDirVersion;
++
++  modulePath = "drivers/virt/vboxguest";
++
++  buildPhase = ''
++    BUILT_KERNEL=$kernel_dev/lib/modules/$kernelVersion/build
++
++    cp $BUILT_KERNEL/Module.symvers .
++    cp $BUILT_KERNEL/.config .
++    cp $kernel_dev/vmlinux .
++
++    sed -i '/# CONFIG_VBOXGUEST is not set/c\CONFIG_VBOXGUEST=m' .config
++
++    make "-j$NIX_BUILD_CORES" modules_prepare
++    make "-j$NIX_BUILD_CORES" M=$modulePath modules
++  '';
++
++  installPhase = ''
++    make \
++      INSTALL_MOD_PATH="$out" \
++      XZ="xz -T$NIX_BUILD_CORES" \
++      M="$modulePath" \
++      modules_install
++  '';
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 9bd2dfa75fd1..c38718315266 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -657,6 +657,8 @@ in
+ 
+         vmware = callPackage ../os-specific/linux/vmware { };
+ 
++        virtualbox-guest-modules-mainline = callPackage ../os-specific/linux/virtualbox-guest-modules-mainline { };
++
+         wireguard =
+           if lib.versionOlder kernel.version "5.6" then
+             callPackage ../os-specific/linux/wireguard { }

@@ -1,19 +1,15 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-client-cli: 1.22.3 -> 1.22.4
-Date: Tue, 01 Jul 2025 08:47:07 +0000
-Message-ID: <421375.r2974278388@nixpkgs.nixlore.dev>
-In-Reply-To: <421375@nixpkgs.nixlore.dev>
-References: <421375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.05] rstudio{,-server}: 2024.12.1+563 -> 2025.05.1+513
+Date: Tue, 01 Jul 2025 08:53:01 +0000
+Message-ID: <421106.merged.1751359981@nixpkgs.nixlore.dev>
+In-Reply-To: <421106@nixpkgs.nixlore.dev>
+References: <421106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421375#pullrequestreview-2974278388
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421106
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Philipp-M <Philipp-M@users.noreply.github.com>
+Merged into release-25.05 as d8c95402699034069d8d905384131ede5fd90777.

@@ -1,15 +1,18 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sheldon: 0.8.2 -> 0.8.3
-Date: Tue, 01 Jul 2025 20:15:11 +0000
-Message-ID: <421415.merged.1751400911@nixpkgs.nixlore.dev>
-In-Reply-To: <421415@nixpkgs.nixlore.dev>
-References: <421415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 138.0.7204.49-1 -> 138.0.7204.96-1
+Date: Tue, 01 Jul 2025 20:23:22 +0000
+Message-ID: <421551.c3025388944@nixpkgs.nixlore.dev>
+In-Reply-To: <421551@nixpkgs.nixlore.dev>
+References: <421551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421415
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421551#issuecomment-3025388944
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 592032642d33f7371a6cd1bd8b0c2c4d29086dae.
+~~~bash
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/hdjkvqgvbmq60pxkr0kgbb771q4iwb8m-vm-test-run-chromium-ungoogled
+~~~

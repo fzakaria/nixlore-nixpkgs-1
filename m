@@ -1,27 +1,49 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Tue, 01 Jul 2025 02:56:44 +0000
-Message-ID: <421104.rc2176314738@nixpkgs.nixlore.dev>
-In-Reply-To: <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
-References: <421104@nixpkgs.nixlore.dev> <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 13.0.10 -> 14.0.5
+Date: Tue, 01 Jul 2025 02:59:24 +0000
+Message-ID: <421369.c3021567123@nixpkgs.nixlore.dev>
+In-Reply-To: <421369@nixpkgs.nixlore.dev>
+References: <421369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2176314738
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421369#issuecomment-3021567123
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -313,61 +313,52 @@ If the related change is essential for the contribution at hand, make clear why
-> [...]
->  You should pay extra attention to make sure the addition doesn't go against the idea of the original PR and would not be opposed by the author.
-> 
-> -
-> -
->  Please see the discussion in [GitHub nixpkgs issue #321665](https://github.com/NixOS/nixpkgs/issues/321665) for information on how to proceed to be granted this level of access.
-> 
-> -In a case a contributor definitively leaves the Nix community, they should create an issue or post on [Discourse](https://discourse.nixos.org) with references of packages and modules they maintain so the maintainership can be taken over by other contributors.
-> +In a case a contributor leaves the Nix community, they should create an issue or post on [Discourse](https://discourse.nixos.org) with references to packages and modules they maintain so they can be taken over by other contributors.
+## `nixpkgs-review` result
 
-Should this maybe be rewritten from third person to first person? People don't really go around remembering guidelines that only "others" have to follow.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421369`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/15988458251
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- super-productivity
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- super-productivity
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- super-productivity
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- super-productivity

@@ -1,26 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "ifiokjr" <ifiokjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/modules: add nominatim module and test
-Date: Tue, 01 Jul 2025 08:11:45 +0000
-Message-ID: <420050.rc2176763885@nixpkgs.nixlore.dev>
-In-Reply-To: <420050.rc2168266712@nixpkgs.nixlore.dev>
-References: <420050@nixpkgs.nixlore.dev> <420050.rc2168266712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gel: 7.3.0 -> 7.7.0
+Date: Tue, 01 Jul 2025 08:43:09 +0000
+Message-ID: <419762.c3022715019@nixpkgs.nixlore.dev>
+In-Reply-To: <419762@nixpkgs.nixlore.dev>
+References: <419762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420050#discussion_r2176763885
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419762#issuecomment-3022715019
+X-GitHub-Login: ifiokjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nominatim/package.nix b/pkgs/by-name/no/nominatim/package.nix
-> @@ -64,8 +65,9 @@ python3Packages.buildPythonApplication rec {
->  
->    pythonImportsCheck = [ "nominatim_db" ];
->  
-> -  passthru = {
-> -    tests.version = testers.testVersion { package = nominatim; };
-> +  passthru.tests = {
-> +    version = testers.testVersion { package = nominatim; };
-> +     inherit (nixosTests) nominatim;
+@kirillrdy I can't see the failure on the link you sent me. It's a green check, no? What should I be seeing?
 
-Sure, will do.
+[#419762 (checks)](https://github.com/NixOS/nixpkgs/pull/419762/checks?check_run_id=44980278747)

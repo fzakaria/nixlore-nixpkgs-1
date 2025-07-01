@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] workflows/labels: label stale issues
-Date: Tue, 01 Jul 2025 19:08:13 +0000
-Message-ID: <419878.merged.1751396893@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 19:09:14 +0000
+Message-ID: <419878.c3025212668@nixpkgs.nixlore.dev>
 In-Reply-To: <419878@nixpkgs.nixlore.dev>
 References: <419878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419878
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419878#issuecomment-3025212668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc8047c82d2cb6d7a9358c7385774fd13daa0781.
+Successfully created backport PR for `release-25.05`:
+- #421585

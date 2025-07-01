@@ -1,27 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yt-dlp: use fetchFromGitHub, use `nix-update-script`, generate manpages with pandoc
-Date: Tue, 01 Jul 2025 09:22:58 +0000
-Message-ID: <421372.rc2176979471@nixpkgs.nixlore.dev>
-In-Reply-To: <421372.rc2176447946@nixpkgs.nixlore.dev>
-References: <421372@nixpkgs.nixlore.dev> <421372.rc2176447946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.{cabal-cargs,geomancy-layout}: fix test execution
+Date: Tue, 01 Jul 2025 09:26:05 +0000
+Message-ID: <421219.merged.1751361965@nixpkgs.nixlore.dev>
+In-Reply-To: <421219@nixpkgs.nixlore.dev>
+References: <421219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421372#discussion_r2176979471
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421219
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -1,29 +1,30 @@
-> [...]
-> -    inherit version;
-> -    pname = "yt_dlp";
-> -    hash = "sha256-JCtkjhoYqwS91MwXWjF/6Ow619AXXu6fmBkSYks9bIs=";
-> +  src = fetchFromGitHub {
-> +    owner = "yt-dlp";
-> +    repo = "yt-dlp";
-> +    tag = version;
-> +    hash = "sha256-dwBe6oXh7G67kfiI6BqiC0ZHzleR7QlfMiTVXWYW85I=";
-
-Isn't it preferable to use a github/gitlab/gitea source whenever possible
+Merged into haskell-updates as 88244f3e5c284fbb342b0bc1c63e3ff71f9981e6.

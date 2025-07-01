@@ -1,18 +1,27 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ocis: add settings
-Date: Tue, 01 Jul 2025 05:14:25 +0000
-Message-ID: <421382.r2973514951@nixpkgs.nixlore.dev>
-In-Reply-To: <421382@nixpkgs.nixlore.dev>
-References: <421382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yt-dlp: use fetchFromGitHub, use `nix-update-script`, generate manpages with pandoc
+Date: Tue, 01 Jul 2025 05:17:54 +0000
+Message-ID: <421372.rc2176447946@nixpkgs.nixlore.dev>
+In-Reply-To: <421372.patch.182bc1e5f931@nixpkgs.nixlore.dev>
+References: <421372@nixpkgs.nixlore.dev> <421372.patch.182bc1e5f931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421382#pullrequestreview-2973514951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421372#discussion_r2176447946
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+> @@ -1,29 +1,30 @@
+> [...]
+> -    inherit version;
+> -    pname = "yt_dlp";
+> -    hash = "sha256-JCtkjhoYqwS91MwXWjF/6Ow619AXXu6fmBkSYks9bIs=";
+> +  src = fetchFromGitHub {
+> +    owner = "yt-dlp";
+> +    repo = "yt-dlp";
+> +    tag = version;
+> +    hash = "sha256-dwBe6oXh7G67kfiI6BqiC0ZHzleR7QlfMiTVXWYW85I=";
 
-1. Don't merge inside PRs, rebase instead
-2. Rename the PR and the commits according to the conventions (last checklist item)
+Does the pypi source differ from that on GitHub to justify the move?

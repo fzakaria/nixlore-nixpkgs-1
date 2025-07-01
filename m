@@ -1,15 +1,15 @@
-From: "marek287" <marek287@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networkmanager: Too many open files in system despite high LimitNOFILE
-Date: Tue, 01 Jul 2025 19:00:39 +0000
-Message-ID: <420006.closed.1751396439@nixpkgs.nixlore.dev>
-In-Reply-To: <420006@nixpkgs.nixlore.dev>
-References: <420006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labels: label stale issues
+Date: Tue, 01 Jul 2025 19:08:00 +0000
+Message-ID: <419878.c3025210057@nixpkgs.nixlore.dev>
+In-Reply-To: <419878@nixpkgs.nixlore.dev>
+References: <419878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420006
-X-GitHub-Login: marek287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419878#issuecomment-3025210057
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The app should have the right permissions now, so let's try it.

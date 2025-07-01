@@ -1,15 +1,48 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Tue, 01 Jul 2025 16:22:51 +0000
-Message-ID: <419604.c3024722126@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diff-cover: 9.3.2 -> 9.6.0
+Date: Tue, 01 Jul 2025 16:26:38 +0000
+Message-ID: <419732.c3024732200@nixpkgs.nixlore.dev>
+In-Reply-To: <419732@nixpkgs.nixlore.dev>
+References: <419732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3024722126
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419732#issuecomment-3024732200
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably this should just be merged, after all it works, and this moved to a high-level "How to package bun programs" discussion
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419732`
+Commit: `bddbbea9700d4d24abaefe0caa8f4b0b7c61f328`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 22 packages built:
+
+- python312Packages.diff-cover
+- python312Packages.diff-cover.dist
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python313Packages.diff-cover
+- python313Packages.diff-cover.dist
+- python313Packages.pipdeptree
+- python313Packages.pipdeptree.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist
+- sqlfluff
+- sqlfluff.dist

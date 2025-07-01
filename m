@@ -1,15 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery: 2.53.3 -> 3.4.0
-Date: Tue, 01 Jul 2025 19:30:09 +0000
-Message-ID: <417877.c3025258117@nixpkgs.nixlore.dev>
-In-Reply-To: <417877@nixpkgs.nixlore.dev>
-References: <417877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/avahi-daemon: add dependency to ensure `/run/avahi-daemon` is created before socket activation
+Date: Tue, 01 Jul 2025 19:37:23 +0000
+Message-ID: <417635.r2976731330@nixpkgs.nixlore.dev>
+In-Reply-To: <417635@nixpkgs.nixlore.dev>
+References: <417635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417877#issuecomment-3025258117
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417635#pullrequestreview-2976731330
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK. I was thinking to pull the mockery update commit early (to be removed with the 3.1.0 update) & maybe avoid packaging v2 all together I dont mind either way.
+Approved.
+
+Sounds reasonable to me 🙏🏻
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

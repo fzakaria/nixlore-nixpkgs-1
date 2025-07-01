@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/boot.initrd.systemd: /sysroot/run bind mount destroys systemd credentials
-Date: Tue, 01 Jul 2025 18:37:46 +0000
-Message-ID: <421388.closed.1751395066@nixpkgs.nixlore.dev>
-In-Reply-To: <421388@nixpkgs.nixlore.dev>
-References: <421388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo-rs: 0.2.6 -> 0.2.7
+Date: Tue, 01 Jul 2025 18:37:47 +0000
+Message-ID: <421485.c3025128719@nixpkgs.nixlore.dev>
+In-Reply-To: <421485@nixpkgs.nixlore.dev>
+References: <421485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421388
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421485#issuecomment-3025128719
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.05`:
+- #421576

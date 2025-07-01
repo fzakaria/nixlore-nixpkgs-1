@@ -1,29 +1,17 @@
-From: "elopez" <elopez@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libff: remove boost dependency
-Date: Tue, 01 Jul 2025 18:26:48 +0000
-Message-ID: <421573.c3025098600@nixpkgs.nixlore.dev>
-In-Reply-To: <421573@nixpkgs.nixlore.dev>
-References: <421573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsinfo: 0.1.47 -> 0.1.48
+Date: Tue, 01 Jul 2025 18:28:52 +0000
+Message-ID: <421559.r2976576946@nixpkgs.nixlore.dev>
+In-Reply-To: <421559@nixpkgs.nixlore.dev>
+References: <421559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421573#issuecomment-3025098600
-X-GitHub-Login: elopez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421559#pullrequestreview-2976576946
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421573`
-Commit: `050f2cd9963e5264440e4b8665d8c8f6036c79e1`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- echidna
-- haskellPackages.hevm
-- libff
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>

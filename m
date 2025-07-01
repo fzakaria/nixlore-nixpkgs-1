@@ -1,39 +1,48 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] signalbackup-tools: 20250626 -> 20250630-2
-Date: Tue, 01 Jul 2025 19:43:51 +0000
-Message-ID: <421599.patch.7db138cd3f94@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] vault-bin: 1.19.5 -> 1.20.0
+Date: Tue, 01 Jul 2025 19:43:52 +0000
+Message-ID: <421599.patch.408743fa90e5@nixpkgs.nixlore.dev>
 In-Reply-To: <421599@nixpkgs.nixlore.dev>
 References: <421599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/7db138cd3f949a141b94a081066e1f4d6860d552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/408743fa90e5939993807d8363a5a44205ee7624
 X-GitHub-Login: EduardoPazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20250626...20250630-2
 ---
- pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/va/vault-bin/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
-index 42f13ccc81b0..8b7a09eee585 100644
---- a/pkgs/by-name/si/signalbackup-tools/package.nix
-+++ b/pkgs/by-name/si/signalbackup-tools/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
+index 5ee18954b175..94b1f24d54f4 100644
+--- a/pkgs/by-name/va/vault-bin/package.nix
++++ b/pkgs/by-name/va/vault-bin/package.nix
+@@ -6,7 +6,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20250626";
-+  version = "20250630-2";
+   pname = "vault-bin";
+-  version = "1.19.5";
++  version = "1.20.0";
  
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = "signalbackup-tools";
-     rev = version;
--    hash = "sha256-RZLe0d/zpWu8x/4qVZBY3zatb9bc5kfKy7L0EdK02uw=";
-+    hash = "sha256-/zbBiVWqHoKG2h6ExIDIP6ZQH1F8LByZYWbx8wysGDw=";
-   };
- 
-   nativeBuildInputs =
+   src =
+     let
+@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
+         aarch64-darwin = "darwin_arm64";
+       };
+       hash = selectSystem {
+-        x86_64-linux = "sha256-y/bXonqVjIHZ44UO1wburoOTcN3SFzLtCYaw+UF9MIk=";
+-        aarch64-linux = "sha256-radUSrjpnn8L0sIW3I2qxKjSUPx/5cPya4DBJ2J5+hA=";
+-        i686-linux = "sha256-Pvt+OjoZVMCp9VQ9QLNvc8LcCb8oaGQv0dAdIF/kH9I=";
+-        x86_64-darwin = "sha256-vs5KD0iIuZESpr2L9c8O2zIGtl3eyvSMRwZiJDMBbwM=";
+-        aarch64-darwin = "sha256-KSeGNlh0rvkXsBoR8LejDXZQcBgMQAP6PD+ZENN+W28=";
++        x86_64-linux = "sha256-wfp3qQ6vKE/k9lKW+h2LSVG9C/+4yJxsjksg5asfSj4=";
++        aarch64-linux = "sha256-pEnKCiZHrO5xwkfSA1bsqrtASj9BRNTsoTPJdu4hulE=";
++        i686-linux = "sha256-jsQFuiY1F8rSDaqtTdjbOaAfh0/WEITkXkmxgcH8U9g=";
++        x86_64-darwin = "sha256-tT6W9DJu6sehfAkbWmE4Z4MradJM50Ps2iWraQANUok=";
++        aarch64-darwin = "sha256-2bDtbRnMOCF91AZSMaBEgnwLDX44BRHv6Wb1UqZ86Ks=";
+       };
+     in
+     fetchzip {

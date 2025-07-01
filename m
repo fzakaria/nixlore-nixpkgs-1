@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteto: 3.8.0 -> 3.9.0
-Date: Tue, 01 Jul 2025 19:51:13 +0000
-Message-ID: <421601.patch.032d1212aba7@nixpkgs.nixlore.dev>
-In-Reply-To: <421601@nixpkgs.nixlore.dev>
-References: <421601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcsmanager: init at 10.7.1; mcsmanager-zip-tools: init at 1.0; mcsmanager-pty: init at 1.5.1
+Date: Tue, 01 Jul 2025 19:52:50 +0000
+Message-ID: <421595.c3025320950@nixpkgs.nixlore.dev>
+In-Reply-To: <421595@nixpkgs.nixlore.dev>
+References: <421595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421601/commits/032d1212aba72420a18c9971b480cb9c51d3002b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421595#issuecomment-3025320950
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ok/okteto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ok/okteto/package.nix b/pkgs/by-name/ok/okteto/package.nix
-index 38f8aae40de4..5f3163b13eae 100644
---- a/pkgs/by-name/ok/okteto/package.nix
-+++ b/pkgs/by-name/ok/okteto/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "okteto";
--  version = "3.8.0";
-+  version = "3.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "okteto";
-     repo = "okteto";
-     rev = finalAttrs.version;
--    hash = "sha256-ntRMh7sctnAxYN4XZRig/DmYZ/zC/jMyLFDwaH+F9LA=";
-+    hash = "sha256-gGtQrhetIWV7ZvnmPYcGzz718uGyAdRiraiKODrJS4w=";
-   };
- 
--  vendorHash = "sha256-A3ZZcyms7XSEB7n3YBytrXhMcI4mWf2pPsLwkF+Z1aQ=";
-+  vendorHash = "sha256-P+N8PYh6+qj1sEp1s9yswA3HOVlI87+XOj6j9hijSuw=";
- 
-   postPatch = ''
-     # Disable some tests that need file system & network access.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421595`
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/16008728679
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- mcsmanager
+- mcsmanager-pty
+- mcsmanager-zip-tools
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- mcsmanager
+- mcsmanager-pty
+- mcsmanager-zip-tools
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mcsmanager
+
+  :white_check_mark: 2 packages built:
+
+- mcsmanager-pty
+- mcsmanager-zip-tools
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mcsmanager
+
+  :white_check_mark: 2 packages built:
+
+- mcsmanager-pty
+- mcsmanager-zip-tools

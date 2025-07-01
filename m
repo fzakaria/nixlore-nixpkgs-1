@@ -1,15 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gitbutler_0.14.19_=E2=86=92_0.14.35?=
-Date: Tue, 01 Jul 2025 17:39:35 +0000
-Message-ID: <419314.c3024963523@nixpkgs.nixlore.dev>
-In-Reply-To: <419314@nixpkgs.nixlore.dev>
-References: <419314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_pcre: 8.0.3 -> 8.0.4
+Date: Tue, 01 Jul 2025 18:56:42 +0000
+Message-ID: <419109.merged.1751396202@nixpkgs.nixlore.dev>
+In-Reply-To: <419109@nixpkgs.nixlore.dev>
+References: <419109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419314#issuecomment-3024963523
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419109
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.15.0 has been released. https://github.com/gitbutlerapp/gitbutler/releases/tag/release/0.15.0
+Merged into master as 909740f29dcaf4c572627111aa3cfad0bed86acf.

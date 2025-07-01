@@ -1,12 +1,12 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.yourdfpy: init at 0.0.58
-Date: Tue, 01 Jul 2025 16:16:52 +0000
-Message-ID: <421548.patch.ce831d3f9368@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.robot-descriptions: init at 1.2.0
+Date: Tue, 01 Jul 2025 16:16:53 +0000
+Message-ID: <421548.patch.812639ec00bf@nixpkgs.nixlore.dev>
 In-Reply-To: <421548@nixpkgs.nixlore.dev>
 References: <421548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421548/commits/ce831d3f936811870e09bb0cc824fae31d31bdda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421548/commits/812639ec00bfc1c1c4ff8aed81b6725fc497f7c0
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,90 +14,91 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
 ---
- .../python-modules/yourdfpy/default.nix       | 63 +++++++++++++++++++
+ .../robot-descriptions/default.nix            | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/yourdfpy/default.nix
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/robot-descriptions/default.nix
 
-diff --git a/pkgs/development/python-modules/yourdfpy/default.nix b/pkgs/development/python-modules/yourdfpy/default.nix
+diff --git a/pkgs/development/python-modules/robot-descriptions/default.nix b/pkgs/development/python-modules/robot-descriptions/default.nix
 new file mode 100644
-index 000000000000..5647a170f037
+index 000000000000..065048ea3aca
 --- /dev/null
-+++ b/pkgs/development/python-modules/yourdfpy/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/robot-descriptions/default.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
-+
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # dependencies
-+  lxml,
-+  trimesh,
-+  numpy,
-+  six,
-+
-+  # nativeCheckInputs
-+  pytestCheckHook,
-+  pytest-cov-stub,
++  flit-core,
++  gitpython,
++  tqdm,
++  # idyntree,
++  mujoco,
++  pinocchio,
++  pybullet,
++  pycollada,
++  # robomeshcat,
++  yourdfpy,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "yourdfpy";
-+  version = "0.0.58";
++  pname = "robot-descriptions";
++  version = "1.20.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "clemense";
-+    repo = "yourdfpy";
++    owner = "robot-descriptions";
++    repo = "robot_descriptions.py";
 +    tag = "v${version}";
-+    hash = "sha256-Wi4QcgTOf/1nXWssFtlyRxql8Jg1nNKjEGkWuP+w73g=";
++    hash = "sha256-8SBzhkENpUodnfObekkMPUsTQr/8mz27v3PK0S3IKO0=";
 +  };
 +
 +  build-system = [
-+    setuptools
-+    setuptools-scm
++    flit-core
 +  ];
 +
 +  dependencies = [
-+    lxml
-+    trimesh
-+    numpy
-+    six
++    gitpython
++    tqdm
++    pycollada
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov-stub
-+  ];
++  optional-dependencies = {
++    opts = [
++      # idyntree
++      mujoco
++      pinocchio
++      pybullet
++      # robomeshcat
++      yourdfpy
++    ];
++  };
 +
 +  pythonImportsCheck = [
-+    "yourdfpy"
++    "robot_descriptions"
 +  ];
 +
++  # This package needs to download a lot of data at runtime
++  doCheck = false;
++
 +  meta = {
-+    description = "Python parser for URDFs";
-+    homepage = "https://github.com/clemense/yourdfpy/";
-+    changelog = "https://github.com/clemense/yourdfpy/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
++    description = "Access 125+ robot descriptions from the main Python robotics frameworks";
++    homepage = "https://github.com/robot-descriptions/robot_descriptions.py";
++    changelog = "https://github.com/robot-descriptions/robot_descriptions.py/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ nim65s ];
-+    mainProgram = "yourdfpy";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e159aab5557c..6c570afcab40 100644
+index 6c570afcab40..58f783087bf6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19976,6 +19976,8 @@ self: super: with self; {
+@@ -15754,6 +15754,8 @@ self: super: with self; {
  
-   youless-api = callPackage ../development/python-modules/youless-api { };
+   robomachine = callPackage ../development/python-modules/robomachine { };
  
-+  yourdfpy = callPackage ../development/python-modules/yourdfpy { };
++  robot-descriptions = callPackage ../development/python-modules/robot-descriptions { };
 +
-   youseedee = callPackage ../development/python-modules/youseedee { };
+   robot-detection = callPackage ../development/python-modules/robot-detection { };
  
-   youtokentome = callPackage ../development/python-modules/youtokentome { };
+   robotframework = callPackage ../development/python-modules/robotframework { };

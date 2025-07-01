@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Tue, 01 Jul 2025 09:39:14 +0000
-Message-ID: <421104.rc2177025045@nixpkgs.nixlore.dev>
-In-Reply-To: <421104.rc2176314738@nixpkgs.nixlore.dev>
-References: <421104@nixpkgs.nixlore.dev> <421104.rc2176314738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enry: init at 1.3.0
+Date: Tue, 01 Jul 2025 09:39:15 +0000
+Message-ID: <421357.rc2177025157@nixpkgs.nixlore.dev>
+In-Reply-To: <421357.rc2176572747@nixpkgs.nixlore.dev>
+References: <421357@nixpkgs.nixlore.dev> <421357.rc2176572747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2177025045
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421357#discussion_r2177025157
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -313,61 +313,52 @@ If the related change is essential for the contribution at hand, make clear why
+> diff --git a/pkgs/by-name/en/enry/package.nix b/pkgs/by-name/en/enry/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
->  You should pay extra attention to make sure the addition doesn't go against the idea of the original PR and would not be opposed by the author.
-> 
-> -
-> -
->  Please see the discussion in [GitHub nixpkgs issue #321665](https://github.com/NixOS/nixpkgs/issues/321665) for information on how to proceed to be granted this level of access.
-> 
-> -In a case a contributor definitively leaves the Nix community, they should create an issue or post on [Discourse](https://discourse.nixos.org) with references of packages and modules they maintain so the maintainership can be taken over by other contributors.
-> +In a case a contributor leaves the Nix community, they should create an issue or post on [Discourse](https://discourse.nixos.org) with references to packages and modules they maintain so they can be taken over by other contributors.
+> +    hash = "sha256-JSYOCdWZnCM4Kq3EFkS7XZ5n0ahkR+A8omI4z1S45z8=";
+> +  };
+> +
+> +  vendorHash = "sha256-tUDhpeXlKpo1jnNyk0U3CcXroOlv7lHVUxc1wAnysG4=";
+> +
+> +  ldflags = [
+> +    "-X main.version=${version}"
+> +    "-X main.commit=${commitHash}"
 
-Nothing special about it.. I just have a veery long list of "starred" notification emails :D
+Oh, didn't know that about revs. Okay then, keep it like that

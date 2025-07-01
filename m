@@ -1,28 +1,28 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Tue, 01 Jul 2025 13:26:41 +0000
-Message-ID: <419604.c3024019369@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 8.4.0 -> 8.6.0
+Date: Tue, 01 Jul 2025 13:41:56 +0000
+Message-ID: <419650.c3024080713@nixpkgs.nixlore.dev>
+In-Reply-To: <419650@nixpkgs.nixlore.dev>
+References: <419650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3024019369
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419650#issuecomment-3024080713
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another "strangeness" with this derivation. I changed the version variable to `0.1.171` without changing anything else. It built and reports 0.1.171 with `opencode --version`, but it didn't say that any of the hashes were incorrect. idk if its just the diff of 169 vs 171 that has the same hashes, or if its the derivation that masks the version and forces the version into the binary via `-Xmain.Version` and `--define OPENCODE_VERSION`.
+## `nixpkgs-review` result
 
-hash is definitely different for 0.1.171, so **something's wrong**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-❯ , nurl https://github.com/sst/opencode v0.1.171
-$ nix flake prefetch --extra-experimental-features 'nix-command flakes' --json github:sst/opencode/v0.1.171
-fetchFromGitHub {
-  owner = "sst";
-  repo = "opencode";
-  rev = "v0.1.171";
-  hash = "sha256-aQ9fjFko1/6DshNpNuLaJP89RGIzRgFPMRINxclDX0w=";
-}
-```
+Command: `nixpkgs-review pr 419650`
+Commit: `59a7d0fd61170f9026b80bab083a0bc0dba4ae92`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook

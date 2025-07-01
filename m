@@ -1,33 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Tue, 01 Jul 2025 07:54:59 +0000
-Message-ID: <421104.rc2176722571@nixpkgs.nixlore.dev>
-In-Reply-To: <421104.rc2176310089@nixpkgs.nixlore.dev>
-References: <421104@nixpkgs.nixlore.dev> <421104.rc2176310089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.05] rstudio{,-server}: 2024.12.1+563 -> 2025.05.1+513
+Date: Tue, 01 Jul 2025 07:55:55 +0000
+Message-ID: <421106.c3022406572@nixpkgs.nixlore.dev>
+In-Reply-To: <421106@nixpkgs.nixlore.dev>
+References: <421106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2176722571
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421106#issuecomment-3022406572
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -313,61 +313,52 @@ If the related change is essential for the contribution at hand, make clear why
-> [...]
-> -To streamline automated updates, leverage the nixpkgs-merge-bot by simply commenting `@NixOS/nixpkgs-merge-bot merge`.
-> -The bot will verify if the following conditions are met, refusing to merge otherwise:
-> +You can use the nixpkgs-merge-bot by commenting `@NixOS/nixpkgs-merge-bot merge`.
-> +The bot will verify the following conditions, refusing to merge otherwise:
->  
->  - the PR author should be @r-ryantm or a Nixpkgs committer;
-> -- the commenter that issued the command should be among the package maintainers;
-> +- the commenter should be among the package maintainers;
+## `nixpkgs-review` result
 
-Yeah, that's better. I did:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-You can invoke the nixpkgs-merge-bot by commenting `@NixOS/nixpkgs-merge-bot merge`.
-[...]
-- the invoker should be among the package maintainers;
-```
+Command: `nixpkgs-review pr 421106`
+Commit: `c34a8ea19a064d6dcf161637cacffb4b609bc283`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper

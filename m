@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] files-cli: 2.15.32 -> 2.15.38
-Date: Tue, 01 Jul 2025 11:06:16 +0000
-Message-ID: <421467.patch.025744afbb0d@nixpkgs.nixlore.dev>
-In-Reply-To: <421467@nixpkgs.nixlore.dev>
-References: <421467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: run tests in a passthru
+Date: Tue, 01 Jul 2025 11:06:35 +0000
+Message-ID: <421459.rc2177279030@nixpkgs.nixlore.dev>
+In-Reply-To: <421459.rc2177210967@nixpkgs.nixlore.dev>
+References: <421459@nixpkgs.nixlore.dev> <421459.rc2177210967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421467/commits/025744afbb0d7245967bfefc4b6b098a3211400d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421459#discussion_r2177279030
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/files-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -118,7 +118,12 @@ buildDotnetModule (finalAttrs: {
+> [...]
+>  
+> -  doCheck = true;
+> +  # Avoid running `dotnet test` in the main package:
+> +  # - The test-suite is slow
+> +  # - Some tests fail intermittently
+> +  # - The package is often uncached; especially the unfree variant
+> +  # - We can enable tests in a `passthru.tests` override
+> +  doCheck = false;
 
-diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
-index 9d5ce40c9805..b097e8181964 100644
---- a/pkgs/by-name/fi/files-cli/package.nix
-+++ b/pkgs/by-name/fi/files-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "files-cli";
--  version = "2.15.32";
-+  version = "2.15.38";
- 
-   src = fetchFromGitHub {
-     repo = "files-cli";
-     owner = "files-com";
-     rev = "v${version}";
--    hash = "sha256-etUcjmRZJvwEUHX87sPBoYsh9oVFm4fxdrJR6VJBvrE=";
-+    hash = "sha256-bf87pCosw41yqnPeQ38t++jedRYKEn22wwuTSrmPvCo=";
-   };
- 
--  vendorHash = "sha256-8mEl9/ljAKkTHgcEgf+SjeVjFv/fxVlYnhOxKzEIxgM=";
-+  vendorHash = "sha256-p5Fcs7xVsDBfJQLNbEqsJY2jwgoKrBRCi6Qadwr1azY=";
- 
-   ldflags = [
-     "-s"
+I'm not convinced. Presumably you could make the same argument for nearly any attribute, which is why `.overrideAttrs` exists separately from `.override`.
+
+You may be referencing a workflow I'm unaware off, but if you were evaluating the file directly wouldn't you have to manually provide all its args anyway?
+
+I would imagine someone who wants to override stuff at the CLI would do:
+```sh
+nix build '.#nexusmods-app' --apply 'pkg: pkg.overrideAttrs { doCheck = true; }'
+# or
+nix-build --expr '(import ./. { }).nexusmods-app.overrideAttrs { doCheck = true; }'
+# or
+nix-build --expr 'with import ./. { }; nexusmods-app.overrideAttrs { doCheck = true; }'
+```
+
+In this case, we already have `.tests.app` which overrides it for us, so at the command line you can build `nexusmods-app.tests` or `nexusmods-app.tests.app`.

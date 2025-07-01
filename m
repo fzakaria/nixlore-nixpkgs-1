@@ -1,128 +1,27 @@
-From: "Sean Gilligan" <sean@msgilligan.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zulu25: init at 25.0.0-beta.34
-Date: Tue, 01 Jul 2025 02:52:18 +0000
-Message-ID: <421377.patch.7081ee3b78fd@nixpkgs.nixlore.dev>
-In-Reply-To: <421377@nixpkgs.nixlore.dev>
-References: <421377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
+Date: Tue, 01 Jul 2025 02:55:11 +0000
+Message-ID: <421104.rc2176313460@nixpkgs.nixlore.dev>
+In-Reply-To: <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
+References: <421104@nixpkgs.nixlore.dev> <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421377/commits/7081ee3b78fde36a55b33d9bcda3b9175e030ded
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2176313460
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add zulu25, currently the latest EA version seen using the API at:
-https://api.azul.com/metadata/v1/zulu/packages is 25.0.0-beta.34
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -313,61 +313,52 @@ If the related change is essential for the contribution at hand, make clear why
+> [...]
+> 
+> -In case the PR is stuck waiting for the original author to apply a trivial change (a typo, capitalisation change, etc.) and the author allowed the members to modify the PR, consider applying it yourself (or commit the existing review suggestion).
+> +In case the PR is stuck waiting for the author to apply a trivial change and the author allowed members to modify the PR, consider applying it yourself.
+>  You should pay extra attention to make sure the addition doesn't go against the idea of the original PR and would not be opposed by the author.
+> 
+> -
+> -
+>  Please see the discussion in [GitHub nixpkgs issue #321665](https://github.com/NixOS/nixpkgs/issues/321665) for information on how to proceed to be granted this level of access.
 
-JavaFX version is not available yet.
----
- pkgs/development/compilers/zulu/25.nix     | 58 ++++++++++++++++++++++
- pkgs/development/compilers/zulu/common.nix |  9 +++-
- pkgs/top-level/all-packages.nix            |  1 +
- 3 files changed, 67 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/zulu/25.nix
-
-diff --git a/pkgs/development/compilers/zulu/25.nix b/pkgs/development/compilers/zulu/25.nix
-new file mode 100644
-index 000000000000..7d73af125f09
---- /dev/null
-+++ b/pkgs/development/compilers/zulu/25.nix
-@@ -0,0 +1,58 @@
-+{
-+  callPackage,
-+  enableJavaFX ? false,
-+  ...
-+}@args:
-+
-+let
-+  # For Zulu 25-EA, FX and non-FX versions can differ (but are currently the same)
-+  zuluVersion = if enableJavaFX then "25.0.47" else "25.0.47";
-+in
-+callPackage ./common.nix (
-+  {
-+    # Details from https://www.azul.com/downloads/?version=java-24&package=jdk
-+    # Note that the latest build may differ by platform
-+    dists = {
-+      x86_64-linux = {
-+        inherit zuluVersion;
-+        jdkVersion = "25.0.0-beta.34";
-+        hash =
-+          if enableJavaFX then
-+            throw "JavaFX not currently available in 25(EA)"
-+          else
-+            "sha256-sRwmddaZfT/L7y1CBwiuTx3cl/9CRsEqOKTJ+NA1rR4=";
-+      };
-+
-+      aarch64-linux = {
-+        inherit zuluVersion;
-+        jdkVersion = "25.0.0-beta.34";
-+        hash =
-+          if enableJavaFX then
-+            throw "JavaFX not currently available in 25(EA)"
-+          else
-+            "sha256-qPZd3Kmt/bEqauSWhP56c35kdDRapMclYQ5G0G6qe7k=";
-+      };
-+
-+      x86_64-darwin = {
-+        inherit zuluVersion;
-+        jdkVersion = "25.0.0-beta.34";
-+        hash =
-+          if enableJavaFX then
-+            throw "JavaFX not currently available in 25(EA)"
-+          else
-+            "sha256-6gZ1BEzMe96qIlGvRBgQVRJsrr1txXciwLk952PRYEs=";
-+      };
-+
-+      aarch64-darwin = {
-+        inherit zuluVersion;
-+        jdkVersion = "25.0.0-beta.34";
-+        hash =
-+          if enableJavaFX then
-+            throw "JavaFX not currently available in 25(EA)"
-+          else
-+            "sha256-7XjZfOsa50dPHFEXu4Dfr2r6M1YaCU3ffNR3NscpEnk=";
-+      };
-+    };
-+  }
-+  // builtins.removeAttrs args [ "callPackage" ]
-+)
-diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
-index c5e99ae91acc..c18cbecb806a 100644
---- a/pkgs/development/compilers/zulu/common.nix
-+++ b/pkgs/development/compilers/zulu/common.nix
-@@ -5,6 +5,7 @@
-   setJavaClassPath,
-   testers,
-   enableJavaFX ? false,
-+  earlyAccess ? false,
-   dists,
-   # minimum dependencies
-   unzip,
-@@ -68,7 +69,13 @@ let
-     hash = "sha256-gCGii4ysQbRPFCH9IQoKCCL8r4jWLS5wo1sv9iioZ1o=";
-   };
- 
--  javaPackage = if enableJavaFX then "ca-fx-jdk" else "ca-jdk";
-+  javaPackage =
-+    if enableJavaFX then
-+      "ca-fx-jdk"
-+    else if earlyAccess then
-+      "beta-jdk"
-+    else
-+      "ca-jdk";
- 
-   isJdk8 = lib.versions.major dist.jdkVersion == "8";
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a866b05ad036..3d02eb674c3b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5812,6 +5812,7 @@ with pkgs;
-   zulu21 = callPackage ../development/compilers/zulu/21.nix { };
-   zulu23 = callPackage ../development/compilers/zulu/23.nix { };
-   zulu24 = callPackage ../development/compilers/zulu/24.nix { };
-+  zulu25 = callPackage ../development/compilers/zulu/25.nix { earlyAccess = true; };
-   zulu = zulu21;
- 
-   ### DEVELOPMENT / INTERPRETERS
+This bit is not really connected to the rest of the text? (maybe out of scope for this PR to fix however)

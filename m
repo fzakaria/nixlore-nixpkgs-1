@@ -1,47 +1,62 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nexusmods-app: set INSTALL_TRYEXEC in desktop entry
-Date: Tue, 01 Jul 2025 00:59:01 +0000
-Message-ID: <421371.patch.0c905cbedbdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nexusmods-app: validate desktop entry
+Date: Tue, 01 Jul 2025 00:59:02 +0000
+Message-ID: <421371.patch.34eaec35db96@nixpkgs.nixlore.dev>
 In-Reply-To: <421371@nixpkgs.nixlore.dev>
 References: <421371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421371/commits/0c905cbedbdffa3e7827efd8d6e34f4c55ce54ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421371/commits/34eaec35db962cc5b8090021b3fe1393412024a8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.12 added a new `INSTALL_TRYEXEC` template to the desktop entry, in
-https://github.com/Nexus-Mods/NexusMods.App/pull/3215
+Avoid future regressions related to new desktop entry templates by
+validating the final desktop entry file doesn't contain any "$" chars.
 
-Replacing this template fixes an invalid desktop entry being installed.
+Additionally, validate using `desktop-file-validate` from
+desktop-file-utils.
 
-Fixes https://github.com/NixOS/nixpkgs/issues/421241
-
-(cherry picked from commit 5099a914b88dbbedbc476f45578974246b91010f)
+(cherry picked from commit 8d70e8957ef0e3733d38fa09ce759980c01302c5)
 ---
- pkgs/by-name/ne/nexusmods-app/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/ne/nexusmods-app/package.nix | 26 +++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index db80cd831a8e..f386b51ecb15 100644
+index f386b51ecb15..35a6aa834ef2 100644
 --- a/pkgs/by-name/ne/nexusmods-app/package.nix
 +++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -76,13 +76,15 @@ buildDotnetModule (finalAttrs: {
-     ${lib.strings.toShellVars {
-       inherit (finalAttrs.meta) mainProgram;
-       INSTALL_EXEC = "\${INSTALL_EXEC}";
-+      INSTALL_TRYEXEC = "\${INSTALL_TRYEXEC}";
-     }}
+@@ -148,6 +148,32 @@ buildDotnetModule (finalAttrs: {
+       "NexusMods.Games.FOMOD.Tests.FomodXmlInstallerTests.InstallsFilesSimple_UsingRar"
+     ];
  
-     # Desktop entry
-     # As per #308324, use mainProgram from PATH, instead of $out/bin/NexusMods.App
-     install -D -m 444 -t $out/share/applications src/NexusMods.App/com.nexusmods.app.desktop
-     substituteInPlace $out/share/applications/com.nexusmods.app.desktop \
--      --replace-fail "$INSTALL_EXEC" "$mainProgram"
-+      --replace-fail "$INSTALL_EXEC" "$mainProgram" \
-+      --replace-fail "$INSTALL_TRYEXEC" "$mainProgram"
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [
++    desktop-file-utils
++  ];
++
++  # Upstream use ${...} templates in the desktop entry, so assert that we haven't missed any
++  # See https://github.com/NixOS/nixpkgs/issues/421241
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    echo 'Checking for issues in $out/share/applications/com.nexusmods.app.desktop'
++    (
++      cd $out/share/applications
++      desktop-file-validate com.nexusmods.app.desktop
++      if grep '\$' com.nexusmods.app.desktop \
++        --with-filename --line-number
++      then
++        echo 'error: unexpected "$"'
++        exit 1
++      fi
++    ) &>/dev/stderr
++
++    runHook postInstallCheck
++  '';
++
+   passthru.updateScript = nix-update-script { };
  
-     # AppStream metadata
-     install -D -m 444 -t $out/share/metainfo src/NexusMods.App/com.nexusmods.app.metainfo.xml
+   meta = {

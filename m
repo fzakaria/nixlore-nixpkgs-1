@@ -1,87 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] apko: 0.27.9 -> 0.29.1
-Date: Tue, 01 Jul 2025 09:27:44 +0000
-Message-ID: <421282.c3022952411@nixpkgs.nixlore.dev>
-In-Reply-To: <421282@nixpkgs.nixlore.dev>
-References: <421282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-25.05] signalbackup-tools: 20250511-1 -> 20250630-2
+Date: Tue, 01 Jul 2025 09:28:23 +0000
+Message-ID: <421438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421282#issuecomment-3022952411
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421438
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Manual backport of #406859 #408819 #409932 #412077 #415183 #418062 #419101 #420316 #421311 to `release-25.05`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 421282`
-
-Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/15995180882
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- apko
-
----
-
-Error logs: `x86_64-darwin`
-
-apko
-<pre>2025/07/01 09:27:18 INFO installing pretend-baselayout (1.0.0-r0)
-2025/07/01 09:27:18 INFO installing replayout (1.0.0-r0)
-2025/07/01 09:27:18 INFO Building 1 layers with budget 2
-2025/07/01 09:27:18 INFO   layer[0]:
-2025/07/01 09:27:18 INFO     - pretend-baselayout=1.0.0-r0
-2025/07/01 09:27:18 INFO     - replayout=1.0.0-r0
-2025/07/01 09:27:18 INFO installing pretend-baselayout (1.0.0-r0)
-2025/07/01 09:27:18 INFO installing replayout (1.0.0-r0)
-2025/07/01 09:27:18 WARN /etc/group is missing
-2025/07/01 09:27:18 WARN /etc/group is missing
-2025/07/01 09:27:18 INFO installing pretend-baselayout (1.0.0-r0)
-2025/07/01 09:27:18 INFO installing replayout (1.0.0-r0)
-2025/07/01 09:27:18 INFO installing pretend-baselayout (1.0.0-r0)
-2025/07/01 09:27:18 INFO installing replayout (1.0.0-r0)
-2025/07/01 09:27:18 WARN The lock file does not contain checksum of the config. Please regenerate.
---- FAIL: TestAuth_good (0.01s)
-    build_test.go:211: initializing apk: failed to initialize apk keyring: failed to fetch apk key: Get "http://127.0.0.1:50547/melange.rsa.pub": unable to write to cache file: unexpected EOF
-FAIL
-FAIL	chainguard.dev/apko/pkg/build	0.076s
-FAIL</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- apko
-
----
-
-Error logs: `aarch64-darwin`
-
-apko
-<pre>2025/07/01 09:25:55 INFO installing pretend-baselayout (1.0.0-r0)
-2025/07/01 09:25:55 INFO installing replayout (1.0.0-r0)
-2025/07/01 09:25:55 INFO Building 1 layers with budget 2
-2025/07/01 09:25:55 INFO   layer[0]:
-2025/07/01 09:25:55 INFO     - pretend-baselayout=1.0.0-r0
-2025/07/01 09:25:55 INFO     - replayout=1.0.0-r0
-2025/07/01 09:25:55 INFO installing pretend-baselayout (1.0.0-r0)
-2025/07/01 09:25:55 INFO installing replayout (1.0.0-r0)
-2025/07/01 09:25:55 WARN /etc/group is missing
-2025/07/01 09:25:55 WARN /etc/group is missing
-2025/07/01 09:25:55 INFO installing pretend-baselayout (1.0.0-r0)
-2025/07/01 09:25:55 INFO installing replayout (1.0.0-r0)
-2025/07/01 09:25:55 INFO installing pretend-baselayout (1.0.0-r0)
-2025/07/01 09:25:55 INFO installing replayout (1.0.0-r0)
-2025/07/01 09:25:55 WARN The lock file does not contain checksum of the config. Please regenerate.
---- FAIL: TestAuth_good (0.00s)
-    build_test.go:211: initializing apk: failed to initialize apk keyring: failed to fetch apk key: Get "http://127.0.0.1:50555/melange.rsa.pub": unable to write to cache file: unexpected EOF
-FAIL
-FAIL	chainguard.dev/apko/pkg/build	0.041s
-FAIL</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/421438
+base-commit: 7167b16f4c129abe303a75cd354c29b30aaa6300

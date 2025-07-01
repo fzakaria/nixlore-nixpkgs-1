@@ -1,47 +1,80 @@
-From: "Felix Bargfeldt" <41747605+Defelo@users.noreply.github.com>
+From: "stefan-matic" <stefan-matic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mergiraf: 0.10.0 -> 0.11.0 (#421279)
-Date: Tue, 01 Jul 2025 09:29:34 +0000
-Message-ID: <421439.patch.2bac01d3cd55@nixpkgs.nixlore.dev>
-In-Reply-To: <421439@nixpkgs.nixlore.dev>
-References: <421439@nixpkgs.nixlore.dev>
+Subject: viber: missing shared library libxml2
+Date: Tue, 01 Jul 2025 09:30:17 +0000
+Message-ID: <421440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421439/commits/2bac01d3cd5565014a42123ec3bc9a32de3c56fe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421440
+X-GitHub-Login: stefan-matic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://codeberg.org/mergiraf/mergiraf/releases/tag/v0.11.0
-Diff: https://codeberg.org/mergiraf/mergiraf/compare/v0.10.0...v0.11.0
-(cherry picked from commit 2f067f99de6b1ac2b2975ea8d4b2094666164c61)
----
- pkgs/by-name/me/mergiraf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/me/mergiraf/package.nix b/pkgs/by-name/me/mergiraf/package.nix
-index 005043b4e71a..a1abc3ab407d 100644
---- a/pkgs/by-name/me/mergiraf/package.nix
-+++ b/pkgs/by-name/me/mergiraf/package.nix
-@@ -11,18 +11,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mergiraf";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "mergiraf";
-     repo = "mergiraf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wnXOl7KzSvvxQP4CebOJ+fEIn7fQDKTmO2PkGMRA4t4=";
-+    hash = "sha256-nzWRMCIeZ1RmZO4v5UqX1JrbN1UjBHkl/bYaERCzfew=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-jShWfd3m9g6YlUFLOzlMPFtuXAAfjh+sBujCJ9F2Uj0=";
-+  cargoHash = "sha256-9OjcEmed9nLM/fp6Qk/Gh9hTVnn5cqCxTUpAJUkI4/M=";
- 
-   nativeCheckInputs = [ git ];
- 
+- Unstable (25.11)
+
+### Describe the bug
+
+Viber is no longer working on the lastest update. After instaling, running it yields an error 
+
+`$HOME/.nix-profile/bin/viber: error while loading shared libraries: libxml2.so.2: cannot open shared object file: No such file or directory`
+
+I've tried adding the [libxml2 package](https://search.nixos.org/packages?channel=unstable&show=libxml2&from=0&size=50&sort=relevance&type=packages&query=+libxml2) but got the same error
+
+### Steps to reproduce
+
+1. Install viber
+2. Run via terminal
+3. Get error 
+
+### Expected behaviour
+
+I guess it should include the shared library in the viber pkg?
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ export NIXPKGS_ALLOW_UNFREE=1
+❯ nix-shell -p viber
+
+[nix-shell:~]$ viber
+/nix/store/0731kdmbav544k2zsgwmm084d9p1zrcx-viber-23.2.0.3/bin/viber: error while loading shared libraries: libxml2.so.2: cannot open shared object file: No such file or directory
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/421440

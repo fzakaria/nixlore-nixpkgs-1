@@ -1,21 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.{qtile,qtile-extras}: Seperate to distint tests
-Date: Tue, 01 Jul 2025 15:54:12 +0000
-Message-ID: <421427.c3024609795@nixpkgs.nixlore.dev>
-In-Reply-To: <421427@nixpkgs.nixlore.dev>
-References: <421427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 141.0b2 -> 141.0b4
+Date: Tue, 01 Jul 2025 15:54:29 +0000
+Message-ID: <421543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421427#issuecomment-3024609795
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That name only affects the invocation that used to be `nix-build -A qtile-extra.tests.qtile`.
+Bot-based backport to `release-25.05`, triggered by a label in #421338.
 
-I've tried to run the timed out test interactively with `driverInteractive`, but it worked.
-Same when running them non-interactively.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Maybe the `sleep` calls could be changed to something more deterministic? Usually a `sleep` call is introduced for a reason, and if that reason takes a bit longer to complete and the next test command runs to soon, that could lead to a hang.
-It'd be better to remove those calls and put for example a `wait_until_succeeds` call there instead.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421543
+base-commit: 7697424bda46e62ade691e903a67e7115b0a87cf

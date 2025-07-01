@@ -1,51 +1,117 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cerberus: init at 0-unstable-2025-06-29
-Date: Tue, 01 Jul 2025 15:49:24 +0000
-Message-ID: <421537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cerberus: init at 0-unstable-2025-06-29
+Date: Tue, 01 Jul 2025 15:49:25 +0000
+Message-ID: <421537.patch.e73fe64d31e8@nixpkgs.nixlore.dev>
+In-Reply-To: <421537@nixpkgs.nixlore.dev>
+References: <421537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421537/commits/e73fe64d31e8eea2d2b2349da711f248280c08f0
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the publication of https://www.iso.org/standard/81899.html
-It would probably be a good idea to have Cerberus available on nixpkgs.
-
-## Things done
-
-1. Add Cerberus package
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ce/cerberus/package.nix | 92 ++++++++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/ce/cerberus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421537
-base-commit: 45f6ae858eb3b2effc1e9399f2ea0d5a44c35352
+diff --git a/pkgs/by-name/ce/cerberus/package.nix b/pkgs/by-name/ce/cerberus/package.nix
+new file mode 100644
+index 000000000000..58e4b988930b
+--- /dev/null
++++ b/pkgs/by-name/ce/cerberus/package.nix
+@@ -0,0 +1,92 @@
++{
++  lib,
++  fetchFromGitHub,
++  writableTmpDirAsHomeHook,
++  unstableGitUpdater,
++  ocamlPackages,
++  opam,
++}:
++ocamlPackages.buildDunePackage {
++  pname = "cerberus";
++  version = "0-unstable-2025-06-29";
++
++  src = fetchFromGitHub {
++    owner = "rems-project";
++    repo = "cerberus";
++    rev = "61700b301f0f1fbc1940db51c50240c397759057";
++    hash = "sha256-QpgHOQqiJMlMf2RH5/TI3AirdqYPS7HwE9YIlxgorqg=";
++  };
++
++  minimalOCamlVersion = "4.12";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    opam
++    writableTmpDirAsHomeHook
++    ocamlPackages.lem
++    ocamlPackages.menhir
++  ];
++
++  buildInputs = with ocamlPackages; [
++    sha
++    pprint
++    cmdliner
++    yojson
++    lem
++    result
++    ppx_deriving
++    zarith
++    sexplib
++    menhirLib
++    janeStreet.ppx_sexp_conv
++  ];
++
++  env.OPAM_SWITCH_PREFIX = placeholder "out";
++  buildPhase = ''
++    runHook preBuild
++
++    make Q= cerberus
++
++    runHook postBuild
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    PATH="$out/bin":$PATH
++
++    patchShebangs --build tests
++
++    tests/run-ci.sh
++
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = unstableGitUpdater { branch = "master"; };
++
++  meta = {
++    homepage = "https://www.cl.cam.ac.uk/~pes20/cerberus/";
++    license = with lib.licenses; [
++      # Most of Cerberus
++      bsd2
++      # https://github.com/rems-project/cerberus/blob/master/THIRD_PARTY_FILES.md
++      # Files from Linux kernel
++      gpl2Only
++      # Files from cppmem
++      bsd3
++      # Files from musl
++      mit
++      # Files from BSD
++      bsdOriginal
++      # Slightly modified vendored SibylFS
++      isc
++    ];
++    mainProgram = "cerberus";
++    maintainers = with lib.maintainers; [
++      RossSmyth
++    ];
++    platforms = lib.platforms.unix;
++  };
++}

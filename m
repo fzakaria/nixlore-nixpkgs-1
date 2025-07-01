@@ -1,15 +1,17 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nexusmods-app: desktop file is invalid and hidden from menus
-Date: Tue, 01 Jul 2025 00:56:03 +0000
-Message-ID: <421241.closed.1751331363@nixpkgs.nixlore.dev>
-In-Reply-To: <421241@nixpkgs.nixlore.dev>
-References: <421241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] duplicity: 3.0.4.1 -> 3.0.5.1
+Date: Tue, 01 Jul 2025 00:58:24 +0000
+Message-ID: <421368.r2973161513@nixpkgs.nixlore.dev>
+In-Reply-To: <421368@nixpkgs.nixlore.dev>
+References: <421368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421368#pullrequestreview-2973161513
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

@@ -1,43 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dvcorreia" <dvcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-mutants: 25.1.0 -> 25.2.0
-Date: Tue, 01 Jul 2025 08:56:58 +0000
-Message-ID: <421430.patch.9052737463f2@nixpkgs.nixlore.dev>
-In-Reply-To: <421430@nixpkgs.nixlore.dev>
-References: <421430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enry: init at 1.3.0
+Date: Tue, 01 Jul 2025 08:57:16 +0000
+Message-ID: <421357.rc2176906875@nixpkgs.nixlore.dev>
+In-Reply-To: <421357.rc2176572747@nixpkgs.nixlore.dev>
+References: <421357@nixpkgs.nixlore.dev> <421357.rc2176572747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421430/commits/9052737463f2765c6092603829ac439ea9d7bea6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421357#discussion_r2176906875
+X-GitHub-Login: dvcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-mutants/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/en/enry/package.nix b/pkgs/by-name/en/enry/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    hash = "sha256-JSYOCdWZnCM4Kq3EFkS7XZ5n0ahkR+A8omI4z1S45z8=";
+> +  };
+> +
+> +  vendorHash = "sha256-tUDhpeXlKpo1jnNyk0U3CcXroOlv7lHVUxc1wAnysG4=";
+> +
+> +  ldflags = [
+> +    "-X main.version=${version}"
+> +    "-X main.commit=${commitHash}"
 
-diff --git a/pkgs/by-name/ca/cargo-mutants/package.nix b/pkgs/by-name/ca/cargo-mutants/package.nix
-index e63d46c3b8d3..f6d430dee65c 100644
---- a/pkgs/by-name/ca/cargo-mutants/package.nix
-+++ b/pkgs/by-name/ca/cargo-mutants/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-mutants";
--  version = "25.1.0";
-+  version = "25.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "sourcefrog";
-     repo = "cargo-mutants";
-     rev = "v${version}";
--    hash = "sha256-boT8jptZSGTITBQzFBHIcZnQMlRKctCFoGllcZZ0Onw=";
-+    hash = "sha256-//OUOf4RUM69tHBB17p4OSs/cCvv0HnDjyRUzUZc8KE=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-iKK5sZKUSWB5+FfbGXaZndzGT023fU+0f6/g9YRJszA=";
-+  cargoHash = "sha256-QZrpH0nJ6a9AQAKNp/tkT1hpkUMWa2kh8kek2rY8wO4=";
- 
-   # too many tests require internet access
-   doCheck = false;
+I tried this in the past and for a moment I thought this had changed, but it didn't work 😞 
+looking `fetchFromGithub`, we can either specify the tag or the rev. If we set the tag, the rev will not be the commit hash but, in this case, `refs/tags/v1.3.0`.
+https://github.com/NixOS/nixpkgs/blob/61ac9bb9fdbeaf8e4ac827ef99a9fc06173c697c/pkgs/build-support/fetchgithub/default.nix#L110
+
+I would like to keep the tag and not pin to the commit hash. The idea was to keep the binary as close as the one distributed by the maintainer. What do you think?

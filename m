@@ -1,27 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] py-wacz: init at 0.5.0
-Date: Tue, 01 Jul 2025 14:27:25 +0000
-Message-ID: <420437.rc2177756430@nixpkgs.nixlore.dev>
-In-Reply-To: <420437.patch.116c9317c0fa@nixpkgs.nixlore.dev>
-References: <420437@nixpkgs.nixlore.dev> <420437.patch.116c9317c0fa@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 14:29:39 +0000
+Message-ID: <420437.r2975717886@nixpkgs.nixlore.dev>
+In-Reply-To: <420437@nixpkgs.nixlore.dev>
+References: <420437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#discussion_r2177756430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#pullrequestreview-2975717886
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wacz/default.nix b/pkgs/development/python-modules/wacz/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace "pytest-runner" ""
-> +  '';
-> +
-> +  # Upstream appears to attempt to pin transitive dependencies (typer, click)
-> +  # to work around package conflicts.
-
-Same question here.
+Looks pretty good! Just a few notes and this should be good to go.

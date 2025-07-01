@@ -1,12 +1,12 @@
 From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: Add CPE fields to meta
-Date: Tue, 01 Jul 2025 13:34:44 +0000
-Message-ID: <409797.rc2177625913@nixpkgs.nixlore.dev>
-In-Reply-To: <409797.rc2157121762@nixpkgs.nixlore.dev>
-References: <409797@nixpkgs.nixlore.dev> <409797.rc2157121762@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 13:58:21 +0000
+Message-ID: <409797.rc2177681818@nixpkgs.nixlore.dev>
+In-Reply-To: <409797.rc2160061780@nixpkgs.nixlore.dev>
+References: <409797@nixpkgs.nixlore.dev> <409797.rc2160061780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#discussion_r2177625913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#discussion_r2177681818
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
 > @@ -252,3 +252,47 @@ Code to be executed on a peripheral device or embedded controller, built by a th
 > [...]
-> +## Software identifiers {#sec-meta-identifiers}
+> +### CPE {#sec-meta-identifiers-cpe}
 > +
-> +Package's `meta.identifiers` attribute specifies information about software identifiers associated with this package. Software identifiers are used, for example:
-> +* to generate Software Bill of Materials (SBOM) that lists all components used to build the software, which can later be used to perform vulnerability or license analysis of the resulting software;
-> +* to lookup software in different vulnerability databases or report new vulnerabilities to them.
+> +Common Platform Enumeration (CPE) is a specification maintained by NIST as part of the Security Content Automation Protocol (SCAP). It is used to identify software in National Vulnerabilities Database (NVD, https://nvd.nist.gov) and other vulnerability databases.
 > +
-> +`meta.identifiers` contains `v1` attribute which is an attribute set that guarantees backward compatibility of its constituents. Right now it contains copies of all other attributes in `meta.identifiers`.
+> +Current version of CPE 2.3 consists of 13 parts:
 > +
+> +```
+> +cpe:2.3:a:<vendor>:<product>:<version>:<update>:<edition>:<language>:<sw_edition>:<target_sw>:<target_hw>:<other>
 
-Good point, I've added a clarification here.
+I've added the link to the official documentation and clarified some things.

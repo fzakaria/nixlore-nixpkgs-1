@@ -1,15 +1,15 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.nsd.vscode-epics: init at 1.1.0
-Date: Mon, 30 Jun 2025 19:15:16 +0000
-Message-ID: <355941.r2972355974@nixpkgs.nixlore.dev>
-In-Reply-To: <355941@nixpkgs.nixlore.dev>
-References: <355941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monado: Add nvidia_egl_fence_wait.patch
+Date: Tue, 01 Jul 2025 14:31:47 +0000
+Message-ID: <355728.c3024302989@nixpkgs.nixlore.dev>
+In-Reply-To: <355728@nixpkgs.nixlore.dev>
+References: <355728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355941#pullrequestreview-2972355974
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355728#issuecomment-3024302989
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+AFAIK this is fixed with the latest NVIDIA drivers, so closing.

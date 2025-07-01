@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-25.05]: nixos/systemd-stage-1: follow systemd /run propagation
-Date: Tue, 01 Jul 2025 18:36:21 +0000
-Message-ID: <421572.merged.1751394981@nixpkgs.nixlore.dev>
-In-Reply-To: <421572@nixpkgs.nixlore.dev>
-References: <421572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] emmet-language-server: don't depend on environment's node
+Date: Tue, 01 Jul 2025 18:37:46 +0000
+Message-ID: <421571.merged.1751395066@nixpkgs.nixlore.dev>
+In-Reply-To: <421571@nixpkgs.nixlore.dev>
+References: <421571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421572
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421571
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 531e68c4b560570cb3cf3f3ec3f751ba916c6147.
+Merged into release-25.05 as 967ffd2dee74c0b8064c7d8c62786239ff993fd2.

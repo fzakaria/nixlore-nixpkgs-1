@@ -1,31 +1,62 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "njdom24" <njdom24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: add section about pg_config
-Date: Tue, 01 Jul 2025 14:49:27 +0000
-Message-ID: <421516.rc2177817660@nixpkgs.nixlore.dev>
-In-Reply-To: <421516.patch.e031c5ff6b49@nixpkgs.nixlore.dev>
-References: <421516@nixpkgs.nixlore.dev> <421516.patch.e031c5ff6b49@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_sunshine_2025.122.141614_=E2=86=92_2025.628.451?= =?utf-8?q?0?=
+Date: Tue, 01 Jul 2025 14:49:38 +0000
+Message-ID: <421523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421516#discussion_r2177817660
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421523
+X-GitHub-Login: njdom24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-> @@ -260,6 +260,36 @@ Thus:
-> [...]
-> +  `$dev/bin` for a smaller runtime closure and no cyclic references.
-> +
-> +  For that, two wrapper scripts in both `$out/bin` and `$dev/bin` were used with the former
-> +  approach, but this required numerous workarounds for several behavioral edge-cases. E.g.
-> +  `$dev/bin/pg_config` required its argv0 being set to `$out/bin/pg_config`, but a file
-> +  needed to exist in `$out/bin/pg_config`. However, some extensions (e.g. timescaledb)
-> +  expected a `pg_config` to exist in the same dir as `$out/bin/pg_config`, so this script
-> +  had to hand over to `$dev/bin/pg_config` if the latter also existed on PATH.
+### Nixpkgs version
 
-With the "what if we did X" approach from the previous comment in mind, we should describe "what if we put pg_config into the dev output" here.
+- Unstable (25.11)
 
-But, I think this historical record is too detailed and complicated. We could instead link to relevant commits introducing this complexity? This would also avoid looking them up manually, but would allow to keep the actual docs a bit simpler.
+### Package name
 
-In any case, the main reason for not doing pg_config in `$dev` is surely complexity and that the solution is still brittle in the end.
+sunshine
+
+### Upstream version
+
+2025.628.4510
+
+### Nixpkgs version
+
+2025.122.141614
+
+### Changelog
+
+https://github.com/LizardByte/Sunshine/releases/tag/v2025.628.4510
+
+### Additional context
+
+Fixes two known vulnerabilities:
+https://github.com/LizardByte/Sunshine/security/advisories/GHSA-39hj-fxvw-758m
+https://github.com/LizardByte/Sunshine/security/advisories/GHSA-x97g-h2vp-g2c5
+
+### Notify maintainers
+
+@devusb 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/421523

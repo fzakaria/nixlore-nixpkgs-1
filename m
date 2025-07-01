@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei: 3.4.5 -> 3.4.6
-Date: Tue, 01 Jul 2025 10:18:30 +0000
-Message-ID: <421454.patch.a7ce4eedc12e@nixpkgs.nixlore.dev>
-In-Reply-To: <421454@nixpkgs.nixlore.dev>
-References: <421454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/prometheus-wireguard-exporter: add support for new flags
+Date: Tue, 01 Jul 2025 10:18:40 +0000
+Message-ID: <421455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421454/commits/a7ce4eedc12e8f89fa6a04aa4b579d539beee5c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421455
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nuclei/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #410403.
 
-diff --git a/pkgs/by-name/nu/nuclei/package.nix b/pkgs/by-name/nu/nuclei/package.nix
-index 68d87769cd3a..54c24ae8ee34 100644
---- a/pkgs/by-name/nu/nuclei/package.nix
-+++ b/pkgs/by-name/nu/nuclei/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "nuclei";
--  version = "3.4.5";
-+  version = "3.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei";
-     tag = "v${version}";
--    hash = "sha256-X2jgmSEpfeq6vet37wWL2SP3GRHIyQpU6eMNIEPISZQ=";
-+    hash = "sha256-Z5GRnecr1+Uz+zL/QsYQQp78261ceE9i/Hp/ebwFKH8=";
-   };
- 
--  vendorHash = "sha256-eRuTv4F669S7YqKC4cbwRp7veWUUsIGMMyyUzLqbZ5k=";
-+  vendorHash = "sha256-+DKiQAwZhxJZtPsGa6wuNu+jgtqrtgZtx3KSa0ROz/E=";
- 
-   proxyVendor = true; # hash mismatch between Linux and Darwin
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421455
+base-commit: d1502a99b2d4c7350dcc4fb702ad4a8bf65dd770

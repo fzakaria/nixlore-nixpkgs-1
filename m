@@ -1,22 +1,38 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: fix darwin build
+Subject: [PATCH 1/1] amazon-ecr-credential-helper: 0.10.0 -> 0.10.1
 Date: Tue, 01 Jul 2025 08:21:51 +0000
-Message-ID: <421260.rc2176794710@nixpkgs.nixlore.dev>
-In-Reply-To: <421260.rc2176712398@nixpkgs.nixlore.dev>
-References: <421260@nixpkgs.nixlore.dev> <421260.rc2176712398@nixpkgs.nixlore.dev>
+Message-ID: <421424.patch.69ecacff27ba@nixpkgs.nixlore.dev>
+In-Reply-To: <421424@nixpkgs.nixlore.dev>
+References: <421424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421260#discussion_r2176794710
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421424/commits/69ecacff27ba5ff762cc5ba75491803586f50db3
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -389,6 +389,10 @@ rec {
->          url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?att=1;bug=1009196;filename=lua_fixed_hash.patch;msg=45";
->          sha256 = "sha256-FTu1eRd3AUU7IRs2/7e7uwHuvZsrzTBPypbcEZkU7y4=";
->        })
-> +      # LuaJIT version number was already truncated by TexLive from
+---
+ pkgs/by-name/am/amazon-ecr-credential-helper/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Fair enough: could you just explain how you chose version 2.1.367 of LuaJIT?
+diff --git a/pkgs/by-name/am/amazon-ecr-credential-helper/package.nix b/pkgs/by-name/am/amazon-ecr-credential-helper/package.nix
+index f29c5b039e97..16906329437c 100644
+--- a/pkgs/by-name/am/amazon-ecr-credential-helper/package.nix
++++ b/pkgs/by-name/am/amazon-ecr-credential-helper/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule rec {
+   pname = "amazon-ecr-credential-helper";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "amazon-ecr-credential-helper";
+     tag = "v${version}";
+-    sha256 = "sha256-so8ZquyfW2YLQj2Og60o3oACy/bxDsjeNA7ky/DHd2I=";
++    sha256 = "sha256-ZlGXcU3oh/90lP6AjeaFvroZGHUIm0TPoKiKaYMGifA=";
+   };
+ 
+   vendorHash = null;

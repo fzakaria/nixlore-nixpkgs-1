@@ -1,27 +1,18 @@
-From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strain: init at 0.1.4
-Date: Tue, 01 Jul 2025 13:47:14 +0000
-Message-ID: <421472.rc2177653772@nixpkgs.nixlore.dev>
-In-Reply-To: <421472.rc2177636515@nixpkgs.nixlore.dev>
-References: <421472@nixpkgs.nixlore.dev> <421472.rc2177636515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.plantuml-nvim: init at 2025-06-16
+Date: Tue, 01 Jul 2025 13:47:59 +0000
+Message-ID: <421504.r2975532654@nixpkgs.nixlore.dev>
+In-Reply-To: <421504@nixpkgs.nixlore.dev>
+References: <421504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421472#discussion_r2177653772
-X-GitHub-Login: JacoMalan1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421504#pullrequestreview-2975532654
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/strain/package.nix b/pkgs/by-name/st/strain/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  buildInputs = [
-> +    gmp
-> +    mpfr
-> +    libmpc
-> +  ];
-> +
-> +  meta = {
-> +    description = "A lightweight CPU stress-testing utility written in Rust.";
-
-Should be fixed now
+LGTM, but can you change the commit history to:
+- `vimPlugins.LibDeflate-nvim: init at 2025-06-16`
+- `vimPlugins.plantuml-nvim: init at 2025-06-16` (adding the plugin and declaring the dependency in `overrides.nix`
+?

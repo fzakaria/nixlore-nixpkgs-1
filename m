@@ -1,22 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go-mockery: 2.53.3 -> 3.4.0
-Date: Tue, 01 Jul 2025 12:40:32 +0000
-Message-ID: <417877.rc2177506382@nixpkgs.nixlore.dev>
-In-Reply-To: <417877@nixpkgs.nixlore.dev>
-References: <417877@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 12:45:05 +0000
+Message-ID: <417877.rc2177515508@nixpkgs.nixlore.dev>
+In-Reply-To: <417877.rc2177504564@nixpkgs.nixlore.dev>
+References: <417877@nixpkgs.nixlore.dev> <417877.rc2177504564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417877#discussion_r2177506382
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417877#discussion_r2177515508
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -855,6 +855,7 @@ mapAliases {
->    godot-export-templates = lib.warnOnInstantiate "godot-export-templates has been renamed to godot-export-templates-bin" godot-export-templates-bin;
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -64,6 +64,8 @@
 >  
->    go-thumbnailer = thud; # Added 2023-09-21
-> +  go-mockery_3 = go-mockery; # Added 2025-06-18
+>  - The `services.siproxd` module has been removed as `siproxd` is unmaintained and broken with libosip 5.x.
+>  
+> +- `go-mockery` has been updated to v3. For migration instructions see the [upstream documentation](https://vektra.github.io/mockery/latest/v3/). If v2 is still required `go-mockery_v2` has been added but will be removed on or before 2029-12-31 in-line with it's [upstream support lifecycle](https://vektra.github.io/mockery/latest/v3/#v2-support-lifecycle).
 
-Aliases should not be added if they where not used before.
+Yeah I'm very surprised it's that long.
+I know there's always projects/companies that are slow to catch up but I doubt the breaking changes from v2 to v3 are that mega that you'd need 4 years to bite the bullet and migrate :sweat_smile:

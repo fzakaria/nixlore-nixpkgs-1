@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alterware-launcher: 0.11.2 -> 0.11.3
-Date: Tue, 01 Jul 2025 14:22:16 +0000
-Message-ID: <421367.c3024261719@nixpkgs.nixlore.dev>
-In-Reply-To: <421367@nixpkgs.nixlore.dev>
-References: <421367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2025.6.25 -> 2025.6.30
+Date: Tue, 01 Jul 2025 14:25:20 +0000
+Message-ID: <421494.r2975712962@nixpkgs.nixlore.dev>
+In-Reply-To: <421494@nixpkgs.nixlore.dev>
+References: <421494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421367#issuecomment-3024261719
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421494#pullrequestreview-2975712962
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: tetov <tetov@users.noreply.github.com>

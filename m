@@ -1,69 +1,88 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] bitwuzla: 0.7.0 -> 0.8.0
-Date: Tue, 01 Jul 2025 13:41:38 +0000
-Message-ID: <421506.patch.fde3dce1c8d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] aiger: 1.9.9 -> 1.9.20
+Date: Tue, 01 Jul 2025 13:41:39 +0000
+Message-ID: <421506.patch.2bbdb6d3fee7@nixpkgs.nixlore.dev>
 In-Reply-To: <421506@nixpkgs.nixlore.dev>
 References: <421506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421506/commits/fde3dce1c8d1e369ee231de1e154b27daf37c290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421506/commits/2bbdb6d3fee7a1f5ed5de063ac298d1316299bfa
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/bitwuzla/package.nix | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+ pkgs/by-name/ai/aiger/package.nix | 43 ++++++++++---------------------
+ 1 file changed, 13 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bitwuzla/package.nix b/pkgs/by-name/bi/bitwuzla/package.nix
-index 9900a69a7777..f139e14a61ca 100644
---- a/pkgs/by-name/bi/bitwuzla/package.nix
-+++ b/pkgs/by-name/bi/bitwuzla/package.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/by-name/ai/aiger/package.nix b/pkgs/by-name/ai/aiger/package.nix
+index 328699070856..b43730ee7baa 100644
+--- a/pkgs/by-name/ai/aiger/package.nix
++++ b/pkgs/by-name/ai/aiger/package.nix
+@@ -1,24 +1,21 @@
  {
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
    lib,
-   python3,
-   meson,
-@@ -20,15 +21,36 @@
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   picosat,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bitwuzla";
--  version = "0.7.0";
-+  version = "0.8.0";
+ stdenv.mkDerivation rec {
+   pname = "aiger";
+-  version = "1.9.9";
++  version = "1.9.20";
  
-   src = fetchFromGitHub {
-     owner = "bitwuzla";
-     repo = "bitwuzla";
-     rev = finalAttrs.version;
--    hash = "sha256-S8CtK8WEehUdOoqOmu5KnoqHFpCGrYWjZKv1st4M7bo=";
-+    hash = "sha256-Th2YkynOzxcZB4xqyH8D3QqcuQzkWYAd+hYfZ5OmrJ0=";
+-  src = fetchurl {
+-    url = "https://fmv.jku.at/aiger/${pname}-${version}.tar.gz";
+-    sha256 = "1ish0dw0nf9gyghxsdhpy1jjiy5wp54c993swp85xp7m6vdx6l0y";
++  src = fetchFromGitHub {
++    owner = "arminbiere";
++    repo = "aiger";
++    tag = "rel-${version}";
++    hash = "sha256-ggkxITuD8phq3VF6tGc/JWQGBhTfPxBdnRobKswYVa4=";
    };
  
-+  patches = [
-+    # fix tests https://github.com/bitwuzla/bitwuzla/issues/176
-+    # remove on next release
-+    (fetchpatch {
-+      url = "https://github.com/bitwuzla/bitwuzla/commit/d090786042aaceef6d39cf55c22daf5fb74457f5.patch";
-+      hash = "sha256-c3u2oL1Fhg7dvVlA7pfPMTW5wgWigbxuegz5wHFZquY=";
-+    })
-+    # fix tests https://github.com/bitwuzla/bitwuzla/issues/176
-+    # remove on next release
-+    (fetchpatch {
-+      url = "https://github.com/bitwuzla/bitwuzla/commit/bdc83e1f06ce2851c86cce16a604c3c47b254d2d.patch";
-+      hash = "sha256-i9u/11h+Ye3NHI+rkDLISbG1DYGCBqORL1nEEJryYzA=";
-+    })
-+    # fix tests https://github.com/bitwuzla/bitwuzla/issues/176
-+    # remove on next release
-+    (fetchpatch {
-+      url = "https://github.com/bitwuzla/bitwuzla/commit/a623930e3c12c3932301bd68c54590a15e6bfa69.patch";
-+      hash = "sha256-uua+wSvK621cmNLaKrRgjb0aNL/b4254lQMtAiGU9KM=";
-+    })
-+  ];
-+
-   strictDeps = true;
+-  patches = [
+-    # Fix implicit declaration of `isatty`, which is an error with newer versions of clang.
+-    ./fix-missing-header.patch
+-  ];
+-
+   enableParallelBuilding = true;
  
-   nativeBuildInputs = [
+   configurePhase = ''
+@@ -30,27 +27,13 @@ stdenv.mkDerivation rec {
+     ./configure.sh
+   '';
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin $dev/include $lib/lib
+-
+-    # Do the installation manually, as the Makefile has odd
+-    # cyrillic characters, and this is easier than adding
+-    # a whole .patch file.
+-    BINS=( \
+-      aigand aigdd aigflip aigfuzz aiginfo aigjoin   \
+-      aigmiter aigmove aignm aigor aigreset aigsim   \
+-      aigsplit aigstrip aigtoaig aigtoblif aigtocnf  \
+-      aigtodot aigtosmv aigunconstraint aigunroll    \
+-      andtoaig bliftoaig smvtoaig soltostim wrapstim \
+-      aigbmc aigdep
+-    )
+-
+-    for x in ''${BINS[*]}; do
+-      install -m 755 -s $x $out/bin/$x
+-    done
++  installFlags = [ "PREFIX=${placeholder "out"}" ];
++  postInstall = ''
++    # test that installing picosat in configurePhase suceeded
++    test -f $out/bin/aigbmc
+ 
+-    cp -v aiger.o $lib/lib
+-    cp -v aiger.h $dev/include
++    install -m 440 -Dt $lib/lib aiger.o
++    install -m 440 -Dt $dev/include aiger.h
+   '';
+ 
+   outputs = [

@@ -1,8 +1,8 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/boot.initrd.systemd: /sysroot/run bind mount destroys systemd credentials
-Date: Tue, 01 Jul 2025 18:37:34 +0000
-Message-ID: <421388.reopened.1751395054@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 18:37:46 +0000
+Message-ID: <421388.closed.1751395066@nixpkgs.nixlore.dev>
 In-Reply-To: <421388@nixpkgs.nixlore.dev>
 References: <421388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.

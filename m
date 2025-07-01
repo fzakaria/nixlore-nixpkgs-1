@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] exfetch: init at 1.3.5
-Date: Tue, 01 Jul 2025 03:35:54 +0000
-Message-ID: <420636.c3021627455@nixpkgs.nixlore.dev>
-In-Reply-To: <420636@nixpkgs.nixlore.dev>
-References: <420636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse: fix build
+Date: Tue, 01 Jul 2025 03:56:58 +0000
+Message-ID: <421040.merged.1751342218@nixpkgs.nixlore.dev>
+In-Reply-To: <421040@nixpkgs.nixlore.dev>
+References: <421040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420636#issuecomment-3021627455
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421040
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, Izder. No, it doesn't fail, just hangs for God knows how long without even starting. But thx for the hint
+Merged into staging as eb7691d57a165c63ced0004aea443c3e6b55d5e5.

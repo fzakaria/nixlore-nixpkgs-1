@@ -1,49 +1,17 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] patchShebangs: fix crash on read-only files
-Date: Tue, 01 Jul 2025 05:27:43 +0000
-Message-ID: <421389.patch.2029515f40f7@nixpkgs.nixlore.dev>
-In-Reply-To: <421389@nixpkgs.nixlore.dev>
-References: <421389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 1.92.38 -> 1.92.39
+Date: Tue, 01 Jul 2025 05:33:49 +0000
+Message-ID: <421366.r2973558317@nixpkgs.nixlore.dev>
+In-Reply-To: <421366@nixpkgs.nixlore.dev>
+References: <421366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421389/commits/2029515f40f7289793da95972bd4b81ff25053d2
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421366#pullrequestreview-2973558317
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a regression introduced by c1cc6ff0c0680ae6d8228953ebba93c131e04775 where patchShebangs would crash if a file is read-only
----
- pkgs/build-support/setup-hooks/patch-shebangs.sh | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Approved.
 
-diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-index 316803dd4dd0..7fb6dc86c87a 100644
---- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
-+++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-@@ -72,12 +72,25 @@ patchShebangs() {
-     _sponge() {
-         local content
-         local target
-+        local restoreReadOnly
-         content=""
-         target="$1"
-+
-+        # Make file writable if it is read-only
-+        if [[ ! -w "$target" ]]; then
-+            chmod +w "$target"
-+            restoreReadOnly=true
-+        fi
-+
-         while IFS= read -r line || [[ -n "$line" ]]; do
-             content+="$line"$'\n'
-         done
-         printf '%s' "$content" > "$target"
-+
-+        # Restore read-only if it was read-only before
-+        if [[ -n "${restoreReadOnly:-}" ]]; then
-+            chmod -w "$target"
-+        fi
-     }
- 
-     local f
+Reviewed-by: shyim <shyim@users.noreply.github.com>

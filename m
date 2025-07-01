@@ -1,42 +1,92 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nexusmods-app: refactor desktop entry template
-Date: Tue, 01 Jul 2025 19:43:42 +0000
-Message-ID: <421599.patch.0b4733d8e3ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] oku: init at 0.1.1
+Date: Tue, 01 Jul 2025 19:43:43 +0000
+Message-ID: <421599.patch.4c7425d14450@nixpkgs.nixlore.dev>
 In-Reply-To: <421599@nixpkgs.nixlore.dev>
 References: <421599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/0b4733d8e3ad49e1397c67a4cad327560937a2b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/4c7425d144505a3f93f52a58a8f66131bf9bae63
 X-GitHub-Login: EduardoPazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `toShellVars` to make it easier to write the `${template}` strings
-needed for the desktop entry substitution.
----
- pkgs/by-name/ne/nexusmods-app/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+NLNet Project: https://nlnet.nl/project/Oku/
 
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index b007391f716d..db80cd831a8e 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -73,11 +73,16 @@ buildDotnetModule (finalAttrs: {
-   ];
- 
-   postInstall = ''
-+    ${lib.strings.toShellVars {
-+      inherit (finalAttrs.meta) mainProgram;
-+      INSTALL_EXEC = "\${INSTALL_EXEC}";
-+    }}
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>k
+---
+ pkgs/by-name/ok/oku/package.nix | 64 +++++++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ok/oku/package.nix
+
+diff --git a/pkgs/by-name/ok/oku/package.nix b/pkgs/by-name/ok/oku/package.nix
+new file mode 100644
+index 000000000000..cfef18cd733c
+--- /dev/null
++++ b/pkgs/by-name/ok/oku/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  wrapGAppsHook4,
++  pkg-config,
++  fuse,
++  glib,
++  gtk4,
++  hicolor-icon-theme,
++  libadwaita,
++  pango,
++  webkitgtk_6_0,
++  nix-update-script,
++}:
 +
-     # Desktop entry
-     # As per #308324, use mainProgram from PATH, instead of $out/bin/NexusMods.App
-     install -D -m 444 -t $out/share/applications src/NexusMods.App/com.nexusmods.app.desktop
-     substituteInPlace $out/share/applications/com.nexusmods.app.desktop \
--      --replace-fail '${"$"}{INSTALL_EXEC}' "${finalAttrs.meta.mainProgram}"
-+      --replace-fail "$INSTALL_EXEC" "$mainProgram"
- 
-     # AppStream metadata
-     install -D -m 444 -t $out/share/metainfo src/NexusMods.App/com.nexusmods.app.metainfo.xml
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "oku";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "okubrowser";
++    repo = "oku";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-utbey8DFXUWU6u2H2unNjCHE3/bwhPdrxAOApC+unGA=";
++  };
++
++  cargoHash = "sha256-rwf9jdr+RDpUcTEG7Xhpph0zuyz6tdFx6hWEZRuxkTY=";
++
++  nativeBuildInputs = [
++    wrapGAppsHook4
++    pkg-config
++  ];
++
++  buildInputs = [
++    fuse
++    glib
++    gtk4
++    hicolor-icon-theme
++    libadwaita
++    pango
++    webkitgtk_6_0
++  ];
++
++  # the program expects icons to be installed but the
++  # program does not install them itself
++  postInstall = ''
++    mkdir -p $out/share/icons
++    cp -r ${finalAttrs.src}/data/hicolor $out/share/icons
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Browser for the Oku Network and Peer-to-peer sites";
++    homepage = "https://github.com/okubrowser/oku";
++    changelog = "https://github.com/OkuBrowser/oku/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    teams = with lib.teams; [ ngi ];
++    mainProgram = "oku";
++    platforms = lib.platforms.linux;
++  };
++})

@@ -1,34 +1,20 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.find-libpython: 0.4.0 -> 0.4.1
-Date: Tue, 01 Jul 2025 16:01:00 +0000
-Message-ID: <421540.c3024631306@nixpkgs.nixlore.dev>
-In-Reply-To: <421540@nixpkgs.nixlore.dev>
-References: <421540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] xen: patch with XSA-470
+Date: Tue, 01 Jul 2025 16:01:38 +0000
+Message-ID: <421545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421540#issuecomment-3024631306
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #421514.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421540`
-Commit: `21e2356bf48deb7004ab3ce1c79ae66d5d5d4b93`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.cocotb
-- python312Packages.cocotb.dist
-- python312Packages.find-libpython
-- python312Packages.find-libpython.dist
-- python313Packages.cocotb
-- python313Packages.cocotb.dist
-- python313Packages.find-libpython
-- python313Packages.find-libpython.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/421545
+base-commit: 7697424bda46e62ade691e903a67e7115b0a87cf

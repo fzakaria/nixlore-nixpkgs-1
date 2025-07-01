@@ -1,27 +1,17 @@
-From: "2zqa" <2zqa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] simplenote: init at version 2.22.2
-Date: Fri, 20 Jun 2025 22:14:03 +0000
-Message-ID: <373955.rc2159718265@nixpkgs.nixlore.dev>
-In-Reply-To: <373955.rc2034496889@nixpkgs.nixlore.dev>
-References: <373955@nixpkgs.nixlore.dev> <373955.rc2034496889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] am32-config-tool: init at 0-unstable-2024-12-29
+Date: Tue, 01 Jul 2025 14:29:42 +0000
+Message-ID: <373815.c3024295961@nixpkgs.nixlore.dev>
+In-Reply-To: <373815@nixpkgs.nixlore.dev>
+References: <373815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373955#discussion_r2159718265
-X-GitHub-Login: 2zqa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373815#issuecomment-3024295961
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/simplenote/package.nix b/pkgs/by-name/si/simplenote/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +      icon = "simplenote";
-> +      description = "The simplest way to keep notes";
-> +    }
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Edited, thanks
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5631

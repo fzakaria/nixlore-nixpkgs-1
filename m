@@ -1,27 +1,15 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paisa: init at 0.7.3
-Date: Tue, 01 Jul 2025 16:27:44 +0000
-Message-ID: <421235.rc2178043013@nixpkgs.nixlore.dev>
-In-Reply-To: <421235.rc2178009590@nixpkgs.nixlore.dev>
-References: <421235@nixpkgs.nixlore.dev> <421235.rc2178009590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.voip-utils: 0.3.2 -> 0.3.3
+Date: Tue, 01 Jul 2025 16:37:46 +0000
+Message-ID: <421542.merged.1751387866@nixpkgs.nixlore.dev>
+In-Reply-To: <421542@nixpkgs.nixlore.dev>
+References: <421542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421235#discussion_r2178043013
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421542
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paisa/package.nix b/pkgs/by-name/pa/paisa/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +    ];
-> +
-> +    nativeBuildInputs = [
-> +      # building node-canvas with node-gyp will fail if using a newer python
-> +      # version:
-> +      # File "/build/source/node_modules/node-gyp/gyp/gyp_main.py", line 42, in
-> +      # <module> npm error ModuleNotFoundError: No module named 'distutils'
-> +      python311
-
-it does, thanks, did not think of that
+Merged into master as 4a4cd19c28b850f3ab27f1f799ad4d2c1acb6416.

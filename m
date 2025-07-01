@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 1.92.38 -> 1.92.39
-Date: Tue, 01 Jul 2025 05:34:19 +0000
-Message-ID: <421366.merged.1751348059@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 05:34:20 +0000
+Message-ID: <421366.c3021847434@nixpkgs.nixlore.dev>
 In-Reply-To: <421366@nixpkgs.nixlore.dev>
 References: <421366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421366#issuecomment-3021847434
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 720101cb524320a2690a8b7ba0c034b281a271df.
+Merge completed (#306934)

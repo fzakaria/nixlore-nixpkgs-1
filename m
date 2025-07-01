@@ -1,40 +1,42 @@
-From: "Jack Leightcap" <jack@leightcap.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.find-libpython: 0.4.0 -> 0.4.1
-Date: Tue, 01 Jul 2025 15:51:46 +0000
-Message-ID: <421540.patch.21e2356bf48d@nixpkgs.nixlore.dev>
-In-Reply-To: <421540@nixpkgs.nixlore.dev>
-References: <421540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.holoviews: fix test breakage
+Date: Tue, 01 Jul 2025 15:51:48 +0000
+Message-ID: <421328.c3024601963@nixpkgs.nixlore.dev>
+In-Reply-To: <421328@nixpkgs.nixlore.dev>
+References: <421328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421540/commits/21e2356bf48deb7004ab3ce1c79ae66d5d5d4b93
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421328#issuecomment-3024601963
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/find-libpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/find-libpython/default.nix b/pkgs/development/python-modules/find-libpython/default.nix
-index 6a8ea5cd85a1..645029023d1f 100644
---- a/pkgs/development/python-modules/find-libpython/default.nix
-+++ b/pkgs/development/python-modules/find-libpython/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "find-libpython";
--  version = "0.4.0";
-+  version = "0.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "ktbarrett";
-     repo = "find_libpython";
-     tag = "v${version}";
--    hash = "sha256-rYVGE9P5Xtm32kMoiqaZVMgnDbX3JBnI1uV80aNNOfw=";
-+    hash = "sha256-6VRUkRACtZt8n2VT5MwxZ51/ep+Lt/jmEGyfI1zseJw=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421328`
+Commit: `6f94f95fcadf38d871c315771ee0d66f222138f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.holoviews
+- python312Packages.holoviews.dist
+- python312Packages.hvplot
+- python312Packages.hvplot.dist
+- python312Packages.intake
+- python312Packages.intake.dist
+- python312Packages.nbsmoke
+- python312Packages.nbsmoke.dist
+- python313Packages.holoviews
+- python313Packages.holoviews.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python313Packages.nbsmoke
+- python313Packages.nbsmoke.dist

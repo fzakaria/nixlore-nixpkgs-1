@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] yt-dlp: 2025.6.25 -> 2025.6.30
-Date: Tue, 01 Jul 2025 14:42:07 +0000
-Message-ID: <421520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2025.6.25 -> 2025.6.30
+Date: Tue, 01 Jul 2025 14:42:08 +0000
+Message-ID: <421494.c3024342358@nixpkgs.nixlore.dev>
+In-Reply-To: <421494@nixpkgs.nixlore.dev>
+References: <421494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421494#issuecomment-3024342358
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #421494.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421520
-base-commit: 7697424bda46e62ade691e903a67e7115b0a87cf
+Successfully created backport PR for `release-25.05`:
+- #421520

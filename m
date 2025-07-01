@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wivrn: 25.6 -> 25.6.1
-Date: Tue, 01 Jul 2025 13:39:26 +0000
-Message-ID: <421505.patch.410543230485@nixpkgs.nixlore.dev>
-In-Reply-To: <421505@nixpkgs.nixlore.dev>
-References: <421505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strain: init at 0.1.4
+Date: Tue, 01 Jul 2025 13:39:38 +0000
+Message-ID: <421472.rc2177636515@nixpkgs.nixlore.dev>
+In-Reply-To: <421472.patch.92b04c99bb1d@nixpkgs.nixlore.dev>
+References: <421472@nixpkgs.nixlore.dev> <421472.patch.92b04c99bb1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421505/commits/41054323048560df98d66f2f971ef555942e701e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421472#discussion_r2177636515
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wivrn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/strain/package.nix b/pkgs/by-name/st/strain/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  buildInputs = [
+> +    gmp
+> +    mpfr
+> +    libmpc
+> +  ];
+> +
+> +  meta = {
+> +    description = "A lightweight CPU stress-testing utility written in Rust.";
 
-diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-index ecdf59183636..d7b66282e8e2 100644
---- a/pkgs/by-name/wi/wivrn/package.nix
-+++ b/pkgs/by-name/wi/wivrn/package.nix
-@@ -51,13 +51,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wivrn";
--  version = "25.6";
-+  version = "25.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "wivrn";
-     repo = "wivrn";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-opl1zPQrdOMgDY0rYZccNNRpgba6FQZMHxvgKNS7svM=";
-+    hash = "sha256-DqgayLXI+RPIb8tLzJoHi+Z12px4pdzU50C0UBSa2u4=";
-   };
- 
-   monado = applyPatches {
+nit: I think [articles should not start the description field or end with a period](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes)
+
+```suggestion
+    description = "Lightweight CPU stress-testing utility written in Rust";
+```

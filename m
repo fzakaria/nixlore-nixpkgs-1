@@ -1,48 +1,57 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mcsmanager: init at 10.7.1; mcsmanager-zip-tools: init at 1.0; mcsmanager-pty: init at 1.5.1
-Date: Tue, 01 Jul 2025 19:33:11 +0000
-Message-ID: <421595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mcsmanager-pty: init at 1.5.1
+Date: Tue, 01 Jul 2025 19:33:12 +0000
+Message-ID: <421595.patch.e2a12ab98c93@nixpkgs.nixlore.dev>
+In-Reply-To: <421595@nixpkgs.nixlore.dev>
+References: <421595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421595/commits/e2a12ab98c93b2dd97106d530fc52bc0def0f445
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MCSManager/MCSManager
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/mc/mcsmanager-pty/package.nix | 32 ++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcsmanager-pty/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421595
-base-commit: 22ae0b20d009c3228d863d0c495302e64eabf8e1
+diff --git a/pkgs/by-name/mc/mcsmanager-pty/package.nix b/pkgs/by-name/mc/mcsmanager-pty/package.nix
+new file mode 100644
+index 000000000000..78ebf61eed50
+--- /dev/null
++++ b/pkgs/by-name/mc/mcsmanager-pty/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "mcsmanager-pty";
++  version = "1.5.1";
++
++  src = fetchFromGitHub {
++    owner = "MCSManager";
++    repo = "PTY";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mmHnJ+sdLqFmXv5jIeokkYZFbOSPoZEqlYeBRSVVDN4=";
++  };
++
++  vendorHash = "sha256-WfTp8Nsz9N5PYWDJF3EI6pqC+T3vnAW/kdevY7Bw4Rg=";
++
++  ldflags = [ "-s" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cross-platform pseudo-teletype application";
++    homepage = "https://github.com/MCSManager/PTY";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ moraxyc ];
++    mainProgram = "pty";
++  };
++})

@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/36] azure-cli-extensions.azurestackhci: remove
-Date: Tue, 01 Jul 2025 06:58:18 +0000
-Message-ID: <421401.patch.12d718987ded@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/36] azure-cli-extensions.spring-cloud: remove
+Date: Tue, 01 Jul 2025 06:58:19 +0000
+Message-ID: <421401.patch.1d9a9f621119@nixpkgs.nixlore.dev>
 In-Reply-To: <421401@nixpkgs.nixlore.dev>
 References: <421401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421401/commits/12d718987dedca036da1fc944df755da302fface
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421401/commits/1d9a9f621119831c6dcf0a66229242e181098be0
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,32 +18,31 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index ad81ecd667a1..8b9c699cf8cc 100644
+index 8b9c699cf8cc..d3a7facc8983 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -153,13 +153,6 @@
-     "hash": "sha256-b+5Hi9kZkioFMlc/3qO1Qikl03S6ZknqAV1NM5QegZo=",
-     "description": "Microsoft Azure Command-Line Tools Azurelargeinstance Extension"
+@@ -972,13 +972,6 @@
+     "hash": "sha256-qxkULJouBhkLbawnLYzynhecnig/ll+OOk0pJ1uEfOU=",
+     "description": "Microsoft Azure Command-Line Tools SiteRecovery Extension"
    },
--  "azurestackhci": {
--    "pname": "azurestackhci",
--    "version": "0.2.9",
--    "url": "https://hybridaksstorage.z13.web.core.windows.net/SelfServiceVM/CLI/azurestackhci-0.2.9-py3-none-any.whl",
--    "hash": "sha256-JVey/j+i+VGieUupZ1VbpUwuk+t1U4FS8hqy+1aP7xY=",
--    "description": "Microsoft Azure Command-Line Tools AzureStackHCI Extension"
+-  "spring-cloud": {
+-    "pname": "spring-cloud",
+-    "version": "3.1.9",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/spring_cloud-3.1.9-py3-none-any.whl",
+-    "hash": "sha256-ySMrn4B/ff7cLESAZJUFrR5AajwTbAYeC0hd3ypJivU=",
+-    "description": "Microsoft Azure Command-Line Tools spring-cloud Extension"
 -  },
-   "baremetal-infrastructure": {
-     "pname": "baremetal-infrastructure",
-     "version": "3.0.0b2",
+   "stack-hci": {
+     "pname": "stack-hci",
+     "version": "1.1.0",
 diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 72a45c909cfd..3c9e21c208fb 100644
+index 3c9e21c208fb..c0ecf157bef9 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -151,6 +151,7 @@
- // lib.optionalAttrs config.allowAliases {
-   # Removed extensions
-   adp = throw "The 'adp' extension for azure-cli was deprecated upstream"; # Added 2024-11-02, https://github.com/Azure/azure-cli-extensions/pull/8038
-+  azurestackhci = throw "The 'azurestackhci' extension for azure-cli was deprecated upstream"; # Added 2025-07-01, https://github.com/Azure/azure-cli-extensions/pull/8898
-   blockchain = throw "The 'blockchain' extension for azure-cli was deprecated upstream"; # Added 2024-04-26, https://github.com/Azure/azure-cli-extensions/pull/7370
-   compute-diagnostic-rp = throw "The 'compute-diagnostic-rp' extension for azure-cli was deprecated upstream"; # Added 2024-11-12, https://github.com/Azure/azure-cli-extensions/pull/8240
-   connection-monitor-preview = throw "The 'connection-monitor-preview' extension for azure-cli was deprecated upstream"; # Added 2024-11-02, https://github.com/Azure/azure-cli-extensions/pull/8194
+@@ -159,5 +159,6 @@
+   logz = throw "The 'logz' extension for azure-cli was deprecated upstream"; # Added 2024-11-02, https://github.com/Azure/azure-cli-extensions/pull/8459
+   pinecone = throw "The 'pinecone' extension for azure-cli was removed upstream"; # Added 2025-06-03, https://github.com/Azure/azure-cli-extensions/pull/8763
+   spring = throw "The 'spring' extension for azure-cli was deprecated upstream"; # Added 2025-05-07, https://github.com/Azure/azure-cli-extensions/pull/8652
++  spring-cloud = throw "The 'spring-cloud' extension for azure-cli was deprecated upstream"; # Added 2025-07-01 https://github.com/Azure/azure-cli-extensions/pull/8897
+   weights-and-biases = throw "The 'weights-and-biases' was removed upstream"; # Added 2025-06-03, https://github.com/Azure/azure-cli-extensions/pull/8764
+ }

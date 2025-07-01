@@ -1,15 +1,15 @@
 From: "EduardoPazz" <EduardoPazz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] qlementine-icons: 1.9.0 -> 1.10.0 (#421286)
-Date: Tue, 01 Jul 2025 19:44:02 +0000
-Message-ID: <421599.patch.ef86eccb671b@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] vault-bin: 1.19.5 -> 1.20.0 (#421306)
+Date: Tue, 01 Jul 2025 19:44:03 +0000
+Message-ID: <421599.patch.cc925d902cc5@nixpkgs.nixlore.dev>
 In-Reply-To: <421599@nixpkgs.nixlore.dev>
 References: <421599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/ef86eccb671b1ecfb94d9947f9cad7a63e6f22c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421599/commits/cc925d902cc561f0c516d723d5f9ffa6d7e9c0d0
 X-GitHub-Login: EduardoPazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ef86eccb671b1ecfb94d9947f9cad7a63e6f22c7 is a merge and has no patch of its own.]
+[nixlore: commit cc925d902cc561f0c516d723d5f9ffa6d7e9c0d0 is a merge and has no patch of its own.]

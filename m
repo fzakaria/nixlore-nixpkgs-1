@@ -1,15 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton10-4 -> GE-Proton10-7
-Date: Tue, 01 Jul 2025 19:06:26 +0000
-Message-ID: <421391.merged.1751396786@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 19:07:07 +0000
+Message-ID: <421391.c3025208241@nixpkgs.nixlore.dev>
 In-Reply-To: <421391@nixpkgs.nixlore.dev>
 References: <421391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421391
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421391#issuecomment-3025208241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2a5fda526e58741249374e09a1363b98d7fe9e4.
+Successfully created backport PR for `release-25.05`:
+- #421584

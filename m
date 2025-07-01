@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] ungoogled-chromium: 138.0.7204.49-1 -> 138.0.7204.96-1
-Date: Tue, 01 Jul 2025 20:23:26 +0000
-Message-ID: <421551.merged.1751401406@nixpkgs.nixlore.dev>
-In-Reply-To: <421551@nixpkgs.nixlore.dev>
-References: <421551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_r2modman_3.2.0_=E2=86=92_3.2.1?=
+Date: Tue, 01 Jul 2025 20:27:53 +0000
+Message-ID: <421431.c3025400082@nixpkgs.nixlore.dev>
+In-Reply-To: <421431@nixpkgs.nixlore.dev>
+References: <421431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421551
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421431#issuecomment-3025400082
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as f52f1e05ce54232baa2b3b2012f2f66de6380db2.
+Hmm, this is supposed to get auto-updated.  Not sure why that hasn't happened for this release.

@@ -1,50 +1,80 @@
-From: "MXfive" <MXfive@users.noreply.github.com>
+From: "Martyn Cross" <martyn@cross.gg>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wezterm: 0-unstable-2025-06-24 -> 0-unstable-2025-07-10, fix update script
-Date: Tue, 01 Jul 2025 10:37:02 +0000
-Message-ID: <421460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wezterm: fix auto update
+Date: Tue, 01 Jul 2025 10:37:03 +0000
+Message-ID: <421460.patch.f5f310b31ae7@nixpkgs.nixlore.dev>
+In-Reply-To: <421460@nixpkgs.nixlore.dev>
+References: <421460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421460/commits/f5f310b31ae7605de71990071aba7f245a1e8bde
 X-GitHub-Login: MXfive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/we/wezterm/package.nix |  6 +-----
+ pkgs/by-name/we/wezterm/update.sh   | 30 +++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+), 5 deletions(-)
+ create mode 100755 pkgs/by-name/we/wezterm/update.sh
 
-Auto updates don't run because `cargoHash` can change, but isn't auto updated.  Added a custom update script that handles this.
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421460
-base-commit: 6a56b14976d469a9f943400698244a4c1a4c1608
+diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
+index a8b8f756a1a4..e6e8d2697873 100644
+--- a/pkgs/by-name/we/wezterm/package.nix
++++ b/pkgs/by-name/we/wezterm/package.nix
+@@ -16,7 +16,6 @@
+   python3,
+   runCommand,
+   rustPlatform,
+-  unstableGitUpdater,
+   vulkan-loader,
+   wayland,
+   wezterm,
+@@ -152,10 +151,7 @@ rustPlatform.buildRustPackage rec {
+       #terminal-emulators = nixosTests.terminal-emulators.wezterm;
+     };
+ 
+-    # upstream tags are composed with timestamp+commit, e.g.:
+-    # 20240203-110809-5046fc22
+-    # doesn't make much sense if we are following unstable
+-    updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++    updateScript = ./update.sh;
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/by-name/we/wezterm/update.sh b/pkgs/by-name/we/wezterm/update.sh
+new file mode 100755
+index 000000000000..d04296c9bab3
+--- /dev/null
++++ b/pkgs/by-name/we/wezterm/update.sh
+@@ -0,0 +1,30 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq git nix-prefetch-git common-updater-scripts gnused nix-update
++
++set -euo pipefail
++
++OWNER="wez"
++REPO="wezterm"
++
++NIXPKGS_ROOT=$(git rev-parse --show-toplevel)
++PACKAGE_NIX_ATTR_PATH="wezterm"
++
++# For wezterm, the version is 0-unstable-YYYY-MM-DD, so we need to get the commit date
++# from the latest commit, not the release tag.
++# We also need the latest commit SHA for the rev.
++
++LATEST_COMMIT_INFO=$(curl ${GITHUB_TOKEN:+--user ":$GITHUB_TOKEN"} --location --silent "https://api.github.com/repos/$OWNER/$REPO/commits/HEAD")
++LATEST_REV=$(echo "$LATEST_COMMIT_INFO" | jq --raw-output '.sha')
++COMMIT_DATE=$(echo "$LATEST_COMMIT_INFO" | jq --raw-output '.commit.author.date' | cut -d 'T' -f 1)
++
++NEW_VERSION="0-unstable-$COMMIT_DATE"
++
++FETCH_JSON=$(nix-prefetch-git --url "https://github.com/$OWNER/$REPO" --rev "$LATEST_REV" --fetch-submodules)
++FETCH_HASH=$(echo "$FETCH_JSON" | jq --raw-output .hash)
++
++(cd "$NIXPKGS_ROOT" && nix-update wezterm)
++(cd "$NIXPKGS_ROOT" && update-source-version "$PACKAGE_NIX_ATTR_PATH" "$NEW_VERSION" "$FETCH_HASH" --rev="$LATEST_REV")
++
++sed -i -e "s#version = \".*\"#version = \"$NEW_VERSION\"#" "$NIXPKGS_ROOT/pkgs/by-name/we/wezterm/package.nix"
++
++echo "Wezterm update script finished."

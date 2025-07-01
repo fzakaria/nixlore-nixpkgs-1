@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 137.0.3296.93 -> 138.0.3351.55
-Date: Tue, 01 Jul 2025 21:11:39 +0000
-Message-ID: <421574.merged.1751404299@nixpkgs.nixlore.dev>
-In-Reply-To: <421574@nixpkgs.nixlore.dev>
-References: <421574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox-guest-modules-mainline: init
+Date: Tue, 01 Jul 2025 21:12:21 +0000
+Message-ID: <421602.c3025545145@nixpkgs.nixlore.dev>
+In-Reply-To: <421602@nixpkgs.nixlore.dev>
+References: <421602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421574
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421602#issuecomment-3025545145
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 23a129de9e4a7027a79216b19e0c99f6e8ec145b.
+I'm afraid I don't understand the end goal here. Like, how does this solve the problem of conflicting by adding a dedicated package?

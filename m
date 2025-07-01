@@ -1,27 +1,28 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aclpubcheck: init at 0.1-unstable-2026-09-11
-Date: Tue, 01 Jul 2025 21:53:59 +0000
-Message-ID: <421305.rc2178602853@nixpkgs.nixlore.dev>
-In-Reply-To: <421305.rc2175684786@nixpkgs.nixlore.dev>
-References: <421305@nixpkgs.nixlore.dev> <421305.rc2175684786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.schedula: init at 1.5.62
+Date: Tue, 01 Jul 2025 22:10:22 +0000
+Message-ID: <421536.rc2178619257@nixpkgs.nixlore.dev>
+In-Reply-To: <421536.patch.da8064088300@nixpkgs.nixlore.dev>
+References: <421536@nixpkgs.nixlore.dev> <421536.patch.da8064088300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421305#discussion_r2178602853
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421536#discussion_r2178619257
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tsv/default.nix b/pkgs/development/python-modules/tsv/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/schedula/default.nix b/pkgs/development/python-modules/schedula/default.nix
+> @@ -0,0 +1,94 @@
 > [...]
-> +  pythonImportsCheck = [ "tsv" ];
+> +  sphinx-click,
 > +
-> +  meta = with lib; {
-> +    description = "Tab-Separated Value IO Library";
-> +    homepage = "https://github.com/adamnovak/tsv";
-> +    license = with licenses; [ mit ];
-> +    maintainers = with maintainers; [ Luflosi ];
-> +  };
+> +  # nativeCheckInputs
+> +  pytestCheckHook,
+> +  ddt,
+> +  cryptography,
+> +  schedula,
+> +
 
-Good suggestion.
+```suggestion
+```

@@ -1,15 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] emmet-language-server: don't depend on environment's node
-Date: Tue, 01 Jul 2025 18:37:46 +0000
-Message-ID: <421571.merged.1751395066@nixpkgs.nixlore.dev>
-In-Reply-To: <421571@nixpkgs.nixlore.dev>
-References: <421571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] sudo-rs: 0.2.6 -> 0.2.7
+Date: Tue, 01 Jul 2025 18:37:47 +0000
+Message-ID: <421576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421571
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421576
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 967ffd2dee74c0b8064c7d8c62786239ff993fd2.
+Bot-based backport to `release-25.05`, triggered by a label in #421485.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421576
+base-commit: 967ffd2dee74c0b8064c7d8c62786239ff993fd2

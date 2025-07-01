@@ -1,27 +1,60 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yt-dlp: use fetchFromGitHub, use `nix-update-script`, generate manpages with pandoc
-Date: Tue, 01 Jul 2025 12:36:55 +0000
-Message-ID: <421372.rc2177499277@nixpkgs.nixlore.dev>
-In-Reply-To: <421372.rc2176447946@nixpkgs.nixlore.dev>
-References: <421372@nixpkgs.nixlore.dev> <421372.rc2176447946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 138.0.7204.49 -> 138.0.7204.92
+Date: Tue, 01 Jul 2025 12:37:08 +0000
+Message-ID: <421479.c3023840371@nixpkgs.nixlore.dev>
+In-Reply-To: <421479@nixpkgs.nixlore.dev>
+References: <421479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421372#discussion_r2177499277
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421479#issuecomment-3023840371
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -1,29 +1,30 @@
-> [...]
-> -    inherit version;
-> -    pname = "yt_dlp";
-> -    hash = "sha256-JCtkjhoYqwS91MwXWjF/6Ow619AXXu6fmBkSYks9bIs=";
-> +  src = fetchFromGitHub {
-> +    owner = "yt-dlp";
-> +    repo = "yt-dlp";
-> +    tag = version;
-> +    hash = "sha256-dwBe6oXh7G67kfiI6BqiC0ZHzleR7QlfMiTVXWYW85I=";
+## `nixpkgs-review` result
 
-Is there a reason not to use fetchFromGitHub? Looking at #136010, the only benefit was reducing dependency on `zip`, `pandoc`, `installShellFiles`, `makeWrapper`, but those are not a concern anymore
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421479`
+Commit: `f126f57182a20c262e121d38a9c1e7ba10f18501`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 24 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+~~~bash
+# nix-build -A nixosTests.chromium
+/nix/store/54y11ll9bj6wqzbqh3ivbqwqgv2r53ih-vm-test-run-chromium-stable
+~~~

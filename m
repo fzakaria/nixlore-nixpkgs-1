@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/36] python3Packages.azure-mgmt-containerservice: 36.0.0 -> 37.0.0
-Date: Tue, 01 Jul 2025 06:57:45 +0000
-Message-ID: <421401.patch.0b99d6a61314@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/36] python3Packages.azure-multiapi-storage: 1.4.0 -> 1.4.1
+Date: Tue, 01 Jul 2025 06:57:46 +0000
+Message-ID: <421401.patch.4b8c506449d4@nixpkgs.nixlore.dev>
 In-Reply-To: <421401@nixpkgs.nixlore.dev>
 References: <421401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421401/commits/0b99d6a61314e88e52a7ba1e11e348ac987a5330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421401/commits/4b8c506449d4145384bf659f5c85efc785096dd0
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/azure-multiapi-storage/default.nix      | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index 43d6f2fa3951..cab199d3eaa4 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/azure-multiapi-storage/default.nix b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
+index 17d1a30156c2..57ddf17de1ab 100644
+--- a/pkgs/development/python-modules/azure-multiapi-storage/default.nix
++++ b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
+@@ -14,14 +14,15 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-containerservice";
--  version = "36.0.0";
-+  version = "37.0.0";
+   pname = "azure-multiapi-storage";
+-  version = "1.4.0";
++  version = "1.4.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.9";
+ 
    src = fetchPypi {
-     pname = "azure_mgmt_containerservice";
-     inherit version;
--    hash = "sha256-l/PnbSs6auieHmxzmEjx4OB1jHKCqjNNV7MAhvbzbJ8=";
-+    hash = "sha256-F02cVmGhYuxDoK95BbzxHNIJpugARaj0I31TcB0qkTs=";
+-    inherit pname version;
+-    hash = "sha256-RfFd+1xL2ouWJ3NLXMcsRfQ215bi4ha+iCOcYXjND3E=";
++    pname = "azure_multiapi_storage";
++    inherit version;
++    hash = "sha256-INTvVn+1ysQHKRyI0Q4p43Ynyyj2BiBPVMcfaAEDCyg=";
    };
  
    build-system = [ setuptools ];

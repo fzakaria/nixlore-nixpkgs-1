@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.sqlite-vec: init at 0.1.6
-Date: Tue, 01 Jul 2025 16:58:14 +0000
-Message-ID: <420393.rc2178098718@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 17:06:00 +0000
+Message-ID: <420393.rc2178124120@nixpkgs.nixlore.dev>
 In-Reply-To: <420393.rc2178069130@nixpkgs.nixlore.dev>
 References: <420393@nixpkgs.nixlore.dev> <420393.rc2178069130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420393#discussion_r2178098718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420393#discussion_r2178124120
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +# Github repo exists, but lacks the files needed to build from source.
 
-That bundles `sqlite-vec.[ch]` with the sqlite sources, see https://github.com/asg017/sqlite-vec/blob/main/site/compiling.md#from-the-amalgamation-build
-
-Otherwise, it just uses `twine` to upload to PyPi without an explicit build beforehand: https://github.com/asg017/sqlite-vec/blob/a2dd24f27ec7e4a5743e58f5ab6835deea5db58d/.github/workflows/release.yaml#L295-L302
+I've filed https://github.com/asg017/sqlite-vec/issues/230 to request the build files be added, but the maintainer is busy and an answer could take months.

@@ -1,30 +1,17 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pyscf: Enable aarch64-darwin
-Date: Tue, 01 Jul 2025 01:28:46 +0000
-Message-ID: <421373.patch.147d2f07d142@nixpkgs.nixlore.dev>
-In-Reply-To: <421373@nixpkgs.nixlore.dev>
-References: <421373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aider-chat: 0.84.0 -> 0.85.0, update homepage
+Date: Tue, 01 Jul 2025 01:30:16 +0000
+Message-ID: <421269.c3021377459@nixpkgs.nixlore.dev>
+In-Reply-To: <421269@nixpkgs.nixlore.dev>
+References: <421269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421373/commits/147d2f07d14268c11c56d4ad8a4f751496d05338
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421269#issuecomment-3021377459
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyscf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I tried adding a `pname` for each variant and used `rec` with `mkIf pname nix-update-script {}`, but all variants still ended up getting the script. My guess is that it's due to the use of `rec`, while Python packages don’t support `finalAttrs` yet.
 
-diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-index a49096def838..daa3e498684a 100644
---- a/pkgs/development/python-modules/pyscf/default.nix
-+++ b/pkgs/development/python-modules/pyscf/default.nix
-@@ -117,6 +117,7 @@ buildPythonPackage rec {
-     platforms = [
-       "x86_64-linux"
-       "x86_64-darwin"
-+      "aarch64-darwin"
-     ];
-     maintainers = [ lib.maintainers.sheepforce ];
-   };
+The only workaround I can think of is moving `updateScript` to `all-packages.nix`, but that feels quite ugly.

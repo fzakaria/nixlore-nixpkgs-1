@@ -1,53 +1,49 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustPlatform.buildRustPackage: don't pass down useFetchCargoVendor
-Date: Tue, 01 Jul 2025 17:40:17 +0000
-Message-ID: <421563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {hdr10plus,wezterm}: don't inherit useFetchCargoVendor
+Date: Tue, 01 Jul 2025 17:40:18 +0000
+Message-ID: <421563.patch.90f01acc6c78@nixpkgs.nixlore.dev>
+In-Reply-To: <421563@nixpkgs.nixlore.dev>
+References: <421563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421563/commits/90f01acc6c78709c8fbe62ac8169f9e21cfda124
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way we can remove all usages in a treewide without having mass rebuilds.
-
-This rebuilds all rust packages that still used `useFetchCargoVendor = true`
-This is a preparation for https://github.com/NixOS/nixpkgs/pull/421558
-
-Also see our Matrix conversation in the Rust room
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/hd/hdr10plus/package.nix | 7 +------
+ pkgs/by-name/we/wezterm/headless.nix  | 1 -
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421563
-base-commit: 536476f3aaf249ae732df944973ab5a1a06017c4
+diff --git a/pkgs/by-name/hd/hdr10plus/package.nix b/pkgs/by-name/hd/hdr10plus/package.nix
+index 675e5247256b..c17c963e3097 100644
+--- a/pkgs/by-name/hd/hdr10plus/package.nix
++++ b/pkgs/by-name/hd/hdr10plus/package.nix
+@@ -23,12 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "dev"
+   ];
+ 
+-  inherit (hdr10plus_tool)
+-    src
+-    useFetchCargoVendor
+-    cargoDeps
+-    cargoHash
+-    ;
++  inherit (hdr10plus_tool) src cargoDeps cargoHash;
+ 
+   nativeBuildInputs = [ cargo-c ];
+   buildInputs = [ fontconfig ];
+diff --git a/pkgs/by-name/we/wezterm/headless.nix b/pkgs/by-name/we/wezterm/headless.nix
+index dd2a4a0b8c03..96d0f6fcaf46 100644
+--- a/pkgs/by-name/we/wezterm/headless.nix
++++ b/pkgs/by-name/we/wezterm/headless.nix
+@@ -12,7 +12,6 @@ rustPlatform.buildRustPackage {
+     src
+     postPatch
+     cargoHash
+-    useFetchCargoVendor
+     meta
+     ;
+ 

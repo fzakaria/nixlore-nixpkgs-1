@@ -1,44 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.orbax-checkpoint: 0.11.16 -> 0.11.18
-Date: Tue, 01 Jul 2025 07:44:48 +0000
-Message-ID: <421413.patch.27874455ad8d@nixpkgs.nixlore.dev>
-In-Reply-To: <421413@nixpkgs.nixlore.dev>
-References: <421413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
+Date: Tue, 01 Jul 2025 07:45:58 +0000
+Message-ID: <421200.rc2176692639@nixpkgs.nixlore.dev>
+In-Reply-To: <421200.patch.bc2146534ec5@nixpkgs.nixlore.dev>
+References: <421200@nixpkgs.nixlore.dev> <421200.patch.bc2146534ec5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421413/commits/27874455ad8dae31bbda8eedb2c1d9e600f646f6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#discussion_r2176692639
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/google/orbax/compare/refs/tags/v0.11.16...refs/tags/v0.11.18
+> diff --git a/pkgs/by-name/ji/jib-cli/package.nix b/pkgs/by-name/ji/jib-cli/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +
+> +    install -m755 -t $out/bin bin/jib
+> +  '';
+> +
+> +  meta = with lib; {
 
-Changelog:
-https://github.com/google/orbax/blob/v0.11.18/checkpoint/CHANGELOG.md
----
- pkgs/development/python-modules/orbax-checkpoint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```suggestion
+  meta = {
+```
 
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index ea5d64dbeaa4..68c88de3c4ae 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -35,14 +35,14 @@
- 
- buildPythonPackage rec {
-   pname = "orbax-checkpoint";
--  version = "0.11.16";
-+  version = "0.11.18";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${version}";
--    hash = "sha256-C5glSasB4LtxcaDx8U5rn7Y5J39+ieP0Mh2ITE1y1k8=";
-+    hash = "sha256-Uosd2TfC3KJMp46SnNnodPBc+G1nNdqFOwPQA+aVyrQ=";
-   };
- 
-   sourceRoot = "${src.name}/checkpoint";
+Adds evaluation time, better to use lib individually.

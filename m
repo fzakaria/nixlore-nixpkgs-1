@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: fix (system) libffi header discovery
-Date: Tue, 01 Jul 2025 22:48:18 +0000
-Message-ID: <421477.closed.1751410098@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 22:48:20 +0000
+Message-ID: <421477.reopened.1751410100@nixpkgs.nixlore.dev>
 In-Reply-To: <421477@nixpkgs.nixlore.dev>
 References: <421477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

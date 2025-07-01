@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marktext: fix typo
-Date: Tue, 01 Jul 2025 13:17:11 +0000
-Message-ID: <421044.c3023985652@nixpkgs.nixlore.dev>
-In-Reply-To: <421044@nixpkgs.nixlore.dev>
-References: <421044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt.lxqt-{build-tools,powermanagement}: 2.2.0 -> 2.2.1
+Date: Tue, 01 Jul 2025 14:33:25 +0000
+Message-ID: <420965.merged.1751380405@nixpkgs.nixlore.dev>
+In-Reply-To: <420965@nixpkgs.nixlore.dev>
+References: <420965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421044#issuecomment-3023985652
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420965
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #421501
+Merged into master as bd5c354336d4bfc5ec4ea67ec2394c021bdbc629.

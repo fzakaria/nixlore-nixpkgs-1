@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcepawn-studio: 8.1.6 -> 8.1.7
-Date: Tue, 01 Jul 2025 17:12:17 +0000
-Message-ID: <421339.c3024885799@nixpkgs.nixlore.dev>
-In-Reply-To: <421339@nixpkgs.nixlore.dev>
-References: <421339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdd: init at 0.2.0
+Date: Tue, 01 Jul 2025 17:13:13 +0000
+Message-ID: <421426.rc2178143072@nixpkgs.nixlore.dev>
+In-Reply-To: <421426.rc2177001764@nixpkgs.nixlore.dev>
+References: <421426@nixpkgs.nixlore.dev> <421426.rc2177001764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421339#issuecomment-3024885799
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421426#discussion_r2178143072
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/jd/jdd/package.nix b/pkgs/by-name/jd/jdd/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-Qeir6tY0Ws1cgY6yIrESeK9XEdI7Um66HDCSelgtIDU=";
+> +
+> +  subPackages = [ "cmd/daemon" ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/daemon $out/bin/jdd
+
+Maybe I was, apologies for misinformation (i'm not a Go person)

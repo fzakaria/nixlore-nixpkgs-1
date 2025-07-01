@@ -1,38 +1,148 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signaturepdf: 1.7.4 -> 1.8.0
-Date: Tue, 01 Jul 2025 19:03:15 +0000
-Message-ID: <421583.patch.3d43aebdaafb@nixpkgs.nixlore.dev>
-In-Reply-To: <421583@nixpkgs.nixlore.dev>
-References: <421583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.latest: 575.64 -> 575.64.03
+Date: Tue, 01 Jul 2025 19:03:44 +0000
+Message-ID: <421570.c3025200636@nixpkgs.nixlore.dev>
+In-Reply-To: <421570@nixpkgs.nixlore.dev>
+References: <421570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421583/commits/3d43aebdaafb524c1949e31905d1b9c3a3771bdd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421570#issuecomment-3025200636
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signaturepdf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/signaturepdf/package.nix b/pkgs/by-name/si/signaturepdf/package.nix
-index c03942e480cb..d0b6389ac200 100644
---- a/pkgs/by-name/si/signaturepdf/package.nix
-+++ b/pkgs/by-name/si/signaturepdf/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signaturepdf";
--  version = "1.7.4";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "24eme";
-     repo = "signaturepdf";
-     rev = "v${version}";
--    hash = "sha256-8R1eowMpdb4oj3j+gMJ2RsWVzHvNiXPwFaLHR0jqFJo=";
-+    hash = "sha256-Sk59yHnLSmO/Dd+cAntiAXzYyo6Rsp779Q+SszonbMc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421570 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
+Commit: `705a277af90a49d493ebccaf2494b19547a334c0`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open
+
+  :x: 10 packages failed to build:
+
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open
+- linuxKernel.packages.linux_libre.nvidia_x11_beta
+- linuxKernel.packages.linux_libre.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_beta_open
+
+  :white_check_mark: 101 packages built:
+
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_12.nvidia_x11_beta_open
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_13.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_13_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_14.nvidia_x11_beta
+- linuxKernel.packages.linux_6_14.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_14.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_14.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_14.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_14_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_6_14_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_14_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_14_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_14_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_15.nvidia_x11_beta
+- linuxKernel.packages.linux_6_15.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_15.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_15.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_15.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_6.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_6_6_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_zen.nvidia_x11_beta
+- linuxKernel.packages.linux_zen.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
+- nixpkgs-manual

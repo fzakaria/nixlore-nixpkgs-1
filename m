@@ -1,38 +1,27 @@
-From: "Rutger" <rutgerdj@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pgsql-tools: add dependency on libxcrypt to hopefully fix aarch64-linux build
-Date: Tue, 01 Jul 2025 06:42:01 +0000
-Message-ID: <421399.patch.6533b5488ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <421399@nixpkgs.nixlore.dev>
-References: <421399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 13.0.10 -> 14.0.5
+Date: Tue, 01 Jul 2025 06:47:51 +0000
+Message-ID: <421369.c3022109118@nixpkgs.nixlore.dev>
+In-Reply-To: <421369@nixpkgs.nixlore.dev>
+References: <421369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421399/commits/6533b5488ea70c955f8c2a21f5c69cf4661ebd16
-X-GitHub-Login: Rutgerdj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421369#issuecomment-3022109118
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgsql-tools/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Examining the error for aarch64-darwin, it appears that prefetch-npm-deps failed due to a network error.
 
-diff --git a/pkgs/by-name/pg/pgsql-tools/package.nix b/pkgs/by-name/pg/pgsql-tools/package.nix
-index de2fdca20bd3..75e873c3cd69 100644
---- a/pkgs/by-name/pg/pgsql-tools/package.nix
-+++ b/pkgs/by-name/pg/pgsql-tools/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   fetchurl,
-   autoPatchelfHook,
-+  libxcrypt,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -30,6 +31,7 @@ stdenv.mkDerivation rec {
-     };
- 
-   nativeBuildInputs = [ autoPatchelfHook ];
-+  buildInputs = [ libxcrypt ];
- 
-   installPhase = ''
-     mkdir -p $out/bin
+```
+...
+super-productivity-deps> Error: couldn't fetch node_modules/@babel/helper-validator-option at https://registry.npmjs.org/@babel/helper-validator-option/-/helper-validator-option-7.27.1.tgz: Server error: 500 Internal Server Error
+...
+```
+
+Which is caused by this line.
+
+https://github.com/NixOS/nixpkgs/blob/d8c7a3582bc98edc4c0d29107134c93681835a0d/pkgs/by-name/su/super-productivity/package.nix#L46-L48
+
+I guess just skipping any error was not a good idea. I will see if I can predetermine if there are any installable dependencies in a package-lock.json file.

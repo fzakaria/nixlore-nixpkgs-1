@@ -1,29 +1,28 @@
-From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
+From: "airRnot1106" <airRnot1106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Mon, 30 Jun 2025 23:21:54 +0000
-Message-ID: <419604.rc2176133676@nixpkgs.nixlore.dev>
-In-Reply-To: <419604.patch.4acc22caf616@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev> <419604.patch.4acc22caf616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] similarity: init at 0.2.4
+Date: Tue, 01 Jul 2025 00:21:57 +0000
+Message-ID: <419901.rc2176177212@nixpkgs.nixlore.dev>
+In-Reply-To: <419901.rc2175441557@nixpkgs.nixlore.dev>
+References: <419901@nixpkgs.nixlore.dev> <419901.rc2175441557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#discussion_r2176133676
-X-GitHub-Login: alejandro-angulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419901#discussion_r2176177212
+X-GitHub-Login: airRnot1106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -1,60 +1,109 @@
+> diff --git a/pkgs/by-name/si/similarity/package.nix b/pkgs/by-name/si/similarity/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +        lib.makeBinPath [
-> +          bun
-> +          go
-> +        ]
-> +      } \
-> +      --add-flags "run --prefer-offline --no-install --cwd $out ./packages/opencode/src/index.ts"
+> +  doInstallCheck = true;
 > +
-> +    runHook preInstall
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Code similarity detection tool";
+> +    homepage = "https://github.com/mizchi/similarity";
+> +    changelog = "https://github.com/mizchi/similarity/blob/${finalAttrs.version}/CHANGELOG.md";
 
-```suggestion
-    runHook postInstall
-```
+Thank you. I fixed it.
+Indeed, it seems that CHANGELOG.md has not been updated...

@@ -1,37 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rgbds: 0.9.2 -> 0.9.3
-Date: Tue, 01 Jul 2025 07:07:48 +0000
-Message-ID: <421402.patch.6d779e801510@nixpkgs.nixlore.dev>
-In-Reply-To: <421402@nixpkgs.nixlore.dev>
-References: <421402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pgsql-tools: init at 2.0.6
+Date: Tue, 01 Jul 2025 07:10:00 +0000
+Message-ID: <421399.rc2176608100@nixpkgs.nixlore.dev>
+In-Reply-To: <421399.patch.6533b5488ea7@nixpkgs.nixlore.dev>
+References: <421399@nixpkgs.nixlore.dev> <421399.patch.6533b5488ea7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421402/commits/6d779e801510117398aa8f3a2c6f8d8c7854fdd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421399#discussion_r2176608100
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rg/rgbds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pg/pgsql-tools/package.nix b/pkgs/by-name/pg/pgsql-tools/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    homepage = "https://github.com/microsoft/pgsql-tools";
+> +    description = "PostgreSQL tools service is a backend service for PostgreSQL server tools, offering features such as connection management, query execution with result set handling, and language service support via the VS Code protocol.";
+> +    changelog = "https://github.com/microsoft/pgsql-tools/releases";
+> +    license = with licenses; [ mit ];
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with maintainers; [ rutgerdj ];
+> +    mainProgram = "ossdbtoolsservice_main";
+> +  };
 
-diff --git a/pkgs/by-name/rg/rgbds/package.nix b/pkgs/by-name/rg/rgbds/package.nix
-index f49e437acacf..a986d162c176 100644
---- a/pkgs/by-name/rg/rgbds/package.nix
-+++ b/pkgs/by-name/rg/rgbds/package.nix
-@@ -10,12 +10,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rgbds";
--  version = "0.9.2";
-+  version = "0.9.3";
-   src = fetchFromGitHub {
-     owner = "gbdev";
-     repo = "rgbds";
-     rev = "v${version}";
--    hash = "sha256-Ho9aSpENukNutb5VscopY2p6RGXbRgvtIcRgxTtZews=";
-+    hash = "sha256-G83AoURZWrKto64Aga2vpg4/vY9pwLS+SDkFX0arKQw=";
-   };
-   nativeBuildInputs = [
-     bison
+```suggestion
+  meta = {
+    homepage = "https://github.com/microsoft/pgsql-tools";
+    description = "Backend service for PostgreSQL server tools, offering features such as connection management, query execution with result set handling, and language service support via the VS Code protocol";
+    changelog = "https://github.com/microsoft/pgsql-tools/releases/tag/${finalAttrs.src.tag}";
+    license = with lib.licenses; [ mit ];
+    platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers; [ rutgerdj ];
+    mainProgram = "ossdbtoolsservice_main";
+  };
+```

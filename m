@@ -1,49 +1,55 @@
-From: "jla2000" <jla2000@users.noreply.github.com>
+From: "Jan Lafferton" <jan.lafferton@vector.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.plantuml-nvim: init at 2025-06-16
-Date: Tue, 01 Jul 2025 13:31:17 +0000
-Message-ID: <421504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.LibDeflate-nvim: init at 2025-06-16
+Date: Tue, 01 Jul 2025 13:31:18 +0000
+Message-ID: <421504.patch.a32cf1d2523c@nixpkgs.nixlore.dev>
+In-Reply-To: <421504@nixpkgs.nixlore.dev>
+References: <421504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421504/commits/a32cf1d2523c4135820b264c99b583469519bf72
 X-GitHub-Login: jla2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add plantuml.nvim and it's dependency libdeflate.nvim.
-plantuml.nvim is a plugin for generating and previewing PlantUML diagrams directly within neovim.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421504
-base-commit: 31c20c519377973688facf75dd2f52e40c814c5c
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1b22e0bae02f..1694268eca62 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -228,6 +228,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  LibDeflate-nvim = buildVimPlugin {
++    pname = "LibDeflate.nvim";
++    version = "2025-06-16";
++    src = fetchFromGitHub {
++      owner = "goropikari";
++      repo = "LibDeflate.nvim";
++      rev = "c51cd94acf5bc7d3b75b1e202cf5fdac011fee46";
++      sha256 = "00007arhm8lvjxl2yz03i00czc010p6qf35xhnwjp3h9bylnzdjl";
++    };
++    meta.homepage = "https://github.com/goropikari/LibDeflate.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   LuaSnip-snippets-nvim = buildVimPlugin {
+     pname = "LuaSnip-snippets.nvim";
+     version = "2022-03-17";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index a5457cddb3cc..63a88d3a7dba 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -16,6 +16,7 @@ https://github.com/martinda/Jenkinsfile-vim-syntax/,,
+ https://github.com/vigoux/LanguageTool.nvim/,,
+ https://github.com/LazyVim/LazyVim/,,
+ https://github.com/Yggdroot/LeaderF/,,
++https://github.com/goropikari/LibDeflate.nvim/,HEAD,
+ https://github.com/molleweide/LuaSnip-snippets.nvim/,HEAD,
+ https://github.com/Valloric/MatchTagAlways/,,
+ https://github.com/numToStr/Navigator.nvim/,,

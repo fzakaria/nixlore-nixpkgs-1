@@ -1,50 +1,80 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.django-pghistory: init at 3.7.0
-Date: Tue, 01 Jul 2025 21:24:50 +0000
-Message-ID: <421616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.django-pgtrigger: init at 4.15.3
+Date: Tue, 01 Jul 2025 21:24:51 +0000
+Message-ID: <421616.patch.c7f8cbc4c166@nixpkgs.nixlore.dev>
+In-Reply-To: <421616@nixpkgs.nixlore.dev>
+References: <421616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421616/commits/c7f8cbc4c166ec1ce8f9f8f91df1ccc9bf22aa99
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds django-pghistory and the django-pgtrigger package that it relies on.
-
-Initial code is from https://github.com/Nix-Security-WG/nix-security-tracker, motivated by https://github.com/Nix-Security-WG/nix-security-tracker/issues/563.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../django-pgtrigger/default.nix              | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-pgtrigger/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421616
-base-commit: 3fc3adfedba0354dd51e3b4acf3c89cdf5ae263f
+diff --git a/pkgs/development/python-modules/django-pgtrigger/default.nix b/pkgs/development/python-modules/django-pgtrigger/default.nix
+new file mode 100644
+index 000000000000..766cd20a2e79
+--- /dev/null
++++ b/pkgs/development/python-modules/django-pgtrigger/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  django,
++  psycopg2,
++}:
++
++buildPythonPackage rec {
++  pname = "django-pgtrigger";
++  version = "4.15.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "AmbitionEng";
++    repo = "django-pgtrigger";
++    tag = version;
++    hash = "sha256-aFjg4rCWM1F2O1zDBVo2zN1LhOPN+UyIZphuTHMAjhQ=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    django
++    psycopg2
++  ];
++
++  pythonImportsCheck = [ "pgtrigger" ];
++
++  meta = {
++    description = "Write Postgres triggers for your Django models";
++    homepage = "https://github.com/Opus10/django-pgtrigger";
++    changelog = "https://github.com/Opus10/django-pgtrigger/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
++      raitobezarius
++      pyrox0
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 99bd48ff7e05..f58f146e3215 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3927,6 +3927,8 @@ self: super: with self; {
+ 
+   django-pglocks = callPackage ../development/python-modules/django-pglocks { };
+ 
++  django-pgtrigger = callPackage ../development/python-modules/django-pgtrigger { };
++
+   django-phonenumber-field = callPackage ../development/python-modules/django-phonenumber-field { };
+ 
+   django-picklefield = callPackage ../development/python-modules/django-picklefield { };

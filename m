@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hsd: 7.0.1 -> 8.0.0
-Date: Tue, 01 Jul 2025 20:24:37 +0000
-Message-ID: <421606.patch.69e991c4571b@nixpkgs.nixlore.dev>
-In-Reply-To: <421606@nixpkgs.nixlore.dev>
-References: <421606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeref: init at 0.3.3
+Date: Tue, 01 Jul 2025 20:25:43 +0000
+Message-ID: <421560.c3025394635@nixpkgs.nixlore.dev>
+In-Reply-To: <421560@nixpkgs.nixlore.dev>
+References: <421560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421606/commits/69e991c4571be3eb7cb415b639e14dcd4638b2ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421560#issuecomment-3025394635
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hs/hsd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hs/hsd/package.nix b/pkgs/by-name/hs/hsd/package.nix
-index d259a7bf851d..183ab09ebe58 100644
---- a/pkgs/by-name/hs/hsd/package.nix
-+++ b/pkgs/by-name/hs/hsd/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "hsd";
--  version = "7.0.1";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "handshake-org";
-     repo = "hsd";
-     rev = "v${version}";
--    hash = "sha256-bmvoykpaYQDWLYKOwgKZ1V6ivzDJFM1Yo+ATkzKTP2s=";
-+    hash = "sha256-7hF8cJf9Oewfg5WvNpqQSrBZjpnERcdDAaxixOdArpo=";
-   };
- 
--  npmDepsHash = "sha256-qM1oPTKffJHlHWhF5huCBPmBSajiYstjhC2GB/iMQ7E=";
-+  npmDepsHash = "sha256-fO8ia0FwNvMMVBUO22gUNImkXY3kjdUjQIP7s5MOJDs=";
- 
-   nativeBuildInputs =
-     [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421560`
+Commit: `9f9caf52eac9fe8237c90ae1af4797bc206483ad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- beeref
+- beeref.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- beeref
+- beeref.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- beeref
+- beeref.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- beeref
+- beeref.dist

@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] parallel-launcher: init at 8.2.0
-Date: Tue, 01 Jul 2025 13:26:53 +0000
-Message-ID: <405452.rc2177607918@nixpkgs.nixlore.dev>
-In-Reply-To: <405452.patch.52e82b0b04df@nixpkgs.nixlore.dev>
-References: <405452@nixpkgs.nixlore.dev> <405452.patch.52e82b0b04df@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 13:29:27 +0000
+Message-ID: <405452.rc2177614017@nixpkgs.nixlore.dev>
+In-Reply-To: <405452.rc2177607918@nixpkgs.nixlore.dev>
+References: <405452@nixpkgs.nixlore.dev> <405452.rc2177607918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405452#discussion_r2177607918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405452#discussion_r2177614017
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,18 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  retroArchAssetsPath = "${retroarch-assets}/share/retroarch/assets";
 
-Small nit:
-```suggestion
-  # Allow overrides for RetroArch cores and declarative settings
-  parallel-n64-core ? (callPackage ./parallel-n64-next.nix { }),
-  extraRetroArchSettings ? { },
-}:
-let
-  # Converts a version string like x.y.z to vx.y-z
-  reformatVersion = v: "v${lib.versions.majorMinor v}-${lib.versions.patch v}";
+BTW, it may make sense to expose the `parallel-n64-core` as a separate derivation, maybe via `passthru`. You could then do something like:
 
-  # Converts a version string like x.y.z to x, y, z
-  reformatVersion' = lib.replaceStrings [ "." ] [ ", " ];
-
-  retroArchAssetsPath = "${retroarch-assets}/share/retroarch/assets";
+```nix
+parallel-n64-core ? parallel-launcher.passthru.parallel-n64-core
 ```
+
+The reason for this is to allow overrides.

@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/boot.initrd.systemd: /sysroot/run bind mount destroys systemd credentials
-Date: Tue, 01 Jul 2025 18:08:15 +0000
-Message-ID: <421388.c3025041160@nixpkgs.nixlore.dev>
-In-Reply-To: <421388@nixpkgs.nixlore.dev>
-References: <421388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: reintroduce nvidia runtime wrappers
+Date: Tue, 01 Jul 2025 18:10:50 +0000
+Message-ID: <421088.c3025047482@nixpkgs.nixlore.dev>
+In-Reply-To: <421088@nixpkgs.nixlore.dev>
+References: <421088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421388#issuecomment-3025041160
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421088#issuecomment-3025047482
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR for stable at https://github.com/NixOS/nixpkgs/pull/421572, PTAL!
+And to clarify, this shouldn't conflict with using the CDI options with Docker or Podman, correct?

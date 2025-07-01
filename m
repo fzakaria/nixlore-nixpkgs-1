@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: add config.yml to explain why package requests were removed
-Date: Tue, 01 Jul 2025 14:28:28 +0000
-Message-ID: <419618.c3024291016@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jul 2025 14:29:25 +0000
+Message-ID: <419618.r2975734695@nixpkgs.nixlore.dev>
 In-Reply-To: <419618@nixpkgs.nixlore.dev>
 References: <419618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419618#issuecomment-3024291016
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419618#pullrequestreview-2975734695
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5631
+Sorry for the delay.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

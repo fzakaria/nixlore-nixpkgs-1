@@ -1,257 +1,55 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] [python312Packages.]onnxruntime: 1.21.0 -> 1.22.0
-Date: Wed, 02 Jul 2025 12:27:52 +0000
-Message-ID: <421711.c3027689731@nixpkgs.nixlore.dev>
-In-Reply-To: <421711@nixpkgs.nixlore.dev>
-References: <421711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jq: backport patch for GHSA-f946-j5j2-4w5m
+Date: Wed, 02 Jul 2025 12:28:15 +0000
+Message-ID: <421774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421711#issuecomment-3027689731
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421774
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 421711`
-Commit: `444508f2f482b4ddf952ef849006945ebd392f75`
+related #421497
+
+GHSA-f946-j5j2-4w5m (no CVE identifier)
+https://github.com/jqlang/jq/commit/5e159b34b179417e3e0404108190a2ac7d65611c
+
+CVE-2025-49014 only relevant to 1.8.0 so not included but mentioned for posterity
+I double checked [`if ((n == 0 && *fmt)`](https://github.com/jqlang/jq/pull/3271/commits/cfa4976e4b95d102c74bbe8a842fc12b822b70f0) doesn't appear in s`rc/builtin.c` after patching and it looks like we're good to skip that one. I've not double checked what versions of jq are affected by that segfault issue but I think we can leave that one.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-linux`
 
-  :x: 22 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python313Packages.rembg
-- python313Packages.rembg.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
-- python313Packages.whisperx
-- python313Packages.whisperx.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 206 packages built:
-
-- aitrack
-- calibre
-- deface
-- deface.dist
-- docling (python312Packages.docling)
-- docling-serve (python312Packages.docling-serve)
-- docling-serve.dist (python312Packages.docling-serve.dist)
-- docling.dist (python312Packages.docling.dist)
-- envision
-- exo
-- exo.dist
-- frigate
-- ieda
-- immich-machine-learning
-- immich-machine-learning.dist
-- lacus
-- lacus.dist
-- livecaptions
-- local-ai
-- maa-assistant-arknights
-- maa-cli
-- magika (python312Packages.magika)
-- magika.dist (python312Packages.magika.dist)
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- monado
-- obs-studio-plugins.obs-backgroundremoval
-- onnxruntime
-- onnxruntime.dev
-- onnxruntime.dist
-- open-webui
-- open-webui.dist
-- openseeface
-- owocr
-- owocr.dist
-- piper-phonemize
-- piper-tts
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.dm-sonnet
-- python312Packages.dm-sonnet.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.fastembed
-- python312Packages.fastembed.dist
-- python312Packages.faster-whisper
-- python312Packages.faster-whisper.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.onnxruntime
-- python312Packages.onnxruntime.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.piper-phonemize
-- python312Packages.piper-phonemize.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pysilero-vad
-- python312Packages.pysilero-vad.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-- python312Packages.rapidocr-onnxruntime
-- python312Packages.rapidocr-onnxruntime.dist
-- python312Packages.rembg
-- python312Packages.rembg.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-- python312Packages.sentence-transformers
-- python312Packages.sentence-transformers.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.speechrecognition
-- python312Packages.speechrecognition.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tensorflow-probability
-- python312Packages.tensorflow-probability.dist
-- python312Packages.tf2onnx
-- python312Packages.tf2onnx.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- python312Packages.tyro
-- python312Packages.tyro.dist
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python312Packages.unsloth
-- python312Packages.unsloth-zoo
-- python312Packages.unsloth-zoo.dist
-- python312Packages.unsloth.dist
-- python312Packages.unstructured-inference
-- python312Packages.unstructured-inference.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
-- whisperx (python312Packages.whisperx)
-- whisperx.dist (python312Packages.whisperx.dist)
-- python313Packages.docling
-- python313Packages.docling-serve
-- python313Packages.docling-serve.dist
-- python313Packages.docling.dist
-- python313Packages.fastembed
-- python313Packages.fastembed.dist
-- python313Packages.faster-whisper
-- python313Packages.faster-whisper.dist
-- python313Packages.insightface
-- python313Packages.insightface.dist
-- python313Packages.lacuscore
-- python313Packages.lacuscore.dist
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-huggingface.dist
-- python313Packages.magika
-- python313Packages.magika.dist
-- python313Packages.manifest-ml
-- python313Packages.manifest-ml.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
-- python313Packages.onnxruntime
-- python313Packages.onnxruntime.dist
-- python313Packages.piper-phonemize
-- python313Packages.piper-phonemize.dist
-- python313Packages.pysilero-vad
-- python313Packages.pysilero-vad.dist
-- python313Packages.rapidocr-onnxruntime
-- python313Packages.rapidocr-onnxruntime.dist
-- python313Packages.sentence-transformers
-- python313Packages.sentence-transformers.dist
-- python313Packages.speechrecognition
-- python313Packages.speechrecognition.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-- python313Packages.unstructured-inference
-- python313Packages.unstructured-inference.dist
-- rembg
-- rembg.dist
-- seagoat
-- seagoat.dist
-- unbook
-- unstructured-api
-- vectorcode
-- vectorcode.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wivrn
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421774
+base-commit: 23fd05250b4182fba2228e1984ecdca0f82933a7

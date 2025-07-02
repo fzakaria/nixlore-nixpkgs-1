@@ -1,122 +1,94 @@
-From: "zvictor" <zvictor@users.noreply.github.com>
+From: "Victor Duarte" <zvictor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] claude-usage-monitor: init at 1.0.19-unstable-2024-06-30
-Date: Wed, 02 Jul 2025 15:15:02 +0000
-Message-ID: <421816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] claude-usage-monitor: init at 1.0.19-unstable-2024-06-30
+Date: Wed, 02 Jul 2025 15:15:03 +0000
+Message-ID: <421816.patch.3b002a3c2173@nixpkgs.nixlore.dev>
+In-Reply-To: <421816@nixpkgs.nixlore.dev>
+References: <421816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421816/commits/3b002a3c21736cfabc6e412993eb522aabef96af
 X-GitHub-Login: zvictor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Add claude-usage-monitor: Real-time Claude AI token usage monitor
-
-## Description
-
-This PR adds `claude-usage-monitor`, a real-time terminal monitoring tool for Claude AI token usage. The application provides live tracking of token consumption, burn rate analysis, and usage predictions by reading local usage data files created by Claude Desktop.
-
-## Package Details
-
-- **Package name**: `claude-usage-monitor`
-- **Version**: `1.0.19-unstable-2024-06-30`
-- **License**: MIT
-- **Homepage**: https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor
-- **Language**: Python
-- **Category**: Applications > Monitoring
-
-## Key Features
-
-- Real-time token usage monitoring
-- Burn rate calculation and predictions
-- Support for different Claude plans (Pro, Max)
-- Timezone-aware reset time tracking
-- Terminal-based UI with progress bars
-- No network access required (local-only operation)
-
-## Security and Privacy Analysis
-
-### ✅ Security Highlights
-- **Local-only operation**: No network access required
-- **Read-only access**: Only reads existing local files
-- **Minimal dependencies**: Only `pytz` and `rich`
-- **No authentication required**: No credentials or API keys needed
-
-### ✅ Privacy-Preserving
-- **Metadata only**: Accesses only usage statistics, not conversation content
-- **No data transmission**: All processing happens locally
-- **No tracking**: Doesn't collect or transmit user behavior data
-- **Transparent operation**: Clear data access patterns
-
-### Data Sources
-The application reads usage metadata from local JSONL files that Claude Desktop automatically creates:
-- `~/.claude/projects/*.jsonl`
-- `~/.config/claude/projects/*.jsonl`
-
-These files contain only usage statistics (timestamps, token counts, costs) and **do not contain conversation content**.
-
-## Testing
-
-- [x] Package builds successfully
-- [x] Application starts without errors
-- [x] Help command works (`claude-usage-monitor --help`)
-- [x] Gracefully handles missing data directories
-- [x] No network connections attempted
-- [x] Dependencies are correctly specified
-
-## Checklist
-
-- [x] Package follows nixpkgs conventions
-- [x] License is correctly specified (MIT)
-- [x] Dependencies are minimal and justified
-- [x] No security concerns identified
-- [x] Privacy analysis completed
-- [x] Package builds in sandbox
-- [x] Meta attributes are complete
-- [x] No tests require network access
-
-## Why This Package Should Be Included
-
-1. **Useful tool**: Helps Claude AI users monitor their token usage and costs
-2. **Privacy-focused**: Local-only operation with no data transmission
-3. **Secure**: Minimal dependencies and no network access
-4. **Well-maintained**: Active development with clear documentation
-5. **Cross-platform**: Works on all Unix-like systems
-
-## Additional Notes
-
-This package replaces an earlier approach that required external npm dependencies and network access. The current implementation is significantly more secure and privacy-friendly, making it suitable for inclusion in nixpkgs.
-
-The application is particularly useful for:
-- Developers using Claude AI for coding assistance
-- Users who want to track their API usage and costs
-- Organizations monitoring Claude AI consumption
-- Anyone interested in understanding their AI usage patterns
-
-## Related Issues/PRs
-
-#418299
-
 ---
+ .../cl/claude-usage-monitor/package.nix       | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/cl/claude-usage-monitor/package.nix
 
-**Maintainer**: Looking for a maintainer (original contributor: @zvictor)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421816
-base-commit: 5c98cf024a827d1c69f93aaf87929628036fe307
+diff --git a/pkgs/by-name/cl/claude-usage-monitor/package.nix b/pkgs/by-name/cl/claude-usage-monitor/package.nix
+new file mode 100644
+index 000000000000..c1f6ae917e9b
+--- /dev/null
++++ b/pkgs/by-name/cl/claude-usage-monitor/package.nix
+@@ -0,0 +1,54 @@
++{ lib
++, python3Packages
++, fetchFromGitHub
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "claude-usage-monitor";
++  version = "1.0.19-unstable-2024-06-30";
++
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "Maciek-roboblog";
++    repo = "Claude-Code-Usage-Monitor";
++    rev = "39a3b2f598eec1c1d1ec11ecfbe5b12ff7ac63a7";
++    hash = "sha256-uW4E0iufYE7jat7nwAJUrcW+bJmZvQxWW9opId7NP/0=";
++  };
++
++  nativeBuildInputs = with python3Packages; [
++    hatchling
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pytz
++    rich
++  ];
++
++  # Tests require Claude API access and local data files
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "usage_analyzer"
++  ];
++
++  meta = with lib; {
++    description = "Real-time terminal monitoring tool for Claude AI token usage";
++    longDescription = ''
++      Claude Monitor is a real-time terminal application that tracks Claude AI token
++      usage by reading local usage data files. It provides live monitoring of token
++      consumption, burn rate analysis, and usage predictions without requiring
++      external API access or network connectivity.
++
++      The tool reads usage metadata from local JSONL files that Claude Desktop
++      automatically creates, ensuring privacy by only accessing usage statistics
++      rather than conversation content.
++    '';
++    homepage = "https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor";
++    changelog = "https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor/blob/main/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++    mainProgram = "claude-monitor";
++    platforms = platforms.unix;
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aaad152d625b..8b6c29a8eaee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -364,6 +364,8 @@ with pkgs;
+     stdenv = clangStdenv;
+   };
+ 
++  claude-usage-monitor = callPackage ../by-name/cl/claude-usage-monitor { };
++
+   cope = callPackage ../by-name/co/cope/package.nix {
+     perl = perl538;
+     perlPackages = perl538Packages;

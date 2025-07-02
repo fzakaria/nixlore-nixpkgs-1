@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glusterfs: 11.1 -> 11.2
-Date: Wed, 02 Jul 2025 20:16:36 +0000
-Message-ID: <421897.patch.388604a181d5@nixpkgs.nixlore.dev>
-In-Reply-To: <421897@nixpkgs.nixlore.dev>
-References: <421897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.5.21 -> 2025.7.2
+Date: Wed, 02 Jul 2025 20:16:51 +0000
+Message-ID: <421872.c3029203013@nixpkgs.nixlore.dev>
+In-Reply-To: <421872@nixpkgs.nixlore.dev>
+References: <421872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421897/commits/388604a181d5b86874f0ea0ba15ba15fd723eaa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421872#issuecomment-3029203013
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glusterfs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gl/glusterfs/package.nix b/pkgs/by-name/gl/glusterfs/package.nix
-index efe75a0f89cc..1b89ddca3f04 100644
---- a/pkgs/by-name/gl/glusterfs/package.nix
-+++ b/pkgs/by-name/gl/glusterfs/package.nix
-@@ -105,13 +105,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "glusterfs";
--  version = "11.1";
-+  version = "11.2";
- 
-   src = fetchFromGitHub {
-     owner = "gluster";
-     repo = "glusterfs";
-     rev = "v${version}";
--    sha256 = "sha256-ZClMfozeFO3266fkuCSV04QwpZaYa8B0uq2lTPEN2rQ=";
-+    sha256 = "sha256-MGTntR9SVmejgpAkZnhJOaIkZeCMNBGaQSorLOStdjo=";
-   };
-   inherit buildInputs propagatedBuildInputs;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421872`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16034747397
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- matrix-alertmanager-receiver
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- matrix-alertmanager-receiver
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- matrix-alertmanager-receiver
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- matrix-alertmanager-receiver

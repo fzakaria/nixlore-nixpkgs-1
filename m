@@ -1,15 +1,21 @@
 From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ZFS auto scrub service fails if a pool is already being scrubbed
-Date: Mon, 30 Jun 2025 22:58:47 +0000
-Message-ID: <361952.c3021093804@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 16:19:12 +0000
+Message-ID: <361952.c3028474842@nixpkgs.nixlore.dev>
 In-Reply-To: <361952@nixpkgs.nixlore.dev>
 References: <361952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361952#issuecomment-3021093804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361952#issuecomment-3028474842
 X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Baughn One example would be if a user manually started a scrub for some reason. Then the systemd timer tries to run as normally scheduled and would fail due to the running scrub. Also I thought scrubs are run monthly by default (not 100% sure).
+Coincidentally, the zfs-scrub service just failed on my system yesterday. The cause this time was I was replacing a drive in a mirror, which caused a resilver. Because this is a large drive currently in active use, the resilver took several days.
+
+```
+Jul 01 02:22:33 glados systemd[1]: Started ZFS pools scrubbing.
+Jul 01 02:22:57 glados zfs-scrub-start[188438]: cannot scrub sloop: currently resilvering
+Jul 01 02:22:57 glados systemd[1]: zfs-scrub.service: Main process exited, code=exited, status=1/FAILURE
+```

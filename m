@@ -1,172 +1,122 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "zvictor" <zvictor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.mitmproxy: init
-Date: Wed, 02 Jul 2025 15:10:06 +0000
-Message-ID: <421815.patch.bdd3e4f38ac1@nixpkgs.nixlore.dev>
-In-Reply-To: <421815@nixpkgs.nixlore.dev>
-References: <421815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] claude-usage-monitor: init at 1.0.19-unstable-2024-06-30
+Date: Wed, 02 Jul 2025 15:15:02 +0000
+Message-ID: <421816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421815/commits/bdd3e4f38ac17d0f49e730289e7c5a5c7b463a24
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421816
+X-GitHub-Login: zvictor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |   1 +
- nixos/tests/mitmproxy.nix | 134 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 135 insertions(+)
- create mode 100644 nixos/tests/mitmproxy.nix
+# Add claude-usage-monitor: Real-time Claude AI token usage monitor
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 53a8a3d7cde3..f6e0ca5625ea 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -845,6 +845,7 @@ in
-   miriway = runTest ./miriway.nix;
-   misc = runTest ./misc.nix;
-   misskey = runTest ./misskey.nix;
-+  mitmproxy = runTest ./mitmproxy.nix;
-   mjolnir = runTest ./matrix/mjolnir.nix;
-   mobilizon = runTest ./mobilizon.nix;
-   mod_perl = runTest ./mod_perl.nix;
-diff --git a/nixos/tests/mitmproxy.nix b/nixos/tests/mitmproxy.nix
-new file mode 100644
-index 000000000000..aa71d64cea18
---- /dev/null
-+++ b/nixos/tests/mitmproxy.nix
-@@ -0,0 +1,134 @@
-+{ lib, pkgs, ... }:
-+let
-+  # https://docs.mitmproxy.org/stable/concepts/certificates/#using-a-custom-certificate-authority
-+  caCert = pkgs.runCommand "ca-cert" { } ''
-+    touch $out
-+    cat ${./common/acme/server/ca.key.pem} >> $out
-+    cat ${./common/acme/server/ca.cert.pem} >> $out
-+  '';
-+in
-+{
-+  name = "mitmproxy";
-+  meta.maintainers = [ lib.teams.ngi.members ];
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      security.pki.certificateFiles = [ caCert ];
-+
-+      services.getty.autologinUser = "root";
-+
-+      environment.systemPackages =
-+        let
-+          # A counter.  It has 2 functions:
-+          # 1. GET /old and GET /new, to demostrate rewriting requests.
-+          # 2. GET /counter and POST /counter, to demonstrate replaying requests.
-+          counter = pkgs.writers.writePython3Bin "counter" { } ''
-+            from http.server import BaseHTTPRequestHandler, HTTPServer
-+
-+            counter = 0
-+
-+
-+            class HTTPRequestHandler(BaseHTTPRequestHandler):
-+                def do_POST(self):
-+                    match self.path:
-+                        case "/counter":
-+                            global counter
-+                            counter += 1
-+                            self.send_response(204)
-+                            self.end_headers()
-+                        case _:
-+                            self.send_response(404)
-+                            self.end_headers()
-+
-+                def do_GET(self):
-+                    match self.path:
-+                        case "/counter":
-+                            self.send_response(200)
-+                            self.send_header("Content-type", "text/plain")
-+                            self.end_headers()
-+                            _ = self.wfile.write(str(counter).encode())
-+                        case "/old":
-+                            self.send_response(200)
-+                            self.send_header("Content-type", "text/plain")
-+                            self.end_headers()
-+                            _ = self.wfile.write("fail".encode())
-+                        case "/new":
-+                            self.send_response(200)
-+                            self.send_header("Content-type", "text/plain")
-+                            self.end_headers()
-+                            _ = self.wfile.write("success".encode())
-+                        case _:
-+                            self.send_response(404)
-+                            self.end_headers()
-+
-+
-+            server_address = ("", 8000)
-+            server = HTTPServer(server_address, HTTPRequestHandler)
-+            server.serve_forever()
-+          '';
-+        in
-+        [
-+          counter
-+          pkgs.mitmproxy
-+        ];
-+    };
-+
-+  testScript =
-+    let
-+      addonScript = pkgs.writeText "addon-script" ''
-+        def request(flow):
-+            # https://docs.mitmproxy.org/stable/api/mitmproxy/http.html#Request
-+            flow.request.path = "/new"
-+      '';
-+    in
-+    ''
-+      def curl(command: str, proxy: bool = False):
-+          if proxy:
-+              command = "curl --proxy 127.0.0.1:8080 --cacert ~/.mitmproxy/mitmproxy-ca-cert.pem " + command
-+          else:
-+              command = "curl " + command
-+          return machine.succeed(command)
-+
-+      start_all()
-+      machine.wait_for_unit("default.target")
-+
-+      # https://docs.mitmproxy.org/stable/concepts/certificates/#using-a-custom-certificate-authority
-+      machine.succeed("mkdir -p ~/.mitmproxy")
-+      machine.succeed("ln -s ${caCert} ~/.mitmproxy/mitmproxy-ca.pem")
-+
-+      machine.succeed("counter >/dev/null &")
-+      machine.wait_for_open_port(8000)
-+
-+      # rewrite
-+      # https://docs.mitmproxy.org/stable/mitmproxytutorial-modifyrequests/
-+
-+      t.assertEqual("fail", curl("http://localhost:8000/old"))
-+
-+      machine.send_chars("mitmdump -s ${addonScript}\n")
-+      machine.wait_for_open_port(8080)
-+
-+      t.assertEqual("success", curl("http://localhost:8000/old", proxy=True))
-+
-+      machine.send_key("ctrl-c")
-+
-+      # replay
-+      # https://docs.mitmproxy.org/stable/mitmproxytutorial-replayrequests/
-+      # https://docs.mitmproxy.org/stable/tutorials/client-replay/
-+
-+      t.assertEqual("0", curl("http://localhost:8000/counter"))
-+
-+      machine.send_chars("mitmdump -w replay\n")
-+      machine.wait_for_open_port(8080)
-+
-+      curl("-X POST http://localhost:8000/counter", proxy=True)
-+
-+      machine.send_key("ctrl-c")
-+
-+      t.assertEqual("1", curl("http://localhost:8000/counter"))
-+
-+      machine.succeed("mitmdump -C /root/replay")
-+
-+      t.assertEqual("2", curl("http://localhost:8000/counter"))
-+    '';
-+}
+## Description
+
+This PR adds `claude-usage-monitor`, a real-time terminal monitoring tool for Claude AI token usage. The application provides live tracking of token consumption, burn rate analysis, and usage predictions by reading local usage data files created by Claude Desktop.
+
+## Package Details
+
+- **Package name**: `claude-usage-monitor`
+- **Version**: `1.0.19-unstable-2024-06-30`
+- **License**: MIT
+- **Homepage**: https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor
+- **Language**: Python
+- **Category**: Applications > Monitoring
+
+## Key Features
+
+- Real-time token usage monitoring
+- Burn rate calculation and predictions
+- Support for different Claude plans (Pro, Max)
+- Timezone-aware reset time tracking
+- Terminal-based UI with progress bars
+- No network access required (local-only operation)
+
+## Security and Privacy Analysis
+
+### ✅ Security Highlights
+- **Local-only operation**: No network access required
+- **Read-only access**: Only reads existing local files
+- **Minimal dependencies**: Only `pytz` and `rich`
+- **No authentication required**: No credentials or API keys needed
+
+### ✅ Privacy-Preserving
+- **Metadata only**: Accesses only usage statistics, not conversation content
+- **No data transmission**: All processing happens locally
+- **No tracking**: Doesn't collect or transmit user behavior data
+- **Transparent operation**: Clear data access patterns
+
+### Data Sources
+The application reads usage metadata from local JSONL files that Claude Desktop automatically creates:
+- `~/.claude/projects/*.jsonl`
+- `~/.config/claude/projects/*.jsonl`
+
+These files contain only usage statistics (timestamps, token counts, costs) and **do not contain conversation content**.
+
+## Testing
+
+- [x] Package builds successfully
+- [x] Application starts without errors
+- [x] Help command works (`claude-usage-monitor --help`)
+- [x] Gracefully handles missing data directories
+- [x] No network connections attempted
+- [x] Dependencies are correctly specified
+
+## Checklist
+
+- [x] Package follows nixpkgs conventions
+- [x] License is correctly specified (MIT)
+- [x] Dependencies are minimal and justified
+- [x] No security concerns identified
+- [x] Privacy analysis completed
+- [x] Package builds in sandbox
+- [x] Meta attributes are complete
+- [x] No tests require network access
+
+## Why This Package Should Be Included
+
+1. **Useful tool**: Helps Claude AI users monitor their token usage and costs
+2. **Privacy-focused**: Local-only operation with no data transmission
+3. **Secure**: Minimal dependencies and no network access
+4. **Well-maintained**: Active development with clear documentation
+5. **Cross-platform**: Works on all Unix-like systems
+
+## Additional Notes
+
+This package replaces an earlier approach that required external npm dependencies and network access. The current implementation is significantly more secure and privacy-friendly, making it suitable for inclusion in nixpkgs.
+
+The application is particularly useful for:
+- Developers using Claude AI for coding assistance
+- Users who want to track their API usage and costs
+- Organizations monitoring Claude AI consumption
+- Anyone interested in understanding their AI usage patterns
+
+## Related Issues/PRs
+
+#418299
+
+---
+
+**Maintainer**: Looking for a maintainer (original contributor: @zvictor)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421816
+base-commit: 5c98cf024a827d1c69f93aaf87929628036fe307

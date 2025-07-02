@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.claudecode-nvim: init at 2025-06-21
-Date: Wed, 02 Jul 2025 21:58:14 +0000
-Message-ID: <421844.merged.1751493494@nixpkgs.nixlore.dev>
-In-Reply-To: <421844@nixpkgs.nixlore.dev>
-References: <421844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
+Date: Wed, 02 Jul 2025 22:00:02 +0000
+Message-ID: <421740.rc2181048411@nixpkgs.nixlore.dev>
+In-Reply-To: <421740.patch.348be18ac4b4@nixpkgs.nixlore.dev>
+References: <421740@nixpkgs.nixlore.dev> <421740.patch.348be18ac4b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421844
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740#discussion_r2181048411
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a7fb8413774b4b3f2045738ea22fde0e8cb00bc.
+> diff --git a/pkgs/development/libraries/libxml2/common.nix b/pkgs/development/libraries/libxml2/common.nix
+> @@ -69,16 +66,8 @@ stdenv'.mkDerivation (finalAttrs: {
+>  
+>    buildInputs =
+>      lib.optionals pythonSupport [
+> -      python
+> -    ]
+> -    ++ lib.optionals (pythonSupport && python ? isPy2 && python.isPy2) [
+
+Nice. Hopefully, we will be able to drop Python 3 next year too: https://gitlab.gnome.org/GNOME/libxml2/-/issues/891

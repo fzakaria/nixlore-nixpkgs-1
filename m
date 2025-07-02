@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: backport patch for GHSA-f946-j5j2-4w5m
-Date: Wed, 02 Jul 2025 12:42:54 +0000
-Message-ID: <421774.r2978997608@nixpkgs.nixlore.dev>
-In-Reply-To: <421774@nixpkgs.nixlore.dev>
-References: <421774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monero: add `environmentFile` option
+Date: Wed, 02 Jul 2025 12:48:56 +0000
+Message-ID: <421759.c3027758792@nixpkgs.nixlore.dev>
+In-Reply-To: <421759@nixpkgs.nixlore.dev>
+References: <421759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421774#pullrequestreview-2978997608
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421759#issuecomment-3027758792
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think this solution is ok, but the standard way to handle programs with secrets and settings mixed in the same configuration file is to add an `environmentFile` option, pass it to systemd and use something like `envsubst` to splice the secrets in the service `preStart`.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+This pattern is somewhat recent, but is well enstablished: look for `envsubst` in nixos/modules/services for examples. I wanted to implement this for monero too, but never got around doing it.

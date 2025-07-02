@@ -1,108 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pycrdt-websocket: 0.15.5 -> 0.16.0
-Date: Wed, 02 Jul 2025 22:05:12 +0000
-Message-ID: <415782.c3029445643@nixpkgs.nixlore.dev>
-In-Reply-To: <415782@nixpkgs.nixlore.dev>
-References: <415782@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 22:27:57 +0000
+Message-ID: <415782.rc2181086790@nixpkgs.nixlore.dev>
+In-Reply-To: <415782.patch.31ef43d0e81f@nixpkgs.nixlore.dev>
+References: <415782@nixpkgs.nixlore.dev> <415782.patch.31ef43d0e81f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415782#issuecomment-3029445643
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415782#discussion_r2181086790
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/jupyter-server-ydoc/default.nix b/pkgs/development/python-modules/jupyter-server-ydoc/default.nix
+> @@ -13,6 +14,18 @@
+>    jupyter-collaboration,
+>  }:
+>  
+> +let
+> +  # pycrdt-websocket got breaking changes in 0.16.0 which break this package.
+> +  pycrdt-websocket' = pycrdt-websocket.overridePythonAttrs (rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 415782`
-Commit: `ee0dee78f7d67eb6daa792b98dcea89721bac162`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.pycrdt-store
-- python312Packages.pycrdt-store.dist
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.pycrdt-store
-- python313Packages.pycrdt-store.dist
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.pycrdt-store
-- python312Packages.pycrdt-store.dist
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.pycrdt-store
-- python313Packages.pycrdt-store.dist
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.pycrdt-store
-- python312Packages.pycrdt-store.dist
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.pycrdt-store
-- python313Packages.pycrdt-store.dist
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-server-ydoc
-- python312Packages.jupyter-server-ydoc.dist
-- python312Packages.pycrdt-store
-- python312Packages.pycrdt-store.dist
-- python312Packages.pycrdt-websocket
-- python312Packages.pycrdt-websocket.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-server-ydoc
-- python313Packages.jupyter-server-ydoc.dist
-- python313Packages.pycrdt-store
-- python313Packages.pycrdt-store.dist
-- python313Packages.pycrdt-websocket
-- python313Packages.pycrdt-websocket.dist
+given that pycrdt-websocket only has one user, should we just not upgrade it ? otherwise we introduce version collision ?

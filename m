@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.microsoft-kiota-serialization-json: 1.9.3 -> 1.9.5
-Date: Wed, 02 Jul 2025 10:40:33 +0000
-Message-ID: <421747.patch.21e4f5cda365@nixpkgs.nixlore.dev>
-In-Reply-To: <421747@nixpkgs.nixlore.dev>
-References: <421747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {libqalculate, qalculate-gtk, qalculate-qt}: 5.5.x -> 5.6.0
+Date: Wed, 02 Jul 2025 10:45:13 +0000
+Message-ID: <421727.r2978661640@nixpkgs.nixlore.dev>
+In-Reply-To: <421727@nixpkgs.nixlore.dev>
+References: <421727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421747/commits/21e4f5cda3659ffa5f1fca0c27e3cfb25b83faf5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421727#pullrequestreview-2978661640
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../microsoft-kiota-serialization-json/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-index d7aef7c3100e..3efa60b16cf8 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "microsoft-kiota-serialization-json";
--  version = "1.9.3";
-+  version = "1.9.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
--    tag = "microsoft-kiota-serialization-json-v${version}";
--    hash = "sha256-FUfVkJbpD0X7U7DPzyoh+84Bk7C07iLT9dmbUeliFu8=";
-+    tag = "microsoft-kiota-serialization-text-v${version}";
-+    hash = "sha256-h0sZhBIGZyhzYtCvLHRAn73HspgyOAKU3p4xSn+uXFU=";
-   };
- 
-   sourceRoot = "${src.name}/packages/serialization/json/";
+Diff LGTM and confirmed to be working in person
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

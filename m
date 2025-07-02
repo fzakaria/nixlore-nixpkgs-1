@@ -1,33 +1,101 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
-Date: Wed, 02 Jul 2025 18:42:24 +0000
-Message-ID: <419026.rc2180754568@nixpkgs.nixlore.dev>
-In-Reply-To: <419026.patch.d535e2846743@nixpkgs.nixlore.dev>
-References: <419026@nixpkgs.nixlore.dev> <419026.patch.d535e2846743@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 18:56:29 +0000
+Message-ID: <419026.r2980274596@nixpkgs.nixlore.dev>
+In-Reply-To: <419026@nixpkgs.nixlore.dev>
+References: <419026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#discussion_r2180754568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#pullrequestreview-2980274596
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -155,6 +155,18 @@ let
-> [...]
-> +      $out/*/bin/*/linux/*/lib/python3.8/lib-dynload/* \
-> +      $out/*/plugins/*/bin/*/linux/*/lib/liblldb.so \
-> +      $out/*/plugins/*/bin/*/linux/*/lib/python3.8/lib-dynload/* |
-> +    xargs patchelf \
-> +      --replace-needed libssl.so.10 libssl.so \
-> +      --replace-needed libcrypto.so.10 libcrypto.so \
-> +      --replace-needed libcrypt.so.1 libcrypt.so \
-> +      ${lib.optionalString stdenv.hostPlatform.isAarch64 "--replace-needed libxml2.so.2 libxml2.so"}
+Approved.
 
-Should this apply to all aarch platforms?
-
-```suggestion
-      ${lib.optionalString stdenv.hostPlatform.isAarch "--replace-needed libxml2.so.2 libxml2.so"}
+Tested this with my system, which [uses](https://github.com/MattSturgeon/nix-config/blob/4c0c5447ce5fd2b49e6d2fe0d0a0893ecf6a46d7/modules/home-manager/intellij.nix#L23) `addPlugins` on `idea-community-bin`.
+```sh
+sudo nixos-rebuild switch \
+  --flake 'github:MattSturgeon/nix-config' \
+  --override-input nixpkgs 'github:NixOS/nixpkgs?ref=pull/419026/merge'
 ```
+Intellij seems to launch and run fine.
 
-Or are we confident this is only needed on 64bit platforms?
+---
+
+I also ran nixpkgs-review:
+
+## `nixpkgs-review` result for [#419026](https://github.com/NixOS/nixpkgs/pull/419026)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 419026`
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/16032474545
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 10 packages built:
+
+- jetbrains.clion
+- jetbrains.dataspell
+- jetbrains.goland
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.phpstorm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 10 packages built:
+
+- jetbrains.clion
+- jetbrains.dataspell
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-bin)
+- jetbrains.idea-ultimate
+- jetbrains.phpstorm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 10 packages built:
+
+- jetbrains.clion
+- jetbrains.dataspell
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-bin)
+- jetbrains.idea-ultimate
+- jetbrains.phpstorm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 10 packages built:
+
+- jetbrains.clion
+- jetbrains.dataspell
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-bin)
+- jetbrains.idea-ultimate
+- jetbrains.phpstorm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

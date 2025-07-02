@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] formats.kdl: init
-Date: Wed, 02 Jul 2025 07:48:02 +0000
-Message-ID: <412029.c3026820832@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 08:47:25 +0000
+Message-ID: <412029.c3027002129@nixpkgs.nixlore.dev>
 In-Reply-To: <412029@nixpkgs.nixlore.dev>
 References: <412029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#issuecomment-3026820832
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#issuecomment-3027002129
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why you have to block this functionality behind a non-free license? None of its dependencies require this license. The tool has only ~100 lines of code, so it's fairly easy to implement an alternative, too.
+@aleksanaa i feel you. historically, the answer is i hadn't realized up-front, having picked up from inactive PR #295211, and haven't managed a work-around since.

@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catnip: 1.8.5 -> 1.8.7
-Date: Wed, 02 Jul 2025 00:43:05 +0000
-Message-ID: <421646.patch.cd616ab23435@nixpkgs.nixlore.dev>
-In-Reply-To: <421646@nixpkgs.nixlore.dev>
-References: <421646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] input-leap: build on Darwin at 3.0.3
+Date: Wed, 02 Jul 2025 00:43:36 +0000
+Message-ID: <421647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421646/commits/cd616ab23435cb25e6031f5f71b56d87ae095d59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catnip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #420038.
 
-diff --git a/pkgs/by-name/ca/catnip/package.nix b/pkgs/by-name/ca/catnip/package.nix
-index 7687535405e8..66fc3b97967f 100644
---- a/pkgs/by-name/ca/catnip/package.nix
-+++ b/pkgs/by-name/ca/catnip/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "catnip";
--  version = "1.8.5";
-+  version = "1.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "noriah";
-     repo = "catnip";
-     rev = "v${version}";
--    hash = "sha256-9gneteQIzbMNjg/08uq+pCbs2a32He2gL+hovxcJFzE=";
-+    hash = "sha256-M9VGpDsBambe9kXyEgDg53pKOSL2zH1ugfSbRgAiaCo=";
-   };
- 
-   vendorHash = "sha256-Hj453+5fhbUL6YMeupT5D6ydaEMe+ZQNgEYHtCUtTx4=";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421647
+base-commit: bb2e250b767c9e580bcea494374a66e66d322d4e

@@ -1,48 +1,101 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golangci-lint: 2.1.6 -> 2.2.1
-Date: Wed, 02 Jul 2025 17:08:59 +0000
-Message-ID: <421854@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_golangci-lint:_2.1.6_=E2=86=92_2.2.1?=
+Date: Wed, 02 Jul 2025 17:09:00 +0000
+Message-ID: <421854.patch.137916dc1dff@nixpkgs.nixlore.dev>
+In-Reply-To: <421854@nixpkgs.nixlore.dev>
+References: <421854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421854/commits/137916dc1dffb88fdc7b842fee6b4fa228afe14e
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/golangci/golangci-lint/releases/tag/v2.2.0
-https://github.com/golangci/golangci-lint/releases/tag/v2.2.1
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/go/golangci-lint/package.nix | 45 ++++++++++++++---------
+ 1 file changed, 28 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421854
-base-commit: 589257bf13b0f2405ac0c75138c73f880fff4e0c
+diff --git a/pkgs/by-name/go/golangci-lint/package.nix b/pkgs/by-name/go/golangci-lint/package.nix
+index 19522d6d5b0a..3bea8d9586a2 100644
+--- a/pkgs/by-name/go/golangci-lint/package.nix
++++ b/pkgs/by-name/go/golangci-lint/package.nix
+@@ -1,22 +1,24 @@
+ {
+-  buildGo124Module,
++  buildGoModule,
++  buildPackages,
+   fetchFromGitHub,
+-  lib,
+   installShellFiles,
++  lib,
++  stdenv,
+ }:
+ 
+-buildGo124Module rec {
++buildGoModule (finalAttrs: {
+   pname = "golangci-lint";
+-  version = "2.1.6";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "golangci";
+     repo = "golangci-lint";
+-    rev = "v${version}";
+-    hash = "sha256-L0TsVOUSU+nfxXyWsFLe+eU4ZxWbW3bHByQVatsTpXA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-c71Oe1PrH2PfbvOb0/gw9q/BxqC8zoxN+31FWV8rcsU=";
+   };
+ 
+-  vendorHash = "sha256-tYoAUumnHgA8Al3jKjS8P/ZkUlfbmmmBcJYUR7+5u9w=";
++  vendorHash = "sha256-iYfgvY2hboawbdzMvuSYeHeKN5E00hevk/kRz5jNlkw=";
+ 
+   subPackages = [ "cmd/golangci-lint" ];
+ 
+@@ -24,22 +26,31 @@ buildGo124Module rec {
+ 
+   ldflags = [
+     "-s"
+-    "-X main.version=${version}"
+-    "-X main.commit=v${version}"
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++    "-X main.commit=v${finalAttrs.version}"
+     "-X main.date=19700101-00:00:00"
+   ];
+ 
+-  postInstall = ''
+-    for shell in bash zsh fish; do
+-      HOME=$TMPDIR $out/bin/golangci-lint completion $shell > golangci-lint.$shell
+-      installShellCompletion golangci-lint.$shell
+-    done
+-  '';
++  postInstall =
++    let
++      golangcilintBin =
++        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
++          "$out"
++        else
++          lib.getBin buildPackages.golangci-lint;
++    in
++    ''
++      installShellCompletion --cmd golangci-lint \
++        --bash <(${golangcilintBin}/bin/golangci-lint completion bash) \
++        --fish <(${golangcilintBin}/bin/golangci-lint completion fish) \
++        --zsh <(${golangcilintBin}/bin/golangci-lint completion zsh)
++    '';
+ 
+   meta = {
+     description = "Fast linters Runner for Go";
+     homepage = "https://golangci-lint.run/";
+-    changelog = "https://github.com/golangci/golangci-lint/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/golangci/golangci-lint/blob/v${finalAttrs.version}/CHANGELOG.md";
+     mainProgram = "golangci-lint";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+@@ -47,4 +58,4 @@ buildGo124Module rec {
+       mic92
+     ];
+   };
+-}
++})

@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.gala: 8.2.3 -> 8.2.4
-Date: Wed, 02 Jul 2025 14:22:16 +0000
-Message-ID: <421541.merged.1751466136@nixpkgs.nixlore.dev>
-In-Reply-To: <421541@nixpkgs.nixlore.dev>
-References: <421541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
+Date: Wed, 02 Jul 2025 14:24:37 +0000
+Message-ID: <421104.rc2180202462@nixpkgs.nixlore.dev>
+In-Reply-To: <421104.rc2179888026@nixpkgs.nixlore.dev>
+References: <421104@nixpkgs.nixlore.dev> <421104.rc2179888026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421541
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2180202462
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50ece57333af5f1226a6384417ecc21b62f9dd5a.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -646,192 +642,200 @@ If you have any problems with formatting, please ping the [formatting team](http
+> [...]
+> +Committers typically assess three aspects:
+>  
+> -1. Whether the change's intention is necessary and desirable
+> -2. Whether the code quality of your changes is good
+> -3. Whether the artefacts produced by the code are good
+> +1. Whether the change's intention is necessary and desirable.
+> +2. Whether the code quality of your changes is good.
+> +3. Whether the produced artifacts are good.
+
+re artifacts: Maybe we can dodge the issue in the generic contribution guidelines by saying something like "3rd step to assess is specific to each type of component and their specific contribution guidelines". We link to those multiple times already.

@@ -1,15 +1,27 @@
-From: "BlockListed" <BlockListed@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] printrun: add missing platformdirs dependency
-Date: Wed, 02 Jul 2025 15:09:39 +0000
-Message-ID: <411882.c3028240841@nixpkgs.nixlore.dev>
-In-Reply-To: <411882@nixpkgs.nixlore.dev>
-References: <411882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capa: init 9.2.1
+Date: Wed, 02 Jul 2025 15:40:19 +0000
+Message-ID: <411848.rc2180387980@nixpkgs.nixlore.dev>
+In-Reply-To: <411848.patch.23af6ff78b96@nixpkgs.nixlore.dev>
+References: <411848@nixpkgs.nixlore.dev> <411848.patch.23af6ff78b96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411882#issuecomment-3028240841
-X-GitHub-Login: BlockListed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411848#discussion_r2180387980
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I fixed the stuff you wanted changed and rebased onto current master.
+> diff --git a/pkgs/by-name/ca/capa/package.nix b/pkgs/by-name/ca/capa/package.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    simple =
+> +      let
+> +        # Build tiny binary for testing
+> +        testBin = buildGoModule {
+> +          name = "hello-world";
+> +          vendorHash = null;
+> +          src = ./tests;
+> +          nativeBuildInputs = [ writableTmpDirAsHomeHook ];
+
+Yes, the Go build tries to use `$HOME`, therefore is necessary for the test.

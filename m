@@ -1,17 +1,24 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nushellPlugins.*: refactor, add checks, mark some as broken
-Date: Wed, 02 Jul 2025 16:48:58 +0000
-Message-ID: <420675.c3028561701@nixpkgs.nixlore.dev>
-In-Reply-To: <420675@nixpkgs.nixlore.dev>
-References: <420675@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: program not starting
+Date: Wed, 02 Jul 2025 17:28:32 +0000
+Message-ID: <421018.c3028668604@nixpkgs.nixlore.dev>
+In-Reply-To: <421018@nixpkgs.nixlore.dev>
+References: <421018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675#issuecomment-3028561701
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421018#issuecomment-3028668604
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe like this https://github.com/NixOS/nixpkgs/pull/421842 yes.
+> > > Can you give the kernel log? `sudo dmesg` Since the status code is 139, the error should be in there.
+> >
+> >
+> > nothing here :<
+> > ![Image](https://github.com/user-attachments/assets/cceecf31-9cf2-4088-b037-bd4a2c53fcc9)
+>
+> I mean, dmesg without grep. After the process exits with a segfault, the kernel will send a segfault message.
 
-`dontVersionCheck` etc. would make updating more complex and add extra things to think about for every plugin.
+![Image](https://github.com/user-attachments/assets/7a08db57-6f1a-4588-8f31-cab4023d5043)
+Not getting anything much here.

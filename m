@@ -1,51 +1,79 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-alertmanager-receiver: 2025.5.21 -> 2025.7.2
-Date: Wed, 02 Jul 2025 18:15:03 +0000
-Message-ID: <421872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-alertmanager-receiver: 2025.5.21 -> 2025.7.2
+Date: Wed, 02 Jul 2025 18:15:04 +0000
+Message-ID: <421872.patch.9e90ad6b301d@nixpkgs.nixlore.dev>
+In-Reply-To: <421872@nixpkgs.nixlore.dev>
+References: <421872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421872/commits/9e90ad6b301d05677ad8a17090c20d8517959917
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff : https://github.com/metio/matrix-alertmanager-receiver/compare/2025.5.21...2025.7.2
-Changelog :
-- https://github.com/metio/matrix-alertmanager-receiver/releases/tag/2025.7.2
-- https://github.com/metio/matrix-alertmanager-receiver/releases/tag/2025.6.25
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../matrix-alertmanager-receiver/package.nix  | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421872
-base-commit: 3b0f152caccf9a3bd53e675f04b2df333ed34814
+diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
+index 83f4095e941e..653e69d6cf86 100644
+--- a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
++++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
+@@ -1,28 +1,36 @@
+ {
+   lib,
+-  buildGo124Module,
++  buildGoModule,
+   fetchFromGitHub,
++  versionCheckHook,
+   nix-update-script,
+ }:
+ 
+-buildGo124Module rec {
++buildGoModule (finalAttrs: {
+   pname = "matrix-alertmanager-receiver";
+-  version = "2025.5.21";
++  version = "2025.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "metio";
+     repo = "matrix-alertmanager-receiver";
+-    tag = version;
+-    hash = "sha256-W0dvaJ1o43un5UskAmpKomZjIHiclOoiOkxGawP0fyk=";
++    tag = finalAttrs.version;
++    hash = "sha256-Dz2oP3lNxO75Lqmke0WprvI1yuuQIv3HffNxMYCSJso=";
+   };
+ 
+-  vendorHash = "sha256-ZM7qA73fPPRgs378uDQoYs32e7i8LmBjqZ7RjzWEW28=";
++  vendorHash = "sha256-+tkxK3h6N45XA4OvdNYrRFNbqJLGflY2v8oF36Gpwm4=";
++
++  env.CGO_ENABLED = "0";
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+-    "-X main.matrixAlertmanagerReceiverVersion=${version}"
++    "-X main.matrixAlertmanagerReceiverVersion=${finalAttrs.version}"
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
+   ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+@@ -31,9 +39,9 @@ buildGo124Module rec {
+   meta = {
+     description = "Alertmanager client that forwards alerts to a Matrix room";
+     homepage = "https://github.com/metio/matrix-alertmanager-receiver";
+-    changelog = "https://github.com/metio/matrix-alertmanager-receiver/releases/tag/${version}";
++    changelog = "https://github.com/metio/matrix-alertmanager-receiver/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ liberodark ];
+     mainProgram = "matrix-alertmanager-receiver";
+   };
+-}
++})

@@ -1,49 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.5.21 -> 2025.6.25
-Date: Wed, 02 Jul 2025 18:09:08 +0000
-Message-ID: <419939.c3028853388@nixpkgs.nixlore.dev>
-In-Reply-To: <419939@nixpkgs.nixlore.dev>
-References: <419939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
+Date: Wed, 02 Jul 2025 18:36:45 +0000
+Message-ID: <419604.r2980255492@nixpkgs.nixlore.dev>
+In-Reply-To: <419604@nixpkgs.nixlore.dev>
+References: <419604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419939#issuecomment-3028853388
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#pullrequestreview-2980255492
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 419939`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16032410396
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- matrix-alertmanager-receiver
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- matrix-alertmanager-receiver
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- matrix-alertmanager-receiver
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- matrix-alertmanager-receiver
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

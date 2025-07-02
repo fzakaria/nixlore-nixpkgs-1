@@ -1,27 +1,19 @@
 From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] homebox: 0.19.0 -> 0.20.2
-Date: Wed, 02 Jul 2025 10:38:57 +0000
-Message-ID: <421105.rc2179723842@nixpkgs.nixlore.dev>
-In-Reply-To: <421105.rc2179346555@nixpkgs.nixlore.dev>
-References: <421105@nixpkgs.nixlore.dev> <421105.rc2179346555@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 10:40:15 +0000
+Message-ID: <421105.r2978644426@nixpkgs.nixlore.dev>
+In-Reply-To: <421105@nixpkgs.nixlore.dev>
+References: <421105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421105#discussion_r2179723842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421105#pullrequestreview-2978644426
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
-> @@ -64,12 +64,16 @@ buildGo123Module {
-> [...]
->    ldflags = [
->      "-s"
->      "-w"
->      "-extldflags=-static"
-> -    "-X main.version=${version}"
-> -    "-X main.commit=${version}"
-> +    "-X main.version=v${version}"
-> +    "-X main.commit=v${version}"
+Approved.
 
-Should now. Thx.
+One small suggestion, otherwise looks good. Great to have another maintainer added. Thanks for that.
+
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

@@ -1,46 +1,116 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ckdl: refactor; python3Packages.ckdl: init
-Date: Wed, 02 Jul 2025 17:59:43 +0000
-Message-ID: <421867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ckdl: refactor
+Date: Wed, 02 Jul 2025 17:59:44 +0000
+Message-ID: <421867.patch.21aa2c5b7c9d@nixpkgs.nixlore.dev>
+In-Reply-To: <421867@nixpkgs.nixlore.dev>
+References: <421867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421867/commits/21aa2c5b7c9dba07a2bc0fd9018cd2d184211049
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ck/ckdl/package.nix | 50 ++++++++++++++++++--------------
+ 1 file changed, 28 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421867
-base-commit: 43c2a5ee13f3f9442854b940ca2214d8b6479e34
+diff --git a/pkgs/by-name/ck/ckdl/package.nix b/pkgs/by-name/ck/ckdl/package.nix
+index 31645226d879..489006fd14f6 100644
+--- a/pkgs/by-name/ck/ckdl/package.nix
++++ b/pkgs/by-name/ck/ckdl/package.nix
+@@ -1,32 +1,39 @@
+ {
+-  pkgs,
+   lib,
++  stdenv,
++  fetchFromGitHub,
+   cmake,
+   ninja,
+   sphinx,
+   python3Packages,
+-  ...
++  ctestCheckHook,
++  enableShared ? (!stdenv.hostPlatform.isStatic),
+ }:
+ 
+-pkgs.stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ckdl";
+   version = "1.0";
+ 
+-  src = pkgs.fetchFromGitHub {
++  src = fetchFromGitHub {
+     owner = "tjol";
+     repo = "ckdl";
+-    tag = "1.0";
++    tag = finalAttrs.version;
+     hash = "sha256-qEfRZzoUQZ8umdWgx+N4msjPBbuwDtkN1kNDfZicRjY=";
+   };
+ 
+   outputs = [
+     "bin"
+     "dev"
+-    "lib"
+     "doc"
+     "out"
+   ];
+ 
++  postBuild = ''
++    pushd ../doc
++    make singlehtml
++    popd
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -35,32 +42,31 @@ pkgs.stdenv.mkDerivation {
+   ];
+ 
+   cmakeFlags = [
+-    (lib.cmakeBool "BUILD_TESTS" true)
++    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "BUILD_SHARED_LIBS" enableShared)
+   ];
+ 
+-  postPatch = ''
+-    cd doc
+-    make singlehtml
+-    mkdir -p $doc/share/doc
+-    mv _build/singlehtml $doc/share/doc/ckdl
++  nativeCheckInputs = [ ctestCheckHook ];
+ 
+-    cd ..
+-  '';
++  doCheck = true;
+ 
+   postInstall = ''
+-    mkdir -p $bin/bin
+-
+     # some tools that are important for debugging.
+     # idk why they are not copied to bin by cmake, but I’m too tired to figure it out
+-    install src/utils/ckdl-tokenize $bin/bin
+-    install src/utils/ckdl-parse-events $bin/bin
+-    install src/utils/ckdl-cat $bin/bin
+-    touch $out
++    for exe in src/utils/ckdl-{tokenize,parse-events,cat}; do
++      ${lib.optionalString enableShared "patchelf --set-rpath $out/lib $exe"}
++      install -Dm755 $exe -t $bin/bin
++    done
++
++    mkdir -p $doc/share/doc
++    mv ../doc/_build/singlehtml $doc/share/doc/ckdl
+   '';
+ 
+   meta = {
+-    description = "ckdl is a C (C11) library that implements reading and writing the KDL Document Language.";
++    description = "C (C11) library that implements reading and writing the KDL Document Language";
++    homepage = "https://ckdl.readthedocs.io";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ aleksana ];
+   };
+-}
++})

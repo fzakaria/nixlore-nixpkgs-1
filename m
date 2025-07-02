@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: viber: missing shared library libxml2
-Date: Wed, 02 Jul 2025 09:44:36 +0000
-Message-ID: <421440.c3027189389@nixpkgs.nixlore.dev>
-In-Reply-To: <421440@nixpkgs.nixlore.dev>
-References: <421440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.schedula: init at 1.5.62
+Date: Wed, 02 Jul 2025 09:54:44 +0000
+Message-ID: <421536.c3027221829@nixpkgs.nixlore.dev>
+In-Reply-To: <421536@nixpkgs.nixlore.dev>
+References: <421536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421440#issuecomment-3027189389
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421536#issuecomment-3027221829
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Also why adding a library to `home.packages`? It's not gonna be used from there + you already wrapped the program with it)
+Thanks! However, the logs report 5 failures and 96 successes on darwin. I think we should:
+1. Try `__darwinAllowLocalNetworking = true`
+2. Skip the failing tests

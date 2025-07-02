@@ -1,25 +1,27 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Wed, 02 Jul 2025 07:46:02 +0000
-Message-ID: <419604.c3026814947@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
+Date: Wed, 02 Jul 2025 07:56:56 +0000
+Message-ID: <420043.rc2179386045@nixpkgs.nixlore.dev>
+In-Reply-To: <420043.rc2178705760@nixpkgs.nixlore.dev>
+References: <420043@nixpkgs.nixlore.dev> <420043.rc2178705760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3026814947
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2179386045
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Don't know if yarn is easier to build w/ nixpkgs.
-> 
-> There's mkYarnPackage, so that would be a lot easier
-> 
-> We would need to get a yarn.lock committed upstream, as putting it in nixpkgs is probably not okay (@thdxr would y'all be okay with that?)
-> 
-> [nixos.org/manual/nixpkgs/stable#javascript-upstream-package-manager](https://nixos.org/manual/nixpkgs/stable/#javascript-upstream-package-manager)
+> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
+> @@ -4,15 +4,82 @@
+> [...]
+> +              bool
+> +              nonEmptyStr
+> +              path
+> +              int
+> +            ])
+> +          );
+> +        options = {
+> +          # space_left needs to be larger than admin_space_left, yet they default to be the same if left open.
 
-The `mkYarnPackage` function is planned to be deprecated in the near future (see https://github.com/NixOS/nixpkgs/issues/324246). Therefore, we should use `yarnConfigHook` and `yarnBuildHook` instead. 
-
-I have started updating the derivation accordingly, but a working solution is not ready yet. For now, I will generate a `yarn.lock` file and include it in `nixpkgs`.
+wrote an assert. It will *not* check the case where one is % and the other absolute, but it does check %/% and abs/abs

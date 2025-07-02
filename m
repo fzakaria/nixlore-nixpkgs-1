@@ -1,44 +1,49 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] charmcraft: 3.5.1 -> 3.5.2
-Date: Wed, 02 Jul 2025 15:52:01 +0000
-Message-ID: <421826.c3028386572@nixpkgs.nixlore.dev>
-In-Reply-To: <421826@nixpkgs.nixlore.dev>
-References: <421826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.13.11 -> 0.13.13
+Date: Wed, 02 Jul 2025 15:53:33 +0000
+Message-ID: <421825.c3028391377@nixpkgs.nixlore.dev>
+In-Reply-To: <421825@nixpkgs.nixlore.dev>
+References: <421825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421826#issuecomment-3028386572
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421825#issuecomment-3028391377
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 421826`
-Commit: `7eda8b09dff9c328902bbdcee25cb42474727bd0`
+Command: `nixpkgs-review pr 421825`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16029693976
 
 ---
-### `x86_64-linux`
+### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 1 package built:
 
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-parts
-- python312Packages.craft-parts.dist
-- python312Packages.craft-store
-- python312Packages.craft-store.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-parts
-- python313Packages.craft-parts.dist
-- python313Packages.craft-store
-- python313Packages.craft-store.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+- typstyle
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- typstyle

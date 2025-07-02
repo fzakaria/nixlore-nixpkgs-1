@@ -1,31 +1,27 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] k9s: add devusb to maintainers
-Date: Wed, 02 Jul 2025 12:17:21 +0000
-Message-ID: <421770.patch.bf67e85cf24c@nixpkgs.nixlore.dev>
-In-Reply-To: <421770@nixpkgs.nixlore.dev>
-References: <421770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxwitness-client: init at 6.0.3.40736
+Date: Wed, 02 Jul 2025 12:19:41 +0000
+Message-ID: <421568.rc2179909452@nixpkgs.nixlore.dev>
+In-Reply-To: <421568.patch.c7526f423c8b@nixpkgs.nixlore.dev>
+References: <421568@nixpkgs.nixlore.dev> <421568.patch.c7526f423c8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421770/commits/bf67e85cf24c9be7578fda493b216abceb5d6a48
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421568#discussion_r2179909452
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6186ef38a017e7ffca0502ec254bb41aade70661)
----
- pkgs/by-name/k9/k9s/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/nx/nxwitness-client/package.nix b/pkgs/by-name/nx/nxwitness-client/package.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +  xcbutilrenderutil,
+> +  xcbutilwm,
+> +}:
+> +let
+> +  version = "6.0.3";
+> +  build = "40736";
+> +
+> +  libxml2_13 = libxml2.overrideAttrs rec {
 
-diff --git a/pkgs/by-name/k9/k9s/package.nix b/pkgs/by-name/k9/k9s/package.nix
-index 199fa6186ae3..114898d3c0a2 100644
---- a/pkgs/by-name/k9/k9s/package.nix
-+++ b/pkgs/by-name/k9/k9s/package.nix
-@@ -75,6 +75,7 @@ buildGoModule rec {
-       markus1189
-       bryanasdev000
-       qjoly
-+      devusb
-       ryan4yin
-     ];
-   };
+I think we just yesterday added knownVulnerabilities to this version https://github.com/NixOS/nixpkgs/blob/e6ff9e9481fdb7877f3be5991d3f583d4fad3bbf/pkgs/applications/networking/remote/citrix-workspace/generic.nix#L93-L104

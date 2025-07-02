@@ -1,13 +1,13 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Tue, 01 Jul 2025 21:51:21 +0000
-Message-ID: <388463.rc2178600302@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 18:02:10 +0000
+Message-ID: <388463.rc2180664556@nixpkgs.nixlore.dev>
 In-Reply-To: <388463.rc2177760296@nixpkgs.nixlore.dev>
 References: <388463@nixpkgs.nixlore.dev> <388463.rc2177760296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2178600302
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2180664556
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          mail_path = ${cfg.mailLocation}
 
-Oh, didn’t see your message. Yeah, not sure either what will happen if mail_driver is empty. But if you can just add it to extraConfig, then good enough for me.
+looking at this again, maybe it's fine to leave `mail_driver` empty & have Dovecot auto-detect the correct format... it's upstream's default and it would be easier for users of this module in case they want to manually change the format

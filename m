@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morewaita-icon-theme: 48.2 -> 48.3
-Date: Wed, 02 Jul 2025 19:29:01 +0000
-Message-ID: <421663.merged.1751484541@nixpkgs.nixlore.dev>
-In-Reply-To: <421663@nixpkgs.nixlore.dev>
-References: <421663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: 0.48.1 -> 0.49.0
+Date: Wed, 02 Jul 2025 19:29:32 +0000
+Message-ID: <421690.merged.1751484572@nixpkgs.nixlore.dev>
+In-Reply-To: <421690@nixpkgs.nixlore.dev>
+References: <421690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421690
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44535c26ebf7d7f5750fcf0a713f77247a436bdf.
+Merged into master as 6e39f46bc9a31814c8675ff7e2e66c3b17965d88.

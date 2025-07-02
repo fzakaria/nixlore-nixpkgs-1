@@ -1,37 +1,56 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] licenses: add NVPLv7+
-Date: Wed, 02 Jul 2025 07:00:20 +0000
-Message-ID: <421700.patch.59091e107b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] json2kdl: init at 0.2.0
+Date: Wed, 02 Jul 2025 07:00:21 +0000
+Message-ID: <421700.patch.e4c8262dd4e5@nixpkgs.nixlore.dev>
 In-Reply-To: <421700@nixpkgs.nixlore.dev>
 References: <421700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421700/commits/59091e107b93750a9d4d744d882d0fb16b3c25c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421700/commits/e4c8262dd4e566c0d6dd220aa85b7bac882a7867
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/js/json2kdl/package.nix | 31 ++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/js/json2kdl/package.nix
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 7204e5e539c6..a4b2bca7788d 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -1074,6 +1074,14 @@ lib.mapAttrs mkLicense (
-       redistributable = true;
-     };
- 
-+    nvpl7Plus = {
-+      shortName = "NVPLv7+";
-+      fullName = "Nonviolent Public License v7 or later";
-+      url = "https://git.pixie.town/thufie/npl-builder/src/branch/main/nvpl.md";
-+      free = false;
-+      redistributable = true;
-+    };
+diff --git a/pkgs/by-name/js/json2kdl/package.nix b/pkgs/by-name/js/json2kdl/package.nix
+new file mode 100644
+index 000000000000..8dd35df0f5de
+--- /dev/null
++++ b/pkgs/by-name/js/json2kdl/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
 +
-     obsidian = {
-       fullName = "Obsidian End User Agreement";
-       url = "https://obsidian.md/eula";
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "json2kdl";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "AgathaSorceress";
++    repo = "json2kdl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-NVpIHbv7vbppe+g7YK9OY2oL7axmqG8Kmuv4kO8Jyjs=";
++  };
++
++  cargoHash = "sha256-PK/DduEy0BfHt0asEUR41lvUl++w/UTqZ0HFSuO2OVI=";
++
++  meta = {
++    description = "Program that converts JSON files to KDL";
++    homepage = "https://github.com/AgathaSorceress/json2kdl";
++    license = lib.licenses.nvpl7Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [
++      feathecutie
++      kiara
++    ];
++    mainProgram = "json2kdl";
++  };
++})

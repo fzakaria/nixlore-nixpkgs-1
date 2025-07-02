@@ -1,35 +1,54 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sideband: init at 1.6.1
-Date: Wed, 02 Jul 2025 06:31:38 +0000
-Message-ID: <421656.rc2179230522@nixpkgs.nixlore.dev>
-In-Reply-To: <421656.patch.d9adaa3f712f@nixpkgs.nixlore.dev>
-References: <421656@nixpkgs.nixlore.dev> <421656.patch.d9adaa3f712f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gost: 3.0.0 -> 3.1.0; use finalAttrs; add updateScript; add maintainer moraxyc; add missing ldflags
+Date: Wed, 02 Jul 2025 06:32:36 +0000
+Message-ID: <421691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421656#discussion_r2179230522
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421691
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sideband/package.nix b/pkgs/by-name/si/sideband/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    xsel
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Extensible Reticulum LXMF messaging and LXST telephony client";
-> +    homepage = "https://github.com/markqvist/Sideband";
-> +    license = licenses.cc-by-nc-sa-40;
-> +  };
+- **gost: use finalAttrs**
+- **gost: add updateScript**
+- **gost: add maintainer moraxyc**
+Since I use it daily
+- **gost: add missing ldflags**
+https://github.com/go-gost/gost/blob/dc6fe595e0fc00c0d44b1775e8081d5340cd932e/.goreleaser.yaml#L39
+- **gost: 3.0.0 -> 3.1.0**
 
-```suggestion
-  meta = {
-    description = "Extensible Reticulum LXMF messaging and LXST telephony client";
-    homepage = "https://github.com/markqvist/Sideband";
-    license = lib.licenses.cc-by-nc-sa-40;
-    mainProgram = "sideband";
-  };
-```
-https://github.com/markqvist/Sideband/blob/2d7b5d2527884a0bdcc0acc436072017fad333dc/setup.py#L113
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421691
+base-commit: a3fdaa18e767df4c52314151405011cd01580e1b

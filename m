@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swagger-typescript-api: init at 13.2.2
-Date: Tue, 17 Jun 2025 16:24:34 +0000
-Message-ID: <362472.merged.1750177474@nixpkgs.nixlore.dev>
-In-Reply-To: <362472@nixpkgs.nixlore.dev>
-References: <362472@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sparrow aarch64
+Date: Wed, 02 Jul 2025 02:12:38 +0000
+Message-ID: <362516.c3026112294@nixpkgs.nixlore.dev>
+In-Reply-To: <362516@nixpkgs.nixlore.dev>
+References: <362516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362472
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362516#issuecomment-3026112294
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fd779f96087360288da090c83c86e8192fafbe3.
+@emmanuelrosa I'm willing to help maintain and test aarch64-linux (and later aarch64-darwin)

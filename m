@@ -1,49 +1,31 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.5.21 -> 2025.7.2
-Date: Wed, 02 Jul 2025 18:24:49 +0000
-Message-ID: <421872.c3028911050@nixpkgs.nixlore.dev>
-In-Reply-To: <421872@nixpkgs.nixlore.dev>
-References: <421872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zulu: add version check in passthru.tests
+Date: Wed, 02 Jul 2025 18:25:08 +0000
+Message-ID: <421637.rc2180717671@nixpkgs.nixlore.dev>
+In-Reply-To: <421637.rc2180551519@nixpkgs.nixlore.dev>
+References: <421637@nixpkgs.nixlore.dev> <421637.rc2180551519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421872#issuecomment-3028911050
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421637#discussion_r2180717671
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
+> @@ -141,6 +141,18 @@ let
+> [...]
+> +      # Our Zulu 23 package is a special case (and should be deleted as it is End-of-Life)
+> +      expected_version=$(if [[ "${dist.jdkVersion}" == 23* ]]; then echo 23; else echo "${dist.jdkVersion}"; fi)
+> +      echo "Output is: $output"
+> +      echo "$output" | grep -q "$expected_version"
+> +      echo "$output" | grep -q "OpenJDK"
+> +      echo "$output" | grep -q "Zulu"
+> +    '';
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Oh, that's nice!
 
-Command: `nixpkgs-review pr 421872`
+Maybe these tests should be `passthru` tests anyway?
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16032709430
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- matrix-alertmanager-receiver
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- matrix-alertmanager-receiver
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- matrix-alertmanager-receiver
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- matrix-alertmanager-receiver
+Maybe `testVersion` could be extended to also take an optional list of additional keywords (or patterns) that must be found?

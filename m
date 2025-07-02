@@ -1,170 +1,52 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bug: Many desktop entries for Krita & Okular
-Date: Wed, 02 Jul 2025 13:32:54 +0000
-Message-ID: <421790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pixelorama: 1.1.1 -> 1.1.2
+Date: Wed, 02 Jul 2025 13:37:51 +0000
+Message-ID: <421791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421790
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421791
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bug: Many desktop entries for Krita & Okular
+Changelog:
+https://github.com/Orama-Interactive/Pixelorama/releases/tag/v1.1.2 Diff:
+https://github.com/Orama-Interactive/Pixelorama/compare/v1.1.1...v1.1.2
 
-I am using NixOS 25.05 and Gnome/XORG.
+Resolves: #421608
 
-When I click any file, and then `"Open with"`, I see many many entries for Krita & Okular, this is a bit disturbing:
+## Things done
 
-![Image](https://github.com/user-attachments/assets/a53f1cb6-2ffe-4cac-9ac4-373fef0eec20)
-![Image](https://github.com/user-attachments/assets/8e7f5d29-90bc-4a54-80eb-ff997dbc01c9)
-
-I think the problem is how those two applications are packaged.
-
-Maybe this helps, try the following commands and check the output:
-
-`find /nix/store -name "okular*.desktop"`
-
-```
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_ghostview.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_fb.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_md.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_epub.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_kimgio.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_mobi.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_xps.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_comicbook.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_pdf.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_fax.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_dvi.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_djvu.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_tiff.desktop
-/nix/store/2m6n5kmf6q5pnagkr0b5nz9ssx4ywqs5-okular-25.04.2/share/applications/okularApplication_txt.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_ghostview.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_fb.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_md.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_epub.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_kimgio.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_mobi.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_xps.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_comicbook.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_pdf.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_fax.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_dvi.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_djvu.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_tiff.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/okularApplication_txt.desktop
-```
-
-`find /nix/store -name "krita*.desktop"`
-
-```
-/nix/store/8p24q67xq592xsl0c6jimz9hxsl3m4s5-kio-5.116.0/share/kservices5/searchproviders/krita.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_channels2layers.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_plugin_importer.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_tenbrushes.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_photobash_images.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_lastdocumentsdocker.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_assignprofiledialog.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_comics_project_management_tools.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_krita_script_starter.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_colorspace.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_quick_settings_docker.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_batch_exporter.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_filtermanager.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_mixer_slider_docker.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_documenttools.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_exportlayers.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_scripter.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/krita/pykrita/kritapykrita_tenscripts.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_ora.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_heif.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_xcf.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_spriter.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_exr.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_raw.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_png.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_qimageio.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_tga.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_heightmap.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_kra.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_jp2.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_psd.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_jpeg.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_jxl.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_webp.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_brush.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_svg.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_gif.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_csv.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_krz.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_tiff.desktop
-/nix/store/hqpp4zcaimj73b8m37kn4ygx5xn97lhb-krita-unwrapped-5.2.9/share/applications/krita_pdf.desktop
-/nix/store/hfylsf8c1cs4x9l1yvvlrmlhrcgdbnkv-kio-6.14.0/share/kf6/searchproviders/krita.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_channels2layers.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_plugin_importer.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_tenbrushes.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_photobash_images.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_lastdocumentsdocker.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_assignprofiledialog.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_comics_project_management_tools.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_krita_script_starter.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_colorspace.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_quick_settings_docker.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_batch_exporter.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_filtermanager.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_mixer_slider_docker.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_documenttools.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_exportlayers.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_scripter.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/krita/pykrita/kritapykrita_tenscripts.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_ora.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_heif.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_xcf.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_spriter.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_exr.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_raw.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_png.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_qimageio.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_tga.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_heightmap.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_kra.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_jp2.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_psd.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_jpeg.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_jxl.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_webp.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_brush.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_svg.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_gif.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_csv.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_krz.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_tiff.desktop
-/nix/store/nzag9nka1dzx032x864pi327g13845q2-krita-5.2.9/share/applications/krita_pdf.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_ora.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_heif.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_xcf.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_spriter.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_exr.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_raw.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_png.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_qimageio.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_tga.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_heightmap.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_kra.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_jp2.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_psd.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_jpeg.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_jxl.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_webp.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_brush.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_svg.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_gif.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_csv.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_krz.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_tiff.desktop
-/nix/store/3p8hnv408baz9in7cm5yzxlv0apmdpam-system-path/share/applications/krita_pdf.desktop
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/421790
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421791
+base-commit: 12d516726903aae3c89fe2b6b65a6880c7101c25

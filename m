@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
-Date: Wed, 02 Jul 2025 22:52:13 +0000
-Message-ID: <421740.rc2181109472@nixpkgs.nixlore.dev>
-In-Reply-To: <421740.rc2181034574@nixpkgs.nixlore.dev>
-References: <421740@nixpkgs.nixlore.dev> <421740.rc2181034574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: refactor json.load() logic for better error message
+Date: Wed, 02 Jul 2025 22:52:30 +0000
+Message-ID: <421916.c3029565358@nixpkgs.nixlore.dev>
+In-Reply-To: <421916@nixpkgs.nixlore.dev>
+References: <421916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740#discussion_r2181109472
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421916#issuecomment-3029565358
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-
-I added an extra commit with only the rename. It works locally with `git blame` by not my name for the whole file, but on this PR page at Files changed, it still shows up as a completely new file
-
-Let me know if I should keep the main code at `default.nix` instead
+I think for a user‐facing error a print is more appropriate. Tools shouldn’t throw exceptions to the user unless something went wrong internally. But it should `sys.exit(1)` after printing the error (to `sys.stderr`).

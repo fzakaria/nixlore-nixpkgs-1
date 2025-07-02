@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-leap: build on Darwin at 3.0.3
-Date: Wed, 02 Jul 2025 00:43:36 +0000
-Message-ID: <420038.c3025945820@nixpkgs.nixlore.dev>
-In-Reply-To: <420038@nixpkgs.nixlore.dev>
-References: <420038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
+Date: Wed, 02 Jul 2025 06:15:28 +0000
+Message-ID: <420043.rc2179205904@nixpkgs.nixlore.dev>
+In-Reply-To: <420043.rc2178705760@nixpkgs.nixlore.dev>
+References: <420043@nixpkgs.nixlore.dev> <420043.rc2178705760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420038#issuecomment-3025945820
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2179205904
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #421647
+> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
+> @@ -4,15 +4,82 @@
+> [...]
+> +              bool
+> +              nonEmptyStr
+> +              path
+> +              int
+> +            ])
+> +          );
+> +        options = {
+> +          # space_left needs to be larger than admin_space_left, yet they default to be the same if left open.
+
+Maybe. Problem is, this does not have to be a number, it can also be e.g. `"10%"`, and the other can be a number, making assertions extremely awkward (and fully impossible if one is % and the other is absolute).

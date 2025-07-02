@@ -1,23 +1,17 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv: allow preserving meta fields in derivation
-Date: Wed, 02 Jul 2025 22:30:21 +0000
-Message-ID: <420575.c3029507388@nixpkgs.nixlore.dev>
-In-Reply-To: <420575@nixpkgs.nixlore.dev>
-References: <420575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libarchive: Remove dependency on e2fsprogs
+Date: Wed, 02 Jul 2025 23:44:11 +0000
+Message-ID: <420658.c3029694764@nixpkgs.nixlore.dev>
+In-Reply-To: <420658@nixpkgs.nixlore.dev>
+References: <420658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420575#issuecomment-3029507388
-X-GitHub-Login: Princemachiavelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420658#issuecomment-3029694764
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So we'll have a list of meta attribute which gets added to the derivation as well. And `mainProgram`.
-> 
-> It would be nice if we can come up with another name (other than `meta`) to place them, I think.
+~~We just added `libarchive` support to `e2fsprogs` in https://github.com/NixOS/nixpkgs/pull/408333. Shouldn’t we just consider making it unconditional now? I’m not sure what the closure size difference is, but nothing in the tree turned it off.~~
 
-Thanks, I've added `mainProgram`. Altough, `mainProgram` is an example of an attribute that previously would not cause a package rebuild so including it in `preserveMetaFields` from this PR now *would* cause a rebuild. But not a huge concern, since `mainProgram` likely won't ever change. 
-
-I've renamed the new derivation field to `nixMetaJSON`.
-
-Additionally, I've added a setupHook to also write this `nixMetaJSON` to the derivation output.
+Edit: Misread the PR, sorry.

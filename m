@@ -1,17 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] strictdoc: 0.0.58 -> 0.9.1
-Date: Wed, 02 Jul 2025 10:23:05 +0000
-Message-ID: <418354.c3027308230@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 10:59:07 +0000
+Message-ID: <418354.c3027418499@nixpkgs.nixlore.dev>
 In-Reply-To: <418354@nixpkgs.nixlore.dev>
 References: <418354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418354#issuecomment-3027308230
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418354#issuecomment-3027418499
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, no response from upstream. 
-
-@emilazy, do you have thoughts about the workaround that this PR proposes? I'm not fond of it, but it would at least get us an Apache-2.0 `strictdoc` package. `html2pdf4doc` is so niche it's probably not going to be used outside of `strictdoc` anyway and if some project decides to use it they can negotiate the license themselves.
+I would be okay shipping it as `lib.licenses.unfree` unconditionally. I don’t think we should implement their claimed licensing because it seems legally incoherent to me, and I’m therefore not certain that we can treat it as Apache 2.0 in any context. If we felt confident about doing that, then we could just mark it as Apache 2.0 in the package itself.

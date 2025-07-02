@@ -1,29 +1,46 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zipline: set meta.platforms
-Date: Wed, 02 Jul 2025 13:04:25 +0000
-Message-ID: <421785.patch.547e53c32fa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zipline: 4.1.2 -> 4.2.0
+Date: Wed, 02 Jul 2025 13:04:26 +0000
+Message-ID: <421785.patch.858c3ec49996@nixpkgs.nixlore.dev>
 In-Reply-To: <421785@nixpkgs.nixlore.dev>
 References: <421785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421785/commits/547e53c32fa333cadf3291571946181084d3877a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421785/commits/858c3ec499964bb3d3114ef1320d081061e3bb94
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/diced/zipline/releases/tag/v4.2.0
+Diff: https://github.com/diced/zipline/compare/v4.1.2...v4.2.0
 ---
- pkgs/by-name/zi/zipline/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/zi/zipline/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
-index 9cf1f5508e27..1796d221deb1 100644
+index 1796d221deb1..22deed18f2c6 100644
 --- a/pkgs/by-name/zi/zipline/package.nix
 +++ b/pkgs/by-name/zi/zipline/package.nix
-@@ -121,5 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ defelo ];
-     mainProgram = "zipline";
-+    platforms = lib.platforms.linux;
+@@ -32,18 +32,18 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zipline";
+-  version = "4.1.2";
++  version = "4.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "diced";
+     repo = "zipline";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xxe64tGxZ2Udr+p21CKTZCHJ19ZOsdgPLlil+v+j5j4=";
++    hash = "sha256-zm2xNhWghg/Pa9LhLzV+AG/tfiSjAiSnGs8OMnC0Tpw=";
    };
- })
+ 
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-O8RLaKff4Dj/JDeUOyf7GtcFcOu/aOuclyaZmVqVi5s=";
++    hash = "sha256-kIneqtLPZ29PzluKUGO4XbQYHbNddu0kTfoP4C22k7U=";
+   };
+ 
+   buildInputs = [

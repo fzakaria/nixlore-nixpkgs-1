@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
-Date: Wed, 02 Jul 2025 18:39:42 +0000
-Message-ID: <420043.rc2180749926@nixpkgs.nixlore.dev>
-In-Reply-To: <420043.patch.ee774bb6244c@nixpkgs.nixlore.dev>
-References: <420043@nixpkgs.nixlore.dev> <420043.patch.ee774bb6244c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
+Date: Wed, 02 Jul 2025 18:41:36 +0000
+Message-ID: <419604.rc2180753117@nixpkgs.nixlore.dev>
+In-Reply-To: <419604.rc2179971012@nixpkgs.nixlore.dev>
+References: <419604@nixpkgs.nixlore.dev> <419604.rc2179971012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2180749926
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#discussion_r2180753117
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -4,15 +4,226 @@
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -1,60 +1,147 @@
 > [...]
-> +            type = lib.types.either lib.types.int (lib.types.strMatching "[0-9]+%");
-> +            default = 75;
-> +            description = ''
-> +              If the free space in the filesystem containing log_file drops below this value, the audit daemon takes the action specified by
-> +              {option}`space_left_action`. If the value of {option}`space_left` is specified as a whole number, it is interpreted as an absolute size in megabytes
-> +              (MiB). If the value is specified as a number between 1 and 99 followed by a percentage sign (e.g., 5%), the audit daemon calculates
-> +              the absolute size in megabytes based on the size of the filesystem  containing  {option}`log_file`. (E.g., if the filesystem containing
-> +              {option}`log_file` is 2 gigabytes in size, and {option}`space_left` is set to 25%, then the audit daemon sets {option}`space_left` to approximately 500 megabytes.
+> +  buildPhase = ''
+> +    runHook preBuild
+>  
+> -  passthru.updateScript = nix-update-script { };
+> +    export MODELS_JSON="$(cat ${modelsDevData})"
+> +    bun build --define OPENCODE_VERSION="'${version}'" --compile --minify --target=${
+> +      bun-target.${stdenv.hostPlatform.system}
+> +    } --outfile=opencode ./packages/opencode/src/index.ts ${opencode-tui}/bin/opencode
 
-Which could mean that you are talking about gibibytes here.
+Thanks!

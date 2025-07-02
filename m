@@ -1,15 +1,28 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claudia: init at unstable-2025-07-02
-Date: Wed, 02 Jul 2025 20:25:15 +0000
-Message-ID: <421898.c3029224779@nixpkgs.nixlore.dev>
-In-Reply-To: <421898@nixpkgs.nixlore.dev>
-References: <421898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-25.05] bruno: 2.2.0 -> 2.6.1, fix version in side bar and about page (2nd attempt)
+Date: Wed, 02 Jul 2025 20:25:49 +0000
+Message-ID: <421577.c3029226094@nixpkgs.nixlore.dev>
+In-Reply-To: <421577@nixpkgs.nixlore.dev>
+References: <421577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421898#issuecomment-3029224779
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421577#issuecomment-3029226094
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I have no idea how to build for darwin. I tried but apparently it doesn't work. I'll just remove the darwin build for now.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421577`
+Commit: `1cb15c9696eb1f64479274546cc800cddd6d904e`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- bruno
+- bruno-cli

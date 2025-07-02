@@ -1,82 +1,102 @@
 From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.lxst: init at 0.3.0
-Date: Wed, 02 Jul 2025 01:13:58 +0000
-Message-ID: <421656.patch.c4cde9658047@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] sideband: init at 1.6.1
+Date: Wed, 02 Jul 2025 01:13:59 +0000
+Message-ID: <421656.patch.d9adaa3f712f@nixpkgs.nixlore.dev>
 In-Reply-To: <421656@nixpkgs.nixlore.dev>
 References: <421656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421656/commits/c4cde9658047b23bc1b095c8f740bce927287ba7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421656/commits/d9adaa3f712f73cbad25adbce6b67462ea38bd9b
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lxst/default.nix           | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/lxst/default.nix
+ .../si/sideband/fix-kv-packaging.patch        | 13 +++++
+ pkgs/by-name/si/sideband/package.nix          | 56 +++++++++++++++++++
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/si/sideband/fix-kv-packaging.patch
+ create mode 100644 pkgs/by-name/si/sideband/package.nix
 
-diff --git a/pkgs/development/python-modules/lxst/default.nix b/pkgs/development/python-modules/lxst/default.nix
+diff --git a/pkgs/by-name/si/sideband/fix-kv-packaging.patch b/pkgs/by-name/si/sideband/fix-kv-packaging.patch
 new file mode 100644
-index 000000000000..e67182f8561a
+index 000000000000..98babdc68dc3
 --- /dev/null
-+++ b/pkgs/development/python-modules/lxst/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/si/sideband/fix-kv-packaging.patch
+@@ -0,0 +1,13 @@
++diff --git a/setup.py b/setup.py
++index 022ba5e..e3e9e60 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -37,7 +37,7 @@ __variant__ = get_variant()
++ 
++ def glob_paths(pattern):
++     out_files = []
++-    src_path = os.path.join(os.path.dirname(__file__), "kivymd")
+++    src_path = os.path.join(os.path.dirname(__file__), "sbapp/kivymd")
++ 
++     for root, dirs, files in os.walk(src_path):
++         for file in files:
+diff --git a/pkgs/by-name/si/sideband/package.nix b/pkgs/by-name/si/sideband/package.nix
+new file mode 100644
+index 000000000000..5caacf9e54ab
+--- /dev/null
++++ b/pkgs/by-name/si/sideband/package.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python312Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  lxmf,
-+  numpy_1,
-+  pycodec2,
-+  rns,
-+  soundcard,
++  xclip,
++  xsel,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "lxst";
-+  version = "0.3.0-unstable-2025-05-12";
++python312Packages.buildPythonApplication rec {
++  pname = "sideband";
++  version = "1.6.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "markqvist";
-+    repo = "lxst";
-+    rev = "a0098cf74fb68d615c14951ccebae75d7797e374";
-+    hash = "sha256-Lb13M1Au+DOK7Uxcieo+57r6pnNtJdtESPUXVAoODO8=";
++    repo = "Sideband";
++    tag = "${version}";
++    hash = "sha256-whrmeIcS4+KkDR0j2Cp1F2EkimSl4djSRrPHVQwiK2A=";
 +  };
 +
-+  build-system = [
++  patches = [ ./fix-kv-packaging.patch ]; # https://github.com/markqvist/Sideband/pull/72
++
++  build-system = with python312Packages; [
 +    setuptools
 +  ];
 +
-+  dependencies = [
++  dependencies = with python312Packages; [
++    pyaudio
 +    pycodec2
-+    numpy_1
-+    rns
++    audioop-lts
++    mistune
++    beautifulsoup4
++    sh
++    materialyoucolor
++    qrcode
++    pillow
++    kivy
 +    lxmf
-+    (soundcard.override { numpy = numpy_1; })
++    rns
++    numpy_1
++    ffpyplayer
++    lxst
++  ];
++
++  propagatedBuildInputs = [
++    xclip
++    xsel
 +  ];
 +
 +  meta = {
-+    description = "Simple and flexible real-time streaming format and delivery protocol for Reticulum";
-+    homepage = "https://github.com/markqvist/LXST";
-+    license = lib.licenses.cc-by-nc-nd-40;
-+    mainProgram = "rnphone";
++    description = "Extensible Reticulum LXMF messaging and LXST telephony client";
++    homepage = "https://github.com/markqvist/Sideband";
++    license = lib.licenses.cc-by-nc-sa-40;
++    mainProgram = "sideband";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8a25f27640e1..8f07313b0b8d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8616,6 +8616,8 @@ self: super: with self; {
- 
-   lxml-stubs = callPackage ../development/python-modules/lxml-stubs { };
- 
-+  lxst = callPackage ../development/python-modules/lxst { };
-+
-   lyricwikia = callPackage ../development/python-modules/lyricwikia { };
- 
-   lz4 = callPackage ../development/python-modules/lz4 { };

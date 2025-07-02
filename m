@@ -1,50 +1,57 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost-desktop: 5.11.2 -> 5.12.1
-Date: Wed, 02 Jul 2025 07:53:48 +0000
-Message-ID: <421709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost-desktop: 5.11.2 -> 5.12.1
+Date: Wed, 02 Jul 2025 07:53:49 +0000
+Message-ID: <421709.patch.86dfe6fb8ed8@nixpkgs.nixlore.dev>
+In-Reply-To: <421709@nixpkgs.nixlore.dev>
+References: <421709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421709/commits/86dfe6fb8ed8246ed2aa2f49b2fc775eea939c06
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[5.12 release notes](https://docs.mattermost.com/about/desktop-app-changelog.html#release-v5-12).
-
-Also bumps Electron to 35 from the [EOL 34 version](https://github.com/NixOS/nixpkgs/pull/419903).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ma/mattermost-desktop/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421709
-base-commit: 4ac924aa63986c8a30de49d10cf40ef4420f9e0b
+diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
+index 2ce3996a482d..b3bd0df9b95e 100644
+--- a/pkgs/by-name/ma/mattermost-desktop/package.nix
++++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   buildNpmPackage,
+-  electron_34,
++  electron_35,
+   makeWrapper,
+   testers,
+   mattermost-desktop,
+@@ -10,21 +10,21 @@
+ }:
+ 
+ let
+-  electron = electron_34;
++  electron = electron_35;
+ in
+ 
+ buildNpmPackage rec {
+   pname = "mattermost-desktop";
+-  version = "5.11.2";
++  version = "5.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mattermost";
+     repo = "desktop";
+     tag = "v${version}";
+-    hash = "sha256-03874pV7/GqydMdaSlh3N17LsbHppfPdYJ8nGdbvvbk=";
++    hash = "sha256-Sn6gKkeN+wRgTnFtQ9ewAFvRsRdXVo11ibaxFvSG7dg=";
+   };
+ 
+-  npmDepsHash = "sha256-v6XEJJ9kozkY7HSLNJtM+86+36G7wt8xIFwCyO7x11Y=";
++  npmDepsHash = "sha256-U6pmvSfps1VzKFnzJ0yij2r0uLrtnujZv+LVediX1Bo=";
+   npmBuildScript = "build-prod";
+   makeCacheWritable = true;
+ 

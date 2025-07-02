@@ -1,78 +1,31 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskell.compiler.ghc902Binary: fix (system) libffi header discovery
-Date: Wed, 02 Jul 2025 16:19:51 +0000
-Message-ID: <421836.patch.3d36014d7c61@nixpkgs.nixlore.dev>
-In-Reply-To: <421836@nixpkgs.nixlore.dev>
-References: <421836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeShellApplication: add `shell` parameter
+Date: Wed, 02 Jul 2025 16:20:08 +0000
+Message-ID: <421834.rc2180481089@nixpkgs.nixlore.dev>
+In-Reply-To: <421834.patch.b203995b2511@nixpkgs.nixlore.dev>
+References: <421834@nixpkgs.nixlore.dev> <421834.patch.b203995b2511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421836/commits/3d36014d7c614592447a42fb26e42f0de7108a67
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421834#discussion_r2180481089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GHC 9.0.2 bindist expects the headers of libffi to be found under
-/Applications/XCode.app instead of /Library (which is the case for later
-GHC bindists which I copied the code from). Correctly substituting this
-path will prevent GHC from using the bundled and thus outdated libffi
-headers that are broken for some reason or other.
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -315,6 +315,21 @@ rec {
+>          "nounset"
+>          "pipefail"
+>        ],
 
-That these bundled headers were installed was actually a bug in hadrian
-which created the bindists because it ignored use-system-libffi before
-GHC 9.2. (This was actually the issue I noticed first because it hides
-the actual problem: Because GHC installed these headers, GHC found some
-version of ffi.h and ffitarget.h instead of correctly failing due to
-missing headers which would indicate that package db is broken.) For the
-sake of completeness, we can also solve this problem by deleting these
-headers in postInstall.
+We should probably rename bashOptions to shellOptions.
 
-(cherry picked from commit fbbdcddadab91e4a44fa1daaf734f49cc13917ae)
----
- .../compilers/ghc/9.0.2-binary.nix            | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/9.0.2-binary.nix b/pkgs/development/compilers/ghc/9.0.2-binary.nix
-index 37b836658b55..ba52a3253e77 100644
---- a/pkgs/development/compilers/ghc/9.0.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/9.0.2-binary.nix
-@@ -313,7 +313,7 @@ stdenv.mkDerivation {
-       # To link RTS in the end we also need libffi now
-       find . -name 'rts*.conf' \
-           -exec sed -e '/^[a-z-]*library-dirs/a \    ${lib.getLib libffi}/lib' \
--                    -e 's@/Library/Developer/.*/usr/include/ffi@${lib.getDev libffi}/include@' \
-+                    -e 's@/.*/Developer/.*/usr/include/ffi@${lib.getDev libffi}/include@' \
-                     -i {} \;
-     ''
-     +
-@@ -354,13 +354,23 @@ stdenv.mkDerivation {
-   dontBuild = true;
- 
-   # Patch scripts to include runtime dependencies in $PATH.
--  postInstall = ''
--    for i in "$out/bin/"*; do
--      test ! -h "$i" || continue
--      isScript "$i" || continue
--      sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
--    done
--  '';
-+  postInstall =
-+    ''
-+      for i in "$out/bin/"*; do
-+        test ! -h "$i" || continue
-+        isScript "$i" || continue
-+        sed -i -e '2i export PATH="${lib.makeBinPath runtimeDeps}:$PATH"' "$i"
-+      done
-+    ''
-+    # On Darwin, GHC doesn't install a bundled libffi.so, but instead uses the
-+    # system one (see postUnpack). Due to a bug in Hadrian, the (bundled) libffi
-+    # headers are installed anyways. This problem has been fixed in GHC 9.2:
-+    # https://gitlab.haskell.org/ghc/ghc/-/merge_requests/8189. While the system
-+    # header should shadow the GHC installed ones, remove them to be safe.
-+    + lib.optionalString (stdenv.hostPlatform.isDarwin && binDistUsed.isHadrian or false) ''
-+      echo Deleting redundant libffi headers:
-+      find "$out" '(' -name ffi.h -or -name ffitarget.h ')' -print -delete
-+    '';
- 
-   # Apparently necessary for the ghc Alpine (musl) bindist:
-   # When we strip, and then run the
+Maybe it is as easy as this?
+```nix
+      shellOptions ? [
+        "errexit"
+        "nounset"
+        "pipefail"
+      ],
+      bashOptions ? shellOptions
+```

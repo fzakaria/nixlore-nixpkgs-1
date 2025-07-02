@@ -1,42 +1,49 @@
-From: "Syl" <syl@sperg.net>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tldx: 1.2.4 -> 1.2.5
-Date: Wed, 02 Jul 2025 17:21:51 +0000
-Message-ID: <421857.patch.2bcec3dcb211@nixpkgs.nixlore.dev>
-In-Reply-To: <421857@nixpkgs.nixlore.dev>
-References: <421857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coltrane: update all gems to latest versions
+Date: Wed, 02 Jul 2025 17:21:52 +0000
+Message-ID: <421855.c3028650559@nixpkgs.nixlore.dev>
+In-Reply-To: <421855@nixpkgs.nixlore.dev>
+References: <421855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421857/commits/2bcec3dcb21189be61ffbf8397ffc5fdf27dc6fe
-X-GitHub-Login: Sylonin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421855#issuecomment-3028650559
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tldx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tl/tldx/package.nix b/pkgs/by-name/tl/tldx/package.nix
-index 4e52c3492d4e..02541e443d0d 100644
---- a/pkgs/by-name/tl/tldx/package.nix
-+++ b/pkgs/by-name/tl/tldx/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tldx";
--  version = "1.2.4";
-+  version = "1.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "brandonyoungdev";
-     repo = "tldx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-inX/27nzju1ns6fKF3iFmgYOd8KpI/cLX+UM8LjeOVw=";
-+    hash = "sha256-ko1WI6PdISa6KVDwBtEMl2ozulWNbyWesQa9TBnk0Yw=";
-   };
- 
--  vendorHash = "sha256-gNU1YcvRXOvPsniZKE+XEQ7YaJTc5qjTRgCrnNMjfXw=";
-+  vendorHash = "sha256-MAfHqnV/6N8MwBHyjBMh6zGtMrqSk5NTsSVXScrINu4=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421855`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16031531798
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- coltrane
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- coltrane
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- coltrane
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- coltrane

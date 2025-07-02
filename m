@@ -1,27 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
-Date: Wed, 02 Jul 2025 07:56:56 +0000
-Message-ID: <420043.rc2179386045@nixpkgs.nixlore.dev>
-In-Reply-To: <420043.rc2178705760@nixpkgs.nixlore.dev>
-References: <420043@nixpkgs.nixlore.dev> <420043.rc2178705760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib/systems: move kernel configuration out of the platform structure
+Date: Wed, 02 Jul 2025 08:12:33 +0000
+Message-ID: <419895.c3026897002@nixpkgs.nixlore.dev>
+In-Reply-To: <419895@nixpkgs.nixlore.dev>
+References: <419895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2179386045
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419895#issuecomment-3026897002
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -4,15 +4,82 @@
-> [...]
-> +              bool
-> +              nonEmptyStr
-> +              path
-> +              int
-> +            ])
-> +          );
-> +        options = {
-> +          # space_left needs to be larger than admin_space_left, yet they default to be the same if left open.
-
-wrote an assert. It will *not* check the case where one is % and the other absolute, but it does check %/% and abs/abs
+Is there any reason not to merge this now, and start a new PR for those further changes?  Just this gets us into a significantly better place than we're in today.

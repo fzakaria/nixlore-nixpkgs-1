@@ -1,15 +1,17 @@
-From: "viscountexx" <viscountexx@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: quickshell: fails to launch on aarch64-linux
-Date: Wed, 02 Jul 2025 16:41:24 +0000
-Message-ID: <420685.c3028537159@nixpkgs.nixlore.dev>
-In-Reply-To: <420685@nixpkgs.nixlore.dev>
-References: <420685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nushellPlugins.*: refactor, add checks, mark some as broken
+Date: Wed, 02 Jul 2025 16:48:58 +0000
+Message-ID: <420675.c3028561701@nixpkgs.nixlore.dev>
+In-Reply-To: <420675@nixpkgs.nixlore.dev>
+References: <420675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420685#issuecomment-3028537159
-X-GitHub-Login: viscountexx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420675#issuecomment-3028561701
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It took me a bit to figure out how to build it locally while still allowing a pull from the binary cache for all the dependencies (Raspberry pi 4 was NOT meant to build all of perl), but now that I have: Yes it does. So this is a Hydra issue I guess???
+Maybe like this https://github.com/NixOS/nixpkgs/pull/421842 yes.
+
+`dontVersionCheck` etc. would make updating more complex and add extra things to think about for every plugin.

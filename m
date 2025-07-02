@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.5.21 -> 2025.7.2
-Date: Wed, 02 Jul 2025 19:32:03 +0000
-Message-ID: <421872.rc2180830303@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 19:33:17 +0000
+Message-ID: <421872.rc2180831897@nixpkgs.nixlore.dev>
 In-Reply-To: <421872.rc2180751459@nixpkgs.nixlore.dev>
 References: <421872@nixpkgs.nixlore.dev> <421872.rc2180751459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421872#discussion_r2180830303
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421872#discussion_r2180831897
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 >      "-s"
 > -    "-w"
 
-Hi,
+I guess this is about this?
 
-Yes i can elaborate this point.
-Sorry  thought you remembered this point because we discussed it.
-Is new feature from go : https://tip.golang.org/doc/go1.22#linker
-
-Best Regards
+> The -s flag also implies the -w flag

@@ -1,40 +1,49 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] charmcraft: 3.5.1 -> 3.5.2
-Date: Wed, 02 Jul 2025 15:45:53 +0000
-Message-ID: <421826.patch.7eda8b09dff9@nixpkgs.nixlore.dev>
-In-Reply-To: <421826@nixpkgs.nixlore.dev>
-References: <421826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.529 -> 8.3.530, fix technology missing
+Date: Wed, 02 Jul 2025 15:47:46 +0000
+Message-ID: <421817.c3028366318@nixpkgs.nixlore.dev>
+In-Reply-To: <421817@nixpkgs.nixlore.dev>
+References: <421817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421826/commits/7eda8b09dff9c328902bbdcee25cb42474727bd0
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421817#issuecomment-3028366318
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/charmcraft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/charmcraft/package.nix b/pkgs/by-name/ch/charmcraft/package.nix
-index 6f5707243d6f..d7385f7773a5 100644
---- a/pkgs/by-name/ch/charmcraft/package.nix
-+++ b/pkgs/by-name/ch/charmcraft/package.nix
-@@ -44,7 +44,7 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "charmcraft";
--  version = "3.5.1";
-+  version = "3.5.2";
- 
-   pyproject = true;
- 
-@@ -52,7 +52,7 @@ python.pkgs.buildPythonApplication rec {
-     owner = "canonical";
-     repo = "charmcraft";
-     tag = version;
--    hash = "sha256-4zlUHttny6nIRhx/5aDz2sh1Va0+nN+7cezBGtt5Img=";
-+    hash = "sha256-WpiLi8raY1f6+Jjlamp+eDh429gjSwSufNfoPOcGIgU=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421817`
+
+Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/16029613327
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi

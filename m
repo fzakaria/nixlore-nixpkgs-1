@@ -1,17 +1,75 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.15.48 -> 3.15.51
-Date: Wed, 02 Jul 2025 17:46:12 +0000
-Message-ID: <421864.r2980097729@nixpkgs.nixlore.dev>
-In-Reply-To: <421864@nixpkgs.nixlore.dev>
-References: <421864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.*: replace version checks
+Date: Wed, 02 Jul 2025 17:51:32 +0000
+Message-ID: <421842.c3028805335@nixpkgs.nixlore.dev>
+In-Reply-To: <421842@nixpkgs.nixlore.dev>
+References: <421842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421864#pullrequestreview-2980097729
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421842#issuecomment-3028805335
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421842`
+
+Logs: https://github.com/timon-schelling/run-nixpkgs-review/actions/runs/16031091224
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.hcl
+- nushellPlugins.highlight
+- nushellPlugins.polars
+- nushellPlugins.query
+- nushellPlugins.semver
+- nushellPlugins.skim
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.hcl
+- nushellPlugins.highlight
+- nushellPlugins.polars
+- nushellPlugins.query
+- nushellPlugins.semver
+- nushellPlugins.skim
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 7 packages built:
+
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.hcl
+- nushellPlugins.highlight
+- nushellPlugins.polars
+- nushellPlugins.query
+- nushellPlugins.skim
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 7 packages built:
+
+- nushellPlugins.formats
+- nushellPlugins.gstat
+- nushellPlugins.hcl
+- nushellPlugins.highlight
+- nushellPlugins.polars
+- nushellPlugins.query
+- nushellPlugins.skim

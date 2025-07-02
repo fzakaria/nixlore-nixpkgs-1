@@ -1,35 +1,23 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.compress: init at 0.2.7-unstable-15-06-2025
-Date: Wed, 02 Jul 2025 11:51:23 +0000
-Message-ID: <420876.c3027582298@nixpkgs.nixlore.dev>
-In-Reply-To: <420876@nixpkgs.nixlore.dev>
-References: <420876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unicode-paracode: 2.9 -> 3.2.1, make it work with Python 3.13, add test
+Date: Wed, 02 Jul 2025 11:52:38 +0000
+Message-ID: <420887.rc2179858793@nixpkgs.nixlore.dev>
+In-Reply-To: <420887.patch.71798e6078cf@nixpkgs.nixlore.dev>
+References: <420887@nixpkgs.nixlore.dev> <420887.patch.71798e6078cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420876#issuecomment-3027582298
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420887#discussion_r2179858793
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/un/unicode-paracode/package.nix b/pkgs/by-name/un/unicode-paracode/package.nix
+> @@ -9,31 +9,44 @@
+>  
+>  python3Packages.buildPythonApplication rec {
+>    pname = "unicode";
+> -  version = "2.9";
+> +  version = "3.2-1"; # From `debian/changelog` in the repo
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 420876`
-
-Logs: https://github.com/timon-schelling/run-nixpkgs-review/actions/runs/16024147128
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nushellPlugins.compress
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- nushellPlugins.compress
+The "-1" is a debian build number, I think the version number should just be "3.2".

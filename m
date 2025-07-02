@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: 0.12.3 -> 0.13.4
-Date: Wed, 02 Jul 2025 19:45:09 +0000
-Message-ID: <421761.merged.1751485509@nixpkgs.nixlore.dev>
-In-Reply-To: <421761@nixpkgs.nixlore.dev>
-References: <421761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nexusmods-app: 0.12.3 -> 0.13.4
+Date: Wed, 02 Jul 2025 19:45:48 +0000
+Message-ID: <421890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421761
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e79fd7ee2c1a43d5576981eedcead10fedc1b60.
+Bot-based backport to `release-25.05`, triggered by a label in #421761.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421890
+base-commit: a671cbbbe767fbdaf6807713c67877366b81b09e

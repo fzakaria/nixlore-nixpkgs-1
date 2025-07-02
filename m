@@ -1,75 +1,47 @@
-From: "Lin Jian" <me@linj.tech>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lact: 0.7.4 -> 0.8.0
-Date: Wed, 02 Jul 2025 12:02:50 +0000
-Message-ID: <421768.patch.893596745b56@nixpkgs.nixlore.dev>
-In-Reply-To: <421768@nixpkgs.nixlore.dev>
-References: <421768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.presto-python-client: init at 0.8.4
+Date: Wed, 02 Jul 2025 12:05:16 +0000
+Message-ID: <421769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421768/commits/893596745b56c7b7a2ee1060ced6cfaa2afef2b4
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421769
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commits: https://github.com/ilya-zlobintsev/LACT/compare/v0.7.4...v0.8.0
-release notes: https://github.com/ilya-zlobintsev/LACT/releases/tag/v0.8.0
----
- pkgs/by-name/la/lact/package.nix | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
-index 77a26fa4073f..9025e5247f61 100644
---- a/pkgs/by-name/la/lact/package.nix
-+++ b/pkgs/by-name/la/lact/package.nix
-@@ -18,21 +18,22 @@
-   hwdata,
-   fuse3,
-   autoAddDriverRunpath,
-+  fetchpatch,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lact";
--  version = "0.7.4";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "ilya-zlobintsev";
-     repo = "LACT";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zOvFWl78INlpCcEHiB3qZdxPNHXfUeKxfHyrO+wVNN0=";
-+    hash = "sha256-HsDVz9Wd1WoGWIB4Cs/GsvC7RDyHAeXfFGXZDWEmo/c=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-10FdXUpLL+8xN818toShccgB5NfpzrOLfEeDAX5oMFw=";
-+  cargoHash = "sha256-fgF7gOXxB9sQqA5H1hw6A0Fb5tTBPySAbSxVhcKVhcM=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -68,14 +69,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ]
-   );
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-tests::snapshot_everything-due-to-outdated-hwdata-649.patch";
-+      url = "https://github.com/ilya-zlobintsev/LACT/commit/c9a59e48a36d590d7522c22bd15a8f9208bef0ee.patch";
-+      hash = "sha256-Ehq8vRosqyqpRPeabkdpBHBF6ONqSJHOeq3AXw8PXPU=";
-+    })
-+  ];
-+
-   postPatch = ''
--    substituteInPlace lact-daemon/src/server/system.rs \
--      --replace-fail 'Command::new("uname")' 'Command::new("${coreutils}/bin/uname")'
--    substituteInPlace lact-daemon/src/server/profiles.rs \
-+    substituteInPlace lact-daemon/src/system.rs \
-       --replace-fail 'Command::new("uname")' 'Command::new("${coreutils}/bin/uname")'
- 
-     substituteInPlace lact-daemon/src/server/handler.rs \
--      --replace-fail 'Command::new("journalctl")' 'Command::new("${systemdMinimal}/bin/journalctl")'
-+      --replace-fail 'run_command("journalctl",'  'run_command("${systemdMinimal}/bin/journalctl",'
- 
-     substituteInPlace lact-daemon/src/server/vulkan.rs \
-       --replace-fail 'Command::new("vulkaninfo")' 'Command::new("${vulkan-tools}/bin/vulkaninfo")'
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421769
+base-commit: e6ff9e9481fdb7877f3be5991d3f583d4fad3bbf

@@ -1,34 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-esr: 128.11.1esr -> 128.12.0esr
-Date: Wed, 02 Jul 2025 20:53:01 +0000
-Message-ID: <421908.patch.6ec81397ae30@nixpkgs.nixlore.dev>
-In-Reply-To: <421908@nixpkgs.nixlore.dev>
-References: <421908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claudia: init at unstable-2025-07-02
+Date: Wed, 02 Jul 2025 20:54:36 +0000
+Message-ID: <421898.c3029292096@nixpkgs.nixlore.dev>
+In-Reply-To: <421898@nixpkgs.nixlore.dev>
+References: <421898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421908/commits/6ec81397ae308fb54c12bd5d41e9b0b12e1e350d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421898#issuecomment-3029292096
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/128.12.0esr/releasenotes/
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 31eb296037f2..1b2659decf9e 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -109,8 +109,8 @@ rec {
-   thunderbird-128 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "128.11.1esr";
--    sha512 = "8fd99f68895b543bdc5bba38d7720f0e48e2a82c9fe5e8ca15534e3918cc40b5b2911666dbbbda0a7911783a03a0d8f7371ea353fd67416baca1e1dffdd25c44";
-+    version = "128.12.0esr";
-+    sha512 = "4566ae8347e959612a288524753416f5b730757f10a067b6eb11139055cc1fc5d63d49636e798e9b77588896c8dbc0f2acc189ebd29d95a5166e7bc8f2c35e30";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-128";
+Thanks!

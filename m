@@ -1,31 +1,57 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud-notify_push: allow overwriting recommendedProxySettings without mkForce
-Date: Wed, 02 Jul 2025 13:12:02 +0000
-Message-ID: <421786.patch.c049f1746c5d@nixpkgs.nixlore.dev>
-In-Reply-To: <421786@nixpkgs.nixlore.dev>
-References: <421786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spire: 1.12.3 -> 1.12.4
+Date: Wed, 02 Jul 2025 13:14:54 +0000
+Message-ID: <421718.c3027847695@nixpkgs.nixlore.dev>
+In-Reply-To: <421718@nixpkgs.nixlore.dev>
+References: <421718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421786/commits/c049f1746c5dfc2e2e02b8bbab66b6470c783887
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421718#issuecomment-3027847695
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nextcloud-notify_push.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/web-apps/nextcloud-notify_push.nix b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
-index 2efb73964160..87a516428abc 100644
---- a/nixos/modules/services/web-apps/nextcloud-notify_push.nix
-+++ b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
-@@ -164,7 +164,7 @@ in
-         nginx.virtualHosts.${cfgN.hostName}.locations."^~ /push/" = {
-           proxyPass = "http://unix:${cfg.socketPath}";
-           proxyWebsockets = true;
--          recommendedProxySettings = true;
-+          recommendedProxySettings = lib.mkDefault true;
-           extraConfig = # nginx
-             ''
-               # disable in case it was configured on a higher level
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421718`
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/16025684153
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- spire
+- spire-agent (spire-agent.agent, spire-agent.server, spire.agent)
+- spire-server (spire-server.agent, spire-server.server, spire.server)
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- spire
+- spire-agent (spire-agent.agent, spire-agent.server, spire.agent)
+- spire-server (spire-server.agent, spire-server.server, spire.server)
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 3 packages built:
+
+- spire
+- spire-agent (spire-agent.agent, spire-agent.server, spire.agent)
+- spire-server (spire-server.agent, spire-server.server, spire.server)
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 3 packages built:
+
+- spire
+- spire-agent (spire-agent.agent, spire-agent.server, spire.agent)
+- spire-server (spire-server.agent, spire-server.server, spire.server)

@@ -1,16 +1,21 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: Enable Virtualbox guest modules
-Date: Wed, 02 Jul 2025 22:18:32 +0000
-Message-ID: <421925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: Enable Virtualbox guest modules
+Date: Wed, 02 Jul 2025 22:18:33 +0000
+Message-ID: <421925.patch.78c1d0ba4ed1@nixpkgs.nixlore.dev>
+In-Reply-To: <421925@nixpkgs.nixlore.dev>
+References: <421925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421925/commits/78c1d0ba4ed1fce051f751d3e3ba91358c798f3c
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mainline Linux kernel modules for VirtualBox guests are enabled by many other distros. It seems reasonable to assume that they are stable and functional enough at this point. The modules include vboxguest, vboxvideo and vboxsf. So enable them for NixOS too.
+The mainline Linux kernel modules for VirtualBox guests are enabled by
+many other distros. It seems reasonable to assume that they are stable
+and functional enough at this point. The modules include vboxguest,
+vboxvideo and vboxsf. So enable them for NixOS too.
 
 This provides an overview about what other Linux distros do:
 
@@ -41,39 +46,25 @@ This provides an overview about what other Linux distros do:
   * [Enabled mainline](https://src.fedoraproject.org/rpms/kernel/c/5d7cf4582847852950c9650e68943241cf68468a) Virtualbox guest kernel modules
   * No guest modules package, only guest utils
 
-Follow-up PR on #421602.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421925
-base-commit: f13014baf36fe70bd668d6ea86af317cab31de23
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 4fa16a094bdc..cb70dfbeeccf 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -975,12 +975,6 @@ let
+ 
+       UDMABUF = yes;
+ 
+-      # VirtualBox guest drivers in the kernel conflict with the ones in the
+-      # official additions package and prevent the vboxsf module from loading,
+-      # so disable them for now.
+-      VBOXGUEST = option no;
+-      DRM_VBOXVIDEO = option no;
+-
+       XEN = option yes;
+       XEN_DOM0 = option yes;
+       PCI_XEN = option yes;

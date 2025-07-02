@@ -1,58 +1,34 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop: 5.11.2 -> 5.12.1
-Date: Wed, 02 Jul 2025 19:36:24 +0000
-Message-ID: <421888.patch.53c42a2dcc06@nixpkgs.nixlore.dev>
-In-Reply-To: <421888@nixpkgs.nixlore.dev>
-References: <421888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.*: replace version checks
+Date: Wed, 02 Jul 2025 19:36:37 +0000
+Message-ID: <421842.c3029099918@nixpkgs.nixlore.dev>
+In-Reply-To: <421842@nixpkgs.nixlore.dev>
+References: <421842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421888/commits/53c42a2dcc06e8d1ffc3565dde96d7db4be2cbdf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421842#issuecomment-3029099918
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86dfe6fb8ed8246ed2aa2f49b2fc775eea939c06)
----
- pkgs/by-name/ma/mattermost-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> Contributors need to remember to run the tests manually...
 
-diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
-index 2ce3996a482d..b3bd0df9b95e 100644
---- a/pkgs/by-name/ma/mattermost-desktop/package.nix
-+++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   buildNpmPackage,
--  electron_34,
-+  electron_35,
-   makeWrapper,
-   testers,
-   mattermost-desktop,
-@@ -10,21 +10,21 @@
- }:
- 
- let
--  electron = electron_34;
-+  electron = electron_35;
- in
- 
- buildNpmPackage rec {
-   pname = "mattermost-desktop";
--  version = "5.11.2";
-+  version = "5.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "desktop";
-     tag = "v${version}";
--    hash = "sha256-03874pV7/GqydMdaSlh3N17LsbHppfPdYJ8nGdbvvbk=";
-+    hash = "sha256-Sn6gKkeN+wRgTnFtQ9ewAFvRsRdXVo11ibaxFvSG7dg=";
-   };
- 
--  npmDepsHash = "sha256-v6XEJJ9kozkY7HSLNJtM+86+36G7wt8xIFwCyO7x11Y=";
-+  npmDepsHash = "sha256-U6pmvSfps1VzKFnzJ0yij2r0uLrtnujZv+LVediX1Bo=";
-   npmBuildScript = "build-prod";
-   makeCacheWritable = true;
- 
+Maybe a alternative hook?
+
+If we want we could run both tests via postInstallCheck right?
+
+> Again, sorry for breaking your PRs...
+
+No worries.
+
+> I would still prefer if you set `dontVersionCheck = true;` on any packages that might fail in your open PRs and defined a version check like this as an exception, not the rule.
+
+For current nutshellPluigins yes, for other existing nutshell pluigins maybe and for nixpkgs as a whole `-unstable` is used relatively often and when I remember correctly even standardized.
+But If others also think that the tests should not be changed I will do that, sure.
+
+> But I defer to other reviewers, because the [ikea effect](https://en.wikipedia.org/wiki/IKEA_effect) might be at play here 😅 
+
+I would also really like to hear others options.
+
+I could also imagine adding a allowUnstableSuffix option to versionCheckHook would be a option.

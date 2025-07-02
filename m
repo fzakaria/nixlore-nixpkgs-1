@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] splayer: init at 3.0.0-beta.1
-Date: Wed, 02 Jul 2025 18:41:20 +0000
-Message-ID: <420058.r2980271076@nixpkgs.nixlore.dev>
-In-Reply-To: <420058@nixpkgs.nixlore.dev>
-References: <420058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sqlite-vec: init at 0.1.6
+Date: Wed, 02 Jul 2025 18:44:36 +0000
+Message-ID: <420393.rc2180757971@nixpkgs.nixlore.dev>
+In-Reply-To: <420393.rc2178069130@nixpkgs.nixlore.dev>
+References: <420393@nixpkgs.nixlore.dev> <420393.rc2178069130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420058#pullrequestreview-2980271076
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420393#discussion_r2180757971
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/sqlite-vec/default.nix b/pkgs/development/python-modules/sqlite-vec/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    aarch64-darwin = "sha256-/co19+4yQ2aKBVJV1N7k3qfu1aBtqMrUCfifrPRZU2E=";
+> +    aarch64-linux = "sha256-ewUZ2c2WFkzS4I6O7SJRl/nNLwvoLLBFZ2kqCkvgLaM=";
+> +    x86_64-darwin = "sha256-d0kbyqbUlvKstcwND/C4lkQ08UFSPBIeMT+afYCI3uM=";
+> +    x86_64-linux = "sha256-gjsEk63YDX/oKrD+Jd98BwP0dSlBruHHsrAs7JZWyyQ=";
+> +  };
+> +  hash = hashes.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform}");
+> +in
+> +# Github repo exists, but lacks the files needed to build from source.
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+OK, after looking through the GitHub deploy workflow and dissecting a wheel, I think I can do this purely in a derivation. Thanks for the nudge.

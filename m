@@ -1,15 +1,17 @@
-From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] p2pool: 4.7 -> 4.8.1
-Date: Wed, 02 Jul 2025 13:12:42 +0000
-Message-ID: <421400.c3027840991@nixpkgs.nixlore.dev>
-In-Reply-To: <421400@nixpkgs.nixlore.dev>
-References: <421400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] homebox: 0.19.0 -> 0.20.2
+Date: Wed, 02 Jul 2025 13:18:25 +0000
+Message-ID: <421105.c3027858886@nixpkgs.nixlore.dev>
+In-Reply-To: <421105@nixpkgs.nixlore.dev>
+References: <421105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421400#issuecomment-3027840991
-X-GitHub-Login: JacoMalan1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421105#issuecomment-3027858886
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ratsclub This look good to you?
+> Added security tag due to: [GHSA-m6vx-pg9q-vq6m](https://github.com/sysadminsmedia/homebox/security/advisories/GHSA-m6vx-pg9q-vq6m) Would be great if we merged this soon.
+
+@PatrickDaG updated the changelog for feedback, I'll go ahead and request in the matrix channel for reviews just to see if we can get this moving once the ci finishes

@@ -1,26 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/modules: add nominatim module and test
-Date: Wed, 02 Jul 2025 13:54:04 +0000
-Message-ID: <420050.rc2180129322@nixpkgs.nixlore.dev>
-In-Reply-To: <420050.rc2168266712@nixpkgs.nixlore.dev>
-References: <420050@nixpkgs.nixlore.dev> <420050.rc2168266712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.13.0 -> 7.14.0
+Date: Wed, 02 Jul 2025 14:41:08 +0000
+Message-ID: <419879.merged.1751467268@nixpkgs.nixlore.dev>
+In-Reply-To: <419879@nixpkgs.nixlore.dev>
+References: <419879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420050#discussion_r2180129322
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419879
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nominatim/package.nix b/pkgs/by-name/no/nominatim/package.nix
-> @@ -64,8 +65,9 @@ python3Packages.buildPythonApplication rec {
->  
->    pythonImportsCheck = [ "nominatim_db" ];
->  
-> -  passthru = {
-> -    tests.version = testers.testVersion { package = nominatim; };
-> +  passthru.tests = {
-> +    version = testers.testVersion { package = nominatim; };
-> +     inherit (nixosTests) nominatim;
-
-Done.
+Merged into master as a7388aef44f88f6fc884fc061507fc3edf66e160.

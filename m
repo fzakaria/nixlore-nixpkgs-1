@@ -1,25 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add msgilligan
-Date: Wed, 02 Jul 2025 20:12:27 +0000
-Message-ID: <421885.rc2180892929@nixpkgs.nixlore.dev>
-In-Reply-To: <421885.rc2180888164@nixpkgs.nixlore.dev>
-References: <421885@nixpkgs.nixlore.dev> <421885.rc2180888164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alertmanager-ntfy: 0-unstable-2025-06-27 -> 1.0.0
+Date: Wed, 02 Jul 2025 20:14:56 +0000
+Message-ID: <421804.c3029196896@nixpkgs.nixlore.dev>
+In-Reply-To: <421804@nixpkgs.nixlore.dev>
+References: <421804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421885#discussion_r2180892929
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421804#issuecomment-3029196896
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17054,6 +17054,13 @@
->      githubId = 30654959;
->      name = "Michele Sciabarra";
->    };
-> +  msgilligan = {
-> +    email = "sean@msgilligan.com";
-> +    github = "msgilligan";
-> +    githubId = 61612;
+> Please make it a habbit to use the "things done" checklist in the PR template as mentioned in your other PR - it _really_ helps reviewers.
 
-I confirmed it's correct :D
+Sorry for the confusion here, I do use the checklist. I just didn't have the time yet to test this and #421785, but I still wanted to create these PRs to start a nixpkgs-review run. Next time I will explicitly mark it as a draft.

@@ -1,55 +1,38 @@
 From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] shotcut: mlt with qt
-Date: Wed, 02 Jul 2025 13:24:48 +0000
-Message-ID: <421788.patch.89d8985dffc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] shotcut: 25.01 -> 25.08
+Date: Wed, 02 Jul 2025 13:24:49 +0000
+Message-ID: <421788.patch.47780b3415d3@nixpkgs.nixlore.dev>
 In-Reply-To: <421788@nixpkgs.nixlore.dev>
 References: <421788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421788/commits/89d8985dffc068ad5b2195473086257b48d239ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421788/commits/47780b3415d3b004c6f7ba70e99521bd8430e930
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes text filter
 ---
- pkgs/by-name/sh/shotcut/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/sh/shotcut/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
-index 0e1d20f3e69e..4b3073f8d1c3 100644
+index 4b3073f8d1c3..2c79ba11180c 100644
 --- a/pkgs/by-name/sh/shotcut/package.nix
 +++ b/pkgs/by-name/sh/shotcut/package.nix
-@@ -7,11 +7,11 @@
-   frei0r,
-   ladspaPlugins,
-   gettext,
--  mlt,
-   jack1,
-   pkg-config,
-   fftw,
-   qt6,
-+  qt6Packages,
-   cmake,
-   gitUpdater,
-   ffmpeg,
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     frei0r
-     ladspaPlugins
-     gettext
--    mlt
-+    qt6Packages.mlt
-     fftw
-     qt6.qtbase
-     qt6.qttools
-@@ -54,7 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -19,13 +19,13 @@
  
-   patches = [
-     (replaceVars ./fix-mlt-ffmpeg-path.patch {
--      inherit mlt ffmpeg;
-+      inherit ffmpeg;
-+      mlt = qt6Packages.mlt;
-     })
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shotcut";
+-  version = "25.01.25";
++  version = "25.08.16";
  
+   src = fetchFromGitHub {
+     owner = "mltframework";
+     repo = "shotcut";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YrnmhxD7Yf2LgdEaBU4mmRdvZdO6VQ6IAb4s+V9QvLM=";
++    hash = "sha256-PpMfiqUwG11H+7sLkp3sLzDWjco1OxYqGyfMAFojSPU=";
+   };
+ 
+   nativeBuildInputs = [

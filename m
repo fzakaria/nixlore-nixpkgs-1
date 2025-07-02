@@ -1,95 +1,46 @@
-From: "Timon Schelling" <me@timon.zip>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushellPlugins.*: replace version checks
-Date: Wed, 02 Jul 2025 16:42:40 +0000
-Message-ID: <421842.patch.f5ce1684fa81@nixpkgs.nixlore.dev>
-In-Reply-To: <421842@nixpkgs.nixlore.dev>
-References: <421842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] go-errorlint: Set up auto-updates and add myself as maintainer
+Date: Wed, 02 Jul 2025 16:46:41 +0000
+Message-ID: <421843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421842/commits/f5ce1684fa8146295e690c2264061902719d7190
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421843
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `versionCheckHook` plugins are not allowed to have a `-unstable` suffix unless the executable also reports it in that way.
+## Things done
 
-`versionCheck` allows plugin version to have a `-unstable` suffix without expecting the plugin to report it that way.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/shells/nushell/plugins/default.nix | 46 +++++++++++++------------
- 1 file changed, 24 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
-index df15b6aadd15..365ab2c5e337 100644
---- a/pkgs/shells/nushell/plugins/default.nix
-+++ b/pkgs/shells/nushell/plugins/default.nix
-@@ -2,10 +2,10 @@
-   lib,
-   config,
-   newScope,
--  dbus,
--  versionCheckHook,
--  nushell,
-   runCommand,
-+  nushell,
-+  testers,
-+  dbus,
- }:
- 
- lib.makeScope newScope (
-@@ -13,34 +13,36 @@ lib.makeScope newScope (
- 
-   lib.mapAttrs
-     (
--      _n: p:
--      let
--        # add two checks:
--        # - `versionCheckhook`, checks wether it's a binary that is able to
--        #   display its own version
--        # - A check which loads the plugin into the current version of nushell,
--        #   to detect incompatibilities (plugins are compiled for very specific
--        #   versions of nushell). If this fails, either update the plugin or mark
--        #   as broken.
--        withChecks = p.overrideAttrs (
--          final: _prev: {
--            doInstallCheck = true;
--            nativeInstallCheckInputs = [ versionCheckHook ];
-+      _n: package:
- 
--            passthru.tests.loadCheck =
-+      # add two checks:
-+      # - A check which loads the plugin into the current version of nushell,
-+      #   to detect incompatibilities (plugins are compiled for very specific
-+      #   versions of nushell). If this fails, either update the plugin or mark
-+      #   as broken.
-+      # - `versionCheck`, checks wether it's a binary that is able to
-+      #   display its own version. Suffix `-unstable-*` is ignored.
-+      package.overrideAttrs (
-+        final: _prev: {
-+          passthru.tests = {
-+            loadCheck =
-               let
-                 nu = lib.getExe nushell;
--                plugin = lib.getExe withChecks;
-+                plugin = lib.getExe package;
-               in
-               runCommand "test-load-${final.pname}" { } ''
-                 touch $out
-                 ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
-                 ${nu} -n -c "plugin use --plugin-config $out ${plugin}"
-               '';
--          }
--        );
--      in
--      withChecks
-+            versionCheck = testers.testVersion {
-+              inherit package;
-+              command = "${lib.getExe package} --help";
-+              version = lib.head (lib.splitString "-unstable" final.version);
-+            };
-+          };
-+        }
-+      )
-     )
-     (
-       with self;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421843
+base-commit: 589257bf13b0f2405ac0c75138c73f880fff4e0c

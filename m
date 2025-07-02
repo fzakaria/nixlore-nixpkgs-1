@@ -1,15 +1,17 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] positron-bin: 2025.07.0-112 -> 2025.07.0-204
-Date: Wed, 02 Jul 2025 16:51:50 +0000
-Message-ID: <421845.c3028572006@nixpkgs.nixlore.dev>
-In-Reply-To: <421845@nixpkgs.nixlore.dev>
-References: <421845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.latest: nix_2_28 -> nix_2_29
+Date: Wed, 02 Jul 2025 16:52:09 +0000
+Message-ID: <421793.r2979940416@nixpkgs.nixlore.dev>
+In-Reply-To: <421793@nixpkgs.nixlore.dev>
+References: <421793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421845#issuecomment-3028572006
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421793#pullrequestreview-2979940416
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should also fix https://github.com/NixOS/nixpkgs/issues/421404
+Approved.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

@@ -1,27 +1,27 @@
-From: "ananthb" <ananthb@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsnet-serve: init at 1.3.2
-Date: Wed, 02 Jul 2025 13:26:19 +0000
-Message-ID: <421056.rc2180067081@nixpkgs.nixlore.dev>
-In-Reply-To: <421056.rc2179832540@nixpkgs.nixlore.dev>
-References: <421056@nixpkgs.nixlore.dev> <421056.rc2179832540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: fix (system) libffi header discovery
+Date: Wed, 02 Jul 2025 13:26:22 +0000
+Message-ID: <421477.r2979170190@nixpkgs.nixlore.dev>
+In-Reply-To: <421477@nixpkgs.nixlore.dev>
+References: <421477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421056#discussion_r2180067081
-X-GitHub-Login: ananthb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421477#pullrequestreview-2979170190
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ts/tsnet-serve/package.nix b/pkgs/by-name/ts/tsnet-serve/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "shayne";
-> +    repo = "tsnet-serve";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-4kFh2Gh3XQOVHzZJCvGNE2eacvBGuhiCw+7Rid/fIT4=";
-> +    postFetch = ''
-> +      cd $out
-> +      date --utc --date="@$(git show --format='%ct' HEAD --quiet)" +'%Y-%m-%dT%H:%M:%SZ' > ldflags_buildDate
+Approved.
 
-Fixed
+Changes LGTM.
+
+Did some more testing and all good, so far. x86_64-darwin build still pending, but I don't expect any surprises. Edit: Ah, I see you did that already by now. Will skip that.
+
+There was one surprise, though: This is the first time, I think, that I was able to build `pkgsStatic.haskell.packages.ghc94.hello` successfully on darwin. Did pkgsStatic ever work on darwin before? I might be mistaken, but I think the last few times I tried it didn't work.
+
+Now, whether that's because of this PR or not is a different question, but this is **massive**!
+
+(I was not able to build `th-orphans` as a random TH package, yet, but that was gmp-related, so I am currently trying with `native-bignum`)
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

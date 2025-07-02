@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bink-player: init at 2025.05
-Date: Tue, 01 Jul 2025 21:13:06 +0000
-Message-ID: <417387.merged.1751404386@nixpkgs.nixlore.dev>
-In-Reply-To: <417387@nixpkgs.nixlore.dev>
-References: <417387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 399 -> 400
+Date: Wed, 02 Jul 2025 02:27:09 +0000
+Message-ID: <417142.merged.1751423229@nixpkgs.nixlore.dev>
+In-Reply-To: <417142@nixpkgs.nixlore.dev>
+References: <417142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417387
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417142
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca08829af3935e3f213e23b8e6bc50877d5602f7.
+Merged into staging as f07a1b7a074f0b36d4ab4898358feb6950ca4d03.

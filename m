@@ -1,142 +1,46 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/by-name/{a,b,c,d}*: migrate to format = "pyproject"
-Date: Wed, 02 Jul 2025 22:55:18 +0000
-Message-ID: <421927.c3029571868@nixpkgs.nixlore.dev>
-In-Reply-To: <421927@nixpkgs.nixlore.dev>
-References: <421927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jupyter-server-ydoc: 2.0.2 -> 2.1.0
+Date: Wed, 02 Jul 2025 22:56:55 +0000
+Message-ID: <421929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421927#issuecomment-3029571868
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421929
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421927`
-Commit: `2e87458203be61dd27bec047dec352976be4c520`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 116 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- accelergy
-- accelergy.dist
-- adafruit-ampy
-- adafruit-ampy.dist
-- addic7ed-cli
-- addic7ed-cli.dist
-- aiodnsbrute
-- aiodnsbrute.dist
-- almonds
-- almonds.dist
-- amoco
-- amoco.dist
-- amphetype
-- amphetype.dist
-- antfs-cli
-- antfs-cli.dist
-- apksigcopier
-- apksigcopier.dist
-- apt-offline
-- apt-offline.dist
-- apt-offline.man
-- archivy
-- archivy.dist
-- arsenal
-- arsenal.dist
-- arxiv-latex-cleaner
-- arxiv-latex-cleaner.dist
-- asn1editor
-- asn1editor.dist
-- atomic-operator
-- atomic-operator.dist
-- autokey
-- autokey.dist
-- ayatana-webmail
-- ayatana-webmail.dist
-- base16-shell-preview
-- base16-shell-preview.dist
-- bashplotlib
-- bashplotlib.dist
-- bkyml
-- bkyml.dist
-- blivet-gui
-- blivet-gui.dist
-- brotab
-- brotab.dist
-- btlejack
-- btlejack.dist
-- bubblemail
-- bubblemail.dist
-- bumblebee-status
-- bumblebee-status.dist
-- bumpver
-- bumpver.dist
-- canto-curses
-- canto-curses.dist
-- canto-daemon
-- canto-daemon.dist
-- cantoolz
-- cantoolz.dist
-- charge-lnd
-- charge-lnd.dist
-- chatblade
-- chatblade.dist
-- clickable
-- clickable.dist
-- colorz
-- colorz.dist
-- compdb
-- compdb.dist
-- cp210x-program
-- cp210x-program.dist
-- cppclean
-- cppclean.dist
-- cpuset
-- cpuset.dist
-- creds
-- creds.dist
-- crlfsuite
-- crlfsuite.dist
-- crowbar
-- crowbar.dist
-- csv2odf
-- csv2odf.dist
-- csvs-to-sqlite
-- csvs-to-sqlite.dist
-- cum
-- cum.dist
-- curseradio
-- curseradio.dist
-- cursewords
-- cursewords.dist
-- cvehound
-- cvehound.dist
-- dict-cc-py
-- dict-cc-py.dist
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- dnd-tools
-- dnd-tools.dist
-- dnsviz
-- dnsviz.dist
-- dockbarx
-- dockbarx.dist
-- dotfiles
-- dotfiles.dist
-- dpt-rp1-py
-- dpt-rp1-py.dist
-- dtrx
-- dtrx.dist
-- python312Packages.sphinx-markdown-builder
-- python312Packages.sphinx-markdown-builder.dist
-- python313Packages.sphinx-markdown-builder
-- python313Packages.sphinx-markdown-builder.dist
-- timeloop
-- xfce.xfce4-dockbarx-plugin
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421929
+base-commit: b0c32af4cf99bfb756b960e0b5d8e6489c51414c

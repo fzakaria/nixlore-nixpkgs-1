@@ -1,50 +1,32 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Niko Cantero" <97130632+nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/matrix-continuwuity: update environmental variable
-Date: Wed, 02 Jul 2025 01:30:28 +0000
-Message-ID: <421662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/matrix-continuwuity: update environmental variable
+Date: Wed, 02 Jul 2025 01:30:29 +0000
+Message-ID: <421662.patch.49b1bac6e510@nixpkgs.nixlore.dev>
+In-Reply-To: <421662@nixpkgs.nixlore.dev>
+References: <421662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421662/commits/49b1bac6e510565deea5f37a00924ff8e3d006c2
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Change ``CONDUWUIT_CONFIG`` to ``CONTINUWUITY_CONFIG``
-Added here:
-https://forgejo.ellis.link/continuwuation/continuwuity/commit/5577ddca270f2b0eb453987d08482565da01af0f
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/services/matrix/continuwuity.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421662
-base-commit: c7a1d6d6f928b1c2d768b81c7fdea1cf1c405f0a
+diff --git a/nixos/modules/services/matrix/continuwuity.nix b/nixos/modules/services/matrix/continuwuity.nix
+index 5170011d3037..c76b55ed5a2e 100644
+--- a/nixos/modules/services/matrix/continuwuity.nix
++++ b/nixos/modules/services/matrix/continuwuity.nix
+@@ -210,7 +210,7 @@ in
+       wants = [ "network-online.target" ];
+       after = [ "network-online.target" ];
+       environment = lib.mkMerge [
+-        { CONDUWUIT_CONFIG = configFile; }
++        { CONTINUWUITY_CONFIG = configFile; }
+         cfg.extraEnvironment
+       ];
+       startLimitBurst = 5;

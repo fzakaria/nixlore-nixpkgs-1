@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.109 -> 1.0.110
-Date: Wed, 02 Jul 2025 07:15:43 +0000
-Message-ID: <420702.c3026728810@nixpkgs.nixlore.dev>
-In-Reply-To: <420702@nixpkgs.nixlore.dev>
-References: <420702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: 1.52 -> 1.53
+Date: Wed, 02 Jul 2025 07:15:54 +0000
+Message-ID: <420933.c3026729318@nixpkgs.nixlore.dev>
+In-Reply-To: <420933@nixpkgs.nixlore.dev>
+References: <420933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420702#issuecomment-3026728810
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420933#issuecomment-3026729318
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+LGTM. The build failures seem unrelated.

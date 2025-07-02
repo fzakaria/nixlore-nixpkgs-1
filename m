@@ -1,42 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eask-cli: 0.11.6 -> 0.11.7
-Date: Wed, 02 Jul 2025 14:08:17 +0000
-Message-ID: <421803.patch.3a67a7b9f041@nixpkgs.nixlore.dev>
-In-Reply-To: <421803@nixpkgs.nixlore.dev>
-References: <421803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: backport patch for GHSA-f946-j5j2-4w5m
+Date: Wed, 02 Jul 2025 14:09:19 +0000
+Message-ID: <421774.c3028028010@nixpkgs.nixlore.dev>
+In-Reply-To: <421774@nixpkgs.nixlore.dev>
+References: <421774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421803/commits/3a67a7b9f04153915d8221160e99c786e7c7f67a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421774#issuecomment-3028028010
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/eask-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ea/eask-cli/package.nix b/pkgs/by-name/ea/eask-cli/package.nix
-index ab057ace9d84..92995ff07077 100644
---- a/pkgs/by-name/ea/eask-cli/package.nix
-+++ b/pkgs/by-name/ea/eask-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "eask-cli";
--  version = "0.11.6";
-+  version = "0.11.7";
- 
-   src = fetchFromGitHub {
-     owner = "emacs-eask";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-nEqzdjVdlROFkrUa/+TTI/RxVv2F11kr0THeIHEgtog=";
-+    hash = "sha256-k+toSvi7v3ABNR9rJMv2adQ9yMyCrEDl8WLdjpNt/vo=";
-   };
- 
--  npmDepsHash = "sha256-/6WSGHSg60MZWhdm3xIG6rIDKrJ1MJb4tlwLTqm6YFM=";
-+  npmDepsHash = "sha256-d3YzVZFwlKN4OabSO4Reu+zxb59lA0zaYKDTsdpYguI=";
- 
-   dontBuild = true;
- 
+This is the exact same patch as upstream, see https://github.com/jqlang/jq/commit/5e159b34b179417e3e0404108190a2ac7d65611c.
+Whether this is exploitable in the real world is questionable, as it was discovered specifically on the fuzz build which uses slightly different compile options. But using the limit deemed safe by upstream shouldn't actually *break* anything.

@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parlatype: 4.2 -> 4.3
-Date: Wed, 02 Jul 2025 07:55:55 +0000
-Message-ID: <421710.patch.2c299d81e2c4@nixpkgs.nixlore.dev>
-In-Reply-To: <421710@nixpkgs.nixlore.dev>
-References: <421710@nixpkgs.nixlore.dev>
+Subject: Re: `lib.systems.equals` is inefficient
+Date: Wed, 02 Jul 2025 07:57:38 +0000
+Message-ID: <421579.c3026850771@nixpkgs.nixlore.dev>
+In-Reply-To: <421579@nixpkgs.nixlore.dev>
+References: <421579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421710/commits/2c299d81e2c4c69a0d758e85d25bf57bb096e3fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421579#issuecomment-3026850771
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parlatype/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Though it’s worth noting that lib.systems.equals is often the wrong thing.
 
-diff --git a/pkgs/by-name/pa/parlatype/package.nix b/pkgs/by-name/pa/parlatype/package.nix
-index e4b76c0e81f8..5735484bddd6 100644
---- a/pkgs/by-name/pa/parlatype/package.nix
-+++ b/pkgs/by-name/pa/parlatype/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "parlatype";
--  version = "4.2";
-+  version = "4.3";
- 
-   src = fetchFromGitHub {
-     owner = "gkarsay";
-     repo = "parlatype";
-     rev = "v${version}";
--    sha256 = "1wi9f23zgvsa98xcxgghm53jlafnr3pan1zl4gkn0yd8b2d6avhk";
-+    sha256 = "sha256-omo4npjP23bKDUvu/C7EhY58xpS/lGKV+jNMBDJfWs4=";
-   };
- 
-   nativeBuildInputs = [
+AFAICT the worst offender that slows down the bootstrap is gcc (it can be measured with the new eval profiler). There are plenty of redundant calls to this function there: https://github.com/NixOS/nixpkgs/blob/da5083d112ff9b1ce24e7e863429922a4732ddde/pkgs/development/compilers/gcc/all.nix#L29
+
+And since gcc gets evaluated a bunch of times for bootstrapping this works out to be quite significant. One trivial thing we could do to mitigate this is at least compute it only once (at not 3 times with the same arguments).

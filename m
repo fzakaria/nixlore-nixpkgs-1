@@ -1,50 +1,55 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.claudecode-nvim: init at 2025-06-21
-Date: Wed, 02 Jul 2025 16:48:27 +0000
-Message-ID: <421844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.claudecode-nvim: init at 2025-06-21
+Date: Wed, 02 Jul 2025 16:48:28 +0000
+Message-ID: <421844.patch.d8a7be681c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <421844@nixpkgs.nixlore.dev>
+References: <421844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421844/commits/d8a7be681c8f786e1c3ede8b5238bb4eb33f9ce4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [claudecode.nvim](https://github.com/coder/claudecode.nvim), a Claude Code Neovim IDE Extension.
-
-Please, note that this is not the same package as the currently available `vimPlugins.claude-code-nvim` which ships [claude-code.nvim](https://github.com/greggh/claude-code.nvim).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421844
-base-commit: f7be425bc2975587e13174379a011bda3c2c3bf8
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index ba4e615e5b90..eb2769a21f25 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2064,6 +2064,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  claudecode-nvim = buildVimPlugin {
++    pname = "claudecode.nvim";
++    version = "2025-06-21";
++    src = fetchFromGitHub {
++      owner = "coder";
++      repo = "claudecode.nvim";
++      rev = "91357d810ccf92f6169f3754436901c6ff5237ec";
++      sha256 = "1hdzv8wjm0dgam7fimsm2h2kfnc8mp8gi7qyv4qddgfj7mir77l7";
++    };
++    meta.homepage = "https://github.com/coder/claudecode.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   clever-f-vim = buildVimPlugin {
+     pname = "clever-f.vim";
+     version = "2022-10-15";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 3c5d1078189f..24e664e1caf6 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -157,6 +157,7 @@ https://github.com/projekt0n/circles.nvim/,,
+ https://github.com/zootedb0t/citruszest.nvim/,,
+ https://github.com/xavierd/clang_complete/,,
+ https://github.com/greggh/claude-code.nvim/,HEAD,
++https://github.com/coder/claudecode.nvim/,HEAD,
+ https://github.com/rhysd/clever-f.vim/,,
+ https://github.com/bbchung/clighter8/,,
+ https://github.com/ekickx/clipboard-image.nvim/,,

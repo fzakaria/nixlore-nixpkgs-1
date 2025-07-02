@@ -1,98 +1,50 @@
-From: "Johan Herland" <johan@herland.net>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.linearmodels: init at 6.1
-Date: Wed, 02 Jul 2025 11:36:06 +0000
-Message-ID: <421758.patch.ed3411a8174d@nixpkgs.nixlore.dev>
-In-Reply-To: <421758@nixpkgs.nixlore.dev>
-References: <421758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/monero: add `environmentFile` option
+Date: Wed, 02 Jul 2025 11:37:05 +0000
+Message-ID: <421759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421758/commits/ed3411a8174d84e6bf72317e4e490520df21b171
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421759
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/linearmodels/default.nix   | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/linearmodels/default.nix
+Added an option `environmentFile` to the monero module.
 
-diff --git a/pkgs/development/python-modules/linearmodels/default.nix b/pkgs/development/python-modules/linearmodels/default.nix
-new file mode 100644
-index 000000000000..c8f3b819959d
---- /dev/null
-+++ b/pkgs/development/python-modules/linearmodels/default.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  cython,
-+  formulaic,
-+  mypy-extensions,
-+  numpy,
-+  pandas,
-+  pyhdfe,
-+  pytestCheckHook,
-+  scipy,
-+  setuptools,
-+  setuptools-scm,
-+  statsmodels,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "linearmodels";
-+  version = "6.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bashtage";
-+    repo = "linearmodels";
-+    tag = "v${version}";
-+    hash = "sha256-oWVBsFSKnv/8AHYP5sxO6+u5+hsOw/uQlOetse5ue88=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+    cython
-+  ];
-+
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  dependencies = [
-+    formulaic
-+    mypy-extensions
-+    numpy
-+    pandas
-+    pyhdfe
-+    scipy
-+    statsmodels
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "linearmodels" ];
-+
-+  meta = {
-+    description = "Models for panel data, system regression, instrumental variables and asset pricing";
-+    homepage = "https://bashtage.github.io/linearmodels/";
-+    changelog = "https://github.com/bashtage/linearmodels/releases/tag/v${version}";
-+    license = lib.licenses.ncsa;
-+    maintainers = with lib.maintainers; [ jherland ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bdd64bc7aa00..ed8c49a87b43 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8219,6 +8219,8 @@ self: super: with self; {
- 
-   linear-operator = callPackage ../development/python-modules/linear-operator { };
- 
-+  linearmodels = callPackage ../development/python-modules/linearmodels { };
-+
-   lineax = callPackage ../development/python-modules/lineax { };
- 
-   linecache2 = callPackage ../development/python-modules/linecache2 { };
+Currently, the monero service cannot be configured with any options that are secrets, since all the configuration information will end up in the nix store. For some options, like the anonymous access URL (which might be the address of an onion service), the user may want to reference a file containing the secret information.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421759
+base-commit: 8e5b16f6fc7ca0e94a9c10d82fbfa956c9b9af9c

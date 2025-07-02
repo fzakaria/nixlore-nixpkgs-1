@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "MXfive" <MXfive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.11.104 -> 1.11.105
-Date: Wed, 02 Jul 2025 07:01:46 +0000
-Message-ID: <421550.merged.1751439706@nixpkgs.nixlore.dev>
-In-Reply-To: <421550@nixpkgs.nixlore.dev>
-References: <421550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: 0-unstable-2025-06-24 -> 0-unstable-2025-07-10, fix update script
+Date: Wed, 02 Jul 2025 07:02:06 +0000
+Message-ID: <421460.c3026693082@nixpkgs.nixlore.dev>
+In-Reply-To: <421460@nixpkgs.nixlore.dev>
+References: <421460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421550
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421460#issuecomment-3026693082
+X-GitHub-Login: MXfive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b3e6c4cefb9e708731a9c1d8e2dc0d029bc407.
+Seems is failing on master anyway, so should be fine to ignore for now hopefully.
+
+Pinging maintainers @mimame @SuperSandro2000 for review on this.

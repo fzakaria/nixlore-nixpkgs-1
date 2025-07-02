@@ -1,19 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.6.1 -> 1.7
-Date: Wed, 02 Jul 2025 19:16:21 +0000
-Message-ID: <421878.r2980358190@nixpkgs.nixlore.dev>
-In-Reply-To: <421878@nixpkgs.nixlore.dev>
-References: <421878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] positron-bin: 2025.07.0-112 -> 2025.07.0-204
+Date: Wed, 02 Jul 2025 19:19:04 +0000
+Message-ID: <421845.c3029060577@nixpkgs.nixlore.dev>
+In-Reply-To: <421845@nixpkgs.nixlore.dev>
+References: <421845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421878#pullrequestreview-2980358190
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421845#issuecomment-3029060577
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+btw upstream confirmed this change is sustainable https://github.com/posit-dev/positron/issues/8361#issuecomment-3028918088

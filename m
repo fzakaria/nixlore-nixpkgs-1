@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharpier: 1.0.2 -> 1.0.3
-Date: Wed, 02 Jul 2025 08:34:58 +0000
-Message-ID: <421682.c3026963561@nixpkgs.nixlore.dev>
-In-Reply-To: <421682@nixpkgs.nixlore.dev>
-References: <421682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: add explicit format attribute for Python packages
+Date: Wed, 02 Jul 2025 08:35:11 +0000
+Message-ID: <421660.merged.1751445311@nixpkgs.nixlore.dev>
+In-Reply-To: <421660@nixpkgs.nixlore.dev>
+References: <421660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421682#issuecomment-3026963561
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421660
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as b50d97e6b397eb900bf4b26bb03f6f013e6c5377.

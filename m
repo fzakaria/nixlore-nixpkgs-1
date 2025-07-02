@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt_2: 2.5.0 -> 2.5.1
-Date: Wed, 02 Jul 2025 21:54:08 +0000
-Message-ID: <421909.merged.1751493248@nixpkgs.nixlore.dev>
-In-Reply-To: <421909@nixpkgs.nixlore.dev>
-References: <421909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
+Date: Wed, 02 Jul 2025 21:54:27 +0000
+Message-ID: <421740.rc2181040694@nixpkgs.nixlore.dev>
+In-Reply-To: <421740.patch.348be18ac4b4@nixpkgs.nixlore.dev>
+References: <421740@nixpkgs.nixlore.dev> <421740.patch.348be18ac4b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421909
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740#discussion_r2181040694
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 169b52904cd3c23c74b4f197761b2d3f0af2216f.
+> diff --git a/pkgs/development/libraries/libxml2/common.nix b/pkgs/development/libraries/libxml2/common.nix
+> @@ -0,0 +1,165 @@
+> [...]
+> +    '';
+> +
+> +  passthru = {
+> +    inherit pythonSupport;
+> +
+> +    updateScript = gnome.updateScript {
+> +      packageName = "libxml2";
+> +      versionPolicy = "none";
+
+The old version should have freeze attribute.

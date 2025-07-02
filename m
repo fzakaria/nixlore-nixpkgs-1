@@ -1,27 +1,15 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
-Date: Wed, 02 Jul 2025 06:31:58 +0000
-Message-ID: <420043.rc2179231005@nixpkgs.nixlore.dev>
-In-Reply-To: <420043.rc2178703265@nixpkgs.nixlore.dev>
-References: <420043@nixpkgs.nixlore.dev> <420043.rc2178703265@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 06:56:38 +0000
+Message-ID: <420043.c3026680630@nixpkgs.nixlore.dev>
+In-Reply-To: <420043@nixpkgs.nixlore.dev>
+References: <420043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2179231005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#issuecomment-3026680630
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -4,15 +4,82 @@
-> [...]
-> +            type = lib.types.either lib.types.int lib.types.nonEmptyStr;
-> +            default = 75;
-> +            description = ''
-> +              This is a numeric value in megabytes that tells the audit daemon when to perform a configurable action because the system is running
-> +              low on disk space. This should be considered the last chance to do something before running out of disk space. The numeric value for
-> +              this parameter should be lower than the number for space_left. You may also append a percent sign (e.g. 1%) to the number to have
-> +              the audit daemon calculate the number based on the disk partition size.
-> +            '';
-
-Oh crap, good catch! I flipped the descriptions for space_left/admin_space_left
+Seeing as i have some work to do here still, it is probably better to get https://github.com/NixOS/nixpkgs/pull/421698 merged (so we can start the staging cycle) and fix up the nix support to be able to configure this stuff later. That way we don't need to hurry as much, which is just prone to unnecessary mistakes.

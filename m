@@ -1,27 +1,34 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.pyhealth: init at 1.1.6
-Date: Wed, 02 Jul 2025 19:11:14 +0000
-Message-ID: <402600.rc2180797306@nixpkgs.nixlore.dev>
-In-Reply-To: <402600.patch.306920fa3983@nixpkgs.nixlore.dev>
-References: <402600@nixpkgs.nixlore.dev> <402600.patch.306920fa3983@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 20:50:28 +0000
+Message-ID: <402600.c3029280494@nixpkgs.nixlore.dev>
+In-Reply-To: <402600@nixpkgs.nixlore.dev>
+References: <402600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402600#discussion_r2180797306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402600#issuecomment-3029280494
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyhealth/default.nix b/pkgs/development/python-modules/pyhealth/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  disabledTestPaths = [
-> +    # try to download data:
-> +    "pyhealth/unittests/test_datasets"
-> +    "pyhealth/unittests/test_medcode.py"
-> +  ];
-> +
-> +  # tries to write to $HOME
-> +  #pythonImportsCheck = [
+## `nixpkgs-review` result
 
-Oh yeah, thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 402600`
+Commit: `2f0479c28a1c62d0c10d136ba19059855d31a92a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pandarallel
+- python312Packages.pandarallel.dist
+- python312Packages.pyhealth
+- python312Packages.pyhealth.dist
+- python313Packages.pandarallel
+- python313Packages.pandarallel.dist
+- python313Packages.pyhealth
+- python313Packages.pyhealth.dist

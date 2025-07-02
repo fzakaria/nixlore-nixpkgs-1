@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdd: init at 0.2.0
-Date: Wed, 02 Jul 2025 08:28:52 +0000
-Message-ID: <421426.merged.1751444932@nixpkgs.nixlore.dev>
-In-Reply-To: <421426@nixpkgs.nixlore.dev>
-References: <421426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web-unwrapped,desktop}: 1.11.104 -> 1.11.105
+Date: Wed, 02 Jul 2025 08:45:38 +0000
+Message-ID: <421550.c3026996828@nixpkgs.nixlore.dev>
+In-Reply-To: <421550@nixpkgs.nixlore.dev>
+References: <421550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421426
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421550#issuecomment-3026996828
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 821ad2a802ce8c45e9f2533e172907d59c15e027.
+Successfully created backport PR for `release-25.05`:
+- #421719

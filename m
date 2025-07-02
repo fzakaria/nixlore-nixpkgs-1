@@ -1,41 +1,15 @@
-From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teleport_17: 17.5.1 -> 17.5.3
-Date: Wed, 02 Jul 2025 10:05:32 +0000
-Message-ID: <421741.patch.a0463b2d8017@nixpkgs.nixlore.dev>
-In-Reply-To: <421741@nixpkgs.nixlore.dev>
-References: <421741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] openssl_3: 3.0.16 -> 3.0.17; openssl_3_4: 3.4.1 -> 3.4.2
+Date: Wed, 02 Jul 2025 10:05:43 +0000
+Message-ID: <421735.c3027256162@nixpkgs.nixlore.dev>
+In-Reply-To: <421735@nixpkgs.nixlore.dev>
+References: <421735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421741/commits/a0463b2d80171550ba1857f9a301972792cc6972
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421735#issuecomment-3027256162
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gravitational/teleport/releases/tag/v17.5.3
-Diff: https://github.com/gravitational/teleport/compare/v17.5.1...v17.5.3
----
- pkgs/by-name/te/teleport/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/te/teleport/package.nix b/pkgs/by-name/te/teleport/package.nix
-index 58a6caf352dc..dcbe7033f4ef 100644
---- a/pkgs/by-name/te/teleport/package.nix
-+++ b/pkgs/by-name/te/teleport/package.nix
-@@ -21,12 +21,12 @@
- 
-   withRdpClient ? true,
- 
--  version ? "17.5.1",
--  hash ? "sha256-+9Oit7GAUTNv5Z8ZDOuBBRnVvtdA9N0X97UJbLILX50=",
--  vendorHash ? "sha256-yeouUrLMfkKSYnS9va59cYWnGCvQatQQrNa1DuHQMug=",
-+  version ? "17.5.3",
-+  hash ? "sha256-VyuzSk388Dumm65+Gadu/SddVN7uUS3du5RGPm4xI6g=",
-+  vendorHash ? "sha256-IHXwCp1MdcEKJhIs9DNf77Vd93Ai2as7ROlh6AJT9+Q=",
-   extPatches ? [ ],
-   cargoHash ? "sha256-qz8gkooQTuBlPWC4lHtvBQpKkd+nEZ0Hl7AVg9JkPqs=",
--  pnpmHash ? "sha256-TZb1nABTbR+SPgykc/KMRkHW7oLawem6KWmdOFAbLbk=",
-+  pnpmHash ? "sha256-YwftGEQTEI8NvFTFLMJHhYkvaIIP9+bskCQCp5xuEtY=",
- }:
- let
-   # This repo has a private submodule "e" which fetchgit cannot handle without failing.
+Cherry pick added.

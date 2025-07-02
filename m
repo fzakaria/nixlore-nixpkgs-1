@@ -1,44 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spire: 1.12.3 -> 1.12.4
-Date: Wed, 02 Jul 2025 08:37:57 +0000
-Message-ID: <421718.patch.ff93aba5842c@nixpkgs.nixlore.dev>
-In-Reply-To: <421718@nixpkgs.nixlore.dev>
-References: <421718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] element-{web-unwrapped,desktop}: 1.11.104 -> 1.11.105
+Date: Wed, 02 Jul 2025 08:45:37 +0000
+Message-ID: <421719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421718/commits/ff93aba5842c001722f7422660331c200a0a89e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421719
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spire/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #421550.
 
-diff --git a/pkgs/by-name/sp/spire/package.nix b/pkgs/by-name/sp/spire/package.nix
-index 726685379259..dd3e118f8901 100644
---- a/pkgs/by-name/sp/spire/package.nix
-+++ b/pkgs/by-name/sp/spire/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spire";
--  version = "1.12.3";
-+  version = "1.12.4";
- 
-   outputs = [
-     "out"
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "spiffe";
-     repo = "spire";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-ZtSJ5/Qg4r2dkFGM/WiDWwQc2OtkX45kGXTdXU35Cng=";
-+    sha256 = "sha256-gyACFRoA0WwIea4GRmKvZlC83YGtjyZROH6QB0GyHOg=";
-   };
- 
--  vendorHash = "sha256-1ngjcqGwUNMyR/wBCo0MYguD1gGH8rbI2j9BB+tGL9k=";
-+  vendorHash = "sha256-yWONqvSNOgeXkYU5TX1Sec8xNCnaqdVLXk3ylhGBvyE=";
- 
-   ldflags = [
-     "-s"
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421719
+base-commit: 35dcca489f0f2b3912c91c653a485d1a77063525

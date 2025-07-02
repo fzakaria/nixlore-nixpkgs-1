@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hunspell: refactor, to by-name and add withDicts helper
-Date: Sun, 29 Jun 2025 16:57:18 +0000
-Message-ID: <397817.merged.1751216238@nixpkgs.nixlore.dev>
-In-Reply-To: <397817@nixpkgs.nixlore.dev>
-References: <397817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.1.4 -> 26.2.5
+Date: Wed, 02 Jul 2025 14:15:44 +0000
+Message-ID: <397934.c3028049841@nixpkgs.nixlore.dev>
+In-Reply-To: <397934@nixpkgs.nixlore.dev>
+References: <397934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397817
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397934#issuecomment-3028049841
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3557706913b12b41a20768a05745b41b778ec9fc.
+superseded by #421805

@@ -1,35 +1,42 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] gost: add missing ldflags
-Date: Wed, 02 Jul 2025 06:32:40 +0000
-Message-ID: <421691.patch.0531dc06867c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] gost: 3.0.0 -> 3.1.0
+Date: Wed, 02 Jul 2025 06:32:41 +0000
+Message-ID: <421691.patch.6145dc270801@nixpkgs.nixlore.dev>
 In-Reply-To: <421691@nixpkgs.nixlore.dev>
 References: <421691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421691/commits/0531dc06867c023eb46c66e20ff38038ead4aa33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421691/commits/6145dc270801d844c9c4561401532d30e88bd762
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gost/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/go/gost/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/go/gost/package.nix b/pkgs/by-name/go/gost/package.nix
-index 12bfcb8a9b08..ee924ca79f9a 100644
+index ee924ca79f9a..8fba34d55f27 100644
 --- a/pkgs/by-name/go/gost/package.nix
 +++ b/pkgs/by-name/go/gost/package.nix
-@@ -20,6 +20,12 @@ buildGoModule (finalAttrs: {
+@@ -9,16 +9,16 @@
  
-   vendorHash = "sha256-lzyr6Q8yXsuer6dRUlwHEeBewjwGxDslueuvIiZUW70=";
+ buildGoModule (finalAttrs: {
+   pname = "gost";
+-  version = "3.0.0";
++  version = "3.1.0";
  
-+  # Based on ldflags in upstream's .goreleaser.yaml
-+  ldflags = [
-+    "-s"
-+    "-X main.version=v${finalAttrs.version}"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
+   src = fetchFromGitHub {
+     owner = "go-gost";
+     repo = "gost";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ep3ZjD+eVKl3PuooDuYeur8xDAcyy6ww2I7f3cYG03o=";
++    hash = "sha256-4ZfGxhXespaZNspvbwZ/Yz2ncqtY3wxJPQsqVILayao=";
+   };
  
-   # i/o timeout
+-  vendorHash = "sha256-lzyr6Q8yXsuer6dRUlwHEeBewjwGxDslueuvIiZUW70=";
++  vendorHash = "sha256-lWuLvYF9Sl+k8VnsujvRmj7xb9zst+g//Gkg7VwtWkg=";
+ 
+   # Based on ldflags in upstream's .goreleaser.yaml
+   ldflags = [

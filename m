@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comic-neue: fetch source from GitHub
-Date: Wed, 02 Jul 2025 13:26:44 +0000
-Message-ID: <416476.c3027888762@nixpkgs.nixlore.dev>
-In-Reply-To: <416476@nixpkgs.nixlore.dev>
-References: <416476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: init
+Date: Wed, 02 Jul 2025 16:03:14 +0000
+Message-ID: <416148.rc2180445134@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.rc2179923750@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.rc2179923750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416476#issuecomment-3027888762
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2180445134
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/tests/pangolin.nix b/nixos/tests/pangolin.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  nodes.machine = {
+> +    environment.etc."nixos/secrets/pangolin.env".text = ''
+> +      USERS_SERVERADMIN_PASSWORD=Password123!
+> +    '';
+> +    services.pangolin = {
+> +      enable = true;
+> +      baseDomain = "nixos.org";
+> +      letsEncryptEmail = "example@nixos.org";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5636
+Can we use `example.test`? The `.test` TLD is supposed to be used for, well, tests.

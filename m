@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "BlockListed" <BlockListed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formats.kdl: init
-Date: Wed, 02 Jul 2025 08:47:25 +0000
-Message-ID: <412029.c3027002129@nixpkgs.nixlore.dev>
-In-Reply-To: <412029@nixpkgs.nixlore.dev>
-References: <412029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] printrun: add missing platformdirs dependency
+Date: Wed, 02 Jul 2025 15:09:39 +0000
+Message-ID: <411882.c3028240841@nixpkgs.nixlore.dev>
+In-Reply-To: <411882@nixpkgs.nixlore.dev>
+References: <411882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#issuecomment-3027002129
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411882#issuecomment-3028240841
+X-GitHub-Login: BlockListed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aleksanaa i feel you. historically, the answer is i hadn't realized up-front, having picked up from inactive PR #295211, and haven't managed a work-around since.
+@dotlambda I fixed the stuff you wanted changed and rebased onto current master.

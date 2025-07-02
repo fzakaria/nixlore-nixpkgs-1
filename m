@@ -1,110 +1,49 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.3.7 -> 2.4.0
-Date: Wed, 02 Jul 2025 13:30:35 +0000
-Message-ID: <421744.c3027901255@nixpkgs.nixlore.dev>
-In-Reply-To: <421744@nixpkgs.nixlore.dev>
-References: <421744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readest: 0.9.61 -> 0.9.62
+Date: Wed, 02 Jul 2025 13:30:47 +0000
+Message-ID: <421789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421744#issuecomment-3027901255
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421789
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/readest/readest/releases/tag/v0.9.62
+Diff: https://github.com/readest/readest/compare/v0.9.61...v0.9.62
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 421744`
-Commit: `1e968849c167dd400b51e2d87083d19242c1c315`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- gleam
-- rstudio-server
-- rstudioServerWrapper
-- windmill
-
-  :white_check_mark: 7 packages built:
-
-- deno
-- era
-- quarto
-- quartoMinimal
-- rstudio
-- rstudioWrapper
-- silverbullet
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-gleam
-<pre>   Compiling rand v0.9.1
-   Compiling xattr v1.3.1
-   Compiling tempfile v3.12.0
-   Compiling tar v0.4.44
-   Compiling gleam-core v1.11.1 (/build/source/compiler-core)
-   Compiling test-helpers-rs v0.1.0 (/build/source/test-helpers-rs)
-   Compiling gleam-cli v1.11.1 (/build/source/compiler-cli)
-   Compiling test-package-compiler v1.11.1 (/build/source/test-package-compiler)
-   Compiling test-project-compiler v1.11.1 (/build/source/test-project-compiler)
-   Compiling test-output v1.11.1 (/build/source/test-output)
-   Compiling gleam-wasm v1.11.1 (/build/source/compiler-wasm)
-   Compiling gleam v1.11.1 (/build/source/gleam-bin)
-
-thread 'main' panicked at cargo-auditable/src/rustc_wrapper.rs:109:39:
-called `Option::unwrap()` on a `None` value
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-error: could not compile `gleam-core` (lib test)
-
-Caused by:
-  process didn't exit successfully: `/nix/store/rb8rn4z2n58ajr05pisfq6s2gsba9mjh-cargo-auditable-0.6.5/bin/cargo-auditable rustc --crate-name gleam_core --edition=2024 compiler-core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C opt-level=3 -C embed-bitcode=no --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=71b00caa01f422c8 -C extra-filename=-cadd4d2307cbccf6 --out-dir /build/source/target/x86_64-unknown-linux-gnu/release/deps --target x86_64-unknown-linux-gnu -C linker=/nix/store/pbqah1qk4b5y14fqinr1h8zvhqy71v81-gcc-wrapper-14.3.0/bin/cc -L dependency=/build/source/target/x86_64-unknown-linux-gnu/release/deps -L dependency=/build/source/target/release/deps --extern age=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libage-536ed016d2ffe743.rlib --extern askama=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libaskama-56b2619ed42032a1.rlib --extern async_trait=/build/source/target/release/deps/libasync_trait-04c952c67afa0efc.so --extern base16=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libbase16-12231282174c88bc.rlib --extern bimap=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libbimap-a2cc0e0d7674f8ef.rlib --extern bincode=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libbincode-4d9a5ac0a664ffe9.rlib --extern camino=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libcamino-514294e7ceaabfe9.rlib --extern capnp=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libcapnp-2594cb0526b82f86.rlib --extern codespan_reporting=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libcodespan_reporting-f831646b6a4e7abf.rlib --extern debug_ignore=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libdebug_ignore-35b9dd7ae552935c.rlib --extern dirs_next=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libdirs_next-6b7cd4d55076a853.rlib --extern ecow=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libecow-8120437da5f2ec2c.rlib --extern flate2=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libflate2-c9dbfd80bf7ca870.rlib --extern futures=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libfutures-69e7081c0cffa8f6.rlib --extern globset=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libglobset-b6a7d87ecf8538c5.rlib --extern hexpm=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libhexpm-141e10d607876021.rlib --extern http=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libhttp-ab0382a4a4705c53.rlib --extern id_arena=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libid_arena-e510076165fb501b.rlib --extern im=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libim-b83312dc705d000e.rlib --extern insta=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libinsta-e583bd7a2fb5cd8e.rlib --extern itertools=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libitertools-87ec5be6c4500cfd.rlib --extern lsp_server=/build/source/target/x86_64-unknown-linux-gnu/release/deps/liblsp_server-71af04f7d15be272.rlib --extern lsp_types=/build/source/target/x86_64-unknown-linux-gnu/release/deps/liblsp_types-1d128f4001c10082.rlib --extern num_bigint=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libnum_bigint-da80041fd1c1bbd9.rlib --extern num_traits=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libnum_traits-783b7a7d0addcb87.rlib --extern pathdiff=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libpathdiff-22d1ce9ef3ec0f1e.rlib --extern petgraph=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libpetgraph-c5cee413c1f6ae69.rlib --extern pretty_assertions=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libpretty_assertions-c52b5d0a9b2a0518.rlib --extern pubgrub=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libpubgrub-9d109c8dc6a47f2e.rlib --extern pulldown_cmark=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libpulldown_cmark-5f4535ba0d59f5a6.rlib --extern radix_trie=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libradix_trie-f7883142fe55c0e9.rlib --extern rand=/build/source/target/x86_64-unknown-linux-gnu/release/deps/librand-9205c35c1cf6ee92.rlib --extern regex=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libregex-28689a670381dfed.rlib --extern serde=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libserde-c94590ae23f1d9be.rlib --extern serde_json=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libserde_json-4901824c7d9c2f64.rlib --extern spdx=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libspdx-48967c9c210ea782.rlib --extern stacker=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libstacker-6ad8b07875fa6fa9.rlib --extern strum=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libstrum-6036db40a58af57c.rlib --extern tar=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtar-b53d465e6643e793.rlib --extern termcolor=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtermcolor-a737fa1b85e38f38.rlib --extern thiserror=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libthiserror-e9f6f3f6fe89c88b.rlib --extern toml=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtoml-3d274b4461e81da3.rlib --extern tracing=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libtracing-dfac5584839020f8.rlib --extern unicode_segmentation=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libunicode_segmentation-08f08965c4cca366.rlib --extern vec1=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libvec1-14fe961463db49df.rlib --extern xxhash_rust=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libxxhash_rust-3f99a5bc345927a2.rlib -L native=/build/source/target/x86_64-unknown-linux-gnu/release/build/ring-47bcc6f84f405aad/out -L native=/build/source/target/x86_64-unknown-linux-gnu/release/build/psm-1a16d313c7fb30f5/out` (exit status: 101)</pre>
-
-rstudio-server
-<pre>make[2]: *** [src/cpp/session/CMakeFiles/rsession.dir/build.make:387: src/cpp/session/CMakeFiles/rsession.dir/SessionMain.cpp.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-g++: fatal error: Killed signal terminated program cc1plus
-compilation terminated.
-make[2]: *** [src/cpp/session/CMakeFiles/rsession.dir/build.make:429: src/cpp/session/CMakeFiles/rsession.dir/SessionModuleContext.cpp.o] Error 1
-g++: fatal error: Killed signal terminated program cc1plus
-compilation terminated.
-make[2]: *** [src/cpp/server/CMakeFiles/rserver.dir/build.make:443: src/cpp/server/CMakeFiles/rserver.dir/session/ServerSessionProxy.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:1572: src/cpp/server/CMakeFiles/rserver.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-/build/source/src/cpp/session/modules/SessionDiagnostics.cpp: In function 'void rstudio::session::modules::diagnostics::{anonymous}::addInferredSymbols(const rstudio::core::FilePath&, const std::string&, std::set<std::__cxx11::basic_string<char> >*)':
-/build/source/src/cpp/session/modules/SessionDiagnostics.cpp:170:33: warning: possibly dangling reference to a temporary [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/C_002b_002b-Dialect-Options.html#index-Wdangling-reference-Wdangling-reference8;;]
-  170 |       const PackageInformation& completions = pIndex->getPackageInformation("shiny");
-      |                                 ^~~~~~~~~~~
-/build/source/src/cpp/session/modules/SessionDiagnostics.cpp:170:76: note: the temporary was destroyed at the end of the full expression 'rstudio::core::r_util::RSourceIndex::getPackageInformation(std::__cxx11::basic_string<char>(((const char*)"shiny"), std::allocator<char>()))'
-  170 |       const PackageInformation& completions = pIndex->getPackageInformation("shiny");
-      |                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
-make[1]: *** [CMakeFiles/Makefile2:1610: src/cpp/server/CMakeFiles/rserver-tests.dir/all] Error 2
-make[1]: *** [CMakeFiles/Makefile2:1461: src/cpp/session/CMakeFiles/rsession.dir/all] Error 2
-make: *** [Makefile:156: all] Error 2</pre>
-
-windmill
-<pre>    |
-290 |         occupancy_metrics: &mut Option<&mut OccupancyMetrics>,
-    |         ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_occupancy_metrics`
-
-   Compiling datafusion-functions-aggregate v39.0.0
-   Compiling datafusion-physical-expr v39.0.0
-   Compiling datafusion-functions v39.0.0
-   Compiling datafusion-physical-plan v39.0.0
-   Compiling datafusion-optimizer v39.0.0
-   Compiling datafusion-functions-array v39.0.0
-
-thread 'main' panicked at cargo-auditable/src/rustc_wrapper.rs:109:39:
-called `Option::unwrap()` on a `None` value
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: `windmill-worker` (lib) generated 3 warnings
-error: could not compile `windmill-worker` (lib); 3 warnings emitted
-
-Caused by:
-  process didn't exit successfully: `/nix/store/rb8rn4z2n58ajr05pisfq6s2gsba9mjh-cargo-auditable-0.6.5/bin/cargo-auditable rustc --crate-name windmill_worker --edition=2021 windmill-worker/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C linker-plugin-lto --cfg 'feature="bigquery"' --cfg 'feature="cloud"' --cfg 'feature="csharp"' --cfg 'feature="default"' --cfg 'feature="deno_core"' --cfg 'feature="dind"' --cfg 'feature="mssql"' --cfg 'feature="mysql"' --cfg 'feature="otel"' --cfg 'feature="parquet"' --cfg 'feature="php"' --cfg 'feature="prometheus"' --cfg 'feature="python"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("benchmark", "bigquery", "cloud", "csharp", "default", "deno_core", "dind", "enterprise", "flow_testing", "mssql", "mysql", "oracledb", "otel", "parquet", "php", "prometheus", "python", "rust", "sqlx"))' -C metadata=93e66fc6581b65f4 -C extra-filename=-f96b9ea268807232 --out-dir /build/source/backend/target/x86_64-unknown-linux-gnu/release/deps --target x86_64-unknown-linux-gnu -C linker=/nix/store/pbqah1qk4b5y14fqinr1h8zvhqy71v81-gcc-wrapper-14.3.0/bin/cc -C incremental=/build/source/backend/target/x86_64-unknown-linux-gnu/release/incremental -L dependency=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps -L dependency=/build/source/backend/target/release/deps --extern anyhow=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libanyhow-4182118f8e4654b3.rmeta --extern async_recursion=/build/source/backend/target/release/deps/libasync_recursion-b914742b27e9db20.so --extern backon=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libbackon-c1db6636350ba461.rmeta --extern base64=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libbase64-da21bdcd7e5d73e6.rmeta --extern bit_vec=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libbit_vec-cfc13ad521f6154c.rmeta --extern bollard=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libbollard-5e067e3c3d38532c.rmeta --extern bytes=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libbytes-9e6f5d7305fcc785.rmeta --extern chrono=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libchrono-2642de88e514e655.rmeta --extern const_format=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libconst_format-6937b6fcabb98dac.rmeta --extern convert_case=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libconvert_case-02444e1085578744.rmeta --extern deno_ast=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_ast-83cb5ff8990e7a12.rmeta --extern deno_console=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_console-98615d5fac3d7570.rmeta --extern deno_core=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_core-1367f39bfe194a79.rmeta --extern deno_error=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_error-6456f3a8876055c3.rmeta --extern deno_fetch=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_fetch-5b7b5fbb04ed4fae.rmeta --extern deno_io=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_io-dccf40964f761108.rmeta --extern deno_net=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_net-0bf1db5212f47743.rmeta --extern deno_permissions=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_permissions-4b19ed16a3508962.rmeta --extern deno_telemetry=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_telemetry-0aa5240facb1a0fe.rmeta --extern deno_tls=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_tls-491a4f0bdaa5a134.rmeta --extern deno_url=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_url-cf5a4dfc1cfc3fb4.rmeta --extern deno_web=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_web-0f9967bea9cfddae.rmeta --extern deno_webidl=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdeno_webidl-cd220f377d7ed917.rmeta --extern dotenv=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdotenv-03076415cd15a9e9.rmeta --extern dyn_iter=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libdyn_iter-a54d384862798b6d.rmeta --extern futures=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libfutures-8092445310ec2a94.rmeta --extern gcp_auth=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libgcp_auth-eb71af054789ca7a.rmeta --extern git_version=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libgit_version-4e62ae58dbe4200c.rmeta --extern hex=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libhex-410090195093c8f8.rmeta --extern itertools=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libitertools-fedf71d9e5cf3aaa.rmeta --extern jsonwebtoken=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libjsonwebtoken-80491c383151af20.rmeta --extern lazy_static=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/liblazy_static-18f4ac13068a837d.rmeta --extern mappable_rc=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libmappable_rc-30ee885b3ff693fc.rmeta --extern mysql_async=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libmysql_async-957935cf08ec69dd.rmeta --extern native_tls=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libnative_tls-a245764533e98785.rmeta --extern nix=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libnix-55460e4db6f57eb3.rmeta --extern object_store=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libobject_store-c0aa8917a8987082.rmeta --extern once_cell=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libonce_cell-118fe6bdcfa1ba3b.rmeta --extern opentelemetry=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libopentelemetry-7f5ffad01500f835.rmeta --extern postgres_native_tls=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libpostgres_native_tls-9b42362ddc9bb98c.rmeta --extern prometheus=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libprometheus-2ac94010ae45b6c5.rmeta --extern rand=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/librand-2a3a741ea83a7fec.rmeta --extern regex=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libregex-3c97213299d08cd5.rmeta --extern reqwest=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libreqwest-2d156758c872e0f9.rmeta --extern rust_decimal=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/librust_decimal-7cff8904b3ba6729.rmeta --extern serde=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libserde-f5061b95b58fa616.rmeta --extern serde_json=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libserde_json-b348b29406b896e6.rmeta --extern sha2=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libsha2-fd5073fd5bbbbc45.rmeta --extern sqlx=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libsqlx-1fcf1f48910b92e8.rmeta --extern tar=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libtar-6d5c3ab4ccb1797e.rmeta --extern tiberius=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libtiberius-2f7cfa82d2dc2ad2.rmeta --extern tokio=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libtokio-f9b386b40db6f352.rmeta --extern tokio_postgres=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libtokio_postgres-311bcab05a276076.rmeta --extern tracing=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libtracing-0dddcb7470199c5d.rmeta --extern urlencoding=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/liburlencoding-8cc9fb491023c642.rmeta --extern uuid=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libuuid-df207e8c81cb0706.rmeta --extern windmill_audit=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_audit-c4d816e2a9a506cb.rmeta --extern windmill_common=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_common-d42b37911380d116.rmeta --extern windmill_git_sync=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_git_sync-a5cdf2c2b91f6f11.rmeta --extern windmill_parser=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser-9296387fac032c91.rmeta --extern windmill_parser_bash=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_bash-7bd37fe25bbcfb3a.rmeta --extern windmill_parser_csharp=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_csharp-61c7dd170d06d266.rmeta --extern windmill_parser_go=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_go-37087286da12b906.rmeta --extern windmill_parser_graphql=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_graphql-a8ddbec13ab2bc7a.rmeta --extern windmill_parser_php=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_php-e1e64d1a178fd512.rmeta --extern windmill_parser_py=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_py-8a3f4e7d21078108.rmeta --extern windmill_parser_py_imports=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_py_imports-b4b99210621c2074.rmeta --extern windmill_parser_sql=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_sql-2a293c79d15e1263.rmeta --extern windmill_parser_ts=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_ts-52c422ba3bc09d89.rmeta --extern windmill_parser_yaml=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_parser_yaml-8a097063592cef54.rmeta --extern windmill_queue=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libwindmill_queue-220655fbca1700aa.rmeta --extern yaml_rust=/build/source/backend/target/x86_64-unknown-linux-gnu/release/deps/libyaml_rust-bcb90dc73da7baf7.rmeta -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/psm-36a6c92888f7ab01/out -L /build/source/backend/target/x86_64-unknown-linux-gnu/release/gn_out/obj -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/ring-66f301c0f3f45c58/out -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/bzip2-sys-2f8d54069c16980a/out/lib -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/libz-sys-37e9f7c90c8656a7/out/lib -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/libz-sys-37e9f7c90c8656a7/out/lib -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/lzma-sys-dc853fbf619f2d3d/out -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/zstd-sys-5383722162c53361/out -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/ring-adada447be2f301c/out -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/openssl-sys-03ad0ab1d251bf24/out/openssl-build/install/lib -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/tikv-jemalloc-sys-a8e1be23359d1238/out/build/lib -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/tree-sitter-d699304d3be740c8/out -L native=/build/source/backend/target/x86_64-unknown-linux-gnu/release/build/tree-sitter-c-sharp-0a78e7e08e0999d5/out` (exit status: 101)
-warning: build failed, waiting for other jobs to finish...</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/421789
+base-commit: 12d516726903aae3c89fe2b6b65a6880c7101c25

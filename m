@@ -1,26 +1,29 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zulu: add version check in passthru.tests
-Date: Wed, 02 Jul 2025 16:48:42 +0000
-Message-ID: <421637.rc2180535677@nixpkgs.nixlore.dev>
-In-Reply-To: <421637.patch.93cc932ee66d@nixpkgs.nixlore.dev>
-References: <421637@nixpkgs.nixlore.dev> <421637.patch.93cc932ee66d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeShellApplication: add `shell` parameter
+Date: Wed, 02 Jul 2025 16:50:19 +0000
+Message-ID: <421834.rc2180539761@nixpkgs.nixlore.dev>
+In-Reply-To: <421834.patch.b203995b2511@nixpkgs.nixlore.dev>
+References: <421834@nixpkgs.nixlore.dev> <421834.patch.b203995b2511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421637#discussion_r2180535677
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421834#discussion_r2180539761
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
-> @@ -141,6 +141,18 @@ let
->          fi
->        '';
->  
-> +    doInstallCheck = true;
-> +    installCheckPhase = ''
-> +      echo "Checking 'java -version' output contains ${dist.jdkVersion}, 'OpenJDK', and 'Zulu'"
-> +      output=`$out/bin/java -version 2>&1`
-> +      # Our Zulu 23 package is a special case (and should be deleted as it is End-of-Life)
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -315,6 +315,21 @@ rec {
+> [...]
+> +      /*
+> +        The path to a custom shell binary.
+> +
+> +        :::{.note}
+> +        You probably need to unset `bashOptions`.
+> +        :::
+> +        :::{.note}
+> +        Shellcheck only supports some shell types.
 
-Is there a PR for that or shall we make one?
+What's the implication? Does `writeShellApplication` *only* support shells supported by Shellcheck? Or is a non-supported shell just not checked?
+
+Let's make that clearer.

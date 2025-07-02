@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixVersions.git: 2.30pre20250521 -> 2.30pre20250624
-Date: Wed, 02 Jul 2025 13:47:56 +0000
-Message-ID: <421771.merged.1751464076@nixpkgs.nixlore.dev>
-In-Reply-To: <421771@nixpkgs.nixlore.dev>
-References: <421771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
+Date: Wed, 02 Jul 2025 13:49:57 +0000
+Message-ID: <421740.c3027962743@nixpkgs.nixlore.dev>
+In-Reply-To: <421740@nixpkgs.nixlore.dev>
+References: <421740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421771
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740#issuecomment-3027962743
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as fe1a3fe5e4a84304f4d5564ac0bf32fc2780303c.
+Gotcha. Then this seems fine. I hope we can do undo it and don’t end up with five `libxml2` versions, but that doesn’t seem practical right now.

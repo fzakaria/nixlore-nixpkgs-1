@@ -1,27 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
-Date: Wed, 02 Jul 2025 23:34:30 +0000
-Message-ID: <421740.rc2181153278@nixpkgs.nixlore.dev>
-In-Reply-To: <421740.rc2181040694@nixpkgs.nixlore.dev>
-References: <421740@nixpkgs.nixlore.dev> <421740.rc2181040694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-full: Typst environment with a full set of Typst packages
+Date: Wed, 02 Jul 2025 23:34:55 +0000
+Message-ID: <421686.rc2181153553@nixpkgs.nixlore.dev>
+In-Reply-To: <421686.rc2179238125@nixpkgs.nixlore.dev>
+References: <421686@nixpkgs.nixlore.dev> <421686.rc2179238125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740#discussion_r2181153278
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421686#discussion_r2181153553
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxml2/common.nix b/pkgs/development/libraries/libxml2/common.nix
-> @@ -0,0 +1,165 @@
+> diff --git a/pkgs/by-name/ty/typst-full/package.nix b/pkgs/by-name/ty/typst-full/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +    '';
+> +    echo "]"
+> +  '';
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "typst-full";
+> +  version = "${typst.version}.${packageSetVersion}";
 > +
-> +  passthru = {
-> +    inherit pythonSupport;
-> +
-> +    updateScript = gnome.updateScript {
-> +      packageName = "libxml2";
-> +      versionPolicy = "none";
+> +  installPhase = ''
 
-Done
+Gotcha that makes sense

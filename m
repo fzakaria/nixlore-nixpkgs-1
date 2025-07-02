@@ -1,17 +1,26 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svxlink: 25.05 -> 25.05.1
-Date: Wed, 02 Jul 2025 08:51:53 +0000
-Message-ID: <421493.r2978310161@nixpkgs.nixlore.dev>
-In-Reply-To: <421493@nixpkgs.nixlore.dev>
-References: <421493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdd: init at 0.2.0
+Date: Wed, 02 Jul 2025 08:56:54 +0000
+Message-ID: <421426.rc2179511411@nixpkgs.nixlore.dev>
+In-Reply-To: <421426.patch.8826acf8157a@nixpkgs.nixlore.dev>
+References: <421426@nixpkgs.nixlore.dev> <421426.patch.8826acf8157a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421493#pullrequestreview-2978310161
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421426#discussion_r2179511411
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/jd/jdd/package.nix b/pkgs/by-name/jd/jdd/package.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  buildGoModule,
+> +  versionCheckHook,
+> +}:
+> +
+> +buildGoModule (finalAttrs: rec {
 
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+Oh crap, I missed that one.

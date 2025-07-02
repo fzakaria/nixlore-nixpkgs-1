@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc902Binary: fix (system) libffi header discovery
-Date: Wed, 02 Jul 2025 13:26:22 +0000
-Message-ID: <421477.r2979170190@nixpkgs.nixlore.dev>
-In-Reply-To: <421477@nixpkgs.nixlore.dev>
-References: <421477@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_clickhouse:_25.3.4.190_=E2=86=92_25.3.5.42?=
+Date: Wed, 02 Jul 2025 13:31:02 +0000
+Message-ID: <421539.r2979186687@nixpkgs.nixlore.dev>
+In-Reply-To: <421539@nixpkgs.nixlore.dev>
+References: <421539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421477#pullrequestreview-2979170190
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421539#pullrequestreview-2979186687
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changes LGTM.
-
-Did some more testing and all good, so far. x86_64-darwin build still pending, but I don't expect any surprises. Edit: Ah, I see you did that already by now. Will skip that.
-
-There was one surprise, though: This is the first time, I think, that I was able to build `pkgsStatic.haskell.packages.ghc94.hello` successfully on darwin. Did pkgsStatic ever work on darwin before? I might be mistaken, but I think the last few times I tried it didn't work.
-
-Now, whether that's because of this PR or not is a different question, but this is **massive**!
-
-(I was not able to build `th-orphans` as a random TH package, yet, but that was gmp-related, so I am currently trying with `native-bignum`)
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>

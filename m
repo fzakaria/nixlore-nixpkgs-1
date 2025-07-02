@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
-Date: Wed, 02 Jul 2025 19:23:18 +0000
-Message-ID: <420043.rc2180816528@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 19:32:12 +0000
+Message-ID: <420043.rc2180830509@nixpkgs.nixlore.dev>
 In-Reply-To: <420043.rc2180749926@nixpkgs.nixlore.dev>
 References: <420043@nixpkgs.nixlore.dev> <420043.rc2180749926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2180816528
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2180830509
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              the absolute size in megabytes based on the size of the filesystem  containing  {option}`log_file`. (E.g., if the filesystem containing
 > +              {option}`log_file` is 2 gigabytes in size, and {option}`space_left` is set to 25%, then the audit daemon sets {option}`space_left` to approximately 500 megabytes.
 
-B is bytes, b is bits.
-
-You are making this more confusing by the minute.
+*AAAAA* fixed. You are right, of course. I should be precise here, because imprecise is quickly just plain wrong. I should probably take a break and come back with fresh eyes (and less cruel weather, ideally...). Now that the package changes are merged, there is no real hurry with the module either, other than just eventually needing this to fix an opensnitch backend.

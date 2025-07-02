@@ -1,17 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] homebox: 0.19.0 -> 0.20.2
-Date: Wed, 02 Jul 2025 13:18:25 +0000
-Message-ID: <421105.c3027858886@nixpkgs.nixlore.dev>
-In-Reply-To: <421105@nixpkgs.nixlore.dev>
-References: <421105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
+Date: Wed, 02 Jul 2025 13:21:00 +0000
+Message-ID: <421104.c3027867311@nixpkgs.nixlore.dev>
+In-Reply-To: <421104@nixpkgs.nixlore.dev>
+References: <421104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421105#issuecomment-3027858886
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#issuecomment-3027867311
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Added security tag due to: [GHSA-m6vx-pg9q-vq6m](https://github.com/sysadminsmedia/homebox/security/advisories/GHSA-m6vx-pg9q-vq6m) Would be great if we merged this soon.
+> but I see a few threads that are still unaddressed.
 
-@PatrickDaG updated the changelog for feedback, I'll go ahead and request in the matrix channel for reviews just to see if we can get this moving once the ci finishes
+Uh, they were hidden under "load more comments", missed them entirely. Will do them in the next round.

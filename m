@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Wed, 02 Jul 2025 07:04:45 +0000
-Message-ID: <421104.rc2179286326@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 07:05:28 +0000
+Message-ID: <421104.rc2179287532@nixpkgs.nixlore.dev>
 In-Reply-To: <421104.rc2177395505@nixpkgs.nixlore.dev>
 References: <421104@nixpkgs.nixlore.dev> <421104.rc2177395505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2179286326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2179287532
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +You can help speed up the process, though, if you know what needs to happen before a committer will actually merge.
 
-> Maybe with a phrase like "and prepare your PR with this in mind"?
-
-I went with:
-
-> You can often speed up the process by understanding the committer's perspective and preparing your PR with reviewing in mind.
-
-This "think about the reviewer" was something that I wanted to put somewhere anyway.
+(fixed prepare -> preparing)

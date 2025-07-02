@@ -1,12 +1,12 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opencv4: protobuf_21 -> protobuf
-Date: Wed, 02 Jul 2025 15:37:41 +0000
-Message-ID: <419335.c3028334919@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 15:38:25 +0000
+Message-ID: <419335.c3028337213@nixpkgs.nixlore.dev>
 In-Reply-To: <419335@nixpkgs.nixlore.dev>
 References: <419335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419335#issuecomment-3028334919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419335#issuecomment-3028337213
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review`
+Command: `nixpkgs-review --extra-nixpkgs-config '{
+  allowUnfree = true;
+  cudaSupport = true;
+  cudaCapabilities = [ "8.9" ];
+}'`
 Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 
 ---
@@ -47,29 +51,60 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - shaq
 - shaq.dist
 
-  :x: 40 packages failed to build:
+  :x: 83 packages failed to build:
 
-- aider-chat-with-bedrock
-- aider-chat-with-bedrock.dist
+- actiona
+- apriltag
+- digikam
+- docling (python313Packages.docling)
+- docling-serve (python313Packages.docling-serve)
+- docling-serve.dist (python313Packages.docling-serve.dist)
+- docling.dist (python313Packages.docling.dist)
+- exo
+- exo.dist
+- gyroflow
 - hydrus
 - hydrus.doc
-- mathematica
-- mathematica-cuda
-- mathematica-webdoc
-- mathematica-webdoc-cuda
+- libsForQt5.mauikit-imagetools
+- libsForQt5.pix
+- mathematica (mathematica-cuda)
+- mathematica-webdoc (mathematica-webdoc-cuda)
+- monado
+- nominatim
+- nominatim.dist
+- obs-studio-plugins.advanced-scene-switcher
+- open-webui
+- open-webui.dist
+- openmvs
+- opentrack
+- osm2pgsql
+- owocr
+- owocr.dist
 - pixinsight
 - python312Packages.chart-studio
 - python312Packages.chart-studio.dist
 - python312Packages.compressai
 - python312Packages.compressai.dist
+- python312Packages.docling
+- python312Packages.docling-serve
+- python312Packages.docling-serve.dist
+- python312Packages.docling.dist
 - python312Packages.pvextractor
 - python312Packages.pvextractor.dist
 - python312Packages.pymatgen
 - python312Packages.pymatgen.dist
+- python312Packages.rapidocr-onnxruntime
+- python312Packages.rapidocr-onnxruntime.dist
+- python312Packages.rembg
+- python312Packages.rembg.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
 - python312Packages.spectral-cube
 - python312Packages.spectral-cube.dist
 - python312Packages.sumo
 - python312Packages.sumo.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
 - python313Packages.chart-studio
 - python313Packages.chart-studio.dist
 - python313Packages.compressai
@@ -80,22 +115,35 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python313Packages.intake.dist
 - python313Packages.pvextractor
 - python313Packages.pvextractor.dist
+- python313Packages.rapidocr-onnxruntime
+- python313Packages.rapidocr-onnxruntime.dist
 - python313Packages.spectral-cube
 - python313Packages.spectral-cube.dist
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist
 - rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
 - rocmPackages.mivisionx-cpu
+- saga
+- sdrangel
 - siril
+- todds
+- tuicam
+- ueberzugpp
+- visp
 - wolfram-engine
 - wolfram-notebook
+- xpano
 - xpraWithNvenc
 - xpraWithNvenc.dist
+- ytfzf
 
-  :white_check_mark: 1058 packages built:
+  :white_check_mark: 1007 packages built:
 
-- actiona
 - aider-chat (python312Packages.aider-chat)
 - aider-chat-full
 - aider-chat-full.dist
+- aider-chat-with-bedrock
+- aider-chat-with-bedrock.dist
 - aider-chat-with-browser
 - aider-chat-with-browser.dist
 - aider-chat-with-help
@@ -108,11 +156,8 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - ansel
 - apkleaks
 - apkleaks.dist
-- apriltag
 - audiobookshelf
 - auto-multiple-choice
-- backgroundremover
-- backgroundremover.dist
 - bambu-studio
 - bambu-studio.debug
 - basalt-monado
@@ -143,19 +188,12 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - deeptools.dist
 - deface
 - deface.dist
-- digikam
-- docling (python313Packages.docling)
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- docling.dist (python313Packages.docling.dist)
 - easyocr (python313Packages.easyocr)
 - easyocr.dist (python313Packages.easyocr.dist)
 - envision
 - escrotum
 - escrotum.dist
 - escrotum.man
-- exo
-- exo.dist
 - facedetect
 - faust2jack
 - ffcast
@@ -203,7 +241,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - gmic.man
 - gruut (python313Packages.gruut)
 - gruut.dist (python313Packages.gruut.dist)
-- gyroflow
 - handbrake
 - hikounomizu
 - home-assistant-component-tests.dremel_3d_printer
@@ -241,10 +278,8 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - lacus
 - lacus.dist
 - libsForQt5.kdenlive
-- libsForQt5.mauikit-imagetools
 - libsForQt5.mlt
 - libsForQt5.mlt.dev
-- libsForQt5.pix
 - libsForQt5.soundkonverter
 - libyafaray
 - liquidsoap
@@ -267,7 +302,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - mlt.dev
 - mokuro
 - mokuro.dist
-- monado
 - mpvScripts.autosubsync-mpv
 - multiqc
 - multiqc.dist
@@ -280,9 +314,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - nomacs-qt6
 - nomacs-qt6.man
 - nomacs.man
-- nominatim
-- nominatim.dist
-- obs-studio-plugins.advanced-scene-switcher
 - obs-studio-plugins.obs-backgroundremoval
 - ocamlPackages.frei0r
 - ocrmypdf (python313Packages.ocrmypdf)
@@ -290,25 +321,20 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - olive-editor
 - ome_zarr (python313Packages.ome-zarr)
 - ome_zarr.dist (python313Packages.ome-zarr.dist)
-- open-webui
-- open-webui.dist
-- opencv (opencv4WithoutCuda)
-- opencv.cxxdev (opencv4WithoutCuda.cxxdev)
-- opencv.package_tests (opencv4WithoutCuda.package_tests)
-- openmvs
+- opencv
+- opencv.cxxdev
+- opencv.package_tests
+- opencv4WithoutCuda
+- opencv4WithoutCuda.cxxdev
+- opencv4WithoutCuda.package_tests
 - openseeface
-- opensplat
-- opensplatWithCuda
-- opentrack
+- opensplat (opensplatWithCuda)
 - openvino
 - openvino.python
 - orca-slicer
 - orca-slicer.debug
-- osm2pgsql
 - otb
 - owncast
-- owocr
-- owocr.dist
 - paperless-ngx
 - paperless-ngx.dist
 - peek
@@ -369,12 +395,8 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python312Packages.detectron2.dist
 - python312Packages.dm-sonnet
 - python312Packages.dm-sonnet.dist
-- python312Packages.docling
 - python312Packages.docling-ibm-models
 - python312Packages.docling-ibm-models.dist
-- python312Packages.docling-serve
-- python312Packages.docling-serve.dist
-- python312Packages.docling.dist
 - python312Packages.dremel3dpy
 - python312Packages.dremel3dpy.dist
 - python312Packages.easyocr
@@ -632,16 +654,12 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python312Packages.pytmx.dist
 - python312Packages.qudida
 - python312Packages.qudida.dist
-- python312Packages.rapidocr-onnxruntime
-- python312Packages.rapidocr-onnxruntime.dist
 - python312Packages.rawpy
 - python312Packages.rawpy.dist
 - python312Packages.reflex
 - python312Packages.reflex-chakra
 - python312Packages.reflex-chakra.dist
 - python312Packages.reflex.dist
-- python312Packages.rembg
-- python312Packages.rembg.dist
 - python312Packages.remi
 - python312Packages.remi.dist
 - python312Packages.rerun-sdk
@@ -658,8 +676,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python312Packages.scikit-tda.dist
 - python312Packages.shimmy
 - python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
 - python312Packages.skytemple-dtef
 - python312Packages.skytemple-dtef.dist
 - python312Packages.skytemple-files
@@ -698,8 +714,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python312Packages.textnets.dist
 - python312Packages.tianshou
 - python312Packages.tianshou.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
 - python312Packages.torch-audiomentations
 - python312Packages.torch-audiomentations.dist
 - python312Packages.torch-pitch-shift
@@ -961,8 +975,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python313Packages.openvino
 - python313Packages.optuna
 - python313Packages.optuna.dist
-- python313Packages.paddleocr
-- python313Packages.paddleocr.dist
 - python313Packages.pdf2docx
 - python313Packages.pdf2docx.dist
 - python313Packages.piano-transcription-inference
@@ -1001,16 +1013,12 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python313Packages.pytmx.dist
 - python313Packages.qudida
 - python313Packages.qudida.dist
-- python313Packages.rapidocr-onnxruntime
-- python313Packages.rapidocr-onnxruntime.dist
 - python313Packages.rawpy
 - python313Packages.rawpy.dist
 - python313Packages.reflex
 - python313Packages.reflex-chakra
 - python313Packages.reflex-chakra.dist
 - python313Packages.reflex.dist
-- python313Packages.rembg
-- python313Packages.rembg.dist
 - python313Packages.remi
 - python313Packages.remi.dist
 - python313Packages.rerun-sdk
@@ -1051,8 +1059,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python313Packages.synergy.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
-- python313Packages.tinygrad
-- python313Packages.tinygrad.dist
 - python313Packages.torch-audiomentations
 - python313Packages.torch-audiomentations.dist
 - python313Packages.torch-pitch-shift
@@ -1100,14 +1106,10 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - rclip.dist
 - realcugan-ncnn-vulkan
 - realesrgan-ncnn-vulkan
-- rembg
-- rembg.dist
 - restream
 - rofi-screenshot
 - rpcs3
 - rtabmap
-- saga
-- sdrangel
 - serenityos-emoji-font
 - shotcut
 - sitespeed-io
@@ -1122,18 +1124,14 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - theharvester.dist
 - tidal-dl
 - tidal-dl.dist
-- todds
 - tone
 - tplay
-- tuicam
-- ueberzugpp
 - unstructured-api
 - upscaler
 - upscayl-ncnn
 - video2midi
 - video2x
 - vimPlugins.aider-nvim
-- visp
 - vokoscreen
 - waifu2x-converter-cpp
 - waypaper
@@ -1145,20 +1143,20 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - wlr-layout-ui
 - wlr-layout-ui.dist
 - x11docker
-- xpano
 - xpra
 - xpra.dist
-- ytfzf
 - zed-open-capture
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 30 packages marked as broken and skipped:
+  :fast_forward: 32 packages marked as broken and skipped:
 
 - alpaca
 - deface
 - deface.dist
+- maa-assistant-arknights
+- maa-cli
 - magnetophonDSP.VoiceOfFaust
 - piper-train
 - piper-train.dist
@@ -1187,44 +1185,34 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - shaq
 - shaq.dist
 
-  :x: 51 packages failed to build:
+  :x: 48 packages failed to build:
 
+- actiona
+- apriltag
+- digikam
 - hydrus
 - hydrus.doc
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.brax
-- python312Packages.brax.dist
+- libsForQt5.mauikit-imagetools
+- libsForQt5.pix
+- monado
+- nominatim
+- nominatim.dist
+- obs-studio-plugins.advanced-scene-switcher
+- openmvs
+- opentrack
+- osm2pgsql
 - python312Packages.chart-studio
 - python312Packages.chart-studio.dist
 - python312Packages.compressai
 - python312Packages.compressai.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
 - python312Packages.pvextractor
 - python312Packages.pvextractor.dist
 - python312Packages.pymatgen
 - python312Packages.pymatgen.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
 - python312Packages.spectral-cube
 - python312Packages.spectral-cube.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
 - python312Packages.sumo
 - python312Packages.sumo.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
 - python313Packages.chart-studio
 - python313Packages.chart-studio.dist
 - python313Packages.compressai
@@ -1237,13 +1225,19 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python313Packages.pvextractor.dist
 - python313Packages.spectral-cube
 - python313Packages.spectral-cube.dist
+- saga
+- sdrangel
 - siril
+- tuicam
+- ueberzugpp
+- visp
+- xpano
 - xpraWithNvenc
 - xpraWithNvenc.dist
+- ytfzf
 
-  :white_check_mark: 971 packages built:
+  :white_check_mark: 941 packages built:
 
-- actiona
 - aider-chat (python312Packages.aider-chat)
 - aider-chat-full
 - aider-chat-full.dist
@@ -1260,11 +1254,8 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - ansel
 - apkleaks
 - apkleaks.dist
-- apriltag
 - audiobookshelf
 - auto-multiple-choice
-- backgroundremover
-- backgroundremover.dist
 - bambu-studio
 - bambu-studio.debug
 - basalt-monado
@@ -1293,7 +1284,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - das.dist
 - deeptools
 - deeptools.dist
-- digikam
 - easyocr (python313Packages.easyocr)
 - easyocr.dist (python313Packages.easyocr.dist)
 - envision
@@ -1332,7 +1322,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - flowblade
 - focus-stack
 - frei0r
-- frigate
 - gimp-with-plugins
 - gimp3-with-plugins
 - gimp3Plugins.gmic
@@ -1382,16 +1371,12 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - lacus
 - lacus.dist
 - libsForQt5.kdenlive
-- libsForQt5.mauikit-imagetools
 - libsForQt5.mlt
 - libsForQt5.mlt.dev
-- libsForQt5.pix
 - libsForQt5.soundkonverter
 - libyafaray
 - liquidsoap
 - local-ai
-- maa-assistant-arknights
-- maa-cli
 - manim (python313Packages.manim)
 - manim-slides
 - manim-slides.dist
@@ -1407,7 +1392,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - mlt.dev
 - mokuro
 - mokuro.dist
-- monado
 - mpvScripts.autosubsync-mpv
 - multiqc
 - multiqc.dist
@@ -1420,28 +1404,24 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - nomacs-qt6
 - nomacs-qt6.man
 - nomacs.man
-- nominatim
-- nominatim.dist
-- obs-studio-plugins.advanced-scene-switcher
 - ocamlPackages.frei0r
 - ocrmypdf (python313Packages.ocrmypdf)
 - ocrmypdf.dist (python313Packages.ocrmypdf.dist)
 - olive-editor
 - ome_zarr (python313Packages.ome-zarr)
 - ome_zarr.dist (python313Packages.ome-zarr.dist)
-- opencv (opencv4WithoutCuda)
-- opencv.cxxdev (opencv4WithoutCuda.cxxdev)
-- opencv.package_tests (opencv4WithoutCuda.package_tests)
-- openmvs
+- opencv
+- opencv.cxxdev
+- opencv.package_tests
+- opencv4WithoutCuda
+- opencv4WithoutCuda.cxxdev
+- opencv4WithoutCuda.package_tests
 - openseeface
-- opensplat
-- opensplatWithCuda
-- opentrack
+- opensplat (opensplatWithCuda)
 - openvino
 - openvino.python
 - orca-slicer
 - orca-slicer.debug
-- osm2pgsql
 - otb
 - owncast
 - paperless-ngx
@@ -1474,8 +1454,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python312Packages.auditok.dist
 - python312Packages.ax-platform
 - python312Packages.ax-platform.dist
-- python312Packages.baselines
-- python312Packages.baselines.dist
 - python312Packages.batchgenerators
 - python312Packages.batchgenerators.dist
 - python312Packages.biosppy
@@ -1492,8 +1470,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python312Packages.dash.dist
 - python312Packages.dask-image
 - python312Packages.dask-image.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
 - python312Packages.detectron2
 - python312Packages.detectron2.dist
 - python312Packages.docling-ibm-models
@@ -1504,8 +1480,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python312Packages.easyocr.dist
 - python312Packages.encodec
 - python312Packages.encodec.dist
-- python312Packages.energyflow
-- python312Packages.energyflow.dist
 - python312Packages.env-canada
 - python312Packages.env-canada.dist
 - python312Packages.experiment-utilities
@@ -1753,8 +1727,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - python312Packages.rerun-sdk.dist
 - python312Packages.resampy
 - python312Packages.resampy.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
 - python312Packages.scenedetect
 - python312Packages.scenedetect.dist
 - python312Packages.scikit-image
@@ -2175,8 +2147,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - rofi-screenshot
 - rpcs3
 - rtabmap
-- saga
-- sdrangel
 - serenityos-emoji-font
 - shotcut
 - sitespeed-io
@@ -2193,13 +2163,10 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - tidal-dl.dist
 - tone
 - tplay
-- tuicam
-- ueberzugpp
 - upscaler
 - upscayl-ncnn
 - video2midi
 - vimPlugins.aider-nvim
-- visp
 - vokoscreen
 - waifu2x-converter-cpp
 - waypaper
@@ -2209,46 +2176,6 @@ Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
 - wlr-layout-ui
 - wlr-layout-ui.dist
 - x11docker
-- xpano
 - xpra
 - xpra.dist
-- ytfzf
 - zed-open-capture
-
----
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package opencv.passthru.tests`
-Commit: `3eb8b879ace75d30c7bd5f4a73d98d2a004746c9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- opencv.passthru.tests.gst-plugins-bad
-- opencv.passthru.tests.gst-plugins-bad.dev (opencv.passthru.tests.gst-plugins-bad.dev.dev)
-- opencv.passthru.tests.opencv4-tests
-- opencv.passthru.tests.pythonEnabled
-- opencv.passthru.tests.pythonEnabled.cxxdev (opencv.passthru.tests.pythonEnabled.cxxdev.cxxdev, opencv.passthru.tests.pythonEnabled.cxxdev.package_tests)
-- opencv.passthru.tests.pythonEnabled.package_tests (opencv.passthru.tests.pythonEnabled.package_tests.cxxdev, opencv.passthru.tests.pythonEnabled.package_tests.package_tests)
-- opencv.passthru.tests.qimgv
-- opencv.passthru.tests.withIpp
-- opencv.passthru.tests.withIpp.cxxdev (opencv.passthru.tests.withIpp.cxxdev.cxxdev, opencv.passthru.tests.withIpp.cxxdev.package_tests)
-- opencv.passthru.tests.withIpp.package_tests (opencv.passthru.tests.withIpp.package_tests.cxxdev, opencv.passthru.tests.withIpp.package_tests.package_tests)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- opencv.passthru.tests.gst-plugins-bad
-- opencv.passthru.tests.gst-plugins-bad.dev (opencv.passthru.tests.gst-plugins-bad.dev.dev)
-- opencv.passthru.tests.opencv4-tests
-- opencv.passthru.tests.pythonEnabled
-- opencv.passthru.tests.pythonEnabled.cxxdev (opencv.passthru.tests.pythonEnabled.cxxdev.cxxdev, opencv.passthru.tests.pythonEnabled.cxxdev.package_tests)
-- opencv.passthru.tests.pythonEnabled.package_tests (opencv.passthru.tests.pythonEnabled.package_tests.cxxdev, opencv.passthru.tests.pythonEnabled.package_tests.package_tests)
-- opencv.passthru.tests.qimgv

@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-cte: 1.3.3 -> 2.0.0
-Date: Wed, 02 Jul 2025 19:11:54 +0000
-Message-ID: <421865.rc2180798204@nixpkgs.nixlore.dev>
-In-Reply-To: <421865.patch.fe26703f5469@nixpkgs.nixlore.dev>
-References: <421865@nixpkgs.nixlore.dev> <421865.patch.fe26703f5469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.*: replace version checks
+Date: Wed, 02 Jul 2025 19:13:06 +0000
+Message-ID: <421842.rc2180800510@nixpkgs.nixlore.dev>
+In-Reply-To: <421842.rc2180736536@nixpkgs.nixlore.dev>
+References: <421842@nixpkgs.nixlore.dev> <421842.rc2180736536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421865#discussion_r2180798204
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421842#discussion_r2180800510
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-unmagic/default.nix b/pkgs/development/python-modules/pytest-unmagic/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+> @@ -16,27 +16,31 @@ lib.makeScope newScope (
 > [...]
-> +  pythonImportsCheck = [ "unmagic" ];
-> +
-> +  meta = {
-> +    description = "Pytest fixtures with conventional import semantics";
-> +    homepage = "https://github.com/dimagi/pytest-unmagic";
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ jopejoe1 ];
-> +  };
+> +                runCommand "test-load-${final.pname}" { } ''
+> +                  touch $out
+> +                  ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
+> +                  ${nu} -n -c "plugin use --plugin-config $out ${plugin}"
+> +                '';
+> +              versionCheck = testers.testVersion {
+> +                package = withChecks;
+> +                command = "${withChecks.meta.mainProgram} --help";
 
-No `platforms =` on purpose?
+True

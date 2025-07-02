@@ -1,31 +1,16 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "libewa" <libewa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zulu: add version check in passthru.tests
-Date: Wed, 02 Jul 2025 18:25:08 +0000
-Message-ID: <421637.rc2180717671@nixpkgs.nixlore.dev>
-In-Reply-To: <421637.rc2180551519@nixpkgs.nixlore.dev>
-References: <421637@nixpkgs.nixlore.dev> <421637.rc2180551519@nixpkgs.nixlore.dev>
+Subject: Re: `zed-editor`: when JSON LSP is not included `PATH` by default, leading to more difficult configuration
+Date: Wed, 02 Jul 2025 18:25:25 +0000
+Message-ID: <421750.c3028912813@nixpkgs.nixlore.dev>
+In-Reply-To: <421750@nixpkgs.nixlore.dev>
+References: <421750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421637#discussion_r2180717671
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421750#issuecomment-3028912813
+X-GitHub-Login: libewa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
-> @@ -141,6 +141,18 @@ let
-> [...]
-> +      # Our Zulu 23 package is a special case (and should be deleted as it is End-of-Life)
-> +      expected_version=$(if [[ "${dist.jdkVersion}" == 23* ]]; then echo 23; else echo "${dist.jdkVersion}"; fi)
-> +      echo "Output is: $output"
-> +      echo "$output" | grep -q "$expected_version"
-> +      echo "$output" | grep -q "OpenJDK"
-> +      echo "$output" | grep -q "Zulu"
-> +    '';
-> +
-
-Oh, that's nice!
-
-Maybe these tests should be `passthru` tests anyway?
-
-Maybe `testVersion` could be extended to also take an optional list of additional keywords (or patterns) that must be found?
+imo, the main problem here is the fact that Zed is a buggy imperative mess. We could work around this using a wrapper, but in some cases, Zed exclusively uses its downloaded binaries. If they were at least statically compiled…
+What is the state of nixpkgs on the hard-coded paths inside Zed?

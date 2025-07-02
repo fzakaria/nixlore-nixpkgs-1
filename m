@@ -1,38 +1,55 @@
 From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mlt: 7.30.0 -> 7.32.0
-Date: Wed, 02 Jul 2025 13:24:47 +0000
-Message-ID: <421788.patch.dcd01e0d946c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] shotcut: mlt with qt
+Date: Wed, 02 Jul 2025 13:24:48 +0000
+Message-ID: <421788.patch.89d8985dffc0@nixpkgs.nixlore.dev>
 In-Reply-To: <421788@nixpkgs.nixlore.dev>
 References: <421788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421788/commits/dcd01e0d946cbf6db8166865a28e8e829191314b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421788/commits/89d8985dffc068ad5b2195473086257b48d239ff
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes text filter
 ---
- pkgs/by-name/ml/mlt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sh/shotcut/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ml/mlt/package.nix b/pkgs/by-name/ml/mlt/package.nix
-index d1ddccffe280..41e7af71554e 100644
---- a/pkgs/by-name/ml/mlt/package.nix
-+++ b/pkgs/by-name/ml/mlt/package.nix
-@@ -40,13 +40,13 @@
+diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
+index 0e1d20f3e69e..4b3073f8d1c3 100644
+--- a/pkgs/by-name/sh/shotcut/package.nix
++++ b/pkgs/by-name/sh/shotcut/package.nix
+@@ -7,11 +7,11 @@
+   frei0r,
+   ladspaPlugins,
+   gettext,
+-  mlt,
+   jack1,
+   pkg-config,
+   fftw,
+   qt6,
++  qt6Packages,
+   cmake,
+   gitUpdater,
+   ffmpeg,
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     frei0r
+     ladspaPlugins
+     gettext
+-    mlt
++    qt6Packages.mlt
+     fftw
+     qt6.qtbase
+     qt6.qttools
+@@ -54,7 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation rec {
-   pname = "mlt";
--  version = "7.30.0";
-+  version = "7.32.0";
+   patches = [
+     (replaceVars ./fix-mlt-ffmpeg-path.patch {
+-      inherit mlt ffmpeg;
++      inherit ffmpeg;
++      mlt = qt6Packages.mlt;
+     })
+   ];
  
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "mlt";
-     tag = "v${version}";
--    hash = "sha256-z1bW+hcVeMeibC1PUS5XNpbkNB+75YLoOWZC2zuDol4=";
-+    hash = "sha256-8T5FXXGs7SxL6nD+R1Q/0Forsdp5Xux4S3VLvgqXzw8=";
-     # The submodule contains glaxnimate code, since MLT uses internally some functions defined in glaxnimate.
-     # Since glaxnimate is not available as a library upstream, we cannot remove for now this dependency on
-     # submodules until upstream exports glaxnimate as a library: https://gitlab.com/mattbas/glaxnimate/-/issues/545

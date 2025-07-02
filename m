@@ -1,49 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.12 -> 0.0.1-alpha.13
-Date: Wed, 02 Jul 2025 19:04:14 +0000
-Message-ID: <421877.c3029024608@nixpkgs.nixlore.dev>
-In-Reply-To: <421877@nixpkgs.nixlore.dev>
-References: <421877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.20.5 -> 4.22.0
+Date: Wed, 02 Jul 2025 19:05:12 +0000
+Message-ID: <421733.r2980330252@nixpkgs.nixlore.dev>
+In-Reply-To: <421733@nixpkgs.nixlore.dev>
+References: <421733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421877#issuecomment-3029024608
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421733#pullrequestreview-2980330252
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 421877`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16033231181
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ty
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- ty
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

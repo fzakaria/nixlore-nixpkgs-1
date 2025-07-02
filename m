@@ -1,18 +1,18 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: 2.3.0 -> 2.3.2
-Date: Wed, 02 Jul 2025 08:42:39 +0000
-Message-ID: <420603.c3026987650@nixpkgs.nixlore.dev>
-In-Reply-To: <420603@nixpkgs.nixlore.dev>
-References: <420603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-css-languageserver: init at 1.101.2
+Date: Wed, 02 Jul 2025 08:44:58 +0000
+Message-ID: <420715.c3026994782@nixpkgs.nixlore.dev>
+In-Reply-To: <420715@nixpkgs.nixlore.dev>
+References: <420715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420603#issuecomment-3026987650
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420715#issuecomment-3026994782
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... but I also get this with `nix run nixpkgs#etherpad-lite`, am I using the software incorrectly or is there a bug in the package?
+No, we cannot add an installCheck with a versionCheckHook.
 
-Etherpad expects configuration files at some hardcoded paths. You may run it using `nix run .#etherpad-lite -- --settings etherpad-settings.json --credentials etherpad-credentials.json --sessionkey etherpad-sessionkey.txt`, see https://github.com/NixOS/nixpkgs/pull/404423#issuecomment-2853479245
-Yes, this is very counterintuitive.
+First, the `vscode-css-languageserver` binary does not offer a --version (or similar) flag, so its version cannot be determined at runtime.
+Second, the version field in the upstream [package.json](https://github.com/microsoft/vscode/blame/34854488d4c5bd1a7a370f734d7885e9c7f6d6ab/extensions/css-language-features/server/package.json#L4) is not maintained, so I use the matching VSCode version instead.

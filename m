@@ -1,12 +1,12 @@
 From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Wed, 02 Jul 2025 22:15:36 +0000
-Message-ID: <419604.c3029466443@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 22:25:16 +0000
+Message-ID: <419604.c3029484119@nixpkgs.nixlore.dev>
 In-Reply-To: <419604@nixpkgs.nixlore.dev>
 References: <419604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3029466443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3029484119
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 419604`
-Commit: `9408300a3552f8c35305718da9d5a5d6e0a9683e`
+Commit: `4721ddd76f0ebd076f1e782ad3d22ec21f6bffe2`
 
 ---
 ### `x86_64-linux`

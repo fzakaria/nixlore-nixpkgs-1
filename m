@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] cpp-jwt: 1.4 -> 1.5
-Date: Wed, 02 Jul 2025 16:21:07 +0000
-Message-ID: <421812.merged.1751473267@nixpkgs.nixlore.dev>
-In-Reply-To: <421812@nixpkgs.nixlore.dev>
-References: <421812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeShellApplication: add `shell` parameter
+Date: Wed, 02 Jul 2025 16:21:44 +0000
+Message-ID: <421834.c3028482577@nixpkgs.nixlore.dev>
+In-Reply-To: <421834@nixpkgs.nixlore.dev>
+References: <421834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421812
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421834#issuecomment-3028482577
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 628f7826b70243902032764585f36cbcc71ce246.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421834`
+Commit: `b203995b2511fe68bda94ee06cc7437097951445`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.trivial-builders.writeShellApplication

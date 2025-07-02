@@ -1,12 +1,12 @@
 From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] py-wacz: init at 0.5.0
-Date: Wed, 02 Jul 2025 23:07:23 +0000
-Message-ID: <420437.rc2181125332@nixpkgs.nixlore.dev>
-In-Reply-To: <420437.rc2177756430@nixpkgs.nixlore.dev>
-References: <420437@nixpkgs.nixlore.dev> <420437.rc2177756430@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 23:09:29 +0000
+Message-ID: <420437.rc2181126939@nixpkgs.nixlore.dev>
+In-Reply-To: <420437.rc2177756071@nixpkgs.nixlore.dev>
+References: <420437@nixpkgs.nixlore.dev> <420437.rc2177756071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#discussion_r2181125332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#discussion_r2181126939
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/wacz/default.nix b/pkgs/development/python-modules/wacz/default.nix
 > @@ -0,0 +1,71 @@
 > [...]
+> +    # signing = [
+> +    #   authsign # not packaged
+> +    # ];
+> +  };
 > +
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace "pytest-runner" ""
-> +  '';
-> +
-> +  # Upstream appears to attempt to pin transitive dependencies (typer, click)
-> +  # to work around package conflicts.
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    jsonlines # Not even actually used...
 
-Like the one above, I can just shorten it to only include the package names or remove it altogether.
+Right, the `import jsonlines` is the only place where it's used, and from the git history it appears it's _never_ been actually used.

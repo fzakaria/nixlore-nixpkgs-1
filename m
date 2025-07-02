@@ -1,26 +1,15 @@
-From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/monero: add `environmentFile` option
-Date: Wed, 02 Jul 2025 11:52:11 +0000
-Message-ID: <421759.rc2179858012@nixpkgs.nixlore.dev>
-In-Reply-To: <421759.rc2179846297@nixpkgs.nixlore.dev>
-References: <421759@nixpkgs.nixlore.dev> <421759.rc2179846297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] proton-ge-bin: GE-Proton10-4 -> GE-Proton10-7
+Date: Wed, 02 Jul 2025 11:52:28 +0000
+Message-ID: <421584.merged.1751457148@nixpkgs.nixlore.dev>
+In-Reply-To: <421584@nixpkgs.nixlore.dev>
+References: <421584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421759#discussion_r2179858012
-X-GitHub-Login: JacoMalan1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421584
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-> @@ -12,6 +12,15 @@ let
->  
->    login = (cfg.rpc.user != null && cfg.rpc.password != null);
->  
-> +  startScriptContents = with cfg; ''
-> +    #!/bin/sh
-> +    cat ${configFile} > ${dataDir}/monerod.conf
-> +    ${lib.optionalString (extraConfigFile != "") "cat ${extraConfigFile} >> ${dataDir}/monerod.conf"}
-> +    ${lib.getExe' pkgs.monero-cli "monerod"} --config-file=${configFile} --non-interactive
-
-You are absolutely correct.
+Merged into release-25.05 as b23402d73f8bbd9a38b69d5b1983618f40aec11c.

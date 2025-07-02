@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "snoweuph" <snoweuph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blueprint-compiler: 0.16.0 -> 0.18.0
-Date: Wed, 02 Jul 2025 13:59:39 +0000
-Message-ID: <421799.patch.c639f1eb338a@nixpkgs.nixlore.dev>
-In-Reply-To: <421799@nixpkgs.nixlore.dev>
-References: <421799@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_termusic_0.10.0_=E2=86=92_0.11.0?=
+Date: Wed, 02 Jul 2025 14:00:22 +0000
+Message-ID: <421800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421799/commits/c639f1eb338a7c6499579e0d4fa7aa2c08a5126d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421800
+X-GitHub-Login: snoweuph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blueprint-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bl/blueprint-compiler/package.nix b/pkgs/by-name/bl/blueprint-compiler/package.nix
-index b66748db09c9..ff9b8ab44a22 100644
---- a/pkgs/by-name/bl/blueprint-compiler/package.nix
-+++ b/pkgs/by-name/bl/blueprint-compiler/package.nix
-@@ -15,14 +15,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blueprint-compiler";
--  version = "0.16.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "jwestman";
-     repo = "blueprint-compiler";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-FnMQtqy+uejWn3tDeaj92h2x9TzyiK5KdlRm55ObgPg=";
-+    hash = "sha256-3vAFkP/psM/IsFtzVOIVSU77Z+RV4d3N70U7ggrDqfo=";
-   };
- 
-   postPatch = ''
+- Stable (25.05)
+
+### Package name
+
+termusic
+
+### Upstream version
+
+0.11.0
+
+### Nixpkgs version
+
+0.10.0
+
+### Changelog
+
+https://github.com/tramhao/termusic/blob/master/CHANGELOG.md#v0110
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@devhell 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/421800

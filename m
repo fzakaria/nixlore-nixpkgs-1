@@ -1,15 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: 0-unstable-2025-06-24 -> 0-unstable-2025-07-10, fix update script
-Date: Wed, 02 Jul 2025 07:27:47 +0000
-Message-ID: <421460.c3026761605@nixpkgs.nixlore.dev>
-In-Reply-To: <421460@nixpkgs.nixlore.dev>
-References: <421460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-07-01
+Date: Wed, 02 Jul 2025 07:30:56 +0000
+Message-ID: <421535.r2978060576@nixpkgs.nixlore.dev>
+In-Reply-To: <421535@nixpkgs.nixlore.dev>
+References: <421535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421460#issuecomment-3026761605
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421535#pullrequestreview-2978060576
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainers are already assigned by the bot, no need to re-ping them
+Approved.
+
+Thanks Austin!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,54 +1,85 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
-Date: Wed, 02 Jul 2025 10:03:01 +0000
-Message-ID: <421740@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] libxml2: get rid of generic arguments
+Date: Wed, 02 Jul 2025 10:03:02 +0000
+Message-ID: <421740.patch.037387d4ba37@nixpkgs.nixlore.dev>
+In-Reply-To: <421740@nixpkgs.nixlore.dev>
+References: <421740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740/commits/037387d4ba374f2c03cf26590ff143ba459e7cfc
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a follow-up for https://github.com/NixOS/nixpkgs/pull/421204 and https://github.com/NixOS/nixpkgs/pull/421201, cc @alyssais
-
-This solves the problem of not having a unified way to use the old `libxml2` package.  For some proprietary packages, it's not feasible to get a newer version of `libxml2` working. One package [used overrideAttrs](https://github.com/NixOS/nixpkgs/pull/418679), while another package [vendored](https://github.com/NixOS/nixpkgs/blob/fb8a0a2879cab828644d40a1837a86a7cc19cc53/pkgs/by-name/pl/plex-desktop/package.nix#L119) the old `libxml2`. I'll address these in separate PRs after this PR is accepted
-
-This adds  `libxml2_13` package with a patch applied to fix the CVE
-
-Unrelated to the aforementioned PRs, but I think it's safe to remove python2 support. I couldn't find any usages of it (I grepped for `libxml2\.` and `libraries/libxml2`)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/libraries/libxml2/default.nix | 11 +++++++++--
+ pkgs/top-level/all-packages.nix                |  8 +-------
+ pkgs/top-level/python-packages.nix             |  2 +-
+ 3 files changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421740
-base-commit: 0ac23e27dddb876c457a34ee6a67734f7f49f46d
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 1a411f3b2130..6b366fbd4e11 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -1,11 +1,12 @@
+ {
+   stdenv,
++  darwin,
+   lib,
+   fetchFromGitLab,
+   pkg-config,
+   autoreconfHook,
+   libintl,
+-  python,
++  python3,
+   gettext,
+   ncurses,
+   findXMLCatalogs,
+@@ -31,7 +32,13 @@
+   enableHttp ? false,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++let
++  python = python3;
++  # libxml2 is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
++  # that does not propagate xcrun.
++  stdenv' = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
++in
++stdenv'.mkDerivation (finalAttrs: {
+   pname = "libxml2";
+   version = "2.14.5";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b33f85874c21..d997a1b6824e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8835,13 +8835,7 @@ with pkgs;
+   libxcrypt-legacy = libxcrypt.override { enableHashes = "all"; };
+ 
+   libxkbcommon = libxkbcommon_8;
+-  libxml2 = callPackage ../development/libraries/libxml2 {
+-    python = python3;
+-    stdenv =
+-      # libxml2 is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
+-      # that does not propagate xcrun.
+-      if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
+-  };
++  libxml2 = callPackage ../development/libraries/libxml2 { };
+ 
+   libxml2Python =
+     let
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d231cd21957d..9a82087429b6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8234,7 +8234,7 @@ self: super: with self; {
+     (toPythonModule (
+       pkgs.libxml2.override {
+         pythonSupport = true;
+-        inherit python;
++        python3 = python;
+       }
+     )).py;
+ 

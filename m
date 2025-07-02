@@ -1,43 +1,39 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termusic: 0.10.0 -> 0.11.0
-Date: Wed, 02 Jul 2025 16:54:45 +0000
-Message-ID: <421847.patch.a533767ca8ba@nixpkgs.nixlore.dev>
-In-Reply-To: <421847@nixpkgs.nixlore.dev>
-References: <421847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zulu: add version check in passthru.tests
+Date: Wed, 02 Jul 2025 16:54:52 +0000
+Message-ID: <421637.rc2180551519@nixpkgs.nixlore.dev>
+In-Reply-To: <421637.patch.93cc932ee66d@nixpkgs.nixlore.dev>
+References: <421637@nixpkgs.nixlore.dev> <421637.patch.93cc932ee66d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421847/commits/a533767ca8bacfb0f97746bc4cf65cfa175e825b
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421637#discussion_r2180551519
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/termusic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
+> @@ -141,6 +141,18 @@ let
+> [...]
+> +      # Our Zulu 23 package is a special case (and should be deleted as it is End-of-Life)
+> +      expected_version=$(if [[ "${dist.jdkVersion}" == 23* ]]; then echo 23; else echo "${dist.jdkVersion}"; fi)
+> +      echo "Output is: $output"
+> +      echo "$output" | grep -q "$expected_version"
+> +      echo "$output" | grep -q "OpenJDK"
+> +      echo "$output" | grep -q "Zulu"
+> +    '';
+> +
 
-diff --git a/pkgs/by-name/te/termusic/package.nix b/pkgs/by-name/te/termusic/package.nix
-index 137551166f52..e122fa72d67d 100644
---- a/pkgs/by-name/te/termusic/package.nix
-+++ b/pkgs/by-name/te/termusic/package.nix
-@@ -16,17 +16,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "termusic";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "tramhao";
-     repo = "termusic";
-     rev = "v${version}";
--    hash = "sha256-Yd23Jk2BFuLtxgF8vgat0wTGq6ahHHBd/HjGI9BY9z4=";
-+    hash = "sha256-89eqOeSq9uI4re3Oq0/ORMzMjYA4pLw7ZYyfGPXWtfg=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-1WomL0O5QS2NHu4k6TuA2jLtDKyxlY0iVCgH9pb6CHI=";
-+  cargoHash = "sha256-yzmZC1JwTHefAE2X/D1yfVZN4wGxnH+FkXGqKMuaVeM=";
- 
-   useNextest = true;
- 
+Nit: you don't need to hand-roll your own bash script here. See https://github.com/NixOS/nixpkgs/blob/master/doc/build-helpers/testers.chapter.md:
+
+```suggestion
+  passthru.tests.version = testers.testVersion {
+    package = jdk;
+    command = "java -version";
+    version = ''openjdk version "${if lib.versions.major version == "23" then "23" else version}"'';
+  };
+```
+
+This does have some subtle differences though:
+- It won't look for `OpenJDK` or `Zulu`
+- It doesn't get run unless done so explicitly with `nix-build -A zulu.passthru.tests`

@@ -1,38 +1,42 @@
-From: "Frank Doepper" <woffs@woffs.de>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] shotcut: 25.01 -> 25.08
-Date: Wed, 02 Jul 2025 13:24:49 +0000
-Message-ID: <421788.patch.47780b3415d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] movit: fix darwin build
+Date: Wed, 02 Jul 2025 13:24:50 +0000
+Message-ID: <421788.patch.be1ff94ea67d@nixpkgs.nixlore.dev>
 In-Reply-To: <421788@nixpkgs.nixlore.dev>
 References: <421788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421788/commits/47780b3415d3b004c6f7ba70e99521bd8430e930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421788/commits/be1ff94ea67dcdeda692068537ed0ebed04183af
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shotcut/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mo/movit/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
-index 4b3073f8d1c3..2c79ba11180c 100644
---- a/pkgs/by-name/sh/shotcut/package.nix
-+++ b/pkgs/by-name/sh/shotcut/package.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/by-name/mo/movit/package.nix b/pkgs/by-name/mo/movit/package.nix
+index cbddbec7456b..7cb3d825862e 100644
+--- a/pkgs/by-name/mo/movit/package.nix
++++ b/pkgs/by-name/mo/movit/package.nix
+@@ -45,12 +45,13 @@ stdenv.mkDerivation rec {
+     libepoxy
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shotcut";
--  version = "25.01.25";
-+  version = "25.08.16";
+-  env = {
+-    NIX_CFLAGS_COMPILE = "-std=c++17"; # needed for latest gtest
+-  }
+-  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    NIX_LDFLAGS = "-framework OpenGL";
+-  };
++  env =
++    lib.optionalAttrs stdenv.cc.isGNU {
++      NIX_CFLAGS_COMPILE = "-std=c++17"; # needed for latest gtest
++    }
++    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++      NIX_LDFLAGS = "-framework OpenGL";
++    };
  
-   src = fetchFromGitHub {
-     owner = "mltframework";
-     repo = "shotcut";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YrnmhxD7Yf2LgdEaBU4mmRdvZdO6VQ6IAb4s+V9QvLM=";
-+    hash = "sha256-PpMfiqUwG11H+7sLkp3sLzDWjco1OxYqGyfMAFojSPU=";
-   };
+   enableParallelBuilding = true;
  
-   nativeBuildInputs = [

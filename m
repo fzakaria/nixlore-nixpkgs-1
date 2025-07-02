@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Wed, 02 Jul 2025 14:24:37 +0000
-Message-ID: <421104.rc2180202462@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 14:29:36 +0000
+Message-ID: <421104.rc2180214780@nixpkgs.nixlore.dev>
 In-Reply-To: <421104.rc2179888026@nixpkgs.nixlore.dev>
 References: <421104@nixpkgs.nixlore.dev> <421104.rc2179888026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2180202462
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2180214780
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +2. Whether the code quality of your changes is good.
 > +3. Whether the produced artifacts are good.
 
-re artifacts: Maybe we can dodge the issue in the generic contribution guidelines by saying something like "3rd step to assess is specific to each type of component and their specific contribution guidelines". We link to those multiple times already.
+> For a package, the artifact would be the result of the build. Does the build even work? Do the produced binaries work? etc.
+> 
+> For a NixOS module, this is different.
+> 
+> For a new function in `lib` - entirely different, again.
+> 
+> I think this is what is meant with "artifacts". Aka the "result of what the code _does_".
+
+That makes sense. But I guess my confusion highlights that the terminology may not be clear to new contributors.
+
+Not really an issue with your PR, but with the existing wording.

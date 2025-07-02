@@ -1,27 +1,19 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] writeShellApplication: add `shell` parameter
-Date: Wed, 02 Jul 2025 16:21:44 +0000
-Message-ID: <421834.c3028482577@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jul 2025 16:21:45 +0000
+Message-ID: <421834.r2979834128@nixpkgs.nixlore.dev>
 In-Reply-To: <421834@nixpkgs.nixlore.dev>
 References: <421834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421834#issuecomment-3028482577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421834#pullrequestreview-2979834128
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 421834`
-Commit: `b203995b2511fe68bda94ee06cc7437097951445`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tests.trivial-builders.writeShellApplication
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

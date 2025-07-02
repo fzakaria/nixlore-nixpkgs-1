@@ -1,50 +1,37 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] json2kdl: init at 0.2.0
-Date: Wed, 02 Jul 2025 07:00:19 +0000
-Message-ID: <421700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] licenses: add NVPLv7+
+Date: Wed, 02 Jul 2025 07:00:20 +0000
+Message-ID: <421700.patch.59091e107b93@nixpkgs.nixlore.dev>
+In-Reply-To: <421700@nixpkgs.nixlore.dev>
+References: <421700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421700/commits/59091e107b93750a9d4d744d882d0fb16b3c25c1
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds [`json2kdl`](https://github.com/AgathaSorceress/json2kdl) and its license [NVPLv7+](https://git.pixie.town/thufie/npl-builder/src/branch/main/nvpl.md).
-
-split off from #412029.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ lib/licenses.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421700
-base-commit: c1e61be472d8cf13478822a2eaa949492f935dba
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 7204e5e539c6..a4b2bca7788d 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -1074,6 +1074,14 @@ lib.mapAttrs mkLicense (
+       redistributable = true;
+     };
+ 
++    nvpl7Plus = {
++      shortName = "NVPLv7+";
++      fullName = "Nonviolent Public License v7 or later";
++      url = "https://git.pixie.town/thufie/npl-builder/src/branch/main/nvpl.md";
++      free = false;
++      redistributable = true;
++    };
++
+     obsidian = {
+       fullName = "Obsidian End User Agreement";
+       url = "https://obsidian.md/eula";

@@ -1,47 +1,73 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devenv: 1.6.1 -> 1.7
-Date: Wed, 02 Jul 2025 18:40:40 +0000
-Message-ID: <421878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devenv: 1.6.1 -> 1.7
+Date: Wed, 02 Jul 2025 18:40:41 +0000
+Message-ID: <421878.patch.ed6b1eea15b2@nixpkgs.nixlore.dev>
+In-Reply-To: <421878@nixpkgs.nixlore.dev>
+References: <421878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421878/commits/ed6b1eea15b2e7ad6d856957d38dbd1f6c3d6465
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/cachix/devenv/releases/tag/v1.7
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-cc @drupol @zimbatm @Aleksanaa
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/421878
-base-commit: 43c2a5ee13f3f9442854b940ca2214d8b6479e34
+ pkgs/by-name/de/devenv/package.nix | 31 ++++++++++++++++--------------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+index 78d4ec464822..891c0db5ee77 100644
+--- a/pkgs/by-name/de/devenv/package.nix
++++ b/pkgs/by-name/de/devenv/package.nix
+@@ -14,19 +14,22 @@
+ }:
+ 
+ let
+-  devenv_nix = nixVersions.nix_2_24.overrideAttrs (old: {
+-    version = "2.24-devenv";
+-    src = fetchFromGitHub {
+-      owner = "domenkozar";
++  devenv_nix =
++    (nixVersions.git.overrideSource (fetchFromGitHub {
++      owner = "cachix";
+       repo = "nix";
+-      rev = "b455edf3505f1bf0172b39a735caef94687d0d9c";
+-      hash = "sha256-bYyjarS3qSNqxfgc89IoVz8cAFDkF9yPE63EJr+h50s=";
+-    };
+-    doCheck = false;
+-    doInstallCheck = false;
+-  });
++      rev = "afa41b08df4f67b8d77a8034b037ac28c71c77df";
++      hash = "sha256-IDB/oh/P63ZTdhgSkey2LZHzeNhCdoKk+4j7AaPe1SE=";
++    })).overrideAttrs
++      (old: {
++        version = "2.30-devenv";
++        doCheck = false;
++        doInstallCheck = false;
++        # do override src, but the Nix way so the warning is unaware of it
++        __intentionallyOverridingVersion = true;
++      });
+ 
+-  version = "1.6.1";
++  version = "1.7";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "devenv";
+@@ -35,12 +38,12 @@ rustPlatform.buildRustPackage {
+   src = fetchFromGitHub {
+     owner = "cachix";
+     repo = "devenv";
+-    rev = "v${version}";
+-    hash = "sha256-CEVWxRaln3sp0541QpMfcfmI2w+RN72UgNLV5Dy9sco=";
++    tag = "v${version}";
++    hash = "sha256-LzMVgB8izls/22g69KvWPbuQ8C7PRT9PobbvdV3/raI=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-t4Cj7JlBVrMP02Dqibq2IgdKy6ejv+CeffmcPAkh7BE=";
++  cargoHash = "sha256-k/UrnRTI+Z09kdN7PYNOg9+GnumqOdm36F31CKZCGMU=";
+ 
+   buildAndTestSubdir = "devenv";
+ 

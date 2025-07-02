@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bikeshed: 5.2.1 -> 5.3.2
-Date: Wed, 02 Jul 2025 05:36:17 +0000
-Message-ID: <421687.r2977799490@nixpkgs.nixlore.dev>
-In-Reply-To: <421687@nixpkgs.nixlore.dev>
-References: <421687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] espflash: remove udev dependency
+Date: Wed, 02 Jul 2025 05:36:45 +0000
+Message-ID: <421600.r2977800161@nixpkgs.nixlore.dev>
+In-Reply-To: <421600@nixpkgs.nixlore.dev>
+References: <421600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421687#pullrequestreview-2977799490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421600#pullrequestreview-2977800161
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

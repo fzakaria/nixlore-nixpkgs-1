@@ -1,60 +1,51 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] libxml2_13: init
-Date: Wed, 02 Jul 2025 10:03:07 +0000
-Message-ID: <421740.patch.4c5c6be10f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] libxml2_13: freeze update script
+Date: Wed, 02 Jul 2025 10:03:08 +0000
+Message-ID: <421740.patch.dbdc8ca8f473@nixpkgs.nixlore.dev>
 In-Reply-To: <421740@nixpkgs.nixlore.dev>
 References: <421740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740/commits/4c5c6be10f4c5ecfb52e6b1d27b6c2f1f273f86f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740/commits/dbdc8ca8f473fde09b3b908ce000a4b055aca228
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxml2/default.nix | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix                |  1 +
- 2 files changed, 19 insertions(+)
+ pkgs/development/libraries/libxml2/common.nix  | 2 ++
+ pkgs/development/libraries/libxml2/default.nix | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index 9678d1124b02..71b433584a35 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -6,6 +6,24 @@
+diff --git a/pkgs/development/libraries/libxml2/common.nix b/pkgs/development/libraries/libxml2/common.nix
+index bc10a31bcf6d..3a2d6836fc11 100644
+--- a/pkgs/development/libraries/libxml2/common.nix
++++ b/pkgs/development/libraries/libxml2/common.nix
+@@ -31,6 +31,7 @@
+   version,
+   src,
+   extraMeta ? { },
++  freezeUpdateScript ? false,
+ }:
  
  let
-   packages = {
-+    libxml2_13 = callPackage ./common.nix {
-+      version = "2.13.8";
-+      src = fetchFromGitLab {
-+        domain = "gitlab.gnome.org";
-+        owner = "GNOME";
-+        repo = "libxml2";
-+        tag = "v${packages.libxml2_13.version}";
-+        hash = "sha256-acemyYs1yRSTSLH7YCGxnQzrEDm8YPTK4HtisC36LsY=";
-+      };
-+      extraMeta = {
-+        knownVulnerabilities = [
-+          "CVE-2025-6021"
-+        ];
-+        maintainers = with lib.maintainers; [
-+          gepbird
-+        ];
-+      };
-+    };
-     libxml2 = callPackage ./common.nix {
-       version = "2.14.5";
-       src = fetchFromGitLab {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d191c2df337f..422c103ad83f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8837,6 +8837,7 @@ with pkgs;
-   libxkbcommon = libxkbcommon_8;
- 
-   inherit (callPackage ../development/libraries/libxml2 { })
-+    libxml2_13
-     libxml2
-     ;
- 
+@@ -141,6 +142,7 @@ stdenv'.mkDerivation (finalAttrs: {
+     updateScript = gnome.updateScript {
+       packageName = "libxml2";
+       versionPolicy = "none";
++      freeze = freezeUpdateScript;
+     };
+     tests = {
+       pkg-config = testers.hasPkgConfigModules {
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 71b433584a35..940f007b97da 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -15,6 +15,7 @@ let
+         tag = "v${packages.libxml2_13.version}";
+         hash = "sha256-acemyYs1yRSTSLH7YCGxnQzrEDm8YPTK4HtisC36LsY=";
+       };
++      freezeUpdateScript = true;
+       extraMeta = {
+         knownVulnerabilities = [
+           "CVE-2025-6021"

@@ -1,15 +1,15 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claudia: init at unstable-2025-07-02
-Date: Wed, 02 Jul 2025 20:54:36 +0000
-Message-ID: <421898.c3029292096@nixpkgs.nixlore.dev>
-In-Reply-To: <421898@nixpkgs.nixlore.dev>
-References: <421898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: arcadio, update email
+Date: Wed, 02 Jul 2025 20:56:44 +0000
+Message-ID: <421861.c3029301377@nixpkgs.nixlore.dev>
+In-Reply-To: <421861@nixpkgs.nixlore.dev>
+References: <421861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421898#issuecomment-3029292096
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421861#issuecomment-3029301377
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Thank you @emilylange and @infinisil, invitation accepted.

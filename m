@@ -1,15 +1,27 @@
-From: "nerdbude" <nerdbude@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dsym: init at 1.0.3
-Date: Wed, 02 Jul 2025 12:20:51 +0000
-Message-ID: <419494.c3027668616@nixpkgs.nixlore.dev>
-In-Reply-To: <419494@nixpkgs.nixlore.dev>
-References: <419494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] qrencode: adopt, cleanup
+Date: Wed, 02 Jul 2025 12:59:45 +0000
+Message-ID: <419438.c3027799305@nixpkgs.nixlore.dev>
+In-Reply-To: <419438@nixpkgs.nixlore.dev>
+References: <419438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494#issuecomment-3027668616
-X-GitHub-Login: nerdbude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419438#issuecomment-3027799305
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tips and hints. I'll pay attention to the order and structure of commits in the future. The syntax errors have also been fixed. Let me know if I can improve any further points.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419438`
+Commit: `da0a6aee0f6499233683bf49acc17a4a55b8de5e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.testers.runCommand.bork

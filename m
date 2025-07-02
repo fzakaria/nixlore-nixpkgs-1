@@ -1,15 +1,15 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11-565.77-6.13
-Date: Sat, 21 Jun 2025 08:25:47 +0000
-Message-ID: <375730.closed.1750494347@nixpkgs.nixlore.dev>
-In-Reply-To: <375730@nixpkgs.nixlore.dev>
-References: <375730@nixpkgs.nixlore.dev>
+Subject: Re: `uv`: fish shell completions don't work.
+Date: Wed, 02 Jul 2025 22:52:39 +0000
+Message-ID: <375867.closed.1751496759@nixpkgs.nixlore.dev>
+In-Reply-To: <375867@nixpkgs.nixlore.dev>
+References: <375867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375730
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375867
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed.

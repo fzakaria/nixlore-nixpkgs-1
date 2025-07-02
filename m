@@ -1,46 +1,344 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "Sebastian Kowalak" <skowalak@phoenixcontact-sb.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/wallabag: init
-Date: Wed, 02 Jul 2025 14:37:32 +0000
-Message-ID: <421809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/wallabag: init
+Date: Wed, 02 Jul 2025 14:37:33 +0000
+Message-ID: <421809.patch.0340c4f5009b@nixpkgs.nixlore.dev>
+In-Reply-To: <421809@nixpkgs.nixlore.dev>
+References: <421809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421809/commits/0340c4f5009bb4c4d0e29710bab8129ef5b07f46
 X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/module-list.nix            |   1 +
+ nixos/modules/services/misc/wallabag.nix | 206 +++++++++++++++++++++++
+ nixos/tests/all-tests.nix                |   1 +
+ nixos/tests/wallabag.nix                 |  30 ++++
+ pkgs/by-name/wa/wallabag/package.nix     |  17 +-
+ 5 files changed, 252 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/modules/services/misc/wallabag.nix
+ create mode 100644 nixos/tests/wallabag.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421809
-base-commit: 1786e50c5eeaffc53ae7bd71f95daefe4f2ebe1c
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7c0a969f9257..db2dc5a15c96 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -962,6 +962,7 @@
+   ./services/misc/tuxclocker.nix
+   ./services/misc/tzupdate.nix
+   ./services/misc/uhub.nix
++  ./services/misc/wallabag.nix
+   ./services/misc/wastebin.nix
+   ./services/misc/weechat.nix
+   ./services/misc/workout-tracker.nix
+diff --git a/nixos/modules/services/misc/wallabag.nix b/nixos/modules/services/misc/wallabag.nix
+new file mode 100644
+index 000000000000..2edd498a4adf
+--- /dev/null
++++ b/nixos/modules/services/misc/wallabag.nix
+@@ -0,0 +1,206 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.wallabag;
++in
++{
++  meta.maintainers = with lib.maintainers; [ skowalak ];
++
++  options.services.wallabag = {
++    enable = lib.mkEnableOption "Wallabag";
++
++    package = lib.mkPackageOption pkgs "wallabag" { };
++
++    dataDir = lib.mkOption {
++      type = lib.types.str;
++      default = "/var/lib/wallabag";
++      description = "Default Wallabag data folder.";
++    };
++
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = "wallabag";
++    };
++
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = "wallabag";
++    };
++
++    settings = lib.mkOption {
++      type =
++        with lib.types;
++        attrsOf (oneOf [
++          str
++          int
++          bool
++        ]);
++      default = { };
++      description = ''
++      '';
++    };
++
++    domain = lib.mkOption {
++      type = lib.types.str;
++      default = "wallabag";
++    };
++    nginx = lib.mkOption {
++      type = lib.types.nullOr (
++        lib.types.submodule (import ../web-servers/nginx/vhost-options.nix { inherit config lib; })
++      );
++      default = { };
++      description = ''
++        With this option, you can customize an NGINX virtual host which already
++        has sensible defaults for Kanboard. Set to `{ }` if you do not need any
++        customization for the virtual host. If enabled, then by default, the
++        {option}`serverName` is `''${domain}`. If this is set to null (the
++        default), no NGINX virtual host will be configured.
++      '';
++      example = lib.literalExpression ''
++        {
++          enableACME = true;
++          forceHttps = true;
++        }
++      '';
++    };
++    phpfpm.settings = lib.mkOption {
++      type =
++        with lib.types;
++        attrsOf (oneOf [
++          int
++          str
++          bool
++        ]);
++
++      default = { };
++
++      description = ''
++        Options for kanboard's PHPFPM pool.
++      '';
++    };
++
++  };
++  config = lib.mkIf cfg.enable {
++    users = {
++      users = lib.mkIf (cfg.user == "wallabag") {
++        wallabag = {
++          isSystemUser = true;
++          group = cfg.group;
++          home = cfg.dataDir;
++          createHome = true;
++        };
++      };
++
++      groups = lib.mkIf (cfg.group == "wallabag") {
++        wallabag = { };
++      };
++    };
++
++    services.phpfpm.pools.wallabag = {
++      user = cfg.user;
++      group = cfg.group;
++
++      settings = lib.mkMerge [
++        {
++          # TODO(skowalak): check which flags are needed in a typical wallabag config
++          "pm" = "dynamic";
++          "listen.owner" = "nginx";
++          "catch_workers_output" = true;
++          "pm.max_children" = "32";
++          "pm.start_servers" = "2";
++          "pm.min_spare_servers" = "2";
++          "pm.max_spare_servers" = "4";
++          "pm.max_requests" = "500";
++        }
++        cfg.phpfpm.settings
++      ];
++
++      phpEnv = lib.mkMerge [
++        {
++          DATA_DIR = cfg.dataDir;
++        }
++        (lib.mapAttrs (lib.const toString) cfg.settings)
++      ];
++    };
++
++    services.nginx = lib.mkIf (cfg.nginx != null) {
++      enable = lib.mkDefault true;
++      virtualHosts."${cfg.domain}" = lib.mkMerge [
++        {
++          root = lib.mkForce "${cfg.package}/web";
++          locations."/".extraConfig = ''
++            try_files $uri /app.php$is_args$args;
++          '';
++          locations."/assets".root = lib.mkForce "${cfg.package}/app/web";
++          locations."~ ^/app\\.php(/|$)".extraConfig = ''
++            fastcgi_split_path_info ^(.+\.php)(/.*)$;
++            fastcgi_pass unix:${config.services.phpfpm.pools.wallabag.socket};
++            include ${config.services.nginx.package}/conf/fastcgi.conf;
++            include ${config.services.nginx.package}/conf/fastcgi_params;
++
++            fastcgi_param  SCRIPT_FILENAME  $realpath_root$fastcgi_script_name;
++            fastcgi_param DOCUMENT_ROOT $realpath_root;
++            internal;
++          '';
++          locations."~ \\.php$".extraConfig = ''
++            return 404;
++          '';
++          locations."~ \\.(js|css|ttf|woff2?|png|jpe?g|svg)$".extraConfig = ''
++            add_header Cache-Control "public, max-age=15778463";
++            add_header X-Content-Type-Options nosniff;
++            add_header X-XSS-Protection "1; mode=block";
++            add_header X-Robots-Tag none;
++            add_header X-Download-Options noopen;
++            add_header X-Permitted-Cross-Domain-Policies none;
++            add_header Referrer-Policy no-referrer;
++            access_log off;
++          '';
++        }
++        cfg.nginx
++      ];
++    };
++  };
++
++  # environment.etc."wallabag/parameters.yml" = {
++  #   source = pkgs.writeTextFile {
++  #     name = "wallabag-config";
++  #     text = builtins.toJSON {
++  #       parameters = settings;
++  #     };
++  #   };
++  # };
++
++  # systemd.services.phpfpm-bag.serviceConfig = commonServiceConfig;
++
++  # systemd.services.wallabag-install = {
++  #   description = "Wallabag install service";
++  #   wantedBy = [ "multi-user.target" ];
++  #   before = [ "phpfpm-bag.service" ];
++  #   after = [ "postgresql.service" ];
++  #   path = with pkgs; [
++  #     coreutils
++  #     php
++  #     phpPackages.composer
++  #   ];
++
++  #   serviceConfig = {
++  #     User = "bag";
++  #     Type = "oneshot";
++  #   } // commonServiceConfig;
++
++  #   script = ''
++  #     if [ ! -f "$STATE_DIRECTORY/installed" ]; then
++  #       php ${wallabag}/bin/console --env=prod wallabag:install
++  #       touch "$STATE_DIRECTORY/installed"
++  #     else
++  #       php ${wallabag}/bin/console --env=prod doctrine:migrations:migrate --no-interaction
++  #     fi
++  #     php ${wallabag}/bin/console --env=prod cache:clear
++  #   '';
++  # };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0b4b244b263b..39c942dba603 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1638,6 +1638,7 @@ in
+   waagent = runTest ./waagent.nix;
+   wakapi = runTest ./wakapi.nix;
+   warpgate = runTest ./warpgate.nix;
++  wallabag = runTest ./wallabag.nix;
+   warzone2100 = runTest ./warzone2100.nix;
+   wasabibackend = runTest ./wasabibackend.nix;
+   wastebin = runTest ./wastebin.nix;
+diff --git a/nixos/tests/wallabag.nix b/nixos/tests/wallabag.nix
+new file mode 100644
+index 000000000000..d9982507a626
+--- /dev/null
++++ b/nixos/tests/wallabag.nix
+@@ -0,0 +1,30 @@
++{ ... }:
++{
++  name = "wallabag";
++
++  nodes = {
++    # test0 = { pkgs, ... }:
++    #   {
++    #     services.kanboard = {
++    #       enable = true;
++    #     };
++    #   };
++    machine = { pkgs, ... }:
++    {
++      services.wallabag = {
++        enable = true;
++
++        nginx = { };
++      };
++    };
++  };
++  testScript = ''
++    start_all()
++
++    # test0.systemctl("start network-online.target")
++    # test0.wait_for_open_port(8000)
++
++    machine.systemctl("start network-online.target")
++    machine.wait_for_open_port(8000)
++  '';
++}
+diff --git a/pkgs/by-name/wa/wallabag/package.nix b/pkgs/by-name/wa/wallabag/package.nix
+index 07f4247f9014..a6c7174f75d3 100644
+--- a/pkgs/by-name/wa/wallabag/package.nix
++++ b/pkgs/by-name/wa/wallabag/package.nix
+@@ -1,7 +1,11 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchurl,
++  nixosTests,
++  nix-update-script,
++  php,
++  ...
+ }:
+ 
+ # Point the environment variable $WALLABAG_DATA to a data directory
+@@ -18,7 +22,7 @@ let
+   pname = "wallabag";
+   version = "2.6.14";
+ in
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   inherit pname version;
+ 
+   # Release tarball includes vendored files
+@@ -42,6 +46,13 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++    test = {
++      inherit (nixosTests) wallabag;
++    };
++  };
++
+   meta = {
+     description = "Self-hostable application for saving web pages";
+     longDescription = ''
+@@ -53,6 +64,6 @@ stdenv.mkDerivation {
+     homepage = "https://wallabag.org";
+     changelog = "https://github.com/wallabag/wallabag/releases/tag/${version}";
+     maintainers = [ ];
+-    platforms = lib.platforms.all;
++    inherit (php.meta) platforms;
+   };
+ }

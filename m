@@ -1,17 +1,15 @@
-From: "biodranik" <biodranik@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] cmake: 3.31.7 -> 4.1.1
-Date: Wed, 02 Jul 2025 04:12:39 +0000
-Message-ID: <394444.c3026346998@nixpkgs.nixlore.dev>
-In-Reply-To: <394444@nixpkgs.nixlore.dev>
-References: <394444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils-unwrapped-all-targets: per-target gas
+Date: Wed, 02 Jul 2025 08:24:28 +0000
+Message-ID: <394294.c3026931311@nixpkgs.nixlore.dev>
+In-Reply-To: <394294@nixpkgs.nixlore.dev>
+References: <394294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444#issuecomment-3026346998
-X-GitHub-Login: biodranik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394294#issuecomment-3026931311
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For most packages, fixing will be super-easy, like in this commit: https://github.com/NixOS/nixpkgs/pull/394444/commits/89514c418d1772b3e0bec758ee2ac511caa697b5
-
-The build errors I discovered and fixed in this MR on CI are only the tip of the iceberg, right? So… How to discover more/all build errors with it? :)
+I see binutils [successfully built on Hydra](https://hydra.nixos.org/job/nixpkgs/trunk/binutils.aarch64-darwin), but [not binutils-unwrapped-all-targets](https://hydra.nixos.org/build/300306292).

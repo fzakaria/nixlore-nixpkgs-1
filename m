@@ -1,46 +1,70 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: configure redis by default
-Date: Wed, 02 Jul 2025 14:50:50 +0000
-Message-ID: <421813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: configure redis by default
+Date: Wed, 02 Jul 2025 14:50:51 +0000
+Message-ID: <421813.patch.9e2d007b9432@nixpkgs.nixlore.dev>
+In-Reply-To: <421813@nixpkgs.nixlore.dev>
+References: <421813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421813/commits/9e2d007b94325158199e8da26c778e2851c4e9aa
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/doc/manual/release-notes/rl-2511.section.md  | 2 ++
+ nixos/modules/services/web-apps/nextcloud.nix      | 7 +++++--
+ nixos/tests/nextcloud/with-mysql-and-memcached.nix | 2 +-
+ 3 files changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421813
-base-commit: 0c299dd1a2f28a2e90c58abbbef133bb97e77fa6
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index d3cff7b638e7..0e80b43edd28 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -135,6 +135,8 @@
+ 
+ - `services.dnscrypt-proxy2` gains a `package` option to specify dnscrypt-proxy package to use.
+ 
++- `services.nextcloud.configureRedis` now defaults to `true` in accordance with upstream recommendations to have caching for file locking. See the [upstream doc](https://docs.nextcloud.com/server/31/admin_manual/configuration_files/files_locking_transactional.html) for further details.
++
+ - `services.gitea` supports sending notifications with sendmail again. To do this, activate the parameter `services.gitea.mailerUseSendmail` and configure SMTP server.
+ 
+ - `libvirt` now supports using `nftables` backend.
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index dcee09968bc1..86ee09b87df3 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -772,11 +772,14 @@ in
+ 
+     configureRedis = lib.mkOption {
+       type = lib.types.bool;
+-      default = config.services.nextcloud.notify_push.enable;
+-      defaultText = lib.literalExpression "config.services.nextcloud.notify_push.enable";
++      default = true;
+       description = ''
+         Whether to configure Nextcloud to use the recommended Redis settings for small instances.
+ 
++        ::: {.note}
++        The Nextcloud system check recommends to configure either Redis or Memcache for file lock caching.
++        :::
++
+         ::: {.note}
+         The `notify_push` app requires Redis to be configured. If this option is turned off, this must be configured manually.
+         :::
+diff --git a/nixos/tests/nextcloud/with-mysql-and-memcached.nix b/nixos/tests/nextcloud/with-mysql-and-memcached.nix
+index 5b2cd4976064..f05dcd0a9835 100644
+--- a/nixos/tests/nextcloud/with-mysql-and-memcached.nix
++++ b/nixos/tests/nextcloud/with-mysql-and-memcached.nix
+@@ -23,10 +23,10 @@ runTest (
+           services.nextcloud = {
+             caching = {
+               apcu = true;
+-              redis = false;
+               memcached = true;
+             };
+             config.dbtype = "mysql";
++            configureRedis = false;
+           };
+ 
+           services.memcached.enable = true;

@@ -1,27 +1,33 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-codspeed: 2.10.1 -> 3.0.1
-Date: Wed, 02 Jul 2025 07:04:33 +0000
-Message-ID: <421395.c3026699601@nixpkgs.nixlore.dev>
-In-Reply-To: <421395@nixpkgs.nixlore.dev>
-References: <421395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
+Date: Wed, 02 Jul 2025 07:04:45 +0000
+Message-ID: <421104.rc2179286326@nixpkgs.nixlore.dev>
+In-Reply-To: <421104.rc2177395505@nixpkgs.nixlore.dev>
+References: <421104@nixpkgs.nixlore.dev> <421104.rc2177395505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421395#issuecomment-3026699601
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2179286326
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -640,23 +640,21 @@ If you have any problems with formatting, please ping the [formatting team](http
+> [...]
+> -In order to speed the process up, you need to know what needs to happen before a committer will actually hit the merge button.
+> -This section intends to give a little overview and insight of what happens after you create your PR.
+> +We strive to avoid this, but the reality is that it happens frequently.
+> +Even when you get feedback, follow-ups may take just as long.
+> +Don't be intimidated and kindly ask for feedback again every so often.
+> +If your change is good, it will eventually be merged.
+> +
+> +You can help speed up the process, though, if you know what needs to happen before a committer will actually merge.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Maybe with a phrase like "and prepare your PR with this in mind"?
 
-Command: `nixpkgs-review pr 421395`
-Commit: `e5566b5ec572f39a9836748ce117401fc6f0067a`
+I went with:
 
----
-### `x86_64-linux`
+> You can often speed up the process by understanding the committer's perspective and preparing your PR with reviewing in mind.
 
-  :white_check_mark: 1 package built:
-
-- cargo-codspeed
+This "think about the reviewer" was something that I wanted to put somewhere anyway.

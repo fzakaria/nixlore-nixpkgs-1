@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleet: 4.69.0 -> 4.70.0
-Date: Wed, 02 Jul 2025 19:22:12 +0000
-Message-ID: <421453.c3029067440@nixpkgs.nixlore.dev>
-In-Reply-To: <421453@nixpkgs.nixlore.dev>
-References: <421453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsnet-serve: init at 1.3.2
+Date: Wed, 02 Jul 2025 19:22:58 +0000
+Message-ID: <421056.c3029069003@nixpkgs.nixlore.dev>
+In-Reply-To: <421056@nixpkgs.nixlore.dev>
+References: <421056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421453#issuecomment-3029067440
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421056#issuecomment-3029069003
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Are you even trying to build your package? Cuz it doesn't build

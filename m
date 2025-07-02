@@ -1,30 +1,17 @@
-From: "Matteo Pacini" <m+github@matteopacini.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miru: remove matteopacini as maintainer
-Date: Wed, 02 Jul 2025 20:46:17 +0000
-Message-ID: <421907.patch.60e28e5f6279@nixpkgs.nixlore.dev>
-In-Reply-To: <421907@nixpkgs.nixlore.dev>
-References: <421907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.5.21 -> 2025.7.2
+Date: Wed, 02 Jul 2025 20:47:43 +0000
+Message-ID: <421872.r2980583159@nixpkgs.nixlore.dev>
+In-Reply-To: <421872@nixpkgs.nixlore.dev>
+References: <421872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421907/commits/60e28e5f6279e19aba07129e5458ce724578645a
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421872#pullrequestreview-2980583159
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miru/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/mi/miru/package.nix b/pkgs/by-name/mi/miru/package.nix
-index 3141c48afca0..f4ad906c56d8 100644
---- a/pkgs/by-name/mi/miru/package.nix
-+++ b/pkgs/by-name/mi/miru/package.nix
-@@ -12,7 +12,6 @@ let
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [
-       d4ilyrun
--      matteopacini
-     ];
-     mainProgram = "miru";
- 
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

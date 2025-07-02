@@ -1,27 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
-Date: Wed, 02 Jul 2025 21:54:27 +0000
-Message-ID: <421740.rc2181040694@nixpkgs.nixlore.dev>
-In-Reply-To: <421740.patch.348be18ac4b4@nixpkgs.nixlore.dev>
-References: <421740@nixpkgs.nixlore.dev> <421740.patch.348be18ac4b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.claudecode-nvim: init at 2025-06-21
+Date: Wed, 02 Jul 2025 21:55:38 +0000
+Message-ID: <421844.r2980744722@nixpkgs.nixlore.dev>
+In-Reply-To: <421844@nixpkgs.nixlore.dev>
+References: <421844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740#discussion_r2181040694
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421844#pullrequestreview-2980744722
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxml2/common.nix b/pkgs/development/libraries/libxml2/common.nix
-> @@ -0,0 +1,165 @@
-> [...]
-> +    '';
-> +
-> +  passthru = {
-> +    inherit pythonSupport;
-> +
-> +    updateScript = gnome.updateScript {
-> +      packageName = "libxml2";
-> +      versionPolicy = "none";
+Approved.
 
-The old version should have freeze attribute.
+LGTM
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

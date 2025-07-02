@@ -1,88 +1,49 @@
-From: "Johan Herland" <johan@herland.net>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pytorch-memlab: init at 0.3.0
-Date: Wed, 02 Jul 2025 14:30:45 +0000
-Message-ID: <421806.patch.4a8f705f9e60@nixpkgs.nixlore.dev>
-In-Reply-To: <421806@nixpkgs.nixlore.dev>
-References: <421806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/paisa: init
+Date: Wed, 02 Jul 2025 14:32:21 +0000
+Message-ID: <421807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421806/commits/4a8f705f9e6090c3060bebe762cd51fdaaab77f8
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421807
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytorch-memlab/default.nix | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytorch-memlab/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/pytorch-memlab/default.nix b/pkgs/development/python-modules/pytorch-memlab/default.nix
-new file mode 100644
-index 000000000000..c4a7fcf7a830
---- /dev/null
-+++ b/pkgs/development/python-modules/pytorch-memlab/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  calmsize,
-+  pandas,
-+  torch,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pytorch-memlab";
-+  version = "0.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Stonesjtu";
-+    repo = "pytorch_memlab";
-+    tag = version;
-+    hash = "sha256-wNgbipvi3vYr9Ka9hA7I+C4y8Nf6AiZXUoXX+qKtZ+I=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  dependencies = [
-+    calmsize
-+    pandas
-+    torch
-+  ];
-+
-+  pythonImportsCheck = [ "pytorch_memlab" ];
-+
-+  # These tests require CUDA
-+  disabledTestPaths = [
-+    "test/test_courtesy.py"
-+    "test/test_line_profiler.py"
-+  ];
-+
-+  meta = {
-+    description = "Simple and accurate CUDA memory management laboratory for pytorch";
-+    homepage = "https://github.com/Stonesjtu/pytorch_memlab";
-+    changelog = "https://github.com/Stonesjtu/pytorch_memlab/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jherland ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f4d3895fc5a..e2dcb5ad54aa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14777,6 +14777,8 @@ self: super: with self; {
- 
-   pytorch-lightning = callPackage ../development/python-modules/pytorch-lightning { };
- 
-+  pytorch-memlab = callPackage ../development/python-modules/pytorch-memlab { };
-+
-   pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning { };
- 
-   pytorch-msssim = callPackage ../development/python-modules/pytorch-msssim { };
+- added nixos service module to run paisa
+- added test covering the most basic operation of the module
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421807
+base-commit: d8ec5f7c5143d99b4f49a14976aa73c7f04394d8

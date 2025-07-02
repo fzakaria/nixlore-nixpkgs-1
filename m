@@ -1,15 +1,15 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdd: init at 0.2.0
-Date: Wed, 02 Jul 2025 07:49:52 +0000
-Message-ID: <421426.c3026826306@nixpkgs.nixlore.dev>
-In-Reply-To: <421426@nixpkgs.nixlore.dev>
-References: <421426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
+Date: Wed, 02 Jul 2025 07:50:31 +0000
+Message-ID: <421104.c3026828427@nixpkgs.nixlore.dev>
+In-Reply-To: <421104@nixpkgs.nixlore.dev>
+References: <421104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421426#issuecomment-3026826306
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#issuecomment-3026828427
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finished the sanity check, good to merge!
+Pushed an intermediate state of my next fixup, but will continue before the next review iteration down to the end (still a few paragraphs missing). Review optional at this stage.

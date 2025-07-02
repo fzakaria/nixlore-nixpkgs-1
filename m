@@ -1,19 +1,53 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shotcut: 25.01 -> 25.08, mlt: 7.30 -> 7.32, fix mlt-qt6 in shotcut
-Date: Wed, 02 Jul 2025 22:16:21 +0000
-Message-ID: <421788.c3029468253@nixpkgs.nixlore.dev>
-In-Reply-To: <421788@nixpkgs.nixlore.dev>
-References: <421788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] teleport_17: 17.5.1 -> 17.5.3
+Date: Wed, 02 Jul 2025 22:17:07 +0000
+Message-ID: <421889.c3029470168@nixpkgs.nixlore.dev>
+In-Reply-To: <421889@nixpkgs.nixlore.dev>
+References: <421889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421788#issuecomment-3029468253
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421889#issuecomment-3029470168
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does `nix-build -I nixpkgs=flake:nixpkgs/e4633ab26454 --expr 'with import <nixpkgs> { config.cudaSupport = true; }; pkgs.mlt'` work for you?
+## `nixpkgs-review` result
 
-I see, it fails.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-But it succeeds with `nixpkgs=flake:github:woffs/nixpkgs/shotcut-25.05` (this PR) and even with `nixpkgs=flake:github:woffs/nixpkgs/shotcut-25.05-bpo` (this PR, backported to release-25.05). :slightly_smiling_face:
+Command: `nixpkgs-review pr 421889`
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/16036444309
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)

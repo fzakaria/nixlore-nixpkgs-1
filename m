@@ -1,15 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] spirv-llvm-translator: cleanup, updates, tests; spirv-tools: use --replace-fail
-Date: Mon, 30 Jun 2025 06:29:25 +0000
-Message-ID: <401171.c3017957481@nixpkgs.nixlore.dev>
-In-Reply-To: <401171@nixpkgs.nixlore.dev>
-References: <401171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] enable signing of kernel modules with external key
+Date: Wed, 02 Jul 2025 14:58:55 +0000
+Message-ID: <401493.c3028203488@nixpkgs.nixlore.dev>
+In-Reply-To: <401493@nixpkgs.nixlore.dev>
+References: <401493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401171#issuecomment-3017957481
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401493#issuecomment-3028203488
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was already 3 weeks ago 😅 I keep hitting merge conflicts because I need to bump spirv for Intel graphics compiler. If you notice anything let me know and I send a follow up PR.
+# Steps to test
+
+## Generate Keys
+
+```sh
+$(nix-build -v -A linuxPackages.module-signing)/bin/kernel-module-default-keygen
+```
+
+This will generate `kernel_cert.pem` and `kernel_key.pem`.
+
+## Move Keys to temporary directory
+
+```sh
+mkdir -p /tmp/kernel-keys
+cp *.pem /tmp/kernel-keys
+```
+
+## Build Image with enabled module signing
+
+Add this to your image config:
+```nix
+boot.kernelModuleSigning.enable = true;
+boot.kernelModuleSigning.publicKeyPath = /tmp/kernel-keys/kernel_cert.pem;
+boot.kernelModuleSigning.privateKeyPathOrUri = "/tmp/kernel-keys/kernel_key.pem";
+boot.kernelModuleSigning.hashAlgorithm = "sha3-512";
+```
+
+Provide `/tmp/kernel-keys` as extra sandbox path. `--extra-sandbox-paths /tmp/kernel-keys`

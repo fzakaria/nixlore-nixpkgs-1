@@ -1,27 +1,19 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.*: replace version checks
-Date: Wed, 02 Jul 2025 19:13:06 +0000
-Message-ID: <421842.rc2180800510@nixpkgs.nixlore.dev>
-In-Reply-To: <421842.rc2180736536@nixpkgs.nixlore.dev>
-References: <421842@nixpkgs.nixlore.dev> <421842.rc2180736536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-warp: 1.1.4 -> 1.2.0
+Date: Wed, 02 Jul 2025 19:13:51 +0000
+Message-ID: <421875.r2980352502@nixpkgs.nixlore.dev>
+In-Reply-To: <421875@nixpkgs.nixlore.dev>
+References: <421875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421842#discussion_r2180800510
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421875#pullrequestreview-2980352502
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
-> @@ -16,27 +16,31 @@ lib.makeScope newScope (
-> [...]
-> +                runCommand "test-load-${final.pname}" { } ''
-> +                  touch $out
-> +                  ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
-> +                  ${nu} -n -c "plugin use --plugin-config $out ${plugin}"
-> +                '';
-> +              versionCheck = testers.testVersion {
-> +                package = withChecks;
-> +                command = "${withChecks.meta.mainProgram} --help";
+Approved.
 
-True
+Diff LGTM
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

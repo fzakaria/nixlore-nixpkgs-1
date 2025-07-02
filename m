@@ -1,29 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.5.21 -> 2025.7.2
-Date: Wed, 02 Jul 2025 19:09:37 +0000
-Message-ID: <421872.rc2180794817@nixpkgs.nixlore.dev>
-In-Reply-To: <421872.rc2180751899@nixpkgs.nixlore.dev>
-References: <421872@nixpkgs.nixlore.dev> <421872.rc2180751899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-cte: 1.3.3 -> 2.0.0
+Date: Wed, 02 Jul 2025 19:11:54 +0000
+Message-ID: <421865.rc2180798204@nixpkgs.nixlore.dev>
+In-Reply-To: <421865.patch.fe26703f5469@nixpkgs.nixlore.dev>
+References: <421865@nixpkgs.nixlore.dev> <421865.patch.fe26703f5469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421872#discussion_r2180794817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421865#discussion_r2180798204
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-> @@ -2,27 +2,35 @@
+> diff --git a/pkgs/development/python-modules/pytest-unmagic/default.nix b/pkgs/development/python-modules/pytest-unmagic/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
->    buildGo124Module,
->    fetchFromGitHub,
-> +  versionCheckHook,
->    nix-update-script,
->  }:
->  
-> -buildGo124Module rec {
-> +buildGo124Module (finalAttrs: {
+> +  pythonImportsCheck = [ "unmagic" ];
+> +
+> +  meta = {
+> +    description = "Pytest fixtures with conventional import semantics";
+> +    homepage = "https://github.com/dimagi/pytest-unmagic";
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ jopejoe1 ];
+> +  };
 
-I think what is meant is, that upstream uses 1.24 to build itself, e.g. here: https://github.com/metio/matrix-alertmanager-receiver/blob/2025.7.2/Dockerfile
-
-I don't think that's an argument, though - we should try to build with the default version in nixpkgs. If that's not possible, then we can stick with 1.24.
+No `platforms =` on purpose?

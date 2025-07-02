@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ananthb" <ananthb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Wed, 02 Jul 2025 13:21:00 +0000
-Message-ID: <421104.c3027867311@nixpkgs.nixlore.dev>
-In-Reply-To: <421104@nixpkgs.nixlore.dev>
-References: <421104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsnet-serve: init at 1.3.2
+Date: Wed, 02 Jul 2025 13:26:19 +0000
+Message-ID: <421056.rc2180067081@nixpkgs.nixlore.dev>
+In-Reply-To: <421056.rc2179832540@nixpkgs.nixlore.dev>
+References: <421056@nixpkgs.nixlore.dev> <421056.rc2179832540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#issuecomment-3027867311
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421056#discussion_r2180067081
+X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I see a few threads that are still unaddressed.
+> diff --git a/pkgs/by-name/ts/tsnet-serve/package.nix b/pkgs/by-name/ts/tsnet-serve/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "shayne";
+> +    repo = "tsnet-serve";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-4kFh2Gh3XQOVHzZJCvGNE2eacvBGuhiCw+7Rid/fIT4=";
+> +    postFetch = ''
+> +      cd $out
+> +      date --utc --date="@$(git show --format='%ct' HEAD --quiet)" +'%Y-%m-%dT%H:%M:%SZ' > ldflags_buildDate
 
-Uh, they were hidden under "load more comments", missed them entirely. Will do them in the next round.
+Fixed

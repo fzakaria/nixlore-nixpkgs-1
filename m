@@ -1,17 +1,17 @@
-From: "FireFragment" <FireFragment@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `zed-editor`: when JSON LSP is not included `PATH` by default, leading to more difficult configuration
-Date: Wed, 02 Jul 2025 18:53:44 +0000
-Message-ID: <421750.c3029000136@nixpkgs.nixlore.dev>
-In-Reply-To: <421750@nixpkgs.nixlore.dev>
-References: <421750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 1.6.1 -> 1.7
+Date: Wed, 02 Jul 2025 18:54:10 +0000
+Message-ID: <421878.r2980304653@nixpkgs.nixlore.dev>
+In-Reply-To: <421878@nixpkgs.nixlore.dev>
+References: <421878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421750#issuecomment-3029000136
-X-GitHub-Login: FireFragment
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421878#pullrequestreview-2980304653
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> in some cases, Zed exclusively uses its downloaded binaries
+Approved.
 
-In case of language servers, i think zed always first searches for them in PATH and only then tries to download them
+Reviewed-by: drupol <drupol@users.noreply.github.com>

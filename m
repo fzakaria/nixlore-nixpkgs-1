@@ -1,151 +1,49 @@
-From: "Sean Behan" <codebam@riseup.net>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claudia: init at unstable-2025-07-02
-Date: Wed, 02 Jul 2025 20:22:54 +0000
-Message-ID: <421898.patch.3b837021ecf4@nixpkgs.nixlore.dev>
-In-Reply-To: <421898@nixpkgs.nixlore.dev>
-References: <421898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jujutsu: 0.30.0 -> 0.31.0
+Date: Wed, 02 Jul 2025 20:23:20 +0000
+Message-ID: <421899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421898/commits/3b837021ecf4192c943b7dec8aa4ac8d538e3dea
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421899
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claudia/package.nix | 126 ++++++++++++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/by-name/cl/claudia/package.nix
+Changelog: https://github.com/jj-vcs/jj/releases/tag/v0.31.0
+Diff: https://github.com/jj-vcs/jj/compare/v0.30.0...v0.31.0
 
-diff --git a/pkgs/by-name/cl/claudia/package.nix b/pkgs/by-name/cl/claudia/package.nix
-new file mode 100644
-index 000000000000..5a96f345e4d7
---- /dev/null
-+++ b/pkgs/by-name/cl/claudia/package.nix
-@@ -0,0 +1,126 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  bun,
-+  pkg-config,
-+  webkitgtk_4_1,
-+  gtk3,
-+  libayatana-appindicator,
-+  librsvg,
-+  openssl,
-+  xdotool,
-+  libsoup_2_4,
-+  dbus,
-+  cargo,
-+  rustc,
-+  nodejs,
-+  jq,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "claudia";
-+  version = "0-unstable-2025-07-02";
-+
-+  src = fetchFromGitHub {
-+    owner = "getAsterisk";
-+    repo = "claudia";
-+    rev = "f1377833b36ffde6fde49bf0d78a73e2c9972e4b";
-+    hash = "sha256-Gms+sQwQBy4LcHv/KprXN2borhei/sI3FLdzARJYIYs=";
-+  };
-+
-+  cargoRoot = "src-tauri";
-+
-+  cargoHash = "sha256-J4MFgXay8xUaAv0AXk+JhMwNZIYCUchJqWOSQ8Jw41s=";
-+
-+  bunDeps = stdenv.mkDerivation {
-+    pname = "${pname}-bun-deps";
-+    inherit src version;
-+    nativeBuildInputs = [
-+      bun
-+      nodejs
-+    ];
-+
-+    outputHashMode = "recursive";
-+    outputHashAlgo = "sha256";
-+    outputHash = "sha256-ciY5hWt2H8eVvlvbERuTTKodXsB4LoTkzZpl0I7dmsc=";
-+
-+    installPhase = ''
-+      cp ${src}/bun.lock .
-+      cp ${src}/package.json .
-+      mkdir -p src-tauri
-+      cp -r ${src}/src-tauri/* src-tauri/
-+
-+      bun install --frozen-lockfile
-+      patchShebangs node_modules/.bin
-+
-+      mkdir -p $out
-+      mv node_modules $out/
-+    '';
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    bun
-+    pkg-config
-+    cargo
-+    rustc
-+    nodejs
-+    jq
-+  ];
-+
-+  buildInputs = [
-+    webkitgtk_4_1
-+    gtk3
-+    libayatana-appindicator
-+    librsvg
-+    openssl
-+    xdotool
-+    libsoup_2_4
-+    dbus
-+  ];
-+
-+  preBuild = ''
-+    ln -s ${bunDeps}/node_modules ./node_modules
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    # this prevents the tauri cli from running beforeBuildCommand
-+    jq '.build.beforeBuildCommand = ""' src-tauri/tauri.conf.json > src-tauri/tauri.conf.json.tmp
-+    mv src-tauri/tauri.conf.json.tmp src-tauri/tauri.conf.json
-+
-+    node ./node_modules/.bin/tsc
-+    node ./node_modules/.bin/vite build
-+
-+    node ./node_modules/.bin/tauri build --no-bundle
-+
-+    runHook postBuild
-+  '';
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    cd src-tauri
-+    cargo test $cargoCheckFlags
-+
-+    runHook postCheck
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    install -Dm755 target/release/claudia $out/bin/claudia
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Powerful GUI app and Toolkit for Claude Code";
-+    homepage = "https://github.com/getAsterisk/claudia";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = [ lib.maintainers.codebam ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421899
+base-commit: 3b0f152caccf9a3bd53e675f04b2df333ed34814

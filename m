@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termius: 9.22.1 -> 9.25.1
-Date: Wed, 02 Jul 2025 09:54:23 +0000
-Message-ID: <421737.patch.ee9ac6d4840c@nixpkgs.nixlore.dev>
-In-Reply-To: <421737@nixpkgs.nixlore.dev>
-References: <421737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.05] openssl_3: 3.0.16 -> 3.0.17; openssl_3_4: 3.4.1 -> 3.4.2
+Date: Wed, 02 Jul 2025 09:55:22 +0000
+Message-ID: <421735.c3027223748@nixpkgs.nixlore.dev>
+In-Reply-To: <421735@nixpkgs.nixlore.dev>
+References: <421735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421737/commits/ee9ac6d4840cd908a1c592999b9f668e3e453c26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421735#issuecomment-3027223748
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/termius/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/te/termius/package.nix b/pkgs/by-name/te/termius/package.nix
-index 893cacdbcc08..fc1616b49971 100644
---- a/pkgs/by-name/te/termius/package.nix
-+++ b/pkgs/by-name/te/termius/package.nix
-@@ -16,8 +16,8 @@
- 
- stdenv.mkDerivation rec {
-   pname = "termius";
--  version = "9.22.1";
--  revision = "229";
-+  version = "9.25.1";
-+  revision = "231";
- 
-   src = fetchurl {
-     # find the latest version with
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     # and the sha512 with
-     # curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-app | jq '.download_sha512' -r
-     url = "https://api.snapcraft.io/api/v1/snaps/download/WkTBXwoX81rBe3s3OTt3EiiLKBx2QhuS_${revision}.snap";
--    hash = "sha512-RT/vtrtwxFWcZL2x87rHdj9AdvxNP6rAQj2pLL2DvzyDOLyp5eFo9uoTvrrHPlCLz6wevJj7moTmQig68uCmpQ==";
-+    hash = "sha512-l9ShxjAzreVU3XinBDCNUQjCgXGdyDFdOMkcQgxrowhtu4KfmRioGORSnJeCCPWqIBureWSa5b572wMxCerTCQ==";
-   };
- 
-   desktopItem = makeDesktopItem {
+Missing cherry-pick ref in the openssl_3 commit.

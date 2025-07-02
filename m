@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions-docs: new packages should be in own directory
-Date: Mon, 23 Jun 2025 13:26:16 +0000
-Message-ID: <381228.closed.1750685176@nixpkgs.nixlore.dev>
-In-Reply-To: <381228@nixpkgs.nixlore.dev>
-References: <381228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libguestfs-appliance-debian: init at 1.54.1
+Date: Wed, 02 Jul 2025 10:31:42 +0000
+Message-ID: <381224.c3027332308@nixpkgs.nixlore.dev>
+In-Reply-To: <381224@nixpkgs.nixlore.dev>
+References: <381224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381228
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381224#issuecomment-3027332308
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@philiptaron sorry for the follow-up, but would you mind taking a look? I would really like to see this merged at some point because I put quite a lot of time into it and I think it is a good solution to the lack of aarch64 support in the current libguestfs-appliance package.

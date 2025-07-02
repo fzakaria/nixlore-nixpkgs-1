@@ -1,17 +1,23 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ase: fix build
-Date: Tue, 01 Jul 2025 23:32:27 +0000
-Message-ID: <420916.rc2178721212@nixpkgs.nixlore.dev>
-In-Reply-To: <420916.rc2178174031@nixpkgs.nixlore.dev>
-References: <420916@nixpkgs.nixlore.dev> <420916.rc2178174031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-css-languageserver: init at 1.101.2
+Date: Wed, 02 Jul 2025 00:02:52 +0000
+Message-ID: <420715.rc2178745711@nixpkgs.nixlore.dev>
+In-Reply-To: <420715.rc2178601105@nixpkgs.nixlore.dev>
+References: <420715@nixpkgs.nixlore.dev> <420715.rc2178601105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420916#discussion_r2178721212
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420715#discussion_r2178745711
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+> diff --git a/pkgs/by-name/vs/vscode-css-languageserver/package.nix b/pkgs/by-name/vs/vscode-css-languageserver/package.nix
+> @@ -0,0 +1,51 @@
+> +{
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +  makeWrapper,
 
-And done!
+Replaced makeWrapper with makeBinaryWrapper, thank you!

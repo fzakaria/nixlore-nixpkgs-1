@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "elijahimmer" <elijahimmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.avante-nvim: 0.0.25-unstable-2025-06-21 -> 0.0.25-unstable-2025-07-02
-Date: Wed, 02 Jul 2025 05:07:35 +0000
-Message-ID: <421684.patch.e24f375a564f@nixpkgs.nixlore.dev>
-In-Reply-To: <421684@nixpkgs.nixlore.dev>
-References: <421684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aseprite: add meta.mainProgram
+Date: Wed, 02 Jul 2025 05:22:37 +0000
+Message-ID: <421685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421684/commits/e24f375a564fe26fd35fa1bdfecc20da0f6f395f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421685
+X-GitHub-Login: elijahimmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/avante-nvim/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Added `meta.mainProgram` field to aseprite so `lib.getExe` knows which executable to choose.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-index 9312df83e6cd..fa92f1e37162 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-@@ -12,12 +12,12 @@
-   pkgs,
- }:
- let
--  version = "0.0.25-unstable-2025-06-21";
-+  version = "0.0.25-unstable-2025-07-02";
-   src = fetchFromGitHub {
-     owner = "yetone";
-     repo = "avante.nvim";
--    rev = "86743a1d7d6232a820709986e971b3c1de62d9a7";
--    hash = "sha256-7lLnC/tcl5yVM6zBIk41oJ3jhRTv8AqXwJdXF2yPjwk=";
-+    rev = "6bbf3d2004133252cd0e2d057add5c1431dc8511";
-+    hash = "sha256-xHYogeovrd2n7oZB935ma2qwqhfu0eEDieQv5j5d9dQ=";
-   };
-   avante-nvim-lib = rustPlatform.buildRustPackage {
-     pname = "avante-nvim-lib";
+## Things done
+
+Added `meta.mainProgram` field to aseprite package.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421685
+base-commit: df31b0ee808463f717db91ea91400ed77861ca62

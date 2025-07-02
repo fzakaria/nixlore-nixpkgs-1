@@ -1,39 +1,30 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zulu: add version check in passthru.tests
-Date: Wed, 02 Jul 2025 16:54:52 +0000
-Message-ID: <421637.rc2180551519@nixpkgs.nixlore.dev>
-In-Reply-To: <421637.patch.93cc932ee66d@nixpkgs.nixlore.dev>
-References: <421637@nixpkgs.nixlore.dev> <421637.patch.93cc932ee66d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.torchio: 0.20.6 -> 0.20.16
+Date: Wed, 02 Jul 2025 16:55:38 +0000
+Message-ID: <421832.c3028584622@nixpkgs.nixlore.dev>
+In-Reply-To: <421832@nixpkgs.nixlore.dev>
+References: <421832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421637#discussion_r2180551519
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421832#issuecomment-3028584622
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
-> @@ -141,6 +141,18 @@ let
-> [...]
-> +      # Our Zulu 23 package is a special case (and should be deleted as it is End-of-Life)
-> +      expected_version=$(if [[ "${dist.jdkVersion}" == 23* ]]; then echo 23; else echo "${dist.jdkVersion}"; fi)
-> +      echo "Output is: $output"
-> +      echo "$output" | grep -q "$expected_version"
-> +      echo "$output" | grep -q "OpenJDK"
-> +      echo "$output" | grep -q "Zulu"
-> +    '';
-> +
+## `nixpkgs-review` result
 
-Nit: you don't need to hand-roll your own bash script here. See https://github.com/NixOS/nixpkgs/blob/master/doc/build-helpers/testers.chapter.md:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-  passthru.tests.version = testers.testVersion {
-    package = jdk;
-    command = "java -version";
-    version = ''openjdk version "${if lib.versions.major version == "23" then "23" else version}"'';
-  };
-```
+Command: `nixpkgs-review pr 421832`
+Commit: `e68656253dd5915115c2ab676410963e90bd2ae9`
 
-This does have some subtle differences though:
-- It won't look for `OpenJDK` or `Zulu`
-- It doesn't get run unless done so explicitly with `nix-build -A zulu.passthru.tests`
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.torchio
+- python312Packages.torchio.dist
+- python313Packages.torchio
+- python313Packages.torchio.dist

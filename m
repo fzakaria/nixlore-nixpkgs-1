@@ -1,60 +1,142 @@
-From: "nebunebu" <nebunebu@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gemini-cli_0.1.7=E2=86=92_0.1.9?=
-Date: Wed, 02 Jul 2025 22:53:02 +0000
-Message-ID: <421928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/by-name/{a,b,c,d}*: migrate to format = "pyproject"
+Date: Wed, 02 Jul 2025 22:55:18 +0000
+Message-ID: <421927.c3029571868@nixpkgs.nixlore.dev>
+In-Reply-To: <421927@nixpkgs.nixlore.dev>
+References: <421927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421928
-X-GitHub-Login: nebunebu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421927#issuecomment-3029571868
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-gemini-cli
-
-### Upstream version
-
-0.1.9
-
-### Nixpkgs version
-
-0.1.7
-
-### Changelog
-
-https://github.com/google-gemini/gemini-cli/compare/v0.1.7...v0.1.9
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@DontEatOreo 
+Command: `nixpkgs-review pr 421927`
+Commit: `2e87458203be61dd27bec047dec352976be4c520`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 116 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/421928
+- accelergy
+- accelergy.dist
+- adafruit-ampy
+- adafruit-ampy.dist
+- addic7ed-cli
+- addic7ed-cli.dist
+- aiodnsbrute
+- aiodnsbrute.dist
+- almonds
+- almonds.dist
+- amoco
+- amoco.dist
+- amphetype
+- amphetype.dist
+- antfs-cli
+- antfs-cli.dist
+- apksigcopier
+- apksigcopier.dist
+- apt-offline
+- apt-offline.dist
+- apt-offline.man
+- archivy
+- archivy.dist
+- arsenal
+- arsenal.dist
+- arxiv-latex-cleaner
+- arxiv-latex-cleaner.dist
+- asn1editor
+- asn1editor.dist
+- atomic-operator
+- atomic-operator.dist
+- autokey
+- autokey.dist
+- ayatana-webmail
+- ayatana-webmail.dist
+- base16-shell-preview
+- base16-shell-preview.dist
+- bashplotlib
+- bashplotlib.dist
+- bkyml
+- bkyml.dist
+- blivet-gui
+- blivet-gui.dist
+- brotab
+- brotab.dist
+- btlejack
+- btlejack.dist
+- bubblemail
+- bubblemail.dist
+- bumblebee-status
+- bumblebee-status.dist
+- bumpver
+- bumpver.dist
+- canto-curses
+- canto-curses.dist
+- canto-daemon
+- canto-daemon.dist
+- cantoolz
+- cantoolz.dist
+- charge-lnd
+- charge-lnd.dist
+- chatblade
+- chatblade.dist
+- clickable
+- clickable.dist
+- colorz
+- colorz.dist
+- compdb
+- compdb.dist
+- cp210x-program
+- cp210x-program.dist
+- cppclean
+- cppclean.dist
+- cpuset
+- cpuset.dist
+- creds
+- creds.dist
+- crlfsuite
+- crlfsuite.dist
+- crowbar
+- crowbar.dist
+- csv2odf
+- csv2odf.dist
+- csvs-to-sqlite
+- csvs-to-sqlite.dist
+- cum
+- cum.dist
+- curseradio
+- curseradio.dist
+- cursewords
+- cursewords.dist
+- cvehound
+- cvehound.dist
+- dict-cc-py
+- dict-cc-py.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- dnd-tools
+- dnd-tools.dist
+- dnsviz
+- dnsviz.dist
+- dockbarx
+- dockbarx.dist
+- dotfiles
+- dotfiles.dist
+- dpt-rp1-py
+- dpt-rp1-py.dist
+- dtrx
+- dtrx.dist
+- python312Packages.sphinx-markdown-builder
+- python312Packages.sphinx-markdown-builder.dist
+- python313Packages.sphinx-markdown-builder
+- python313Packages.sphinx-markdown-builder.dist
+- timeloop
+- xfce.xfce4-dockbarx-plugin

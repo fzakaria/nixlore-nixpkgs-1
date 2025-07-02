@@ -1,33 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Wed, 02 Jul 2025 12:38:10 +0000
-Message-ID: <421104.rc2179946791@nixpkgs.nixlore.dev>
-In-Reply-To: <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
-References: <421104@nixpkgs.nixlore.dev> <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.schedula: init at 1.5.62
+Date: Wed, 02 Jul 2025 12:39:55 +0000
+Message-ID: <421536.c3027724993@nixpkgs.nixlore.dev>
+In-Reply-To: <421536@nixpkgs.nixlore.dev>
+References: <421536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2179946791
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421536#issuecomment-3027724993
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -646,192 +642,200 @@ If you have any problems with formatting, please ping the [formatting team](http
-> [...]
->  
-> -The people involved in Nixpkgs care about code quality because, once in Nixpkgs, it needs to be maintained for many years to come.
-> -It is therefore likely that other people will ask you to do some things in another way or adhere to some standard.
->  Sometimes however, they also care a bit too much and may ask you to adhere to a personal preference of theirs.
-> -It's not always easy to tell which is which and whether the requests are critically important to merging the PR.
-> -Sometimes another reviewer may also come along with totally different opinions on some points too.
-> +It's not always easy to tell which is which and whether the requested changes are required to merge.
-> +Sometimes, another reviewer may also have a different opinion on some points, too.
+> > Thanks! However, the logs report 5 failures and 96 successes on darwin. I think we should:
+> > ```
+> > 1. Try `__darwinAllowLocalNetworking = true`
+> > 
+> > 2. Skip the failing tests
+> > ```
+> 
+> I'm not using Darwin enough, so cannot maintain it not regressing on Darwin. If someone else wants to step up to maintain it on Darwin, they're welcome to, but I'd prefer to land this on Linux only for now.
 
-```suggestion
-Sometimes, another reviewer may even have a different opinion on some points.
-```
-
-```suggestion
-Sometimes, another reviewer may even have a _conflicting_ opinion on some points.
-```
+Fair enough

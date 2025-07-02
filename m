@@ -1,76 +1,50 @@
-From: "Philip Wilk" <p.wilk@student.reading.ac.uk>
+From: "xeniagda" <xeniagda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/hddfancontrol: loosen pwmPaths and disks types
-Date: Wed, 02 Jul 2025 17:42:03 +0000
-Message-ID: <421862.patch.a135e7366e89@nixpkgs.nixlore.dev>
-In-Reply-To: <421862@nixpkgs.nixlore.dev>
-References: <421862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update pyvisa to 1.15.0 and pyvisa-py to 0.8.0
+Date: Wed, 02 Jul 2025 17:42:41 +0000
+Message-ID: <421863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421862/commits/a135e7366e89178052a3c79f5b67b759a1687e8f
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421863
+X-GitHub-Login: xeniagda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use str instead of path for the types, and use script instead of ExecStart for the service.
-This lets you use command substitution to automatically select the correct disks and fan controllers at service start.
-Useful at hwmonX can change value frequently and spontaneously.
-Also lets you replace failed disks without having to change your nix config - only need to reload the service.
----
- .../services/hardware/hddfancontrol.nix       | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/hardware/hddfancontrol.nix b/nixos/modules/services/hardware/hddfancontrol.nix
-index a1e36012893d..999fb3cc5317 100644
---- a/nixos/modules/services/hardware/hddfancontrol.nix
-+++ b/nixos/modules/services/hardware/hddfancontrol.nix
-@@ -52,21 +52,30 @@ in
-             {
-               options = {
-                 disks = lib.mkOption {
--                  type = lib.types.listOf lib.types.path;
-+                  type = lib.types.listOf lib.types.str;
-                   default = [ ];
-                   description = ''
-                     Drive(s) to get temperature from
-+
-+                    Can also use command substitution to automatically grab all matching drives; such as all scsi (sas) drives
-                   '';
--                  example = [ "/dev/sda" ];
-+                  example = [
-+                    "/dev/sda"
-+                    "`find /dev/disk/by-id -name \"scsi*\" -and -not -name \"*-part*\" -printf \"%p \"`"
-+                  ];
-                 };
- 
-                 pwmPaths = lib.mkOption {
--                  type = lib.types.listOf lib.types.path;
-+                  type = lib.types.listOf lib.types.str;
-                   default = [ ];
-                   description = ''
-                     PWM filepath(s) to control fan speed (under /sys), followed by initial and fan-stop PWM values
-+                    Can also use command substitution to ensure the correct hwmonX is selected on every boot
-                   '';
--                  example = [ "/sys/class/hwmon/hwmon2/pwm1:30:10" ];
-+                  example = [
-+                    "/sys/class/hwmon/hwmon2/pwm1:30:10"
-+                    "`echo /sys/devices/platform/nct6775.656/hwmon/hwmon[[:print:]]`/pwm4:80:20"
-+                  ];
-                 };
- 
-                 logVerbosity = lib.mkOption {
-@@ -151,9 +160,12 @@ in
-         documentation = [ "man:hddfancontrol(1)" ];
-         after = [ "hddtemp.service" ];
-         wants = [ "hddtemp.service" ];
-+        script =
-+          let
-+            argString = lib.strings.concatStringsSep " " (args cnf);
-+          in
-+          "${lib.getExe pkgs.hddfancontrol} -v ${cnf.logVerbosity} daemon ${argString}";
-         serviceConfig = {
--          ExecStart = "${lib.getExe pkgs.hddfancontrol} -v ${cnf.logVerbosity} daemon ${lib.escapeShellArgs (args cnf)}";
--
-           CPUSchedulingPolicy = "rr";
-           CPUSchedulingPriority = 49;
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+`PyVISA-py` 0.8.0 added support for the PROLOGIX GPIB-to-ETHERNET adapter among other things and was released back in early April. `PyVISA-py` 0.8.0 depends on `PyVISA` (a different package) version 1.15.0, which is also updated.
+
+This is my first contribution to nixpkgs, so do tell me if I missed anything. The package has been tested for functionality and seems to be working well. Added myself as a maintainer for the package because I foresee myself using the package a lot and wouldn't mind keeping it in working condition :)
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/421863
+base-commit: 51e8f407be7d7ba35321d9b43acf31fc25fe7cf1

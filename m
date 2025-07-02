@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsnet-serve: init at 1.3.2
-Date: Wed, 02 Jul 2025 19:23:31 +0000
-Message-ID: <421056.c3029070282@nixpkgs.nixlore.dev>
-In-Reply-To: <421056@nixpkgs.nixlore.dev>
-References: <421056@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: animeko
+Date: Wed, 02 Jul 2025 19:26:57 +0000
+Message-ID: <421530.closed.1751484417@nixpkgs.nixlore.dev>
+In-Reply-To: <421530@nixpkgs.nixlore.dev>
+References: <421530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421056#issuecomment-3029070282
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421530
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tsnet-serve
+Closed.

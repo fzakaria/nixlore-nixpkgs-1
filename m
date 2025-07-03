@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/open-webui: open-webui functions do not work if they require any deps outside of what the core app provides
-Date: Thu, 03 Jul 2025 09:39:38 +0000
-Message-ID: <422030.c3031593570@nixpkgs.nixlore.dev>
-In-Reply-To: <422030@nixpkgs.nixlore.dev>
-References: <422030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 138.0.3351.55 -> 138.0.3351.65
+Date: Thu, 03 Jul 2025 09:42:26 +0000
+Message-ID: <422032.r2982488833@nixpkgs.nixlore.dev>
+In-Reply-To: <422032@nixpkgs.nixlore.dev>
+References: <422032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422030#issuecomment-3031593570
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422032#pullrequestreview-2982488833
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, I have no clue on how to fix that within NixOS where things are reproducible. From the moment you introduce random commands with pip, this falls out.
+Approved.
+
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>

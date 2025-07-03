@@ -1,69 +1,49 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 21:48:03 +0000
-Message-ID: <422096.rc2183798864@nixpkgs.nixlore.dev>
-In-Reply-To: <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
-References: <422096@nixpkgs.nixlore.dev> <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.12.1 -> 0.12.2
+Date: Thu, 03 Jul 2025 21:49:14 +0000
+Message-ID: <422197.c3033771391@nixpkgs.nixlore.dev>
+In-Reply-To: <422197@nixpkgs.nixlore.dev>
+References: <422197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183798864
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422197#issuecomment-3033771391
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-DBtSC+ePl6dvHqB10FyeojnYoT3mmsWAnbs/lZLibl8=";
-> +
-> +  # Disable tests
-> +  # Tests fail with error "ERROR Failed to create cache directory", although program works as intended
-> +  doCheck = false;
-> +
+## `nixpkgs-review` result
 
-I would highly recommend adding an updateScript.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This will be run periodically by the ryantm bot, and can also be run manually by you:
+Command: `nixpkgs-review pr 422197`
 
-```sh
-nix-shell ./maintainers/scripts/update.nix --argstr package waybar-lyric
-```
-
-or
-
-```sh
-nix-shell ./maintainers/scripts/update.nix --argstr maintainer vanadium5000
-```
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16060839532
 
 ---
+### `x86_64-linux` (sandbox = true)
 
-It is also a good idea to add a `--version` check:
+  :white_check_mark: 1 package built:
 
-
-This validates the exe can actually run, and also validates that it prints the expected version.
-
-https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook
+- ruff
 
 ---
+### `aarch64-linux` (sandbox = true)
 
+  :white_check_mark: 1 package built:
 
-```suggestion
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [ versionCheckHook ];
-  versionCheckProgramArg = "--version";
-  versionCheckKeepEnvironment = [ "XDG_CACHE_HOME" ];
-  preInstallCheck = ''
-    # ERROR Failed to find cache directory
-    export XDG_CACHE_HOME=$(mktemp -d)
-  '';
-  
-  passthru.updateScript = nix-update-script { };
+- ruff
 
-```
+---
+### `x86_64-darwin` (sandbox = true)
 
-(of course, you also need to add `versionCheckHook` as a package arg at the top of the file)
+  :white_check_mark: 1 package built:
+
+- ruff
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ruff

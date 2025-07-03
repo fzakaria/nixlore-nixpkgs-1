@@ -1,64 +1,86 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] froide-govplan: 0-unstable-2025-01-27 -> 0-unstable-2025-06-25
-Date: Thu, 03 Jul 2025 09:24:07 +0000
-Message-ID: <422026@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] froide-govplan: 0-unstable-2025-01-27 -> 0-unstable-2025-06-25
+Date: Thu, 03 Jul 2025 09:24:08 +0000
+Message-ID: <422026.patch.9a3a54f1123c@nixpkgs.nixlore.dev>
+In-Reply-To: <422026@nixpkgs.nixlore.dev>
+References: <422026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026/commits/9a3a54f1123cb2ae270b7af45c052985f0748fc5
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes RiscV cross-compile for froide-govplan and froide
-
-Changes
-
-- froide-govplan: https://github.com/okfde/froide-govplan/compare/f1763807614b8c54a9214359a2a1e442ca58cb6d...9c325e70a84f26fea37b5a34f24d19fd82ea62ff
-- froide https://github.com/okfde/froide/compare/9e4838fc5f17a0506af42ad5fd1ebc66cff4b92a...362bddb5a8fdfe762d59cdebd29016568c9531b2
-- django-allauth -> 65.7.0 -> 65.9.0 https://codeberg.org/allauth/django-allauth/src/tag/65.9.0/ChangeLog.rst
-- fido2_2: init at 2.0.0 https://github.com/Yubico/python-fido2/releases/tag/2.0.0
-- django-mfa3 0.15.1 -> 1.0.0 https://github.com/xi/django-mfa3/compare/0.15.1...1.0.0
-- django-filingcabinet https://github.com/okfde/django-filingcabinet/compare/64b7b4ad804067e2f16e8a0f165c139e3ffe5fb5...ff39722209acf70bc73fa7074c16ed8a787fceea
-- dj-rest-auth: Fix compatibility with newer django-allauth
-- paperless-ngx: Pin django-allauth version
-
-TODO
-
-- fix test for dj-rest-auth
-- extensive test govplan with verwaltungstracker fork
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/fr/froide-govplan/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422026
-base-commit: 2dfd8b1ceae4c73f6822dffb6d0f41f12b7b8489
+diff --git a/pkgs/by-name/fr/froide-govplan/package.nix b/pkgs/by-name/fr/froide-govplan/package.nix
+index cd2f605c7ca9..cad713bb1957 100644
+--- a/pkgs/by-name/fr/froide-govplan/package.nix
++++ b/pkgs/by-name/fr/froide-govplan/package.nix
+@@ -14,13 +14,14 @@
+ let
+   python = python3Packages.python.override {
+     packageOverrides = self: super: {
+-      django = super.django.override { withGdal = true; };
++      django_5 = super.django_5.override { withGdal = true; };
++      django = super.django_5;
+     };
+   };
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "froide-govplan";
+-  version = "0-unstable-2025-01-27";
++  version = "0-unstable-2025-06-25";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -28,8 +29,8 @@ python.pkgs.buildPythonApplication rec {
+     repo = "froide-govplan";
+     # No tagged release yet
+     # https://github.com/okfde/froide-govplan/issues/15
+-    rev = "f1763807614b8c54a9214359a2a1e442ca58cb6d";
+-    hash = "sha256-Y7/qjhu3y9E55ZDmDf5HUk9JVcUTvi9KnqavqwNixTM=";
++    rev = "9c325e70a84f26fea37b5a34f24d19fd82ea62ff";
++    hash = "sha256-OD4vvKt0FLuiAVGwpspWLB2ZuM1UJkZdv2YcbKKYk9A=";
+   };
+ 
+   patches = [
+@@ -69,7 +70,6 @@ python.pkgs.buildPythonApplication rec {
+   build-inputs = [ gdal ];
+ 
+   dependencies = with python.pkgs; [
+-    bleach
+     django-admin-sortable2
+     django-cms
+     django-filer
+@@ -93,6 +93,7 @@ python.pkgs.buildPythonApplication rec {
+         };
+       })
+     ))
++    nh3
+     psycopg
+   ];
+ 
+@@ -103,7 +104,7 @@ python.pkgs.buildPythonApplication rec {
+     cp -r project $out/${python.sitePackages}/froide_govplan/
+     cp -r froide_govplan/locale $out/${python.sitePackages}/froide_govplan/
+     makeWrapper $out/${python.sitePackages}/froide_govplan/manage.py $out/bin/froide-govplan \
+-      --prefix PYTHONPATH : "$PYTHONPATH" \
++      --prefix PYTHONPATH : ${passthru.pythonPath}:$out/${python.sitePackages} \
+       --set GDAL_LIBRARY_PATH "${gdal}/lib/libgdal.so" \
+       --set GEOS_LIBRARY_PATH "${geos}/lib/libgeos_c.so"
+   '';
+@@ -112,8 +113,8 @@ python.pkgs.buildPythonApplication rec {
+     tests = {
+       inherit (nixosTests) froide-govplan;
+     };
+-    python = python;
+-    pythonPath = "${python.pkgs.makePythonPath dependencies}:${froide-govplan}/${python.sitePackages}";
++    inherit python;
++    pythonPath = "${python.pkgs.makePythonPath dependencies}";
+   };
+ 
+   meta = {

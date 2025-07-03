@@ -1,49 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui: fix versionCheck on darwin
-Date: Thu, 03 Jul 2025 09:09:56 +0000
-Message-ID: <422013.c3031497168@nixpkgs.nixlore.dev>
-In-Reply-To: <422013@nixpkgs.nixlore.dev>
-References: <422013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetchMinimal: 2.47.0 -> 2.48.0
+Date: Thu, 03 Jul 2025 09:10:53 +0000
+Message-ID: <421989.r2982380627@nixpkgs.nixlore.dev>
+In-Reply-To: <421989@nixpkgs.nixlore.dev>
+References: <421989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422013#issuecomment-3031497168
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421989#pullrequestreview-2982380627
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 422013`
-
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/16046093018
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jellyfin-tui
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jellyfin-tui
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jellyfin-tui
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jellyfin-tui
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

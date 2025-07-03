@@ -1,61 +1,20 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.103.1 -> 1.106.0
-Date: Thu, 03 Jul 2025 13:50:56 +0000
-Message-ID: <421218.c3032361481@nixpkgs.nixlore.dev>
-In-Reply-To: <421218@nixpkgs.nixlore.dev>
-References: <421218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
+Date: Thu, 03 Jul 2025 14:18:40 +0000
+Message-ID: <421115.c3032454117@nixpkgs.nixlore.dev>
+In-Reply-To: <421115@nixpkgs.nixlore.dev>
+References: <421115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421218#issuecomment-3032361481
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#issuecomment-3032454117
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This feels like the wrong way around for multiple reasons
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+* The patches makes the software more correct than before (it's about warnings altogether). It works with GCC14
+* The conditions should be removed at some point, requiring time of a contributor
 
-Command: `nixpkgs-review pr 421218`
-
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/16050690925
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
+We don't have much time pressure so just going via staging seems easy now.

@@ -1,46 +1,64 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/45] home-assistant: 2025.6.3 -> 2025.7.0
-Date: Thu, 03 Jul 2025 17:45:56 +0000
-Message-ID: <422162@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/45] python3Packages.aioamazondevices: 3.1.14 -> 3.2.2
+Date: Thu, 03 Jul 2025 17:45:57 +0000
+Message-ID: <422162.patch.4559a0181b71@nixpkgs.nixlore.dev>
+In-Reply-To: <422162@nixpkgs.nixlore.dev>
+References: <422162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/4559a0181b71a240a1757d85e763fdd8ea0486b3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+https://github.com/chemelli74/aioamazondevices/blob/v3.2.2/CHANGELOG.md
 ---
+ .../python-modules/aioamazondevices/default.nix        | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422162
-base-commit: f404c776a76b6deaef99b873ee295be6c5d12e44
+diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
+index ac6ed8e10565..1d08a0521887 100644
+--- a/pkgs/development/python-modules/aioamazondevices/default.nix
++++ b/pkgs/development/python-modules/aioamazondevices/default.nix
+@@ -1,11 +1,10 @@
+ {
+   aiohttp,
+-  babel,
+   beautifulsoup4,
+   buildPythonPackage,
+   colorlog,
+   fetchFromGitHub,
+-  httpx,
++  langcodes,
+   lib,
+   orjson,
+   poetry-core,
+@@ -16,24 +15,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioamazondevices";
+-  version = "3.1.14";
++  version = "3.2.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "chemelli74";
+     repo = "aioamazondevices";
+     tag = "v${version}";
+-    hash = "sha256-xCXzNeUIw2UxBcOMgab1lpN9/0RGLZAwgtHkZhwqxxY=";
++    hash = "sha256-dawcskOWIh+TlGh0awJD6ka1HJjGByoLFokq9XWRYoc=";
+   };
+ 
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
+     aiohttp
+-    babel
+     beautifulsoup4
+     colorlog
+-    httpx
++    langcodes
+     orjson
+     yarl
+   ];

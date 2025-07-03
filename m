@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Vanadium5000" <Vanadium5000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xbill: fix build
-Date: Thu, 03 Jul 2025 15:55:39 +0000
-Message-ID: <422103.rc2183150943@nixpkgs.nixlore.dev>
-In-Reply-To: <422103.patch.dbcd3fcef426@nixpkgs.nixlore.dev>
-References: <422103@nixpkgs.nixlore.dev> <422103.patch.dbcd3fcef426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
+Date: Thu, 03 Jul 2025 15:57:08 +0000
+Message-ID: <422096.rc2183153734@nixpkgs.nixlore.dev>
+In-Reply-To: <422096.rc2183150220@nixpkgs.nixlore.dev>
+References: <422096@nixpkgs.nixlore.dev> <422096.rc2183150220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422103#discussion_r2183150943
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183153734
+X-GitHub-Login: Vanadium5000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xb/xbill/package.nix b/pkgs/by-name/xb/xbill/package.nix
-> @@ -53,11 +66,14 @@ stdenv.mkDerivation rec {
->      install -Dm644 pixmaps/icon.xpm $out/share/pixmaps/xbill.xpm
->    '';
->  
-> -  meta = with stdenv; {
-> +  meta = with lib; {
+> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    hash = "sha256-glY0W/fB57pYrAhIxYSnkJBmqeN6vy0cwrS71CnKeK4=";
+> +  };
+> +
+> +  vendorHash = "sha256-DBtSC+ePl6dvHqB10FyeojnYoT3mmsWAnbs/lZLibl8=";
+> +
+> +  # Disable tests
+> +  # Tests fail with error "ERROR Failed to create cache directory", although program works as intended
+> +  doCheck = false;
 
-```suggestion
-  meta = {
-```
-
-No, don't use this
+I assume re-enabling checks? Doesn't change a thing

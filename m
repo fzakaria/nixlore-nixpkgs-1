@@ -1,28 +1,29 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/backrest: init
-Date: Thu, 03 Jul 2025 13:57:13 +0000
-Message-ID: <422093.rc2182868240@nixpkgs.nixlore.dev>
-In-Reply-To: <422093.patch.b6c31d7045fd@nixpkgs.nixlore.dev>
-References: <422093@nixpkgs.nixlore.dev> <422093.patch.b6c31d7045fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eigenwallet: init at 2.0.3
+Date: Thu, 03 Jul 2025 13:59:15 +0000
+Message-ID: <422100.rc2182873167@nixpkgs.nixlore.dev>
+In-Reply-To: <422100@nixpkgs.nixlore.dev>
+References: <422100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422093#discussion_r2182868240
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422100#discussion_r2182873167
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/backrest.nix b/nixos/modules/services/backup/backrest.nix
-> @@ -0,0 +1,183 @@
-> +{
-> +  config,
-> +  pkgs,
-> +  lib,
-> +  ...
-> +}:
-> +let
-> +  rootDir = "/var/lib/backrest";
+> diff --git a/pkgs/by-name/un/unstoppableswap-gui/package.nix b/pkgs/by-name/un/unstoppableswap-gui/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    mv usr/bin $out
+> +    mv usr/share $out
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
 ```suggestion
-  cfg = config.services.backrest;
+  meta = {
 ```

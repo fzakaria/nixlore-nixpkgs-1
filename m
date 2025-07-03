@@ -1,56 +1,51 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.hpack_0_38_1: disable tests accessing network
-Date: Thu, 03 Jul 2025 10:35:52 +0000
-Message-ID: <422044.patch.7bb3bef56ae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages.cabal2nix-unstable: build against Cabal 3.14
+Date: Thu, 03 Jul 2025 10:35:53 +0000
+Message-ID: <422044.patch.1a5ebef82b7a@nixpkgs.nixlore.dev>
 In-Reply-To: <422044@nixpkgs.nixlore.dev>
 References: <422044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422044/commits/7bb3bef56ae8175c807bbdadc40330b227e96383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422044/commits/1a5ebef82b7ae3e301b5348cc03152472777f891
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haskell.packages.ghc912.hpack: 0.38.0 -> 0.38.1
+Some packages in Hackage apparently now declare cabal-version: 3.12, so
+let's bump cabal2nix-unstable to the latest Cabal version we ship. We
+should probably do this for pkgs.cabal2nix as well, but I'm not sure how
+to it exactly.
 ---
- .../haskell-modules/configuration-ghc-9.12.x.nix   |  2 +-
- .../haskell-modules/configuration-nix.nix          | 14 ++++++++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-index 705b4261058f..440fdacb8082 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-@@ -175,5 +175,5 @@ with haskellLib;
-   };
- 
-   # Allow Cabal 3.14
--  hpack = doDistribute self.hpack_0_38_0;
-+  hpack = doDistribute self.hpack_0_38_1;
- }
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 7c4886c96ce4..c92690a1504c 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1779,6 +1779,20 @@ builtins.intersectAttrs super {
- 
-   xmobar = enableSeparateBinOutput super.xmobar;
- 
-+  # These test cases access the network
-+  hpack_0_38_1 = doDistribute (
-+    overrideCabal (drv: {
-+      testFlags = drv.testFlags or [ ] ++ [
-+        "--skip"
-+        "/Hpack.Defaults/ensureFile/with 404/does not create any files/"
-+        "--skip"
-+        "/Hpack.Defaults/ensureFile/downloads file if missing/"
-+        "--skip"
-+        "/EndToEnd/hpack/defaults/fails if defaults don't exist/"
-+      ];
-+    }) super.hpack_0_38_1
-+  );
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index eff10c7bb589..20d3d3cc0d40 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -104,6 +104,9 @@ with haskellLib;
+         cabalInstallOverlay = cself: csuper: {
+           Cabal = cself.Cabal_3_14_2_0;
+           Cabal-syntax = cself.Cabal-syntax_3_14_2_0;
 +
-   # 2024-08-09: Disable some cabal-doctest tests pending further investigation.
-   inherit
-     (lib.mapAttrs (
++          # Only needed for cabal2nix, hpack < 0.37 forbids Cabal >= 3.14
++          hpack = cself.hpack_0_38_1;
+         };
+       in
+       {
+@@ -169,11 +172,14 @@ with haskellLib;
+           # May as well…
+           (self.generateOptparseApplicativeCompletions [ "guardian" ])
+         ];
++
++        cabal2nix-unstable = super.cabal2nix-unstable.overrideScope cabalInstallOverlay;
+       }
+     )
+     cabal-install
+     cabal-install-solver
+     guardian
++    cabal2nix-unstable
+     ;
+ 
+   # Expected test output for these accidentally checks the absolute location of the source directory

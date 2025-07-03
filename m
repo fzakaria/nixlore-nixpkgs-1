@@ -1,37 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ppdeep: 20250622 -> 20250625
-Date: Thu, 03 Jul 2025 21:32:54 +0000
-Message-ID: <422224.patch.9329f9fdc5f0@nixpkgs.nixlore.dev>
-In-Reply-To: <422224@nixpkgs.nixlore.dev>
-References: <422224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
+Date: Thu, 03 Jul 2025 21:33:23 +0000
+Message-ID: <422096.rc2183783045@nixpkgs.nixlore.dev>
+In-Reply-To: <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
+References: <422096@nixpkgs.nixlore.dev> <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422224/commits/9329f9fdc5f0e402cd0c92b28e9633270e05f5f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183783045
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ppdeep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    hash = "sha256-glY0W/fB57pYrAhIxYSnkJBmqeN6vy0cwrS71CnKeK4=";
+> +  };
+> +
+> +  vendorHash = "sha256-DBtSC+ePl6dvHqB10FyeojnYoT3mmsWAnbs/lZLibl8=";
+> +
+> +  # Disable tests
+> +  # Tests fail with error "ERROR Failed to create cache directory", although program works as intended
+> +  doCheck = false;
 
-diff --git a/pkgs/development/python-modules/ppdeep/default.nix b/pkgs/development/python-modules/ppdeep/default.nix
-index c7721b9faa3d..a29e4e2d498c 100644
---- a/pkgs/development/python-modules/ppdeep/default.nix
-+++ b/pkgs/development/python-modules/ppdeep/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "ppdeep";
--  version = "20250622";
-+  version = "20250625";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QKEcNp8B+K5eE+2DOvfkMMIl9Y+gS3dlGqSWgeQe1Gw=";
-+    hash = "sha256-t9pQ5U7ZvXkyY4K28vUfNxgW8ElaUjPe4jqUafh6Kng=";
-   };
- 
-   build-system = [ setuptools ];
+Testing locally, the checkPhase **runs fine** when enabled.
+
+```suggestion
+```
+
+I wonder if it was just the hash mismatch that was causing you issues?
+
+---
+
+
+Note, if you do run into intermittent test failures, you can disable individual tests: https://nixos.org/manual/nixpkgs/unstable/#ssec-skip-go-tests
+
+E.g.
+
+```nix
+  checkFlags =
+    let
+      # Skip tests that require network access
+      skippedTests = [
+        "TestNetwork"
+        "TestDatabase/with_mysql" # exclude only the subtest
+        "TestIntegration"
+      ];
+    in
+    [
+      "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$"
+    ];
+```
+
+And as discussed previously, you can create writable directories using `mktemp -d` if absolutely necessary.

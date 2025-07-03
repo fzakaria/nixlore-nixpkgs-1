@@ -1,17 +1,17 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.18.4 -> 0.18.5
-Date: Thu, 03 Jul 2025 16:05:09 +0000
-Message-ID: <421903.r2983770580@nixpkgs.nixlore.dev>
-In-Reply-To: <421903@nixpkgs.nixlore.dev>
-References: <421903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Midisnoop
+Date: Thu, 03 Jul 2025 16:09:34 +0000
+Message-ID: <421914.c3032825033@nixpkgs.nixlore.dev>
+In-Reply-To: <421914@nixpkgs.nixlore.dev>
+References: <421914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421903#pullrequestreview-2983770580
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421914#issuecomment-3032825033
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I wanted to ressurect it, because I use it at work and I want to migrate to NixOS
 
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+If the package turns out unsuitable for Nixpkgs, it's still as easy to maintain it in your own config. I personally host my forks of suckless tools and a couple of patched programs (https://codeberg.org/acidbong/nixos/src/branch/master/pkgs, `pkgs/neovim` and `pkgs/librewolf` are just configured wrappers)

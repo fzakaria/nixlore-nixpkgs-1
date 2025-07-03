@@ -1,19 +1,15 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nero-umu: 1.1.2 -> 1.1.3
-Date: Thu, 03 Jul 2025 09:56:12 +0000
-Message-ID: <421915.r2982536887@nixpkgs.nixlore.dev>
-In-Reply-To: <421915@nixpkgs.nixlore.dev>
-References: <421915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.3.8 -> 4.3.9
+Date: Thu, 03 Jul 2025 09:57:48 +0000
+Message-ID: <421881.merged.1751536668@nixpkgs.nixlore.dev>
+In-Reply-To: <421881@nixpkgs.nixlore.dev>
+References: <421881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421915#pullrequestreview-2982536887
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421881
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good!
-
-Reviewed-by: ern775 <ern775@users.noreply.github.com>
+Merged into master as 605cfcce80bf61ff47815aa8a8d3e275c0655312.

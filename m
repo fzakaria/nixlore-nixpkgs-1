@@ -1,15 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcool-qingke-huangyou: init at 1.000
-Date: Thu, 03 Jul 2025 09:04:32 +0000
-Message-ID: <422006.r2982285821@nixpkgs.nixlore.dev>
-In-Reply-To: <422006@nixpkgs.nixlore.dev>
-References: <422006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] check-meta: fix 'hasNoMaintainers'
+Date: Thu, 03 Jul 2025 09:05:14 +0000
+Message-ID: <422019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422006#pullrequestreview-2982285821
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moin. A couple of nitpicks
+Bot-based backport to `release-25.05`, triggered by a label in #412184.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422019
+base-commit: dceee767199096d695acefbfd31adc04381e1cb2

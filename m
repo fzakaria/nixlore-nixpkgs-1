@@ -1,19 +1,23 @@
-From: "Kitt3120" <Kitt3120@users.noreply.github.com>
+From: "Loosetooth" <Loosetooth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bambu-studio: failed to install network library
-Date: Wed, 02 Jul 2025 22:20:41 +0000
-Message-ID: <391622.c3029476503@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 08:37:16 +0000
+Message-ID: <391622.c3031389191@nixpkgs.nixlore.dev>
 In-Reply-To: <391622@nixpkgs.nixlore.dev>
 References: <391622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391622#issuecomment-3029476503
-X-GitHub-Login: Kitt3120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391622#issuecomment-3031389191
+X-GitHub-Login: Loosetooth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great work, thanks for sharing! Going to try that tomorrow.
+(Sorry for going off topic here.)
 
-I'm curious now: I never got the little menu for changing the flushing volumes to work with the nixpkgs version. Does it work with the AppImage version? 👀
+@Kitt3120 Yes, the flushing volumes menu seems to work.
 
-I'd also like to have a `bambustudio-appimage` version available as an alternative.
+![Image](https://github.com/user-attachments/assets/375fd9e7-24b9-430d-b0ee-3c383d7c1182)
+
+I am running my desktop with a non-default scaling, the app does not seem to handle that well though, that's why the numbers in the table are too large. (Something we should look at fixing perhaps, if we release `bambustudio-appimage`.)
+
+However, it seems to be functional.

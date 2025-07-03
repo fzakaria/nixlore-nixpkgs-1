@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wavinsentio: 0.4.1 -> 0.5.0
-Date: Thu, 03 Jul 2025 00:25:09 +0000
-Message-ID: <421939.patch.18c0b8653f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.wavinsentio: refactor
+Date: Thu, 03 Jul 2025 00:25:10 +0000
+Message-ID: <421939.patch.3225bfdadb38@nixpkgs.nixlore.dev>
 In-Reply-To: <421939@nixpkgs.nixlore.dev>
 References: <421939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421939/commits/18c0b8653f72121d7da391b8849b205b8af4ea24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421939/commits/3225bfdadb380c7b4aaeae811dacdccd4ab69a20
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wavinsentio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/wavinsentio/default.nix         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/wavinsentio/default.nix b/pkgs/development/python-modules/wavinsentio/default.nix
-index b7b1f1cd645f..2f3795a92136 100644
+index 2f3795a92136..add20789e5b9 100644
 --- a/pkgs/development/python-modules/wavinsentio/default.nix
 +++ b/pkgs/development/python-modules/wavinsentio/default.nix
-@@ -8,14 +8,14 @@
+@@ -2,25 +2,25 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pythonOlder,
+   requests,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
    pname = "wavinsentio";
--  version = "0.4.1";
-+  version = "0.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
+   version = "0.5.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.8";
++  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-Oko3Ivj95vajNWjQTQK18i5B/DIBngjw2HLlzYqLv2Y=";
-+    hash = "sha256-YSofEjDehuNlenkAsQzLkX67Um4pkMSeZmVZgNA06vw=";
+     hash = "sha256-YSofEjDehuNlenkAsQzLkX67Um4pkMSeZmVZgNA06vw=";
    };
  
-   propagatedBuildInputs = [ requests ];
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
++
++  dependencies = [ requests ];
+ 
+-  # Project has no tests
++  # Module has no tests
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "wavinsentio" ];
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module to interact with the Wavin Sentio underfloor heating system";
+     homepage = "https://github.com/djerik/wavinsentio";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

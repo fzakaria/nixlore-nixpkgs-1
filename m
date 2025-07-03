@@ -1,27 +1,15 @@
-From: "joshprk" <joshprk@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonkdl: init at 1.0.0
-Date: Thu, 03 Jul 2025 13:14:15 +0000
-Message-ID: <421988.rc2182756232@nixpkgs.nixlore.dev>
-In-Reply-To: <421988.rc2182740527@nixpkgs.nixlore.dev>
-References: <421988@nixpkgs.nixlore.dev> <421988.rc2182740527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lgtv-ip-control: init at 4.3.0
+Date: Thu, 03 Jul 2025 13:22:29 +0000
+Message-ID: <421943.c3032253048@nixpkgs.nixlore.dev>
+In-Reply-To: <421943@nixpkgs.nixlore.dev>
+References: <421943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421988#discussion_r2182756232
-X-GitHub-Login: joshprk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421943#issuecomment-3032253048
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/js/jsonkdl/package.nix b/pkgs/by-name/js/jsonkdl/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  cargoHash = "sha256-9dHS41ZyI9vna0w8N6/PXsmObKPHUi25JPFLsEaxG/A=";
-> +
-> +  meta = {
-> +    description = "JSON to KDL converter";
-> +    homepage = "https://github.com/joshprk/jsonkdl";
-> +    changelog = "https://github.com/joshprk/jsonkdl/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.all;
-
-Done
+Fixed, thanks!

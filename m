@@ -1,15 +1,17 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 15:43:02 +0000
-Message-ID: <422096.r2983708966@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 15:44:05 +0000
+Message-ID: <422096.c3032754139@nixpkgs.nixlore.dev>
 In-Reply-To: <422096@nixpkgs.nixlore.dev>
 References: <422096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#pullrequestreview-2983708966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#issuecomment-3032754139
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I've now broken the package
+
+Then you have to unbreak it.  We won't add a broken package.

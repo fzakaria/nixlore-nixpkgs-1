@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JeffersonBledsoe" <JeffersonBledsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.7.17 -> 0.7.19
-Date: Thu, 03 Jul 2025 18:14:30 +0000
-Message-ID: <422055.merged.1751566470@nixpkgs.nixlore.dev>
-In-Reply-To: <422055@nixpkgs.nixlore.dev>
-References: <422055@nixpkgs.nixlore.dev>
+Subject: Re: bitwarden-desktop: SSH Agent not configurable on macOS
+Date: Thu, 03 Jul 2025 18:14:56 +0000
+Message-ID: <422049.c3033145811@nixpkgs.nixlore.dev>
+In-Reply-To: <422049@nixpkgs.nixlore.dev>
+References: <422049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422055
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422049#issuecomment-3033145811
+X-GitHub-Login: JeffersonBledsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30db6016864bfb4174f093606bf1e147e0011a84.
+After a system restart and a nix re-build it's randomly started working, apologies for the noise!

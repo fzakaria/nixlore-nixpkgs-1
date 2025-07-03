@@ -1,39 +1,20 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: fix issue with DEV=true
-Date: Thu, 03 Jul 2025 19:02:54 +0000
-Message-ID: <422177.patch.29455c32cf25@nixpkgs.nixlore.dev>
-In-Reply-To: <422177@nixpkgs.nixlore.dev>
-References: <422177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] diebahn: 2.8.1 -> 2.8.2
+Date: Thu, 03 Jul 2025 19:03:38 +0000
+Message-ID: <422178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422177/commits/29455c32cf25faaa1c29366b9280238eb5d3274b
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running in environments where DEV=true is set, claude would fail
-with:
+Bot-based backport to `release-25.05`, triggered by a label in #422143.
 
-   TypeError: window.WebSocket is not a constructor
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/cl/claude-code/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 9e8a2cc162f4..babcdda662ad 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -28,9 +28,11 @@ buildNpmPackage rec {
- 
-   # `claude-code` tries to auto-update by default, this disables that functionality.
-   # https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#environment-variables
-+  # The DEV=true env var causes claude to crash with `TypeError: window.WebSocket is not a constructor`
-   postInstall = ''
-     wrapProgram $out/bin/claude \
--      --set DISABLE_AUTOUPDATER 1
-+      --set DISABLE_AUTOUPDATER 1 \
-+      --unset DEV
-   '';
- 
-   passthru.updateScript = ./update.sh;
+GitHub: https://github.com/NixOS/nixpkgs/pull/422178
+base-commit: add8daa1ffb2c4e0bf7987885c561abf4cf0eb7e

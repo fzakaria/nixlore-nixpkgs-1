@@ -1,17 +1,29 @@
-From: "adamdicarlo0" <adamdicarlo0@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: 13.17.0 -> 14.5.0
-Date: Wed, 02 Jul 2025 17:38:55 +0000
-Message-ID: <376396.c3028739688@nixpkgs.nixlore.dev>
-In-Reply-To: <376396@nixpkgs.nixlore.dev>
-References: <376396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-documentai: init at 3.1.0
+Date: Thu, 03 Jul 2025 20:04:05 +0000
+Message-ID: <376392.rc2183663372@nixpkgs.nixlore.dev>
+In-Reply-To: <376392.patch.fcf82f790ff4@nixpkgs.nixlore.dev>
+References: <376392@nixpkgs.nixlore.dev> <376392.patch.fcf82f790ff4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376396#issuecomment-3028739688
-X-GitHub-Login: adamdicarlo0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376392#discussion_r2183663372
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cypress is now at 14.5.1.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -632,6 +632,12 @@
+> [...]
+>      name = "Adrian Gunnar Lauterer";
+>    };
+> +  AdrienLemaire = {
+> +    email = "lemaire.adrien@gmail.com";
+> +    github = "AdrienLemaire";
+> +    githubId = 260983;
+> +    name = "Adrien Lemaire";
+> +  };
 
-Also, how do we get CI to run on all systems, so it will update all four sha256s?
+According to the contribution guidelines, this needs to be split in a separate commit before the package init commit.
+
+See https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer

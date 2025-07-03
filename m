@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] organicmaps: 2025.06.12-3 -> 2025.06.26-3
-Date: Thu, 03 Jul 2025 12:13:26 +0000
-Message-ID: <421714.merged.1751544806@nixpkgs.nixlore.dev>
-In-Reply-To: <421714@nixpkgs.nixlore.dev>
-References: <421714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zipline: 4.1.2 -> 4.2.0, set meta.platforms
+Date: Thu, 03 Jul 2025 12:18:34 +0000
+Message-ID: <421785.c3032056936@nixpkgs.nixlore.dev>
+In-Reply-To: <421785@nixpkgs.nixlore.dev>
+References: <421785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421714
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421785#issuecomment-3032056936
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05dca60e0e2998a3c8871e6edd304d4869456c81.
+thank you!

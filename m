@@ -1,23 +1,41 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: crashes when creating a new score
-Date: Thu, 03 Jul 2025 17:31:26 +0000
-Message-ID: <421625.c3033032633@nixpkgs.nixlore.dev>
-In-Reply-To: <421625@nixpkgs.nixlore.dev>
-References: <421625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.38 -> 1.0.41
+Date: Thu, 03 Jul 2025 17:32:33 +0000
+Message-ID: <422048.c3033035562@nixpkgs.nixlore.dev>
+In-Reply-To: <422048@nixpkgs.nixlore.dev>
+References: <422048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421625#issuecomment-3033032633
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422048#issuecomment-3033035562
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm TBH I haven't used musescore in a while now. For sure though, there are numerous issues in our distribution of it - [some](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue%20state%3Aopen%20musescore) have been patched on our end, and some are still waiting for the next upstream release. See:
+## `nixpkgs-review` result
 
-- https://github.com/orgs/musescore/projects/82
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I created a ~~draft~~ PR preparing for the next upstream release update here:
+Command: `nixpkgs-review pr 422048`
+Commit: `17a362a2f578adcaaa6fecd4d4e4fc8d06dd5546`
 
-- https://github.com/NixOS/nixpkgs/pull/422159
+---
+### `aarch64-linux`
 
-I haven't yet checked it compiles successfully, I only checked it passed the configure phase.
+  :x: 1 package failed to build:
+
+- claude-code
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- claude-code
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- claude-code

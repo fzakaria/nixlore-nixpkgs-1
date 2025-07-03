@@ -1,12 +1,12 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tt-metal: init at 0.59.1
-Date: Thu, 03 Jul 2025 15:25:46 +0000
-Message-ID: <421169.rc2183088774@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 15:28:52 +0000
+Message-ID: <421169.rc2183096317@nixpkgs.nixlore.dev>
 In-Reply-To: <421169.rc2183081855@nixpkgs.nixlore.dev>
 References: <421169@nixpkgs.nixlore.dev> <421169.rc2183081855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421169#discussion_r2183088774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421169#discussion_r2183096317
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mpfr
 > +    libmpc
 
-Those are needed for sfpi
+I've added a comment for it

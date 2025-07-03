@@ -1,30 +1,15 @@
-From: "pseudocc" <pseudocc@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] intel-npu-driver: init at 1.26.0
-Date: Thu, 03 Jul 2025 09:00:26 +0000
-Message-ID: <382756.rc2182251556@nixpkgs.nixlore.dev>
-In-Reply-To: <382756.rc2179743435@nixpkgs.nixlore.dev>
-References: <382756@nixpkgs.nixlore.dev> <382756.rc2179743435@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.haskell.compiler.*: unable to install any compiler that is newer than ghc948
+Date: Thu, 03 Jul 2025 23:52:14 +0000
+Message-ID: <382735.c3033962556@nixpkgs.nixlore.dev>
+In-Reply-To: <382735@nixpkgs.nixlore.dev>
+References: <382735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382756#discussion_r2182251556
-X-GitHub-Login: pseudocc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382735#issuecomment-3033962556
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-npu-driver/package.nix b/pkgs/by-name/in/intel-npu-driver/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    hash = "sha256-+WPJrxwUT0UwU8VpJ4Wnmu/hLkdCDwiidGQwjl1Nvxk=";
-> +  };
-> +
-> +  buildInputs = [
-> +    udev
-> +    openssl
-> +    boost
-> +    level-zero
-
-I removed it in the postPatch section
-```
-rm third_party/cmake/level-zero.cmake
-```
+They are taken from the top level `pkgsStatic` scope as usual. What problem are you experiencing that makes you think you need to do something about non haskell dependencies?

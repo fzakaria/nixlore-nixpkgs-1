@@ -1,46 +1,55 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdd: 0.2.0 -> 0.4.3
-Date: Thu, 03 Jul 2025 17:01:16 +0000
-Message-ID: <422148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdd: 0.2.0 -> 0.4.3
+Date: Thu, 03 Jul 2025 17:01:17 +0000
+Message-ID: <422148.patch.f508bb0f9f23@nixpkgs.nixlore.dev>
+In-Reply-To: <422148@nixpkgs.nixlore.dev>
+References: <422148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422148/commits/f508bb0f9f23cddea011bce189130d76050e9e70
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/jd/jdd/package.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422148
-base-commit: fe617e6af14b4a09081925afd3ab3c5c85ed6b97
+diff --git a/pkgs/by-name/jd/jdd/package.nix b/pkgs/by-name/jd/jdd/package.nix
+index 91578316bfee..3b46cde42d43 100644
+--- a/pkgs/by-name/jd/jdd/package.nix
++++ b/pkgs/by-name/jd/jdd/package.nix
+@@ -7,18 +7,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "jdd";
+-  version = "0.2.0";
++  version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mahyarmirrashed";
+     repo = "jdd";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uyccIqQL3uZaq0t/tEZbSf67Hr6KxcGCljE33GTs/fI=";
++    hash = "sha256-7iHoLv3DeqjXvcB7Nih+TMKwWYuausIP2Nhv00pfz0A=";
+   };
+ 
+-  vendorHash = "sha256-MBj2z+C9wMPhLMf5pA8RCycLK+cqsaGlYF8t7rGk+jU=";
+-
+-  subPackages = [ "cmd/daemon" ];
++  vendorHash = "sha256-qwrmiVvmsi1uxHVIKuoMBPUK/Y5aYdUR3fUa5tOpNRY=";
+ 
+   ldflags = [ "-X=main.version=${finalAttrs.version}" ];
+ 
+@@ -26,10 +24,6 @@ buildGoModule (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = "--version";
+ 
+-  postInstall = ''
+-    install -Dm755 $out/bin/daemon $out/bin/jdd
+-  '';
+-
+   meta = {
+     description = "Johnny Decimal daemon for automatically organizing files into the correct drawer using their filename";
+     homepage = "https://github.com/mahyarmirrashed/jdd";

@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers: add msgilligan
-Date: Thu, 03 Jul 2025 07:12:36 +0000
-Message-ID: <421885.c3031142495@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 07:12:41 +0000
+Message-ID: <421885.merged.1751526761@nixpkgs.nixlore.dev>
 In-Reply-To: <421885@nixpkgs.nixlore.dev>
 References: <421885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421885#issuecomment-3031142495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421885
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs!
+Merged into master as a76485de09be3a82ccd23e5193adaa92192b2fe3.

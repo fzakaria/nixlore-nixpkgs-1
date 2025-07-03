@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] firefox-devedition-unwrapped: 141.0b4 -> 141.0b5
-Date: Thu, 03 Jul 2025 09:26:56 +0000
-Message-ID: <422029.patch.f0954a63176f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] firefox-beta-unwrapped: 141.0b4 -> 141.0b5
+Date: Thu, 03 Jul 2025 09:26:57 +0000
+Message-ID: <422029.patch.7de41892091f@nixpkgs.nixlore.dev>
 In-Reply-To: <422029@nixpkgs.nixlore.dev>
 References: <422029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422029/commits/f0954a63176f2f8e3767506fed42e1da53335bce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422029/commits/7de41892091f45a417908ae6f6c0e021d0120bec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
+ .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 25d5b3548680..6b6b5ec013b6 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+index 5646485d61e0..aa891ae96ece 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
+@@ -10,11 +10,11 @@
  buildMozillaMach rec {
-   pname = "firefox-devedition";
+   pname = "firefox-beta";
    binaryName = pname;
 -  version = "141.0b4";
 +  version = "141.0b5";
-   applicationName = "Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
+   applicationName = "Firefox Beta";
    src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "c96fb731ff935176f9dfd8b31693dc49c2eac63e6d5b935fe3ebf1f9d39023bfeb9c9cfa07f4f759dfbd45cf911684b90a810879e412028d35c3ab6ec419b2ba";
-+    sha512 = "0bb3da49a048eec25a97de40a1446aab3e737c927d339f1da5025751758d40a518b5c934ff295d8294e98a4f67b7ca9a1e10b3813746048a02d244916220962c";
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "89a5e3fdc7fa3ec7ba91930baea05f231354c2b2f44d6b3cb82e15575a5a05812ef6eda29605ce652a72145733d2bd7cd84e22942e566e0434b0fed116922e0b";
++    sha512 = "1b77e890ea06e0ea468fc65a3f19e9b3e5c9881aa64bf4276911a1fe7d1c1c887e3a59be4a54bce8f29b705a09c2ada723d189cbead107a80cfa4dd48fa7fab9";
    };
  
-   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
+   meta = {

@@ -1,27 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/by-name/{a,b,c,d}*: migrate to format = "pyproject"
-Date: Thu, 03 Jul 2025 13:01:57 +0000
-Message-ID: <421927.rc2182730636@nixpkgs.nixlore.dev>
-In-Reply-To: <421927.rc2182652555@nixpkgs.nixlore.dev>
-References: <421927@nixpkgs.nixlore.dev> <421927.rc2182652555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfreeze: 0-unstable-2025-03-18 -> 0-unstable-2025-06-29
+Date: Thu, 03 Jul 2025 13:04:35 +0000
+Message-ID: <421982.merged.1751547875@nixpkgs.nixlore.dev>
+In-Reply-To: <421982@nixpkgs.nixlore.dev>
+References: <421982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421927#discussion_r2182730636
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421982
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bk/bkyml/package.nix b/pkgs/by-name/bk/bkyml/package.nix
-> @@ -21,24 +19,28 @@ buildPythonApplication rec {
-> [...]
-> +  build-system = with python3.pkgs; [
-> +    setuptools
-> +  ];
-> +
-> +  dependencies = with python3.pkgs; [
-> +    ruamel-yaml
-> +    setuptools
-> +  ];
-
-https://github.com/NixOS/nixpkgs/pull/421927#discussion_r2182728419
+Merged into master as b7e39ee933a3bf9920341ffbaef594bb44cfe134.

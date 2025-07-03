@@ -1,41 +1,29 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-code: 1.0.38 -> 1.0.41
-Date: Thu, 03 Jul 2025 17:32:33 +0000
-Message-ID: <422048.c3033035562@nixpkgs.nixlore.dev>
-In-Reply-To: <422048@nixpkgs.nixlore.dev>
-References: <422048@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 17:33:39 +0000
+Message-ID: <422048.rc2183353088@nixpkgs.nixlore.dev>
+In-Reply-To: <422048.patch.5bc9bd32b789@nixpkgs.nixlore.dev>
+References: <422048@nixpkgs.nixlore.dev> <422048.patch.5bc9bd32b789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422048#issuecomment-3033035562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422048#discussion_r2183353088
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -7,13 +7,13 @@
+> [...]
+>  
+>    src = fetchzip {
+>      url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
+> -    hash = "sha256-flG9VlnQfMfGFBbs6RdQKSbceD/Tke19Euo8znR5OG0=";
+> +    hash = "sha256-x8Bxh0iKqf8AsMQ+7zutSh53DbCRzM9s6s6BQkdbyXc=";
+>    };
+>  
+>    npmDepsHash = "sha256-IOk/dPi43WqFb1mWC/48JMK5a8PeSHE2uKz+4qA3AYA=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422048`
-Commit: `17a362a2f578adcaaa6fecd4d4e4fc8d06dd5546`
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- claude-code
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- claude-code
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- claude-code
+```suggestion
+  npmDepsHash = "sha256-LiCN8swT4ba+F1aMjHQqCsZUqcAW0qc4AiYL90Burk8=";
+```

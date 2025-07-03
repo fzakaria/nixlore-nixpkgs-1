@@ -1,80 +1,34 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-ext-applet-sysinfo: init at 0-unstable-2025-07-05
-Date: Thu, 03 Jul 2025 10:53:15 +0000
-Message-ID: <422047.patch.d3b1861acd8a@nixpkgs.nixlore.dev>
-In-Reply-To: <422047@nixpkgs.nixlore.dev>
-References: <422047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] noseyparker: add shell completions and manpages
+Date: Thu, 03 Jul 2025 10:54:27 +0000
+Message-ID: <422012.c3031817276@nixpkgs.nixlore.dev>
+In-Reply-To: <422012@nixpkgs.nixlore.dev>
+References: <422012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422047/commits/d3b1861acd8a69b946a96208e5218e43f5389ddf
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422012#issuecomment-3031817276
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../co/cosmic-ext-applet-sysinfo/package.nix  | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix b/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix
-new file mode 100644
-index 000000000000..c8aa0972d783
---- /dev/null
-+++ b/pkgs/by-name/co/cosmic-ext-applet-sysinfo/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  libcosmicAppHook,
-+  just,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage {
-+  pname = "cosmic-ext-applet-sysinfo";
-+  version = "0-unstable-2025-07-05";
-+
-+  src = fetchFromGitHub {
-+    owner = "cosmic-utils";
-+    repo = "cosmic-ext-applet-sysinfo";
-+    rev = "8559ba6604bfa7bdaaa53f8ea9a01ce6e6174194";
-+    hash = "sha256-KF6j7OWz75BQtaa3z93Lq/msZpMt9ZYeKP4ThJKimDo=";
-+  };
-+
-+  cargoHash = "sha256-oUw7oBOT1I/eBQuKuTQ4UWuksYWSyS6kd4fRGHC4ELY=";
-+
-+  nativeBuildInputs = [
-+    libcosmicAppHook
-+    just
-+  ];
-+
-+  dontUseJustBuild = true;
-+  dontUseJustCheck = true;
-+
-+  justFlags = [
-+    "--set"
-+    "prefix"
-+    (placeholder "out")
-+    "--set"
-+    "cargo-target-dir"
-+    "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
-+  ];
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version"
-+      "branch=HEAD"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Simple system info applet for COSMIC";
-+    homepage = "https://github.com/cosmic-utils/cosmic-ext-applet-sysinfo";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "cosmic-ext-applet-sysinfo";
-+    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422012`
+Commit: `d661131db4ab4a43bedd8c41b9e24d4a2287cb6c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- noseyparker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- noseyparker

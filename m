@@ -1,13 +1,13 @@
-From: "Vanadium5000" <Vanadium5000@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 15:57:08 +0000
-Message-ID: <422096.rc2183153734@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 15:57:59 +0000
+Message-ID: <422096.rc2183155355@nixpkgs.nixlore.dev>
 In-Reply-To: <422096.rc2183150220@nixpkgs.nixlore.dev>
 References: <422096@nixpkgs.nixlore.dev> <422096.rc2183150220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183153734
-X-GitHub-Login: Vanadium5000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183155355
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Tests fail with error "ERROR Failed to create cache directory", although program works as intended
 > +  doCheck = false;
 
-I assume re-enabling checks? Doesn't change a thing
+Ah right, but it seems that the failure is caused by trying to write to $HOME.

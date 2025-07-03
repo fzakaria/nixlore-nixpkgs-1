@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runme: 3.14.1 -> 3.14.2
-Date: Thu, 03 Jul 2025 14:05:21 +0000
-Message-ID: <422101.patch.919e03a5e681@nixpkgs.nixlore.dev>
-In-Reply-To: <422101@nixpkgs.nixlore.dev>
-References: <422101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/backrest: init
+Date: Thu, 03 Jul 2025 14:06:40 +0000
+Message-ID: <422093.rc2182891180@nixpkgs.nixlore.dev>
+In-Reply-To: <422093.patch.b6c31d7045fd@nixpkgs.nixlore.dev>
+References: <422093@nixpkgs.nixlore.dev> <422093.patch.b6c31d7045fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422101/commits/919e03a5e6816fe37637d2bcf5659707d755c7c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422093#discussion_r2182891180
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/backup/backrest.nix b/nixos/modules/services/backup/backrest.nix
+> @@ -0,0 +1,183 @@
+> [...]
+> +      systemd.services.backrest = {
+> +        description = "Backrest is a web-accessible backup solution built on top of restic.";
+> +        wantedBy = [ "multi-user.target" ];
+> +        after = [ "network-online.target" ];
+> +        wants = [ "network-online.target" ];
+> +        environment = {
+> +          LC_ALL = "C";
+> +          LANG = "C";
 
-diff --git a/pkgs/by-name/ru/runme/package.nix b/pkgs/by-name/ru/runme/package.nix
-index 5857120d0bb4..9caec27e0ca8 100644
---- a/pkgs/by-name/ru/runme/package.nix
-+++ b/pkgs/by-name/ru/runme/package.nix
-@@ -13,16 +13,16 @@
- 
- buildGoModule rec {
-   pname = "runme";
--  version = "3.14.1";
-+  version = "3.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "runmedev";
-     repo = "runme";
-     rev = "v${version}";
--    hash = "sha256-il6Wf/3xiWgrv1+4QebhryKtGk8nnBJ6r9eB2r7XNJ4=";
-+    hash = "sha256-s+GhfbxPLiIE0PT08srj+McUAhhhlG0JOOoWJyiMAeo=";
-   };
- 
--  vendorHash = "sha256-DyAFmHUo08bwA83dae8KFgiIzoEhnOtVqCoyp89NFwE=";
-+  vendorHash = "sha256-ixAd+ItQ1kLZZxQQNKcRH2dxQvnX/gpja930SSREzzA=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+1. Why do you set it to a specific locale? 
+2. Why C and not C.UTF-8?

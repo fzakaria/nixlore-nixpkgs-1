@@ -1,20 +1,254 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_[Backport_release-25.05]_gaphor:_3.0.0_=E2=86=92_3.?= =?utf-8?q?1.0;_overhaul_derivation_builder?=
-Date: Thu, 03 Jul 2025 09:16:00 +0000
-Message-ID: <422020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gaphor: move to pkgs/by-name
+Date: Thu, 03 Jul 2025 09:16:01 +0000
+Message-ID: <422020.patch.2bcbe10dd029@nixpkgs.nixlore.dev>
+In-Reply-To: <422020@nixpkgs.nixlore.dev>
+References: <422020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422020/commits/2bcbe10dd029f40af735632b70d224c1f1fb977a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #418335.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 90b3f4931d1b279185ede78b1fca81a707267b86)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/422020
-base-commit: dceee767199096d695acefbfd31adc04381e1cb2
+ pkgs/by-name/ga/gaphor/package.nix |  94 ++++++++++++++++++++++++
+ pkgs/tools/misc/gaphor/default.nix | 112 -----------------------------
+ pkgs/top-level/all-packages.nix    |   2 -
+ 3 files changed, 94 insertions(+), 114 deletions(-)
+ create mode 100644 pkgs/by-name/ga/gaphor/package.nix
+ delete mode 100644 pkgs/tools/misc/gaphor/default.nix
+
+diff --git a/pkgs/by-name/ga/gaphor/package.nix b/pkgs/by-name/ga/gaphor/package.nix
+new file mode 100644
+index 000000000000..cc09eb63fa2f
+--- /dev/null
++++ b/pkgs/by-name/ga/gaphor/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  fetchPypi,
++  copyDesktopItems,
++  gobject-introspection,
++  wrapGAppsHook4,
++  gtksourceview5,
++  libadwaita,
++  pango,
++  gtk4,
++  librsvg,
++  makeDesktopItem,
++  python3Packages,
++  nix-update-script,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "gaphor";
++  version = "3.0.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-I5n0XeZLQw4qje6gwh2aMu5Zo5tuXgESHhkR0xegaYM=";
++  };
++
++  pythonRelaxDeps = [
++    "defusedxml"
++    "gaphas"
++    "pydot"
++  ];
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    gobject-introspection
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtksourceview5
++    pango
++    libadwaita
++  ];
++
++  build-system = [ python3Packages.poetry-core ];
++
++  dependencies = with python3Packages; [
++    babel
++    better-exceptions
++    defusedxml
++    dulwich
++    gaphas
++    generic
++    jedi
++    pillow
++    pycairo
++    pydot
++    pygobject3
++    tinycss2
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = "gaphor";
++      icon = "gaphor";
++      comment = meta.description;
++      desktopName = "Gaphor";
++    })
++  ];
++
++  # Disable automatic wrapGAppsHook4 to prevent double wrapping
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}" \
++      --prefix XDG_DATA_DIRS : "${gtk4}/share/gsettings-schemas/${gtk4.name}/" \
++      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
++    )
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Simple modeling tool written in Python";
++    homepage = "https://github.com/gaphor/gaphor";
++    changelog = "https://github.com/gaphor/gaphor/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.gnome-circle ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
+deleted file mode 100644
+index 725fa2a1305b..000000000000
+--- a/pkgs/tools/misc/gaphor/default.nix
++++ /dev/null
+@@ -1,112 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchPypi,
+-  copyDesktopItems,
+-  gobject-introspection,
+-  poetry-core,
+-  wrapGAppsHook4,
+-  gtksourceview5,
+-  libadwaita,
+-  pango,
+-  gaphas,
+-  generic,
+-  jedi,
+-  pycairo,
+-  pillow,
+-  dulwich,
+-  pydot,
+-  defusedxml,
+-  better-exceptions,
+-  babel,
+-  pygobject3,
+-  tinycss2,
+-  gtk4,
+-  librsvg,
+-  makeDesktopItem,
+-  python,
+-  nix-update-script,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "gaphor";
+-  version = "3.0.0";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-I5n0XeZLQw4qje6gwh2aMu5Zo5tuXgESHhkR0xegaYM=";
+-  };
+-
+-  pythonRelaxDeps = [
+-    "defusedxml"
+-    "gaphas"
+-  ];
+-
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    gobject-introspection
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    gtksourceview5
+-    pango
+-    libadwaita
+-  ];
+-
+-  build-system = [ poetry-core ];
+-
+-  dependencies = [
+-    babel
+-    better-exceptions
+-    defusedxml
+-    dulwich
+-    gaphas
+-    generic
+-    jedi
+-    pillow
+-    pycairo
+-    pydot
+-    pygobject3
+-    tinycss2
+-  ];
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = pname;
+-      exec = "gaphor";
+-      icon = "gaphor";
+-      comment = meta.description;
+-      desktopName = "Gaphor";
+-    })
+-  ];
+-
+-  # Disable automatic wrapGAppsHook4 to prevent double wrapping
+-  dontWrapGApps = true;
+-
+-  postInstall = ''
+-    install -Dm644 $out/${python.sitePackages}/gaphor/ui/icons/hicolor/scalable/apps/org.gaphor.Gaphor.svg $out/share/pixmaps/gaphor.svg
+-  '';
+-
+-  preFixup = ''
+-    makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}" \
+-      --prefix XDG_DATA_DIRS : "${gtk4}/share/gsettings-schemas/${gtk4.name}/" \
+-      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+-    )
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = {
+-    description = "Simple modeling tool written in Python";
+-    homepage = "https://github.com/gaphor/gaphor";
+-    changelog = "https://github.com/gaphor/gaphor/releases/tag/${version}";
+-    license = lib.licenses.asl20;
+-    teams = [ lib.teams.gnome-circle ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 601fbc2a40d9..6a6218da6741 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3045,8 +3045,6 @@ with pkgs;
+ 
+   gandi-cli = python3Packages.callPackage ../tools/networking/gandi-cli { };
+ 
+-  gaphor = python3Packages.callPackage ../tools/misc/gaphor { };
+-
+   inherit (callPackages ../tools/filesystems/garage { })
+     garage
+     garage_0_8

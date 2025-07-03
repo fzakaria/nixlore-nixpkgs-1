@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libssh: 0.11.1 -> 0.11.2
-Date: Thu, 03 Jul 2025 08:50:48 +0000
-Message-ID: <422016.patch.74a55cdaf923@nixpkgs.nixlore.dev>
-In-Reply-To: <422016@nixpkgs.nixlore.dev>
-References: <422016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.41 -> 2.41.1
+Date: Thu, 03 Jul 2025 08:51:09 +0000
+Message-ID: <422015.rc2182233117@nixpkgs.nixlore.dev>
+In-Reply-To: <422015.patch.e6b8ad33ff67@nixpkgs.nixlore.dev>
+References: <422015@nixpkgs.nixlore.dev> <422015.patch.e6b8ad33ff67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422016/commits/74a55cdaf923ad42b1f94942dd330ceae44ca9a2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422015#discussion_r2182233117
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f2183dd8d3d34942f55265079405a73d3ad14ac)
----
- pkgs/by-name/li/libssh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
+> @@ -36,23 +36,16 @@ let
+> [...]
+> -      ./fix-darwin-build.patch
+> -      # https://github.com/util-linux/util-linux/pull/3479 (fixes https://github.com/util-linux/util-linux/issues/3474)
+> -      ./fix-mount-regression.patch
+> -      # https://github.com/util-linux/util-linux/pull/3530
+> -      ./libmount-subdir-remove-unused-code.patch
+> -      ./libmount-subdir-restrict-for-real-mounts-only.patch
+>      ]
+>      ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
 
-diff --git a/pkgs/by-name/li/libssh/package.nix b/pkgs/by-name/li/libssh/package.nix
-index b0f5cbc51ce3..ed4aedfd2965 100644
---- a/pkgs/by-name/li/libssh/package.nix
-+++ b/pkgs/by-name/li/libssh/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libssh";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchurl {
-     url = "https://www.libssh.org/files/${lib.versions.majorMinor version}/libssh-${version}.tar.xz";
--    hash = "sha256-FLfcxy6R4IFRxYuYGntXCrJmP2MOfSg3ZF1anGEsG3k=";
-+    hash = "sha256-aVKfwY9bYB8Lrw5aRQGivCbfXi8Rb1+PB/Gfr6ptBOc=";
-   };
- 
-   outputs = [
+Hasn't made it in yet

@@ -1,97 +1,33 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: rename build-systems to build-system and use versionCheckHook
-Date: Thu, 03 Jul 2025 00:11:12 +0000
-Message-ID: <421938.patch.203fca9a072f@nixpkgs.nixlore.dev>
-In-Reply-To: <421938@nixpkgs.nixlore.dev>
-References: <421938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zulu: add version check in passthru.tests
+Date: Thu, 03 Jul 2025 00:11:52 +0000
+Message-ID: <421637.rc2181200355@nixpkgs.nixlore.dev>
+In-Reply-To: <421637.rc2180551519@nixpkgs.nixlore.dev>
+References: <421637@nixpkgs.nixlore.dev> <421637.rc2180551519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421938/commits/203fca9a072ff0c918d0adddeb04a12f766d53c6
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421637#discussion_r2181200355
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/esphome/package.nix | 33 ++++++++++++++++-------------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
+> @@ -141,6 +141,18 @@ let
+> [...]
+> +      # Our Zulu 23 package is a special case (and should be deleted as it is End-of-Life)
+> +      expected_version=$(if [[ "${dist.jdkVersion}" == 23* ]]; then echo 23; else echo "${dist.jdkVersion}"; fi)
+> +      echo "Output is: $output"
+> +      echo "$output" | grep -q "$expected_version"
+> +      echo "$output" | grep -q "OpenJDK"
+> +      echo "$output" | grep -q "Zulu"
+> +    '';
+> +
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index a1637948f347..04858f46b74d 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   callPackage,
-   python3Packages,
-   fetchFromGitHub,
-@@ -8,7 +9,7 @@
-   esptool,
-   git,
-   inetutils,
--  stdenv,
-+  versionCheckHook,
-   nixosTests,
- }:
- 
-@@ -43,9 +44,8 @@ python.pkgs.buildPythonApplication rec {
-     hash = "sha256-45DhWxBvItl70mx/H42o9PqlIipvzIA/A9H6pKDO2fo=";
-   };
- 
--  build-systems = with python.pkgs; [
-+  build-system = with python.pkgs; [
-     setuptools
--    argcomplete
-   ];
- 
-   nativeBuildInputs = [
-@@ -123,14 +123,17 @@ python.pkgs.buildPythonApplication rec {
-   # Needed for tests
-   __darwinAllowLocalNetworking = true;
- 
--  nativeCheckInputs = with python3Packages; [
--    hypothesis
--    mock
--    pytest-asyncio
--    pytest-cov-stub
--    pytest-mock
--    pytestCheckHook
--  ];
-+  nativeCheckInputs =
-+    with python3Packages;
-+    [
-+      hypothesis
-+      mock
-+      pytest-asyncio
-+      pytest-cov-stub
-+      pytest-mock
-+      pytestCheckHook
-+    ]
-+    ++ [ versionCheckHook ];
- 
-   disabledTests = [
-     # race condition, also visible in upstream tests
-@@ -157,10 +160,6 @@ python.pkgs.buildPythonApplication rec {
-     export PATH=$PATH:$out/bin
-   '';
- 
--  postCheck = ''
--    $out/bin/esphome --help > /dev/null
--  '';
--
-   postInstall =
-     let
-       argcomplete = lib.getExe' python3Packages.argcomplete "register-python-argcomplete";
-@@ -172,6 +171,10 @@ python.pkgs.buildPythonApplication rec {
-         --fish <(${argcomplete} --shell fish esphome)
-     '';
- 
-+  doInstallCheck = true;
-+
-+  versionCheckProgramArg = "--version";
-+
-   passthru = {
-     dashboard = python.pkgs.esphome-dashboard;
-     updateScript = callPackage ./update.nix { };
+@dtomvan I merged your commit, but it was failing checks, so I added another commit that seems to be working. Apparently the issue with `zulu23` wasn't limited to `zulu23` but can happen on any "nn.0.0" version because the ".0.0" part is not displayed in the version output.
+
+It took me a couple of tries to get this right, but I think the current force-push should pass the tests.
+
+See the comments in 93cc932ee66da799dabd036a5e957443ed6a8172 for details.
+
+I can squash the PR if everything looks good.

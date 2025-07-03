@@ -1,56 +1,71 @@
-From: "tanordheim" <tanordheim@users.noreply.github.com>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
-Date: Thu, 03 Jul 2025 07:56:17 +0000
-Message-ID: <419026.c3031266695@nixpkgs.nixlore.dev>
-In-Reply-To: <419026@nixpkgs.nixlore.dev>
-References: <419026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oklch-color-picker: init at 2.2.1
+Date: Thu, 03 Jul 2025 10:19:51 +0000
+Message-ID: <419020.rc2182418689@nixpkgs.nixlore.dev>
+In-Reply-To: <419020.rc2182050620@nixpkgs.nixlore.dev>
+References: <419020@nixpkgs.nixlore.dev> <419020.rc2182050620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3031266695
-X-GitHub-Login: tanordheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419020#discussion_r2182418689
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This Rider version doesn't work for me on aarch64, not sure its a packaging issue or a Rider release issue - but I can't really see any YouTrack issues implying its a release issue. Startup fails with:
+> diff --git a/pkgs/by-name/ok/oklch-color-picker/package.nix b/pkgs/by-name/ok/oklch-color-picker/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    repo = "oklch-color-picker";
+> +    tag = "${finalAttrs.version}";
+> +    hash = "sha256-tPYxcZghGR1YZl1bwoDDIBmbTVGuksCpfgLYwG+k4Ws=";
+> +  };
+> +
+> +  cargoHash = "sha256-tdIkvBYKfcbCYXhDbIwXNNbNb4X32uBwDh3mAyqt/IM=";
+> +
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+
+If I don't use this part, I get this when running the program:
 
 ```
-System directory: file:////home/trond/.cache/JetBrains/Rider2025.1
-Config directory: file:////home/trond/.config/JetBrains/Rider2025.1
-Log directory: file:////home/trond/.cache/JetBrains/Rider2025.1/log
-Debug | ByteBufferAsyncProcessor  | 53:DefaultDispatcher-worker-14 | PAUSE ('Socket not connected') :: {id = FrontendToBackend/Sender, state = 'Initialized'}
-Debug | Server                    | 65:FrontendToBackend | FrontendToBackend: listening /127.0.0.1:33947
-2025-07-03 09:52:29,723 [   1063] SEVERE - #c.j.r.p.ReSharperProcess - Rider host (PID = 16645) has unexpectedly exited with exit code 134.
-com.intellij.openapi.diagnostic.RuntimeExceptionWithAttachments: java.lang.Throwable
-        at com.intellij.idea.IdeaLogger.error(IdeaLogger.java:114)
-        at com.intellij.openapi.diagnostic.Logger.error(Logger.java:387)
-        at com.jetbrains.rider.protocol.ReSharperProcessBase$start$processListener$1.processTerminated(ReSharperProcessBase.kt:570)
-        at com.intellij.execution.process.ProcessHandler$2.processTerminated(ProcessHandler.java:262)
-        at com.intellij.execution.process.ProcessHandler.lambda$notifyTerminated$2(ProcessHandler.java:207)
-        at com.intellij.execution.process.ProcessHandler$TasksRunner.execute(ProcessHandler.java:325)
-        at com.intellij.execution.process.ProcessHandler.notifyTerminated(ProcessHandler.java:190)
-        at com.intellij.execution.process.ProcessHandler.notifyProcessTerminated(ProcessHandler.java:186)
-        at com.intellij.execution.process.BaseProcessHandler.onOSProcessTerminated(BaseProcessHandler.java:74)
-        at com.intellij.execution.process.BaseOSProcessHandler$1.lambda$startNotified$0(BaseOSProcessHandler.java:82)
-        at com.intellij.execution.process.ProcessWaitFor.lambda$new$0(ProcessWaitFor.java:45)
-        at com.intellij.util.ConcurrencyUtil.runUnderThreadName(ConcurrencyUtil.java:249)
-        at com.intellij.execution.process.ProcessWaitFor.lambda$new$1(ProcessWaitFor.java:23)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
-        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
-        at com.intellij.util.concurrency.ChildContext$runInChildContext$1.invoke(propagation.kt:102)
-        at com.intellij.util.concurrency.ChildContext$runInChildContext$1.invoke(propagation.kt:102)
-        at com.intellij.util.concurrency.ChildContext.runInChildContext(propagation.kt:108)
-        at com.intellij.util.concurrency.ChildContext.runInChildContext(propagation.kt:102)
-        at com.intellij.util.concurrency.ContextRunnable.run(ContextRunnable.java:27)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
-        at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1$1.run(Executors.java:735)
-        at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1$1.run(Executors.java:732)
-        at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
-        at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1.run(Executors.java:732)
-        at java.base/java.lang.Thread.run(Thread.java:1583)
-Caused by: java.lang.Throwable
-        ... 27 more
+./oklch-color-picker
+
+thread 'main' panicked at src/main.rs:69:6:
+called `Result::unwrap()` on an `Err` value: WinitEventLoop(Os(OsError { line: 89, file: "/build/oklch-color-picker-2.2.1-vendor/winit-0.30.11/src/platform_impl/linux/wayland/event_loop/mod.rs", error: WaylandError(Connection(NoWaylandLib)) }))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-The IDE opens after that, but its stuck trying to start the resharper process and is otherwise unresponsive.
+I can see other people having the same issue with the program's dependency `egui`:
+
+- https://github.com/emilk/egui/issues/2486
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/gp/gpustat/package.nix
+- https://github.com/emilk/egui/discussions/1587
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/hy/hyperspeedcube/package.nix
+
+not sure which way is better but I can see everyone is targetting Linux.
+
+This way also works:
+
+```nix
+  nativeBuildInputs = [ makeWrapper ];
+
+  runtimeDependencies = [
+    wayland
+    libxkbcommon
+    libGL
+  ];
+
+  # Wrap the program in a script that sets the LD_LIBRARY_PATH environment variable
+  # so that it can find the shared libraries it depends on. This is currently a
+  # requirement for running Rust programs that depend on `egui` within a Nix environment.
+  # https://github.com/emilk/egui/issues/2486
+  postFixup = ''
+    wrapProgram $out/bin/oklch-color-picker \
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.runtimeDependencies}:/run/opengl-driver/lib"
+  '';
+```
+Could you recommend a way between patchElf and LD_LIBRARY_PATH?
+I suppose I'll add the broken on Darwin then:
+
+```nix
+broken = stdenv.hostPlatform.isDarwin;
+```

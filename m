@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyairnow: 1.2.2 -> 1.3.1
-Date: Thu, 03 Jul 2025 15:43:41 +0000
-Message-ID: <420220.closed.1751557421@nixpkgs.nixlore.dev>
-In-Reply-To: <420220@nixpkgs.nixlore.dev>
-References: <420220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutgen: 0.12.1 -> 1.0.0
+Date: Thu, 03 Jul 2025 19:08:03 +0000
+Message-ID: <420112.c3033340262@nixpkgs.nixlore.dev>
+In-Reply-To: <420112@nixpkgs.nixlore.dev>
+References: <420112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420220
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420112#issuecomment-3033340262
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I see "Tested, as applicable: " is checked, but the package doesn't have any passthru tests. So this doesn't apply or what did you do here?

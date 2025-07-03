@@ -1,26 +1,48 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Considering Removal of Deepin Desktop Environment (DDE)
-Date: Thu, 03 Jul 2025 13:23:39 +0000
-Message-ID: <422090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero: 7.0.15 -> 7.0.20
+Date: Thu, 03 Jul 2025 13:28:33 +0000
+Message-ID: <422091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422090
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422091
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started porting the Deepin Desktop Environment in 2021, putting significant effort into making it work initially. I actively maintained it for quite a long time, but it's been nearly a year since the [last major update](https://github.com/NixOS/nixpkgs/pull/337842). Since then, I've only updated a few applications and made passive fixes for compilation issues.
+- https://github.com/zotero/zotero/releases/tag/7.0.20
+- https://www.zotero.org/support/changelog
 
-Especially after the Qt 6.9 update, I quickly submitted patches to fix compilation issues. However, the system tray stopped working properly, severely affecting usability, forcing me to switch to KDE desktop. Although upstream recently fixed [this issue](https://github.com/NixOS/nixpkgs/pull/421158), I no longer use NixOS DDE myself.
-
-As I'm still the only maintainer, and since switching to KDE, I cannot guarantee the quality of the DDE port. I don't recommend anyone continue using it.
-
-The current NixOS port is for Deepin 23 desktop version, which is essentially unmaintained. Deepin 25 has now been released, but I don't have the time, energy, or interest to port the new DDE.
-
-If anyone is willing to take over maintenance of DDE, you're very welcome. I can provide some help and guidance.
-
-If there's still only me maintaining when NixOS 25.11 is released, I will completely remove all DDE-related packages.
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/422090
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422091
+base-commit: dea17a35959849484396d03865383f83e638c6a3

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smoked-salmon: init at 0.9.6
-Date: Thu, 03 Jul 2025 11:29:58 +0000
-Message-ID: <416926.c3031925003@nixpkgs.nixlore.dev>
-In-Reply-To: <416926@nixpkgs.nixlore.dev>
-References: <416926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 7.2.7 -> 7.2.9
+Date: Thu, 03 Jul 2025 12:23:51 +0000
+Message-ID: <416798.r2982964046@nixpkgs.nixlore.dev>
+In-Reply-To: <416798@nixpkgs.nixlore.dev>
+References: <416798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416926#issuecomment-3031925003
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416798#pullrequestreview-2982964046
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5641
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

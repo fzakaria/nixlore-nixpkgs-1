@@ -1,21 +1,33 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Enable Virtualbox guest modules
-Date: Thu, 03 Jul 2025 16:24:54 +0000
-Message-ID: <421925.c3032862604@nixpkgs.nixlore.dev>
-In-Reply-To: <421925@nixpkgs.nixlore.dev>
-References: <421925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hddfancontrol: loosen pwmPaths and disks types to str, nixos/hddtemp: allow command substitution for drives
+Date: Thu, 03 Jul 2025 16:37:36 +0000
+Message-ID: <421862.c3032896981@nixpkgs.nixlore.dev>
+In-Reply-To: <421862@nixpkgs.nixlore.dev>
+References: <421862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421925#issuecomment-3032862604
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421862#issuecomment-3032896981
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please take a look at the comments right above the lines you changed.
-> 
-> This also needs release notes, potential module system updates, and a path forward for people still using the non-mainline Kernel modules (or explicitly drop, if all features did land).
+I have modified the start script for `hddtemp` to handle command substitutions of drives. I have just tested it on my homelab system and it is working with a mix or regular paths and command substituted ones, see;
 
-Sure. For now this is just a base to work on and to discuss. A proper commit message and PR description are missing as well.
+```nix
+hardware.sensor.hddtemp.drives = lib.mkForce [
+  "/dev/sda"
+  "/dev/disk/by-id/ata-WDC_WDS100T1R0A-68A4W0_25143R801025"
+  "`find /dev/disk/by-id -name \"scsi*\" -and -not -name \"*-part*\" -printf \"%p \"`"
+  ];
 
-What could be a solution for the non-mainline modules if dropping is not an option? Renaming them? That would allow enabling the mainline kernel modules in any case and disabling them when needed.
+```
+![image](https://github.com/user-attachments/assets/dd3b7e42-a667-4537-9663-9072d920b79c)
+
+Also working with multiple command substitutions for drives as may happen when used in conjunction with hddfancontrol;
+![image](https://github.com/user-attachments/assets/63380744-bfbf-4f9d-b144-074a2c0a232d)
+![image](https://github.com/user-attachments/assets/cfea00a2-a8f1-4786-bb45-8206d2442773)
+
+
+
+ping to @peterhoeg as the maintainer for the hddtemp module

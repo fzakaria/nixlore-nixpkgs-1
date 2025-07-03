@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: remove matteopacini as maintainer
-Date: Thu, 03 Jul 2025 12:39:25 +0000
-Message-ID: <421907.merged.1751546365@nixpkgs.nixlore.dev>
-In-Reply-To: <421907@nixpkgs.nixlore.dev>
-References: <421907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.breeze-icons: fix cross compilation
+Date: Thu, 03 Jul 2025 12:40:59 +0000
+Message-ID: <421756.c3032123300@nixpkgs.nixlore.dev>
+In-Reply-To: <421756@nixpkgs.nixlore.dev>
+References: <421756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421907
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421756#issuecomment-3032123300
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36eb39bb8ed63f8dcdb9cc2ed68a6ca250347b92.
+@K900 also builts `$out/lib/libKF6BreezeIcons.so`

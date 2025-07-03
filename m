@@ -1,55 +1,78 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] postgresqlPackages.wal2json: fix update script and version
-Date: Thu, 03 Jul 2025 16:02:42 +0000
-Message-ID: <422133.patch.67a79abc4552@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] psqlodbc: refactor
+Date: Thu, 03 Jul 2025 16:02:43 +0000
+Message-ID: <422133.patch.8b183cf9aa1c@nixpkgs.nixlore.dev>
 In-Reply-To: <422133@nixpkgs.nixlore.dev>
 References: <422133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422133/commits/67a79abc4552e5f608c2615db21fbff71a34cd57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422133/commits/8b183cf9aa1c877c35d5cda4fc6c7ce4abb66d6b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/wal2json.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/ps/psqlodbc/package.nix | 30 +++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/wal2json.nix b/pkgs/servers/sql/postgresql/ext/wal2json.nix
-index 1427ebc54ec1..44a54bf17a9e 100644
---- a/pkgs/servers/sql/postgresql/ext/wal2json.nix
-+++ b/pkgs/servers/sql/postgresql/ext/wal2json.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
+index 526b5e9874fe..c51a8eea0790 100644
+--- a/pkgs/by-name/ps/psqlodbc/package.nix
++++ b/pkgs/by-name/ps/psqlodbc/package.nix
+@@ -1,13 +1,15 @@
  {
-   fetchFromGitHub,
-   lib,
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  nix-update-script,
+   autoreconfHook,
++  fetchFromGitHub,
++  lib,
+   libpq,
 +  nix-update-script,
-   nixosTests,
-   postgresql,
-   postgresqlBuildExtension,
-@@ -8,19 +9,20 @@
+   openssl,
++  stdenv,
++
+   withLibiodbc ? false,
+   libiodbc,
++
+   withUnixODBC ? true,
+   unixODBC,
+ }:
+@@ -38,6 +40,13 @@ stdenv.mkDerivation rec {
  
- postgresqlBuildExtension (finalAttrs: {
-   pname = "wal2json";
--  version = "${builtins.replaceStrings [ "_" ] [ "." ] (
--    lib.strings.removePrefix "wal2json_" finalAttrs.src.rev
--  )}";
-+  version = "2.6";
+   strictDeps = true;
  
-   src = fetchFromGitHub {
-     owner = "eulerto";
-     repo = "wal2json";
--    tag = "wal2json_2_6";
-+    tag = "wal2json_${lib.replaceString "." "_" finalAttrs.version}";
-     hash = "sha256-+QoACPCKiFfuT2lJfSUmgfzC5MXf75KpSoc2PzPxKyM=";
++  configureFlags = [
++    "CPPFLAGS=-DSQLCOLATTRIBUTE_SQLLEN" # needed for cross
++    "--with-libpq=${lib.getDev libpq}"
++  ]
++  ++ lib.optional withLibiodbc "--with-iodbc=${libiodbc}"
++  ++ lib.optional withUnixODBC "--with-unixodbc=${unixODBC}";
++
+   passthru = {
+     updateScript = nix-update-script { };
+   }
+@@ -46,18 +55,11 @@ stdenv.mkDerivation rec {
+     driver = "lib/psqlodbcw.so";
    };
  
-   makeFlags = [ "USE_PGXS=1" ];
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=^wal2json_(\\d+)_(\\d+)$" ];
-+  };
-   passthru.tests = nixosTests.postgresql.wal2json.passthru.override postgresql;
- 
-   meta = {
+-  configureFlags = [
+-    "CPPFLAGS=-DSQLCOLATTRIBUTE_SQLLEN" # needed for cross
+-    "--with-libpq=${lib.getDev libpq}"
+-  ]
+-  ++ lib.optional withLibiodbc "--with-iodbc=${libiodbc}"
+-  ++ lib.optional withUnixODBC "--with-unixodbc=${unixODBC}";
+-
+-  meta = with lib; {
++  meta = {
+     homepage = "https://odbc.postgresql.org/";
+     description = "ODBC driver for PostgreSQL";
+-    license = licenses.lgpl2;
+-    platforms = platforms.unix;
++    license = lib.licenses.lgpl2;
++    platforms = lib.platforms.unix;
+     teams = libpq.meta.teams;
+   };
+ }

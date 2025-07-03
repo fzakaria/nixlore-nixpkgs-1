@@ -1,31 +1,19 @@
-From: "Vaios K" <jjacke@proton.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clightning: format with treefmt
-Date: Thu, 03 Jul 2025 17:12:14 +0000
-Message-ID: <422151.patch.ef8ecbaf1362@nixpkgs.nixlore.dev>
-In-Reply-To: <422151@nixpkgs.nixlore.dev>
-References: <422151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add Vanadium5000
+Date: Thu, 03 Jul 2025 17:12:24 +0000
+Message-ID: <422139.r2983970459@nixpkgs.nixlore.dev>
+In-Reply-To: <422139@nixpkgs.nixlore.dev>
+References: <422139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422151/commits/ef8ecbaf13626d2faec2119da98975bd312d60fe
-X-GitHub-Login: jjacke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422139#pullrequestreview-2983970459
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clightning/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/cl/clightning/package.nix b/pkgs/by-name/cl/clightning/package.nix
-index 918c9ef02235..1e339bc5481c 100644
---- a/pkgs/by-name/cl/clightning/package.nix
-+++ b/pkgs/by-name/cl/clightning/package.nix
-@@ -19,7 +19,7 @@
-   sqlite,
-   zlib,
-   jq,
--  libpq
-+  libpq,
- }:
- let
-   py3 = python3.withPackages (p: [
+Please add yourself to the maintainers-list.nix file *in the same PR where you introduced the package that you're maintaining*, so in https://github.com/NixOS/nixpkgs/pull/422096.
+
+It should be in a separate commit, but the same PR. The commit should be *before* the commit introducing the package.

@@ -1,64 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Vanadium5000" <Vanadium5000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pycares: 4.8.0 -> 4.9.0
-Date: Thu, 03 Jul 2025 15:27:52 +0000
-Message-ID: <422121.patch.e081971bbafd@nixpkgs.nixlore.dev>
-In-Reply-To: <422121@nixpkgs.nixlore.dev>
-References: <422121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
+Date: Thu, 03 Jul 2025 15:27:53 +0000
+Message-ID: <422096.rc2183094351@nixpkgs.nixlore.dev>
+In-Reply-To: <422096.rc2183032263@nixpkgs.nixlore.dev>
+References: <422096@nixpkgs.nixlore.dev> <422096.rc2183032263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422121/commits/e081971bbafdc5568f424ca2a6a973e9b40846eb
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183094351
+X-GitHub-Login: Vanadium5000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/saghul/pycares/releases/tag/v4.9.0
----
- pkgs/development/python-modules/pycares/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +buildGoModule rec {
 
-diff --git a/pkgs/development/python-modules/pycares/default.nix b/pkgs/development/python-modules/pycares/default.nix
-index a99339a444cd..c496e5c5e607 100644
---- a/pkgs/development/python-modules/pycares/default.nix
-+++ b/pkgs/development/python-modules/pycares/default.nix
-@@ -7,24 +7,27 @@
-   fetchPypi,
-   idna,
-   pythonOlder,
-+  setuptools,
-   tornado,
- }:
- 
- buildPythonPackage rec {
-   pname = "pycares";
--  version = "4.8.0";
--  format = "setuptools";
-+  version = "4.9.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-L8Lr+rlg9lSz488IpzJIaVDamTk6ZX+LRGGK0+0tOcE=";
-+    hash = "sha256-juSE3bI9vsTYjRTtW21ZLBlg0uk8OF1eUrb61WTYI5U=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   buildInputs = [ c-ares ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     cffi
-     idna
-   ];
-@@ -43,7 +46,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python interface for c-ares";
-     homepage = "https://github.com/saghul/pycares";
--    changelog = "https://github.com/saghul/pycares/releases/tag/pycares-${version}";
-+    changelog = "https://github.com/saghul/pycares/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+Wdym/how?

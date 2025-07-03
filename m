@@ -1,16 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yuchen He" <yuchenhe126@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diebahn: 2.8.1 -> 2.8.2
+Subject: [PATCH 1/1] diebahn: 2.8.1 -> 2.8.2
 Date: Thu, 03 Jul 2025 19:03:39 +0000
-Message-ID: <422143.c3033322180@nixpkgs.nixlore.dev>
-In-Reply-To: <422143@nixpkgs.nixlore.dev>
-References: <422143@nixpkgs.nixlore.dev>
+Message-ID: <422178.patch.268630d39ae1@nixpkgs.nixlore.dev>
+In-Reply-To: <422178@nixpkgs.nixlore.dev>
+References: <422178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422143#issuecomment-3033322180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422178/commits/268630d39ae1428e9153ec3295500d47947f8490
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #422178
+Signed-off-by: Yuchen He <yuchenhe126@gmail.com>
+(cherry picked from commit 2a76484e23d63ffaf19fe3ddb3dce76cdfd828f2)
+---
+ pkgs/by-name/di/diebahn/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/di/diebahn/package.nix b/pkgs/by-name/di/diebahn/package.nix
+index 3eb6f534986b..abea858d30e7 100644
+--- a/pkgs/by-name/di/diebahn/package.nix
++++ b/pkgs/by-name/di/diebahn/package.nix
+@@ -24,18 +24,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "diebahn";
+-  version = "2.8.1";
++  version = "2.8.2";
+ 
+   src = fetchFromGitLab {
+     owner = "schmiddi-on-mobile";
+     repo = "railway";
+     tag = version;
+-    hash = "sha256-mHHebsQKxjwsQd14oVDnencCCL8hOWIWhKF/J9aVeBU=";
++    hash = "sha256-pPjOl46R8hBpyKdwq/gwHv/qCtFkI0LVDsqxcQOgtkU=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-M6z8HfGehd+AdOEJZgmmonfqQa7Jevte+TaaatqRZHQ=";
++    hash = "sha256-kxt6z2RaSnlso/Jz36B9VNwti2o3b8+Ggd4zDIjFf2c=";
+   };
+ 
+   nativeBuildInputs = [

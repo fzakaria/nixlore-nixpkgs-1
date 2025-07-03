@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 15:35:49 +0000
-Message-ID: <422096.rc2183112547@nixpkgs.nixlore.dev>
-In-Reply-To: <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
-References: <422096@nixpkgs.nixlore.dev> <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda-client: 25.1.5 -> 25.1.6
+Date: Thu, 03 Jul 2025 15:37:26 +0000
+Message-ID: <422087.merged.1751557046@nixpkgs.nixlore.dev>
+In-Reply-To: <422087@nixpkgs.nixlore.dev>
+References: <422087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183112547
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422087
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  # Vendor hash for Go dependencies
-> +  vendorHash = "sha256-DBtSC+ePl6dvHqB10FyeojnYoT3mmsWAnbs/lZLibl8=";
-> +
-> +  # Disable tests
-> +  doCheck = false;
-> +
-> +  # Metadata for the package
-
-Nitpick: this and `vendorHash`'s comments are unnecessary.
+Merged into master as 14fa9beb2e36138347431601e759b1d3c0e78af2.

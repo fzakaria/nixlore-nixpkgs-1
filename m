@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cf-xarray: 0.10.5 -> 0.10.6
-Date: Thu, 03 Jul 2025 16:09:49 +0000
-Message-ID: <421148.merged.1751558989@nixpkgs.nixlore.dev>
-In-Reply-To: <421148@nixpkgs.nixlore.dev>
-References: <421148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tt-metal: init at 0.59.1
+Date: Thu, 03 Jul 2025 16:19:19 +0000
+Message-ID: <421169.rc2183193028@nixpkgs.nixlore.dev>
+In-Reply-To: <421169.rc2183079246@nixpkgs.nixlore.dev>
+References: <421169@nixpkgs.nixlore.dev> <421169.rc2183079246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421148
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421169#discussion_r2183193028
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44d5d657bb78297ecae1c423f2316821f10a8770.
+> diff --git a/pkgs/by-name/tt/tt-metal/package.nix b/pkgs/by-name/tt/tt-metal/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +  '';
+> +
+> +  preInstall = ''
+> +    mkdir -p $out/include
+> +    cp -r ../build/_deps/tt-logger-src/include/tt-logger $out/include/tt-logger
+> +  '';
+> +
+> +  postInstall = ''
+
+I've fixed the pkg-config file that was broken.

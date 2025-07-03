@@ -1,20 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] matrix-synapse: 1.132.0 -> 1.133.0
-Date: Thu, 03 Jul 2025 15:07:09 +0000
-Message-ID: <422117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.132.0 -> 1.133.0
+Date: Thu, 03 Jul 2025 15:07:10 +0000
+Message-ID: <422117.patch.abf7c8fc686d@nixpkgs.nixlore.dev>
+In-Reply-To: <422117@nixpkgs.nixlore.dev>
+References: <422117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422117/commits/abf7c8fc686dbb7c3c870d68e12fd71816e75e60
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #421538.
+Release notes: https://github.com/element-hq/synapse/releases/tag/v1.133.0
+Full changelog: https://github.com/element-hq/synapse/compare/v1.132.0...v1.133.0
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 377932895f1871aa3091d79a21d2700b619f44da)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/422117
-base-commit: 07bf7b3f4243ed3d28f0461377e927be8940e9cf
+ pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+index 2d39df6708fd..1375a80a3d3b 100644
+--- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
++++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
+@@ -17,19 +17,19 @@ let
+ in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.132.0";
++  version = "1.133.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-yKoBYwd2djHAawBJRcbdrJH16+MHpYQnU7h39SvWqYE=";
++    hash = "sha256-SCpLM/4sxE9xA781tgjrNNXpScCQOtgKnZKq64eCay8=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-9VJnn8aPkShqK2wYGFr+S5koIjma7VOr+LkLXwStL1E=";
++    hash = "sha256-qgQU041VlAFFgEg2RhbK6g+aike+HN0FYuvHYtufzW8=";
+   };
+ 
+   postPatch = ''

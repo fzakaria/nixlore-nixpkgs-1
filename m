@@ -1,19 +1,20 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "cynicsketch" <cynicsketch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpcap: Provide libpcap.so.0.8 symlink for compatibility with debian software
-Date: Thu, 03 Jul 2025 01:29:23 +0000
-Message-ID: <416540.r2981158441@nixpkgs.nixlore.dev>
-In-Reply-To: <416540@nixpkgs.nixlore.dev>
-References: <416540@nixpkgs.nixlore.dev>
+Subject: Re: nixos/sddm: sddm fails to launch when built with ca-derivations
+Date: Thu, 03 Jul 2025 02:16:45 +0000
+Message-ID: <416198.c3030295542@nixpkgs.nixlore.dev>
+In-Reply-To: <416198@nixpkgs.nixlore.dev>
+References: <416198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416540#pullrequestreview-2981158441
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416198#issuecomment-3030295542
+X-GitHub-Login: cynicsketch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
++1
 
-Lgtm
+Can confirm that SDDM fails to start when wayland is enabled. Plasma wayland session works fine, but SDDM must use X on NixOS unstable as of July 2, 2025.
 
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Edit:
+Nevermind. Unsure if this is the exact same issue, but SDDM is just broken.

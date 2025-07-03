@@ -1,50 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.totalsegmentator: init at 2.5.0
-Date: Wed, 02 Jul 2025 18:48:14 +0000
-Message-ID: <409156.c3028986150@nixpkgs.nixlore.dev>
-In-Reply-To: <409156@nixpkgs.nixlore.dev>
-References: <409156@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_nix-tree_0.6.1_=E2=86=92_0.6.3?=
+Date: Thu, 03 Jul 2025 23:50:43 +0000
+Message-ID: <409085.c3033961087@nixpkgs.nixlore.dev>
+In-Reply-To: <409085@nixpkgs.nixlore.dev>
+References: <409085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156#issuecomment-3028986150
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409085#issuecomment-3033961087
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 409156`
-Commit: `7bad073976e412b857de379ceaa328f748c40dc8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- nnunetv2 (python313Packages.nnunetv2)
-- nnunetv2.dist (python313Packages.nnunetv2.dist)
-- python312Packages.acvl-utils
-- python312Packages.acvl-utils.dist
-- python312Packages.batchgenerators
-- python312Packages.batchgenerators.dist
-- python312Packages.batchgeneratorsv2
-- python312Packages.batchgeneratorsv2.dist
-- python312Packages.dynamic-network-architectures
-- python312Packages.dynamic-network-architectures.dist
-- python312Packages.fft-conv-pytorch
-- python312Packages.fft-conv-pytorch.dist
-- python312Packages.nnunetv2
-- python312Packages.nnunetv2.dist
-- python313Packages.acvl-utils
-- python313Packages.acvl-utils.dist
-- python313Packages.batchgenerators
-- python313Packages.batchgenerators.dist
-- python313Packages.batchgeneratorsv2
-- python313Packages.batchgeneratorsv2.dist
-- python313Packages.dynamic-network-architectures
-- python313Packages.dynamic-network-architectures.dist
-- python313Packages.fft-conv-pytorch
-- python313Packages.fft-conv-pytorch.dist
+Inclusion of the update can be tracked [here](https://nixpk.gs/pr-tracker.html?pr=413046). Next staging-next cycle should be fairly soon.

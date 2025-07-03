@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{devedition,beta}-unwrapped: 141.0b4 -> 141.0b5
-Date: Thu, 03 Jul 2025 09:38:18 +0000
-Message-ID: <422029.r2982475732@nixpkgs.nixlore.dev>
-In-Reply-To: <422029@nixpkgs.nixlore.dev>
-References: <422029@nixpkgs.nixlore.dev>
+Subject: Re: nixos/open-webui: open-webui functions do not work if they require any deps outside of what the core app provides
+Date: Thu, 03 Jul 2025 09:39:38 +0000
+Message-ID: <422030.c3031593570@nixpkgs.nixlore.dev>
+In-Reply-To: <422030@nixpkgs.nixlore.dev>
+References: <422030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422029#pullrequestreview-2982475732
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422030#issuecomment-3031593570
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Indeed, I have no clue on how to fix that within NixOS where things are reproducible. From the moment you introduce random commands with pip, this falls out.

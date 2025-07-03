@@ -1,40 +1,25 @@
-From: "Phileas Lebada" <gitpl@woerm.at>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl-kbptr: 0.3.0 -> 0.4.0
-Date: Thu, 03 Jul 2025 18:05:25 +0000
-Message-ID: <422170.patch.d821bc7a52bb@nixpkgs.nixlore.dev>
-In-Reply-To: <422170@nixpkgs.nixlore.dev>
-References: <422170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rundeck-cli: replace `jdk` with `jre11_minimal_headless`
+Date: Thu, 03 Jul 2025 18:05:53 +0000
+Message-ID: <422077.c3033120920@nixpkgs.nixlore.dev>
+In-Reply-To: <422077@nixpkgs.nixlore.dev>
+References: <422077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422170/commits/d821bc7a52bb58138671e0fc6c521224f59c6b96
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422077#issuecomment-3033120920
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wl-kbptr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> My question is: Do you think it is OK to switch from a JDK to a JRE? It makes a significant difference when bundling the app in a container. (570MB -> 70MB)
 
-diff --git a/pkgs/by-name/wl/wl-kbptr/package.nix b/pkgs/by-name/wl/wl-kbptr/package.nix
-index 72c82c5b78c6..dd52dfcb01df 100644
---- a/pkgs/by-name/wl/wl-kbptr/package.nix
-+++ b/pkgs/by-name/wl/wl-kbptr/package.nix
-@@ -16,7 +16,7 @@
- }:
- let
-   pname = "wl-kbptr";
--  version = "0.3.0";
-+  version = "0.4.0";
- in
- stdenv.mkDerivation {
-   inherit pname version;
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-     owner = "moverest";
-     repo = "wl-kbptr";
-     tag = "v${version}";
--    hash = "sha256-T7vxD5FW6Hjqc6io7Hypr6iJRM32KggQVMOGsy2Lg4Q=";
-+    hash = "sha256-4ZxiRlIcVpYT9AzMguqzuZ5p7lZbH/m7ZX839tsCgMU=";
-   };
- 
-   depsBuildBuild = [ pkg-config ];
+Hi,
+
+To be honest, this is also my question. I understand the importance of your PR, but I don't want to risk problems with the application.
+Even if it's just a simple click, have you tested its use in your environment?
+Another point that bothers me is Java. I know it won't necessarily stop launching an app with which it isn't fully functional and could simply cause crashes or unexpected behavior.
+That's what I want to avoid.
+Otherwise, the idea behind your PR seems good to me, but it requires testing.
+
+Best Regards

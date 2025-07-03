@@ -1,15 +1,20 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s-tui: 1.1.6 -> 1.2.0
-Date: Thu, 03 Jul 2025 17:48:19 +0000
-Message-ID: <422155.c3033077256@nixpkgs.nixlore.dev>
-In-Reply-To: <422155@nixpkgs.nixlore.dev>
-References: <422155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] pakku: init at 1.2.1
+Date: Thu, 03 Jul 2025 17:48:38 +0000
+Message-ID: <422164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422155#issuecomment-3033077256
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll build it and let it run, but otherwise LGTM
+Bot-based backport to `release-25.05`, triggered by a label in #421153.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422164
+base-commit: c37fa011187cad50c6aecd38a140351f0513a6f2

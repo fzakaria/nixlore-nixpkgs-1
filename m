@@ -1,18 +1,17 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geph5: GUI login fails with "missing field 'obfs_key'" error
-Date: Thu, 03 Jul 2025 02:10:29 +0000
-Message-ID: <419271.c3030266680@nixpkgs.nixlore.dev>
-In-Reply-To: <419271@nixpkgs.nixlore.dev>
-References: <419271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv4: protobuf_21 -> protobuf
+Date: Thu, 03 Jul 2025 07:03:40 +0000
+Message-ID: <419335.c3031118267@nixpkgs.nixlore.dev>
+In-Reply-To: <419335@nixpkgs.nixlore.dev>
+References: <419335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419271#issuecomment-3030266680
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419335#issuecomment-3031118267
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, there has been no progress so far.
-I now suspect that geph5-client-gui cannot be compiled and used independently because the project's GitHub Action only mentions compiling geph5-client, while the GUI version is typically obtained from [official download links](https://artifacts.geph.io/gnu-latest/geph5-client-gui).
-If you compile the project yourself, the resulting geph5-client-gui will lack the aws_lambda feature. If you try to include this feature during compilation, it will prompt a 'missing field obfs_key' error.
-I'm not very familiar with Rust, so I can't investigate further. I would be very grateful if someone could explain how to properly compile a functional geph5-client-gui.
+> CC @autra @SuperSandro2000 @phanirithvij since you've all previously discussed OpenCV/protobuf in one way or another, what needs to be done to validate whether a protobuf bump is acceptable?
+
+Imo, apart from a successful build, a check that upstream supports it and some testing. Relevant thread (where we decided *not* to bump protobuf), which in summary was "bumping CXX is risky, let's not do it now": https://github.com/NixOS/nixpkgs/pull/375774#discussion_r1983803398

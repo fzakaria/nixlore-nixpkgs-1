@@ -1,48 +1,333 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghi: update all gems to latest versions
-Date: Thu, 03 Jul 2025 14:46:52 +0000
-Message-ID: <422110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghi: update all gems to latest versions
+Date: Thu, 03 Jul 2025 14:46:53 +0000
+Message-ID: <422110.patch.bac804005ab9@nixpkgs.nixlore.dev>
+In-Reply-To: <422110@nixpkgs.nixlore.dev>
+References: <422110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422110/commits/bac804005ab9727fae8f8ddf2439d00bb0c09c74
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade all gems to latest versions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/gh/ghi/Gemfile      |   3 +
+ pkgs/by-name/gh/ghi/Gemfile.lock |  15 ++
+ pkgs/by-name/gh/ghi/gemset.nix   | 235 +------------------------------
+ pkgs/by-name/gh/ghi/package.nix  |   3 +
+ 4 files changed, 25 insertions(+), 231 deletions(-)
+ create mode 100644 pkgs/by-name/gh/ghi/Gemfile
+ create mode 100644 pkgs/by-name/gh/ghi/Gemfile.lock
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422110
-base-commit: d1a266e08fb961946d8924621824ff48fd5e8417
+diff --git a/pkgs/by-name/gh/ghi/Gemfile b/pkgs/by-name/gh/ghi/Gemfile
+new file mode 100644
+index 000000000000..f2dc66af886c
+--- /dev/null
++++ b/pkgs/by-name/gh/ghi/Gemfile
+@@ -0,0 +1,3 @@
++source "https://rubygems.org"
++
++gem "ghi"
+diff --git a/pkgs/by-name/gh/ghi/Gemfile.lock b/pkgs/by-name/gh/ghi/Gemfile.lock
+new file mode 100644
+index 000000000000..d4012a52ccaa
+--- /dev/null
++++ b/pkgs/by-name/gh/ghi/Gemfile.lock
+@@ -0,0 +1,15 @@
++GEM
++  remote: https://rubygems.org/
++  specs:
++    ghi (1.2.0)
++      pygments.rb
++    pygments.rb (4.0.0)
++
++PLATFORMS
++  ruby
++
++DEPENDENCIES
++  ghi
++
++BUNDLED WITH
++   2.6.9
+diff --git a/pkgs/by-name/gh/ghi/gemset.nix b/pkgs/by-name/gh/ghi/gemset.nix
+index fe1a9a5143e8..deffbe17964b 100644
+--- a/pkgs/by-name/gh/ghi/gemset.nix
++++ b/pkgs/by-name/gh/ghi/gemset.nix
+@@ -1,250 +1,23 @@
+ {
+-  diff-lcs = {
+-    groups = [
+-      "default"
+-      "test"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0rwvjahnp7cpmracd8x732rjgnilqv2sx7d1gfrysslc3h039fa9";
+-      type = "gem";
+-    };
+-    version = "1.5.0";
+-  };
+-  docile = {
+-    groups = [
+-      "default"
+-      "test"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "1lxqxgq71rqwj1lpl9q1mbhhhhhhdkkj7my341f2889pwayk85sz";
+-      type = "gem";
+-    };
+-    version = "1.4.0";
+-  };
+   ghi = {
+     dependencies = [ "pygments.rb" ];
+     groups = [ "default" ];
+     platforms = [ ];
+-    source = {
+-      path = ./.;
+-      type = "path";
+-    };
+-    version = "1.2.0";
+-  };
+-  hpricot = {
+-    groups = [
+-      "default"
+-      "development"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "1jn8x9ch79gqmnzgyz78kppavjh5lqx0y0r6frykga2b86rz9s6z";
+-      type = "gem";
+-    };
+-    version = "0.8.6";
+-  };
+-  json = {
+-    groups = [ "default" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0nrmw2r4nfxlfgprfgki3hjifgrcrs3l5zvm3ca3gb4743yr25mn";
+-      type = "gem";
+-    };
+-    version = "2.3.0";
+-  };
+-  mustache = {
+-    groups = [
+-      "default"
+-      "development"
+-    ];
+-    platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1l0p4wx15mi3wnamfv92ipkia4nsx8qi132c6g51jfdma3fiz2ch";
++      sha256 = "05cirb2ndhh0i8laqrfwijprqy63gmxmd8agqkayvqpjs26gdbwi";
+       type = "gem";
+     };
+-    version = "1.1.1";
++    version = "1.2.0";
+   };
+   "pygments.rb" = {
+     groups = [ "default" ];
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "047mjyzz8v4kkgi1ap6fsjf7kcp6dwirpnigif00ss0hxsxchhac";
+-      type = "gem";
+-    };
+-    version = "2.3.0";
+-  };
+-  rake = {
+-    groups = [ "development" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "15whn7p9nrkxangbs9hh75q585yfn66lv0v2mhj6q6dl6x8bzr2w";
+-      type = "gem";
+-    };
+-    version = "13.0.6";
+-  };
+-  rdiscount = {
+-    groups = [
+-      "default"
+-      "development"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "16srf8cr8ynlafyh6ls654b9a3bqgai8n3y86zzv9mcpvlk6k27g";
+-      type = "gem";
+-    };
+-    version = "2.2.0.2";
+-  };
+-  ronn = {
+-    dependencies = [
+-      "hpricot"
+-      "mustache"
+-      "rdiscount"
+-    ];
+-    groups = [ "development" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "07plsxxfx5bxdk72ii9za6km0ziqlq8jh3bicr4774dalga6zpw2";
+-      type = "gem";
+-    };
+-    version = "0.7.3";
+-  };
+-  rspec = {
+-    dependencies = [
+-      "rspec-core"
+-      "rspec-expectations"
+-      "rspec-mocks"
+-    ];
+-    groups = [ "test" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "19dyb6rcvgi9j2mksd29wfdhfdyzqk7yjhy1ai77559hbhpg61w9";
+-      type = "gem";
+-    };
+-    version = "3.11.0";
+-  };
+-  rspec-core = {
+-    dependencies = [ "rspec-support" ];
+-    groups = [
+-      "default"
+-      "test"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "118hkfw9b11hvvalr7qlylwal5h8dihagm9xg7k4gskg7587hca6";
+-      type = "gem";
+-    };
+-    version = "3.11.0";
+-  };
+-  rspec-expectations = {
+-    dependencies = [
+-      "diff-lcs"
+-      "rspec-support"
+-    ];
+-    groups = [
+-      "default"
+-      "test"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "001ihayil7jpfxdlxlhakvz02kx0nk5m1w0bz6z8izdx0nc8bh53";
+-      type = "gem";
+-    };
+-    version = "3.11.0";
+-  };
+-  rspec-mocks = {
+-    dependencies = [
+-      "diff-lcs"
+-      "rspec-support"
+-    ];
+-    groups = [
+-      "default"
+-      "test"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0y38dc66yhnfcf4ky3k47c20xak1rax940s4a96qkjxqrniy5ys3";
+-      type = "gem";
+-    };
+-    version = "3.11.0";
+-  };
+-  rspec-support = {
+-    groups = [
+-      "default"
+-      "test"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0xfk4pla77251n39zf4n792m1rhg5sn1kp63yvpvvysany34la03";
+-      type = "gem";
+-    };
+-    version = "3.11.0";
+-  };
+-  rspec_junit_formatter = {
+-    dependencies = [ "rspec-core" ];
+-    groups = [ "test" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "1sm4yj6149v4pisnizplh58ahaqri2v6p7gyzybqy1ql0zwignxy";
+-      type = "gem";
+-    };
+-    version = "0.3.0";
+-  };
+-  simplecov = {
+-    dependencies = [
+-      "docile"
+-      "simplecov-html"
+-      "simplecov_json_formatter"
+-    ];
+-    groups = [ "test" ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "1hrv046jll6ad1s964gsmcq4hvkr3zzr6jc7z1mns22mvfpbc3cr";
+-      type = "gem";
+-    };
+-    version = "0.21.2";
+-  };
+-  simplecov-html = {
+-    groups = [
+-      "default"
+-      "test"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0yx01bxa8pbf9ip4hagqkp5m0mqfnwnw2xk8kjraiywz4lrss6jb";
+-      type = "gem";
+-    };
+-    version = "0.12.3";
+-  };
+-  simplecov_json_formatter = {
+-    groups = [
+-      "default"
+-      "test"
+-    ];
+-    platforms = [ ];
+-    source = {
+-      remotes = [ "https://rubygems.org" ];
+-      sha256 = "0a5l0733hj7sk51j81ykfmlk2vd5vaijlq9d5fn165yyx3xii52j";
++      sha256 = "0mzfxkzvgyrj9g6471mxa6d1jy59fsds9mfkx1balpng50xb12zl";
+       type = "gem";
+     };
+-    version = "0.1.4";
++    version = "4.0.0";
+   };
+ }
+diff --git a/pkgs/by-name/gh/ghi/package.nix b/pkgs/by-name/gh/ghi/package.nix
+index 5fd5c6b860c8..c8039e3ef4d5 100644
+--- a/pkgs/by-name/gh/ghi/package.nix
++++ b/pkgs/by-name/gh/ghi/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   makeWrapper,
+   bundlerEnv,
++  bundlerUpdateScript,
+   tree,
+ }:
+ 
+@@ -36,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cp ghi $out/bin
+   '';
+ 
++  passthru.updateScript = bundlerUpdateScript "ghi";
++
+   meta = {
+     description = "GitHub Issues on the command line";
+     mainProgram = "ghi";

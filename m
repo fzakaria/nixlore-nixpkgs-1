@@ -1,67 +1,87 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "JeffersonBledsoe" <JeffersonBledsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-code: 1.0.38 -> 1.0.41
-Date: Thu, 03 Jul 2025 10:54:53 +0000
-Message-ID: <422048.patch.5bc9bd32b789@nixpkgs.nixlore.dev>
-In-Reply-To: <422048@nixpkgs.nixlore.dev>
-References: <422048@nixpkgs.nixlore.dev>
+Subject: bitwarden-desktop: SSH Agent not configurable on macOS
+Date: Thu, 03 Jul 2025 10:57:06 +0000
+Message-ID: <422049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422048/commits/5bc9bd32b7894eee908ae35f8b3df2dbc1540133
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422049
+X-GitHub-Login: JeffersonBledsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#1041
----
- pkgs/by-name/cl/claude-code/package-lock.json | 8 ++++----
- pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index d3d947537b45..2f21cd67fdd5 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -6,13 +6,13 @@
-   "packages": {
-     "": {
-       "dependencies": {
--        "@anthropic-ai/claude-code": "^1.0.38"
-+        "@anthropic-ai/claude-code": "^1.0.41"
-       }
-     },
-     "node_modules/@anthropic-ai/claude-code": {
--      "version": "1.0.38",
--      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.38.tgz",
--      "integrity": "sha512-hPZbJCt7O8T872wbCXGiwF210DzMBo/k3EVKB6EZQB10b73ZQIEflAWGTC2ZvBcMp79qAR4F6c82V0+Cc6o0sg==",
-+      "version": "1.0.41",
-+      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.41.tgz",
-+      "integrity": "sha512-6E5SCb1I/pC4WCEFGwmyo4M4bL9vBuk7qkC78v9ZFX9PAxmKX94SEj422igdLeucBYX99ZqKSMYfsJEqTeIo2Q==",
-       "hasInstallScript": true,
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index 9e8a2cc162f4..3960d6286ae2 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "claude-code";
--  version = "1.0.38";
-+  version = "1.0.41";
- 
-   nodejs = nodejs_20; # required for sandboxed Nix builds on Darwin
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
--    hash = "sha256-flG9VlnQfMfGFBbs6RdQKSbceD/Tke19Euo8znR5OG0=";
-+    hash = "sha256-x8Bxh0iKqf8AsMQ+7zutSh53DbCRzM9s6s6BQkdbyXc=";
-   };
- 
--  npmDepsHash = "sha256-IOk/dPi43WqFb1mWC/48JMK5a8PeSHE2uKz+4qA3AYA=";
-+  npmDepsHash = "sha256-LiCN8swT4ba+F1aMjHQqCsZUqcAW0qc4AiYL90Burk8=";
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
+- Unstable (25.11)
+
+### Describe the bug
+
+The BitWarden desktop app has support for using SSH keys. The [docs for configuring this](https://bitwarden.com/help/ssh-agent/#tab-macos-6VN1DmoAVFvm7ZWD95curS) imply that the `.bitwarden-ssh-agent.sock` file should exist in `~/Library/Containers/com.bitwarden.desktop/Data` when installed from the App Store or `~/.bitwarden-ssh-agent.sock` if installed from a DMG. However this file doesn't exist in either of those locations
+
+### Steps to reproduce
+
+1. Install bitwarden-desktop and login
+2. Create an SSH key
+3. Enable "Enable SSH Agent"
+4. Follow the [steps to enable the agent](https://bitwarden.com/help/ssh-agent/#tab-macos-6VN1DmoAVFvm7ZWD95curS)
+5. See that the file doesn't exist
+
+### Expected behaviour
+
+Enable it should allow me to use the agent
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.6.0, macOS 13.7.3`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/9239biv46qmqym6njxxzx9d8c957208x-source`
+ - ```
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+@amarshall
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/422049

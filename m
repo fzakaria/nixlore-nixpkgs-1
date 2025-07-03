@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 45.0.2 -> 45.0.5
-Date: Thu, 03 Jul 2025 17:39:11 +0000
-Message-ID: <422158.c3033055865@nixpkgs.nixlore.dev>
-In-Reply-To: <422158@nixpkgs.nixlore.dev>
-References: <422158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s-tui: 1.1.6 -> 1.2.0
+Date: Thu, 03 Jul 2025 17:42:06 +0000
+Message-ID: <422155.rc2183381283@nixpkgs.nixlore.dev>
+In-Reply-To: <422155.rc2183360870@nixpkgs.nixlore.dev>
+References: <422155@nixpkgs.nixlore.dev> <422155.rc2183360870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422158#issuecomment-3033055865
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422155#discussion_r2183381283
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never mind. 45.0.4 is already on staging and 45.0.5 is not interesting.
+> diff --git a/pkgs/by-name/s-/s-tui/package.nix b/pkgs/by-name/s-/s-tui/package.nix
+> @@ -2,26 +2,34 @@
+> [...]
+> -    psutil
+> -  ];
+> +  propagatedBuildInputs =
+> +    with python3Packages;
+> +    [
+> +      urwid
+> +      psutil
+> +    ]
+
+sorry I suck with these suggestion thingies.....

@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clightning: add postgresql support
-Date: Thu, 03 Jul 2025 17:14:15 +0000
-Message-ID: <422151.rc2183306595@nixpkgs.nixlore.dev>
-In-Reply-To: <422151.patch.ef8ecbaf1362@nixpkgs.nixlore.dev>
-References: <422151@nixpkgs.nixlore.dev> <422151.patch.ef8ecbaf1362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diebahn: 2.8.1 -> 2.8.2
+Date: Thu, 03 Jul 2025 17:14:51 +0000
+Message-ID: <422143.c3032995023@nixpkgs.nixlore.dev>
+In-Reply-To: <422143@nixpkgs.nixlore.dev>
+References: <422143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422151#discussion_r2183306595
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422143#issuecomment-3032995023
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clightning/package.nix b/pkgs/by-name/cl/clightning/package.nix
-> @@ -62,12 +63,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +  postPatch = ''
-> +      # Force PostgreSQL detection in configure script
-> +    sed -i configure \
-> +      -e '/We need a database, but neither sqlite3 nor postgres found/c\echo "PostgreSQL forced via Nix build"' \
-> +      -e 's/^HAVE_POSTGRES=.*/HAVE_POSTGRES=1/' \
-> +      -e "s|^POSTGRES_INCLUDE=.*|POSTGRES_INCLUDE=\"-I${postgresql.dev}/include\"|" \
-> +      -e "s|^POSTGRES_LDLIBS=.*|POSTGRES_LDLIBS=\"-L${postgresql.lib}/lib -lpq\"|"
-> +  '' +
+## `nixpkgs-review` result
 
-As mentioned in the earlier PR, try adding `libpq.pg_config` to `nativeBuildInputs` instead.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422143`
+Commit: `2a76484e23d63ffaf19fe3ddb3dce76cdfd828f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diebahn

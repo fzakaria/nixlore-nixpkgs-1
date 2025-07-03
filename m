@@ -1,125 +1,58 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name/{e,f,g,h}*: migrate to format = "pyproject"
-Date: Thu, 03 Jul 2025 12:10:01 +0000
-Message-ID: <422062.c3032032331@nixpkgs.nixlore.dev>
-In-Reply-To: <422062@nixpkgs.nixlore.dev>
-References: <422062@nixpkgs.nixlore.dev>
+Subject: _1password-gui-beta: adopt Wayland
+Date: Thu, 03 Jul 2025 12:10:14 +0000
+Message-ID: <422068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422062#issuecomment-3032032331
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422068
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Since 8.11-25.BETA, 1password on Wayland now supports COPY!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/NixOS/nixpkgs/blob/55c8c35e5077fab914e14dcb53f895a894927045/pkgs/by-name/_1/_1password-gui/linux.nix#L150
 
-Command: `nixpkgs-review pr 422062`
-Commit: `f877ba541fde2a106291bdb63bd09866f2dd5f49`
+Hopefully we can now start the conversation about disabling this.
+
+If anyone wants to try this themselves, you can start 1password with:
+
+`1password --ozone-platform=wayland` and either add an overlay:
+
+```nix
+{ ... }:
+final: prev: {
+  _1password-gui-beta = prev._1password-gui.overrideAttrs (oldAttrs: rec {
+    version = "8.11.0-25.BETA";
+    src =
+      if prev.stdenv.isDarwin then
+        if prev.stdenv.hostPlatform.system == "x86_64-darwin" then
+          prev.fetchurl {
+            url = "https://downloads.1password.com/mac/1Password-8.11.0-25.BETA-x86_64.zip";
+            hash = "sha256-9cE31VdYoxFnxsO0jOLQsXA2SEBUdy7ABvUIfsGEE04=";
+          }
+        else
+          prev.fetchurl {
+            url = "https://downloads.1password.com/mac/1Password-8.11.0-25.BETA-aarch64.zip";
+            hash = "sha256-eV6gTKbTWkC1Kg5vyGf4tgiBxOQ5ZOKha03PSTGVE9Q=";
+          }
+      else if prev.stdenv.hostPlatform.system == "x86_64-linux" then
+        prev.fetchurl {
+          url = "https://downloads.1password.com/linux/tar/beta/x86_64/1password-8.11.0-25.BETA.x64.tar.gz";
+          hash = "sha256-TMVquYVZPxJGxn7vEwhSsD5eebM+9xovdBB/5/y2ygc=";
+        }
+      else
+        prev.fetchurl {
+          url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-8.11.0-25.BETA.arm64.tar.gz";
+          hash = "sha256-fRgTfZjQRrPbYUKIub+y9iYSBvsElN90ag0maPKTM2g=";
+        };
+  });
+}
+
+```
+
+or wait for #422067
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 99 packages built:
-
-- easyeda2kicad
-- easyeda2kicad.dist
-- endgame-singularity
-- endgame-singularity.dist
-- epr
-- epr.dist
-- errbot
-- errbot.dist
-- escrotum
-- escrotum.dist
-- escrotum.man
-- etesync-dav
-- etesync-dav.dist
-- evdevremapkeys
-- evdevremapkeys.dist
-- fastcov
-- fastcov.dist
-- ffmpeg-normalize
-- ffmpeg-normalize.dist
-- fileinfo
-- fileinfo.dist
-- flac2all
-- flac2all.dist
-- flattenReferencesGraph
-- flattenReferencesGraph.dist
-- flawfinder
-- flawfinder.dist
-- flent
-- flent.dist
-- flootty
-- flootty.dist
-- fluxboxlauncher
-- fluxboxlauncher.dist
-- fprettify
-- fprettify.dist
-- frida-tools
-- frida-tools.dist
-- genxword
-- genxword.dist
-- gersemi
-- gersemi.dist
-- gh2md
-- gh2md.dist
-- ghdorker
-- ghdorker.dist
-- ghost
-- ghost.dist
-- git-branchstack
-- git-branchstack.dist
-- git-crecord
-- git-crecord.dist
-- git-machete
-- git-machete.dist
-- git-privacy
-- git-privacy.dist
-- git-remote-codecommit
-- git-remote-codecommit.dist
-- git-remote-hg
-- git-remote-hg.dist
-- gitless
-- gitless.dist
-- gladtex
-- gladtex.dist
-- gomp
-- gomp.dist
-- gorilla-cli
-- gorilla-cli.dist
-- grabserial
-- grabserial.dist
-- graph-cli
-- graph-cli.dist
-- graphqlmap
-- graphqlmap.dist
-- gshogi
-- gshogi.dist
-- hashid
-- hashid.dist
-- haskellPackages.z3
-- haskellPackages.z3.doc
-- heisenbridge
-- heisenbridge.dist
-- holehe
-- holehe.dist
-- httpstat
-- httpstat.dist
-- hyp
-- hyp.dist
-- immich-machine-learning
-- immich-machine-learning.dist
-- mxnet
-- python312Packages.insightface
-- python312Packages.insightface.dist
-- python312Packages.mxnet
-- python312Packages.mxnet.dist
-- python313Packages.insightface
-- python313Packages.insightface.dist
-- python313Packages.mxnet
-- python313Packages.mxnet.dist
-- tests.devShellTools.nixos
+GitHub: https://github.com/NixOS/nixpkgs/issues/422068

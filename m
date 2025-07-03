@@ -1,27 +1,15 @@
-From: "cameroncuttingedge" <cameroncuttingedge@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copybara: init at 20250501
-Date: Thu, 03 Jul 2025 23:14:13 +0000
-Message-ID: <422226.rc2183909841@nixpkgs.nixlore.dev>
-In-Reply-To: <422226.patch.745ca03c2dd9@nixpkgs.nixlore.dev>
-References: <422226@nixpkgs.nixlore.dev> <422226.patch.745ca03c2dd9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yarl: 1.20.0 -> 1.21.1
+Date: Thu, 03 Jul 2025 23:14:35 +0000
+Message-ID: <422157.merged.1751584475@nixpkgs.nixlore.dev>
+In-Reply-To: <422157@nixpkgs.nixlore.dev>
+References: <422157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422226#discussion_r2183909841
-X-GitHub-Login: cameroncuttingedge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422157
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copybara/package.nix b/pkgs/by-name/co/copybara/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "copybara";
-> +  version = "0-unstable-2025-05-01";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/google/copybara/releases/download/v20250501/copybara_deploy.jar";
-> +    sha256 = "6ba38dabc9af4822c402174674e0905b19ec7e5a61641911b7d2bf53f645ec80";
-
-Done! Thanks for the feedback 😄
+Merged into staging as a606ca5b31e90098e4082fe3e0c4f11888b90787.

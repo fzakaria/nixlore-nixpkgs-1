@@ -1,36 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.bigip: 1.22.10 -> 1.23.0
-Date: Thu, 03 Jul 2025 16:14:54 +0000
-Message-ID: <422138.patch.c6afff324ff7@nixpkgs.nixlore.dev>
-In-Reply-To: <422138@nixpkgs.nixlore.dev>
-References: <422138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-repo-updater: 0.5.1 -> 0.5.2
+Date: Thu, 03 Jul 2025 16:14:59 +0000
+Message-ID: <422126.c3032838671@nixpkgs.nixlore.dev>
+In-Reply-To: <422126@nixpkgs.nixlore.dev>
+References: <422126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422138/commits/c6afff324ff74850e51531b7e4762f0f78101030
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422126#issuecomment-3032838671
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2dc73fb618c9..347eecd13a17 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -171,11 +171,11 @@
-     "vendorHash": null
-   },
-   "bigip": {
--    "hash": "sha256-TZDIJE2iBNcd505e+gfFvTr6vRqfwAm/nqlxVeT8gM0=",
-+    "hash": "sha256-JGsleJiOo2wnIObvbQpvpmfc/CUaznVDIiNFX+eetW8=",
-     "homepage": "https://registry.terraform.io/providers/F5Networks/bigip",
-     "owner": "F5Networks",
-     "repo": "terraform-provider-bigip",
--    "rev": "v1.22.10",
-+    "rev": "v1.23.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+@bdesham merge not permitted (#305350): 
+pkgs/applications/version-management/git-repo-updater/default.nix is not in pkgs/by-name/

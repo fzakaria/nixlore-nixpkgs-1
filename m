@@ -1,27 +1,15 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] excalidraw-app: init at 0.18.0
-Date: Thu, 03 Jul 2025 08:32:08 +0000
-Message-ID: <421980.rc2182192995@nixpkgs.nixlore.dev>
-In-Reply-To: <421980.rc2182089887@nixpkgs.nixlore.dev>
-References: <421980@nixpkgs.nixlore.dev> <421980.rc2182089887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webrtc-audio-processing: fix build
+Date: Thu, 03 Jul 2025 08:32:48 +0000
+Message-ID: <422001.c3031374844@nixpkgs.nixlore.dev>
+In-Reply-To: <422001@nixpkgs.nixlore.dev>
+References: <422001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421980#discussion_r2182192995
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422001#issuecomment-3031374844
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/excalidraw-app/package.nix b/pkgs/by-name/ex/excalidraw-app/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  fetchYarnDeps,
-> +  fetchFromGitHub,
-> +  yarnConfigHook,
-> +  yarnBuildHook,
-> +  nodejs,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-
-Fixed, thanks!
+Ah yes.  I suppose it makes more sense to use the downstream version of the fix.

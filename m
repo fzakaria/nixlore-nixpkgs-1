@@ -1,57 +1,51 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] java: add {jre21, jre17, jre11}
-Date: Thu, 03 Jul 2025 20:07:28 +0000
-Message-ID: <422184.c3033488123@nixpkgs.nixlore.dev>
-In-Reply-To: <422184@nixpkgs.nixlore.dev>
-References: <422184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytensor: 2.31.5 -> 2.31.6
+Date: Thu, 03 Jul 2025 20:09:09 +0000
+Message-ID: <422194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422184#issuecomment-3033488123
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422194
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Diff: https://github.com/pymc-devs/pytensor/compare/refs/tags/rel-2.31.5...rel-2.31.6
+Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-2.31.6
 
-Command: `nixpkgs-review pr 422184`
+cc @bcdarwin @ferrine
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16059485433
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- jre11
-- jre17
-- jre21
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- jre11
-- jre17
-- jre21
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- jre11
-- jre17
-- jre21
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- jre11
-- jre17
-- jre21
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422194
+base-commit: dcfcf0d20dcc7c2382c480cc88ef91b1bb31a369

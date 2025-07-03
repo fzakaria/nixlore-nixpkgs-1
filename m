@@ -1,17 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Midisnoop
-Date: Thu, 03 Jul 2025 16:09:34 +0000
-Message-ID: <421914.c3032825033@nixpkgs.nixlore.dev>
-In-Reply-To: <421914@nixpkgs.nixlore.dev>
-References: <421914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Enable Virtualbox guest modules
+Date: Thu, 03 Jul 2025 16:14:20 +0000
+Message-ID: <421925.c3032837198@nixpkgs.nixlore.dev>
+In-Reply-To: <421925@nixpkgs.nixlore.dev>
+References: <421925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421914#issuecomment-3032825033
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421925#issuecomment-3032837198
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wanted to ressurect it, because I use it at work and I want to migrate to NixOS
+Please take a look at the comments right above the lines you changed.
 
-If the package turns out unsuitable for Nixpkgs, it's still as easy to maintain it in your own config. I personally host my forks of suckless tools and a couple of patched programs (https://codeberg.org/acidbong/nixos/src/branch/master/pkgs, `pkgs/neovim` and `pkgs/librewolf` are just configured wrappers)
+This also needs release notes, potential module system updates, and a path forward for people still using the non-mainline Kernel modules (or explicitly drop, if all features did land).

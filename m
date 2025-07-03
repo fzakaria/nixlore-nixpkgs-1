@@ -1,21 +1,32 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_31: 1.31.9+k3s1 -> 1.31.10+k3s1
-Date: Thu, 03 Jul 2025 21:28:46 +0000
-Message-ID: <422171.c3033725596@nixpkgs.nixlore.dev>
-In-Reply-To: <422171@nixpkgs.nixlore.dev>
-References: <422171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
+Date: Thu, 03 Jul 2025 21:29:38 +0000
+Message-ID: <422096.rc2183779286@nixpkgs.nixlore.dev>
+In-Reply-To: <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
+References: <422096@nixpkgs.nixlore.dev> <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422171#issuecomment-3033725596
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183779286
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  1 package failed to build:
+> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  pname = "waybar-lyric";
+> +  version = "0.10.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Nadim147c";
+> +    repo = "waybar-lyric";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-glY0W/fB57pYrAhIxYSnkJBmqeN6vy0cwrS71CnKeK4=";
 
-Weird, I get the same error when running `nixpkgs-review` on the PR but running the update script locally gives the same diff and I can build `k3s_1_31` directly from the update branch without problems.
+The hash seems to be wrong. Testing locally I needed:
 
-Edit:
 
-`nix-build -A k3s_1_31 https://github.com/r-ryantm/nixpkgs/archive/7aedd60c3f02b2335761ce76af99245229e0bc1f.tar.gz` also works fine, could this be a problem with `nixpkgs-review`?
+```suggestion
+    hash = "sha256-RqUaak9MH7lE1ez8T+UKm2Eqk0ImePPubfFExNpZqM8=";
+```

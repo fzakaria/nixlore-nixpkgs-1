@@ -1,28 +1,20 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.192.8 -> 0.193.3
-Date: Thu, 03 Jul 2025 10:10:41 +0000
-Message-ID: <421886.c3031692818@nixpkgs.nixlore.dev>
-In-Reply-To: <421886@nixpkgs.nixlore.dev>
-References: <421886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] python3Packages.sqids: 0.5.1 -> 0.5.2
+Date: Thu, 03 Jul 2025 10:12:51 +0000
+Message-ID: <422036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421886#issuecomment-3031692818
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #408858.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421886`
-Commit: `8c3e3dadcca7103f735bbde2bf7e0d9321149b07`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor.remote_server
+GitHub: https://github.com/NixOS/nixpkgs/pull/422036
+base-commit: dceee767199096d695acefbfd31adc04381e1cb2

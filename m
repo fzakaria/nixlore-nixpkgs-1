@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [25.05] prometheus: 3.1.0 -> 3.4.2
-Date: Thu, 03 Jul 2025 15:42:00 +0000
-Message-ID: <421210.merged.1751557320@nixpkgs.nixlore.dev>
-In-Reply-To: <421210@nixpkgs.nixlore.dev>
-References: <421210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libressl: 4.0.0 -> 4.1.0
+Date: Thu, 03 Jul 2025 15:43:43 +0000
+Message-ID: <421245.merged.1751557423@nixpkgs.nixlore.dev>
+In-Reply-To: <421245@nixpkgs.nixlore.dev>
+References: <421245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421245
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8e06f48eff981b5724a05dd94871ddbf27ccffe3.
+Merged into master as eb44d4945624c226ca568c168f3f488904d63d64.

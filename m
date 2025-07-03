@@ -1,22 +1,34 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maple-font: 7.3 -> 7.4
-Date: Thu, 03 Jul 2025 22:40:42 +0000
-Message-ID: <422230.c3033874048@nixpkgs.nixlore.dev>
-In-Reply-To: <422230@nixpkgs.nixlore.dev>
-References: <422230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.31.5 -> 2.31.6
+Date: Thu, 03 Jul 2025 22:40:52 +0000
+Message-ID: <422194.c3033874279@nixpkgs.nixlore.dev>
+In-Reply-To: <422194@nixpkgs.nixlore.dev>
+References: <422194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422230#issuecomment-3033874048
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422194#issuecomment-3033874279
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The editorconfig check is failing:
+## `nixpkgs-review` result
 
-> ERRO formatter | editorconfig-checker[1]: failed to apply with options '[-disable-indent-size]': exit status 1
-> 
-> pkgs/data/fonts/maple-font/hashes.json:
->         Wrong line endings or no final newline
-> 
-> 1 errors found
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422194`
+Commit: `3b666d62d7e704792dfec67846e960f8be15f936`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist

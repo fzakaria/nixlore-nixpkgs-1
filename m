@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/labels: label stale issues (reapply)
-Date: Thu, 03 Jul 2025 15:58:20 +0000
-Message-ID: <421839.c3032795267@nixpkgs.nixlore.dev>
-In-Reply-To: <421839@nixpkgs.nixlore.dev>
-References: <421839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.18.4 -> 0.18.5
+Date: Thu, 03 Jul 2025 16:05:09 +0000
+Message-ID: <421903.r2983770580@nixpkgs.nixlore.dev>
+In-Reply-To: <421903@nixpkgs.nixlore.dev>
+References: <421903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421839#issuecomment-3032795267
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421903#pullrequestreview-2983770580
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm learning so much reading these. Travel should diminish over the next few weeks, so I anticipate being back as a reviewer and contributor.
+Approved.
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

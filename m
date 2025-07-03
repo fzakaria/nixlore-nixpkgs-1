@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/45] python3Packages.bellows: 0.45.0 -> 0.45.2
-Date: Thu, 03 Jul 2025 17:46:25 +0000
-Message-ID: <422162.patch.a8e957295e4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/45] python3Packages.zha-quirks: 0.0.138 -> 0.0.139
+Date: Thu, 03 Jul 2025 17:46:26 +0000
+Message-ID: <422162.patch.34d57c1bebb9@nixpkgs.nixlore.dev>
 In-Reply-To: <422162@nixpkgs.nixlore.dev>
 References: <422162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/a8e957295e4f9dbca63d68abd283730f9b1194a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/34d57c1bebb96be4460e0d6e529dcbfd2b165749
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/bellows/releases/tag/0.45.2
+https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.139
 ---
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 97a1acc1f1f6..7cd27ab5055b 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index b49f0b1b4972..ec8db53b39a5 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.45.0";
-+  version = "0.45.2";
+   pname = "zha-quirks";
+-  version = "0.0.138";
++  version = "0.0.139";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.12";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "bellows";
+     repo = "zha-device-handlers";
      tag = version;
--    hash = "sha256-wIi6LXfo1ykNT9DMmlRORspiWnBzJUAn6kA/t4rdTpY=";
-+    hash = "sha256-HVa1QFw9hLTgHu5up+llvM6q5+HCWNwKnJem3GSxcPg=";
+-    hash = "sha256-lN7u8ve3s3xQg6JiltnsyVRob1vbnzurjp/FUYy10pc=";
++    hash = "sha256-16gv2t1hudIULybmAXK+sMl9MsFATHMGQeZWhmVhrkk=";
    };
  
    postPatch = ''

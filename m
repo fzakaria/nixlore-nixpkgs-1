@@ -1,89 +1,48 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "M0ustach3" <M0ustach3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-ext-applet-privacy-indicator: init at 0.1.2
-Date: Thu, 03 Jul 2025 13:30:00 +0000
-Message-ID: <422092.patch.ec81cbfbfac9@nixpkgs.nixlore.dev>
-In-Reply-To: <422092@nixpkgs.nixlore.dev>
-References: <422092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/backrest: init
+Date: Thu, 03 Jul 2025 13:30:54 +0000
+Message-ID: <422093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422092/commits/ec81cbfbfac9c29299139a31407d62e343ede01d
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422093
+X-GitHub-Login: M0ustach3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package.nix                               | 64 +++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/co/cosmic-ext-applet-privacy-indicator/package.nix
+Backrest NixOS module
 
-diff --git a/pkgs/by-name/co/cosmic-ext-applet-privacy-indicator/package.nix b/pkgs/by-name/co/cosmic-ext-applet-privacy-indicator/package.nix
-new file mode 100644
-index 000000000000..a5bc76d1a065
---- /dev/null
-+++ b/pkgs/by-name/co/cosmic-ext-applet-privacy-indicator/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  just,
-+  libcosmicAppHook,
-+  pipewire,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cosmic-ext-applet-privacy-indicator";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "D-Brox";
-+    repo = "cosmic-ext-applet-privacy-indicator";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LfvnVkyXRl58YAXi98B/c0DXve+tT4picRlT6+t4Hqw=";
-+  };
-+
-+  cargoHash = "sha256-Tbcjnbjyo+FoYtRe5KnPiEzV+1PkzHOnbVDRe/pJul0=";
-+
-+  cargoPatches = [
-+    (fetchpatch {
-+      name = "deduplicate-sctk.patch";
-+      url = "https://patch-diff.githubusercontent.com/raw/D-Brox/cosmic-ext-applet-privacy-indicator/pull/7.diff?full_index=1";
-+      hash = "sha256-BN32JHouyIqJzBR6Mlp2pw/JhU5c6hdtG+P2SEl/0pA=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    just
-+    libcosmicAppHook
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [ pipewire ];
-+
-+  dontUseJustBuild = true;
-+  dontUseJustCheck = true;
-+
-+  justFlags = [
-+    "--set"
-+    "prefix"
-+    (placeholder "out")
-+    "--set"
-+    "bin-src"
-+    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-ext-applet-privacy-indicator"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/D-Brox/cosmic-ext-applet-privacy-indicator/releases/tag/v${finalAttrs.version}";
-+    description = "Privacy indicator applet for the COSMIC Desktop Environment";
-+    homepage = "https://github.com/D-Brox/cosmic-ext-applet-privacy-indicator";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "cosmic-ext-applet-privacy-indicator";
-+    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422093
+base-commit: ca408a904d86814dd942c1930ff560bc314ee3c7

@@ -1,13 +1,13 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
-Date: Thu, 03 Jul 2025 17:03:04 +0000
-Message-ID: <388514.rc2183278568@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 17:53:34 +0000
+Message-ID: <388514.rc2183404133@nixpkgs.nixlore.dev>
 In-Reply-To: <388514.rc2183257237@nixpkgs.nixlore.dev>
 References: <388514@nixpkgs.nixlore.dev> <388514.rc2183257237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#discussion_r2183278568
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#discussion_r2183404133
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  configFile = pkgs.runCommand "configFile" { } ''
 > +    mkdir -p $out/share/fw-fanctrl
 
-also you don't need to create an extra file within `$out` at all, you can just do `jq ... > $out`
+Yeah, that would be even simpler.

@@ -1,48 +1,76 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-ext-applet-minimon: init at 0.8.0
-Date: Thu, 03 Jul 2025 12:23:21 +0000
-Message-ID: <422072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-ext-applet-minimon: init at 0.8.0
+Date: Thu, 03 Jul 2025 12:23:22 +0000
+Message-ID: <422072.patch.8acd25098a32@nixpkgs.nixlore.dev>
+In-Reply-To: <422072@nixpkgs.nixlore.dev>
+References: <422072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422072/commits/8acd25098a327b92df58f70117d3a95be3f779c5
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [minimon-applet](https://github.com/cosmic-utils/minimon-applet), a COSMIC applet for displaying CPU/Memory/Network/Disk/GPU usage in the Panel or Dock.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../co/cosmic-ext-applet-minimon/package.nix  | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422072
-base-commit: a49ae1c47dc97d3c366c1823e0bdd01d0031e2cb
+diff --git a/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix b/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix
+new file mode 100644
+index 000000000000..7bd4356cfa04
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-ext-applet-minimon/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  just,
++  libcosmicAppHook,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cosmic-ext-applet-minimon";
++  version = "0.8.0";
++
++  src = fetchFromGitHub {
++    owner = "cosmic-utils";
++    repo = "minimon-applet";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TK+H9HUgJZxVwcxhot+Jsbs7ZnBBtu5p5xXEahzs298=";
++  };
++
++  cargoHash = "sha256-vNmySJ/bmSPpEHgIGTqs5Lf4GrhRfD6JdqVv+renUy8=";
++
++  nativeBuildInputs = [
++    just
++    libcosmicAppHook
++  ];
++
++  dontUseJustBuild = true;
++  dontUseJustCheck = true;
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++    "--set"
++    "bin-src"
++    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-applet-minimon"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/cosmic-utils/minimon-applet/releases/tag/v${finalAttrs.version}";
++    description = "COSMIC applet for displaying CPU/Memory/Network/Disk/GPU usage in the Panel or Dock";
++    homepage = "https://github.com/cosmic-utils/minimon-applet";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "cosmic-applet-minimon";
++    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
++    platforms = lib.platforms.linux;
++  };
++})

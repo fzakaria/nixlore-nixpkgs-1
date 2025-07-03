@@ -1,46 +1,97 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esphome: rename build-systems to build-system and use versionCheckHook
-Date: Thu, 03 Jul 2025 00:11:11 +0000
-Message-ID: <421938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esphome: rename build-systems to build-system and use versionCheckHook
+Date: Thu, 03 Jul 2025 00:11:12 +0000
+Message-ID: <421938.patch.203fca9a072f@nixpkgs.nixlore.dev>
+In-Reply-To: <421938@nixpkgs.nixlore.dev>
+References: <421938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421938/commits/203fca9a072ff0c918d0adddeb04a12f766d53c6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/es/esphome/package.nix | 33 ++++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/421938
-base-commit: d55716bb59b91ae9d1ced4b1ccdea7a442ecbfdb
+diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
+index a1637948f347..04858f46b74d 100644
+--- a/pkgs/by-name/es/esphome/package.nix
++++ b/pkgs/by-name/es/esphome/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   callPackage,
+   python3Packages,
+   fetchFromGitHub,
+@@ -8,7 +9,7 @@
+   esptool,
+   git,
+   inetutils,
+-  stdenv,
++  versionCheckHook,
+   nixosTests,
+ }:
+ 
+@@ -43,9 +44,8 @@ python.pkgs.buildPythonApplication rec {
+     hash = "sha256-45DhWxBvItl70mx/H42o9PqlIipvzIA/A9H6pKDO2fo=";
+   };
+ 
+-  build-systems = with python.pkgs; [
++  build-system = with python.pkgs; [
+     setuptools
+-    argcomplete
+   ];
+ 
+   nativeBuildInputs = [
+@@ -123,14 +123,17 @@ python.pkgs.buildPythonApplication rec {
+   # Needed for tests
+   __darwinAllowLocalNetworking = true;
+ 
+-  nativeCheckInputs = with python3Packages; [
+-    hypothesis
+-    mock
+-    pytest-asyncio
+-    pytest-cov-stub
+-    pytest-mock
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs =
++    with python3Packages;
++    [
++      hypothesis
++      mock
++      pytest-asyncio
++      pytest-cov-stub
++      pytest-mock
++      pytestCheckHook
++    ]
++    ++ [ versionCheckHook ];
+ 
+   disabledTests = [
+     # race condition, also visible in upstream tests
+@@ -157,10 +160,6 @@ python.pkgs.buildPythonApplication rec {
+     export PATH=$PATH:$out/bin
+   '';
+ 
+-  postCheck = ''
+-    $out/bin/esphome --help > /dev/null
+-  '';
+-
+   postInstall =
+     let
+       argcomplete = lib.getExe' python3Packages.argcomplete "register-python-argcomplete";
+@@ -172,6 +171,10 @@ python.pkgs.buildPythonApplication rec {
+         --fish <(${argcomplete} --shell fish esphome)
+     '';
+ 
++  doInstallCheck = true;
++
++  versionCheckProgramArg = "--version";
++
+   passthru = {
+     dashboard = python.pkgs.esphome-dashboard;
+     updateScript = callPackage ./update.nix { };

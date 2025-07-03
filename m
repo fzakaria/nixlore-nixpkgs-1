@@ -1,44 +1,39 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.7.17 -> 0.7.19
-Date: Thu, 03 Jul 2025 18:15:11 +0000
-Message-ID: <422172.patch.b5ded0281c65@nixpkgs.nixlore.dev>
-In-Reply-To: <422172@nixpkgs.nixlore.dev>
-References: <422172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rundeck-cli: replace `jdk` with `jre11_minimal_headless`
+Date: Thu, 03 Jul 2025 18:16:16 +0000
+Message-ID: <422077.c3033149173@nixpkgs.nixlore.dev>
+In-Reply-To: <422077@nixpkgs.nixlore.dev>
+References: <422077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422172/commits/b5ded0281c65a0c0e72de47308ce56c937d149b8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422077#issuecomment-3033149173
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4943eb406ce298954d313a42306ee4b00f0f5694)
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > ```
+> >  - Attribute `pkgs.jre11_minimal` is a new top-level package using `pkgs.callPackage ./pkgs/development/compilers/openjdk/jre.nix { /* ... */ }`.
+> >   Please define it in pkgs/by-name/jr/jre11_minimal/package.nix instead.
+> >   See `pkgs/by-name/README.md` for more details.
+> >   Since the second `callPackage` argument is not `{ }`, the manual `callPackage` in pkgs/top-level/all-packages.nix is still needed.
+> > 
+> > This PR introduces additional instances of discouraged patterns as listed above. Merging is discouraged but would not break the base branch.
+> > error: Cannot build '/nix/store/n85nmxdi49kxdf1kwnag8v9j8j67p3kf-nixpkgs-vet.drv'.
+> >        Reason: builder failed with exit code 1.
+> >        Output paths:
+> >          /nix/store/dd0iw091h51r6dfa5bsx514p4qjaa007-nixpkgs-vet
+> >        Last 6 log lines:
+> >        > - Attribute `pkgs.jre11_minimal` is a new top-level package using `pkgs.callPackage ./pkgs/development/compilers/openjdk/jre.nix { /* ... */ }`.
+> >        >   Please define it in pkgs/by-name/jr/jre11_minimal/package.nix instead.
+> >        >   See `pkgs/by-name/README.md` for more details.
+> >        >   Since the second `callPackage` argument is not `{ }`, the manual `callPackage` in pkgs/top-level/all-packages.nix is still needed.
+> >        >
+> >        > This PR introduces additional instances of discouraged patterns as listed above. Merging is discouraged but would not break the base branch.
+> >        For full logs, run:
+> >          nix log /nix/store/n85nmxdi49kxdf1kwnag8v9j8j67p3kf-nixpkgs-vet.drv
+> > ```
+> 
+> I don't think there's a better alternative for that. All the other `jreXX_minimal` are defined in `all-packages.nix`, I added it there. I don't see myself adding it in `pkgs/by-name`.
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 167ae1338065..915908c7ce1d 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,17 +18,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.7.17";
-+  version = "0.7.19";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-XZ0wlnj76iWgK6jvckI+bSo75PFKAbqUm6jLBKt9+ys=";
-+    hash = "sha256-p5Wzir6rXdI3piz9K7xyoWhDYhN7sZW9eWEVonvCdlM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-imcz/qzq2p9mwDjaqVzIvz7QY0Hte/WSBNNcLa5Njv0=";
-+  cargoHash = "sha256-RftLwT/I+o86JEIXijB5SJc50ZJ960O/Tricngokan8=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Yes, makes sense.

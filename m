@@ -1,20 +1,21 @@
-From: "Yaksinikos" <Yaksinikos@users.noreply.github.com>
+From: "jaybeckr" <jaybeckr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openmw: custom build of OpenSceneGraph is missing `osgdb_dae.so`
-Date: Wed, 02 Jul 2025 16:20:45 +0000
-Message-ID: <326874.c3028479868@nixpkgs.nixlore.dev>
-In-Reply-To: <326874@nixpkgs.nixlore.dev>
-References: <326874@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wp-cli and php83 conflict
+Date: Thu, 03 Jul 2025 19:19:31 +0000
+Message-ID: <326908.c3033364005@nixpkgs.nixlore.dev>
+In-Reply-To: <326908@nixpkgs.nixlore.dev>
+References: <326908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326874#issuecomment-3028479868
-X-GitHub-Login: Yaksinikos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326908#issuecomment-3033364005
+X-GitHub-Login: jaybeckr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I ran into this same issue with dokploy, sort of got around it by moving `wp-cli` to the build phase in `nixpacks.toml`
+```
+[phases.build]
+nixPkgs = ["...", "wp-cli"]
+```
 
-> This will actually be an even bigger issue in 0.49, because OpenMW won't even launch without the DAE loader, as they added a check upstream.
-
-
-Just updated my OpenMW on Arch Linux, and voila - it's returning "`Missing OSG plugin: osgPlugins-3.6.5/osgdb_dae.so
-`
+which installed 2.6.0, which doesn't have `etc/php.ini`... but also doesn't work with php8.3. Supposedly [2.12.0 is available now](https://www.nixhub.io/packages/wp-cli) - but I can't see a way to specify which version of the package to use (new to nixpacks...)

@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/45] python3Packages.hass-nabucasa: 0.101.0 -> 0.105.0
-Date: Thu, 03 Jul 2025 17:46:05 +0000
-Message-ID: <422162.patch.c6a76b3f4462@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/45] python3Packages.music-assistant-models: 1.1.43 -> 1.1.51
+Date: Thu, 03 Jul 2025 17:46:06 +0000
+Message-ID: <422162.patch.58bdd4e0f529@nixpkgs.nixlore.dev>
 In-Reply-To: <422162@nixpkgs.nixlore.dev>
 References: <422162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/c6a76b3f4462d03ff1e04a0ac33357bdcddf557c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/58bdd4e0f529ee118725b8b6ab458bf77214631e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.105.0
+https://github.com/music-assistant/models/blob/1.1.51/CHANGELOG.md
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 4 ++--
+ .../python-modules/music-assistant-models/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index 09e4965c1e3e..6566a428fc37 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
+index 6cae3bad249d..dd95b30999ba 100644
+--- a/pkgs/development/python-modules/music-assistant-models/default.nix
++++ b/pkgs/development/python-modules/music-assistant-models/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "0.101.0";
-+  version = "0.105.0";
+   pname = "music-assistant-models";
+-  version = "1.1.43"; # Must be compatible with music-assistant-client package
++  version = "1.1.51"; # Must be compatible with music-assistant-client package
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "nabucasa";
-     repo = "hass-nabucasa";
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "models";
      tag = version;
--    hash = "sha256-AxkLvSXGCs31rDcoo0PWqG8p/CC2/oj4XzZ2j882Ma4=";
-+    hash = "sha256-KH6wUh5BRsYox0BPo7BNCS+8KaRtpoWvaQHbcuN89hE=";
+-    hash = "sha256-0SBNxpiBAKlAQe7eJTp+BwGNY52OTt37TksKrp9nfz4=";
++    hash = "sha256-vx0GlW99qDpSRDihP0dYhwgksPdCNj82SATo5TpITa4=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

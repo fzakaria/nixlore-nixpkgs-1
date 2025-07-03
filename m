@@ -1,36 +1,36 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libs3: patch build from upstream PR
-Date: Thu, 03 Jul 2025 06:48:33 +0000
-Message-ID: <421984.patch.c7e528241946@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] deepin.dtk6gui: fix missing #include
+Date: Thu, 03 Jul 2025 06:48:34 +0000
+Message-ID: <421984.patch.bc8319c4d1dd@nixpkgs.nixlore.dev>
 In-Reply-To: <421984@nixpkgs.nixlore.dev>
 References: <421984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421984/commits/c7e5282419462f7cc2fd08b67c4e264930e6c074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421984/commits/bc8319c4d1ddb1c694340a59aadbd38f4b2dc677
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 263099c9650047f318c807479ba0c0e800915d27)
-https://hydra.nixos.org/build/300818887/nixlog/1/tail
----
- pkgs/by-name/li/libs3/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+This happens probably after qt6: 6.9.0 -> 6.9.1,
+though I've only confirmed the issue on 25.05 so far:
+https://hydra.nixos.org/build/301582029/nixlog/1/tail
 
-diff --git a/pkgs/by-name/li/libs3/package.nix b/pkgs/by-name/li/libs3/package.nix
-index 03519d6c4f78..623e0318cbbc 100644
---- a/pkgs/by-name/li/libs3/package.nix
-+++ b/pkgs/by-name/li/libs3/package.nix
-@@ -25,6 +25,11 @@ stdenv.mkDerivation {
-       url = "https://github.com/bji/libs3/pull/112/commits/3c3a1cf915e62b730db854d8007ba835cb38677c.patch";
-       hash = "sha256-+rWRh8dOznHlamc/T9qbgN0E2Rww3Hn94UeErxNDccs=";
-     })
-+    (fetchpatch {
-+      # Fix compilation with new curl
-+      url = "https://github.com/bji/libs3/pull/115/commits/01c8c216128f49936ee3fcf7b66905f8813ea0bd.diff";
-+      hash = "sha256-/8lv+Mi9XtEVlZV/sypp4AY4Wxd7XmKt3S6Q7KCxw6I=";
-+    })
-   ];
- 
+(cherry picked from commit 8f8a9bbeb72509bef2cd9f3a0f717644706f6baa)
+---
+ pkgs/desktops/deepin/library/dtk6gui/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/desktops/deepin/library/dtk6gui/default.nix b/pkgs/desktops/deepin/library/dtk6gui/default.nix
+index 3dcdbe931e97..e66063f416b5 100644
+--- a/pkgs/desktops/deepin/library/dtk6gui/default.nix
++++ b/pkgs/desktops/deepin/library/dtk6gui/default.nix
+@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
    postPatch = ''
+     substituteInPlace src/util/dsvgrenderer.cpp \
+       --replace-fail 'QLibrary("rsvg-2", "2")' 'QLibrary("${lib.getLib librsvg}/lib/librsvg-2.so")'
++    sed '1i#include <pwd.h>' \
++      -i 'src/kernel/dguiapplicationhelper.cpp'
+   '';
+ 
+   nativeBuildInputs = [

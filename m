@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox-guest-modules-mainline: init
-Date: Thu, 03 Jul 2025 15:54:33 +0000
-Message-ID: <421602.c3032783968@nixpkgs.nixlore.dev>
-In-Reply-To: <421602@nixpkgs.nixlore.dev>
-References: <421602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/labels: label stale issues (reapply)
+Date: Thu, 03 Jul 2025 15:58:20 +0000
+Message-ID: <421839.c3032795267@nixpkgs.nixlore.dev>
+In-Reply-To: <421839@nixpkgs.nixlore.dev>
+References: <421839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421602#issuecomment-3032783968
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421839#issuecomment-3032795267
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess anything works for me. I've created #421925 enabling the options in the kernel config and based it on the staging branch. Still need to test it.
+I'm learning so much reading these. Travel should diminish over the next few weeks, so I anticipate being back as a reviewer and contributor.

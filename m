@@ -1,17 +1,28 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ente-auth: init
-Date: Thu, 03 Jul 2025 06:32:34 +0000
-Message-ID: <421940.c3031038105@nixpkgs.nixlore.dev>
-In-Reply-To: <421940@nixpkgs.nixlore.dev>
-References: <421940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Midisnoop
+Date: Thu, 03 Jul 2025 06:33:57 +0000
+Message-ID: <421914.rc2181970626@nixpkgs.nixlore.dev>
+In-Reply-To: <421914.patch.eebcaa95be02@nixpkgs.nixlore.dev>
+References: <421914@nixpkgs.nixlore.dev> <421914.patch.eebcaa95be02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421940#issuecomment-3031038105
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421914#discussion_r2181970626
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Moin and thx for the contribution. A couple of notes + you also must mention the new modules in release notes
+> diff --git a/pkgs/applications/audio/midisnoop/default.nix b/pkgs/applications/audio/midisnoop/default.nix
+> @@ -0,0 +1,70 @@
+> +{
+> +  pkgs ? import <nixpkgs> { },
 
-Thanks for the reply.  I'm new to this, and I'm not sure which release notes I'm supposed to edit.  Do I mention it in the 25.11 release notes?
+First of all, package recipes aren't written like that.
+```suggestion
+  stdenv,
+  lib,
+  fetchFromGitHub,
+  rtmidi,
+  python3,
+  pkg-config,
+```

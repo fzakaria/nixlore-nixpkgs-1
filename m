@@ -1,47 +1,70 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/45] python3Packages.deebot-client: 13.4.0 -> 13.5.0
-Date: Thu, 03 Jul 2025 17:46:03 +0000
-Message-ID: <422162.patch.f98ec00b4c98@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/45] python313Packages.demetriek: 1.2.0 -> 1.3.0
+Date: Thu, 03 Jul 2025 17:46:04 +0000
+Message-ID: <422162.patch.21bb7025b5cd@nixpkgs.nixlore.dev>
 In-Reply-To: <422162@nixpkgs.nixlore.dev>
 References: <422162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/f98ec00b4c98112d768e212e18bea639b1d3abe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/21bb7025b5cdfbc41bc382cd9694ccb3bff2420a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DeebotUniverse/client.py/releases/tag/13.5.0
+Changelog: https://github.com/frenck/python-demetriek/releases/tag/v1.3.0
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/demetriek/default.nix          | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 18ae5e569c1f..43668b02ce9f 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/demetriek/default.nix b/pkgs/development/python-modules/demetriek/default.nix
+index 640649fa1bb7..b68ee3ad2364 100644
+--- a/pkgs/development/python-modules/demetriek/default.nix
++++ b/pkgs/development/python-modules/demetriek/default.nix
+@@ -12,22 +12,20 @@
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
++  syrupy,
+   yarl,
+ }:
  
  buildPythonPackage rec {
-   pname = "deebot-client";
--  version = "13.4.0";
-+  version = "13.5.0";
+   pname = "demetriek";
+-  version = "1.2.0";
++  version = "1.3.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -29,12 +29,12 @@ buildPythonPackage rec {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = version;
--    hash = "sha256-CEE6RDcYQLJ9a8QFYpCURYV8hvs0mLK8R+p68OfHKWQ=";
-+    hash = "sha256-sQCUxctFTa3olNxXdSbFh/xo5ISOAivQ6XvvOmLysB4=";
+-  disabled = pythonOlder "3.11";
+-
+   src = fetchFromGitHub {
+     owner = "frenck";
+     repo = "python-demetriek";
+     tag = "v${version}";
+-    hash = "sha256-KqLkct4Kd8wa5eKYJJq1y/5z5PbO0XaK0aGzs3bm8fs=";
++    hash = "sha256-6vzQaifvQ24LpSQFwPMvEvb1wuyv0iRpLCFHFO9V7sc=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-0WdRkF5UAaPQS3A9DiAe9BuqF0aAaU0c2C0BU3Ue4n0=";
-+    hash = "sha256-Uk9JIrN1w+bwFSG04I3EQGbBV5SArb7G7jcKpVA+ME4=";
-   };
+   postPatch = ''
+@@ -36,11 +34,7 @@ buildPythonPackage rec {
+       --replace-fail "0.0.0" "${version}"
+   '';
  
-   pythonRelaxDeps = [
+-  pythonRelaxDeps = [ "pydantic" ];
+-
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
+   dependencies = [
+     aiohttp
+@@ -56,6 +50,7 @@ buildPythonPackage rec {
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
++    syrupy
+   ];
+ 
+   pythonImportsCheck = [ "demetriek" ];

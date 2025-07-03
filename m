@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetchMinimal: 2.47.0 -> 2.48.0
-Date: Thu, 03 Jul 2025 09:10:53 +0000
-Message-ID: <421989.r2982380627@nixpkgs.nixlore.dev>
-In-Reply-To: <421989@nixpkgs.nixlore.dev>
-References: <421989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: configure redis by default
+Date: Thu, 03 Jul 2025 09:10:54 +0000
+Message-ID: <421813.r2982380725@nixpkgs.nixlore.dev>
+In-Reply-To: <421813@nixpkgs.nixlore.dev>
+References: <421813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421989#pullrequestreview-2982380627
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421813#pullrequestreview-2982380725
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

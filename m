@@ -1,27 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/backrest: init
-Date: Thu, 03 Jul 2025 16:10:30 +0000
-Message-ID: <422093.rc2183178482@nixpkgs.nixlore.dev>
-In-Reply-To: <422093.patch.b6c31d7045fd@nixpkgs.nixlore.dev>
-References: <422093@nixpkgs.nixlore.dev> <422093.patch.b6c31d7045fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awsiotsdk: 1.23.0 -> 1.24.0
+Date: Thu, 03 Jul 2025 16:11:14 +0000
+Message-ID: <422132.r2983788517@nixpkgs.nixlore.dev>
+In-Reply-To: <422132@nixpkgs.nixlore.dev>
+References: <422132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422093#discussion_r2183178482
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422132#pullrequestreview-2983788517
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/backrest.nix b/nixos/modules/services/backup/backrest.nix
-> @@ -0,0 +1,178 @@
-> [...]
-> +    };
-> +
-> +    systemd.services.backrest = {
-> +      description = "Web-accessible backup solution built on top of restic.";
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "network-online.target" ];
-> +      wants = [ "network-online.target" ];
-> +      path = [ pkgs.bash ]; # Needed for the hooks to work
+Approved.
 
-ugh, what hooks?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

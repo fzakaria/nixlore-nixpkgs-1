@@ -1,17 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaderc: 2025.2 -> 2025.3
-Date: Thu, 03 Jul 2025 11:00:55 +0000
-Message-ID: <422031.c3031846078@nixpkgs.nixlore.dev>
-In-Reply-To: <422031@nixpkgs.nixlore.dev>
-References: <422031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: 0.6.0-unstable-2025-06-17 -> 0.6.0-unstable-2025-06-30
+Date: Thu, 03 Jul 2025 11:04:57 +0000
+Message-ID: <421977.r2982741074@nixpkgs.nixlore.dev>
+In-Reply-To: <421977@nixpkgs.nixlore.dev>
+References: <421977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422031#issuecomment-3031846078
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421977#pullrequestreview-2982741074
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If we still want llama.cpp to have latest version on stable
+Approved.
 
-… at least with Vulkan working; other backends seem fine. Not sure what is the best for stable here.
+lgtm
+
+Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>

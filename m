@@ -1,22 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: fix build for musl
-Date: Thu, 03 Jul 2025 09:13:38 +0000
-Message-ID: <422018.rc2182281182@nixpkgs.nixlore.dev>
-In-Reply-To: <422018.rc2182264086@nixpkgs.nixlore.dev>
-References: <422018@nixpkgs.nixlore.dev> <422018.rc2182264086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.9.3 -> 0.9.5
+Date: Thu, 03 Jul 2025 09:14:38 +0000
+Message-ID: <421893.merged.1751534078@nixpkgs.nixlore.dev>
+In-Reply-To: <421893@nixpkgs.nixlore.dev>
+References: <421893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422018#discussion_r2182281182
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421893
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jq/jq/package.nix b/pkgs/by-name/jq/jq/package.nix
-> @@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-K+ZOcSnOyxHVkGKQ66EK9pT7nj5/n8IIoxHcM8qDfrA=";
->    };
->  
-> +  patches = [ ./musl.patch ];
-
-Fixed.
+Merged into master as 84657b64a64cda796bee037c43db8144dd88ac54.

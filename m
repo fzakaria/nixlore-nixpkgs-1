@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_34-bin: mark as insecure because it's EOL; electron-source.electron_34: remove as it's EOL
-Date: Thu, 03 Jul 2025 11:25:14 +0000
-Message-ID: <419903.c3031913130@nixpkgs.nixlore.dev>
-In-Reply-To: <419903@nixpkgs.nixlore.dev>
-References: <419903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: add `passthru.updateScript`
+Date: Thu, 03 Jul 2025 11:34:42 +0000
+Message-ID: <419919.c3031937069@nixpkgs.nixlore.dev>
+In-Reply-To: <419919@nixpkgs.nixlore.dev>
+References: <419919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419903#issuecomment-3031913130
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419919#issuecomment-3031937069
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record, `deltachat-desktop` did bump their electron version recently, but there hasn't been a new release yet. https://github.com/deltachat/deltachat-desktop/commit/3096a7041c9959237b2bcbf36f0b1554056d019a
+Considered building on top, but unfortunately via `sdl2-compat` there is a dependency on util-linux and thus perl-po4a (which is broken on staging). 
+
+Is ggml need for fresh shaderc important enough to have two versions on master?

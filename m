@@ -1,82 +1,33 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] java: add {jre21, jre17, jre11}
-Date: Thu, 03 Jul 2025 19:33:05 +0000
-Message-ID: <422184.patch.91d62f7dfdd9@nixpkgs.nixlore.dev>
-In-Reply-To: <422184@nixpkgs.nixlore.dev>
-References: <422184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
+Date: Thu, 03 Jul 2025 19:36:38 +0000
+Message-ID: <422096.rc2183625430@nixpkgs.nixlore.dev>
+In-Reply-To: <422096.rc2183033895@nixpkgs.nixlore.dev>
+References: <422096@nixpkgs.nixlore.dev> <422096.rc2183033895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422184/commits/91d62f7dfdd9b9e6207fd50cb9fb23fa9c8aa37e
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183625430
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 42 +++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-glY0W/fB57pYrAhIxYSnkJBmqeN6vy0cwrS71CnKeK4=";
+> +  };
+> +
+> +  # Vendor hash for Go dependencies
+> +  vendorHash = "sha256-DBtSC+ePl6dvHqB10FyeojnYoT3mmsWAnbs/lZLibl8=";
+> +
+> +  # Disable tests
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e392aaab28b..5bd3751dc509 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5632,17 +5632,59 @@ with pkgs;
-   openjdk11_headless = javaPackages.compiler.openjdk11.headless;
-   jdk11 = openjdk11;
-   jdk11_headless = openjdk11_headless;
-+  jre11 = callPackage ../development/compilers/openjdk/jre.nix {
-+    jdk = jdk11;
-+    jdkOnBuild = jdk11;
-+    modules = [
-+      "java.se"
-+      "jdk.charsets"
-+      "jdk.localedata"
-+      "jdk.crypto.ec"
-+      "jdk.crypto.cryptoki"
-+      "jdk.security.auth"
-+      "jdk.unsupported"
-+      "jdk.zipfs"
-+    ];
-+  };
- 
-   openjdk17-bootstrap = javaPackages.compiler.openjdk17-bootstrap;
-   openjdk17 = javaPackages.compiler.openjdk17;
-   openjdk17_headless = javaPackages.compiler.openjdk17.headless;
-   jdk17 = openjdk17;
-   jdk17_headless = openjdk17_headless;
-+  jre17 = callPackage ../development/compilers/openjdk/jre.nix {
-+    jdk = jdk17;
-+    jdkOnBuild = jdk17;
-+    modules = [
-+      "java.se"
-+      "jdk.charsets"
-+      "jdk.localedata"
-+      "jdk.crypto.ec"
-+      "jdk.crypto.cryptoki"
-+      "jdk.security.auth"
-+      "jdk.unsupported"
-+      "jdk.zipfs"
-+    ];
-+  };
- 
-   openjdk21 = javaPackages.compiler.openjdk21;
-   openjdk21_headless = javaPackages.compiler.openjdk21.headless;
-   jdk21 = openjdk21;
-   jdk21_headless = openjdk21_headless;
-+  jre21 = callPackage ../development/compilers/openjdk/jre.nix {
-+    jdk = jdk21;
-+    jdkOnBuild = jdk21;
-+    modules = [
-+      "java.se"
-+      "jdk.charsets"
-+      "jdk.localedata"
-+      "jdk.crypto.ec"
-+      "jdk.crypto.cryptoki"
-+      "jdk.security.auth"
-+      "jdk.unsupported"
-+      "jdk.zipfs"
-+    ];
-+  };
- 
-   openjdk23 = javaPackages.compiler.openjdk23;
-   openjdk23_headless = javaPackages.compiler.openjdk23.headless;
+If it's failing to create a cache directory, that probably means it is trying to write to `~/.cache`
+
+Usually we can avoid this by setting `export XDG_CACHE_HOME=$(mktemp -d)` in `preCheck`. If it doesn't support xdg, you can also make all of HOME writable using `writableTmpDirAsHomeHook`.
+
+This is mentioned in a few places throughout the nixpkgs manual, but not in much detail. E.g. "common issues" under https://nixos.org/manual/nixpkgs/stable/#automatic-tests
+
+EDIT: I see this is also discussed here https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183150220

@@ -1,45 +1,46 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/labels: label stale issues (reapply)
-Date: Thu, 03 Jul 2025 07:57:19 +0000
-Message-ID: <421839.rc2182122165@nixpkgs.nixlore.dev>
-In-Reply-To: <421839.rc2180915271@nixpkgs.nixlore.dev>
-References: <421839@nixpkgs.nixlore.dev> <421839.rc2180915271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webrtc-audio-processing: fix build
+Date: Thu, 03 Jul 2025 07:57:52 +0000
+Message-ID: <422001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421839#discussion_r2182122165
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422001
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
-> @@ -367,46 +367,69 @@ jobs:
-> [...]
-> +                  after: cursor
-> +                })
-> +
-> +                // Regex taken from:
-> +                // https://github.com/octokit/plugin-paginate-rest.js/blob/8e5da25f975d2f31dda6b8b588d71f2c768a8df2/src/iterator.ts#L39-L41
-> +                const next = ((allItems.headers.link ?? '').match(/<([^<>]+)>;\s*rel="next"/) ?? [])[1]
-> +                if (next) {
-> +                  cursor = new URL(next).searchParams.get('after')
+## Things done
 
-> Is it not possible to store the whole URL and supply that to the `allItems` query? I guess it'd be something like:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-This could be done with `github.request(...)`, but I think I would need to construct and pass the right headers (token etc.) myself then. I'd rather use the existing octokit methods for that endpoint, though.
+---
 
-> If not, I think this is fine; it _should_ be safe to assume that the "next" link will always contain an `after` cursor query-param all the while the `issues.listForRepo` endpoint _expects_ an `after` cursor parameter.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Yeah, I think this is solid reasoning. If they expect this parameter and return an error about it when not used, then we should be able to assume the parameter is given on that link, too.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-If that ever changes, what we really want is, to have an error thrown instead of a silent failure. And I think that should be the case here - if the name of `after` is changed, the request will eventually fail with the same error we got before about cursor pagination. So this should be OK.
-
-> I guess it is still possible that this would break if github ever decide to add _additional_ context parameters to these links, if so, we could consider storing _all_ query parameters in the workflow artifact and passing them all to `issues.listForRepo`?
-
-The problem is also that we need defaults for when there is no "next" URL. This means we still need to peek into those query parameters to see which are set and which are not.
-
-Also, there is one more thing to consider: **If** we ever change the parameters we give to `listForRepo`, this would introduce a lengthy delay until they take effect. We'd keep re-using the parameters from the stored URL, instead of the new URL, until there is no next link anymore. Only at this time, we'd fall back to the default.
-
-With the current approach of only extracting the cursor, the changes would take effect immediately.
-
-Thus, I'd rather keep that as-is.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422001
+base-commit: ca03001b2b884f858d7101c2ad196f2deaa44c66

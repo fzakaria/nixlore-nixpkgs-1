@@ -1,29 +1,29 @@
 From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.fastlite: init at 0.2.0
-Date: Thu, 03 Jul 2025 10:07:47 +0000
-Message-ID: <422035.patch.2393938a2ec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.fasthtml: init at 0.12.21
+Date: Thu, 03 Jul 2025 10:07:48 +0000
+Message-ID: <422035.patch.c69f0d02c057@nixpkgs.nixlore.dev>
 In-Reply-To: <422035@nixpkgs.nixlore.dev>
 References: <422035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422035/commits/2393938a2ec8c7a4ee2299accfa348268a67ab78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422035/commits/c69f0d02c05772d9136d654e76edc8465662ad98
 X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fastlite/default.nix       | 46 +++++++++++++++++++
+ .../python-modules/fasthtml/default.nix       | 62 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastlite/default.nix
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fasthtml/default.nix
 
-diff --git a/pkgs/development/python-modules/fastlite/default.nix b/pkgs/development/python-modules/fastlite/default.nix
+diff --git a/pkgs/development/python-modules/fasthtml/default.nix b/pkgs/development/python-modules/fasthtml/default.nix
 new file mode 100644
-index 000000000000..5dcf01041461
+index 000000000000..582f00219af1
 --- /dev/null
-+++ b/pkgs/development/python-modules/fastlite/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/fasthtml/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,19 +32,27 @@ index 000000000000..5dcf01041461
 +  nix-update-script,
 +
 +  fastcore,
-+  apswutils,
++  python-dateutil,
++  starlette,
++  oauthlib,
++  itsdangerous,
++  uvicorn,
++  httpx,
++  fastlite,
++  python-multipart,
++  beautifulsoup4,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fastlite";
-+  version = "0.2.0";
++  pname = "fasthtml";
++  version = "0.12.21";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "AnswerDotAI";
-+    repo = "fastlite";
++    repo = "fasthtml";
 +    rev = version;
-+    hash = "sha256-ByP1KuM89WE5te5FAr78Gevq2gjjotQ21B23/xVbdMo=";
++    hash = "sha256-atumS2tbOEzSiqizVlU1AvBXHMuTIJhNeQTMVfz1fkY=";
 +  };
 +
 +  build-system = [
@@ -53,33 +61,41 @@ index 000000000000..5dcf01041461
 +
 +  dependencies = [
 +    fastcore
-+    apswutils
++    python-dateutil
++    starlette
++    oauthlib
++    itsdangerous
++    uvicorn
++    httpx
++    fastlite
++    python-multipart
++    beautifulsoup4
 +  ];
 +
 +  pythonImportsCheck = [
-+    "fastlite"
++    "fasthtml"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "A bit of extra usability for sqlite";
-+    homepage = "https://github.com/AnswerDotAI/fastlite";
-+    changelog = "https://github.com/AnswerDotAI/fastlite/blob/${src.rev}/CHANGELOG.md";
++    description = "The fastest way to create an HTML app";
++    homepage = "https://github.com/AnswerDotAI/fasthtml";
++    changelog = "https://github.com/AnswerDotAI/fasthtml/blob/${src.rev}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ x123 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index be7335989d54..dbc919baf9d7 100644
+index dbc919baf9d7..01154612e7b0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4936,6 +4936,8 @@ self: super: with self; {
+@@ -4930,6 +4930,8 @@ self: super: with self; {
  
-   fastjsonschema = callPackage ../development/python-modules/fastjsonschema { };
+   fastexcel = callPackage ../development/python-modules/fastexcel { };
  
-+  fastlite = callPackage ../development/python-modules/fastlite { };
++  fasthtml = callPackage ../development/python-modules/fasthtml { };
 +
-   fastmcp = callPackage ../development/python-modules/fastmcp { };
+   fastimport = callPackage ../development/python-modules/fastimport { };
  
-   fastmri = callPackage ../development/python-modules/fastmri { };
+   fastjet = callPackage ../development/python-modules/fastjet { };

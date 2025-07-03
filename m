@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] dnstake: refactor and mark as broken on darwin
-Date: Mon, 30 Jun 2025 12:38:30 +0000
-Message-ID: <408959.closed.1751287110@nixpkgs.nixlore.dev>
-In-Reply-To: <408959@nixpkgs.nixlore.dev>
-References: <408959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqids: 0.5.1 -> 0.5.2
+Date: Thu, 03 Jul 2025 10:12:52 +0000
+Message-ID: <408858.c3031698760@nixpkgs.nixlore.dev>
+In-Reply-To: <408858@nixpkgs.nixlore.dev>
+References: <408858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408959
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408858#issuecomment-3031698760
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-25.05`:
+- #422036

@@ -1,13 +1,13 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "Vanadium5000" <Vanadium5000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 15:38:49 +0000
-Message-ID: <422096.rc2183118293@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 15:39:26 +0000
+Message-ID: <422096.rc2183119533@nixpkgs.nixlore.dev>
 In-Reply-To: <422096.rc2183112547@nixpkgs.nixlore.dev>
 References: <422096@nixpkgs.nixlore.dev> <422096.rc2183112547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183118293
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183119533
+X-GitHub-Login: Vanadium5000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # Metadata for the package
 
-If you really need to disable tests, explain the reason here.
+They fail

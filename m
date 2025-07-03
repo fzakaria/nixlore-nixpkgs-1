@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libxslt: Fix three security issues
-Date: Thu, 03 Jul 2025 08:33:07 +0000
-Message-ID: <418055.c3031375784@nixpkgs.nixlore.dev>
-In-Reply-To: <418055@nixpkgs.nixlore.dev>
-References: <418055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitmproxy: Fix broken build
+Date: Thu, 03 Jul 2025 09:57:02 +0000
+Message-ID: <418038.c3031652169@nixpkgs.nixlore.dev>
+In-Reply-To: <418038@nixpkgs.nixlore.dev>
+References: <418038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418055#issuecomment-3031375784
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418038#issuecomment-3031652169
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.05`:
-- #422011
+@vcunat https://github.com/NixOS/nixpkgs/pull/422038 I just need to double check the docs have i followed the correct process for backporting.

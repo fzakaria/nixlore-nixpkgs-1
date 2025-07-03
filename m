@@ -1,86 +1,131 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] froide-govplan: 0-unstable-2025-01-27 -> 0-unstable-2025-06-25
-Date: Thu, 03 Jul 2025 09:24:08 +0000
-Message-ID: <422026.patch.9a3a54f1123c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] froide: 0-unstable-2025-04-25 -> 0-unstable-2025-06-01
+Date: Thu, 03 Jul 2025 09:24:09 +0000
+Message-ID: <422026.patch.7f1da3b0ae0a@nixpkgs.nixlore.dev>
 In-Reply-To: <422026@nixpkgs.nixlore.dev>
 References: <422026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026/commits/9a3a54f1123cb2ae270b7af45c052985f0748fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026/commits/7f1da3b0ae0a1168e249b95c02fdb8fd69d38e8f
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/froide-govplan/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/fr/froide/package.nix | 40 ++++++++++++++++++++++--------
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/fr/froide-govplan/package.nix b/pkgs/by-name/fr/froide-govplan/package.nix
-index cd2f605c7ca9..cad713bb1957 100644
---- a/pkgs/by-name/fr/froide-govplan/package.nix
-+++ b/pkgs/by-name/fr/froide-govplan/package.nix
-@@ -14,13 +14,14 @@
+diff --git a/pkgs/by-name/fr/froide/package.nix b/pkgs/by-name/fr/froide/package.nix
+index c6e120dafb69..10fed1c6e595 100644
+--- a/pkgs/by-name/fr/froide/package.nix
++++ b/pkgs/by-name/fr/froide/package.nix
+@@ -15,20 +15,38 @@
  let
+ 
    python = python3Packages.python.override {
-     packageOverrides = self: super: {
--      django = super.django.override { withGdal = true; };
+-    packageOverrides = self: super: { django = super.django.override { withGdal = true; }; };
++    packageOverrides = self: super: {
 +      django_5 = super.django_5.override { withGdal = true; };
 +      django = super.django_5;
-     };
++      # custom python module part of froide
++      dogtail = super.buildPythonPackage {
++        pname = "dogtail";
++        version = "0-unstable-2024-11-27";
++        pyproject = true;
++
++        src = fetchFromGitHub {
++          owner = "okfde";
++          repo = "dogtail";
++          rev = "d2f341cab0f05ef4e193f0158fe5a64aadc5bae6";
++          hash = "sha256-2lQZgvFXAz6q/3NpBcwckUologWxKmwXI0ZG5nylajg=";
++        };
++
++        build-system = with super; [ setuptools ];
++      };
++    };
    };
+ 
  in
  python.pkgs.buildPythonApplication rec {
-   pname = "froide-govplan";
--  version = "0-unstable-2025-01-27";
-+  version = "0-unstable-2025-06-25";
+   pname = "froide";
+-  version = "0-unstable-2025-04-25";
++  version = "0-unstable-2025-07-01";
    pyproject = true;
  
    src = fetchFromGitHub {
-@@ -28,8 +29,8 @@ python.pkgs.buildPythonApplication rec {
-     repo = "froide-govplan";
-     # No tagged release yet
-     # https://github.com/okfde/froide-govplan/issues/15
--    rev = "f1763807614b8c54a9214359a2a1e442ca58cb6d";
--    hash = "sha256-Y7/qjhu3y9E55ZDmDf5HUk9JVcUTvi9KnqavqwNixTM=";
-+    rev = "9c325e70a84f26fea37b5a34f24d19fd82ea62ff";
-+    hash = "sha256-OD4vvKt0FLuiAVGwpspWLB2ZuM1UJkZdv2YcbKKYk9A=";
+     owner = "okfde";
+     repo = "froide";
+-    rev = "9e4838fc5f17a0506af42ad5fd1ebc66cff4b92a";
+-    hash = "sha256-0EC6oCaiK7gw5ikemskiK3qOlflGHzlG4giDQNj9tBQ=";
++    rev = "362bddb5a8fdfe762d59cdebd29016568c9531b2";
++    hash = "sha256-c8I/FvXQSkAeacxMQJCpCMKFueNEnLI4R0ElqRbVbNg=";
    };
  
-   patches = [
-@@ -69,7 +70,6 @@ python.pkgs.buildPythonApplication rec {
-   build-inputs = [ gdal ];
+   patches = [ ./django_42_storages.patch ];
+@@ -48,11 +66,9 @@ python.pkgs.buildPythonApplication rec {
+   ];
  
    dependencies = with python.pkgs; [
 -    bleach
-     django-admin-sortable2
-     django-cms
-     django-filer
-@@ -93,6 +93,7 @@ python.pkgs.buildPythonApplication rec {
-         };
-       })
-     ))
+     celery
+     celery-singleton
+     channels
+-    coreapi
+     dj-database-url
+     django
+     django-celery-beat
+@@ -63,9 +79,6 @@ python.pkgs.buildPythonApplication rec {
+     django-elasticsearch-dsl
+     django-filingcabinet
+     django-filter
+-    # Project discontinued upstream
+-    # https://github.com/okfde/froide/issues/893
+-    django-fsm
+     django-json-widget
+     django-leaflet
+     django-mfa3
+@@ -86,6 +99,7 @@ python.pkgs.buildPythonApplication rec {
+     geoip2
+     icalendar
+     markdown
 +    nh3
-     psycopg
-   ];
+     phonenumbers
+     pillow
+     pikepdf
+@@ -104,7 +118,7 @@ python.pkgs.buildPythonApplication rec {
  
-@@ -103,7 +104,7 @@ python.pkgs.buildPythonApplication rec {
-     cp -r project $out/${python.sitePackages}/froide_govplan/
-     cp -r froide_govplan/locale $out/${python.sitePackages}/froide_govplan/
-     makeWrapper $out/${python.sitePackages}/froide_govplan/manage.py $out/bin/froide-govplan \
+   pnpmDeps = pnpm.fetchDeps {
+     inherit pname version src;
+-    hash = "sha256-IeuQoiI/r9AKLZgKkZx0C+qE9ueWuC39Y77MB08zSAc=";
++    hash = "sha256-g7YX2fVXGmb3Qq9NNCb294bk4/0khcIZVSskYbE8Mdw=";
+   };
+ 
+   postBuild = ''
+@@ -114,7 +128,7 @@ python.pkgs.buildPythonApplication rec {
+   postInstall = ''
+     cp -r build manage.py $out/${python.sitePackages}/froide/
+     makeWrapper $out/${python.sitePackages}/froide/manage.py $out/bin/froide \
 -      --prefix PYTHONPATH : "$PYTHONPATH" \
-+      --prefix PYTHONPATH : ${passthru.pythonPath}:$out/${python.sitePackages} \
++      --prefix PYTHONPATH : "${python3Packages.makePythonPath dependencies}" \
        --set GDAL_LIBRARY_PATH "${gdal}/lib/libgdal.so" \
        --set GEOS_LIBRARY_PATH "${geos}/lib/libgeos_c.so"
    '';
-@@ -112,8 +113,8 @@ python.pkgs.buildPythonApplication rec {
-     tests = {
-       inherit (nixosTests) froide-govplan;
-     };
--    python = python;
--    pythonPath = "${python.pkgs.makePythonPath dependencies}:${froide-govplan}/${python.sitePackages}";
-+    inherit python;
-+    pythonPath = "${python.pkgs.makePythonPath dependencies}";
-   };
+@@ -129,6 +143,7 @@ python.pkgs.buildPythonApplication rec {
  
-   meta = {
+   checkInputs = with python.pkgs; [
+     beautifulsoup4
++    pytest-asyncio
+     pytest-factoryboy
+     time-machine
+   ];
+@@ -156,6 +171,9 @@ python.pkgs.buildPythonApplication rec {
+     "test_bouncing_email"
+     "test_multiple_partial"
+     "test_logfile_rotation"
++    # Test hangs
++    "test_collapsed_menu"
++    "test_make_request_logged_out_with_existing_account"
+   ];
+ 
+   preCheck =

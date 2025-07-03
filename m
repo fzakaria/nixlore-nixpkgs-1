@@ -1,33 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.vscode-pylance: 2025.6.1 -> 2025.6.2
-Date: Thu, 03 Jul 2025 21:25:45 +0000
-Message-ID: <422223.patch.862b1fcc1f02@nixpkgs.nixlore.dev>
-In-Reply-To: <422223@nixpkgs.nixlore.dev>
-References: <422223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_31: 1.31.9+k3s1 -> 1.31.10+k3s1
+Date: Thu, 03 Jul 2025 21:28:46 +0000
+Message-ID: <422171.c3033725596@nixpkgs.nixlore.dev>
+In-Reply-To: <422171@nixpkgs.nixlore.dev>
+References: <422171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422223/commits/862b1fcc1f02323f46ce8e6a443491a405402848
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422171#issuecomment-3033725596
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-python.vscode-pylance/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>  1 package failed to build:
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-index b921ce256ec5..7a64e5164798 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "vscode-pylance";
-     publisher = "MS-python";
--    version = "2025.6.1";
--    hash = "sha256-rmG57PU1kwFdogaeyxUDfJ6ZOOxWFXp+RbO7hoExvG4=";
-+    version = "2025.6.2";
-+    hash = "sha256-XHy5k/1X+TH7iQDJBSk1xSofkizd3XQttoiaPG1DNZw=";
-   };
- 
-   buildInputs = [ pyright ];
+Weird, I get the same error when running `nixpkgs-review` on the PR but running the update script locally gives the same diff and I can build `k3s_1_31` directly from the update branch without problems.
+
+Edit:
+
+`nix-build -A k3s_1_31 https://github.com/r-ryantm/nixpkgs/archive/7aedd60c3f02b2335761ce76af99245229e0bc1f.tar.gz` also works fine, could this be a problem with `nixpkgs-review`?

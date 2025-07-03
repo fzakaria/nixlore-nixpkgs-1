@@ -1,46 +1,30 @@
-From: "aquada" <aquada@users.noreply.github.com>
+From: "Zer0-" <Zer0-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Backrest: SSH executable not found when adding a repo
-Date: Thu, 03 Jul 2025 08:22:56 +0000
-Message-ID: <422004@nixpkgs.nixlore.dev>
+Subject: ungoogled-chromium: Freezes on startup
+Date: Thu, 03 Jul 2025 08:25:43 +0000
+Message-ID: <422005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422004
-X-GitHub-Login: aquada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422005
+X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (25.11)
+- Stable (25.05)
 
 ### Describe the bug
 
-[unknown] command "/home/dan/.local/share/backrest/restic cat config -o sftp.args=-oBatchMode=yes" failed: exit status 1
-Output:
-Fatal: unable to open repository at sftp://192.168.0.221:/test: exec: "ssh": executable file not found in $PATH
-
-
-Platform Info
-
-    NixOS (unstable) Linux
-    Backrest Version 1.8.1
-
-Additional context
-Installed from NixOS package
-Same issue as described here https://github.com/garethgeorge/backrest/issues/50#issue-2082796028 and [here](https://github.com/garethgeorge/backrest/issues/832#issuecomment-3025863078)
+The browser launches, everything is fine for a few seconds on the start page but it quickly hangs for a minute and then exists.
 
 ### Steps to reproduce
 
-Add repo
-    Fill in details with any SFTP server
-    Click on Test Configuration
-    See error
-
+Add `ungoogled-chromium` to your package set in configuration.nix and run `chromium-browser` in bash.
 
 ### Expected behaviour
 
-Repo should add without error
+The browser continues to be interactive to be able to browse the web.
 
 ### Screenshots
 
@@ -49,32 +33,32 @@ _No response_
 ### Relevant log output
 
 ```console
-
+[13479:13494:0703/041827.623638:ERROR:net/cert/ev_root_ca_metadata.cc:162] Failed to decode OID: 0
+[13517:13530:0703/041827.735018:ERROR:net/socket/ssl_client_socket_impl.cc:897] handshake failed; returned -1, SSL error code 1, net_error -202
+Segmentation fault (core dumped)
 ```
 
 ### Additional context
 
-_No response_
+That output is from the terminal (xterm). I'm on NixOS 25.05, I use X11 and XMonad with the modesetting driver, but I don't think it's my graphics stack that's causing issues.
 
 ### System metadata
 
-nix-shell -p nix-info --run "nix-info -m"                     
 ```
  - system: `"x86_64-linux"`
- - host os: `Linux 6.12.35, NixOS, 25.11 (Xantusia), 25.11pre823481.3016b4b15d13`
+ - host os: `Linux 6.12.35, NixOS, 25.05 (Warbler), 25.05.805252.b43c397f6c21`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(dan): `""`
- - channels(root): `"nixos, nixos-hardware"`
- - nixpkgs: `/nix/store/l9fdfiyxfnrsmahvdwqrc5lmqxkkv0l0-nixos/nixos`
-
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(zero): `""`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/q0b32kq4djk8iz4bs93hkz3ldrnbvfbb-nixos-25.05/nixos`
 ```
 
 ### Notify maintainers
 
 
-@interdependence 
+
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
@@ -94,4 +78,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/422004
+GitHub: https://github.com/NixOS/nixpkgs/issues/422005

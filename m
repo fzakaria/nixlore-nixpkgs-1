@@ -1,70 +1,91 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] rundeck-cli: replace `jdk` with `jre11_minimal_headless`
-Date: Thu, 03 Jul 2025 12:39:23 +0000
-Message-ID: <422077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] jre: fix missing `meta`, simplify the expression
+Date: Thu, 03 Jul 2025 12:39:24 +0000
+Message-ID: <422077.patch.73661d9fb41c@nixpkgs.nixlore.dev>
+In-Reply-To: <422077@nixpkgs.nixlore.dev>
+References: <422077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422077/commits/73661d9fb41c06ea7399eeb08972bf9792997b0b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AUR is using `jre` headless: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=rundeck-cli
-```console
-❯ jj new master
-Working copy  (@) now at: uzlzznkk d23c3bdb (empty) (no description set)
-Parent commit (@-)      : tquuqqtv c78a8b3d master* | (empty) nxwitness-client: init at 6.0.3.40736 (#421568)
-Added 12 files, modified 237 files, removed 9 files
-
-❯ nix-build -A rundeck-cli
-/nix/store/744v19iaf7hsy0pp45abp6fkzvbrfjjq-rundeck-cli-2.0.8
-
-❯ nix path-info -Sh ./result
-/nix/store/744v19iaf7hsy0pp45abp6fkzvbrfjjq-rundeck-cli-2.0.8    913.9 MiB
-
-❯ jj new push-moxrzxukvypt
-Working copy  (@) now at: pnzrnyvm 71f04d3e (empty) (no description set)
-Parent commit (@-)      : rlktkknp d50165fd push-moxrzxukvypt | rundeck-cli: 2.0.8 -> 2.0.9
-Added 9 files, modified 237 files, removed 12 files
-
-❯ nix-build -A rundeck-cli
-/nix/store/n5n6dm38zkla4biy5cmvawrx7kb7qa8i-rundeck-cli-2.0.9
-
-❯ nix path-info -Sh ./result
-/nix/store/n5n6dm38zkla4biy5cmvawrx7kb7qa8i-rundeck-cli-2.0.9     93.2 MiB
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/compilers/openjdk/jre.nix | 55 ++++++++++++----------
+ 1 file changed, 30 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422077
-base-commit: ca408a904d86814dd942c1930ff560bc314ee3c7
+diff --git a/pkgs/development/compilers/openjdk/jre.nix b/pkgs/development/compilers/openjdk/jre.nix
+index 2370774cef29..9e9498f4d6dc 100644
+--- a/pkgs/development/compilers/openjdk/jre.nix
++++ b/pkgs/development/compilers/openjdk/jre.nix
+@@ -7,38 +7,43 @@
+   modules ? [ "java.base" ],
+ }:
+ 
+-let
+-  jre = stdenv.mkDerivation {
+-    pname = "${jdk.pname}-minimal-jre";
+-    version = jdk.version;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "${jdk.pname}-minimal-jre";
++  version = jdk.version;
+ 
+-    nativeBuildInputs = [ jdkOnBuild ];
+-    buildInputs = [ jdk ];
+-    strictDeps = true;
++  nativeBuildInputs = [ jdkOnBuild ];
++  buildInputs = [ jdk ];
++  strictDeps = true;
+ 
+-    dontUnpack = true;
++  dontUnpack = true;
+ 
+-    # Strip more heavily than the default '-S', since if you're
+-    # using this derivation you probably care about this.
+-    stripDebugFlags = [ "--strip-unneeded" ];
++  # Strip more heavily than the default '-S', since if you're
++  # using this derivation you probably care about this.
++  stripDebugFlags = [ "--strip-unneeded" ];
+ 
+-    buildPhase = ''
+-      runHook preBuild
++  buildPhase = ''
++    runHook preBuild
+ 
+-      jlink --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
++    jlink --module-path ${jdk}/lib/openjdk/jmods --add-modules ${lib.concatStringsSep "," modules} --output $out
+ 
+-      runHook postBuild
+-    '';
++    runHook postBuild
++  '';
+ 
+-    dontInstall = true;
++  dontInstall = true;
+ 
+-    passthru = {
+-      home = "${jre}";
+-      tests = {
+-        jre_minimal-hello = callPackage ./tests/test_jre_minimal.nix { };
+-        jre_minimal-hello-logging = callPackage ./tests/test_jre_minimal_with_logging.nix { };
+-      };
++  passthru = {
++    home = "${finalAttrs.finalPackage}";
++    tests = {
++      jre_minimal-hello = callPackage ./tests/test_jre_minimal.nix { };
++      jre_minimal-hello-logging = callPackage ./tests/test_jre_minimal_with_logging.nix { };
+     };
+   };
+-in
+-jre
++
++  meta = jdk.meta // {
++    description = "Minimal JRE for OpenJDK ${jdk.version}";
++    longDescription = ''
++      This is a minimal JRE built from OpenJDK, containing only the specified modules.
++      It is suitable for running Java applications that do not require the full JDK.
++    '';
++  };
++})

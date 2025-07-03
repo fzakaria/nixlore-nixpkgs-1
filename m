@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/monero: add `environmentFile` option
-Date: Thu, 03 Jul 2025 17:23:01 +0000
-Message-ID: <421759.r2983992268@nixpkgs.nixlore.dev>
-In-Reply-To: <421759@nixpkgs.nixlore.dev>
-References: <421759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Enable Virtualbox guest modules
+Date: Thu, 03 Jul 2025 17:28:51 +0000
+Message-ID: <421925.c3033026023@nixpkgs.nixlore.dev>
+In-Reply-To: <421925@nixpkgs.nixlore.dev>
+References: <421925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421759#pullrequestreview-2983992268
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421925#issuecomment-3033026023
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks, good: I left just a couple more suggestions.
-I will test this as soon as I have some spare time.
+I meant what do they do about the out-of-tree modules?  Just not provide them?

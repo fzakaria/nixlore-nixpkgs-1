@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: configure redis by default
-Date: Thu, 03 Jul 2025 09:11:31 +0000
-Message-ID: <421813.c3031502678@nixpkgs.nixlore.dev>
-In-Reply-To: <421813@nixpkgs.nixlore.dev>
-References: <421813@nixpkgs.nixlore.dev>
+Subject: Re: jellyfin-tui: versionCheckPhase failed
+Date: Thu, 03 Jul 2025 09:11:43 +0000
+Message-ID: <421967.c3031503247@nixpkgs.nixlore.dev>
+In-Reply-To: <421967@nixpkgs.nixlore.dev>
+References: <421967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421813#issuecomment-3031502678
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421967#issuecomment-3031503247
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@provokateurin do you have an opinion on this?
-
-The rationale that @SuperSandro2000 gave me for this is doing https://docs.nextcloud.com/server/31/admin_manual/configuration_files/files_locking_transactional.html via Redis is the most sensible option.
+Thanks for report. Could you please check if the fix works for you in #422013？

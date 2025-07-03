@@ -1,31 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lgtv-ip-control: init at 4.3.0
-Date: Thu, 03 Jul 2025 13:51:36 +0000
-Message-ID: <421943.rc2182854566@nixpkgs.nixlore.dev>
-In-Reply-To: <421943.patch.f7171c04b5a1@nixpkgs.nixlore.dev>
-References: <421943@nixpkgs.nixlore.dev> <421943.patch.f7171c04b5a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tenacity: add darwin support
+Date: Thu, 03 Jul 2025 13:54:40 +0000
+Message-ID: <421896.rc2182861647@nixpkgs.nixlore.dev>
+In-Reply-To: <421896.rc2182847957@nixpkgs.nixlore.dev>
+References: <421896@nixpkgs.nixlore.dev> <421896.rc2182847957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421943#discussion_r2182854566
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421896#discussion_r2182861647
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lg/lgtv-ip-control/package.nix b/pkgs/by-name/lg/lgtv-ip-control/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/te/tenacity/package.nix b/pkgs/by-name/te/tenacity/package.nix
+> @@ -56,31 +58,56 @@ stdenv.mkDerivation rec {
 > [...]
-> +    install -Dm755 bin/lgtv-ip-control.cjs $out/bin/lgtv-ip-control
-> +    cp -r dist $out/dist
-> +    cp -r node_modules $out/node_modules
-> +    runHook postInstall
-> +  '';
+> +  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    mkdir $out/{bin,Applications}
+> +    mv $out/{,Applications/}Tenacity.app
 > +
-> +  meta = {
-> +    changelog = "https://github.com/WesSouza/lgtv-ip-control/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+> +    # Symlinking the binary is insufficient as it would be unable to
+> +    # find the bundle resources
+> +    cat << EOF > "$out/bin/tenacity"
+> +    #!${stdenvNoCC.shell}
 
-Oops, I didn't pay attention to the source.
-```suggestion
-    changelog = "https://github.com/WesSouza/lgtv-ip-control/blob/v${finalAttrs.version}/CHANGELOG.md";
-```
-Apologies for misinformation
+Thanks!

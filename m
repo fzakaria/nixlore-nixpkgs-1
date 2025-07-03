@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/45] python3Packages.aiosomecomfort: 0.0.32 -> 0.0.34
-Date: Thu, 03 Jul 2025 17:46:00 +0000
-Message-ID: <422162.patch.edbf86f97a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/45] python3Packages.airtouch5py: 0.2.11 -> 0.3.0
+Date: Thu, 03 Jul 2025 17:46:01 +0000
+Message-ID: <422162.patch.a917d6fd2dd8@nixpkgs.nixlore.dev>
 In-Reply-To: <422162@nixpkgs.nixlore.dev>
 References: <422162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/edbf86f97a3b8f0e5ffd5d6854f3ca39ef870f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/a917d6fd2dd85a1bac5210f9f8744d77a77171fc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mkmer/AIOSomecomfort/releases/tag/0.0.34
+https://github.com/danzel/airtouch5py/releases/tag/0.3.0
 ---
- pkgs/development/python-modules/aiosomecomfort/default.nix | 4 ++--
+ pkgs/development/python-modules/airtouch5py/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiosomecomfort/default.nix b/pkgs/development/python-modules/aiosomecomfort/default.nix
-index da49c8107a1d..43256333cdcb 100644
---- a/pkgs/development/python-modules/aiosomecomfort/default.nix
-+++ b/pkgs/development/python-modules/aiosomecomfort/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/airtouch5py/default.nix b/pkgs/development/python-modules/airtouch5py/default.nix
+index 6a1b4a57c96a..52b85fdefa0e 100644
+--- a/pkgs/development/python-modules/airtouch5py/default.nix
++++ b/pkgs/development/python-modules/airtouch5py/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "aiosomecomfort";
--  version = "0.0.32";
-+  version = "0.0.34";
+   pname = "airtouch5py";
+-  version = "0.2.11";
++  version = "0.3.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "mkmer";
-     repo = "AIOSomecomfort";
+   disabled = pythonOlder "3.10";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "danzel";
+     repo = "airtouch5py";
      tag = version;
--    hash = "sha256-5hWnKv5ZOfPvBfDQ/0mUAYbPtjMFd1/RdriQ1APIXXg=";
-+    hash = "sha256-aHqroDhMYlBF20JNSMZDkfYvio15XTrG+9NANSTC1Fw=";
+-    hash = "sha256-qJSqgdT1G26JOEjmsQv07IdWvApFvtHIdRGi9TFaKZ8=";
++    hash = "sha256-St2FjyUXyTmy0shQfUzuB+lUSaadEyjdNJJkQA4aCxQ=";
    };
  
-   build-system = [
+   build-system = [ poetry-core ];

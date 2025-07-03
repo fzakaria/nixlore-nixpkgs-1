@@ -1,49 +1,93 @@
-From: "different-name" <different-name@users.noreply.github.com>
+From: "Different" <hello@different-name.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.srctools: init at 2.6.0
-Date: Thu, 03 Jul 2025 22:12:30 +0000
-Message-ID: <422236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.srctools: init at 2.6.0 srctools provides modules for working with Valve's Source Engine file formats
+Date: Thu, 03 Jul 2025 22:12:31 +0000
+Message-ID: <422236.patch.eff700051b6b@nixpkgs.nixlore.dev>
+In-Reply-To: <422236@nixpkgs.nixlore.dev>
+References: <422236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422236/commits/eff700051b6b12c65bf357eeda2537cf413b3264
 X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`srctools` provides modules for working with Valve's Source Engine file formats
-https://github.com/TeamSpen210/srctools/tree/02dec4db5f691571cc53a78bd74bb2ff4e32ae0c
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/srctools/default.nix       | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/srctools/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422236
-base-commit: dbe18835a88a1572f2ece46eac03be2f920590ea
+diff --git a/pkgs/development/python-modules/srctools/default.nix b/pkgs/development/python-modules/srctools/default.nix
+new file mode 100644
+index 000000000000..117a97e5b39a
+--- /dev/null
++++ b/pkgs/development/python-modules/srctools/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  meson,
++  meson-python,
++  cython_3_1,
++  attrs,
++  useful-types,
++  pytestCheckHook,
++  pillow,
++  pytest-regressions,
++  dirty-equals,
++}:
++let
++  pname = "srctools";
++  version = "2.6.0";
++in
++buildPythonPackage {
++  inherit pname version;
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-QHPRSgu3i443kLeLeJXVpPP0hqMbsi4lScAYHrrfWEM=";
++  };
++
++  build-system = [
++    meson
++    meson-python
++    cython_3_1
++  ];
++
++  dependencies = [
++    attrs
++    useful-types
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pillow
++    pytest-regressions
++    dirty-equals
++  ];
++
++  pythonImportsCheck = [ "srctools" ];
++
++  meta = {
++    description = "Modules for working with Valve's Source Engine file formats";
++    homepage = "https://github.com/TeamSpen210/srctools";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ different-name ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 324afdf61bbe..96b3f0530ed8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16967,6 +16967,8 @@ self: super: with self; {
+ 
+   squarify = callPackage ../development/python-modules/squarify { };
+ 
++  srctools = callPackage ../development/python-modules/srctools { };
++
+   sre-yield = callPackage ../development/python-modules/sre-yield { };
+ 
+   srp = callPackage ../development/python-modules/srp { };

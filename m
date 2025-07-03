@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
-Date: Thu, 03 Jul 2025 18:53:18 +0000
-Message-ID: <421201.rc2183543267@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 19:07:57 +0000
+Message-ID: <421201.rc2183587655@nixpkgs.nixlore.dev>
 In-Reply-To: <421201.rc2178473104@nixpkgs.nixlore.dev>
 References: <421201@nixpkgs.nixlore.dev> <421201.rc2178473104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#discussion_r2183543267
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#discussion_r2183587655
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Please do not introduce new uses of `overrideAttrs` or `overridePythonAttrs` in Nixpkgs.
 
-> I don't find it awful at all. This seems like a very subjective reason.
-
-By “it” I meant copy‐paste. If you don’t find copy‐paste awful, then more reason it’s an okay substitute for `overrideAttrs`?
+Oh, I thought you meant `overrideAttrs`.

@@ -1,29 +1,20 @@
-From: "cameronraysmith" <cameronraysmith@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rename `star` package to `rna-star`
-Date: Thu, 03 Jul 2025 03:25:04 +0000
-Message-ID: <421968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] qtchan: drop
+Date: Thu, 03 Jul 2025 03:26:34 +0000
+Message-ID: <421969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421968
-X-GitHub-Login: cameronraysmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421969
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`star` 
+Bot-based backport to `release-25.05`, triggered by a label in #421495.
 
-https://github.com/NixOS/nixpkgs/blob/cafdbe221c27f3f1f4d666050972f536c89d65ab/pkgs/by-name/st/star/package.nix#L14-L15
-
-is named `rna-star` in [repology](https://repology.org/project/rna-star/versions)
-- https://github.com/NixOS/nixpkgs/pull/420855#discussion_r2181428073
-
-after #420855 , we should consider renaming this package to `rna-star` to ensure future updates via github releases are correctly detected and to maintain consistency with repology. The name `rna-star` also provides a better indication of the specific domain in which the package is used.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Related
-
-- #420249
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/421968
+GitHub: https://github.com/NixOS/nixpkgs/pull/421969
+base-commit: f81bb6b77e190eb6f93053fb3e917501dbaf6291

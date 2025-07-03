@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nct6687d: 0-unstable-2025-06-19 -> 0-unstable-2025-06-30
+Subject: [PATCH 1/1] python3Packages.bloodyad: 2.1.20 -> 2.1.21
 Date: Thu, 03 Jul 2025 07:47:18 +0000
-Message-ID: <421995.patch.fda88a7ec3cd@nixpkgs.nixlore.dev>
-In-Reply-To: <421995@nixpkgs.nixlore.dev>
-References: <421995@nixpkgs.nixlore.dev>
+Message-ID: <421996.patch.1ac5e23f5baa@nixpkgs.nixlore.dev>
+In-Reply-To: <421996@nixpkgs.nixlore.dev>
+References: <421996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421995/commits/fda88a7ec3cd08bf67a8dbd59c5c343c5ea3364f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421996/commits/1ac5e23f5baae8d5409f33e8577195aa8f49fce8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nct6687d/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/bloodyad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nct6687d/default.nix b/pkgs/os-specific/linux/nct6687d/default.nix
-index d9582c190591..e06b735377a7 100644
---- a/pkgs/os-specific/linux/nct6687d/default.nix
-+++ b/pkgs/os-specific/linux/nct6687d/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/bloodyad/default.nix b/pkgs/development/python-modules/bloodyad/default.nix
+index 1fbaed553263..7cba2ac12efb 100644
+--- a/pkgs/development/python-modules/bloodyad/default.nix
++++ b/pkgs/development/python-modules/bloodyad/default.nix
+@@ -17,7 +17,7 @@
  
- stdenv.mkDerivation {
-   pname = "nct6687d";
--  version = "0-unstable-2025-06-19";
-+  version = "0-unstable-2025-06-30";
+ buildPythonPackage rec {
+   pname = "bloodyad";
+-  version = "2.1.20";
++  version = "2.1.21";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Fred78290";
-     repo = "nct6687d";
--    rev = "cd6a28196ceb98531a045eb279eb6179176cdc82";
--    hash = "sha256-brJigUwQwzLsMIvJdY1CehOdYub+dsh3u3ALIn496VU=";
-+    rev = "66ddfee6fb6b8515fb8a27698acbb9b2b8e9d2c2";
-+    hash = "sha256-orlYpmU+wIxVyPjuk/faQrGKtEcliWI2Hgxcw5DReX4=";
+   disabled = pythonOlder "3.8";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "CravateRouge";
+     repo = "bloodyAD";
+     tag = "v${version}";
+-    hash = "sha256-mPomYeGuTbj5cKR+/null7EIjuSVsNbKqnPIqAOkZQY=";
++    hash = "sha256-9yzKYSEmaPMv6AWhgr4UPPEx8s75Pg/hwqJnV29WocM=";
    };
  
-   setSourceRoot = ''
+   pythonRelaxDeps = [ "cryptography" ];

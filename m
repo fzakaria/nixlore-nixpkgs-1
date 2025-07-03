@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Vanadium5000" <Vanadium5000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 16:22:20 +0000
-Message-ID: <422096.rc2183198722@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 16:26:00 +0000
+Message-ID: <422096.rc2183205353@nixpkgs.nixlore.dev>
 In-Reply-To: <422096.rc2183134557@nixpkgs.nixlore.dev>
 References: <422096@nixpkgs.nixlore.dev> <422096.rc2183134557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183198722
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183205353
+X-GitHub-Login: Vanadium5000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Disable tests
 > +  # Tests fail with error "ERROR Failed to create cache directory", although program works as intended
 
-It might seem so but we can't say for sure.  Instead I would suggest that you report the bug to upstream.
+What upstream tests have failed?

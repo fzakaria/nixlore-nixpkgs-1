@@ -1,67 +1,51 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.django-allauth: 65.7.0 -> 65.9.0
-Date: Thu, 03 Jul 2025 09:24:10 +0000
-Message-ID: <422026.patch.9f863f5c56ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] django-filingcabinet: 0.17-unstable-2025-04-10 -> 0.17-unstable-2025-07-01
+Date: Thu, 03 Jul 2025 09:24:11 +0000
+Message-ID: <422026.patch.27c51c7c51c0@nixpkgs.nixlore.dev>
 In-Reply-To: <422026@nixpkgs.nixlore.dev>
 References: <422026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026/commits/9f863f5c56ec011a0406081de459f9f5fc71d90e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026/commits/27c51c7c51c09280d7fc1eb575e39afbb485d84b
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-allauth/default.nix   | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ .../python-modules/django-filingcabinet/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-index 0938fa8a70a2..7de34b9ca763 100644
---- a/pkgs/development/python-modules/django-allauth/default.nix
-+++ b/pkgs/development/python-modules/django-allauth/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  fetchFromGitea,
-   pythonOlder,
-   python,
- 
-@@ -40,16 +40,17 @@
+diff --git a/pkgs/development/python-modules/django-filingcabinet/default.nix b/pkgs/development/python-modules/django-filingcabinet/default.nix
+index 24289add7fce..ea04a57f5f25 100644
+--- a/pkgs/development/python-modules/django-filingcabinet/default.nix
++++ b/pkgs/development/python-modules/django-filingcabinet/default.nix
+@@ -37,7 +37,7 @@
  
  buildPythonPackage rec {
-   pname = "django-allauth";
--  version = "65.7.0";
-+  version = "65.9.0";
+   pname = "django-filingcabinet";
+-  version = "0.17-unstable-2025-04-10";
++  version = "0.17-unstable-2025-07-01";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
--  src = fetchFromGitHub {
--    owner = "pennersr";
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "allauth";
-     repo = "django-allauth";
-     tag = version;
--    hash = "sha256-1HmEJ5E4Vp/CoyzUegqQXpzKUuz3dLx2EEv7dk8fq8w=";
-+    hash = "sha256-gusA9TnsgSSnWBPwHsNYeESD9nX5DWh4HqMgcsoJRw0=";
+   src = fetchFromGitHub {
+@@ -45,8 +45,8 @@ buildPythonPackage rec {
+     repo = "django-filingcabinet";
+     # No release tagged yet on GitHub
+     # https://github.com/okfde/django-filingcabinet/issues/69
+-    rev = "64b7b4ad804067e2f16e8a0f165c139e3ffe5fb5";
+-    hash = "sha256-48Peui/5N/GfzWS1EJ5uKeKEoPjX+fPEXzG2owxsDaE=";
++    rev = "ff39722209acf70bc73fa7074c16ed8a787fceea";
++    hash = "sha256-9SrMWBTk7RQCbVPHOU5rB/pi286hb6UONaLmBOtx6X0=";
    };
  
-   nativeBuildInputs = [ gettext ];
-@@ -101,10 +102,10 @@ buildPythonPackage rec {
-   passthru.tests = { inherit dj-rest-auth; };
+   postPatch = ''
+@@ -94,7 +94,7 @@ buildPythonPackage rec {
  
-   meta = {
--    changelog = "https://github.com/pennersr/django-allauth/blob/${version}/ChangeLog.rst";
-     description = "Integrated set of Django applications addressing authentication, registration, account management as well as 3rd party (social) account authentication";
--    downloadPage = "https://github.com/pennersr/django-allauth";
--    homepage = "https://www.intenct.nl/projects/django-allauth";
-+    changelog = "https://codeberg.org/allauth/django-allauth/src/tag/${version}/ChangeLog.rst";
-+    downloadPage = "https://codeberg.org/allauth/django-allauth";
-+    homepage = "https://allauth.org";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ derdennisop ];
+   pnpmDeps = pnpm.fetchDeps {
+     inherit pname version src;
+-    hash = "sha256-uMO2iEOi9ACYdIM8Thf7+y1KpHQEqVxO3yxZ8RaGFXA=";
++    hash = "sha256-kvLV/pCX/wQHG0ttrjSro7/CoQ5K1T0aFChafQOwvNw=";
    };
+ 
+   postBuild = ''

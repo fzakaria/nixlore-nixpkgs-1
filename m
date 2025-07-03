@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python3Packages.pywizlight: 0.6.2 -> 0.6.3
-Date: Thu, 03 Jul 2025 16:23:30 +0000
-Message-ID: <416392.closed.1751559810@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 16:23:31 +0000
+Message-ID: <416392.reopened.1751559811@nixpkgs.nixlore.dev>
 In-Reply-To: <416392@nixpkgs.nixlore.dev>
 References: <416392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

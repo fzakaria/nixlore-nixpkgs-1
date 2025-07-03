@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alsa-ucm-conf-asahi: init at 8
-Date: Thu, 03 Jul 2025 18:09:12 +0000
-Message-ID: <420806.rc2183451481@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 18:29:31 +0000
+Message-ID: <420806.rc2183488541@nixpkgs.nixlore.dev>
 In-Reply-To: <420806.rc2177468401@nixpkgs.nixlore.dev>
 References: <420806@nixpkgs.nixlore.dev> <420806.rc2177468401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420806#discussion_r2183451481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420806#discussion_r2183488541
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,37 +24,28 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    find ucm2/conf.d -type f -exec install -Dm644 "{}" "$out/share/alsa/{}" \;
 
-How about this?
+A wrapper like this could be used (another proof of concept)
 
-```nix
-{
-  lib,
-  symlinkJoin,
-  alsa-ucm-conf,
-  alsa-ucm-conf-asahi,
-}:
-# Proof of concept.
-symlinkJoin {
-  name = "alsa-ucm-with-asahi";
-  paths = [
-    alsa-ucm-conf
-    alsa-ucm-conf-asahi
-  ];
-  meta = {
-    description = "Two packages joined together";
-    maintainers = with lib.maintainers; [ normalcea ];
-  };
-}
+```diff
+diff --git a/pkgs/by-name/al/alsa-ucm-conf-asahi/wrapper.nix b/pkgs/by-name/al/alsa-ucm-conf-asahi/wrapper.nix
+new file mode 100644
+index 000000000000..60859b478d6b
+--- /dev/null
++++ b/pkgs/by-name/al/alsa-ucm-conf-asahi/wrapper.nix
+@@ -0,0 +1,15 @@
++{
++  alsa-ucm-conf-asahi,
++  alsa-ucm-conf,
++  symlinkJoin,
++  extraPackages ? [ ],
++}:
++
++symlinkJoin {
++  name = "alsa-ucm-conf-asahi-wrapped-${alsa-ucm-conf-asahi.version}";
++  inherit (alsa-ucm-conf-asahi) pname version;
++
++  paths = [ alsa-ucm-conf alsa-ucm-conf-asahi ] ++ extraPackages;
++
++  meta = alsa-ucm-conf-asahi.meta;
++}
 ```
-
-And here's a the file tree of the produced result:
-
-[output.txt](https://github.com/user-attachments/files/21043241/output.txt)
-
-afaik, no mass rebuild would occur here, EDIT: and I double checked for any conflicts or clobbing manually and there aren't any. 
-
-I think we could just inline this into nixpkgs as the output of the `alsa-ucm-conf-asahi` attribute. That way the builder code for asahi's source stays simple and we better convey the intent to merge both packages together EDIT: since that's how upstream intends for it to be used.
-
-> We can always iterate on other attempts later.
-
-I prefer getting all our ducks in a row now since we are upstreaming, spot all the regressions now so we have a better idea of what's needed and what isn't.

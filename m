@@ -1,59 +1,73 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/45] python3Packages.pyseventeentrack: 1.0.2 -> 1.1.1
-Date: Thu, 03 Jul 2025 17:46:16 +0000
-Message-ID: <422162.patch.db1443842db1@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/45] python313Packages.pysml: 0.1.4 -> 0.1.5
+Date: Thu, 03 Jul 2025 17:46:17 +0000
+Message-ID: <422162.patch.ad1c28eafb66@nixpkgs.nixlore.dev>
 In-Reply-To: <422162@nixpkgs.nixlore.dev>
 References: <422162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/db1443842db13618bb73be91c4fd5ce6eea10eff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/ad1c28eafb66cb3afc1ab894a6008023bdd354cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/shaiu/pyseventeentrack/releases/tag/v1.1.0
-https://github.com/shaiu/pyseventeentrack/releases/tag/v1.1.1
+Changelog: https://github.com/mtdcr/pysml/releases/tag/0.1.5
 ---
- .../python-modules/pyseventeentrack/default.nix           | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pysml/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyseventeentrack/default.nix b/pkgs/development/python-modules/pyseventeentrack/default.nix
-index 0fcad12ddb9d..0cda377ed6bc 100644
---- a/pkgs/development/python-modules/pyseventeentrack/default.nix
-+++ b/pkgs/development/python-modules/pyseventeentrack/default.nix
-@@ -3,6 +3,7 @@
-   aresponses,
-   attrs,
-   buildPythonPackage,
-+  cryptography,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/pysml/default.nix b/pkgs/development/python-modules/pysml/default.nix
+index bc1a3d841cd5..3e98a1b800ea 100644
+--- a/pkgs/development/python-modules/pysml/default.nix
++++ b/pkgs/development/python-modules/pysml/default.nix
+@@ -1,36 +1,34 @@
+ {
    lib,
+   aiohttp,
+-  async-timeout,
+   bitstring,
+   buildPythonPackage,
+   fetchFromGitHub,
    poetry-core,
-@@ -12,21 +13,24 @@
+-  pyserial-asyncio,
++  pyserial-asyncio-fast,
+   pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "pyseventeentrack";
--  version = "1.0.2";
-+  version = "1.1.1";
+   pname = "pysml";
+-  version = "0.1.4";
++  version = "0.1.5";
    pyproject = true;
  
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.11";
+ 
    src = fetchFromGitHub {
-     owner = "shaiu";
-     repo = "pyseventeentrack";
-     tag = "v${version}";
--    hash = "sha256-B/p+7wuXMtdOlIOySGQdtiiErcVD8DaVJPvSX4lPnos=";
-+    hash = "sha256-XFn9yZbUrvERBQW1PumwtAPHhcyRX9L+JKxE/NZjZys=";
+     owner = "mtdcr";
+     repo = "pysml";
+     tag = version;
+-    hash = "sha256-G4t0cHbJWMmDODeldj064SlKGagOfUnnRiGRwLu1bF0=";
++    hash = "sha256-cJOf+O/Q+CfX26XQixHEZ/+N7+YsoPadxk/0Zeob2f8=";
    };
  
    build-system = [ poetry-core ];
  
-+  pythonRelaxDeps = [ "cryptography" ];
-+
    dependencies = [
      aiohttp
-     attrs
-+    cryptography
-     pytz
+-    async-timeout
+     bitstring
+-    pyserial-asyncio
++    pyserial-asyncio-fast
    ];
  
+   # Module has no tests
+@@ -41,6 +39,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python library for EDL21 smart meters using Smart Message Language (SML)";
+     homepage = "https://github.com/mtdcr/pysml";
++    changelog = "https://github.com/mtdcr/pysml/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

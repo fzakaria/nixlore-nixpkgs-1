@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python313Packages.pyairnow: 1.2.2 -> 1.3.1
-Date: Thu, 03 Jul 2025 15:43:20 +0000
-Message-ID: <420145.closed.1751557400@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 15:43:21 +0000
+Message-ID: <420145.reopened.1751557401@nixpkgs.nixlore.dev>
 In-Reply-To: <420145@nixpkgs.nixlore.dev>
 References: <420145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

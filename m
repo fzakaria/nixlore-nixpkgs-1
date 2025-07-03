@@ -1,27 +1,33 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: 2.41 -> 2.41.1
-Date: Thu, 03 Jul 2025 08:51:09 +0000
-Message-ID: <422015.rc2182233117@nixpkgs.nixlore.dev>
-In-Reply-To: <422015.patch.e6b8ad33ff67@nixpkgs.nixlore.dev>
-References: <422015@nixpkgs.nixlore.dev> <422015.patch.e6b8ad33ff67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydal: 20250607.2 -> 20250629.2
+Date: Thu, 03 Jul 2025 08:53:36 +0000
+Message-ID: <421994.c3031442073@nixpkgs.nixlore.dev>
+In-Reply-To: <421994@nixpkgs.nixlore.dev>
+References: <421994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422015#discussion_r2182233117
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421994#issuecomment-3031442073
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-> @@ -36,23 +36,16 @@ let
-> [...]
-> -      ./fix-darwin-build.patch
-> -      # https://github.com/util-linux/util-linux/pull/3479 (fixes https://github.com/util-linux/util-linux/issues/3474)
-> -      ./fix-mount-regression.patch
-> -      # https://github.com/util-linux/util-linux/pull/3530
-> -      ./libmount-subdir-remove-unused-code.patch
-> -      ./libmount-subdir-restrict-for-real-mounts-only.patch
->      ]
->      ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
+## `nixpkgs-review` result
 
-Hasn't made it in yet
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421994`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.pydal
+- python312Packages.pydal.dist
+- python312Packages.pytm
+- python312Packages.pytm.dist
+- python313Packages.pydal
+- python313Packages.pydal.dist
+- python313Packages.pytm
+- python313Packages.pytm.dist

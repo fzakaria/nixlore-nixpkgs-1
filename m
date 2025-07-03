@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xbill: fix build
-Date: Thu, 03 Jul 2025 15:22:39 +0000
-Message-ID: <422103.c3032681346@nixpkgs.nixlore.dev>
-In-Reply-To: <422103@nixpkgs.nixlore.dev>
-References: <422103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdcron: inline let binding
+Date: Thu, 03 Jul 2025 15:25:13 +0000
+Message-ID: <422118.c3032694931@nixpkgs.nixlore.dev>
+In-Reply-To: <422118@nixpkgs.nixlore.dev>
+References: <422118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422103#issuecomment-3032681346
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422118#issuecomment-3032694931
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,34 +16,6 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 422103`
+Command: `nixpkgs-review pr 422118`
 
-Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16054326833
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- xbill
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- xbill
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- xbill
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- xbill
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16054337578

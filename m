@@ -1,26 +1,19 @@
-From: "chris-kruining" <chris-kruining@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/LANraragi: Add `openFirewall` option
-Date: Thu, 03 Jul 2025 08:17:52 +0000
-Message-ID: <421882.rc2182163635@nixpkgs.nixlore.dev>
-In-Reply-To: <421882.rc2182142329@nixpkgs.nixlore.dev>
-References: <421882@nixpkgs.nixlore.dev> <421882.rc2182142329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update pyvisa to 1.15.0 and pyvisa-py to 0.8.0
+Date: Thu, 03 Jul 2025 08:18:05 +0000
+Message-ID: <421863.r2982203795@nixpkgs.nixlore.dev>
+In-Reply-To: <421863@nixpkgs.nixlore.dev>
+References: <421863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421882#discussion_r2182163635
-X-GitHub-Login: chris-kruining
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421863#pullrequestreview-2982203795
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lanraragi.nix b/nixos/modules/services/web-apps/lanraragi.nix
-> @@ -22,6 +22,12 @@ in
->          description = "Port for LANraragi's web interface.";
->        };
->  
-> +      openFirewall = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = false;
-> +        description = "Open ports in the firewall for the Radarr web interface.";
-> +      };
+Changes requested.
 
-perhaps you than also want to create a PR to update other modules, I copy-pasted this from the radarr module ;)
+Moin and welcome. A couple of must-have things: 
+- regroup your edits this way: maintainers > update 1 > update 2 > add yourself to maintainers. Formatting, unless it's the main point of the PR, and other minor edits should be squashed into the respective commits
+- the PR title format should follow the same convention as the commits, in your case -- `PKG1: OLD -> NEW, PKG2: OLD -> NEW, add xeniagda to maintainers`

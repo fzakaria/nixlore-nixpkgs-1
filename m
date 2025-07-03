@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.awsiotsdk: 1.23.0 -> 1.24.0
-Date: Thu, 03 Jul 2025 16:01:51 +0000
-Message-ID: <422132.patch.9e6bc90d9b60@nixpkgs.nixlore.dev>
-In-Reply-To: <422132@nixpkgs.nixlore.dev>
-References: <422132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] postgresqlPackages: fix update scripts with PG versioning scheme
+Date: Thu, 03 Jul 2025 16:02:39 +0000
+Message-ID: <422133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422132/commits/9e6bc90d9b6073159f87af199a4ca6e8cdcc5221
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422133
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awsiotsdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+PostgreSQL itself and some of its extensions use a `REL_X_Y_Z` versioning scheme, or similar - delimiting by `_` instead of `.`.
 
-diff --git a/pkgs/development/python-modules/awsiotsdk/default.nix b/pkgs/development/python-modules/awsiotsdk/default.nix
-index 19757d7b5f2a..9d3a6408939f 100644
---- a/pkgs/development/python-modules/awsiotsdk/default.nix
-+++ b/pkgs/development/python-modules/awsiotsdk/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "awsiotsdk";
--  version = "1.23.0";
-+  version = "1.24.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "aws";
-     repo = "aws-iot-device-sdk-python-v2";
-     tag = "v${version}";
--    hash = "sha256-3WrmR6YV4j+itxj/NHFnGw4qoa12aKhqeekMALZ5kUo=";
-+    hash = "sha256-bjUppd1neOEeaY+RGcyqXpjhq+plJcopxPRLUBGhks8=";
-   };
- 
-   postPatch = ''
+This fixes the update scripts for those packages. Depends on:
+- [x] https://github.com/Mic92/nix-update/pull/401
+
+## Things done
+
+- [x] Tested by actually updating those 3 packages.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422133
+base-commit: 67bb48c4c8e327417d6d5aa7e538244b209e852b

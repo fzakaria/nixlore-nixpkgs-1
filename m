@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "BANanaD3V" <BANanaD3V@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsnet-serve: init at 1.3.2
-Date: Thu, 03 Jul 2025 07:36:25 +0000
-Message-ID: <421056.r2982081526@nixpkgs.nixlore.dev>
-In-Reply-To: <421056@nixpkgs.nixlore.dev>
-References: <421056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloak-pt: 2.10.0 -> 2.11.0
+Date: Thu, 03 Jul 2025 07:57:10 +0000
+Message-ID: <421403.c3031268994@nixpkgs.nixlore.dev>
+In-Reply-To: <421403@nixpkgs.nixlore.dev>
+References: <421403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421056#pullrequestreview-2982081526
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421403#issuecomment-3031268994
+X-GitHub-Login: BANanaD3V
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Phew, good job. Thx for the contribution and welcome to the ~~cult~~ ~~club, buddy~~ team
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

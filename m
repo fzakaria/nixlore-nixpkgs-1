@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabby-agent: 0.29.0 -> 0.30.0
-Date: Thu, 03 Jul 2025 12:17:03 +0000
-Message-ID: <422070.patch.6692f2089764@nixpkgs.nixlore.dev>
-In-Reply-To: <422070@nixpkgs.nixlore.dev>
-References: <422070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] zipline: 4.1.2 -> 4.2.0, set meta.platforms
+Date: Thu, 03 Jul 2025 12:19:23 +0000
+Message-ID: <422071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422070/commits/6692f20897648984de51d788f83a88477a2a9ebc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422071
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tabby-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #421785.
 
-diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
-index af213ea49911..13742184d32f 100644
---- a/pkgs/by-name/ta/tabby-agent/package.nix
-+++ b/pkgs/by-name/ta/tabby-agent/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tabby-agent";
--  version = "0.29.0";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "TabbyML";
-     repo = "tabby";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NwFDY2bBT7w+nbHMPm+E4VcgIL5+BgXQmgxywqwQ8zc=";
-+    hash = "sha256-/3hEuCcMk64BeeTevxoch91i0IZ8yyLiQfZ+ohrOk94=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422071
+base-commit: 3097117f9feb028c96f208d2ea48f33f0ec66f27

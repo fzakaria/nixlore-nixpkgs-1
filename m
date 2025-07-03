@@ -1,52 +1,44 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "Jason Yundt" <jason@jasonyundt.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/syncthing: get systemd units from cfg.package & install syncthing command and man page
-Date: Thu, 03 Jul 2025 13:33:34 +0000
-Message-ID: <422094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/syncthing: get systemd units from cfg.package
+Date: Thu, 03 Jul 2025 13:33:35 +0000
+Message-ID: <422094.patch.816afcf9c04d@nixpkgs.nixlore.dev>
+In-Reply-To: <422094@nixpkgs.nixlore.dev>
+References: <422094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422094/commits/816afcf9c04d52a979449e34f7d1c4179b3080a6
 X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR makes it so that `man syncthing` works if you set `services.syncthing.enable` to `true`.
+Before this change, the syncthing module used two potentially different
+packages for Syncthing. Sometimes, it would use cfg.package and
+sometimes it would use pkgs.syncthing. This change makes the syncthing
+module more consistent by making it always use cfg.package.
 
-The first commit in this PR makes the `syncthing` module more consistent. I only added the first commit to this PR in order to make the code in the second commit consistent with the rest of the `syncthing` module.
+The reference to pkgs.syncthing was added in
+1026bebee61a1664605cf58136164e47478bc2f3. I looked through that commit
+message and the thread for the pull request that it came from [1], and I
+couldn’t find anything that explained why pkgs.syncthing was used over
+cfg.package. I’m guessing that using pkgs.syncthing over cfg.package was
+a mistake, but I’m not sure.
 
-See the commit messages for details.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+[1]: <https://github.com/NixOS/nixpkgs/pull/18973>
 ---
+ nixos/modules/services/networking/syncthing.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422094
-base-commit: 7948541068f5acd759057a6b1dd515913fae2c4d
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index 70a96e4740d6..7beda8ba5e19 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -847,7 +847,7 @@ in
+       ];
+     };
+ 
+-    systemd.packages = [ pkgs.syncthing ];
++    systemd.packages = [ cfg.package ];
+ 
+     users.users = mkIf (cfg.systemService && cfg.user == defaultUser) {
+       ${defaultUser} = {

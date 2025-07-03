@@ -1,27 +1,20 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 15:57:59 +0000
-Message-ID: <422096.rc2183155355@nixpkgs.nixlore.dev>
-In-Reply-To: <422096.rc2183150220@nixpkgs.nixlore.dev>
-References: <422096@nixpkgs.nixlore.dev> <422096.rc2183150220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/backrest: init
+Date: Thu, 03 Jul 2025 16:00:05 +0000
+Message-ID: <422093.r2983756954@nixpkgs.nixlore.dev>
+In-Reply-To: <422093@nixpkgs.nixlore.dev>
+References: <422093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183155355
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422093#pullrequestreview-2983756954
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    hash = "sha256-glY0W/fB57pYrAhIxYSnkJBmqeN6vy0cwrS71CnKeK4=";
-> +  };
-> +
-> +  vendorHash = "sha256-DBtSC+ePl6dvHqB10FyeojnYoT3mmsWAnbs/lZLibl8=";
-> +
-> +  # Disable tests
-> +  # Tests fail with error "ERROR Failed to create cache directory", although program works as intended
-> +  doCheck = false;
+Changes requested.
 
-Ah right, but it seems that the failure is caused by trying to write to $HOME.
+Ah, a couple more must-haves:
+1. you forgot to source your module, that's why CI can't build the docs. i think it's in `nixos/modules/all-modules.nix` or smth
+2. squash your commits 1 and 3: new files are added in one go (each), edits of new sections aren't worth a separate commit
+3. rename the resulting commits according to the conventions

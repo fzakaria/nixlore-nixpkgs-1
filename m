@@ -1,50 +1,47 @@
-From: "Jason Yundt" <jason@jasonyundt.email>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/syncthing: install syncthing command and man page
-Date: Thu, 03 Jul 2025 13:33:36 +0000
-Message-ID: <422094.patch.de0be57ef745@nixpkgs.nixlore.dev>
-In-Reply-To: <422094@nixpkgs.nixlore.dev>
-References: <422094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cnpypp: init at 0-unstable-2025-06-22
+Date: Thu, 03 Jul 2025 13:40:13 +0000
+Message-ID: <422095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422094/commits/de0be57ef745e7fb7fa67141e0a97f578f5c1cfe
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422095
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this change, setting services.syncthing.enable to true would
-enable Syncthing, but it wouldn’t add Syncthing’s man page to your
-system. This change ensures that the man page is available.
 
-I tested this change using this Nix expression:
+## Things done
 
-  let
-    nixpkgsRepo = /path/to/nixpkgs/repo;
-    pkgs = import nixpkgsRepo { };
-  in pkgs.testers.runNixOSTest {
-    name = "syncthing-man-page-test";
-    nodes.machine = {
-      services.syncthing.enable = true;
-    };
-    testScript = ''
-      start_all()
-      machine.succeed("man syncthing > log.txt")
-      machine.copy_from_vm("log.txt", ".")
-    '';
-  }
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- nixos/modules/services/networking/syncthing.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 7beda8ba5e19..81c415da6bfa 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -847,6 +847,7 @@ in
-       ];
-     };
- 
-+    environment.systemPackages = [ cfg.package ];
-     systemd.packages = [ cfg.package ];
- 
-     users.users = mkIf (cfg.systemService && cfg.user == defaultUser) {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422095
+base-commit: dd0069ff43978f4dd69220826c290f4fdda4a5b5

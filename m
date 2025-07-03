@@ -1,32 +1,46 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] postgresqlPackages: fix update scripts with PG versioning scheme
-Date: Thu, 03 Jul 2025 16:02:39 +0000
-Message-ID: <422133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] postgresqlPackages.pg_squeeze: fix update script and version
+Date: Thu, 03 Jul 2025 16:02:40 +0000
+Message-ID: <422133.patch.ddf16c9c794f@nixpkgs.nixlore.dev>
+In-Reply-To: <422133@nixpkgs.nixlore.dev>
+References: <422133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422133/commits/ddf16c9c794febbb9d3987aae9d35da81b5c9903
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PostgreSQL itself and some of its extensions use a `REL_X_Y_Z` versioning scheme, or similar - delimiting by `_` instead of `.`.
-
-This fixes the update scripts for those packages. Depends on:
-- [x] https://github.com/Mic92/nix-update/pull/401
-
-## Things done
-
-- [x] Tested by actually updating those 3 packages.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/servers/sql/postgresql/ext/pg_squeeze.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422133
-base-commit: 67bb48c4c8e327417d6d5aa7e538244b209e852b
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_squeeze.nix b/pkgs/servers/sql/postgresql/ext/pg_squeeze.nix
+index 6527ef920f79..b3c4ddc0c8a6 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_squeeze.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_squeeze.nix
+@@ -9,18 +9,18 @@
+ 
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "pg_squeeze";
+-  version = "${builtins.replaceStrings [ "_" ] [ "." ] (
+-    lib.strings.removePrefix "REL" finalAttrs.src.rev
+-  )}";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cybertec-postgresql";
+     repo = "pg_squeeze";
+-    tag = "REL1_7_0";
++    tag = "REL${lib.replaceString "." "_" finalAttrs.version}";
+     hash = "sha256-Kh1wSOvV5Rd1CG/na3yzbWzvaR8SJ6wmTZOnM+lbgik=";
+   };
+ 
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=REL(.*)" ]; };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=^REL(\\d+)_(\\d+)_(\\d+)$" ];
++  };
+   passthru.tests.extension = postgresqlTestExtension {
+     inherit (finalAttrs) finalPackage;
+     postgresqlExtraSettings = ''

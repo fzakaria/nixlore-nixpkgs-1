@@ -1,46 +1,105 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.VST: adapt to master
-Date: Thu, 03 Jul 2025 15:42:46 +0000
-Message-ID: <422128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.VST: adapt to master
+Date: Thu, 03 Jul 2025 15:42:47 +0000
+Message-ID: <422128.patch.e993e899e5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <422128@nixpkgs.nixlore.dev>
+References: <422128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422128/commits/e993e899e5cee5b3720740e806c3a3501f477c6f
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/coq-modules/VST/default.nix | 66 +++++++++-----------
+ 1 file changed, 30 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422128
-base-commit: 2dda6024bc061097b0fa541bb2083c739b286657
+diff --git a/pkgs/development/coq-modules/VST/default.nix b/pkgs/development/coq-modules/VST/default.nix
+index a7d8b805f067..17aaf9d55636 100644
+--- a/pkgs/development/coq-modules/VST/default.nix
++++ b/pkgs/development/coq-modules/VST/default.nix
+@@ -34,32 +34,17 @@ mkCoqDerivation {
+   repo = "VST";
+   inherit version;
+   defaultVersion =
++    let
++      case = case: out: { inherit case out; };
++    in
+     with lib.versions;
+     lib.switch coq.coq-version [
+-      {
+-        case = range "8.19" "8.20";
+-        out = "2.15";
+-      }
+-      {
+-        case = range "8.15" "8.19";
+-        out = "2.14";
+-      }
+-      {
+-        case = range "8.15" "8.17";
+-        out = "2.13";
+-      }
+-      {
+-        case = range "8.14" "8.16";
+-        out = "2.10";
+-      }
+-      {
+-        case = range "8.13" "8.15";
+-        out = "2.9";
+-      }
+-      {
+-        case = range "8.12" "8.13";
+-        out = "2.8";
+-      }
++      (case (range "8.19" "8.20") "2.15")
++      (case (range "8.15" "8.19") "2.14")
++      (case (range "8.15" "8.17") "2.13")
++      (case (range "8.14" "8.16") "2.10")
++      (case (range "8.13" "8.15") "2.9")
++      (case (range "8.12" "8.13") "2.8")
+     ] null;
+   release."2.15".sha256 = "sha256-51k2W4efMaEO4nZ0rdkRT9rA8ZJLpot1YpFmd6RIAXw=";
+   release."2.14".sha256 = "sha256-NHc1ZQ2VmXZy4lK2+mtyeNz1Qr9Nhj2QLxkPhhQB7Iw=";
+@@ -73,19 +58,28 @@ mkCoqDerivation {
+   buildInputs = [ ITree ];
+   propagatedBuildInputs = [ compcert ];
+ 
+-  preConfigure = ''
+-    patchShebangs util
+-    substituteInPlace Makefile \
+-      --replace 'COQVERSION= ' 'COQVERSION= 8.20.1 or-else 8.19.2 or-else 8.17.1 or-else 8.16.1 or-else 8.16.0 or-else 8.15.2 or-else 8.15.1 or-else '\
+-      --replace 'FLOYD_FILES=' 'FLOYD_FILES= ${toString extra_floyd_files}'
+-  '';
++  preConfigure =
++    ''
++      patchShebangs util
++    ''
++    +
++      lib.optionalString
++        (coq.coq-version != null && coq.coq-version != "dev" && lib.versions.isLe "8.20" coq.coq-version)
++        ''
++          substituteInPlace Makefile \
++            --replace-fail 'COQVERSION= ' 'COQVERSION= 8.20.1 or-else 8.19.2 or-else 8.17.1 or-else 8.16.1 or-else 8.16.0 or-else 8.15.2 or-else 8.15.1 or-else '\
++            --replace-fail 'FLOYD_FILES=' 'FLOYD_FILES= ${toString extra_floyd_files}'
++        '';
+ 
+-  makeFlags = [
+-    "BITSIZE=64"
+-    "COMPCERT=inst_dir"
+-    "COMPCERT_INST_DIR=${compcert.lib}/lib/coq/${coq.coq-version}/user-contrib/compcert"
+-    "INSTALLDIR=$(out)/lib/coq/${coq.coq-version}/user-contrib/VST"
+-  ];
++  makeFlags =
++    [
++      "BITSIZE=64"
++      "COMPCERT=inst_dir"
++      "COMPCERT_INST_DIR=${compcert.lib}/lib/coq/${coq.coq-version}/user-contrib/compcert"
++      "INSTALLDIR=$(out)/lib/coq/${coq.coq-version}/user-contrib/VST"
++    ]
++    ++ lib.optional (coq.coq-version == "dev") "IGNORECOQVERSION=true"
++    ++ lib.optional (coq.coq-version == "dev") "IGNORECOMPCERTVERSION=true";
+ 
+   postInstall = ''
+     for d in msl veric floyd sepcomp progs64

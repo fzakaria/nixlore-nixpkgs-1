@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux_6_{13,14}{,_hardened}: remove
-Date: Thu, 03 Jul 2025 15:54:05 +0000
-Message-ID: <418956.merged.1751558045@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 15:54:43 +0000
+Message-ID: <418956.c3032784418@nixpkgs.nixlore.dev>
 In-Reply-To: <418956@nixpkgs.nixlore.dev>
 References: <418956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418956
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418956#issuecomment-3032784418
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dda6024bc061097b0fa541bb2083c739b286657.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-418956-to-release-25.05 origin/release-25.05
+cd .worktree/backport-418956-to-release-25.05
+git switch --create backport-418956-to-release-25.05
+git cherry-pick -x 23b573705de96bf400a30d22bc195acb0763ac12
+```

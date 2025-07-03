@@ -1,57 +1,63 @@
-From: "Jasper Chan" <jasperchan515@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zcool-qingke-huangyou: init at 1.000
-Date: Thu, 03 Jul 2025 08:28:09 +0000
-Message-ID: <422006.patch.c0452d2836e0@nixpkgs.nixlore.dev>
-In-Reply-To: <422006@nixpkgs.nixlore.dev>
-References: <422006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kexec-tools: Only force ELFv2 on ppc64 when the platform settings aggree
+Date: Thu, 03 Jul 2025 08:28:12 +0000
+Message-ID: <422007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422006/commits/c0452d2836e047710465dec47996a7210bc5806f
-X-GitHub-Login: Gigahawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422007
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Acid Bong <acidbong@tilde.club>
----
- .../zc/zcool-qingke-huangyou/package.nix      | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/zc/zcool-qingke-huangyou/package.nix
+Fixes building for ELFv1.
+```
+gcc -fno-zero-initialized-in-bss -m64 -msoft-float -fno-exceptions -mabi=elfv2 -Os -fno-builtin -ffreestanding -fno-zero-initialized-in-bss -fno-PIC -fno-PIE -fno-stack-protector -fno-tree-vectorize -m64 -msoft-float -fno-exceptions -mabi=elfv2 -I./purgatory/include -I./purgatory/arch/ppc64/include -I./util_lib/include -I./include -Iinclude -I/nix/store/4x3b5aqamqsjm7z43z4ri6cajdban5dw-gcc-14.3.0/lib/gcc/powerpc64-unknown-linux-gnuabielfv1/14.3.0/include  -c -MD -o purgatory/purgatory.o purgatory/purgatory.c
+In file included from /nix/store/zdsdr1j59by3ab1ryvqkx5kpdz30g7k2-glibc-2.40-66-dev/include/features.h:535,
+                 from /nix/store/zdsdr1j59by3ab1ryvqkx5kpdz30g7k2-glibc-2.40-66-dev/include/bits/libc-header-start.h:33,
+                 from /nix/store/zdsdr1j59by3ab1ryvqkx5kpdz30g7k2-glibc-2.40-66-dev/include/limits.h:26,
+                 from /nix/store/4x3b5aqamqsjm7z43z4ri6cajdban5dw-gcc-14.3.0/lib/gcc/powerpc64-unknown-linux-gnuabielfv1/14.3.0/include/limits.h:210,
+                 from /nix/store/4x3b5aqamqsjm7z43z4ri6cajdban5dw-gcc-14.3.0/lib/gcc/powerpc64-unknown-linux-gnuabielfv1/14.3.0/include/syslimits.h:7,
+                 from /nix/store/4x3b5aqamqsjm7z43z4ri6cajdban5dw-gcc-14.3.0/lib/gcc/powerpc64-unknown-linux-gnuabielfv1/14.3.0/include/limits.h:34,
+                 from purgatory/purgatory.c:2:
+/nix/store/zdsdr1j59by3ab1ryvqkx5kpdz30g7k2-glibc-2.40-66-dev/include/gnu/stubs.h:14:11: fatal error: gnu/stubs-64-v2.h: No such file or directory
+   14 | # include <gnu/stubs-64-v2.h>
+      |           ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make: *** [Makefile:123: purgatory/purgatory.o] Error 1
+```
+## Things done
 
-diff --git a/pkgs/by-name/zc/zcool-qingke-huangyou/package.nix b/pkgs/by-name/zc/zcool-qingke-huangyou/package.nix
-new file mode 100644
-index 000000000000..54f2bb03e63f
---- /dev/null
-+++ b/pkgs/by-name/zc/zcool-qingke-huangyou/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  installFonts,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "zcool-qingke-huangyou";
-+  version = "1.000";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "googlefonts";
-+    repo = "zcool-qingke-huangyou";
-+    rev = "c9dac424b0a9f47d3b113cff4a4922f632d82c94";
-+    hash = "sha256-xIIDP8gCtwNtY6AReeuLZSbnDXczS5ycObP3EKxk+hU=";
-+  };
-+
-+  nativeBuildInputs = [ installFonts ];
-+
-+  meta = {
-+    description = "Futuristic stiff geometric font";
-+    homepage = "https://fonts.google.com/specimen/ZCOOL+QingKe+HuangYou";
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ gigahawk ];
-+  };
-+})
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] powerpc64-linux (ELFv1)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422007
+base-commit: 975d8ca0715c2856d1e658b23ff277949933b1cb

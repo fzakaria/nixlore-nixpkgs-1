@@ -1,50 +1,33 @@
-From: "small-angel" <small-angel@users.noreply.github.com>
+From: "chloe caruso" <git@paperclover.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: enable svt-av1 on aarch64
-Date: Thu, 03 Jul 2025 17:50:10 +0000
-Message-ID: <422165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: enable svt-av1 on aarch64
+Date: Thu, 03 Jul 2025 17:50:11 +0000
+Message-ID: <422165.patch.dc90cf833cab@nixpkgs.nixlore.dev>
+In-Reply-To: <422165@nixpkgs.nixlore.dev>
+References: <422165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422165/commits/dc90cf833cab31e0a477b03a39f0ea9773b235e3
 X-GitHub-Login: small-angel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolves #406578.
-
-i have been using this patch to encode videos on M3 Mac Studio for about a week with no issues.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+support was added in svt-av1 in nov 2023.
+see https://gitlab.com/AOMediaCodec/SVT-AV1/-/merge_requests/2135
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422165
-base-commit: 29a310ce374ae275c4198adcedcf9abf5e78bae0
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 30f2240d2ca4..97ab716b819c 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -133,7 +133,7 @@
+   withSrt ? withHeadlessDeps, # Secure Reliable Transport (SRT) protocol
+   withSsh ? withHeadlessDeps, # SFTP protocol
+   withSvg ? withFullDeps, # SVG protocol
+-  withSvtav1 ? withHeadlessDeps && !stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isMinGW, # AV1 encoder/decoder (focused on speed and correctness)
++  withSvtav1 ? withHeadlessDeps && !stdenv.hostPlatform.isMinGW, # AV1 encoder/decoder (focused on speed and correctness)
+   withTensorflow ? false, # Tensorflow dnn backend support (Increases closure size by ~390 MiB)
+   withTheora ? withHeadlessDeps, # Theora encoder
+   withTwolame ? withFullDeps, # MP2 encoding

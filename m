@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Thu, 03 Jul 2025 08:35:14 +0000
-Message-ID: <421104.c3031382210@nixpkgs.nixlore.dev>
-In-Reply-To: <421104@nixpkgs.nixlore.dev>
-References: <421104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
+Date: Thu, 03 Jul 2025 08:37:28 +0000
+Message-ID: <421115.c3031389792@nixpkgs.nixlore.dev>
+In-Reply-To: <421115@nixpkgs.nixlore.dev>
+References: <421115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#issuecomment-3031382210
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#issuecomment-3031389792
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the currently open threads, I would like to defer to later PRs.
+Can you elaborate why you decided to make it a zero-rebuild thing?
 
-@pbsds would you like to have another look before merge?
+To explain where I'm coming from: on staging we explicitly schedule world-rebuilds anyways, so submitting the patches there doesn't make it worse and isn't extra effort I'd say. OTOH this makes the expressions slightly more complex (i.e. you'll need to clean this up -- at least when gcc<15 gets dropped) and you have slightly different sources (without a strong reason).

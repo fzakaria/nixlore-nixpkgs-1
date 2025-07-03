@@ -1,54 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefly-iii: 6.2.18 -> 6.2.20
-Date: Thu, 03 Jul 2025 12:26:34 +0000
-Message-ID: <422074.patch.8e6e6562f7d4@nixpkgs.nixlore.dev>
-In-Reply-To: <422074@nixpkgs.nixlore.dev>
-References: <422074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebrowser: 2.32.0 -> 2.36.0
+Date: Thu, 03 Jul 2025 12:30:50 +0000
+Message-ID: <422073.c3032091428@nixpkgs.nixlore.dev>
+In-Reply-To: <422073@nixpkgs.nixlore.dev>
+References: <422073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422074/commits/8e6e6562f7d4be322914f0f8c284364614de901c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422073#issuecomment-3032091428
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-index 172d5445f65b..8aee6939f586 100644
---- a/pkgs/by-name/fi/firefly-iii/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii";
--  version = "6.2.18";
-+  version = "6.2.20";
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "firefly-iii";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QQlfUbDanyj3n0EOhPxfMqsrl9laQq2CQbwRY4/gH8k=";
-+    hash = "sha256-3AFbzalyrdQxPEBuQwJydydh8YaIN9m5XfT2h6Rcd/Y=";
-   };
- 
-   buildInputs = [ php84 ];
-@@ -38,13 +38,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     composerNoScripts = true;
-     composerStrictValidation = true;
-     strictDeps = true;
--    vendorHash = "sha256-h/DWKOlffEBWZhdf5iQf4f33IK+1Ie289Oqjb7GHfVY=";
-+    vendorHash = "sha256-1tgNR1WXFymIqmTgFRPOvvuondVolT9uil0HDMTEL8Q=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
-     name = "${finalAttrs.pname}-npm-deps";
--    hash = "sha256-YbMUM+fXIuXVrv7QMlPklct3mDHI05PoOW+fgHf8c3I=";
-+    hash = "sha256-FHJVaAWBxZ6IsGT5Sqrfv3yCJC0DPX1SrrLFD70TAFY=";
-   };
- 
-   preInstall = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422073`
+Commit: `d7042d253cadfd30cae2a9f22275876197610099`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filebrowser

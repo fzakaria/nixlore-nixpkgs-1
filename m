@@ -1,15 +1,15 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/vaultwarden-litestream: init
-Date: Thu, 03 Jul 2025 00:45:41 +0000
-Message-ID: <421944.reopened.1751503541@nixpkgs.nixlore.dev>
-In-Reply-To: <421944@nixpkgs.nixlore.dev>
-References: <421944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ente-auth: init
+Date: Thu, 03 Jul 2025 00:46:32 +0000
+Message-ID: <421940.closed.1751503592@nixpkgs.nixlore.dev>
+In-Reply-To: <421940@nixpkgs.nixlore.dev>
+References: <421940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421944
-X-GitHub-Login: ak2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

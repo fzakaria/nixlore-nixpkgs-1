@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "xsyxnx" <xsyxnx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2025-05-24T17-08-30Z -> 2025-06-13T11-33-47Z
-Date: Thu, 03 Jul 2025 07:44:23 +0000
-Message-ID: <419425.merged.1751528663@nixpkgs.nixlore.dev>
-In-Reply-To: <419425@nixpkgs.nixlore.dev>
-References: <419425@nixpkgs.nixlore.dev>
+Subject: Re: geph5: GUI login fails with "missing field 'obfs_key'" error
+Date: Thu, 03 Jul 2025 09:20:23 +0000
+Message-ID: <419271.c3031533628@nixpkgs.nixlore.dev>
+In-Reply-To: <419271@nixpkgs.nixlore.dev>
+References: <419271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419425
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419271#issuecomment-3031533628
+X-GitHub-Login: xsyxnx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0e3dc0dcc84fc9fe5f7a41f674243ac2bb18a64.
+I've opened an [upstream issue](https://github.com/geph-official/geph5/issues/89) to clarify the compilation requirements.
+
+BTW, how are you currently using geph? Are you also stuck with this issue or do you have a workaround? Since this is pretty important for my network setup.

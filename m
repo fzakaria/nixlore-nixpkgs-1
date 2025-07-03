@@ -1,17 +1,17 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star: cleanup and enable other Unix platforms
-Date: Wed, 02 Jul 2025 23:47:30 +0000
-Message-ID: <420855.c3029705566@nixpkgs.nixlore.dev>
-In-Reply-To: <420855@nixpkgs.nixlore.dev>
-References: <420855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't include efivar and efibootmgr if hostPlatform.is32bit
+Date: Thu, 03 Jul 2025 01:23:08 +0000
+Message-ID: <420959.c3030014392@nixpkgs.nixlore.dev>
+In-Reply-To: <420959@nixpkgs.nixlore.dev>
+References: <420959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420855#issuecomment-3029705566
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420959#issuecomment-3030014392
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your suggestions @cameronraysmith. I have made some changes to keep SIMD enabled on x86_64. I have also ensured we don't pass several C++ mode flags.
+Since we don’t support full NixOS on `i686-linux` these days, and never really did on 32‐bit ARM, I’m not sure we’d want to add a special case like this to work around problems.
 
-In principle, this now builds on all Unix platforms. I have tested darwin using GitHub Actions. Review, and once ready we can squash & merge into NixPkgs.
+Better would be to fix the code (e.g. using `%jd` and an `(intmax_t)` cast), preferably upstream, or for us to land https://github.com/NixOS/nixpkgs/pull/420063 which would give 64‐bit `off_t` at the expense of breaking ABI.

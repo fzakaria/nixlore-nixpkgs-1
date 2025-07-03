@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.9.3 -> 0.9.5
-Date: Thu, 03 Jul 2025 09:14:38 +0000
-Message-ID: <421893.merged.1751534078@nixpkgs.nixlore.dev>
-In-Reply-To: <421893@nixpkgs.nixlore.dev>
-References: <421893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq: fix build for musl
+Date: Thu, 03 Jul 2025 09:15:15 +0000
+Message-ID: <422018.r2982398845@nixpkgs.nixlore.dev>
+In-Reply-To: <422018@nixpkgs.nixlore.dev>
+References: <422018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421893
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422018#pullrequestreview-2982398845
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84657b64a64cda796bee037c43db8144dd88ac54.
+diff looks fine now, throwing it at the builder (but it should work)

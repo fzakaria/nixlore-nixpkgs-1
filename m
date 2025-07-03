@@ -1,178 +1,46 @@
-From: "jason" <jason@whydoesnothing.work>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cloud-ddns: init at version 0.5.0
-Date: Thu, 03 Jul 2025 20:59:12 +0000
-Message-ID: <422214.patch.e6b97449daa8@nixpkgs.nixlore.dev>
-In-Reply-To: <422214@nixpkgs.nixlore.dev>
-References: <422214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] olympus: make env var set in wrapper overridable
+Date: Thu, 03 Jul 2025 21:03:15 +0000
+Message-ID: <422215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422214/commits/e6b97449daa82eee80ec8dc8be1ae6e247a459ed
-X-GitHub-Login: jason-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422215
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add cloud-ddns package
-- Add NixOS service module with systemd integration
-- Support for configuration management
----
- nixos/modules/module-list.nix                 |  1 +
- .../services/networking/cloud-ddns.nix        | 51 +++++++++++++++++++
- pkgs/by-name/cl/cloud-ddns/package.nix        | 35 +++++++++++++
- pkgs/tools/networking/cloud-ddns/default.nix  | 35 +++++++++++++
- 4 files changed, 122 insertions(+)
- create mode 100644 nixos/modules/services/networking/cloud-ddns.nix
- create mode 100644 pkgs/by-name/cl/cloud-ddns/package.nix
- create mode 100644 pkgs/tools/networking/cloud-ddns/default.nix
+## Things done
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 5eb40adc5647..d31acf12ccb6 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1090,6 +1090,7 @@
-   ./services/networking/chisel-server.nix
-   ./services/networking/cjdns.nix
-   ./services/networking/clatd.nix
-+  ./services/networking/cloud-ddns.nix
-   ./services/networking/cloudflare-dyndns.nix
-   ./services/networking/cloudflare-warp.nix
-   ./services/networking/cloudflared.nix
-diff --git a/nixos/modules/services/networking/cloud-ddns.nix b/nixos/modules/services/networking/cloud-ddns.nix
-new file mode 100644
-index 000000000000..6f413e0fbf2c
---- /dev/null
-+++ b/nixos/modules/services/networking/cloud-ddns.nix
-@@ -0,0 +1,51 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.cloud-ddns;
-+in
-+{
-+  options.services.cloud-ddns = {
-+    enable = lib.mkEnableOption "cloud-ddns";
-+
-+    package = lib.mkOption {
-+      type = lib.types.package;
-+      default = pkgs.cloud-ddns;
-+      description = ''
-+        This is a Go application that acts as a Dynamic DNS (DDNS) bridge,
-+        converting DynDNS-formatted HTTP requests into API calls for cloud DNS services.
-+      '';
-+    };
-+    ipAddr = lib.mkOption {
-+      type = lib.types.str;
-+      default = "0.0.0.0";
-+      description = "bind to ip";
-+    };
-+
-+    port = lib.mkOption {
-+      type = lib.types.int;
-+      default = 8080;
-+      description = "Bind to port";
-+    };
-+
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.cloud-ddns = {
-+      description = "Cloud DDNS service";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/bin/cloud-ddns ${cfg.ipAddr} ${toString cfg.port}";
-+        Restart = "always";
-+      };
-+    };
-+  };
-+  meta.maintainers = with lib.maintainers; [
-+    jason-m
-+  ];
-+}
-diff --git a/pkgs/by-name/cl/cloud-ddns/package.nix b/pkgs/by-name/cl/cloud-ddns/package.nix
-new file mode 100644
-index 000000000000..4ca6cd252d89
---- /dev/null
-+++ b/pkgs/by-name/cl/cloud-ddns/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "cloud-ddns";
-+  version = "0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "jason-m";
-+    repo = pname;
-+    rev = "70b82c9";
-+    sha256 = "sha256-4JGSWaEHeFRHBkGBOEefsdiLgql4zff1lZvzMsc8xg0=";
-+  };
-+
-+  vendorHash = "sha256-gD766ZPFJ9km3udSAB8TtmDk/J8OMd0863bvHqalMFo=";
-+
-+  subPackages = [ "." ];
-+
-+  meta = with lib; {
-+    description = "Dynamic DNS bridge converting DynDNS requests to cloud DNS API calls";
-+    longDescription = ''
-+      This is a Go application that acts as a Dynamic DNS (DDNS) bridge,
-+      converting DynDNS-formatted HTTP requests into API calls for cloud DNS services.
-+      Supports AWS Route53, Cloudflare, Azure DNS, and DigitalOcean.
-+    '';
-+    homepage = "https://github.com/jason-m/cloud-ddns";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ jason-m ];
-+    platforms = platforms.unix;
-+    mainProgram = "cloud-ddns";
-+  };
-+}
-diff --git a/pkgs/tools/networking/cloud-ddns/default.nix b/pkgs/tools/networking/cloud-ddns/default.nix
-new file mode 100644
-index 000000000000..4ca6cd252d89
---- /dev/null
-+++ b/pkgs/tools/networking/cloud-ddns/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "cloud-ddns";
-+  version = "0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "jason-m";
-+    repo = pname;
-+    rev = "70b82c9";
-+    sha256 = "sha256-4JGSWaEHeFRHBkGBOEefsdiLgql4zff1lZvzMsc8xg0=";
-+  };
-+
-+  vendorHash = "sha256-gD766ZPFJ9km3udSAB8TtmDk/J8OMd0863bvHqalMFo=";
-+
-+  subPackages = [ "." ];
-+
-+  meta = with lib; {
-+    description = "Dynamic DNS bridge converting DynDNS requests to cloud DNS API calls";
-+    longDescription = ''
-+      This is a Go application that acts as a Dynamic DNS (DDNS) bridge,
-+      converting DynDNS-formatted HTTP requests into API calls for cloud DNS services.
-+      Supports AWS Route53, Cloudflare, Azure DNS, and DigitalOcean.
-+    '';
-+    homepage = "https://github.com/jason-m/cloud-ddns";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ jason-m ];
-+    platforms = platforms.unix;
-+    mainProgram = "cloud-ddns";
-+  };
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422215
+base-commit: 95e49df3ab1992064bef8b9cb67b36cb3aa0fef1

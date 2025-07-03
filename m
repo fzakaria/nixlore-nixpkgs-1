@@ -1,13 +1,13 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] voicevox: 0.23.0 -> 0.24.1; voicevox-engine: 0.23.0 -> 0.24.0; voicevox-core: 0.15.7 -> 0.15.8; python313Packages.kanalizer: init at 0.1.1
-Date: Thu, 03 Jul 2025 13:43:09 +0000
-Message-ID: <420296.rc2182835282@nixpkgs.nixlore.dev>
-In-Reply-To: <420296.patch.c675af8ef1be@nixpkgs.nixlore.dev>
-References: <420296@nixpkgs.nixlore.dev> <420296.patch.c675af8ef1be@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 13:49:06 +0000
+Message-ID: <420296.rc2182848880@nixpkgs.nixlore.dev>
+In-Reply-To: <420296.rc2182835282@nixpkgs.nixlore.dev>
+References: <420296@nixpkgs.nixlore.dev> <420296.rc2182835282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420296#discussion_r2182835282
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420296#discussion_r2182848880
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > -    })
 > +    # this patch makes the package installable via hatchling
 
-Please consider opening an upstream PR for this
+Upstream uses `pyinstaller` which is incompatible with nixpkgs.
+https://github.com/VOICEVOX/voicevox_engine/blob/master/run.spec
+
+I'm not sure they would want to have two different ways of installing stuff.

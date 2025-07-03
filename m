@@ -1,31 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frescobaldi: 3.3.0 -> 4.0.3
-Date: Thu, 03 Jul 2025 07:52:54 +0000
-Message-ID: <421911.rc2182112871@nixpkgs.nixlore.dev>
-In-Reply-To: <421911.patch.8d0995edd32e@nixpkgs.nixlore.dev>
-References: <421911@nixpkgs.nixlore.dev> <421911.patch.8d0995edd32e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {lttng-tools,lttng-ust}: {2.13.15,2.13.9} -> 2.14.0
+Date: Thu, 03 Jul 2025 07:53:15 +0000
+Message-ID: <421693.merged.1751529195@nixpkgs.nixlore.dev>
+In-Reply-To: <421693@nixpkgs.nixlore.dev>
+References: <421693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421911#discussion_r2182112871
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421693
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frescobaldi/package.nix b/pkgs/by-name/fr/frescobaldi/package.nix
-> @@ -8,35 +8,40 @@
-> [...]
-> +    owner = "frescobaldi";
->      repo = "frescobaldi";
->      tag = "v${version}";
-> -    sha256 = "sha256-Q6ruthNcpjLlYydUetkuTECiCIzu055bw40O8BPGq/A=";
-> +    sha256 = "sha256-fTTHhoQJUOYncYkKb9jwp9i0hCoQpClvVlil/A6r8UI=";
->    };
->  
->    propagatedBuildInputs = with python3Packages; [
-
-Since it's moving to pyproject, consider this naming
-```suggestion
-  dependencies = with python3Packages; [
-```
-(see the Nixpkgs manual)
+Merged into staging as ca03001b2b884f858d7101c2ad196f2deaa44c66.

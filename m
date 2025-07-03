@@ -1,18 +1,49 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 14:54:17 +0000
-Message-ID: <422096.r2983443789@nixpkgs.nixlore.dev>
-In-Reply-To: <422096@nixpkgs.nixlore.dev>
-References: <422096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghi: update all gems to latest versions
+Date: Thu, 03 Jul 2025 14:54:44 +0000
+Message-ID: <422110.c3032572654@nixpkgs.nixlore.dev>
+In-Reply-To: <422110@nixpkgs.nixlore.dev>
+References: <422110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#pullrequestreview-2983443789
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422110#issuecomment-3032572654
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Please read [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and the documents referenced within it thoroughly.
-You need to squash your commits, standardize your commit messages and PR title.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 422110`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16053623129
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ghi
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ghi
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ghi
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ghi

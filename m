@@ -1,50 +1,122 @@
 From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gaphor: furnish meta attributes; add normalcea as maintainer
-Date: Thu, 03 Jul 2025 09:16:02 +0000
-Message-ID: <422020.patch.def2e2e3deb7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_gaphor:_3.0.0_=E2=86=92_3.1.0?=
+Date: Thu, 03 Jul 2025 09:16:03 +0000
+Message-ID: <422020.patch.ebfb9858c15d@nixpkgs.nixlore.dev>
 In-Reply-To: <422020@nixpkgs.nixlore.dev>
 References: <422020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422020/commits/def2e2e3deb7eb7763d27f2ec9083b58ad88a3fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422020/commits/ebfb9858c15d15cb9d4b829ef29dcdd0ae80316b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7701707afc494359b04f2dde93ed5e3c4c441d5a)
+(cherry picked from commit ee4b8baf8b58bcb754dd105d1af503b7819092ce)
 ---
- pkgs/by-name/ga/gaphor/package.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/by-name/ga/gaphor/package.nix | 58 +++++++++++++++---------------
+ 1 file changed, 29 insertions(+), 29 deletions(-)
 
 diff --git a/pkgs/by-name/ga/gaphor/package.nix b/pkgs/by-name/ga/gaphor/package.nix
-index cc09eb63fa2f..7d4a597a4231 100644
+index 7d4a597a4231..65e7db2b43b6 100644
 --- a/pkgs/by-name/ga/gaphor/package.nix
 +++ b/pkgs/by-name/ga/gaphor/package.nix
-@@ -84,11 +84,24 @@ python3Packages.buildPythonApplication rec {
+@@ -1,43 +1,39 @@
+ {
+   lib,
+-  fetchPypi,
+-  copyDesktopItems,
++  fetchFromGitHub,
++  glib,
+   gobject-introspection,
+   wrapGAppsHook4,
+   gtksourceview5,
+   libadwaita,
+-  pango,
+-  gtk4,
+-  librsvg,
+-  makeDesktopItem,
+   python3Packages,
+   nix-update-script,
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "gaphor";
+-  version = "3.0.0";
++  version = "3.1.0";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-I5n0XeZLQw4qje6gwh2aMu5Zo5tuXgESHhkR0xegaYM=";
++  src = fetchFromGitHub {
++    owner = "gaphor";
++    repo = "gaphor";
++    tag = version;
++    hash = "sha256-0xivimpYM1gwOO2QrovYiJPNUfuGclr+F/WyHLNl+jw=";
    };
  
-   meta = {
--    description = "Simple modeling tool written in Python";
--    homepage = "https://github.com/gaphor/gaphor";
-+    description = "UML and SysML modeling tool";
-+    longDescription = ''
-+      Gaphor is a UML, SysML, RAAML, and C4 modeling application. It
-+      is designed to be easy to use, while still being powerful.
-+      Gaphor implements a fully-compliant UML 2 data model, so it is
-+      much more than a picture drawing tool. You can use Gaphor to
-+      quickly visualize different aspects of a system as well as
-+      create complete, highly complex models.
+   pythonRelaxDeps = [
+-    "defusedxml"
+-    "gaphas"
+     "pydot"
++    "pygobject"
+   ];
+ 
+   nativeBuildInputs = [
+-    copyDesktopItems
++    glib
+     gobject-introspection
+     wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+     gtksourceview5
+-    pango
+     libadwaita
+   ];
+ 
+@@ -58,25 +54,29 @@ python3Packages.buildPythonApplication rec {
+     tinycss2
+   ];
+ 
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = pname;
+-      exec = "gaphor";
+-      icon = "gaphor";
+-      comment = meta.description;
+-      desktopName = "Gaphor";
+-    })
+-  ];
++  postInstall = ''
++    install -Dm644 data/org.gaphor.Gaphor.appdata.xml -t $out/share/metainfo/
++    install -Dm644 data/org.gaphor.Gaphor.desktop -t $out/share/applications/
++    install -Dm644 data/org.gaphor.Gaphor.xml -t $out/share/mime/packages/
++    install -Dm644 data/logos/org.gaphor.Gaphor.svg -t $out/share/icons/hicolor/scalable/apps/
++    install -Dm644 data/logos/org.gaphor.Gaphor-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps/
 +
-+      Gaphor provides four modeling languages: UML, SysML, RAAML and C4 and
-+      makes them accessible to beginners.
-+    '';
-+    homepage = "https://gaphor.org/";
-     changelog = "https://github.com/gaphor/gaphor/releases/tag/${version}";
-     license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ normalcea ];
-     teams = [ lib.teams.gnome-circle ];
-+    mainProgram = "gaphor";
-     platforms = lib.platforms.linux;
-   };
- }
++    install -Dm644 data/logos/gaphor-24x24.png $out/share/icons/hicolor/24x24/apps/org.gaphor.Gaphor.png
++    install -Dm644 data/logos/gaphor-48x48.png $out/share/icons/hicolor/48x48/apps/org.gaphor.Gaphor.png
++
++    install -Dm644 gaphor/ui/installschemas/org.gaphor.Gaphor.gschema.xml -t $out/share/glib-2.0/schemas/
++    glib-compile-schemas $out/share/glib-2.0/schemas/
++
++    install -Dm644 data/org.gaphor.Gaphor.service -t $out/share/dbus-1/services/
++    substituteInPlace $out/share/dbus-1/services/org.gaphor.Gaphor.service \
++                      --replace-fail "Exec=/usr/bin/gaphor" "Exec=$out/bin/gaphor"
++  '';
+ 
+-  # Disable automatic wrapGAppsHook4 to prevent double wrapping
++  # Prevent double wrapping
+   dontWrapGApps = true;
+ 
+   preFixup = ''
+-    makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}" \
+-      --prefix XDG_DATA_DIRS : "${gtk4}/share/gsettings-schemas/${gtk4.name}/" \
+-      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+-    )
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
+ 
+   passthru = {

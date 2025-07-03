@@ -1,78 +1,86 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/45] python3Packages.libpyfoscamcgi: init at 0.0.6
-Date: Thu, 03 Jul 2025 17:46:30 +0000
-Message-ID: <422162.patch.35fac70ae859@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/45] python3Packages.altruistclient: init at 0.1.1
+Date: Thu, 03 Jul 2025 17:46:31 +0000
+Message-ID: <422162.patch.723f6f0e4ed8@nixpkgs.nixlore.dev>
 In-Reply-To: <422162@nixpkgs.nixlore.dev>
 References: <422162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/35fac70ae85946d938418197b3fe64cbe6fd0024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/723f6f0e4ed8af478db6c1f42cc14f0efe3f773c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libpyfoscamcgi/default.nix | 39 +++++++++++++++++++
+ .../python-modules/altruistclient/default.nix | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/libpyfoscamcgi/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/altruistclient/default.nix
 
-diff --git a/pkgs/development/python-modules/libpyfoscamcgi/default.nix b/pkgs/development/python-modules/libpyfoscamcgi/default.nix
+diff --git a/pkgs/development/python-modules/altruistclient/default.nix b/pkgs/development/python-modules/altruistclient/default.nix
 new file mode 100644
-index 000000000000..ebd3e294a6c4
+index 000000000000..e3f748c834ea
 --- /dev/null
-+++ b/pkgs/development/python-modules/libpyfoscamcgi/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/altruistclient/default.nix
+@@ -0,0 +1,47 @@
 +{
++  aiohttp,
++  aioresponses,
 +  buildPythonPackage,
-+  defusedxml,
 +  fetchFromGitHub,
 +  lib,
-+  setuptools,
++  poetry-core,
++  pytest-asyncio,
++  pytestCheckHook,
++  zeroconf,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "libpyfoscamcgi";
-+  version = "0.0.6";
++  pname = "altruistclient";
++  version = "0.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Foscam-wangzhengyu";
-+    repo = "libfoscamcgi";
-+    tag = "v${version}";
-+    hash = "sha256-L9QGXBEK1cehP/eJ2++Um4WCgQMG5Rv8UAnZg4Mfwu4=";
++    owner = "LoSk-p";
++    repo = "altruistclient";
++    tag = version;
++    hash = "sha256-36qqB9e53eZgMgwXzrXlMOySnuqmT3vLiU02NL9xtko=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    defusedxml
++    aiohttp
++    zeroconf
 +  ];
 +
-+  pythonImportsCheck = [ "libpyfoscamcgi" ];
++  pythonImportsCheck = [ "altruistclient" ];
 +
-+  # tests need access to a camera
-+  doCheck = false;
++  nativeCheckInputs = [
++    aioresponses
++    pytest-asyncio
++    pytestCheckHook
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/Foscam-wangzhengyu/libfoscamcgi/releases/tag/${src.tag}";
-+    description = "Python Library for Foscam IP Cameras";
-+    homepage = "https://github.com/Foscam-wangzhengyu/libfoscamcgi";
-+    license = lib.licenses.lgpl3Plus;
++    changelog = "https://github.com/LoSk-p/altruistclient/releases/tag/${src.tag}";
++    description = "Async library for discovering and fetching data from Altruist sensors";
++    homepage = "https://github.com/LoSk-p/altruistclient";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 324afdf61bbe..bdc549cf469f 100644
+index bdc549cf469f..adaaa4d83419 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8082,6 +8082,8 @@ self: super: with self; {
+@@ -627,6 +627,8 @@ self: super: with self; {
  
-   libpyfoscam = callPackage ../development/python-modules/libpyfoscam { };
+   altgraph = callPackage ../development/python-modules/altgraph { };
  
-+  libpyfoscamcgi = callPackage ../development/python-modules/libpyfoscamcgi { };
++  altruistclient = callPackage ../development/python-modules/altruistclient { };
 +
-   libpysal = callPackage ../development/python-modules/libpysal { };
+   amaranth = callPackage ../development/python-modules/amaranth { };
  
-   libpyvivotek = callPackage ../development/python-modules/libpyvivotek { };
+   amaranth-boards = callPackage ../development/python-modules/amaranth-boards { };

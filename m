@@ -1,20 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] zipline: 4.1.2 -> 4.2.0, set meta.platforms
-Date: Thu, 03 Jul 2025 12:19:23 +0000
-Message-ID: <422071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zipline: set meta.platforms
+Date: Thu, 03 Jul 2025 12:19:24 +0000
+Message-ID: <422071.patch.694b7df23a14@nixpkgs.nixlore.dev>
+In-Reply-To: <422071@nixpkgs.nixlore.dev>
+References: <422071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422071/commits/694b7df23a140cca6e787931382bb9a9ce0e7320
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #421785.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 547e53c32fa333cadf3291571946181084d3877a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/422071
-base-commit: 3097117f9feb028c96f208d2ea48f33f0ec66f27
+ pkgs/by-name/zi/zipline/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
+index 9cf1f5508e27..1796d221deb1 100644
+--- a/pkgs/by-name/zi/zipline/package.nix
++++ b/pkgs/by-name/zi/zipline/package.nix
+@@ -121,5 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ defelo ];
+     mainProgram = "zipline";
++    platforms = lib.platforms.linux;
+   };
+ })

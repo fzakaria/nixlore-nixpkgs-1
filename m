@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "interdependence" <interdependence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Enable Virtualbox guest modules
-Date: Thu, 03 Jul 2025 19:57:20 +0000
-Message-ID: <421925.c3033450776@nixpkgs.nixlore.dev>
-In-Reply-To: <421925@nixpkgs.nixlore.dev>
-References: <421925@nixpkgs.nixlore.dev>
+Subject: Re: Backrest: SSH executable not found when adding a repo
+Date: Thu, 03 Jul 2025 20:13:44 +0000
+Message-ID: <422004.c3033504682@nixpkgs.nixlore.dev>
+In-Reply-To: <422004@nixpkgs.nixlore.dev>
+References: <422004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421925#issuecomment-3033450776
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422004#issuecomment-3033504682
+X-GitHub-Login: interdependence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added an overview about the other distros in the PR description.
+Backrest as packaged will use restic if it is already in PATH (i.e. installed from Nixpkgs), otherwise it downloads its own version at runtime, in which case wrapping restic with openssh will not solve this.

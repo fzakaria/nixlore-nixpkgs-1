@@ -1,48 +1,85 @@
 From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add python3Packages.apswutils, python3Packages.fastlite, python3Packages.fasthtml
-Date: Thu, 03 Jul 2025 10:07:45 +0000
-Message-ID: <422035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.apswutils: init at 0.1.0
+Date: Thu, 03 Jul 2025 10:07:46 +0000
+Message-ID: <422035.patch.4d3efefaed74@nixpkgs.nixlore.dev>
+In-Reply-To: <422035@nixpkgs.nixlore.dev>
+References: <422035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422035/commits/4d3efefaed74f78c56edfc9ef566681eceafe473
 X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the FastHTML python package (https://github.com/AnswerDotAI/fasthtml) and required deps.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/apswutils/default.nix      | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apswutils/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422035
-base-commit: 605cfcce80bf61ff47815aa8a8d3e275c0655312
+diff --git a/pkgs/development/python-modules/apswutils/default.nix b/pkgs/development/python-modules/apswutils/default.nix
+new file mode 100644
+index 000000000000..ecc8f8cdc035
+--- /dev/null
++++ b/pkgs/development/python-modules/apswutils/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  nix-update-script,
++
++  fastcore,
++  apsw,
++}:
++
++buildPythonPackage rec {
++  pname = "apswutils";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "AnswerDotAI";
++    repo = "apswutils";
++    rev = version;
++    hash = "sha256-zJTUUIKK4B+RsMwl7odlLMBcRUGdeEa/ruu57S080+w=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    fastcore
++    apsw
++  ];
++
++  pythonImportsCheck = [
++    "apswutils"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A fork of sqlite-minutils for apsw";
++    homepage = "https://github.com/AnswerDotAI/apswutils";
++    changelog = "https://github.com/AnswerDotAI/apswutils/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ x123 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 324afdf61bbe..be7335989d54 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -815,6 +815,8 @@ self: super: with self; {
+ 
+   apsw = callPackage ../development/python-modules/apsw { };
+ 
++  apswutils = callPackage ../development/python-modules/apswutils { };
++
+   apsystems-ez1 = callPackage ../development/python-modules/apsystems-ez1 { };
+ 
+   apt-repo = callPackage ../development/python-modules/apt-repo { };

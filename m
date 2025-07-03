@@ -1,24 +1,26 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] test-driver: Implement debugging breakpoint hooks
-Date: Thu, 03 Jul 2025 12:07:11 +0000
-Message-ID: <422066.rc2182619838@nixpkgs.nixlore.dev>
-In-Reply-To: <422066.patch.d6b326d6590f@nixpkgs.nixlore.dev>
-References: <422066@nixpkgs.nixlore.dev> <422066.patch.d6b326d6590f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 1.2.2 -> 1.3.1
+Date: Thu, 03 Jul 2025 12:08:18 +0000
+Message-ID: <422065.rc2182622004@nixpkgs.nixlore.dev>
+In-Reply-To: <422065.patch.4433aa4f3fdb@nixpkgs.nixlore.dev>
+References: <422065@nixpkgs.nixlore.dev> <422065.patch.4433aa4f3fdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422066#discussion_r2182619838
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422065#discussion_r2182622004
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-> @@ -224,8 +229,14 @@ def test_script(self) -> None:
->                  for line in f"{exc_prefix}: {exc}".splitlines():
->                      self.logger.log_test_error(line)
->  
-> +                self.debug.break_on_failure()
+> diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
+> @@ -109,8 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
+>            "test/sql/copy/csv/test_sniff_httpfs.test"
+>            "test/sql/httpfs/internal_issue_2490.test"
+>            # fails with incorrect result
+> -          # Upstream issue https://github.com/duckdb/duckdb/issues/14294
+> -          "test/sql/copy/file_size_bytes.test"
+> +          "test/issues/general/test_17757.test"
 
-the whole break-on-failure logic might be useless afterall:
+This test was added as regression checker for https://github.com/duckdb/duckdb/issues/17757
 
-If the user sets `enableDebugHooks = true;` in the test module, then maybe all fails should break. if the user sets it to `false`, then no fails/breakpoints should trigger at all?
+It failed for me on aarch64-linux. I'll test it on other platforms and report back

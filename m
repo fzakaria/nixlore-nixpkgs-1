@@ -1,52 +1,84 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: add openssh to PATH, refactor
-Date: Thu, 03 Jul 2025 19:57:59 +0000
-Message-ID: <422189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: add openssh to PATH, refactor
+Date: Thu, 03 Jul 2025 19:58:00 +0000
+Message-ID: <422189.patch.08e220283a99@nixpkgs.nixlore.dev>
+In-Reply-To: <422189@nixpkgs.nixlore.dev>
+References: <422189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422189/commits/08e220283a9930e861675546043aa3865aa375d8
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discovered in #422004
-
-Also refactored a bit and added `versionCheckHook`.
-
-Ran `nixosTests.restic`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/re/restic/package.nix | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422189
-base-commit: 54e401c6729d60b5ed0f4178106f20341cc08f50
+diff --git a/pkgs/by-name/re/restic/package.nix b/pkgs/by-name/re/restic/package.nix
+index 795389d734b2..8cca32806880 100644
+--- a/pkgs/by-name/re/restic/package.nix
++++ b/pkgs/by-name/re/restic/package.nix
+@@ -4,8 +4,10 @@
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+-  makeWrapper,
++  makeBinaryWrapper,
++  versionCheckHook,
+   nixosTests,
++  openssh,
+   rclone,
+   python3,
+ }:
+@@ -32,11 +34,15 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [
+     installShellFiles
+-    makeWrapper
++    makeBinaryWrapper
+   ];
+ 
+   nativeCheckInputs = [ python3 ];
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++
+   passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+     restic = nixosTests.restic;
+   };
+@@ -46,7 +52,13 @@ buildGoModule rec {
+   '';
+ 
+   postInstall = ''
+-    wrapProgram $out/bin/restic --prefix PATH : '${rclone}/bin'
++    wrapProgram $out/bin/restic \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          openssh
++          rclone
++        ]
++      }"
+   ''
+   + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+     $out/bin/restic generate \
+@@ -58,13 +70,13 @@ buildGoModule rec {
+     installManPage *.1
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://restic.net";
+     changelog = "https://github.com/restic/restic/blob/${src.rev}/CHANGELOG.md";
+     description = "Backup program that is fast, efficient and secure";
+-    platforms = platforms.linux ++ platforms.darwin;
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [
++    platforms = with lib.platforms; linux ++ darwin;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [
+       mbrgm
+       dotlambda
+       ryan4yin

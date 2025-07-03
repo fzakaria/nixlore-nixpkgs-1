@@ -1,17 +1,34 @@
-From: "xsyxnx" <xsyxnx@users.noreply.github.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: geph5: GUI login fails with "missing field 'obfs_key'" error
-Date: Thu, 03 Jul 2025 09:20:23 +0000
-Message-ID: <419271.c3031533628@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 09:27:59 +0000
+Message-ID: <419271.c3031556782@nixpkgs.nixlore.dev>
 In-Reply-To: <419271@nixpkgs.nixlore.dev>
 References: <419271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419271#issuecomment-3031533628
-X-GitHub-Login: xsyxnx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419271#issuecomment-3031556782
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened an [upstream issue](https://github.com/geph-official/geph5/issues/89) to clarify the compilation requirements.
+```nix
+ systemd.services.geph = {
+      description = "geph";
+      after = [ "network.target" ];
+      wantedBy = [ "multi-user.target" ];
 
-BTW, how are you currently using geph? Are you also stuck with this issue or do you have a workaround? Since this is pretty important for my network setup.
+      serviceConfig = {
+        TimeoutStartSec = 0;
+        Type = "simple";
+        ExecStart = "${pkgs.geph}/bin/geph5-client --config ${config.sops.secrets.geph5-config.path}";
+        Restart = "on-failure";
+        RestartSec = "5s";
+      };
+    };
+```
+
+I wrote a simple systemd service to enable the command-line version of geph to start on boot, and then used [dae](https://github.com/daeuniverse/dae) to implement traffic splitting.
+You can refer to the following content when writing your configuration file.
+https://github.com/geph-official/geph5/tree/master/binaries/geph5-client
+https://hackmd.io/@RVd35hG7TziAIk-XA24QLA/r1XjIdbWA

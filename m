@@ -1,46 +1,177 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: move StartLimitIntervalSec/StartLimitBurst to unitConfig
-Date: Thu, 03 Jul 2025 13:48:48 +0000
-Message-ID: <422098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: move StartLimitIntervalSec/StartLimitBurst to unitConfig
+Date: Thu, 03 Jul 2025 13:48:49 +0000
+Message-ID: <422098.patch.f88e1c39e983@nixpkgs.nixlore.dev>
+In-Reply-To: <422098@nixpkgs.nixlore.dev>
+References: <422098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422098/commits/f88e1c39e9839875283eb2f9ba58403333e1b23b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ doc/languages-frameworks/beam.section.md         | 2 ++
+ nixos/modules/services/cluster/spark/default.nix | 8 ++++++--
+ nixos/modules/services/games/xonotic.nix         | 2 ++
+ nixos/modules/services/matrix/conduit.nix        | 4 +++-
+ nixos/modules/services/networking/fedimintd.nix  | 4 +++-
+ nixos/modules/services/networking/frr.nix        | 4 +++-
+ nixos/modules/virtualisation/docker-rootless.nix | 4 +++-
+ nixos/tests/vault-postgresql.nix                 | 2 +-
+ 8 files changed, 23 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422098
-base-commit: 47718eca28d9e560ae1136f9ab9d1ad42bf836f5
+diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+index 0eb5bcbce699..a6c22f46d912 100644
+--- a/doc/languages-frameworks/beam.section.md
++++ b/doc/languages-frameworks/beam.section.md
+@@ -295,6 +295,8 @@ in
+       '';
+       Restart = "on-failure";
+       RestartSec = 5;
++    };
++    unitConfig = {
+       StartLimitBurst = 3;
+       StartLimitInterval = 10;
+     };
+diff --git a/nixos/modules/services/cluster/spark/default.nix b/nixos/modules/services/cluster/spark/default.nix
+index ffec1512d42b..3835564980b6 100644
+--- a/nixos/modules/services/cluster/spark/default.nix
++++ b/nixos/modules/services/cluster/spark/default.nix
+@@ -123,9 +123,11 @@ in
+             ExecStart = "${cfg.package}/sbin/start-master.sh";
+             ExecStop = "${cfg.package}/sbin/stop-master.sh";
+             TimeoutSec = 300;
+-            StartLimitBurst = 10;
+             Restart = "always";
+           };
++          unitConfig = {
++            StartLimitBurst = 10;
++          };
+         };
+         spark-worker = lib.mkIf cfg.worker.enable {
+           path = with pkgs; [
+@@ -151,9 +153,11 @@ in
+             ExecStart = "${cfg.package}/sbin/start-worker.sh spark://${cfg.worker.master}";
+             ExecStop = "${cfg.package}/sbin/stop-worker.sh";
+             TimeoutSec = 300;
+-            StartLimitBurst = 10;
+             Restart = "always";
+           };
++          unitConfig = {
++            StartLimitBurst = 10;
++          };
+         };
+       };
+       tmpfiles.rules = [
+diff --git a/nixos/modules/services/games/xonotic.nix b/nixos/modules/services/games/xonotic.nix
+index 736440b5123e..4d181830aaeb 100644
+--- a/nixos/modules/services/games/xonotic.nix
++++ b/nixos/modules/services/games/xonotic.nix
+@@ -195,6 +195,8 @@ in
+ 
+         Restart = "on-failure";
+         RestartSec = 10;
++      };
++      unitConfig = {
+         StartLimitBurst = 5;
+       };
+     };
+diff --git a/nixos/modules/services/matrix/conduit.nix b/nixos/modules/services/matrix/conduit.nix
+index 3d2738c4c3d8..18b86de86e55 100644
+--- a/nixos/modules/services/matrix/conduit.nix
++++ b/nixos/modules/services/matrix/conduit.nix
+@@ -157,9 +157,11 @@ in
+         ExecStart = "${cfg.package}/bin/conduit";
+         Restart = "on-failure";
+         RestartSec = 10;
+-        StartLimitBurst = 5;
+         UMask = "077";
+       };
++      unitConfig = {
++        StartLimitBurst = 5;
++      };
+     };
+   };
+ }
+diff --git a/nixos/modules/services/networking/fedimintd.nix b/nixos/modules/services/networking/fedimintd.nix
+index 30e2857f0017..a2155319f96f 100644
+--- a/nixos/modules/services/networking/fedimintd.nix
++++ b/nixos/modules/services/networking/fedimintd.nix
+@@ -310,7 +310,6 @@ in
+ 
+               Restart = "always";
+               RestartSec = 10;
+-              StartLimitBurst = 5;
+               UMask = "007";
+               LimitNOFILE = "100000";
+ 
+@@ -341,6 +340,9 @@ in
+                 "~@privileged"
+               ];
+             };
++            unitConfig = {
++              StartLimitBurst = 5;
++            };
+           }
+         ))
+       ) eachFedimintd;
+diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
+index e26385802af1..dea0c9963462 100644
+--- a/nixos/modules/services/networking/frr.nix
++++ b/nixos/modules/services/networking/frr.nix
+@@ -298,7 +298,6 @@ in
+           Nice = -5;
+           Type = "forking";
+           NotifyAccess = "all";
+-          StartLimitBurst = "3";
+           TimeoutSec = 120;
+           WatchdogSec = 60;
+           RestartSec = 5;
+@@ -309,6 +308,9 @@ in
+           ExecStop = "${pkgs.frr}/libexec/frr/frrinit.sh stop";
+           ExecReload = "${pkgs.frr}/libexec/frr/frrinit.sh reload";
+         };
++        unitConfig = {
++          StartLimitBurst = "3";
++        };
+       };
+     };
+ 
+diff --git a/nixos/modules/virtualisation/docker-rootless.nix b/nixos/modules/virtualisation/docker-rootless.nix
+index c1d8ea38a0bb..08cf48ef22fb 100644
+--- a/nixos/modules/virtualisation/docker-rootless.nix
++++ b/nixos/modules/virtualisation/docker-rootless.nix
+@@ -82,7 +82,6 @@ in
+         TimeoutSec = 0;
+         RestartSec = 2;
+         Restart = "always";
+-        StartLimitBurst = 3;
+         LimitNOFILE = "infinity";
+         LimitNPROC = "infinity";
+         LimitCORE = "infinity";
+@@ -90,6 +89,9 @@ in
+         NotifyAccess = "all";
+         KillMode = "mixed";
+       };
++      unitConfig = {
++        StartLimitBurst = 3;
++      };
+     };
+   };
+ 
+diff --git a/nixos/tests/vault-postgresql.nix b/nixos/tests/vault-postgresql.nix
+index bf5f1ee8ab7e..129e8ccfce89 100644
+--- a/nixos/tests/vault-postgresql.nix
++++ b/nixos/tests/vault-postgresql.nix
+@@ -29,7 +29,7 @@
+         ];
+         # Try for about 10 minutes rather than the default of 5 attempts.
+         serviceConfig.RestartSec = 1;
+-        serviceConfig.StartLimitBurst = 600;
++        unitConfig.StartLimitBurst = 600;
+       };
+       # systemd.services.vault.unitConfig.RequiresMountsFor = "/run/keys/";
+ 

@@ -1,94 +1,55 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: add openssh to PATH, refactor
-Date: Thu, 03 Jul 2025 20:42:46 +0000
-Message-ID: <422189.c3033579304@nixpkgs.nixlore.dev>
-In-Reply-To: <422189@nixpkgs.nixlore.dev>
-References: <422189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webrtc-audio-processing: backport `gcc-15` build fix
+Date: Thu, 03 Jul 2025 20:43:00 +0000
+Message-ID: <422207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422189#issuecomment-3033579304
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422207
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Without the change the build against `gcc-15` fails as:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+    $ nix build --impure --expr 'with import ./. {}; webrtc-audio-processing.override { stdenv = gcc15Stdenv; }'
+    ...
+    In file included from ../webrtc/rtc_base/event_tracer.cc:15:
+    ../webrtc/rtc_base/trace_event.h:202:18: error: 'uint8_t' does not name a type
+      202 | static constexpr uint8_t TRACE_EVENT_SCOPE_GLOBAL = 0u << 2;
+          |                  ^~~~~~~
 
-Command: `nixpkgs-review pr 422189`
+## Things done
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16060070357
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 6 packages built:
-
-- backrest
-- deja-dup
-- prometheus-restic-exporter
-- restic
-- resticprofile
-- restique
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 6 packages built:
-
-- backrest
-- deja-dup
-- prometheus-restic-exporter
-- restic
-- resticprofile
-- restique
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- backrest
-- prometheus-restic-exporter
-- resticprofile
-- restique
-
-  :white_check_mark: 1 package built:
-
-- restic
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 3 packages failed to build:
-
-- backrest
-- resticprofile
-- restique
-
-  :white_check_mark: 2 packages built:
-
-- prometheus-restic-exporter
-- restic
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-Error logs: `aarch64-darwin`
+Add a :+1: [reaction] to [pull requests you find important].
 
-backrest
-<pre>Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/zvpw5xzxxm9xsa6jvna06idivchgnpcy-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }</pre>
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-resticprofile
-<pre>Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/9is35ikazdrp0b2mmh69xipk4sppcd8s-source</pre>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422207
+base-commit: 29a310ce374ae275c4198adcedcf9abf5e78bae0

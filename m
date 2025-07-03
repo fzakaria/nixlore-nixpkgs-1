@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.filesystem.resolveDefaultNix: init
-Date: Thu, 03 Jul 2025 10:54:47 +0000
-Message-ID: <418824.merged.1751540087@nixpkgs.nixlore.dev>
-In-Reply-To: <418824@nixpkgs.nixlore.dev>
-References: <418824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.orderedmultidict: modernize
+Date: Thu, 03 Jul 2025 18:19:24 +0000
+Message-ID: <418591.merged.1751566764@nixpkgs.nixlore.dev>
+In-Reply-To: <418591@nixpkgs.nixlore.dev>
+References: <418591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418824
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418591
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86603255c301b581ce1062c1236147a1b8a3dda0.
+Merged into staging as 780c25a31c54caec59fd09cd5475144c29b2af2f.

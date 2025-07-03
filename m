@@ -1,21 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_18: init at 18beta1
-Date: Thu, 03 Jul 2025 11:00:18 +0000
-Message-ID: <411958.r2982717095@nixpkgs.nixlore.dev>
-In-Reply-To: <411958@nixpkgs.nixlore.dev>
-References: <411958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capa: init 9.2.1
+Date: Thu, 03 Jul 2025 16:18:01 +0000
+Message-ID: <411848.c3032846190@nixpkgs.nixlore.dev>
+In-Reply-To: <411848@nixpkgs.nixlore.dev>
+References: <411848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#pullrequestreview-2982717095
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411848#issuecomment-3032846190
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Some issues were not fixed, such as license
 
-I think we can be a bit less verbose with the docs, @ma27 WDYT?
-
-Otherwise, LGTM; let's do this.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Whoops, sorry, I thought I took care of that 😞 -- it's fixed now.

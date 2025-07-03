@@ -1,15 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/postgresql: add section about pg_config
-Date: Thu, 03 Jul 2025 18:00:43 +0000
-Message-ID: <422161.merged.1751565643@nixpkgs.nixlore.dev>
-In-Reply-To: <422161@nixpkgs.nixlore.dev>
-References: <422161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] postgresqlPackages: fix update scripts with PG versioning scheme
+Date: Thu, 03 Jul 2025 18:01:29 +0000
+Message-ID: <422133.rc2183426117@nixpkgs.nixlore.dev>
+In-Reply-To: <422133.patch.ca232376ae70@nixpkgs.nixlore.dev>
+References: <422133@nixpkgs.nixlore.dev> <422133.patch.ca232376ae70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422161
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422133#discussion_r2183426117
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as add8daa1ffb2c4e0bf7987885c561abf4cf0eb7e.
+> diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
+> @@ -1,27 +1,29 @@
+> [...]
+>    withUnixODBC ? true,
+>    unixODBC,
+>  }:
+>  
+>  assert lib.xor withLibiodbc withUnixODBC;
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+
+```suggestion
+let
+  replaceDotsWithUnderscores = lib.replaceStrings [ "." ] [ "_" ];
+in
+stdenv.mkDerivation (finalAttrs: {
+```

@@ -1,27 +1,49 @@
-From: "Vanadium5000" <Vanadium5000@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 16:26:00 +0000
-Message-ID: <422096.rc2183205353@nixpkgs.nixlore.dev>
-In-Reply-To: <422096.rc2183134557@nixpkgs.nixlore.dev>
-References: <422096@nixpkgs.nixlore.dev> <422096.rc2183134557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xbill: fix build
+Date: Thu, 03 Jul 2025 16:27:13 +0000
+Message-ID: <422103.c3032868230@nixpkgs.nixlore.dev>
+In-Reply-To: <422103@nixpkgs.nixlore.dev>
+References: <422103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183205353
-X-GitHub-Login: Vanadium5000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422103#issuecomment-3032868230
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-glY0W/fB57pYrAhIxYSnkJBmqeN6vy0cwrS71CnKeK4=";
-> +  };
-> +
-> +  vendorHash = "sha256-DBtSC+ePl6dvHqB10FyeojnYoT3mmsWAnbs/lZLibl8=";
-> +
-> +  # Disable tests
-> +  # Tests fail with error "ERROR Failed to create cache directory", although program works as intended
+## `nixpkgs-review` result
 
-What upstream tests have failed?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 422103`
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16055631196
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xbill
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xbill
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xbill
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- xbill

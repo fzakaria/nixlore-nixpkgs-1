@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinxcontrib-katex: 0.9.10 -> 0.9.11
-Date: Thu, 03 Jul 2025 01:18:44 +0000
-Message-ID: <421951.patch.ad46bb329c73@nixpkgs.nixlore.dev>
-In-Reply-To: <421951@nixpkgs.nixlore.dev>
-References: <421951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-full: Typst environment with a full set of Typst packages
+Date: Thu, 03 Jul 2025 01:21:48 +0000
+Message-ID: <421686.c3030008096@nixpkgs.nixlore.dev>
+In-Reply-To: <421686@nixpkgs.nixlore.dev>
+References: <421686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421951/commits/ad46bb329c73530d3cd3e187152fd29fbd9d48fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421686#issuecomment-3030008096
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinxcontrib-katex/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> If create such a package just for automatic updates, I subjectively think it is not necessary and there is no need to solve the problem.
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
-index 44f1e74e62b0..987e4d2b94d9 100644
---- a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "sphinxcontrib-katex";
--  version = "0.9.10";
-+  version = "0.9.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "sphinxcontrib_katex";
-     inherit version;
--    hash = "sha256-MJqS2uJF28WE/36l+2VJcnuuleTlIAi3TSWdL9GtDew=";
-+    hash = "sha256-LTKyENILvuRRpR0ZZF9v719VaLmlTigTr/uW76ZhI4o=";
-   };
- 
-   build-system = [ setuptools ];
+Defining it in a _separate_ package directory is currently just for the CI thing --- as it requires a different way of versioning and a dedicated update script (maybe there's a better way to structure this tho). However, I would argue there are more benefits to provide a `typst` environment with the full package set. This is similar to `texliveFull` package which precludes every TeX Live package, which is convenient for people who just want to compile their Typst docs with Nix without manually specifying a set of dependent packages. Additionally it makes sure that every typstPackage is instantiatable, as it is checked by the CI and depends on every Typst package.
+
+Also I would like to make `typstPackages` a reliable and relatively up-to-date source for Typst packages, so that other tools (e.g., Typix https://github.com/loqusion/typix) would make better use of them.

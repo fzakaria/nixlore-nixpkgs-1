@@ -1,76 +1,70 @@
-From: "Christian Theune" <ct@flyingcircus.io>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/acme: update release notes and documentation
-Date: Thu, 03 Jul 2025 12:39:08 +0000
-Message-ID: <422076.patch.2c111ce34333@nixpkgs.nixlore.dev>
-In-Reply-To: <422076@nixpkgs.nixlore.dev>
-References: <422076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rundeck-cli: replace `jdk` with `jre11_minimal_headless`
+Date: Thu, 03 Jul 2025 12:39:23 +0000
+Message-ID: <422077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422076/commits/2c111ce34333b05b3a893195c34952c9b994022c
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422077
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/redirects.json                   |  3 +++
- nixos/doc/manual/release-notes/rl-2511.section.md | 15 +++++++++++++++
- nixos/modules/security/acme/default.md            |  8 ++++++++
- 3 files changed, 26 insertions(+)
+AUR is using `jre` headless: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=rundeck-cli
+```console
+❯ jj new master
+Working copy  (@) now at: uzlzznkk d23c3bdb (empty) (no description set)
+Parent commit (@-)      : tquuqqtv c78a8b3d master* | (empty) nxwitness-client: init at 6.0.3.40736 (#421568)
+Added 12 files, modified 237 files, removed 9 files
 
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index 5cdbbd8a2faf..cf54c4ce7982 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -1468,6 +1468,9 @@
-   "module-security-acme-fix-jws": [
-     "index.html#module-security-acme-fix-jws"
-   ],
-+  "module-security-acme-reload-dependencies": [
-+    "index.html#module-security-acme-reload-dependencies"
-+  ],
-   "module-programs-zsh-ohmyzsh": [
-     "index.html#module-programs-zsh-ohmyzsh"
-   ],
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 01ad322de9c5..d0aaf97749c8 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -165,6 +165,21 @@
- 
- - `services.gitea` supports sending notifications with sendmail again. To do this, activate the parameter `services.gitea.mailerUseSendmail` and configure SMTP server.
- 
-+- Revamp of the ACME certificate acquisication and renewal process to help scale systems with lots (100+) of certificates.
-+
-+  Units and targets have been reshaped to better support more specific dependency propagation and avoid
-+  superfluously triggering unchanged units:
-+
-+  If a service requires a syntactically valid certificate to start it should now depend on the `acme-{certname}.service` unit.
-+
-+  We now always generate initial self-signed certificates as this drastically simplifies the dependency structure. As a result, the option `security.acme.preliminarySelfsigned` has been removed.
-+
-+  Instead of the previous `acme-finished-{certname}.target`s there are now `acme-order-renew-{certname}.service`s that will be activated
-+  in a delayed fashion to ensure that bootstrapping with servers like nginx that take part in the acquisition/renewal process works
-+  smoothly. Dependencies on `acme-finished` units should move to `acme-order-renew`.
-+
-+  Note that system activation will complete before all certificates may have been renewed or acquired.
-+
- - `libvirt` now supports using `nftables` backend.
- 
- - `systemd.extraConfig` and `boot.initrd.systemd.extraConfig` was converted to RFC42-style `systemd.settings.Manager` and `boot.initrd.systemd.settings.Manager` respectively.
-diff --git a/nixos/modules/security/acme/default.md b/nixos/modules/security/acme/default.md
-index 0766eb0e9a46..f976f28db552 100644
---- a/nixos/modules/security/acme/default.md
-+++ b/nixos/modules/security/acme/default.md
-@@ -376,3 +376,11 @@ systemd-tmpfiles --create
- # Note: Do this for all certs that share the same account email address
- systemctl start acme-example.com.service
- ```
-+
-+## Ensuring dependencies for services that need to be reloaded when a certificate challenges {#module-security-acme-reload-dependencies}
-+
-+Services that depend on ACME certificates and need to be reloaded can use one of two approaches to reload upon successfull certificate acquisition or renewal:
-+
-+1. **Using the `security.acme.certs.<name>.reloadServices` option**: This will cause `systemctl try-reload-or-restart` to be run for the listed services.
-+
-+2. **Using a separate reload unit**: if you need perform more complex actions you can implement a separate reload unit but need to ensure that it lists the `acme-renew-<name>.service` unit both as `wantedBy` AND `after`. See the nginx module implementation with its `nginx-config-reload` service.
+❯ nix-build -A rundeck-cli
+/nix/store/744v19iaf7hsy0pp45abp6fkzvbrfjjq-rundeck-cli-2.0.8
+
+❯ nix path-info -Sh ./result
+/nix/store/744v19iaf7hsy0pp45abp6fkzvbrfjjq-rundeck-cli-2.0.8    913.9 MiB
+
+❯ jj new push-moxrzxukvypt
+Working copy  (@) now at: pnzrnyvm 71f04d3e (empty) (no description set)
+Parent commit (@-)      : rlktkknp d50165fd push-moxrzxukvypt | rundeck-cli: 2.0.8 -> 2.0.9
+Added 9 files, modified 237 files, removed 12 files
+
+❯ nix-build -A rundeck-cli
+/nix/store/n5n6dm38zkla4biy5cmvawrx7kb7qa8i-rundeck-cli-2.0.9
+
+❯ nix path-info -Sh ./result
+/nix/store/n5n6dm38zkla4biy5cmvawrx7kb7qa8i-rundeck-cli-2.0.9     93.2 MiB
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422077
+base-commit: ca408a904d86814dd942c1930ff560bc314ee3c7

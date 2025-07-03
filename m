@@ -1,31 +1,26 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "thrix" <thrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] py-wacz: init at 0.5.0
-Date: Wed, 02 Jul 2025 23:12:36 +0000
-Message-ID: <420437.rc2181129283@nixpkgs.nixlore.dev>
-In-Reply-To: <420437.patch.21200da9439d@nixpkgs.nixlore.dev>
-References: <420437@nixpkgs.nixlore.dev> <420437.patch.21200da9439d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toolhive: init at 0.0.47
+Date: Thu, 03 Jul 2025 02:02:55 +0000
+Message-ID: <420384.rc2181386211@nixpkgs.nixlore.dev>
+In-Reply-To: <420384.rc2170768977@nixpkgs.nixlore.dev>
+References: <420384@nixpkgs.nixlore.dev> <420384.rc2170768977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#discussion_r2181129283
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420384#discussion_r2181386211
+X-GitHub-Login: thrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ezodf/default.nix b/pkgs/development/python-modules/ezodf/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  lxml,
-> +  unittestCheckHook,
-> +}:
+> diff --git a/pkgs/by-name/to/toolhive/update.sh b/pkgs/by-name/to/toolhive/update.sh
+> @@ -0,0 +1,17 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p curl gnused jq nix-update
 > +
-> +buildPythonPackage rec {
-> +  pname = "ezodf";
-> +  version = "0.3.2";
-> +  format = "setuptools";
+> +set -euo pipefail
+> +
+> +ROOT="$(dirname "$(readlink -f "$0")")"
+> +
+> +latestVersion=$(curl -sL ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} https://api.github.com/repos/stacklok/toolhive/releases/latest | jq -r .tag_name | sed 's/^v//')
 
-I changed this from `pyproject = true;` in the last round of review, but now looking at [the manual](https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-parameters) it appears that I might have misunderstood the intention:
-
-> `pyproject`: Whether the pyproject format should be used. As all other formats are deprecated, you are recommended to set this to true. When you do so, `pypaBuildHook` will be used, and you can add the required build dependencies from `build-system.requires` to build-system. Note that the pyproject format falls back to using `setuptools`, so you can use `pyproject = true` even if the package only has a `setup.py`. When set to `false`, you can use the existing [hooks](https://nixos.org/manual/nixpkgs/stable/#setup-hooks) or provide your own logic to build the package. This can be useful for packages that don’t support the pyproject format. When unset, the legacy `setuptools` hooks are used for backwards compatibility.
-
-Should I change all of them back to `pyproject = true;`?
+@acid-bong thanks, yes it works, removed and using the `nix-update-script` now

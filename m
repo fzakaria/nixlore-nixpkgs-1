@@ -1,21 +1,27 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litestream: fix CVE-2024-41254 by adding SSH host key verification
-Date: Thu, 03 Jul 2025 12:34:56 +0000
-Message-ID: <421926.c3032104006@nixpkgs.nixlore.dev>
-In-Reply-To: <421926@nixpkgs.nixlore.dev>
-References: <421926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] mattermost-desktop: 5.11.2 -> 5.12.1
+Date: Thu, 03 Jul 2025 12:36:32 +0000
+Message-ID: <421888.c3032108702@nixpkgs.nixlore.dev>
+In-Reply-To: <421888@nixpkgs.nixlore.dev>
+References: <421888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421926#issuecomment-3032104006
-X-GitHub-Login: ak2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421888#issuecomment-3032108702
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You could've just `fetchpatch` the patch, it's only necessary to bring them in, when the source is unstable or when the package is used in bootstrapping the stdenv
+## `nixpkgs-review` result
 
-Thank you for the review and suggestion. I would be happy to update if there's a better approach.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Would `fetchpatch` suit this instance, where the proposed [patch to be applied](https://github.com/NixOS/nixpkgs/pull/421926/files?file-filters%5B%5D=.patch&show-viewed-files=true) is only the CVE-remediation subset of the [upstream commit](https://github.com/benbjohnson/litestream/commit/f6c859061bfd7ccc2a21fcde3e9f0eb9ad98cd5e)?
+Command: `nixpkgs-review pr 421888`
+Commit: `53c42a2dcc06e8d1ffc3565dde96d7db4be2cbdf`
 
-As for why a subset, a minimal patch seemed preferable, not only because this is a CVE-focused PR, but also to make it easier to maintain the patch if needed. The referenced litestream commit is in a beta-release branch (not currently in litestream main), increasing the likelihood that minor litestream releases may be made that omit this change before a release is made that includes it.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mattermost-desktop

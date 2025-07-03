@@ -1,41 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/45] python3Packages.bluetooth-data-tools: 1.28.1 -> 1.28.2
-Date: Thu, 03 Jul 2025 17:46:02 +0000
-Message-ID: <422162.patch.8aea29a182f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/45] python3Packages.deebot-client: 13.4.0 -> 13.5.0
+Date: Thu, 03 Jul 2025 17:46:03 +0000
+Message-ID: <422162.patch.f98ec00b4c98@nixpkgs.nixlore.dev>
 In-Reply-To: <422162@nixpkgs.nixlore.dev>
 References: <422162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/8aea29a182f565e07a2739af52b79ff2e13e5858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422162/commits/f98ec00b4c98112d768e212e18bea639b1d3abe1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v1.28.2/CHANGELOG.md
+https://github.com/DeebotUniverse/client.py/releases/tag/13.5.0
 ---
- .../python-modules/bluetooth-data-tools/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-index 9f73d52bbc24..a91b3c70c6d8 100644
---- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index 18ae5e569c1f..43668b02ce9f 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "bluetooth-data-tools";
--  version = "1.28.1";
-+  version = "1.28.2";
+   pname = "deebot-client";
+-  version = "13.4.0";
++  version = "13.5.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "bluetooth-data-tools";
-     tag = "v${version}";
--    hash = "sha256-citrK/PkWrFB62+xTZFPwr/se5Kiz30qzAMVYROYnS8=";
-+    hash = "sha256-vXg8qNfA/Q2kCK5bhABNHL26zAtapelSZy3tjrD2JTo=";
+   disabled = pythonOlder "3.13";
+@@ -29,12 +29,12 @@ buildPythonPackage rec {
+     owner = "DeebotUniverse";
+     repo = "client.py";
+     tag = version;
+-    hash = "sha256-CEE6RDcYQLJ9a8QFYpCURYV8hvs0mLK8R+p68OfHKWQ=";
++    hash = "sha256-sQCUxctFTa3olNxXdSbFh/xo5ISOAivQ6XvvOmLysB4=";
    };
  
-   # The project can build both an optimized cython version and an unoptimized
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-0WdRkF5UAaPQS3A9DiAe9BuqF0aAaU0c2C0BU3Ue4n0=";
++    hash = "sha256-Uk9JIrN1w+bwFSG04I3EQGbBV5SArb7G7jcKpVA+ME4=";
+   };
+ 
+   pythonRelaxDeps = [

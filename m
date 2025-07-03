@@ -1,15 +1,21 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trakkr: init at 0.1.7
-Date: Thu, 03 Jul 2025 04:09:22 +0000
-Message-ID: <386708.c3030588388@nixpkgs.nixlore.dev>
-In-Reply-To: <386708@nixpkgs.nixlore.dev>
-References: <386708@nixpkgs.nixlore.dev>
+Subject: Re: Package request: oolite
+Date: Thu, 03 Jul 2025 12:52:51 +0000
+Message-ID: <386581.c3032159567@nixpkgs.nixlore.dev>
+In-Reply-To: <386581@nixpkgs.nixlore.dev>
+References: <386581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386708#issuecomment-3030588388
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386581#issuecomment-3032159567
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scrumplex I think this might have gotten lost between the sofa pillows. If you are busy thats fine, just let me know and i will ask someone else to take a look and merge this in
+The linker error is now gone, but the compiled binary crashes with:
+```
+oolite: src/Core/Entities/ShipEntity.m:14876: -[ShipEntity(SubEntityRelationship) isShipWithSubEntityShip:]: Assertion `[self isShip]' failed.
+Aborted (core dumped)
+```
+
+If somebody wants to help with the debugging: https://github.com/Kupac/nixpkgs/tree/package_oolite

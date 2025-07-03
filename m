@@ -1,56 +1,56 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "cydiralis" <cydiralis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waybar-lyric: init at 0.10.0
-Date: Thu, 03 Jul 2025 21:33:23 +0000
-Message-ID: <422096.rc2183783045@nixpkgs.nixlore.dev>
-In-Reply-To: <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
-References: <422096@nixpkgs.nixlore.dev> <422096.patch.9f0ba6c169f7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_abaddon_0.2.1_=E2=86=92_0.2.2?=
+Date: Thu, 03 Jul 2025 21:33:48 +0000
+Message-ID: <422225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422096#discussion_r2183783045
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422225
+X-GitHub-Login: cydiralis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    hash = "sha256-glY0W/fB57pYrAhIxYSnkJBmqeN6vy0cwrS71CnKeK4=";
-> +  };
-> +
-> +  vendorHash = "sha256-DBtSC+ePl6dvHqB10FyeojnYoT3mmsWAnbs/lZLibl8=";
-> +
-> +  # Disable tests
-> +  # Tests fail with error "ERROR Failed to create cache directory", although program works as intended
-> +  doCheck = false;
+### Nixpkgs version
 
-Testing locally, the checkPhase **runs fine** when enabled.
+- Unstable (25.11)
 
-```suggestion
-```
+### Package name
 
-I wonder if it was just the hash mismatch that was causing you issues?
+abaddon
+
+### Upstream version
+
+0.2.2
+
+### Nixpkgs version
+
+0.2.1
+
+### Changelog
+
+https://github.com/uowuo/abaddon/releases/tag/v0.2.2
+
+### Additional context
+
+abaddon 0.2.1 has been unreliable, ive had constant issues getting it to connect. and is a year out of date (0.2.2 only just came out around 3 weeks ago, so its very fair that its out of date, it was getting maintained without releases up until now)
+
+### Notify maintainers
+
+    @GenericNerdyUsername 
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-
-Note, if you do run into intermittent test failures, you can disable individual tests: https://nixos.org/manual/nixpkgs/unstable/#ssec-skip-go-tests
-
-E.g.
-
-```nix
-  checkFlags =
-    let
-      # Skip tests that require network access
-      skippedTests = [
-        "TestNetwork"
-        "TestDatabase/with_mysql" # exclude only the subtest
-        "TestIntegration"
-      ];
-    in
-    [
-      "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$"
-    ];
-```
-
-And as discussed previously, you can create writable directories using `mktemp -d` if absolutely necessary.
+GitHub: https://github.com/NixOS/nixpkgs/issues/422225

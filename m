@@ -1,50 +1,40 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "Rhys-T" <108157737+Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] 3dpong, vectoroids, teetertorture: fix darwin builds
-Date: Thu, 03 Jul 2025 16:32:11 +0000
-Message-ID: <422140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] 3dpong: fix darwin and cross-compiled builds
+Date: Thu, 03 Jul 2025 16:32:12 +0000
+Message-ID: <422140.patch.ae43e79b6860@nixpkgs.nixlore.dev>
+In-Reply-To: <422140@nixpkgs.nixlore.dev>
+References: <422140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422140/commits/ae43e79b68602e4f56054ecf02f9ffe0e53ded73
 X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For `3dpong`, forces `$CC` back to the correct value rather than always trying to use `gcc` as specified by the Makefile. (This should also fix cross-compilation.)
-
-For `vectoroids` and `teetertorture`, just updates the `meta.platforms` lists - no other changes seemed to be necessary.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/po/pong3d/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422140
-base-commit: e1645b6ce60eea28a8373b95baccb8e1376ec93c
+diff --git a/pkgs/by-name/po/pong3d/package.nix b/pkgs/by-name/po/pong3d/package.nix
+index d94b42d23303..944ba4f0e253 100644
+--- a/pkgs/by-name/po/pong3d/package.nix
++++ b/pkgs/by-name/po/pong3d/package.nix
+@@ -34,12 +34,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [ libX11 ];
+ 
+-  makeFlags = [ "PREFIX=$(out)" ];
++  makeFlags = [
++    "PREFIX=$(out)"
++    "CC=${stdenv.cc.targetPrefix}cc" # fix darwin and cross-compiled builds
++  ];
+ 
+   meta = {
+     homepage = "http://www.newbreedsoftware.com/3dpong/";
+     description = "One or two player 3d sports game based on Pong from Atari";
+     license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+   };
+ })

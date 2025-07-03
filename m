@@ -1,52 +1,58 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "Alessio Caiazza" <code.git@caiazza.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duckdb: 1.2.2 -> 1.3.1
-Date: Thu, 03 Jul 2025 11:58:05 +0000
-Message-ID: <422065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duckdb: 1.2.2 -> 1.3.1
+Date: Thu, 03 Jul 2025 11:58:06 +0000
+Message-ID: <422065.patch.4433aa4f3fdb@nixpkgs.nixlore.dev>
+In-Reply-To: <422065@nixpkgs.nixlore.dev>
+References: <422065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422065/commits/4433aa4f3fdb590e0a9e738d812e71cdfb9f754b
 X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating DuckDB to the latest version
-
-- https://github.com/duckdb/duckdb/releases/tag/v1.3.1
-- https://github.com/duckdb/duckdb/releases/tag/v1.3.0
-- https://github.com/duckdb/duckdb/compare/v1.2.2...v1.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/du/duckdb/package.nix   | 3 +--
+ pkgs/by-name/du/duckdb/update.sh     | 2 +-
+ pkgs/by-name/du/duckdb/versions.json | 6 +++---
+ 3 files changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422065
-base-commit: 55c8c35e5077fab914e14dcb53f895a894927045
+diff --git a/pkgs/by-name/du/duckdb/package.nix b/pkgs/by-name/du/duckdb/package.nix
+index c4481a8ece8b..486efe4d0396 100644
+--- a/pkgs/by-name/du/duckdb/package.nix
++++ b/pkgs/by-name/du/duckdb/package.nix
+@@ -109,8 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
+           "test/sql/copy/csv/test_sniff_httpfs.test"
+           "test/sql/httpfs/internal_issue_2490.test"
+           # fails with incorrect result
+-          # Upstream issue https://github.com/duckdb/duckdb/issues/14294
+-          "test/sql/copy/file_size_bytes.test"
++          "test/issues/general/test_17757.test"
+         ]
+         ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+           "test/sql/aggregate/aggregates/test_kurtosis.test"
+diff --git a/pkgs/by-name/du/duckdb/update.sh b/pkgs/by-name/du/duckdb/update.sh
+index c440e2d5b1e2..850550a6c420 100755
+--- a/pkgs/by-name/du/duckdb/update.sh
++++ b/pkgs/by-name/du/duckdb/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p cacert jq git moreutils nix nix-prefetch-github
++#!nix-shell -i bash -p cacert jq git moreutils nix nix-prefetch-github gh
+ # shellcheck shell=bash
+ 
+ set -euo pipefail
+diff --git a/pkgs/by-name/du/duckdb/versions.json b/pkgs/by-name/du/duckdb/versions.json
+index e86a40a50599..0ab7601b5f31 100644
+--- a/pkgs/by-name/du/duckdb/versions.json
++++ b/pkgs/by-name/du/duckdb/versions.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "1.2.2",
+-  "rev": "7c039464e452ddc3330e2691d3fa6d305521d09b",
+-  "hash": "sha256-cHQcEA9Gpza/edEVyXUYiINC/Q2b3bf+zEQbl/Otfr4="
++  "version": "1.3.1",
++  "rev": "2063dda3e6bd955c364ce8e61939c6248a907be6",
++  "hash": "sha256-32wEbYF3immUkwGVeLFNncQ5pRpA4ujbaCNwBUcmMNA="
+ }

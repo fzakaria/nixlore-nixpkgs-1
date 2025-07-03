@@ -1,49 +1,67 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] python3Packages.mitmproxy: Fix broken build
-Date: Thu, 03 Jul 2025 10:19:38 +0000
-Message-ID: <422038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mitmproxy: 12.0.1 -> 12.1.1
+Date: Thu, 03 Jul 2025 10:19:39 +0000
+Message-ID: <422038.patch.e827afd8d976@nixpkgs.nixlore.dev>
+In-Reply-To: <422038@nixpkgs.nixlore.dev>
+References: <422038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422038/commits/e827afd8d9765314409b7bbf6c3a4db5e19a1297
 X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/pull/418038#issuecomment-3031236694
-Broken bydra build https://hydra.nixos.org/build/301490445
+https://github.com/mitmproxy/mitmproxy/blob/v12.1.1/CHANGELOG.md
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
+(cherry picked from commit 3fc5420e5f82b4a29c62f959a238e30863d33ddc)
 ---
+ pkgs/development/python-modules/mitmproxy/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422038
-base-commit: dceee767199096d695acefbfd31adc04381e1cb2
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index 68faebc6033b..8db9550256a3 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -15,7 +15,6 @@
+   hypothesis,
+   kaitaistruct,
+   ldap3,
+-  mitmproxy-linux,
+   mitmproxy-rs,
+   msgpack,
+   passlib,
+@@ -31,7 +30,6 @@
+   ruamel-yaml,
+   setuptools,
+   sortedcontainers,
+-  stdenv,
+   tornado,
+   urwid,
+   wsproto,
+@@ -40,14 +38,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mitmproxy";
+-  version = "12.0.1";
++  version = "12.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mitmproxy";
+     repo = "mitmproxy";
+     tag = "v${version}";
+-    hash = "sha256-BKT/qBWlfShAveL1KY5XXgQjhxR3Vr4zoJwiRxtBJkE=";
++    hash = "sha256-RTHL5+lbR+AbkiE4+z4ZbxZSV2E4NGTmShbMIMRKJPA=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -55,6 +53,7 @@ buildPythonPackage rec {
+     "h2"
+     "passlib"
+     "typing-extensions" # https://github.com/NixOS/nixpkgs/pull/397082
++    "tornado"
+   ];
+ 
+   build-system = [ setuptools ];

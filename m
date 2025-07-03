@@ -1,30 +1,21 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/LANraragi: Add `openFirewall` option
-Date: Thu, 03 Jul 2025 08:07:20 +0000
-Message-ID: <421882.rc2182142329@nixpkgs.nixlore.dev>
-In-Reply-To: <421882.patch.f7e134def959@nixpkgs.nixlore.dev>
-References: <421882@nixpkgs.nixlore.dev> <421882.patch.f7e134def959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-server_8_0: fix mysqld_safe.sh FIND_PROC resolution
+Date: Thu, 03 Jul 2025 08:07:41 +0000
+Message-ID: <421764.r2982116771@nixpkgs.nixlore.dev>
+In-Reply-To: <421764@nixpkgs.nixlore.dev>
+References: <421764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421882#discussion_r2182142329
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421764#pullrequestreview-2982116771
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lanraragi.nix b/nixos/modules/services/web-apps/lanraragi.nix
-> @@ -22,6 +22,12 @@ in
->          description = "Port for LANraragi's web interface.";
->        };
->  
-> +      openFirewall = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = false;
-> +        description = "Open ports in the firewall for the Radarr web interface.";
-> +      };
+Changes requested.
 
-```suggestion
-      openFirewall = lib.mkEnableOption // {
-        description = "Open ports in the firewall for the Radarr web interface.";
-      };
-```
+So, it's a little wild to me that their build-system (MySQL is also affected btw) allows to create broken shell scripts. IMHO this is something that should be reported to upstream.
+
+Considering the hackiness of this approach, I do wonder if it'd be easier to just patch away the check in https://github.com/percona/percona-server/blob/cc63c044c6d7b07859acd3ff1bc41eccb95d01b1/scripts/CMakeLists.txt#L243-L244 and leave a comment on why this is the correct approach.\
+
+What do the other maintainers think?

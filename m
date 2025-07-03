@@ -1,49 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jason" <jason@whydoesnothing.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] scala-cli: 1.8.2 -> 1.8.3
-Date: Thu, 03 Jul 2025 20:59:10 +0000
-Message-ID: <422214.patch.f043853c1863@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] maintainers: add jason-m
+Date: Thu, 03 Jul 2025 20:59:11 +0000
+Message-ID: <422214.patch.c53d8920cf19@nixpkgs.nixlore.dev>
 In-Reply-To: <422214@nixpkgs.nixlore.dev>
 References: <422214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422214/commits/f043853c1863d22ea3163e386fa0c7eba8601468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422214/commits/c53d8920cf19850756aedfeb3443278eba083a14
 X-GitHub-Login: jason-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scala-cli/sources.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/sc/scala-cli/sources.json b/pkgs/by-name/sc/scala-cli/sources.json
-index 8aa44699e8b3..fa51c3933560 100644
---- a/pkgs/by-name/sc/scala-cli/sources.json
-+++ b/pkgs/by-name/sc/scala-cli/sources.json
-@@ -1,21 +1,21 @@
- {
--  "version": "1.8.2",
-+  "version": "1.8.3",
-   "assets": {
-     "aarch64-darwin": {
-       "asset": "scala-cli-aarch64-apple-darwin.gz",
--      "sha256": "1sc2ay5mka4widdls50fic4fhvbsw31wwjhzvziq2zz4mp6f60dm"
-+      "sha256": "0r5ximsin9b2xd9m7cbh5d294mcdhc6w41lsydkh0xs6kvy7gkd1"
-     },
-     "aarch64-linux": {
-       "asset": "scala-cli-aarch64-pc-linux.gz",
--      "sha256": "0h5b3dh0sdw496wx4y2xz9p513prl7y4sgbz4rgz6vxkhv6sdns3"
-+      "sha256": "0913pvppxk8yxs74zqrqf78vjw891r0dx1cn5n1djkn9nim8fxg7"
-     },
-     "x86_64-darwin": {
-       "asset": "scala-cli-x86_64-apple-darwin.gz",
--      "sha256": "1ar3mfrbrw1dqc7bdk1snh08h3gqraqd2kvmhlxbck4ba1vn86nx"
-+      "sha256": "0z757cb44gm0d7vqm1dsl3jkcqp7cmbypll74ih28c8gf4llnrgd"
-     },
-     "x86_64-linux": {
-       "asset": "scala-cli-x86_64-pc-linux.gz",
--      "sha256": "0nk7z4h47jk1mr89clkalnw34xvhzsmr408gd0xzf7wvmyfh9kwg"
-+      "sha256": "0ddk8f8pr24hmnc9a8r8smswh19fxgya16mkakmvhxk3xb0i1gz0"
-     }
-   }
- }
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 97682d710ac2..3557463a3a8e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11372,6 +11372,12 @@
+     github = "jaredmontoya";
+     githubId = 49511278;
+   };
++  jason-m = {
++    email = "jason@whydoesnothing.work";
++    github = "jason-m";
++    githubId = 85453045;
++    name = "Jason M";
++  };
+   jasoncarr = {
+     email = "jcarr250@gmail.com";
+     github = "jasoncarr0";

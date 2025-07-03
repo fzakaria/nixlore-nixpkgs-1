@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alsa-ucm-conf-asahi: init at 8
-Date: Thu, 03 Jul 2025 16:57:22 +0000
-Message-ID: <420806.rc2183266154@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jul 2025 17:11:26 +0000
+Message-ID: <420806.rc2183300661@nixpkgs.nixlore.dev>
 In-Reply-To: <420806.rc2177468401@nixpkgs.nixlore.dev>
 References: <420806@nixpkgs.nixlore.dev> <420806.rc2177468401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420806#discussion_r2183266154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420806#discussion_r2183300661
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    find ucm2/conf.d -type f -exec install -Dm644 "{}" "$out/share/alsa/{}" \;
 
-This is what `alsa-ucm-conf-asahi` is being used for in nixos-apple-silicon
+Perhaps this derivation can be used to install just the asahi ucm configurations and then downstream in nixos-apple-silicon, a dummy attribute can be created to combine both packages so that the env variable can be set up properly? 
 
-`apple-silicon-support/modules/sound/default.nix`
-```nix
-      # set up enivronment so that UCM configs are used as well
-      environment.variables.ALSA_CONFIG_UCM2 = "${pkgs.alsa-ucm-conf-asahi}/share/alsa/ucm2";
-      systemd.user.services.pipewire.environment.ALSA_CONFIG_UCM2 = config.environment.variables.ALSA_CONFIG_UCM2;
-      systemd.user.services.wireplumber.environment.ALSA_CONFIG_UCM2 = config.environment.variables.ALSA_CONFIG_UCM2;
-```
+A lot of asahi stuff assumes FHS compliant systems (like Fedora) so that isn't immediately obvious if one is looking at just the RPM artifacts (like I was doing until now).

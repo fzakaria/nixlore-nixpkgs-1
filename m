@@ -1,46 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayfreeze: 0-unstable-2025-03-18 -> 0-unstable-2025-06-29
-Date: Thu, 03 Jul 2025 06:35:02 +0000
-Message-ID: <421982.patch.ebd7d8613f39@nixpkgs.nixlore.dev>
-In-Reply-To: <421982@nixpkgs.nixlore.dev>
-References: <421982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Midisnoop
+Date: Thu, 03 Jul 2025 06:41:18 +0000
+Message-ID: <421914.rc2181981839@nixpkgs.nixlore.dev>
+In-Reply-To: <421914.patch.eebcaa95be02@nixpkgs.nixlore.dev>
+References: <421914@nixpkgs.nixlore.dev> <421914.patch.eebcaa95be02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421982/commits/ebd7d8613f3949b4d884b16e720b5c61b7211265
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421914#discussion_r2181981839
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayfreeze/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/audio/midisnoop/default.nix b/pkgs/applications/audio/midisnoop/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  pname = "midisnoop";
+> +  version = "master";
+> +
+> +  src = pkgs.fetchFromGitHub {
+> +    owner = "surfacepatterns";
+> +    repo = "midisnoop";
+> +    rev = "master"; # This 'master' branch has not been updated in a long time (latest commit bc30f60 from 11 years ago).
+> +    sha256 = "sha256-XDpDfTq5sAHqeYk3j+HA9H0SGq5sawrLzdK2rqN9fv4="; # Will notify us if there is ever a change
 
-diff --git a/pkgs/by-name/wa/wayfreeze/package.nix b/pkgs/by-name/wa/wayfreeze/package.nix
-index efb13e8af2ee..2f4328c6c8ae 100644
---- a/pkgs/by-name/wa/wayfreeze/package.nix
-+++ b/pkgs/by-name/wa/wayfreeze/package.nix
-@@ -8,19 +8,19 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "wayfreeze";
--  version = "0-unstable-2025-03-18";
-+  version = "0-unstable-2025-06-29";
- 
-   src = fetchFromGitHub {
-     owner = "Jappie3";
-     repo = "wayfreeze";
--    rev = "8277f981b4aace2a8411b39e2fbd4e15ad211078";
--    hash = "sha256-3lYBzVO1Nssq/uxbZsop7v45yQ+mZs8QhfTMB6XoTzM=";
-+    rev = "57877b94804b23e725257fcf26f7c296a5a38f8c";
-+    hash = "sha256-dArJwfAm3jqJurNYMUOVzGMMp1ska0D+SkQ6tj0HhqQ=";
-   };
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-jA+hVVV2hM/Hw/9rzGM63UuT/aq488kTMC/AKwSmoJk=";
-+  cargoHash = "sha256-uzTT4WyR7kCL/HPu7JHGQqG9tbO1JGIW1Jtlza5lhPk=";
- 
-   buildInputs = [
-     libxkbcommon
+Wrong version and source markers. Version should be formatted as `VERSION`, if it was set in a build manifest or tagged ON that commit, or `VERSION-unstable-YYYY-MM-DD`, if it's any other commit (in which case VERSION is taken either from the latest tag or the source, or is 0 if there's no versioning whatsoever).
+
+Have you actually read the docs (last checklist item)? It's all in there. Also, have you looked at the manual, other package recipes? Don't check the actions you have not done
+```suggestion
+  version = "";
+
+  src = fetchFromGitHub {
+    owner = "surfacepatterns";
+    repo = "midisnoop";
+    rev = "";
+    hash = "sha256-XDpDfTq5sAHqeYk3j+HA9H0SGq5sawrLzdK2rqN9fv4=";
+```

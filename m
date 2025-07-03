@@ -1,23 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m1n1: init at 1.4.21
-Date: Thu, 03 Jul 2025 19:41:57 +0000
-Message-ID: <420888.c3033416801@nixpkgs.nixlore.dev>
-In-Reply-To: <420888@nixpkgs.nixlore.dev>
-References: <420888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pynng: init at 0.8.1-unstable-2025-05-14
+Date: Thu, 03 Jul 2025 19:42:38 +0000
+Message-ID: <420566.rc2183633092@nixpkgs.nixlore.dev>
+In-Reply-To: <420566.patch.444b7f316f86@nixpkgs.nixlore.dev>
+References: <420566@nixpkgs.nixlore.dev> <420566.patch.444b7f316f86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888#issuecomment-3033416801
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420566#discussion_r2183633092
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I would not use `env` like this. And having `customLogo` and `customBranding` is confusing. Even more so that `customLogo` now needs to be a directory with `share/icons/hicolor/*x*/apps/nix-snowflake.png`
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -723,6 +723,12 @@
+> [...]
+>      name = "Eugene";
+>    };
+> +  afermg = {
+> +    email = "afer.mg@gmail.com";
+> +    github = "afermg";
+> +    githubId = 14353896;
+> +    name = "Alan Munoz";
+> +  };
 
-I'm proposing to land it very much like it is at nixos-apple-silicon:
+This needs to be a separate commit with the title `maintainers: add afermg`.
 
-https://github.com/nix-community/nixos-apple-silicon/blob/3ddc251d2acce5019b0fa770e224d068610a34e4/apple-silicon-support/packages/m1n1/default.nix#L65-L73
+See the contribution guidelines:
+- https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+- https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer
 
-This is currently a lot of feature-creep, which is not necessary to reduce the amount of custom packages.
-
-In a followup PR, once this has trickled through and we can make sure this is the expression being used, we could debate on adding another consumer of this tooling, setting `customLogo` to a NixOS-branded one, but that's all for later.
+The second commit should then be `python3Packages.pynng: init at 0-unstable-2025-05-27`. There should be no further commits in the PR. You can achieve this by rebasing and squashing, see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests, step 7.

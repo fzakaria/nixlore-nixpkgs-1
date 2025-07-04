@@ -1,35 +1,46 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chibi: pass out dir when calling make
-Date: Fri, 04 Jul 2025 06:51:45 +0000
-Message-ID: <422313.patch.6a038a134d51@nixpkgs.nixlore.dev>
-In-Reply-To: <422313@nixpkgs.nixlore.dev>
-References: <422313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aliyun-python-sdk-sts: 3.1.2 -> 3.1.3
+Date: Fri, 04 Jul 2025 06:51:46 +0000
+Message-ID: <422296.c3034733846@nixpkgs.nixlore.dev>
+In-Reply-To: <422296@nixpkgs.nixlore.dev>
+References: <422296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422313/commits/6a038a134d51949bca16356448ab7ed9f541cfe2
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422296#issuecomment-3034733846
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chibi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/chibi/package.nix b/pkgs/by-name/ch/chibi/package.nix
-index 5108d2c707f2..656ba4801d42 100644
---- a/pkgs/by-name/ch/chibi/package.nix
-+++ b/pkgs/by-name/ch/chibi/package.nix
-@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  installPhase = ''
--    make install PREFIX="$out"
--  '';
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
- 
-   fixupPhase = ''
-     wrapProgram "$out/bin/chibi-scheme" \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422296`
+Commit: `483a772236cfc2db54b537c346622fbc12abda36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.aiooss2
+- python312Packages.aiooss2.dist
+- python312Packages.aliyun-python-sdk-sts
+- python312Packages.aliyun-python-sdk-sts.dist
+- python312Packages.dvc-oss
+- python312Packages.dvc-oss.dist
+- python312Packages.oss2
+- python312Packages.oss2.dist
+- python312Packages.ossfs
+- python312Packages.ossfs.dist
+- python313Packages.aiooss2
+- python313Packages.aiooss2.dist
+- python313Packages.aliyun-python-sdk-sts
+- python313Packages.aliyun-python-sdk-sts.dist
+- python313Packages.dvc-oss
+- python313Packages.dvc-oss.dist
+- python313Packages.oss2
+- python313Packages.oss2.dist
+- python313Packages.ossfs
+- python313Packages.ossfs.dist

@@ -1,46 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aliyun-python-sdk-sts: 3.1.2 -> 3.1.3
+Subject: [PATCH 2/2] chibi: adopt maintainership as applePrincess
 Date: Fri, 04 Jul 2025 06:51:46 +0000
-Message-ID: <422296.c3034733846@nixpkgs.nixlore.dev>
-In-Reply-To: <422296@nixpkgs.nixlore.dev>
-References: <422296@nixpkgs.nixlore.dev>
+Message-ID: <422313.patch.17fc04cecb57@nixpkgs.nixlore.dev>
+In-Reply-To: <422313@nixpkgs.nixlore.dev>
+References: <422313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422296#issuecomment-3034733846
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422313/commits/17fc04cecb574c00ea8faf3aa863352393bad420
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422296`
-Commit: `483a772236cfc2db54b537c346622fbc12abda36`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ch/chibi/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-  :white_check_mark: 20 packages built:
-
-- python312Packages.aiooss2
-- python312Packages.aiooss2.dist
-- python312Packages.aliyun-python-sdk-sts
-- python312Packages.aliyun-python-sdk-sts.dist
-- python312Packages.dvc-oss
-- python312Packages.dvc-oss.dist
-- python312Packages.oss2
-- python312Packages.oss2.dist
-- python312Packages.ossfs
-- python312Packages.ossfs.dist
-- python313Packages.aiooss2
-- python313Packages.aiooss2.dist
-- python313Packages.aliyun-python-sdk-sts
-- python313Packages.aliyun-python-sdk-sts.dist
-- python313Packages.dvc-oss
-- python313Packages.dvc-oss.dist
-- python313Packages.oss2
-- python313Packages.oss2.dist
-- python313Packages.ossfs
-- python313Packages.ossfs.dist
+diff --git a/pkgs/by-name/ch/chibi/package.nix b/pkgs/by-name/ch/chibi/package.nix
+index 656ba4801d42..309d16af8e50 100644
+--- a/pkgs/by-name/ch/chibi/package.nix
++++ b/pkgs/by-name/ch/chibi/package.nix
+@@ -38,6 +38,9 @@ stdenv.mkDerivation rec {
+     description = "Small Footprint Scheme for use as a C Extension Language";
+     platforms = lib.platforms.all;
+     license = lib.licenses.bsd3;
+-    maintainers = [ lib.maintainers.DerGuteMoritz ];
++    maintainers = with lib.maintainers; [
++      applePrincess
++      DerGuteMoritz
++    ];
+   };
+ }

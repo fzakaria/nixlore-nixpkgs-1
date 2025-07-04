@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonkdl: init at 1.0.0
-Date: Fri, 04 Jul 2025 02:12:36 +0000
-Message-ID: <421988.merged.1751595156@nixpkgs.nixlore.dev>
-In-Reply-To: <421988@nixpkgs.nixlore.dev>
-References: <421988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proverif: add interact support
+Date: Fri, 04 Jul 2025 02:18:41 +0000
+Message-ID: <421942.c3034210074@nixpkgs.nixlore.dev>
+In-Reply-To: <421942@nixpkgs.nixlore.dev>
+References: <421942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421988
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421942#issuecomment-3034210074
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2692475e76e0b175c70c9dce7627625a4169c9f5.
+Looking at [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md) again, I realized I forgot to add pre,post hooks to the phases.
+It should be fixed now.

@@ -1,24 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
-Date: Fri, 04 Jul 2025 01:00:29 +0000
-Message-ID: <421201.rc2184018976@nixpkgs.nixlore.dev>
-In-Reply-To: <421201.rc2178473104@nixpkgs.nixlore.dev>
-References: <421201@nixpkgs.nixlore.dev> <421201.rc2178473104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu24: 24.0.0 -> 24.0.1
+Date: Fri, 04 Jul 2025 01:37:12 +0000
+Message-ID: <421362.r2985164737@nixpkgs.nixlore.dev>
+In-Reply-To: <421362@nixpkgs.nixlore.dev>
+References: <421362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#discussion_r2184018976
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421362#pullrequestreview-2985164737
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -454,6 +454,23 @@ See the Nixpkgs manual for more details on [standard meta-attributes](https://ni
->  
->  Import From Derivation can be worked around in some cases by committing generated intermediate files to version control and reading those instead.
->  
-> +## `overrideAttrs` and `overridePythonAttrs`
-> +
-> +Please do not introduce new uses of `overrideAttrs` or `overridePythonAttrs` in Nixpkgs.
+Approved.
 
-@alyssais Maybe we should remove the verbiage about avoiding copy‐paste here? It’s *generally* better to do, but it’s not related to `overrideAttrs` specifically, and I feel there are some cases where `overrideAttrs` avoidance is most easily accomplished by copy‐paste (cf. the vendored package example in my tl;dr comment).
+Everything builds and runs so looks good to me. I'm unsure whether it should be called 24.0.1 or 24.30+11, but given the former is the version in the package metadata that makes the most sense to me.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>

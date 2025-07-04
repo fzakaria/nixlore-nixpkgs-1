@@ -1,32 +1,15 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] assimp: 5.4.3 -> 6.0.2, modernize
-Date: Fri, 04 Jul 2025 12:33:46 +0000
-Message-ID: <422357.c3036068731@nixpkgs.nixlore.dev>
-In-Reply-To: <422357@nixpkgs.nixlore.dev>
-References: <422357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labels: manage "needs: reviewer" label
+Date: Fri, 04 Jul 2025 12:34:10 +0000
+Message-ID: <422069.merged.1751632450@nixpkgs.nixlore.dev>
+In-Reply-To: <422069@nixpkgs.nixlore.dev>
+References: <422069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422357#issuecomment-3036068731
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422069
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422357 --package kdePackages.qt3d --package assimp`
-Commit: `521e3e5eca0d2f076fb4472ef5a36011b1a15559`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- assimp
-- assimp.dev (assimp.dev.dev, assimp.dev.lib)
-- assimp.lib (assimp.lib.dev, assimp.lib.lib)
-- kdePackages.qt3d
-- kdePackages.qt3d.debug (kdePackages.qt3d.debug.debug, kdePackages.qt3d.debug.dev)
-- kdePackages.qt3d.dev (kdePackages.qt3d.dev.debug, kdePackages.qt3d.dev.dev)
+Merged into master as ee63ec601c0c6c5c09d399f087a4aa846461a563.

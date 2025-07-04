@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.signxml: 4.0.5 -> 4.1.0
-Date: Fri, 04 Jul 2025 05:59:11 +0000
-Message-ID: <422285.merged.1751608751@nixpkgs.nixlore.dev>
-In-Reply-To: <422285@nixpkgs.nixlore.dev>
-References: <422285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eigenwallet: init at 2.0.3
+Date: Fri, 04 Jul 2025 05:59:13 +0000
+Message-ID: <422100.r2985693244@nixpkgs.nixlore.dev>
+In-Reply-To: <422100@nixpkgs.nixlore.dev>
+References: <422100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422285
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422100#pullrequestreview-2985693244
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 902f9e070ea7d7b97f13d32a5e965d5f1d435ca2.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

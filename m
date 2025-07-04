@@ -1,43 +1,48 @@
-From: "HawksDarris" <HawksDarris@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wemeet: "undefined variable" on build attempt
-Date: Fri, 04 Jul 2025 00:34:21 +0000
-Message-ID: <421981.c3034020445@nixpkgs.nixlore.dev>
-In-Reply-To: <421981@nixpkgs.nixlore.dev>
-References: <421981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wttrbar: 0.12.0 -> 0.12.1
+Date: Fri, 04 Jul 2025 00:43:12 +0000
+Message-ID: <421976.c3034034796@nixpkgs.nixlore.dev>
+In-Reply-To: <421976@nixpkgs.nixlore.dev>
+References: <421976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421981#issuecomment-3034020445
-X-GitHub-Login: HawksDarris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421976#issuecomment-3034034796
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the commit of your nixpkgs? This command works for me:
-> 
-> NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:NixOS/nixpkgs/25.05#wemeet
+## `nixpkgs-review` result
 
-I ran this command to get what I think you're asking me: 
-```
-$ jq -r '.nodes.nixpkgs.locked.rev' flake.lock
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-08f22084e6085d19bcfb4be30d1ca76ecb96fe54
-```
+Command: `nixpkgs-review pr 421976`
+Commit: `ade3c6fabbe79fe554872c7057feb8017b6e3ac4`
 
-If you're asking me something else, let me know. I have just run `nix flake update` then rebuilt and it has the same problem. 
+---
+### `x86_64-linux`
 
-This may also be useful: 
-```
-nix repl 'nixpkgs#'
-Nix 2.28.4
-Type :? for help.
-Loading installable 'flake:nixpkgs#'...
-Added 7 variables.
-nix-repl> :lf nixpkgs
-Added 15 variables.
+  :white_check_mark: 1 package built:
 
-nix-repl> lib.version
-"25.11.19700101.dirty"
-```
+- wttrbar
 
-# Update
-It's only an undefined variable on home-manager. When I install it with environment.systemPackages, it does not say `undefined variable`, so this is likely not the package's fault.
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- wttrbar

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-repo: 2.55.2 -> 2.56
-Date: Fri, 04 Jul 2025 13:01:06 +0000
-Message-ID: <422410.patch.3faafa4ea166@nixpkgs.nixlore.dev>
-In-Reply-To: <422410@nixpkgs.nixlore.dev>
-References: <422410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/labels: manage "needs: reviewer" label
+Date: Fri, 04 Jul 2025 13:06:08 +0000
+Message-ID: <422069.c3036228742@nixpkgs.nixlore.dev>
+In-Reply-To: <422069@nixpkgs.nixlore.dev>
+References: <422069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422410/commits/3faafa4ea16649cf544b040c88e4635303c33cd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422069#issuecomment-3036228742
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-repo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm seeing a handful of [PRs with the label](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aopen+label%3A%229.needs%3A+reviewer%22) already, which is encouraging.
 
-diff --git a/pkgs/by-name/gi/git-repo/package.nix b/pkgs/by-name/gi/git-repo/package.nix
-index 5423dae09427..8383c4fcd7ca 100644
---- a/pkgs/by-name/gi/git-repo/package.nix
-+++ b/pkgs/by-name/gi/git-repo/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-repo";
--  version = "2.55.2";
-+  version = "2.56";
- 
-   src = fetchFromGitHub {
-     owner = "android";
-     repo = "tools_repo";
-     rev = "v${version}";
--    hash = "sha256-81MNrVtJfInjUuyV6c7xeCPGtY3B3YnO7GSKOSyUvTU=";
-+    hash = "sha256-zCmLFo3ssfO28F0mHnkQYbd7X/ncpulSzqS+fwfYAO8=";
-   };
- 
-   # Fix 'NameError: name 'ssl' is not defined'
+No obvious issue in the [workflow logs](https://github.com/NixOS/nixpkgs/actions/runs/16074229562/job/45365516790).

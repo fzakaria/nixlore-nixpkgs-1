@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `uv`: fish shell completions don't work.
-Date: Wed, 02 Jul 2025 22:52:39 +0000
-Message-ID: <375867.closed.1751496759@nixpkgs.nixlore.dev>
-In-Reply-To: <375867@nixpkgs.nixlore.dev>
-References: <375867@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sysbar
+Date: Fri, 04 Jul 2025 10:53:49 +0000
+Message-ID: <375668.c3035575406@nixpkgs.nixlore.dev>
+In-Reply-To: <375668@nixpkgs.nixlore.dev>
+References: <375668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375867
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375668#issuecomment-3035575406
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Prince527GitHub I'm working on this and got it to build.  I'll open a PR in a bit.

@@ -1,34 +1,19 @@
 From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] telegram-desktop: 5.15.4 -> 5.16.4, update forks
-Date: Fri, 04 Jul 2025 11:11:30 +0000
-Message-ID: <421830.c3035661911@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 11:36:58 +0000
+Message-ID: <421830.c3035783696@nixpkgs.nixlore.dev>
 In-Reply-To: <421830@nixpkgs.nixlore.dev>
 References: <421830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421830#issuecomment-3035661911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421830#issuecomment-3035783696
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+materialgram needs an update, kotatogram and 64gram need those deps added to their build inputs. Not sure whether there's any sense to add the postPatch part to them given that libtgvoip code is not reachable without an interlocutor with a client using libtgvoip.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ayugram perhaps lags behind... so either wait or add the deps to it with a comment to remove on update?
 
-Command: `nixpkgs-review pr 421830`
-Commit: `d5213e28e2e5efa678ba37ce19ee7ecc06afae1d`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- _64gram
-- ayugram-desktop
-- kotatogram-desktop
-- materialgram
-
-  :white_check_mark: 1 package built:
-
-- telegram-desktop
+FWIW, [64gram is EOL](https://t.me/tg_x64/1327)

@@ -1,15 +1,29 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-discord-presence: init at 0.8.0
-Date: Fri, 04 Jul 2025 18:41:50 +0000
-Message-ID: <410264.merged.1751654510@nixpkgs.nixlore.dev>
-In-Reply-To: <410264@nixpkgs.nixlore.dev>
-References: <410264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aqualung: init at 2.0
+Date: Fri, 04 Jul 2025 19:42:49 +0000
+Message-ID: <410096.rc2186033443@nixpkgs.nixlore.dev>
+In-Reply-To: <410096.patch.13bb3e179fbe@nixpkgs.nixlore.dev>
+References: <410096@nixpkgs.nixlore.dev> <410096.patch.13bb3e179fbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410264
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410096#discussion_r2186033443
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6951112e1d17f5d6bf064ed0e46f90868611f7f5.
+> diff --git a/pkgs/by-name/aq/aqualung/package.nix b/pkgs/by-name/aq/aqualung/package.nix
+> @@ -0,0 +1,182 @@
+> [...]
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-jUz5iOvXJTxsF4EA35RyxBawcen+flULlpZs9p67YsA=";
+> +  };
+> +  passthru.updateScript = nix-update-script { };
+> +  meta = {
+> +    homepage = "https://aqualung.jeremyevans.net/";
+> +    description = "Gapless music player";
+> +    license = lib.licenses.gpl2;
+
+```suggestion
+    license = lib.licenses.gpl2Plus;
+```

@@ -1,39 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c99sh: init at 1.1.1
-Date: Fri, 04 Jul 2025 06:59:36 +0000
-Message-ID: <422311.rc2184572655@nixpkgs.nixlore.dev>
-In-Reply-To: <422311.patch.f3c54e43babe@nixpkgs.nixlore.dev>
-References: <422311@nixpkgs.nixlore.dev> <422311.patch.f3c54e43babe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfsam-basic: fix
+Date: Fri, 04 Jul 2025 07:00:15 +0000
+Message-ID: <422289.rc2184573699@nixpkgs.nixlore.dev>
+In-Reply-To: <422289.patch.9b1bb7c00a5f@nixpkgs.nixlore.dev>
+References: <422289@nixpkgs.nixlore.dev> <422289.patch.9b1bb7c00a5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422311#discussion_r2184572655
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422289#discussion_r2184573699
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c9/c99sh/package.nix b/pkgs/by-name/c9/c99sh/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/applications/misc/pdfsam-basic/default.nix b/pkgs/applications/misc/pdfsam-basic/default.nix
+> @@ -1,65 +1,96 @@
 > [...]
-> +      and C++ files, including rcfile support.
-> +    '';
-> +    homepage = "https://github.com/RhysU/c99sh";
-> +    license = licenses.bsd2;
-> +    platforms = platforms.all;
-> +    maintainers = with maintainers; [ yiyu ];
-> +    mainProgram = "c99sh";
-> +  };
+> +    runHook preInstall
+>  
+> -  preFixup = ''
+> -    gappsWrapperArgs+=(--set JAVA_HOME "${jdk21}" --set PDFSAM_JAVA_PATH "${jdk21}")
+> -  '';
+> +    substituteInPlace usr/share/applications/pdfsam-basic.desktop \
+> +      --replace-fail "/opt/pdfsam-basic/bin/" "" \
+> +      --replace-fail "Path=/opt/pdfsam-basic/" "Path=$out/share/pdfsam-basic" \
 
-```suggestion
-  meta = {
-    description = ''
-      A shebang-friendly script for "interpreting" single C99, C11,
-      and C++ files, including rcfile support.
-    '';
-    homepage = "https://github.com/RhysU/c99sh";
-    license = lib.licenses.bsd2;
-    platforms = lib.platforms.all;
-    maintainers = with lib.maintainers; [ yiyu ];
-    mainProgram = "c99sh";
-  };
-```
+question(non-blocking): Setting the working directory under `$out/share/` seems unusual to me. Is this approach common or recommended?

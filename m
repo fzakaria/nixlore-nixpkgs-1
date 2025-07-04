@@ -1,23 +1,27 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdd: 0.2.0 -> 0.4.3
-Date: Fri, 04 Jul 2025 05:13:33 +0000
-Message-ID: <422148.rc2184432855@nixpkgs.nixlore.dev>
-In-Reply-To: <422148.rc2183278896@nixpkgs.nixlore.dev>
-References: <422148@nixpkgs.nixlore.dev> <422148.rc2183278896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copybara: init at 20250501
+Date: Fri, 04 Jul 2025 05:14:05 +0000
+Message-ID: <422226.rc2184433617@nixpkgs.nixlore.dev>
+In-Reply-To: <422226.patch.745ca03c2dd9@nixpkgs.nixlore.dev>
+References: <422226@nixpkgs.nixlore.dev> <422226.patch.745ca03c2dd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422148#discussion_r2184432855
-X-GitHub-Login: mahyarmirrashed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422226#discussion_r2184433617
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jd/jdd/package.nix b/pkgs/by-name/jd/jdd/package.nix
-> @@ -5,36 +5,30 @@
->    versionCheckHook,
->  }:
->  
-> -buildGoModule (finalAttrs: {
-> +buildGoModule rec {
+> diff --git a/pkgs/by-name/co/copybara/package.nix b/pkgs/by-name/co/copybara/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/google/copybara/releases/download/v20250501/copybara_deploy.jar";
+> +    hash = "sha256-a6ONq8mvSCLEAhdGdOCQWxnsflphZBkRt9K/U/ZF7IA=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    jdk21
 
-Sounds great. I've reverted it back.
+Also not necessary, Java isn't executed in build (which is what this attr is for)

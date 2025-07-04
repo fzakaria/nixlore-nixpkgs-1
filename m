@@ -1,96 +1,60 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.rpy2: remove unneeded --replace usage
-Date: Fri, 04 Jul 2025 14:14:43 +0000
-Message-ID: <422428.patch.13ff16a2f34a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.oscrypto: use --replace-fail
+Date: Fri, 04 Jul 2025 14:14:44 +0000
+Message-ID: <422428.patch.f5e742a9eade@nixpkgs.nixlore.dev>
 In-Reply-To: <422428@nixpkgs.nixlore.dev>
 References: <422428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/13ff16a2f34a609b9bdf824572044ab519f62867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/f5e742a9eadee5dcfac8dbdd5e67f6d0d5bcf736
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rpy2/default.nix           | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ .../python-modules/oscrypto/default.nix         | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-index 8a6a5fe9bcaa..85855b138444 100644
---- a/pkgs/development/python-modules/rpy2/default.nix
-+++ b/pkgs/development/python-modules/rpy2/default.nix
-@@ -1,19 +1,24 @@
- {
--  stdenv,
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchPypi,
-   isPyPy,
-+
-   R,
--  libdeflate,
-   rWrapper,
-   rPackages,
-+
-+  libdeflate,
-   pcre,
-   xz,
-   bzip2,
-   zlib,
-   zstd,
-   icu,
-+
-+  setuptools,
-+
-   ipython,
-   jinja2,
-   pytz,
-@@ -22,18 +27,20 @@
-   cffi,
-   tzlocal,
-   simplegeneric,
-+
+diff --git a/pkgs/development/python-modules/oscrypto/default.nix b/pkgs/development/python-modules/oscrypto/default.nix
+index 6f3f8e123585..a6966b763c4e 100644
+--- a/pkgs/development/python-modules/oscrypto/default.nix
++++ b/pkgs/development/python-modules/oscrypto/default.nix
+@@ -8,12 +8,13 @@
+   openssl,
    pytestCheckHook,
-+
-   extraRPackages ? [ ],
+   pythonOlder,
++  setuptools,
  }:
  
  buildPythonPackage rec {
--  version = "3.5.17";
+   pname = "oscrypto";
+   version = "1.3.0";
 -  format = "setuptools";
-   pname = "rpy2";
-+  version = "3.5.17";
 +  pyproject = true;
  
-   disabled = isPyPy;
-   src = fetchPypi {
--    inherit version pname;
-+    inherit pname version;
-     hash = "sha256-2/8Iww89eRYZImI4WKWztoo/uo7hdH1q9BvEumjz1YI=";
-   };
+   disabled = pythonOlder "3.7";
  
-@@ -44,8 +51,7 @@ buildPythonPackage rec {
+@@ -35,14 +36,16 @@ buildPythonPackage rec {
    ];
  
    postPatch = ''
--    substituteInPlace 'rpy2/rinterface_lib/embedded.py' --replace '@NIX_R_LIBS_SITE@' "$R_LIBS_SITE"
--    substituteInPlace 'requirements.txt' --replace 'pytest' ""
-+    substituteInPlace 'rpy2/rinterface_lib/embedded.py' --replace-fail '@NIX_R_LIBS_SITE@' "$R_LIBS_SITE"
+-    for file in oscrypto/_openssl/_lib{crypto,ssl}_c{ffi,types}.py; do
+-      substituteInPlace $file \
+-        --replace "get_library('crypto', 'libcrypto.dylib', '42')" "'${openssl.out}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}'" \
+-        --replace "get_library('ssl', 'libssl', '44')" "'${openssl.out}/lib/libssl${stdenv.hostPlatform.extensions.sharedLibrary}'"
+-    done
++    substituteInPlace oscrypto/_openssl/_libcrypto_c{ffi,types}.py \
++      --replace-fail "get_library('crypto', 'libcrypto.dylib', '42')" "'${openssl.out}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}'"
++
++    substituteInPlace oscrypto/_openssl/_libssl_c{ffi,types}.py \
++      --replace-fail "get_library('ssl', 'libssl', '44')" "'${openssl.out}/lib/libssl${stdenv.hostPlatform.extensions.sharedLibrary}'"
    '';
  
-   buildInputs = [
-@@ -77,7 +83,11 @@ buildPythonPackage rec {
-     R # needed at setup time to detect R_HOME (alternatively set R_HOME explicitly)
-   ];
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
+-  propagatedBuildInputs = [ asn1crypto ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [
-     ipython
-     jinja2
-     pytz
++  dependencies = [ asn1crypto ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 

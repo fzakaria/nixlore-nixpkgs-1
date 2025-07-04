@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Marcel_M=C3=BCller?= <neikos@neikos.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] python3Packages.cddlparser: init at 0.5.0
-Date: Fri, 04 Jul 2025 12:13:45 +0000
-Message-ID: <422400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add hemera
+Date: Fri, 04 Jul 2025 12:13:46 +0000
+Message-ID: <422400.patch.bc9353c13464@nixpkgs.nixlore.dev>
+In-Reply-To: <422400@nixpkgs.nixlore.dev>
+References: <422400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422400/commits/bc9353c134643018da75e3289c18635b75a349c2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #414527.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Marcel Müller <neikos@neikos.email>
+(cherry picked from commit a92970f85f1f3d472d750ab54933d7babd132178)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/422400
-base-commit: 4c9f5667d8ce279ab424ec06db827bd6eb924da7
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d7f39c64b9df..be6a710ee76f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9775,6 +9775,12 @@
+     githubId = 155722885;
+     name = "Joachim Ernst";
+   };
++  hemera = {
++    email = "neikos@neikos.email";
++    github = "TheNeikos";
++    githubId = 1631166;
++    name = "Marcel Müller";
++  };
+   henkery = {
+     email = "jim@reupload.nl";
+     github = "henkery";

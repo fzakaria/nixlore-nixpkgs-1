@@ -1,23 +1,31 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: refactor sha256 = "sha256-*" to hash = "sha256-*"
-Date: Fri, 04 Jul 2025 06:11:35 +0000
-Message-ID: <422131.rc2184499530@nixpkgs.nixlore.dev>
-In-Reply-To: <422131@nixpkgs.nixlore.dev>
-References: <422131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiobafi6: 0.9.0 -> 0.10.0
+Date: Fri, 04 Jul 2025 06:11:56 +0000
+Message-ID: <422283.c3034657346@nixpkgs.nixlore.dev>
+In-Reply-To: <422283@nixpkgs.nixlore.dev>
+References: <422283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422131#discussion_r2184499530
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422283#issuecomment-3034657346
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_0/_0verkill/package.nix b/pkgs/by-name/_0/_0verkill/package.nix
-> @@ -16,7 +16,7 @@ gccStdenv.mkDerivation {
->      owner = "hackndev";
->      repo = "0verkill";
->      rev = "522f11a3e40670bbf85e0fada285141448167968";
-> -    sha256 = "WO7PN192HhcDl6iHIbVbH7MVMi1Tl2KyQbDa9DWRO6M=";
-> +    hash = "sha256-WO7PN192HhcDl6iHIbVbH7MVMi1Tl2KyQbDa9DWRO6M=";
+## `nixpkgs-review` result
 
-It's not that simple actually. SRI format also changes the hash.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422283`
+Commit: `a2ad08a3c2ea3b30c1aefe17735eaa6ffb446b0a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.baf
+- python312Packages.aiobafi6
+- python312Packages.aiobafi6.dist
+- python313Packages.aiobafi6
+- python313Packages.aiobafi6.dist

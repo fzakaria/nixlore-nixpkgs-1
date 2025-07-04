@@ -1,52 +1,49 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.pywatchman: fix broken --replace logic
-Date: Fri, 04 Jul 2025 14:14:41 +0000
-Message-ID: <422428.patch.9769782205c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.rarfile: fix broken --replace logic
+Date: Fri, 04 Jul 2025 14:14:42 +0000
+Message-ID: <422428.patch.55ff63d668f5@nixpkgs.nixlore.dev>
 In-Reply-To: <422428@nixpkgs.nixlore.dev>
 References: <422428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/9769782205c176e265e2c9e4d393548cdee9e148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/55ff63d668f57317da9ec0bed3feba98fc78ab11
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pywatchman/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/rarfile/default.nix            | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywatchman/default.nix b/pkgs/development/python-modules/pywatchman/default.nix
-index f51d3c2dbce5..65e678dec000 100644
---- a/pkgs/development/python-modules/pywatchman/default.nix
-+++ b/pkgs/development/python-modules/pywatchman/default.nix
-@@ -2,22 +2,26 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   watchman,
- }:
- 
- buildPythonPackage rec {
-   pname = "pywatchman";
-   version = "2.0.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-JTVNnjZH+UQRpME+UQyDoc7swXl3sFJbpBsW5wGceww=";
+diff --git a/pkgs/development/python-modules/rarfile/default.nix b/pkgs/development/python-modules/rarfile/default.nix
+index 0c6cf5586eb6..feffcaaaf8bc 100644
+--- a/pkgs/development/python-modules/rarfile/default.nix
++++ b/pkgs/development/python-modules/rarfile/default.nix
+@@ -28,20 +28,17 @@ buildPythonPackage rec {
+     hash = "sha256-ZiwD2LG25fMd4Z+QWsh/x3ceG5QRBH4s/TZDwMnfpNI=";
    };
  
-+  build-system = [ setuptools ];
-+
-   postPatch = ''
--    substituteInPlace pywatchman/__init__.py \
--      --replace "'watchman'" "'${watchman}/bin/watchman'"
-+    substituteInPlace pywatchman/__init__.py --replace-fail \
-+      'os.environ.get("WATCHMAN_BINARY", "watchman")' \
-+      'os.environ.get("WATCHMAN_BINARY", "${lib.getExe watchman}")' \
-   '';
+-  prePatch = ''
+-    substituteInPlace rarfile.py \
+-  ''
+-  + (
++  prePatch =
+     if useUnrar then
+       ''
+-        --replace 'UNRAR_TOOL = "unrar"' "UNRAR_TOOL = \"${unrar}/bin/unrar\""
++        substituteInPlace rarfile.py \
++          --replace-fail 'UNRAR_TOOL = "unrar"' 'UNRAR_TOOL = "${unrar}/bin/unrar"'
+       ''
+     else
+       ''
+-        --replace 'ALT_TOOL = "bsdtar"' "ALT_TOOL = \"${libarchive}/bin/bsdtar\""
+-      ''
+-  )
+-  + "";
++        substituteInPlace rarfile.py \
++          --replace-fail 'BSDTAR_TOOL = "bsdtar"' 'BSDTAR_TOOL = "${libarchive}/bin/bsdtar"'
++      '';
  
-   # No tests in archive
+   build-system = [ setuptools ];
+ 

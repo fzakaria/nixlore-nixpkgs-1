@@ -1,30 +1,43 @@
 From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: adds myself to the package maintainers
-Date: Fri, 04 Jul 2025 22:11:13 +0000
-Message-ID: <422539.patch.2da4a0f98027@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] biome: 2.0.0 -> 2.0.6
+Date: Fri, 04 Jul 2025 22:11:14 +0000
+Message-ID: <422539.patch.3744fa6d91c4@nixpkgs.nixlore.dev>
 In-Reply-To: <422539@nixpkgs.nixlore.dev>
 References: <422539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422539/commits/2da4a0f98027d52e40a386a5efaa5a75ac5c7d26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422539/commits/3744fa6d91c417818242801b6edc633cfecd07fa
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/biome/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/bi/biome/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
-index 82232fc576a7..9dd475ea8b1e 100644
+index 9dd475ea8b1e..017b6cf8abd4 100644
 --- a/pkgs/by-name/bi/biome/package.nix
 +++ b/pkgs/by-name/bi/biome/package.nix
-@@ -66,6 +66,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       figsoda
-       isabelroses
-+      wrbbz
-     ];
-     mainProgram = "biome";
+@@ -10,17 +10,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "biome";
+-  version = "2.0.0";
++  version = "2.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "biomejs";
+     repo = "biome";
+     rev = "@biomejs/biome@${finalAttrs.version}";
+-    hash = "sha256-2oHEaHKTyD+j34Or/Obb0pPGpEXEgSq6wowyYVV6DqI=";
++    hash = "sha256-r6/yGoiI9k2/sYktn1c+QRupzwQR820+pwf5lSpO6Jk=";
    };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-jh7LlX7Ip2oy5NcXHfFkGeyJVGeu4Y0HqN690bok+/E=";
++  cargoHash = "sha256-niPxSegKcqpmWGML0dauodup0zVZPAInk+CQjH9reZc=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 

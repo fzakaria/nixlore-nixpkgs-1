@@ -1,27 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.vectorchord: init at 0.4.2
-Date: Wed, 02 Jul 2025 13:14:28 +0000
-Message-ID: <392710.rc2180037858@nixpkgs.nixlore.dev>
-In-Reply-To: <392710.rc2179891582@nixpkgs.nixlore.dev>
-References: <392710@nixpkgs.nixlore.dev> <392710.rc2179891582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lycheeslicer: init at 7.3.1
+Date: Fri, 04 Jul 2025 16:12:42 +0000
+Message-ID: <392910.c3036797111@nixpkgs.nixlore.dev>
+In-Reply-To: <392910@nixpkgs.nixlore.dev>
+References: <392910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392710#discussion_r2180037858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392910#issuecomment-3036797111
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix b/pkgs/servers/sql/postgresql/ext/vectorchord/package.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +  meta = {
-> +    description = "Scalable, fast, and disk-friendly vector search in Postgres, the successor of pgvecto.rs";
-> +    homepage = "https://github.com/tensorchord/vectorchord";
-> +    license = lib.licenses.agpl3Only; # dual licensed with Elastic License v2 (ELv2)
-> +    maintainers = with lib.maintainers; [
-> +      diogotcorreia
-> +    ];
-> +  };
-
-pgvecto-rs might only happen to be built on hydra as a dependency of something else, but not on its own.
+Superseded by #378845.

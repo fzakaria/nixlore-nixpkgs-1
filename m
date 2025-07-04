@@ -1,46 +1,27 @@
-From: "debashisbiswas" <debashisbiswas@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Fri, 04 Jul 2025 07:09:08 +0000
-Message-ID: <419604.c3034773302@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ao3downloader: init at 2025.6.1
+Date: Fri, 04 Jul 2025 08:33:41 +0000
+Message-ID: <419739.rc2184736026@nixpkgs.nixlore.dev>
+In-Reply-To: <419739.patch.a4133153f18a@nixpkgs.nixlore.dev>
+References: <419739@nixpkgs.nixlore.dev> <419739.patch.a4133153f18a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3034773302
-X-GitHub-Login: debashisbiswas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419739#discussion_r2184736026
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the current version, I'm getting the following build error on both x86_64-linux and aarch64-darwin:
+> diff --git a/pkgs/development/python-modules/pdfquery/default.nix b/pkgs/development/python-modules/pdfquery/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    pdfminer-six
+> +    pyquery
+> +    roman
+> +
+> +    # Not explicitly listed in setup.py; found through trial and error
+> +    six
+> +  ];
+> +
 
-```
-error: builder for '/nix/store/cnc3w1jzjc5f57mnm2qpdva8bny6p83y-opencode-node_modules-0.1.185.drv' failed with exit code 1;
-       last 11 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/px7ziy0kpds29mh0ih46ab9lagp14py8-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: buildPhase
-       > bun install v1.2.17 (282dda62)
-       > Resolving dependencies
-       > Resolved, downloaded and extracted [115]
-       > error: lockfile had changes, but lockfile is frozen
-       > note: try re-running without --frozen-lockfile and commit the updated lockfile
-       For full logs, run:
-         nix log /nix/store/cnc3w1jzjc5f57mnm2qpdva8bny6p83y-opencode-node_modules-0.1.185.drv
-error (ignored): error: cannot unlink "/private/tmp/nix-build-opencode-tui-0.1.185-go-modules.drv-1/go/pkg/mod/github.com": Directory not empty
-error: 1 dependencies of derivation '/nix/store/lywywsgbyx94s7ix05wxhv4n6qysrn1c-opencode-0.1.185.drv' failed to build
-```
-
-[As per the bun documentation](https://bun.sh/docs/cli/install):
-
-> For reproducible installs, use --frozen-lockfile. This will install the exact versions of each package specified in the lockfile. **If your package.json disagrees with bun.lock, Bun will exit with an error. The lockfile will not be updated.**
-
-I observed that in v0.1.185:
--  bun.lock includes the dependency `@types/bun` at [version `1.2.17`](https://github.com/sst/opencode/blob/v0.1.185/bun.lock#L56)
-- opencode's package.json uses `@types/bun` at [version `latest`](https://github.com/sst/opencode/blob/v0.1.185/packages/opencode/package.json#L21
-).
-
-I did a `bun install` to create a new lockfile and compared it with the existing one: the new lockfile uses `1.2.18` while the old uses `1.2.17`. Perhaps this is a case where "your package.json disagrees with bun.lock", as package.json's `latest` in this case is now `1.2.18`, disagreeing with bun.lock's `1.2.17` and causing `--frozen-lockfile` to fail, but I'm not sure. This may also help explain the inconsistent `node_modules` hashes earlier in PR, though it doesn't seem like this dependency [has released new versions often enough](https://www.npmjs.com/package/@types/bun?activeTab=versions) to explain the frequency of that issue.
+`nativeCheckInputs = [ unittestCheckHook ];` or `pytestCheckHook`?

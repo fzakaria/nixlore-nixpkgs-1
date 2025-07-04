@@ -1,29 +1,30 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] amp-cli: rewrite using writeShellApplication
-Date: Fri, 04 Jul 2025 08:41:41 +0000
-Message-ID: <422339.rc2184750465@nixpkgs.nixlore.dev>
-In-Reply-To: <422339.patch.0f6709ce2763@nixpkgs.nixlore.dev>
-References: <422339@nixpkgs.nixlore.dev> <422339.patch.0f6709ce2763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add claude-code, leanexplore, lean-lsp-mcp, and openai-agents packages
+Date: Fri, 04 Jul 2025 08:41:49 +0000
+Message-ID: <422340.rc2184750690@nixpkgs.nixlore.dev>
+In-Reply-To: <422340.patch.d6f357046a8e@nixpkgs.nixlore.dev>
+References: <422340@nixpkgs.nixlore.dev> <422340.patch.d6f357046a8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422339#discussion_r2184750465
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422340#discussion_r2184750690
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amp-cli/package.nix b/pkgs/by-name/am/amp-cli/package.nix
-> @@ -1,80 +1,31 @@
+> diff --git a/pkgs/by-name/le/leanexplore/package.nix b/pkgs/by-name/le/leanexplore/package.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> -    package = finalAttrs.finalPackage;
-> -    command = "HOME=$(mktemp -d) amp --version";
-> +    package = (writeShellApplication {
-> +      name = "amp-cli";
-> +      runtimeInputs = [ nodejs_22 ];
-> +      text = ''exec npx --yes @sourcegraph/amp "$@"'';
-> +    });
-> +    command = "HOME=$(mktemp -d) amp-cli --version";
+> +      capabilities across Lean codebases. It includes a Model Context Protocol (MCP) server
+> +      implementation that exposes LeanExplore's functionalities as tools consumable by 
+> +      external AI agent systems, enabling programmatic interaction for tasks like automated
+> +      theorem proving or AI-driven mathematical research.
+> +    '';
+> +    homepage = "https://github.com/justincasher/lean-explore";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ ];
 
+[nitpick] The maintainers list is empty; please add one or more maintainers to ensure clear ownership and support for future updates.
 ```suggestion
-    command = "HOME=$(mktemp -d) amp --version";
+    maintainers = with lib.maintainers; [ maintainerNeeded ];
 ```

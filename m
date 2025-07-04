@@ -1,84 +1,61 @@
 From: "Ananth Bhaskararaman" <antsub@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.miraie-ac: init at 1.1.1
-Date: Fri, 04 Jul 2025 18:38:14 +0000
-Message-ID: <422479.patch.fee4d7aa5fcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant-custom-components.miraie: init at 1.1.6
+Date: Fri, 04 Jul 2025 18:38:15 +0000
+Message-ID: <422479.patch.8a16a2522b4c@nixpkgs.nixlore.dev>
 In-Reply-To: <422479@nixpkgs.nixlore.dev>
 References: <422479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479/commits/fee4d7aa5fcf4fc48272b5b36529d89e7db81eed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479/commits/8a16a2522b4c42e9edc9a0c215c294b347c1e559
 X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/miraie-ac/default.nix      | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/miraie-ac/default.nix
+ .../custom-components/miraie/package.nix      | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/miraie/package.nix
 
-diff --git a/pkgs/development/python-modules/miraie-ac/default.nix b/pkgs/development/python-modules/miraie-ac/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/miraie/package.nix b/pkgs/servers/home-assistant/custom-components/miraie/package.nix
 new file mode 100644
-index 000000000000..990535a947af
+index 000000000000..92d11cb020b0
 --- /dev/null
-+++ b/pkgs/development/python-modules/miraie-ac/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/servers/home-assistant/custom-components/miraie/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  poetry-core,
-+
-+  # dependencies
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  miraie-ac,
 +  aiomqtt,
-+  aiohttp,
-+  certifi,
++  nix-update-script,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "miraie-ac";
-+  version = "1.1.1";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "rkzofficial";
++  domain = "miraie";
++  version = "1.1.6";
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "miraie_ac";
-+    hash = "sha256-IiRDPz5IcD3Df+vw4YvR3zc0oThGjb7pBJfD4d98h/g=";
++  src = fetchFromGitHub {
++    owner = "rkzofficial";
++    repo = "ha-miraie-ac";
++    tag = "v${version}";
++    hash = "sha256-5VpLfTKOLdx8P693jaW4o79CH2NKkgkgl7ai+I6JRQs=";
 +  };
-+
-+  build-system = [ poetry-core ];
 +
 +  dependencies = [
++    miraie-ac
 +    aiomqtt
-+    aiohttp
-+    certifi
 +  ];
 +
-+  pythonRemoveDeps = [ "asyncio" ];
-+
-+  pythonImportsCheck = [ "miraie_ac" ];
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    homepage = "https://github.com/rkzofficial/miraie-ac";
-+    changelog = "https://github.com/rkzofficial/miraie-ac/releases";
-+    description = "Python library for controlling Panasonic Miraie ACs";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/rkzofficial/ha-miraie-ac/releases/tag/v${version}";
++    description = "Home Assistant component for Miraie ACs";
++    homepage = "https://github.com/rkzofficial/ha-miraie-ac";
 +    maintainers = with lib.maintainers; [ ananthb ];
++    license = lib.licenses.asl20;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index afa1603bc669..deffaafb203a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9227,6 +9227,8 @@ self: super: with self; {
- 
-   mir-eval = callPackage ../development/python-modules/mir-eval { };
- 
-+  miraie-ac = callPackage ../development/python-modules/miraie-ac { };
-+
-   mirakuru = callPackage ../development/python-modules/mirakuru { };
- 
-   misaka = callPackage ../development/python-modules/misaka { };

@@ -1,17 +1,32 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.30.0 -> 0.31.0
-Date: Fri, 04 Jul 2025 09:32:49 +0000
-Message-ID: <422199.r2986303858@nixpkgs.nixlore.dev>
-In-Reply-To: <422199@nixpkgs.nixlore.dev>
-References: <422199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmc-cli: init at 1.1.2
+Date: Fri, 04 Jul 2025 09:33:55 +0000
+Message-ID: <422351.rc2184863079@nixpkgs.nixlore.dev>
+In-Reply-To: <422351.patch.903e696f0796@nixpkgs.nixlore.dev>
+References: <422351@nixpkgs.nixlore.dev> <422351.patch.903e696f0796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422199#pullrequestreview-2986303858
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422351#discussion_r2184863079
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/tm/tmc-cli/package.nix b/pkgs/by-name/tm/tmc-cli/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  configurePhase = ''
+> +    runHook preConfigure
+> +
+> +    # Workaround to run all tests
+> +    export HOME=$(mktemp -d)
+> +
+> +    runHook postConfigure
+> +  '';
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+```suggestion
+  nativeCheckInputs = [
+    writableTmpDirAsHomeHook
+  ];
+```
+We have this btw

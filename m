@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] whatsapp-emoji-font: 2.25.9.78-1 -> 2.25.9.78-2
-Date: Fri, 04 Jul 2025 15:36:15 +0000
-Message-ID: <422307.c3036721543@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 15:36:24 +0000
+Message-ID: <422307.merged.1751643384@nixpkgs.nixlore.dev>
 In-Reply-To: <422307@nixpkgs.nixlore.dev>
 References: <422307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422307#issuecomment-3036721543
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422307
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5ec634d92187ee57f6831a84a7a604705f2bac62.

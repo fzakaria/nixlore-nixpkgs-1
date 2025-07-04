@@ -1,47 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melange: 0.26.13 -> 0.29.0
-Date: Fri, 04 Jul 2025 03:24:26 +0000
-Message-ID: <422267.patch.8c91c6de25aa@nixpkgs.nixlore.dev>
-In-Reply-To: <422267@nixpkgs.nixlore.dev>
-References: <422267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: 2025.122.141614 -> 2025.628.4510
+Date: Fri, 04 Jul 2025 03:24:41 +0000
+Message-ID: <422241.c3034306575@nixpkgs.nixlore.dev>
+In-Reply-To: <422241@nixpkgs.nixlore.dev>
+References: <422241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422267/commits/8c91c6de25aa72744db67af42e31f4421e46f3a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422241#issuecomment-3034306575
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/melange/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/melange/package.nix b/pkgs/by-name/me/melange/package.nix
-index a27b0b5ae658..2ddf086f8b9d 100644
---- a/pkgs/by-name/me/melange/package.nix
-+++ b/pkgs/by-name/me/melange/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "melange";
--  version = "0.26.13";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = "melange";
-     rev = "v${version}";
--    hash = "sha256-qXIkXknxTokpiqIJlyw2Bzj1afaLRiitKthbsmzjfaY=";
-+    hash = "sha256-nyrR9RxoZzQQ4OqV4FtW9534PQAyGnBCEqCJReMkCIQ=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -26,7 +26,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-Ehb3KUEfed91XMJOW9SLLTr4dTreb0rNsL+1BW2o4T4=";
-+  vendorHash = "sha256-+78ZlyS/+fiB7WlCc6hpX1OBaJDDPcwgNSBbhiTVjzs=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422241`
+Commit: `a98748b83dd6ebe0ae47deb08ebe36222899df4d`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sunshine
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sunshine

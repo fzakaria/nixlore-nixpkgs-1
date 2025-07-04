@@ -1,13 +1,13 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Markuplint: init at 4.12.0
-Date: Fri, 04 Jul 2025 04:19:53 +0000
-Message-ID: <412209.rc2184300737@nixpkgs.nixlore.dev>
-In-Reply-To: <412209.patch.c4344e8e5309@nixpkgs.nixlore.dev>
-References: <412209@nixpkgs.nixlore.dev> <412209.patch.c4344e8e5309@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 04:26:31 +0000
+Message-ID: <412209.rc2184311970@nixpkgs.nixlore.dev>
+In-Reply-To: <412209.rc2184300737@nixpkgs.nixlore.dev>
+References: <412209@nixpkgs.nixlore.dev> <412209.rc2184300737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412209#discussion_r2184300737
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412209#discussion_r2184311970
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    name = "Ian Valderrama";
 > +  };
 
-Update commit message, [add yourself to the maintainers list](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer)
-
-feat: add zspher to maintainer list -> maintainers: add zspher
+thx for catching that. will change

@@ -1,89 +1,95 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] openvpn-mullvad: 2.6.0 -> 2.6.8
+Subject: [PATCH 1/7] mygui: 3.4.2 -> 3.4.3
 Date: Fri, 04 Jul 2025 23:58:38 +0000
-Message-ID: <422561.patch.56b96d047913@nixpkgs.nixlore.dev>
-In-Reply-To: <422561@nixpkgs.nixlore.dev>
-References: <422561@nixpkgs.nixlore.dev>
+Message-ID: <422562.patch.9a7dd538d01b@nixpkgs.nixlore.dev>
+In-Reply-To: <422562@nixpkgs.nixlore.dev>
+References: <422562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422561/commits/56b96d047913e0a423d94996aa40dd72c70d6c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562/commits/9a7dd538d01b530d00738101ae409246ef1da3e9
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We're now using the Darwin framework patch from OpenMW instead of vendoring it here.
+It's the same patch, but fetchpatch saves us a few bytes.
+
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- .../networking/mullvad/openvpn.nix            | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ pkgs/by-name/my/mygui/disable-framework.patch | 20 -------------------
+ pkgs/by-name/my/mygui/package.nix             | 12 ++++++++---
+ 2 files changed, 9 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/by-name/my/mygui/disable-framework.patch
 
-diff --git a/pkgs/applications/networking/mullvad/openvpn.nix b/pkgs/applications/networking/mullvad/openvpn.nix
-index 95c48d771758..9b9a3d85590b 100644
---- a/pkgs/applications/networking/mullvad/openvpn.nix
-+++ b/pkgs/applications/networking/mullvad/openvpn.nix
-@@ -22,11 +22,11 @@ openvpn.overrideAttrs (
-   in
-   rec {
-     pname = "openvpn-mullvad";
--    version = "2.6.0";
-+    version = "2.6.8";
+diff --git a/pkgs/by-name/my/mygui/disable-framework.patch b/pkgs/by-name/my/mygui/disable-framework.patch
+deleted file mode 100644
+index d497c862ac8a..000000000000
+--- a/pkgs/by-name/my/mygui/disable-framework.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-diff --git a/CMake/Utils/MyGUIConfigTargets.cmake b/CMake/Utils/MyGUIConfigTargets.cmake
+-index 7e279c986..b33f097c0 100644
+---- a/CMake/Utils/MyGUIConfigTargets.cmake
+-+++ b/CMake/Utils/MyGUIConfigTargets.cmake
+-@@ -418,15 +418,6 @@ function(mygui_config_lib PROJECTNAME)
+- 		if (CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "Intel")
+- 			# add GCC visibility flags to shared library build
+- 			set_target_properties(${PROJECTNAME} PROPERTIES COMPILE_FLAGS "${MYGUI_GCC_VISIBILITY_FLAGS}")
+--			if (APPLE)
+--				# deal with Mac OS X's framework system
+--				set_target_properties(${PROJECTNAME} PROPERTIES FRAMEWORK TRUE)
+--				set_target_properties(${PROJECTNAME} PROPERTIES PUBLIC_HEADER "${${PROJECTNAME}_HEADERS}")
+--				set_target_properties(${PROJECTNAME} PROPERTIES OUTPUT_NAME ${PROJECTNAME})
+--				set_target_properties(${PROJECTNAME} PROPERTIES BUILD_WITH_INSTALL_RPATH TRUE)
+--				set_target_properties(${PROJECTNAME} PROPERTIES BUILD_WITH_INSTALL_NAME_DIR TRUE)
+--				set_target_properties(${PROJECTNAME} PROPERTIES INSTALL_NAME_DIR "@executable_path/../lib")
+--			endif (APPLE)
+- 		endif ()
+- 	endif (MYGUI_STATIC)
+- 	mygui_install_target(${PROJECTNAME} "")
+diff --git a/pkgs/by-name/my/mygui/package.nix b/pkgs/by-name/my/mygui/package.nix
+index ff1f30b0d085..90b53cb5ef6e 100644
+--- a/pkgs/by-name/my/mygui/package.nix
++++ b/pkgs/by-name/my/mygui/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   pkg-config,
+   boost,
+@@ -20,17 +21,21 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mygui";
+-  version = "3.4.2";
++  version = "3.4.3";
  
-     src = fetchurl {
-       url = "https://swupdate.openvpn.net/community/releases/openvpn-${version}.tar.gz";
--      sha256 = "sha256-6+yTMmPJhQ72984SXi8iIUvmCxy7jM/xiJJkP+CDro8=";
-+      sha256 = "sha256-Xt4VZcim2IAQD38jUxen7p7qg9UFLbVUfxOp52r3gF0=";
-     };
+   src = fetchFromGitHub {
+     owner = "MyGUI";
+     repo = "mygui";
+     rev = "MyGUI${version}";
+-    hash = "sha256-yBV0ImOFJlqBPqqOjXYe4SFO2liSGZCEwvehED5Ubj4=";
++    hash = "sha256-qif9trHgtWpYiDVXY3cjRsXypjjjgStX8tSWCnXhXlk=";
+   };
  
-     nativeBuildInputs = oldAttrs.nativeBuildInputs or [ ] ++ [
-@@ -69,38 +69,38 @@ openvpn.overrideAttrs (
-       # https://github.com/mullvad/openvpn/tags
-       (fetchMullvadPatch {
-         # "Reduce PUSH_REQUEST_INTERVAL to one second"
--        commit = "4084b49de84e64c56584a378e85faf37973b6d6d";
-+        commit = "6fb5e33345831e2bb1df884343893b67ecb83be3";
-         sha256 = "sha256-MmYeFSw6c/QJh0LqLgkx+UxrbtTVv6zEFcnYEqznR1c=";
-       })
-       (fetchMullvadPatch {
-         # "Send an event to any plugins when authentication fails"
--        commit = "f24de7922d70c6e1ae06acf18bce1f62d9fa6b07";
--        sha256 = "sha256-RvlQbR6/s4NorYeA6FL7tE6geg6MIoZJtHeYxkVbdwA=";
-+        commit = "96d5bf40610927684ed5d13f8b512b63e8f764ef";
-+        sha256 = "sha256-HsVx0ZlK7VIFSFet4bG+UEG9W38tavNIP/udesH+Mmg=";
-       })
-       (fetchMullvadPatch {
-         # "Shutdown when STDIN is closed"
--        commit = "81ae84271c044359b67991b15ebfb0cf9a32b3ad";
--        sha256 = "sha256-ilKMyU97ha2m0p1FD64aNQncnKo4Tyi/nATuD5yPmVw=";
-+        commit = "30708cefbd067928c896e3ef2420b22b82167ab8";
-+        sha256 = "sha256-apL5CWc470DvleQ/pjracsTL+v0zT00apj5cTHWPQZs=";
-       })
-       (fetchMullvadPatch {
-         # "Undo dependency on Python docutils"
--        commit = "a5064b4b6c598b68d8cabc3f4006e5addef1ec1e";
--        sha256 = "sha256-+B6jxL0M+W5LzeukXkir26hn1OaYnycVNBwMYFq6gsE=";
-+        commit = "debde9db82d8c2bd4857482c5242722eb1c08e6a";
-+        sha256 = "sha256-UKbQa3MDTJLKg0kZ47N7Gier3a6HP2yB6A551yqhWZU=";
-       })
-       (fetchMullvadPatch {
-         # "Prevent signal when stdin is closed from being cleared (#10)"
--        commit = "abe529e6d7f71228a036007c6c02624ec98ad6c1";
--        sha256 = "sha256-qJQeEtZO/+8kenXTKv4Bx6NltUYe8AwzXQtJcyhrjfc=";
-+        commit = "78812c51f3b2b6cb9efb73225e1002d055800889";
-+        sha256 = "sha256-XaAE90nMgS862NZ5PWcdWKa0YClxr4S24Nq1OVXezTc=";
-       })
-       (fetchMullvadPatch {
-         # "Disable libcap-ng"
--        commit = "598014de7c063fa4e8ba1fffa01434229faafd04";
--        sha256 = "sha256-+cFX5gmMuG6XFkTs6IV7utiKRF9E47F5Pgo93c+zBXo=";
-+        commit = "ca3d25f2eff82b5fbfe1012ce900a961d35b35de";
-+        sha256 = "sha256-6bEUJ1FHXi1mzxkAaNdrMIHVrhewWenhRnW53rr2o6E=";
-       })
-       (fetchMullvadPatch {
-         # "Remove libnsl dep"
--        commit = "845727e01ab3ec9bd58fcedb31b3cf2ebe2d5226";
--        sha256 = "sha256-Via62wKVfMWHTmO7xIXXO7b5k0KYHs1D0JVg3qnXkeM=";
-+        commit = "2d9821971fb29fff7243b49292a74eedb4036236";
-+        sha256 = "sha256-Eeci6U6go1ujmbVQvIVM/xa4GSambLPSaowVIvtYlzQ=";
-       })
-     ];
-     postPatch =
+   patches = [
+-    ./disable-framework.patch
++    (fetchpatch {
++      name = "darwin-mygui-framework-fix.patch";
++      url = "https://gitlab.com/OpenMW/openmw-dep/-/raw/ade30e6e98c051ac2a505f6984518f5f41fa87a5/macos/mygui.patch";
++      sha256 = "sha256-Tk+O4TFgPZOqWAY4c0Q69bZfvIB34wN9e7h0tXhLULU=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
+@@ -60,6 +65,7 @@ stdenv.mkDerivation rec {
+     "-DMYGUI_BUILD_TOOLS=OFF"
+     "-DMYGUI_BUILD_DEMOS=OFF"
+     "-DMYGUI_RENDERSYSTEM=${renderSystem}"
++    "-DMYGUI_DONT_USE_OBSOLETE=ON"
+   ];
+ 
+   meta = with lib; {

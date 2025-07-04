@@ -1,52 +1,75 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/bookstack: Updated to accommodate passwordless login for mysql & Module now creates themes directory; nixosTests.bookstack: Updated to also test passwordless login for mysql; bookstack: Changed to allow themes directory to be writable
-Date: Fri, 04 Jul 2025 06:27:53 +0000
-Message-ID: <422309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/bookstack: Updated to accommodate passwordless login for mysql
+Date: Fri, 04 Jul 2025 06:27:54 +0000
+Message-ID: <422309.patch.cab802547065@nixpkgs.nixlore.dev>
+In-Reply-To: <422309@nixpkgs.nixlore.dev>
+References: <422309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422309/commits/cab80254706561a96a9d4625c07a4cccc89c2fac
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the bookstack module so that one does not need to use a password file for db auth and changed the test to test for this use case working.
-
-In response to https://github.com/NixOS/nixpkgs/issues/422234
-
-@HritwikSinghal
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/services/web-apps/bookstack.nix | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422309
-base-commit: 558243f9250d98ab34959cff321fa3bfd58ca6dd
+diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
+index 499157b7d516..b97934a4b93d 100644
+--- a/nixos/modules/services/web-apps/bookstack.nix
++++ b/nixos/modules/services/web-apps/bookstack.nix
+@@ -16,9 +16,13 @@ let
+ 
+   artisan = "${cfg.package}/artisan";
+ 
+-  env-file-values = lib.attrsets.mapAttrs' (
+-    n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v
+-  ) (lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings);
++  env-file-values =
++    lib.attrsets.mapAttrs' (n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v)
++      (
++        lib.attrsets.filterAttrs (n: v: !builtins.isNull v) (
++          lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings
++        )
++      );
+   env-nonfile-values = lib.attrsets.filterAttrs (n: v: !lib.strings.hasSuffix "_FILE" n) cfg.settings;
+ 
+   bookstack-maintenance = pkgs.writeShellScript "bookstack-maintenance.sh" ''
+@@ -132,12 +136,15 @@ in
+       "database"
+       "user"
+     ] "Use services.bookstack.settings.DB_USERNAME instead.")
+-    (lib.mkRemovedOptionModule [
+-      "services"
+-      "bookstack"
+-      "database"
+-      "createLocally"
+-    ] "This option is deprecated. Please create your database manually.")
++    (lib.mkRemovedOptionModule
++      [
++        "services"
++        "bookstack"
++        "database"
++        "createLocally"
++      ]
++      "This option is deprecated. Please create your database manually or use services.mysql.ensureDatabases and services.mysql.ensureUsers."
++    )
+     (lib.mkRemovedOptionModule [
+       "services"
+       "bookstack"
+@@ -281,11 +288,12 @@ in
+             '';
+           };
+           DB_PASSWORD_FILE = lib.mkOption {
+-            type = lib.types.path;
++            type = lib.types.nullOr lib.types.path;
+             description = ''
+               The file containing your mysql/mariadb database password.
+             '';
+             example = "/var/secrets/bookstack-mysql-pass.txt";
++            default = null;
+           };
+           APP_KEY_FILE = lib.mkOption {
+             type = lib.types.path;

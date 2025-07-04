@@ -1,29 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] py-wacz: init at 0.5.0
-Date: Fri, 04 Jul 2025 07:01:20 +0000
-Message-ID: <420437.rc2184575298@nixpkgs.nixlore.dev>
-In-Reply-To: <420437.rc2177756071@nixpkgs.nixlore.dev>
-References: <420437@nixpkgs.nixlore.dev> <420437.rc2177756071@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 07:02:10 +0000
+Message-ID: <420437.rc2184576352@nixpkgs.nixlore.dev>
+In-Reply-To: <420437.rc2181129283@nixpkgs.nixlore.dev>
+References: <420437@nixpkgs.nixlore.dev> <420437.rc2181129283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#discussion_r2184575298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#discussion_r2184576352
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wacz/default.nix b/pkgs/development/python-modules/wacz/default.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/development/python-modules/ezodf/default.nix b/pkgs/development/python-modules/ezodf/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +    # signing = [
-> +    #   authsign # not packaged
-> +    # ];
-> +  };
+> +  lxml,
+> +  unittestCheckHook,
+> +}:
 > +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    jsonlines # Not even actually used...
+> +buildPythonPackage rec {
+> +  pname = "ezodf";
+> +  version = "0.3.2";
+> +  format = "setuptools";
 
-> Right, the `import jsonlines` is the only place where it's used, and from the git history it appears it's _never_ been actually used.
+> Should I change all of them back to `pyproject = true;`?
 
-Then we should report upstream it is not required - I'm sure they'll appreciate our feedback. In general we don't want to add dependency links between packages unless it is absolutely needed.
+If the project builds with `pyproject = true`, do use it please.

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renovate: 40.60.0 -> 41.16.0
-Date: Fri, 04 Jul 2025 12:44:38 +0000
-Message-ID: <420717.merged.1751633078@nixpkgs.nixlore.dev>
-In-Reply-To: <420717@nixpkgs.nixlore.dev>
-References: <420717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] networkmanager: drop hard dependency on openconnect and cleanup plugin handling
+Date: Fri, 04 Jul 2025 12:59:40 +0000
+Message-ID: <421042.c3036198132@nixpkgs.nixlore.dev>
+In-Reply-To: <421042@nixpkgs.nixlore.dev>
+References: <421042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042#issuecomment-3036198132
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f03e8984ecade43ac14e7af260fa7c986e3a87f.
+Just had experience with this, would be nice if the error message opened up when trying to connect through the applet settings menu, I only got the message about plugin support to open when I had the full connections editor open. This is just a minor thing, however

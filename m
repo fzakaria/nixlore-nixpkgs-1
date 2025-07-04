@@ -1,48 +1,119 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "David Morgan" <djm_uk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wcurl: remove
-Date: Fri, 04 Jul 2025 12:06:42 +0000
-Message-ID: <422398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wcurl: remove
+Date: Fri, 04 Jul 2025 12:06:43 +0000
+Message-ID: <422398.patch.8c5990e52474@nixpkgs.nixlore.dev>
+In-Reply-To: <422398@nixpkgs.nixlore.dev>
+References: <422398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422398/commits/8c5990e52474d00f30b2c98aaa6be534f9a97424
 X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`wcurl` is now bundled with `curl`, so trying to install both leads to a collision. There's no value in keeping this around anymore.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/wc/wcurl/package.nix | 81 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 81 deletions(-)
+ delete mode 100644 pkgs/by-name/wc/wcurl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422398
-base-commit: 3f03e8984ecade43ac14e7af260fa7c986e3a87f
+diff --git a/pkgs/by-name/wc/wcurl/package.nix b/pkgs/by-name/wc/wcurl/package.nix
+deleted file mode 100644
+index 630f2072f970..000000000000
+--- a/pkgs/by-name/wc/wcurl/package.nix
++++ /dev/null
+@@ -1,81 +0,0 @@
+-{
+-  stdenvNoCC,
+-  lib,
+-  coreutils,
+-  curl,
+-  fetchFromGitHub,
+-  gnused,
+-  installShellFiles,
+-  nix-update-script,
+-  makeBinaryWrapper,
+-  shunit2,
+-}:
+-
+-stdenvNoCC.mkDerivation (finalAttrs: {
+-  pname = "wcurl";
+-  version = "2025.05.26";
+-
+-  src = fetchFromGitHub {
+-    owner = "curl";
+-    repo = "wcurl";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-YeH+K+P+3iJ4v9et/B1PBi9nAr9L2xaYoMfSMP9ar9c=";
+-  };
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-    makeBinaryWrapper
+-  ];
+-
+-  nativeCheckInputs = [ shunit2 ];
+-
+-  doCheck = true;
+-
+-  dontBuild = true;
+-
+-  postPatch = ''
+-    substituteInPlace wcurl \
+-      --replace-fail '"curl "' '"${curl}/bin/curl "'
+-  '';
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    tests/tests.sh
+-
+-    runHook postCheck
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D wcurl -t $out/bin
+-    installManPage wcurl.1
+-
+-    runHook postInstall
+-  '';
+-
+-  postFixup = ''
+-    wrapProgram $out/bin/wcurl \
+-      --inherit-argv0 \
+-      --prefix PATH : ${
+-        lib.makeBinPath [
+-          coreutils
+-          gnused
+-        ]
+-      }
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    homepage = "https://curl.se/wcurl";
+-    description = "Simple wrapper around curl to easily download files";
+-    mainProgram = "wcurl";
+-    license = lib.licenses.curl;
+-    maintainers = with lib.maintainers; [ deejayem ];
+-    platforms = lib.platforms.all;
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 0a6acc725d97..a5effe8e3284 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2100,6 +2100,7 @@ mapAliases {
+     'wayfireApplications-unwrapped.wlroots' has been removed
+   ''; # Add 2023-07-29
+   waypoint = throw "waypoint has been removed from nixpkgs as the upstream project was archived"; # Added 2024-04-24
++  wcurl = throw "'wcurl' has been removed due to being bundled with 'curl'"; # Added 2025-07-04
+   webkitgtk = throw "'webkitgtk' attribute has been removed from nixpkgs, use attribute with ABI version set explicitly"; # Added 2025-06-11
+   webmetro = throw "'webmetro' has been removed due to lack of upstream maintenance"; # Added 2025-01-25
+   wg-bond = throw "'wg-bond' has been removed due to lack of upstream maintenance"; # Added 2025-01-25

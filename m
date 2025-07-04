@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Julien-cpsn" <Julien-cpsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.schedula: init at 1.5.62
-Date: Fri, 04 Jul 2025 09:48:02 +0000
-Message-ID: <421536.merged.1751622482@nixpkgs.nixlore.dev>
-In-Reply-To: <421536@nixpkgs.nixlore.dev>
-References: <421536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atac: 0.20.1 -> 0.20.2
+Date: Fri, 04 Jul 2025 10:03:41 +0000
+Message-ID: <421112.c3035320438@nixpkgs.nixlore.dev>
+In-Reply-To: <421112@nixpkgs.nixlore.dev>
+References: <421112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421536
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421112#issuecomment-3035320438
+X-GitHub-Login: Julien-cpsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0283034067330f6763c57c9601a635e5726014a9.
+Hi @vinnymeller, do you know why is it stuck?
+
+Have a great day

@@ -1,29 +1,15 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arftracksat: init at 1.0
-Date: Fri, 04 Jul 2025 01:18:45 +0000
-Message-ID: <288171.rc2184074633@nixpkgs.nixlore.dev>
-In-Reply-To: <288171.patch.15a3516073a9@nixpkgs.nixlore.dev>
-References: <288171@nixpkgs.nixlore.dev> <288171.patch.15a3516073a9@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 01:19:15 +0000
+Message-ID: <288171.r2985125669@nixpkgs.nixlore.dev>
+In-Reply-To: <288171@nixpkgs.nixlore.dev>
+References: <288171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288171#discussion_r2184074633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288171#pullrequestreview-2985125669
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arftracksat/package.nix b/pkgs/by-name/ar/arftracksat/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +  nativeBuildInputs = with pkgs; [
-> +    cmake
-> +    mesa
-> +    tree
-> +  ];
-> +
-> +  buildInputs = with pkgs; [
-
-```suggestion
-  buildInputs = [
-```
+Changes requested.

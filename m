@@ -1,28 +1,17 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightning-terminal: fixed building frontend and embedding it into backend
-Date: Fri, 04 Jul 2025 14:20:07 +0000
-Message-ID: <418337.rc2185489267@nixpkgs.nixlore.dev>
-In-Reply-To: <418337.rc2183984738@nixpkgs.nixlore.dev>
-References: <418337@nixpkgs.nixlore.dev> <418337.rc2183984738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: passthru outputBin as `bin`
+Date: Fri, 04 Jul 2025 19:09:18 +0000
+Message-ID: <418439.c3037084562@nixpkgs.nixlore.dev>
+In-Reply-To: <418439@nixpkgs.nixlore.dev>
+References: <418439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418337#discussion_r2185489267
-X-GitHub-Login: starius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418439#issuecomment-3037084562
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
-> @@ -30,6 +35,18 @@ buildGoModule rec {
-> [...]
-> +    echo "Copying app build output into app/build dir to embed into litd."
-> +    cp -r ${lightning-app}/* source/app/build/
-> +
-> +    echo "Asserting that app/build/index.html exists."
-> +    if [ ! -f source/app/build/index.html ]; then
-> +      echo "ERROR: app/build/index.html not found!"
-> +      exit 1
-> +    fi
+> How about denying setting `meta.mainProgram` when `config.checkMeta=true` if `outputBin == "dev"`?
 
-Thank you! Now I know about it :)
-I'll keep a note for myself in case `services.ligthning-terminal` is written.
+I think that's reasonable. Something in `dev` can't be the "main" thing of a package, according to all the previous discussion. It's only some "supporting" thing.

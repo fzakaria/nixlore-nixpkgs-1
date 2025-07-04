@@ -1,31 +1,31 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: increase limit of PR reviewers and assign first few if too many
-Date: Fri, 04 Jul 2025 12:25:44 +0000
-Message-ID: <422380.r2987004581@nixpkgs.nixlore.dev>
-In-Reply-To: <422380@nixpkgs.nixlore.dev>
-References: <422380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] assimp: 5.4.3 -> 6.0.2, modernize
+Date: Fri, 04 Jul 2025 12:29:46 +0000
+Message-ID: <422357.c3036046221@nixpkgs.nixlore.dev>
+In-Reply-To: <422357@nixpkgs.nixlore.dev>
+References: <422357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422380#pullrequestreview-2987004581
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422357#issuecomment-3036046221
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-While I agree with the motivation behind this PR, I share @wolfgangwalther's concerns with the implementation.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-In particular:[^1]
+Command: `nixpkgs-review pr 422357 --package assimp --package kdePackages.qt3d`
+Commit: `521e3e5eca0d2f076fb4472ef5a36011b1a15559`
 
-> One problem: To make this work reliably, the reviewers _need_ to be sorted before taking the first X reviewers. Otherwise you might get a _different_ 10 reviewers each time the PR is pushed to - effectively leading to many more reviewers requested again.
-> 
-> Once we need to think about order... we need to be smarter than just saying "let's sort alphabetically". Because that would mean that some people are always requested and others are never.
+---
+### `aarch64-darwin`
 
-This means the current impl could potentially request different people each time it runs, or if there was some intrinsic order it'd be biased towards reviewers based on that order, meaning some users will arbitrarily get more review requests than others.
+  :white_check_mark: 5 packages built:
 
-My instinct is that we could come up with a deterministically random order, perhaps by hashing the PR number combined with the user?[^2] That way each PR essentially gets its own sorting algorithm.
-
-
-[^1]: While I've focused on this specific concern, we'd also need to think about the other concerns and context raised when coming up with a solution.
-[^2]: E.g. `user.sort_key = hash(pr_number + user.id)`; this feels like it'd shuffle fairly well
+- assimp
+- assimp.dev (assimp.dev.dev, assimp.dev.lib)
+- assimp.lib (assimp.lib.dev, assimp.lib.lib)
+- kdePackages.qt3d
+- kdePackages.qt3d.dev (kdePackages.qt3d.dev.dev)

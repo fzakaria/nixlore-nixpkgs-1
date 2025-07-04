@@ -1,95 +1,62 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] mygui: 3.4.2 -> 3.4.3
-Date: Fri, 04 Jul 2025 23:58:38 +0000
-Message-ID: <422562.patch.9a7dd538d01b@nixpkgs.nixlore.dev>
-In-Reply-To: <422562@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mullvad: 2025.6 -> 2025.7
+Date: Fri, 04 Jul 2025 23:58:39 +0000
+Message-ID: <422561.patch.58577ebc0225@nixpkgs.nixlore.dev>
+In-Reply-To: <422561@nixpkgs.nixlore.dev>
+References: <422561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562/commits/9a7dd538d01b530d00738101ae409246ef1da3e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422561/commits/58577ebc02252b65beeae55c8b2994c4b8354810
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're now using the Darwin framework patch from OpenMW instead of vendoring it here.
-It's the same patch, but fetchpatch saves us a few bytes.
-
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/my/mygui/disable-framework.patch | 20 -------------------
- pkgs/by-name/my/mygui/package.nix             | 12 ++++++++---
- 2 files changed, 9 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/by-name/my/mygui/disable-framework.patch
+ pkgs/applications/networking/mullvad/mullvad.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/my/mygui/disable-framework.patch b/pkgs/by-name/my/mygui/disable-framework.patch
-deleted file mode 100644
-index d497c862ac8a..000000000000
---- a/pkgs/by-name/my/mygui/disable-framework.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/CMake/Utils/MyGUIConfigTargets.cmake b/CMake/Utils/MyGUIConfigTargets.cmake
--index 7e279c986..b33f097c0 100644
----- a/CMake/Utils/MyGUIConfigTargets.cmake
--+++ b/CMake/Utils/MyGUIConfigTargets.cmake
--@@ -418,15 +418,6 @@ function(mygui_config_lib PROJECTNAME)
-- 		if (CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "Intel")
-- 			# add GCC visibility flags to shared library build
-- 			set_target_properties(${PROJECTNAME} PROPERTIES COMPILE_FLAGS "${MYGUI_GCC_VISIBILITY_FLAGS}")
---			if (APPLE)
---				# deal with Mac OS X's framework system
---				set_target_properties(${PROJECTNAME} PROPERTIES FRAMEWORK TRUE)
---				set_target_properties(${PROJECTNAME} PROPERTIES PUBLIC_HEADER "${${PROJECTNAME}_HEADERS}")
---				set_target_properties(${PROJECTNAME} PROPERTIES OUTPUT_NAME ${PROJECTNAME})
---				set_target_properties(${PROJECTNAME} PROPERTIES BUILD_WITH_INSTALL_RPATH TRUE)
---				set_target_properties(${PROJECTNAME} PROPERTIES BUILD_WITH_INSTALL_NAME_DIR TRUE)
---				set_target_properties(${PROJECTNAME} PROPERTIES INSTALL_NAME_DIR "@executable_path/../lib")
---			endif (APPLE)
-- 		endif ()
-- 	endif (MYGUI_STATIC)
-- 	mygui_install_target(${PROJECTNAME} "")
-diff --git a/pkgs/by-name/my/mygui/package.nix b/pkgs/by-name/my/mygui/package.nix
-index ff1f30b0d085..90b53cb5ef6e 100644
---- a/pkgs/by-name/my/mygui/package.nix
-+++ b/pkgs/by-name/my/mygui/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   pkg-config,
-   boost,
-@@ -20,17 +21,21 @@ let
+diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
+index a5b3be131c47..c193e5e0a48e 100644
+--- a/pkgs/applications/networking/mullvad/mullvad.nix
++++ b/pkgs/applications/networking/mullvad/mullvad.nix
+@@ -30,18 +30,18 @@ let
  in
- stdenv.mkDerivation rec {
-   pname = "mygui";
--  version = "3.4.2";
-+  version = "3.4.3";
+ rustPlatform.buildRustPackage rec {
+   pname = "mullvad";
+-  version = "2025.6";
++  version = "2025.7";
  
    src = fetchFromGitHub {
-     owner = "MyGUI";
-     repo = "mygui";
-     rev = "MyGUI${version}";
--    hash = "sha256-yBV0ImOFJlqBPqqOjXYe4SFO2liSGZCEwvehED5Ubj4=";
-+    hash = "sha256-qif9trHgtWpYiDVXY3cjRsXypjjjgStX8tSWCnXhXlk=";
+     owner = "mullvad";
+     repo = "mullvadvpn-app";
+     tag = version;
+     fetchSubmodules = true;
+-    hash = "sha256-WWJcfnp1v1LhEElJQdLx6Gz+bj7MdgbefD6BQ4nihMs=";
++    hash = "sha256-q5RYgU7VlhTXAN0uQeHNTJ1eFCQZzymLo/eiKr805O8=";
    };
  
-   patches = [
--    ./disable-framework.patch
-+    (fetchpatch {
-+      name = "darwin-mygui-framework-fix.patch";
-+      url = "https://gitlab.com/OpenMW/openmw-dep/-/raw/ade30e6e98c051ac2a505f6984518f5f41fa87a5/macos/mygui.patch";
-+      sha256 = "sha256-Tk+O4TFgPZOqWAY4c0Q69bZfvIB34wN9e7h0tXhLULU=";
-+    })
-   ];
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-r6WogC25hpzw2pHa8RQOhr9SWks9RKKatpVHblfs+Nc=";
++  cargoHash = "sha256-UUYAmNdzTthoWOIU5wr7Q059MAezpuRvCadGTjwoKGM=";
  
-   nativeBuildInputs = [
-@@ -60,6 +65,7 @@ stdenv.mkDerivation rec {
-     "-DMYGUI_BUILD_TOOLS=OFF"
-     "-DMYGUI_BUILD_DEMOS=OFF"
-     "-DMYGUI_RENDERSYSTEM=${renderSystem}"
-+    "-DMYGUI_DONT_USE_OBSOLETE=ON"
-   ];
- 
-   meta = with lib; {
+   cargoBuildFlags = [
+     "-p mullvad-daemon --bin mullvad-daemon"
+@@ -95,7 +95,6 @@ rustPlatform.buildRustPackage rec {
+       cp dist-assets/ca.crt $out/share/mullvad
+       ln -s ${openvpn-mullvad}/bin/openvpn $out/share/mullvad
+       ln -s ${shadowsocks-rust}/bin/sslocal $out/share/mullvad
+-      ln -s $out/lib/libtalpid_openvpn_plugin.so $out/share/mullvad
+     ''
+     +
+       # Set the directory where Mullvad will look for its resources by default to
+@@ -123,7 +122,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Mullvad VPN command-line client tools";
+     homepage = "https://github.com/mullvad/mullvadvpn-app";
+-    changelog = "https://github.com/mullvad/mullvadvpn-app/blob/2025.6/CHANGELOG.md";
++    changelog = "https://github.com/mullvad/mullvadvpn-app/blob/${version}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ cole-h ];
+     mainProgram = "mullvad";

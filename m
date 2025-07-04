@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hekazu" <hekazu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyopencl: 2025.2.4 -> 2025.2.5
-Date: Fri, 04 Jul 2025 09:53:50 +0000
-Message-ID: <422354.merged.1751622830@nixpkgs.nixlore.dev>
-In-Reply-To: <422354@nixpkgs.nixlore.dev>
-References: <422354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmc-cli: init at 1.1.2
+Date: Fri, 04 Jul 2025 09:56:19 +0000
+Message-ID: <422351.c3035290609@nixpkgs.nixlore.dev>
+In-Reply-To: <422351@nixpkgs.nixlore.dev>
+References: <422351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422354
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422351#issuecomment-3035290609
+X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31e8235d76b6723c1d67c14b3a1c6153e87e66a4.
+Thank you for the feedback, I've implemented most of the suggestions! Left a comment on one that I ran into an issue with, not sure why it raises that kind of an error.

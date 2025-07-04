@@ -1,27 +1,29 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnirsi: init at unstable-2025-07-01
-Date: Fri, 04 Jul 2025 02:53:58 +0000
-Message-ID: <398068.rc2184187712@nixpkgs.nixlore.dev>
-In-Reply-To: <398068.patch.cb7c35283c5a@nixpkgs.nixlore.dev>
-References: <398068@nixpkgs.nixlore.dev> <398068.patch.cb7c35283c5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sledtool: init at 0.1.3
+Date: Fri, 04 Jul 2025 02:56:02 +0000
+Message-ID: <398402.rc2184190569@nixpkgs.nixlore.dev>
+In-Reply-To: <398402.patch.902a72c6b398@nixpkgs.nixlore.dev>
+References: <398402@nixpkgs.nixlore.dev> <398402.patch.902a72c6b398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398068#discussion_r2184187712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398402#discussion_r2184190569
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fnirsi/default.nix b/pkgs/development/python-modules/fnirsi/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/by-name/sl/sledtool/package.nix b/pkgs/by-name/sl/sledtool/package.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +  pname = "fnirsi-usb-power-data-logger";
-> +  # https://github.com/baryluk/fnirsi-usb-power-data-logger/pull/26
-> +  version = "unstable-2025-07-01";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "baryluk";
-> +    repo = "fnirsi-usb-power-data-logger";
-> +    rev = "5aaecf514d92fe1ce1bfcc4051ab37c38798d264";
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    mainProgram = "sledtool";
+> +    description = "CLI tool to work with Sled key-value databases";
+> +    homepage = "https://github.com/vi/sledtool";
+> +    changelog = "https://github.com/vi/sledtool/releases/tag/v${finalAttrs.version}";
 
-I'm not sure how okay it is to pull from a PR directly as a package, seems odd
+```suggestion
+    changelog = "https://github.com/vi/sledtool/releases/tag/${finalAttrs.src.tag}";
+```

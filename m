@@ -1,48 +1,15 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] haskell.compiler.ghc902Binary: add missing isHadrian annotations
-Date: Fri, 04 Jul 2025 14:09:28 +0000
-Message-ID: <422427.patch.190346e1cf53@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] Merge master into staging-next
+Date: Fri, 04 Jul 2025 14:09:29 +0000
+Message-ID: <422427.patch.0f03bbcf8942@nixpkgs.nixlore.dev>
 In-Reply-To: <422427@nixpkgs.nixlore.dev>
 References: <422427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422427/commits/190346e1cf5305b1fcf548291542046da9e1c31f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422427/commits/0f03bbcf8942b92738320ecb3db6c2f08eb025c4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly, this did not break anything super obvious before, but now
-paths between GHC and separate libraries match.
----
- pkgs/development/compilers/ghc/9.0.2-binary.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/compilers/ghc/9.0.2-binary.nix b/pkgs/development/compilers/ghc/9.0.2-binary.nix
-index 65f6d133287a..77e78ecb6d17 100644
---- a/pkgs/development/compilers/ghc/9.0.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/9.0.2-binary.nix
-@@ -136,6 +136,7 @@ let
-             fileToCheckFor = null;
-           }
-         ];
-+        isHadrian = true;
-       };
-       aarch64-darwin = {
-         variantSuffix = "";
-@@ -158,6 +159,7 @@ let
-             fileToCheckFor = null;
-           }
-         ];
-+        isHadrian = true;
-       };
-     };
-     # Binary distributions for the musl libc for the respective system.
-@@ -179,6 +181,7 @@ let
-             fileToCheckFor = "libncursesw.so.6";
-           }
-         ];
-+        isHadrian = true;
-       };
-     };
-   };
+[nixlore: commit 0f03bbcf8942b92738320ecb3db6c2f08eb025c4 is a merge and has no patch of its own.]

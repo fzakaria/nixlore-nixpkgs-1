@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sish: 2.19.0 -> 2.20.0
-Date: Fri, 04 Jul 2025 20:08:51 +0000
-Message-ID: <421717.merged.1751659731@nixpkgs.nixlore.dev>
-In-Reply-To: <421717@nixpkgs.nixlore.dev>
-References: <421717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.14.1 -> 0.15.1
+Date: Fri, 04 Jul 2025 20:09:56 +0000
+Message-ID: <421866.r2988271571@nixpkgs.nixlore.dev>
+In-Reply-To: <421866@nixpkgs.nixlore.dev>
+References: <421866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421717
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421866#pullrequestreview-2988271571
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea0f4c36d7b0d3f63929fd03371037799070a335.
+Approved.
+
+Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>

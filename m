@@ -1,31 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add drivers/brother/dcpt500w printer driver
-Date: Fri, 04 Jul 2025 17:12:43 +0000
-Message-ID: <393446.rc2185804022@nixpkgs.nixlore.dev>
-In-Reply-To: <393446.patch.33277116a1be@nixpkgs.nixlore.dev>
-References: <393446@nixpkgs.nixlore.dev> <393446.patch.33277116a1be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/headscale: Add extraSettings option
+Date: Fri, 04 Jul 2025 19:44:48 +0000
+Message-ID: <393096.c3037142589@nixpkgs.nixlore.dev>
+In-Reply-To: <393096@nixpkgs.nixlore.dev>
+References: <393096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393446#discussion_r2185804022
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393096#issuecomment-3037142589
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/brother/dcpt500w/default.nix b/pkgs/misc/cups/drivers/brother/dcpt500w/default.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +    meta = with lib; {
-> +      homepage = "http://www.brother.com/";
-> +      description = "Brother ${model} printer CUPS wrapper driver";
-> +      sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +      license = licenses.unfree;
-> +      platforms = platforms.linux;
-> +      downloadPage = "https://support.brother.com/g/b/downloadhowto.aspx?c=br&lang=pt&prod=dcpt500w_all&os=128&dlid=dlf101957_000&flang=4&type3=561";
-> +      maintainers = with maintainers; [ pshirshov ];
-
-You literally copied another derivation *including its maintainer*.
-
-That won't fly.
-
-If you add a new package, you'll need to maintain it yourself.
+Yep, setting is a freeform option. You can just add anything you like to it.

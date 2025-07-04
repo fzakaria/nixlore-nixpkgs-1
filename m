@@ -1,46 +1,77 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] honk: 1.5.1 -> 1.5.2
-Date: Fri, 04 Jul 2025 13:39:23 +0000
-Message-ID: <422421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] honk: 1.5.1 -> 1.5.2
+Date: Fri, 04 Jul 2025 13:39:24 +0000
+Message-ID: <422421.patch.77cfb5b4bcf7@nixpkgs.nixlore.dev>
+In-Reply-To: <422421@nixpkgs.nixlore.dev>
+References: <422421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422421/commits/77cfb5b4bcf7385344ca6cc2cddca30147acc0ba
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ho/honk/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422421
-base-commit: 98453117858bb75819b800f3f52e23b1659e9bdf
+diff --git a/pkgs/by-name/ho/honk/package.nix b/pkgs/by-name/ho/honk/package.nix
+index 2d8ddf007e89..48afc4e2c7c4 100644
+--- a/pkgs/by-name/ho/honk/package.nix
++++ b/pkgs/by-name/ho/honk/package.nix
+@@ -6,14 +6,13 @@
+   installShellFiles,
+   nixosTests,
+ }:
+-
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "honk";
+-  version = "1.5.1";
++  version = "1.5.2";
+ 
+   src = fetchurl {
+-    url = "https://humungus.tedunangst.com/r/honk/d/honk-${version}.tgz";
+-    hash = "sha256-VOeA2oQNmcEVfvWrKnWWUz6n+WjMuxYQnbqPfWaHGLM=";
++    url = "https://humungus.tedunangst.com/r/honk/d/honk-${finalAttrs.version}.tgz";
++    hash = "sha256-7dIui+VMHn916yMdhqN6Pk2P/s0vvXzVKFsTZ5wp12A=";
+   };
+   vendorHash = null;
+ 
+@@ -37,8 +36,8 @@ buildGoModule rec {
+   '';
+ 
+   postInstall = ''
+-    mkdir -p $out/share/${pname}
+-    mkdir -p $out/share/doc/${pname}
++    mkdir -p $out/share/honk
++    mkdir -p $out/share/doc/honk
+ 
+     mv docs/{,honk-}intro.1
+     mv docs/{,honk-}hfcs.1
+@@ -47,8 +46,8 @@ buildGoModule rec {
+ 
+     installManPage docs/honk.1 docs/honk.3 docs/honk.5 docs/honk.8 \
+       docs/honk-intro.1 docs/honk-hfcs.1 docs/honk-vim.3 docs/honk-activitypub.7
+-    mv docs/{*.html,*.txt,*.jpg,*.png} $out/share/doc/${pname}
+-    mv views $out/share/${pname}
++    mv docs/{*.html,*.txt,*.jpg,*.png} $out/share/doc/honk
++    mv views $out/share/honk
+   '';
+ 
+   passthru.tests = {
+@@ -56,11 +55,11 @@ buildGoModule rec {
+   };
+ 
+   meta = {
+-    changelog = "https://humungus.tedunangst.com/r/honk/v/v${version}/f/docs/changelog.txt";
++    changelog = "https://humungus.tedunangst.com/r/honk/v/v${finalAttrs.version}/f/docs/changelog.txt";
+     description = "ActivityPub server with minimal setup and support costs";
+     homepage = "https://humungus.tedunangst.com/r/honk";
+     license = lib.licenses.isc;
+     mainProgram = "honk";
+     maintainers = with lib.maintainers; [ huyngo ];
+   };
+-}
++})

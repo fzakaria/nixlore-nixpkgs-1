@@ -1,60 +1,17 @@
-From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_anki_25.02.5_=E2=86=92_25.07?=
-Date: Fri, 04 Jul 2025 17:33:18 +0000
-Message-ID: <422471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.680 -> 0.681
+Date: Fri, 04 Jul 2025 17:33:29 +0000
+Message-ID: <422464.r2987964331@nixpkgs.nixlore.dev>
+In-Reply-To: <422464@nixpkgs.nixlore.dev>
+References: <422464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422471
-X-GitHub-Login: s9gf4ult
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422464#pullrequestreview-2987964331
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (25.11)
-
-### Package name
-
-anki
-
-### Upstream version
-
-25.07
-
-### Nixpkgs version
-
-25.02.5
-
-### Changelog
-
-https://github.com/ankitects/anki/releases/tag/25.07
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/422471
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>

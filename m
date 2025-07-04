@@ -1,46 +1,78 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: =?utf-8?q?Arcadio_Rubio_Garc=C3=ADa?= <arcadio@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] minimap2: cleanup and add correct 32-bit ARM flag
-Date: Fri, 04 Jul 2025 17:57:52 +0000
-Message-ID: <422475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] minimap2: cleanup and add correct 32-bit ARM flag
+Date: Fri, 04 Jul 2025 17:57:53 +0000
+Message-ID: <422475.patch.9958fc16cb16@nixpkgs.nixlore.dev>
+In-Reply-To: <422475@nixpkgs.nixlore.dev>
+References: <422475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422475/commits/9958fc16cb16acb255ad203cca2376ec180d3eec
 X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/mi/minimap2/package.nix | 33 ++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422475
-base-commit: aa0388067deaaeed08469827150078b18fbcceb6
+diff --git a/pkgs/by-name/mi/minimap2/package.nix b/pkgs/by-name/mi/minimap2/package.nix
+index 247f5b19be1a..ece612e9b74e 100644
+--- a/pkgs/by-name/mi/minimap2/package.nix
++++ b/pkgs/by-name/mi/minimap2/package.nix
+@@ -3,6 +3,9 @@
+   stdenv,
+   fetchFromGitHub,
+   zlib,
++  minimap2,
++  testers,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,24 +21,36 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ zlib ];
+ 
+-  makeFlags = lib.optionals stdenv.hostPlatform.isAarch64 [
+-    "arm_neon=1"
+-    "aarch64=1"
+-  ];
++  makeFlags =
++    lib.optionals stdenv.hostPlatform.isAarch [ "arm_neon=1" ]
++    ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "aarch64=1" ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp minimap2 $out/bin
+-    mkdir -p $out/share/man/man1
+-    cp minimap2.1 $out/share/man/man1
++    runHook preInstall
++    install -m755 -Dt $out/bin minimap2
++    install -m644 -Dt $out/share/man/man1 minimap2.1
++    runHook postInstall
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = minimap2;
++    command = "minimap2 --version";
++  };
++
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Versatile pairwise aligner for genomic and spliced nucleotide sequences";
++    longDescription = ''
++      Minimap2 is a versatile sequence alignment program that aligns
++      DNA or mRNA sequences against a large reference database. It is
++      particularly efficient for long reads and can handle various
++      sequencing technologies including PacBio and Oxford Nanopore.
++    '';
+     mainProgram = "minimap2";
+     homepage = "https://lh3.github.io/minimap2";
+     license = licenses.mit;
+-    platforms = platforms.all;
++    platforms = platforms.unix;
+     maintainers = [ maintainers.arcadio ];
+   };
+ }

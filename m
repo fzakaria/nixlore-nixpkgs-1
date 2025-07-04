@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: disable aarch64-linux failing test
-Date: Fri, 04 Jul 2025 17:17:14 +0000
-Message-ID: <422352.c3036913787@nixpkgs.nixlore.dev>
-In-Reply-To: <422352@nixpkgs.nixlore.dev>
-References: <422352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle_8: 8.14.2 -> 8.14.3
+Date: Fri, 04 Jul 2025 17:18:22 +0000
+Message-ID: <422444.r2987923352@nixpkgs.nixlore.dev>
+In-Reply-To: <422444@nixpkgs.nixlore.dev>
+References: <422444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422352#issuecomment-3036913787
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422444#pullrequestreview-2987923352
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Often the difference is that locally you don't have too much other stuff building at the same time.
+Approved.
+
+Reviewed-by: britter <britter@users.noreply.github.com>

@@ -1,58 +1,170 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "Jon Hermansen" <jon@jh86.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eiffelstudio: init at 25.02.98732
-Date: Fri, 04 Jul 2025 23:35:26 +0000
-Message-ID: <422556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eiffelstudio: init at 25.02.98732
+Date: Fri, 04 Jul 2025 23:35:27 +0000
+Message-ID: <422556.patch.217afaf1fee1@nixpkgs.nixlore.dev>
+In-Reply-To: <422556@nixpkgs.nixlore.dev>
+References: <422556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422556/commits/217afaf1fee1ef95060918ea41b2d3f8b1f50674
 X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-General overview: https://en.wikipedia.org/wiki/Eiffel_(programming_language)
-
-Project page: https://dev.eiffel.com/Main_Page
-
-First time adding a new derivation. This IDE and compiler were kind of a pain to get working on NixOS.
-
-Tested with gcc (default stdenv) on Linux, clang also builds, but I haven't added a switch for it. It doesn't build correctly on macOS, and I'm still not sure why, so it's marked as broken. I've tested the IDE and compiler executables on both x86_64-linux and aarch64-linux
-
-ISE Eiffel (the company who makes this software) provides a commercial trial build, but it is pre-compiled. This package is built from their GPLed sources, which are released around twice a year.
-
-If I did anything stupid, used anti-patterns, missed something obvious, please point it out!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../ei/eiffelstudio/build-debugging.patch     |  12 ++
+ pkgs/by-name/ei/eiffelstudio/package.nix      | 125 ++++++++++++++++++
+ 2 files changed, 137 insertions(+)
+ create mode 100644 pkgs/by-name/ei/eiffelstudio/build-debugging.patch
+ create mode 100644 pkgs/by-name/ei/eiffelstudio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422556
-base-commit: 75d495858ff898e8a1c94861bb2f8b491888e520
+diff --git a/pkgs/by-name/ei/eiffelstudio/build-debugging.patch b/pkgs/by-name/ei/eiffelstudio/build-debugging.patch
+new file mode 100644
+index 000000000000..b408fc3a72b3
+--- /dev/null
++++ b/pkgs/by-name/ei/eiffelstudio/build-debugging.patch
+@@ -0,0 +1,12 @@
++diff -urpN PorterPackage.orig/compile_exes PorterPackage/compile_exes
++--- PorterPackage.orig/compile_exes	2025-07-03 16:27:20.606469591 -0400
+++++ PorterPackage/compile_exes	2025-07-03 16:31:03.073989627 -0400
++@@ -72,7 +72,7 @@ cd $EXPORT_DIR
++ fullrd C
++ bunzip2 -c c.tar.bz2 | tar -xf -
++ cd C
++-. ./quick_configure >> $COMPILE_LOG 2>&1
+++. ./quick_configure 2>&1 | tee -a $COMPILE_LOG
++ safe_md $EXPORT_DIR/runtimes
++ cp run-time/*.so $EXPORT_DIR/runtimes
++ cp run-time/*.a $EXPORT_DIR/runtimes
+diff --git a/pkgs/by-name/ei/eiffelstudio/package.nix b/pkgs/by-name/ei/eiffelstudio/package.nix
+new file mode 100644
+index 000000000000..b8b94052a3f2
+--- /dev/null
++++ b/pkgs/by-name/ei/eiffelstudio/package.nix
+@@ -0,0 +1,125 @@
++{
++  copyDesktopItems,
++  fetchurl,
++  lib,
++  makeDesktopItem,
++  makeWrapper,
++  pkgs,
++  stdenv,
++
++  dotnetSupport ? false, # Untested integration with .NET, disabled for now
++}:
++
++let
++  platformName =
++    {
++      "x86_64-linux" = "linux-x86-64";
++      "aarch64-linux" = "linux-arm64";
++      "x86_64-darwin" = "macosx-x86-64"; # Doesn't compile with clang yet
++      "aarch64-darwin" = "macosx-armv6"; # Need to do more testing on macOS
++    }
++    .${stdenv.system} or null;
++in
++stdenv.mkDerivation rec {
++  pname = "eiffelstudio";
++  version = "25.02.98732";
++
++  src = fetchurl {
++    url = "https://ftp.eiffel.com/pub/download/latest/pp/PorterPackage_${lib.versions.majorMinor version}_rev_${lib.versions.patch version}.tar";
++    sha256 = "sha256-/XoewqCeh1NfB3ve9UL+0WZfZ5DEa4N7REl67Ftlxt0=";
++  };
++
++  nativeBuildInputs =
++    with pkgs;
++    [
++      coreutils
++      copyDesktopItems
++      gnused
++      makeWrapper
++      pax
++      pkg-config
++    ]
++    ++ lib.optional dotnetSupport dotnet-sdk;
++
++  buildInputs =
++    with pkgs;
++    [
++      adwaita-icon-theme
++      cairo
++      gdk-pixbuf
++      glib
++      gtk3
++      pango
++      pkg-config
++      xorg.libX11
++      xorg.libXtst
++    ]
++    ++ lib.optional dotnetSupport dotnet-runtime;
++
++  sourceRoot = "PorterPackage";
++  #patches = [ ./build-debugging.patch ]; # Leaving this here in case I need it later
++  postPatch = ''
++    # A script inside this tarball depends on hardcoded coreutils + gnused paths
++    tar -xf c.tar.bz2
++
++    # All of these (not shebang) references to /bin must be replaced
++    for i in cp ln mv rm; do
++      substituteInPlace C/CONFIGS/${platformName} --replace-fail "/bin/$i" "${pkgs.coreutils}/bin/$i"
++    done
++    substituteInPlace C/CONFIGS/${platformName} --replace-fail "/bin/sed" "${pkgs.gnused}/bin/sed"
++
++    # Re-assemble the tarball with fixed up paths
++    rm c.tar.bz2
++    tar -cjSf c.tar.bz2 C
++  '';
++
++  hardeningDisable = [ "format" ]; # Allow printf without a format string
++  # Better explained here: https://fedoraproject.org/wiki/Format-Security-FAQ
++  buildPhase = ''
++    runHook preBuild
++    ./compile_exes ${platformName}
++    ./make_images ${platformName}
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/opt
++
++    cp -r Eiffel_${lib.versions.majorMinor version} $out/opt
++    install -Dm444 packaging/logo.png $out/share/icons/estudio.png
++
++    makeWrapper $out/opt/Eiffel_${lib.versions.majorMinor version}/studio/spec/${platformName}/bin/ec $out/bin/ec --set ISE_EIFFEL $out/opt/Eiffel_${lib.versions.majorMinor version} --set ISE_PLATFORM ${platformName}
++    makeWrapper $out/opt/Eiffel_${lib.versions.majorMinor version}/studio/spec/${platformName}/bin/estudio $out/bin/estudio --set ISE_EIFFEL $out/opt/Eiffel_${lib.versions.majorMinor version} --set ISE_PLATFORM ${platformName}
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "estudio";
++      desktopName = "EiffelStudio";
++      exec = "estudio";
++      keywords = [ "Development" ];
++      categories = [ "Development" ];
++      icon = "estudio";
++    })
++  ];
++
++  meta = {
++    description = "IDE for the Eiffel language";
++    longDescription = ''
++      EiffelStudio is a software application that provides comprehensive
++      facilities to programmers for software development, powered by the Eiffel
++      language. It has a suite of tools and services that enable programmers to
++      produce correct, reliable, and maintainable software and control the
++      development process.
++    '';
++    license = lib.licenses.gpl2Only;
++    homepage = "https://dev.eiffel.com";
++    maintainers = with lib.maintainers; [ jonhermansen ];
++    platforms = lib.platforms.unix;
++    broken = stdenv.hostPlatform.isDarwin;
++    mainProgram = "estudio";
++  };
++}

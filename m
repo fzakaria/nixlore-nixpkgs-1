@@ -1,43 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-d2: 0.3.5 -> 0.3.6
-Date: Fri, 04 Jul 2025 04:43:23 +0000
-Message-ID: <422279.patch.0e020ac94145@nixpkgs.nixlore.dev>
-In-Reply-To: <422279@nixpkgs.nixlore.dev>
-References: <422279@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_lowdown_1.3.2_=E2=86=92_2.0.2?=
+Date: Fri, 04 Jul 2025 04:44:26 +0000
+Message-ID: <422280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422279/commits/0e020ac941453e78455c9ba3d816609b843679a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422280
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdbook-d2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/md/mdbook-d2/package.nix b/pkgs/by-name/md/mdbook-d2/package.nix
-index 61fac56e5559..09ca405cbe02 100644
---- a/pkgs/by-name/md/mdbook-d2/package.nix
-+++ b/pkgs/by-name/md/mdbook-d2/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-d2";
--  version = "0.3.5";
-+  version = "0.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "danieleades";
-     repo = "mdbook-d2";
-     rev = "v${version}";
--    hash = "sha256-+WCtvZXU8/FzOrc7LkxZKs5BhSdhqpOruxRfv+YY8Es=";
-+    hash = "sha256-2mpGufQvnIForU0X96Mi65r2xQ+bIj9MdJugMXVPcnM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-bTPqvWl41r1ilKjUpCJNKi3MsWeiix38xma5im/LLKQ=";
-+  cargoHash = "sha256-K4vovc78MiLkWMVS4YDuSK9L7EmwpGdZXdRqeELcPT8=";
-   doCheck = false;
- 
-   meta = with lib; {
+- Unstable (25.11)
+
+### Package name
+
+lowdown
+
+### Upstream version
+
+2.0.2
+
+### Nixpkgs version
+
+1.3.2
+
+### Changelog
+
+https://github.com/kristapsdz/lowdown/releases/tag/VERSION_2_0_2
+
+### Additional context
+
+requires further investigation/patching, there's some breaking build changes with the intermediate major version release.
+
+upstream has a potentially related open PR: https://github.com/kristapsdz/lowdown/pull/157
+
+### Notify maintainers
+
+CC @sternenseemann -- sending PRs upstream anyways, happy to take a look at this myself when I get the time if you're looking for another maintainer
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/422280

@@ -1,27 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nominatim-ui: rewrite packaging to add missing files and add custom config support
-Date: Fri, 04 Jul 2025 09:39:27 +0000
-Message-ID: <421464.rc2184876350@nixpkgs.nixlore.dev>
-In-Reply-To: <421464.rc2180755316@nixpkgs.nixlore.dev>
-References: <421464@nixpkgs.nixlore.dev> <421464.rc2180755316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterlint: init at 0.12.0
+Date: Fri, 04 Jul 2025 09:42:43 +0000
+Message-ID: <421462.rc2184883353@nixpkgs.nixlore.dev>
+In-Reply-To: <421462.rc2184713220@nixpkgs.nixlore.dev>
+References: <421462@nixpkgs.nixlore.dev> <421462.rc2184713220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421464#discussion_r2184876350
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421462#discussion_r2184883353
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nominatim-ui/package.nix b/pkgs/by-name/no/nominatim-ui/package.nix
-> @@ -1,28 +1,58 @@
+> diff --git a/pkgs/by-name/cl/clusterlint/package.nix b/pkgs/by-name/cl/clusterlint/package.nix
+> @@ -0,0 +1,31 @@
 > [...]
->    };
->  
-> +  offlineCache = fetchYarnDeps {
-> +    yarnLock = "${src}/yarn.lock";
-> +    hash = "sha256-IqwsXEd9RSJhkA4BONTJT4xYMTyG9+zddIpD47v6AFc=";
+> +    owner = "digitalocean";
+> +    repo = "clusterlint";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-R6Dm7raIYxpulVtadU5AsSwCd5waOBOJRdD3o2vgGM4=";
 > +  };
 > +
-> +  packageJSON = ./package.json;
+> +  vendorHash = null;
+> +
 
-Fixed now by reverting back to `mkDerivation`.
+Nice, I'm learning a lot about go builds.

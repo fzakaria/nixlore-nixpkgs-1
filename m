@@ -1,15 +1,16 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picture-of-the-day: init at 1.4.3
-Date: Thu, 03 Jul 2025 19:09:13 +0000
-Message-ID: <405768.closed.1751569753@nixpkgs.nixlore.dev>
-In-Reply-To: <405768@nixpkgs.nixlore.dev>
-References: <405768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext: 0.22.5 -> 0.25
+Date: Fri, 04 Jul 2025 07:18:08 +0000
+Message-ID: <405793.c3034793698@nixpkgs.nixlore.dev>
+In-Reply-To: <405793@nixpkgs.nixlore.dev>
+References: <405793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405768
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405793#issuecomment-3034793698
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Proposed disabling `po4a` tests as:
+- https://github.com/NixOS/nixpkgs/pull/422319

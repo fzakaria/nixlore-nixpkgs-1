@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] java: add {jre21, jre17, jre11}
-Date: Fri, 04 Jul 2025 07:46:22 +0000
-Message-ID: <422184.rc2184652137@nixpkgs.nixlore.dev>
-In-Reply-To: <422184.rc2184643587@nixpkgs.nixlore.dev>
-References: <422184@nixpkgs.nixlore.dev> <422184.rc2184643587@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 07:47:33 +0000
+Message-ID: <422184.rc2184654229@nixpkgs.nixlore.dev>
+In-Reply-To: <422184.rc2184643204@nixpkgs.nixlore.dev>
+References: <422184@nixpkgs.nixlore.dev> <422184.rc2184643204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422184#discussion_r2184652137
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422184#discussion_r2184654229
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "jdk.zipfs"
 > +    ];
 
-same here
+OK. I don't have enough knowledge with Java to decide here. Perhaps @raboof may help?

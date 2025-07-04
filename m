@@ -1,100 +1,61 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "bobberb" <bobberb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/systemd-repart: add Encrypt=tpm2 test
-Date: Fri, 04 Jul 2025 20:17:20 +0000
-Message-ID: <422511.patch.f1054a79c85b@nixpkgs.nixlore.dev>
-In-Reply-To: <422511@nixpkgs.nixlore.dev>
-References: <422511@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_feishin_0.12.6_=E2=86=92_0.17.0?=
+Date: Fri, 04 Jul 2025 20:19:05 +0000
+Message-ID: <422512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422511/commits/f1054a79c85b9d3668193b44429036577e7d9a0c
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422512
+X-GitHub-Login: bobberb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This uses repart to create a encrypted additional disk, configuring a
-TPM2 SRK key to bind encryption to, configures it in crypttab, and later
-ensures it's mounted.
+### Nixpkgs version
 
-It is similar to manually invoking systemd-cryptenroll manually, but
-more declarative.
+- Unstable (25.11)
+
+### Package name
+
+feishin
+
+### Upstream version
+
+0.17.0
+
+### Nixpkgs version
+
+0.12.6
+
+### Changelog
+
+https://github.com/jeffvli/feishin/releases/tag/v0.17.0
+
+### Additional context
+
+No reason not to backport neither
+
+### Notify maintainers
+
+@onny 
+@jlbribeiro 
+
 ---
- nixos/tests/systemd-repart.nix | 65 ++++++++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
 
-diff --git a/nixos/tests/systemd-repart.nix b/nixos/tests/systemd-repart.nix
-index 1cd7f85a3e57..96a33633dc46 100644
---- a/nixos/tests/systemd-repart.nix
-+++ b/nixos/tests/systemd-repart.nix
-@@ -115,6 +115,71 @@ in
-       '';
-   };
- 
-+  encrypt-tpm2 = makeTest {
-+    name = "systemd-repart-encrypt-tpm2";
-+    meta.maintainers = with maintainers; [ flokli ];
-+
-+    nodes.machine =
-+      {
-+        config,
-+        pkgs,
-+        lib,
-+        ...
-+      }:
-+      {
-+        imports = [ common ];
-+
-+        boot.initrd.systemd.enable = true;
-+
-+        boot.initrd.availableKernelModules = [ "dm_crypt" ];
-+        boot.initrd.luks.devices = lib.mkVMOverride {
-+          created-crypt = {
-+            device = "/dev/disk/by-partlabel/created-crypt";
-+            crypttabExtraOpts = [ "tpm2-device=auto" ];
-+          };
-+        };
-+        boot.initrd.systemd.repart.enable = true;
-+        boot.initrd.systemd.repart.extraArgs = [
-+          "--tpm2-pcrs=7"
-+        ];
-+        systemd.repart.partitions = {
-+          "10-root" = {
-+            Type = "linux-generic";
-+          };
-+          "10-crypt" = {
-+            Type = "var";
-+            Label = "created-crypt";
-+            Format = "ext4";
-+            Encrypt = "tpm2";
-+          };
-+        };
-+        virtualisation.tpm.enable = true;
-+        virtualisation.fileSystems = {
-+          "/var" = {
-+            device = "/dev/mapper/created-crypt";
-+            fsType = "ext4";
-+          };
-+        };
-+      };
-+
-+    testScript =
-+      { nodes, ... }:
-+      ''
-+        ${useDiskImage {
-+          inherit (nodes) machine;
-+          sizeDiff = "+100M";
-+        }}
-+
-+        machine.start()
-+        machine.wait_for_unit("multi-user.target")
-+
-+        systemd_repart_logs = machine.succeed("journalctl --boot --unit systemd-repart.service")
-+        assert "Encrypting future partition 2" in systemd_repart_logs
-+
-+        assert "/dev/mapper/created-crypt" in machine.succeed("mount")
-+      '';
-+  };
-+
-   after-initrd = makeTest {
-     name = "systemd-repart-after-initrd";
-     meta.maintainers = with maintainers; [ nikstur ];
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/422512

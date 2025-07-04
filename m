@@ -1,48 +1,59 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages: remove --replace in some non-trivial cases
-Date: Fri, 04 Jul 2025 14:14:38 +0000
-Message-ID: <422428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.python-snap7: fix broken --replace logic
+Date: Fri, 04 Jul 2025 14:14:39 +0000
+Message-ID: <422428.patch.541930a8b5f5@nixpkgs.nixlore.dev>
+In-Reply-To: <422428@nixpkgs.nixlore.dev>
+References: <422428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/541930a8b5f5e7beda255f41c713824c1e610d69
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TODO: split out the packages causing mass rebuilds into a different PR
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/python-snap7/default.nix   | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422428
-base-commit: 5b09dc45f24cf32316283e62aec81ffee3c3e376
+diff --git a/pkgs/development/python-modules/python-snap7/default.nix b/pkgs/development/python-modules/python-snap7/default.nix
+index d509215d255d..cbfaa8f750b8 100644
+--- a/pkgs/development/python-modules/python-snap7/default.nix
++++ b/pkgs/development/python-modules/python-snap7/default.nix
+@@ -1,10 +1,14 @@
+ {
+   lib,
+   buildPythonPackage,
+-  snap7,
+   fetchFromGitHub,
+-  setuptools,
++  python,
+   pythonOlder,
++
++  setuptools,
++
++  click,
++  snap7,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,13 +25,14 @@ buildPythonPackage rec {
+     hash = "sha256-mcdzgR0z2P5inK9Q+ZQhP5H8vZSaPbRCSEnt+wzG+ro=";
+   };
+ 
+-  prePatch = ''
+-    substituteInPlace snap7/common.py \
+-      --replace "lib_location = None" "lib_location = '${snap7}/lib/libsnap7.so'"
+-  '';
+-
+   build-system = [ setuptools ];
+ 
++  dependencies = [ click ];
++
++  postInstall = ''
++    ln -s ${snap7}/lib $out/${python.sitePackages}/snap7/lib
++  '';
++
+   # Tests require root privileges to open privileged ports
+   doCheck = false;
+ 

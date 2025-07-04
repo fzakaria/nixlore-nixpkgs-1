@@ -1,19 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csdevkit: 1.20.35 -> 1.30.32
-Date: Fri, 04 Jul 2025 02:48:00 +0000
-Message-ID: <422002.r2985244371@nixpkgs.nixlore.dev>
-In-Reply-To: <422002@nixpkgs.nixlore.dev>
-References: <422002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.38 -> 1.0.41
+Date: Fri, 04 Jul 2025 02:55:59 +0000
+Message-ID: <422048.merged.1751597759@nixpkgs.nixlore.dev>
+In-Reply-To: <422048@nixpkgs.nixlore.dev>
+References: <422048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422002#pullrequestreview-2985244371
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422048
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Have tested locally and it works.
-
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+Merged into master as c8961b97196aa940063e5a95a274f070d90fba84.

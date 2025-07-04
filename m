@@ -1,49 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agorakit: add updateScript and NGI team & 1.9.3 -> 1.11
-Date: Fri, 04 Jul 2025 08:54:45 +0000
-Message-ID: <422302.c3035048733@nixpkgs.nixlore.dev>
-In-Reply-To: <422302@nixpkgs.nixlore.dev>
-References: <422302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_lqx: 6.15.2 -> 6.15.3
+Date: Fri, 04 Jul 2025 08:57:08 +0000
+Message-ID: <422343.merged.1751619428@nixpkgs.nixlore.dev>
+In-Reply-To: <422343@nixpkgs.nixlore.dev>
+References: <422343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422302#issuecomment-3035048733
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422343
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 422302`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16069782501
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- agorakit
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- agorakit
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- agorakit
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- agorakit
+Merged into release-25.05 as 10a82ad3f25c1c3a618abd9577cba4ad612b8534.

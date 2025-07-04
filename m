@@ -1,48 +1,97 @@
-From: "miampf" <miampf@users.noreply.github.com>
+From: "miampf" <miampf@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kanri: init at 0.8.1
-Date: Fri, 04 Jul 2025 19:31:22 +0000
-Message-ID: <422496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanri: init at 0.8.1
+Date: Fri, 04 Jul 2025 19:31:23 +0000
+Message-ID: <422496.patch.9acee8ea5cfa@nixpkgs.nixlore.dev>
+In-Reply-To: <422496@nixpkgs.nixlore.dev>
+References: <422496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422496/commits/9acee8ea5cfa40516576b7f909787c4b0ccfb072
 X-GitHub-Login: miampf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds [kanri](https://www.kanriapp.com/), an offline kanban board. Closes https://github.com/nixos/nixpkgs/issues/373408
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ka/kanri/package.nix | 72 +++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/ka/kanri/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422496
-base-commit: d1b5beb1132049ddfede294a190b19d277f0bd26
+diff --git a/pkgs/by-name/ka/kanri/package.nix b/pkgs/by-name/ka/kanri/package.nix
+new file mode 100644
+index 000000000000..beaf4956cbe2
+--- /dev/null
++++ b/pkgs/by-name/ka/kanri/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchYarnDeps,
++  fetchFromGitHub,
++  cargo-tauri,
++  glib-networking,
++  yarnConfigHook,
++  yarnBuildHook,
++  openssl,
++  pkg-config,
++  webkitgtk_4_1,
++  wrapGAppsHook4,
++  nix-update-script,
++  nodejs,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "kanri";
++  version = "0.8.1";
++  src = fetchFromGitHub {
++    owner = "kanriapp";
++    repo = "kanri";
++    tag = "app-v${finalAttrs.version}";
++    hash = "sha256-pP+q9AD2WATFYWHFitcrebN8y6iGCyXqmQYXCs9Ytf0=";
++  };
++
++  cargoHash = "sha256-JLv4YC40VcRMQVgJnunLkFIEfLKUTEDBgNMV6NmMAzA=";
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/yarn.lock";
++    hash = "sha256-z0RLQ6n3hdsaBy3BiIOpuvpPBq3ST02r7lfsGfJypb8=";
++  };
++
++  nativeBuildInputs =
++    [
++      nodejs
++      cargo-tauri.hook
++
++      yarnConfigHook
++      yarnBuildHook
++
++      pkg-config
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      wrapGAppsHook4
++    ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    glib-networking
++    openssl
++    webkitgtk_4_1
++  ];
++
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  passthru.updateScript = nix-update-script { };
++
++  preBuild = ''
++    yarn --offline generate
++  '';
++
++  meta = {
++    description = "Modern, minimalist Kanban board that works offline";
++    homepage = "https://www.kanriapp.com/";
++    license = lib.licenses.unfree;
++    mainProgram = "kanri";
++    maintainers = with lib.maintainers; [ miampf ];
++  };
++})

@@ -1,29 +1,19 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgns: init at 4.5.0
-Date: Fri, 04 Jul 2025 04:03:24 +0000
-Message-ID: <422205.rc2184276132@nixpkgs.nixlore.dev>
-In-Reply-To: <422205.rc2184265003@nixpkgs.nixlore.dev>
-References: <422205@nixpkgs.nixlore.dev> <422205.rc2184265003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylance: 0.30.0 -> 0.31.0
+Date: Fri, 04 Jul 2025 04:04:38 +0000
+Message-ID: <422199.r2985372976@nixpkgs.nixlore.dev>
+In-Reply-To: <422199@nixpkgs.nixlore.dev>
+References: <422199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422205#discussion_r2184276132
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422199#pullrequestreview-2985372976
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cg/cgns/package.nix b/pkgs/by-name/cg/cgns/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  fetchFromGitHub,
-> +  cmake,
-> +  gfortran,
-> +  tk,
-> +  hdf5,
-> +  xorg,
-> +  libGLU,
-> +  withTools ? false,
+Approved.
 
-https://archlinux.org/packages/extra/x86_64/cgns/
+Diff LGTM.
 
-In fact, only VTK makes use of CGNS, so splitting the outputs does not provide much benefit.
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

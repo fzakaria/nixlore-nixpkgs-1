@@ -1,31 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.androidtvremote2: 0.2.2 -> 0.2.3
-Date: Fri, 04 Jul 2025 06:51:51 +0000
-Message-ID: <422295.c3034733988@nixpkgs.nixlore.dev>
-In-Reply-To: <422295@nixpkgs.nixlore.dev>
-References: <422295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfsam-basic: fix
+Date: Fri, 04 Jul 2025 06:52:31 +0000
+Message-ID: <422289.rc2184559780@nixpkgs.nixlore.dev>
+In-Reply-To: <422289.patch.9b1bb7c00a5f@nixpkgs.nixlore.dev>
+References: <422289@nixpkgs.nixlore.dev> <422289.patch.9b1bb7c00a5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422295#issuecomment-3034733988
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422289#discussion_r2184559780
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/misc/pdfsam-basic/default.nix b/pkgs/applications/misc/pdfsam-basic/default.nix
+> @@ -1,65 +1,96 @@
+> [...]
+>    stdenv,
+> -  makeDesktopItem,
+>    fetchurl,
+> -  jdk21,
+> +  dpkg,
+>    wrapGAppsHook3,
+> -  glib,
+> +  temurin-jre-bin-21,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422295`
-Commit: `24ed1ffd00c86292bc138969023f00eaedbbe3e8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.androidtv_remote
-- python312Packages.androidtvremote2
-- python312Packages.androidtvremote2.dist
-- python313Packages.androidtvremote2
-- python313Packages.androidtvremote2.dist
+note(non-blocking): I'm unsure if this change is an improvement over current `jdk21`. However, the replaced version worked locally at least for page extraction.

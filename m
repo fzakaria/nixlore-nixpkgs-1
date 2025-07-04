@@ -1,37 +1,17 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.3.7 -> 2.4.0
-Date: Fri, 04 Jul 2025 06:04:37 +0000
-Message-ID: <421744.c3034643918@nixpkgs.nixlore.dev>
-In-Reply-To: <421744@nixpkgs.nixlore.dev>
-References: <421744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] positron-bin: 2025.07.0-112 -> 2025.07.0-204
+Date: Fri, 04 Jul 2025 06:39:13 +0000
+Message-ID: <421845.r2985776100@nixpkgs.nixlore.dev>
+In-Reply-To: <421845@nixpkgs.nixlore.dev>
+References: <421845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421744#issuecomment-3034643918
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421845#pullrequestreview-2985776100
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 421744`
-Commit: `1e968849c167dd400b51e2d87083d19242c1c315`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- deno
-- era
-- gleam
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- silverbullet
-- windmill
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>

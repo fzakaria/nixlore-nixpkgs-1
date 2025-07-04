@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flax: 0.10.6 -> 0.10.7
-Date: Fri, 04 Jul 2025 09:34:43 +0000
-Message-ID: <421703.merged.1751621683@nixpkgs.nixlore.dev>
-In-Reply-To: <421703@nixpkgs.nixlore.dev>
-References: <421703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jwx: 3.0.7 -> 3.0.8
+Date: Fri, 04 Jul 2025 09:45:56 +0000
+Message-ID: <421941.merged.1751622356@nixpkgs.nixlore.dev>
+In-Reply-To: <421941@nixpkgs.nixlore.dev>
+References: <421941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421703
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421941
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53da02b6556b83d8795f6f858f38c1ab4a1ba8f1.
+Merged into master as e9023f3d64fe140018f73568bedadab5e400eb15.

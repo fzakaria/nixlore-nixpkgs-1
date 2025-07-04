@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailwindcss-language-server: 0.14.23 -> 0.14.24, use LTS versions of nodejs
-Date: Fri, 04 Jul 2025 11:54:03 +0000
-Message-ID: <422322.merged.1751630043@nixpkgs.nixlore.dev>
-In-Reply-To: <422322@nixpkgs.nixlore.dev>
-References: <422322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: skip replication-rdbchannel test
+Date: Fri, 04 Jul 2025 11:55:09 +0000
+Message-ID: <422377.c3035879929@nixpkgs.nixlore.dev>
+In-Reply-To: <422377@nixpkgs.nixlore.dev>
+References: <422377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422322
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422377#issuecomment-3035879929
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 715c984e73d621947e535fefbbb75018424517ad.
+Duplicate, closing due to #422352

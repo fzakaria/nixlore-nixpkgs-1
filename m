@@ -2,14 +2,14 @@ From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.calmsize: init at 0.1.3
 Date: Fri, 04 Jul 2025 15:06:34 +0000
-Message-ID: <421451.c3036621363@nixpkgs.nixlore.dev>
+Message-ID: <421451.closed.1751641594@nixpkgs.nixlore.dev>
 In-Reply-To: <421451@nixpkgs.nixlore.dev>
 References: <421451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421451#issuecomment-3036621363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421451
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use #421806
+Closed without merging.

@@ -1,48 +1,49 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/systemd/repart: add extraArgs option and Encrypt=tpm2 test
-Date: Fri, 04 Jul 2025 20:17:17 +0000
-Message-ID: <422511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/systemd/repart: add extraArgs option
+Date: Fri, 04 Jul 2025 20:17:18 +0000
+Message-ID: <422511.patch.e47cbf3942da@nixpkgs.nixlore.dev>
+In-Reply-To: <422511@nixpkgs.nixlore.dev>
+References: <422511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422511/commits/e47cbf3942da373f1b0cba256ad08d38eab1ec6b
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds an `extraArgs` option for `systemd-repart`, then includes a test that makes use of the `Encrypt=tmp2` functionality, setting `--tpm2-pcrs=7`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+There's lots of options regarding dm-crypt, dm-verity and TPMs.
+Creating individual NixOS options for all of them would be infeasible.
 ---
+ nixos/modules/system/boot/systemd/repart.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422511
-base-commit: eba698403ce3d1b2dd6abd6c72efc8946ad865bd
+diff --git a/nixos/modules/system/boot/systemd/repart.nix b/nixos/modules/system/boot/systemd/repart.nix
+index b7ca00cf6a03..1240ee3244d1 100644
+--- a/nixos/modules/system/boot/systemd/repart.nix
++++ b/nixos/modules/system/boot/systemd/repart.nix
+@@ -85,6 +85,16 @@ in
+         '';
+         default = true;
+       };
++
++      extraArgs = lib.mkOption {
++        description = ''
++          Extra command-line arguments to pass to systemd-repart.
++
++          See {manpage}`systemd-repart(8)` for all available options.
++        '';
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++      };
+     };
+ 
+     systemd.repart = {
+@@ -177,6 +187,7 @@ in
+                                   --dry-run=no \
+                                   --empty=${initrdCfg.empty} \
+                                   --discard=${lib.boolToString initrdCfg.discard} \
++                                  ${utils.escapeSystemdExecArgs initrdCfg.extraArgs} \
+                                   ${lib.optionalString (initrdCfg.device != null) initrdCfg.device}
+               ''
+             ];

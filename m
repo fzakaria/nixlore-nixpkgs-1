@@ -1,15 +1,32 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cloudsmith-cli: 1.2.5 -> 1.8.3; cloudsmith-{cli,api}: add myself to maintainers
-Date: Fri, 04 Jul 2025 12:33:16 +0000
-Message-ID: <422384.c3036065609@nixpkgs.nixlore.dev>
-In-Reply-To: <422384@nixpkgs.nixlore.dev>
-References: <422384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] assimp: 5.4.3 -> 6.0.2, modernize
+Date: Fri, 04 Jul 2025 12:33:46 +0000
+Message-ID: <422357.c3036068731@nixpkgs.nixlore.dev>
+In-Reply-To: <422357@nixpkgs.nixlore.dev>
+References: <422357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422384#issuecomment-3036065609
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422357#issuecomment-3036068731
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds Hello, do you mind reviewing this?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422357 --package kdePackages.qt3d --package assimp`
+Commit: `521e3e5eca0d2f076fb4472ef5a36011b1a15559`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- assimp
+- assimp.dev (assimp.dev.dev, assimp.dev.lib)
+- assimp.lib (assimp.lib.dev, assimp.lib.lib)
+- kdePackages.qt3d
+- kdePackages.qt3d.debug (kdePackages.qt3d.debug.debug, kdePackages.qt3d.debug.dev)
+- kdePackages.qt3d.dev (kdePackages.qt3d.dev.debug, kdePackages.qt3d.dev.dev)

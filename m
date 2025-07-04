@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqids: 0.5.1 -> 0.5.2
-Date: Thu, 03 Jul 2025 10:12:52 +0000
-Message-ID: <408858.c3031698760@nixpkgs.nixlore.dev>
-In-Reply-To: <408858@nixpkgs.nixlore.dev>
-References: <408858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunar-shares-plugin: init at 0.5.0
+Date: Fri, 04 Jul 2025 03:49:18 +0000
+Message-ID: <408775.rc2184261906@nixpkgs.nixlore.dev>
+In-Reply-To: <408775@nixpkgs.nixlore.dev>
+References: <408775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408858#issuecomment-3031698760
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408775#discussion_r2184261906
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #422036
+> diff --git a/pkgs/desktops/xfce/thunar-plugins/shares/default.nix b/pkgs/desktops/xfce/thunar-plugins/shares/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    xfconf
+> +  ];
+> +
+> +  preConfigure = ''
+> +    ./autogen.sh
+> +  '';
+> +
+> +  meta = with lib; {
+
+```suggestion
+  meta = {
+```

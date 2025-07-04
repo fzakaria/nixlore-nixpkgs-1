@@ -1,50 +1,136 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "usertam" <code@usertam.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cloudsmith-cli: 1.2.5 -> 1.8.3; cloudsmith-{cli,api}: add myself to maintainers
-Date: Fri, 04 Jul 2025 11:04:59 +0000
-Message-ID: <422384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cloudsmith-cli: 1.2.5 -> 1.8.3
+Date: Fri, 04 Jul 2025 11:05:00 +0000
+Message-ID: <422384.patch.55815d075b68@nixpkgs.nixlore.dev>
+In-Reply-To: <422384@nixpkgs.nixlore.dev>
+References: <422384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422384/commits/55815d075b68c77637551874b572e84951bfbaa4
 X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems unmaintained for a while now. I am happy to pick it back up.
-
-Tested `cloudsmith push` works.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/cl/cloudsmith-cli/package.nix | 69 ++++++++--------------
+ 1 file changed, 24 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422384
-base-commit: a967b2febf7620b44b13c64fb9eebfae31b222c7
+diff --git a/pkgs/by-name/cl/cloudsmith-cli/package.nix b/pkgs/by-name/cl/cloudsmith-cli/package.nix
+index 093ace78d56e..670f005570d4 100644
+--- a/pkgs/by-name/cl/cloudsmith-cli/package.nix
++++ b/pkgs/by-name/cl/cloudsmith-cli/package.nix
+@@ -1,60 +1,49 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
+-  fetchpatch,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "cloudsmith-cli";
+-  version = "1.2.5";
+-  format = "setuptools";
++  version = "1.8.3";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cloudsmith-io";
+     repo = "cloudsmith-cli";
+     tag = "v${version}";
+-    hash = "sha256-UzyfOmjJzYEJYA6c4kn5XCvRVIMuiIpiq0kH9UhBwmo=";
++    hash = "sha256-PYqOj6nHjJrG7Ndc5vm//E8mjk4xZFVQopFqiWtH5ZQ=";
+   };
+ 
+-  patches = [
+-    # Fix compatibility with urllib3 2.0
+-    (fetchpatch {
+-      url = "https://github.com/cloudsmith-io/cloudsmith-cli/commit/1a8d2d91c01320537b26778003735d6b694141c2.patch";
+-      revert = true;
+-      includes = [
+-        "cloudsmith_cli/core/rest.py"
+-      ];
+-      hash = "sha256-Rf3MMJuLr8fzkRqSftIJ1eUbgNdfrng2V609jYvpogc=";
+-    })
+-  ];
++  postPatch = ''
++    # Fix compatibility with urllib3 >= 2.0 - method_whitelist renamed to allowed_methods
++    # https://github.com/cloudsmith-io/cloudsmith-cli/pull/148
++    substituteInPlace cloudsmith_cli/core/rest.py \
++      --replace-fail 'method_whitelist=False' 'allowed_methods=False'
++    substituteInPlace setup.py \
++      --replace-fail 'urllib3<2.0' 'urllib3'
++  '';
+ 
+-  nativeBuildInputs = with python3.pkgs; [
+-    pip
+-  ];
++  build-system = with python3Packages; [ setuptools ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     click
+     click-configfile
+     click-didyoumean
+     click-spinner
+     cloudsmith-api
+-    colorama
+-    future
++    keyring
+     requests
+     requests-toolbelt
+     semver
+-    simplejson
+-    six
+-    setuptools # needs pkg_resources
++    urllib3
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
+     pytest-cov-stub
+-  ];
+-
+-  checkInputs = with python3.pkgs; [
++    freezegun
+     httpretty
+   ];
+ 
+@@ -62,21 +51,11 @@ python3.pkgs.buildPythonApplication rec {
+     "cloudsmith_cli"
+   ];
+ 
+-  postPatch = ''
+-    # Permit urllib3 2.0
+-    substituteInPlace setup.py \
+-      --replace-fail 'urllib3<2.0' 'urllib3'
+-  '';
+-
+   preCheck = ''
+-    # E   _pytest.pathlib.ImportPathMismatchError: ('cloudsmith_cli.cli.tests.conftest', '/build/source/build/lib/cloudsmith_cli/cli/tests/conftest.py', PosixPath('/build/source/cloudsmith_cli/cli/tests/conftest.py'))
+-    # ___________ ERROR collecting cloudsmith_cli/core/tests/test_init.py ____________
+-    # import file mismatch:
+-    # imported module 'cloudsmith_cli.core.tests.test_init' has this __file__ attribute:
+-    #   /build/source/build/lib/cloudsmith_cli/core/tests/test_init.py
+-    # which is not the same as the test file we want to collect:
+-    #   /build/source/cloudsmith_cli/core/tests/test_init.py
+-    # HINT: remove __pycache__ / .pyc files and/or use a unique basename for your test file modules
++    # When test_implicit_retry_for_status_codes calls initialise_api(),
++    # and no user strings like LOGNAME or USER is set, getpass will call
++    # getpwuid() which will then fail when we enable auto-allocate-uids.
++    export USER=nixbld
+     # https://github.com/NixOS/nixpkgs/issues/255262
+     cd "$out"
+   '';
+@@ -88,6 +67,6 @@ python3.pkgs.buildPythonApplication rec {
+     changelog = "https://github.com/cloudsmith-io/cloudsmith-cli/blob/v${version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [ ];
+     license = lib.licenses.asl20;
+-    platforms = with lib.platforms; unix;
++    platforms = lib.platforms.unix;
+   };
+ }

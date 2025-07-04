@@ -1,34 +1,17 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] positron-bin: 2025.05.0-75 -> 2025.07.0-204; add aarch64-linux platform
-Date: Fri, 04 Jul 2025 19:23:31 +0000
-Message-ID: <422397.c3037108021@nixpkgs.nixlore.dev>
-In-Reply-To: <422397@nixpkgs.nixlore.dev>
-References: <422397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.44.3 -> 1.44.4
+Date: Fri, 04 Jul 2025 19:26:34 +0000
+Message-ID: <422494.r2988185086@nixpkgs.nixlore.dev>
+In-Reply-To: <422494@nixpkgs.nixlore.dev>
+References: <422494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422397#issuecomment-3037108021
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422494#pullrequestreview-2988185086
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422397`
-Commit: `b2becbdee528f9c1ccdd93ec02e3ab0a2381569c`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- positron-bin
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- positron-bin
+Reviewed-by: squat <squat@users.noreply.github.com>

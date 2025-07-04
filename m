@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c99sh: init at 1.1.1
-Date: Fri, 04 Jul 2025 15:42:20 +0000
-Message-ID: <422311.r2987720217@nixpkgs.nixlore.dev>
-In-Reply-To: <422311@nixpkgs.nixlore.dev>
-References: <422311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: change convention on Go version changes
+Date: Fri, 04 Jul 2025 15:42:33 +0000
+Message-ID: <422144.merged.1751643753@nixpkgs.nixlore.dev>
+In-Reply-To: <422144@nixpkgs.nixlore.dev>
+References: <422144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422311#pullrequestreview-2987720217
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422144
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as c4d3cba74ff4eb768e2a3e32f8fb2036baf09031.

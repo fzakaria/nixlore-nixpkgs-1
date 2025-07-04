@@ -1,35 +1,19 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle_7: 7.6.5 -> 7.6.6
-Date: Fri, 04 Jul 2025 15:11:09 +0000
-Message-ID: <422443.patch.85dec7df938b@nixpkgs.nixlore.dev>
-In-Reply-To: <422443@nixpkgs.nixlore.dev>
-References: <422443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clightning: add postgresql support
+Date: Fri, 04 Jul 2025 15:13:38 +0000
+Message-ID: <422151.c3036651213@nixpkgs.nixlore.dev>
+In-Reply-To: <422151@nixpkgs.nixlore.dev>
+References: <422151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422443/commits/85dec7df938b7d90e580df411f0b63e1a5ce1415
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422151#issuecomment-3036651213
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/gradle/gradle/releases/tag/v7.6.6
-Full changelog: https://github.com/gradle/gradle/compare/v7.6.5...v7.6.6
----
- pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Read contributing guidelines to learn how commits should be named.
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index 69547ad9d803..2687a199d351 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -231,8 +231,8 @@ rec {
-   };
- 
-   gradle_7 = gen {
--    version = "7.6.5";
--    hash = "sha256-uBL+wO230n4K41lViHuylUU2+j5E7a9IEVDaBY4VTZo=";
-+    version = "7.6.6";
-+    hash = "sha256-Zz2XdvMDvHBI/DMp0jLW6/EFGweJO9nRFhb62ahnO+A=";
-     defaultJava = jdk17;
-   };
- 
+It helps to link to them at the same time - those docs are huge, and even if you read through them entirely, you might still miss it.
+
+There'a s section about "commit conventions" here: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions - this is the relevant part.

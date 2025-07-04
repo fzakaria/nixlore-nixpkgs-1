@@ -1,54 +1,65 @@
-From: "wvhulle" <wvhulle@users.noreply.github.com>
+From: "Willem Vanhulle" <willemvanhulle@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add claude-code, leanexplore, lean-lsp-mcp, and openai-agents packages
-Date: Fri, 04 Jul 2025 08:40:40 +0000
-Message-ID: <422340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Update claude
+Date: Fri, 04 Jul 2025 08:40:41 +0000
+Message-ID: <422340.patch.ac1d73dfa669@nixpkgs.nixlore.dev>
+In-Reply-To: <422340@nixpkgs.nixlore.dev>
+References: <422340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422340/commits/ac1d73dfa6697d022a4b2121a9e234f6a1ca18dd
 X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-- Add claude-code package with updated version (1.5.0 -> 1.5.1)
-- Add leanexplore package for Lean 4 theorem prover search functionality
-- Add lean-lsp-mcp package for Model Context Protocol integration with Lean
-- Add openai-agents package for multi-agent AI workflows
-
-## Package Details
-
-### claude-code
-- Updated from version 1.5.0 to 1.5.1
-- Anthropic's official CLI tool for Claude AI
-- Provides interactive coding assistance and file operations
-
-### leanexplore
-- Version 0.3.0
-- Search engine for Lean 4 declarations with semantic search capabilities
-- Includes MCP server support for programmatic interaction
-- Enables AI-driven mathematical research and theorem proving
-
-### lean-lsp-mcp
-- Version 0.3.0
-- Model Context Protocol server for Lean theorem prover integration
-- Provides AI assistants access to Lean functionality
-- Includes leanclient dependency for Lean server communication
-
-### openai-agents
-- Version 0.1.0
-- Lightweight framework for multi-agent AI workflows
-- Provider-agnostic support for OpenAI APIs and 100+ other LLMs
-- Features include agents, handoffs, guardrails, and function tools
-
-## Test plan
-- [x] All packages build successfully using nix-build
-- [x] Package dependencies are properly resolved
-- [x] lean-lsp-mcp and leanexplore integration tested
-- [x] claude-code CLI functionality verified
-
-🤖 Generated with [Claude Code](https://claude.ai/code)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/422340
-base-commit: 4b238468026038d536f0552460f48e26613db622
+ pkgs/by-name/cl/claude-code/package-lock.json | 8 ++++----
+ pkgs/by-name/cl/claude-code/package.nix       | 6 +++---
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
+index 2f21cd67fdd5..2514fcaf8e94 100644
+--- a/pkgs/by-name/cl/claude-code/package-lock.json
++++ b/pkgs/by-name/cl/claude-code/package-lock.json
+@@ -6,13 +6,13 @@
+   "packages": {
+     "": {
+       "dependencies": {
+-        "@anthropic-ai/claude-code": "^1.0.41"
++        "@anthropic-ai/claude-code": "^1.0.43"
+       }
+     },
+     "node_modules/@anthropic-ai/claude-code": {
+-      "version": "1.0.41",
+-      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.41.tgz",
+-      "integrity": "sha512-6E5SCb1I/pC4WCEFGwmyo4M4bL9vBuk7qkC78v9ZFX9PAxmKX94SEj422igdLeucBYX99ZqKSMYfsJEqTeIo2Q==",
++      "version": "1.0.43",
++      "resolved": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-1.0.43.tgz",
++      "integrity": "sha512-VnuRK4s/R9ZRTkwH4gUjsp4SiBQXq7Y0B47OtgeXIZYVQYkhTW8m+E0IisFzXXFIyTQrE0SodGCpvgLhAYzGCg==",
+       "hasInstallScript": true,
+       "license": "SEE LICENSE IN README.md",
+       "bin": {
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index 3960d6286ae2..fe7124de6bb5 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "claude-code";
+-  version = "1.0.41";
++  version = "1.0.43";
+ 
+   nodejs = nodejs_20; # required for sandboxed Nix builds on Darwin
+ 
+   src = fetchzip {
+     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${version}.tgz";
+-    hash = "sha256-x8Bxh0iKqf8AsMQ+7zutSh53DbCRzM9s6s6BQkdbyXc=";
++    hash = "sha256-MPnctLow88Muzd9h5c6w/u0tO4Umrl6YJcp/1/BTFD4=";
+   };
+ 
+-  npmDepsHash = "sha256-LiCN8swT4ba+F1aMjHQqCsZUqcAW0qc4AiYL90Burk8=";
++  npmDepsHash = "sha256-jwT+W/oithQ0AHpFmmD3E6XIBZ5VdCHz61RstOhVFHQ=";
+ 
+   postPatch = ''
+     cp ${./package-lock.json} package-lock.json

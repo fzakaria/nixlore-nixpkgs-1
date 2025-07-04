@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.84.0 -> 0.85.0
-Date: Fri, 04 Jul 2025 08:15:07 +0000
-Message-ID: <422316.merged.1751616907@nixpkgs.nixlore.dev>
-In-Reply-To: <422316@nixpkgs.nixlore.dev>
-References: <422316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: fix entry point
+Date: Fri, 04 Jul 2025 08:20:59 +0000
+Message-ID: <422075.c3034946157@nixpkgs.nixlore.dev>
+In-Reply-To: <422075@nixpkgs.nixlore.dev>
+References: <422075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422316
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422075#issuecomment-3034946157
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba56fdf223f92773ec4a040d2f020c80cb4f187d.
+The auto-updater runs amp --version. For each auto update PR I manually test as well. So something funky is going on somewhere, but given the amp --version check works in CI it makes me very confused. However, I am never surprised when weird things go on when javascript build tooling is involved :)

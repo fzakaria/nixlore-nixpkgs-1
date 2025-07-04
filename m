@@ -1,19 +1,15 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "LeviVanDerMaas" <LeviVanDerMaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.60.0 -> 11.61.0
-Date: Fri, 04 Jul 2025 20:50:08 +0000
-Message-ID: <422507.r2988325256@nixpkgs.nixlore.dev>
-In-Reply-To: <422507@nixpkgs.nixlore.dev>
-References: <422507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: do not create result symlink in test/dry-activate
+Date: Fri, 04 Jul 2025 20:50:33 +0000
+Message-ID: <422490.c3037225708@nixpkgs.nixlore.dev>
+In-Reply-To: <422490@nixpkgs.nixlore.dev>
+References: <422490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422507#pullrequestreview-2988325256
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422490#issuecomment-3037225708
+X-GitHub-Login: LeviVanDerMaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+Can confirm this resolves the issue on my end. Thank you!

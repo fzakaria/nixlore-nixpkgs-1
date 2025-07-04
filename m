@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.powershell: 2025.1.0 -> 2025.2.0
-Date: Fri, 04 Jul 2025 21:39:25 +0000
-Message-ID: <422337.merged.1751665165@nixpkgs.nixlore.dev>
-In-Reply-To: <422337@nixpkgs.nixlore.dev>
-References: <422337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.csharpier.csharpier-vscode: 2.0.7 -> 2.0.8
+Date: Fri, 04 Jul 2025 21:39:44 +0000
+Message-ID: <422335.merged.1751665184@nixpkgs.nixlore.dev>
+In-Reply-To: <422335@nixpkgs.nixlore.dev>
+References: <422335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422335
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 023b0a301de469f8d131db7bf84c2f8c9b238bed.
+Merged into master as 13d4b7b9f927f6a4df488d145f934e885eb60616.

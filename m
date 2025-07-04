@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/labels: manage "needs: reviewer" label
-Date: Fri, 04 Jul 2025 12:34:10 +0000
-Message-ID: <422069.merged.1751632450@nixpkgs.nixlore.dev>
-In-Reply-To: <422069@nixpkgs.nixlore.dev>
-References: <422069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysbar: init at 0-unstable-2026-08-12
+Date: Fri, 04 Jul 2025 12:34:25 +0000
+Message-ID: <422396.rc2185254231@nixpkgs.nixlore.dev>
+In-Reply-To: <422396.patch.b5c766ecefa1@nixpkgs.nixlore.dev>
+References: <422396@nixpkgs.nixlore.dev> <422396.patch.b5c766ecefa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422069
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422396#discussion_r2185254231
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee63ec601c0c6c5c09d399f087a4aa846461a563.
+> diff --git a/pkgs/by-name/sy/sysbar/package.nix b/pkgs/by-name/sy/sysbar/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +
+> +  NIX_CFLAGS_COMPILE = [ "-I${libnl.dev}/include/libnl3" ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    make install PREFIX=$out
+> +    runHook postInstall
+> +  '';
+
+```suggestion
+  installFlags = [ "PREFIX=$(out)" ];
+```

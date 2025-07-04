@@ -1,60 +1,37 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.oscrypto: use --replace-fail
-Date: Fri, 04 Jul 2025 14:14:44 +0000
-Message-ID: <422428.patch.f5e742a9eade@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.pyvips: remove unneeded patches
+Date: Fri, 04 Jul 2025 14:14:45 +0000
+Message-ID: <422428.patch.157793b2df73@nixpkgs.nixlore.dev>
 In-Reply-To: <422428@nixpkgs.nixlore.dev>
 References: <422428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/f5e742a9eadee5dcfac8dbdd5e67f6d0d5bcf736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/157793b2df736a2acb391bdd0423310f5d72db6b
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oscrypto/default.nix         | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pyvips/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oscrypto/default.nix b/pkgs/development/python-modules/oscrypto/default.nix
-index 6f3f8e123585..a6966b763c4e 100644
---- a/pkgs/development/python-modules/oscrypto/default.nix
-+++ b/pkgs/development/python-modules/oscrypto/default.nix
-@@ -8,12 +8,13 @@
-   openssl,
-   pytestCheckHook,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "oscrypto";
-   version = "1.3.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -35,14 +36,16 @@ buildPythonPackage rec {
-   ];
- 
-   postPatch = ''
--    for file in oscrypto/_openssl/_lib{crypto,ssl}_c{ffi,types}.py; do
--      substituteInPlace $file \
--        --replace "get_library('crypto', 'libcrypto.dylib', '42')" "'${openssl.out}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}'" \
--        --replace "get_library('ssl', 'libssl', '44')" "'${openssl.out}/lib/libssl${stdenv.hostPlatform.extensions.sharedLibrary}'"
--    done
-+    substituteInPlace oscrypto/_openssl/_libcrypto_c{ffi,types}.py \
-+      --replace-fail "get_library('crypto', 'libcrypto.dylib', '42')" "'${openssl.out}/lib/libcrypto${stdenv.hostPlatform.extensions.sharedLibrary}'"
-+
-+    substituteInPlace oscrypto/_openssl/_libssl_c{ffi,types}.py \
-+      --replace-fail "get_library('ssl', 'libssl', '44')" "'${openssl.out}/lib/libssl${stdenv.hostPlatform.extensions.sharedLibrary}'"
-   '';
- 
--  propagatedBuildInputs = [ asn1crypto ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ asn1crypto ];
+diff --git a/pkgs/development/python-modules/pyvips/default.nix b/pkgs/development/python-modules/pyvips/default.nix
+index 3db7c77b9103..063c14c23348 100644
+--- a/pkgs/development/python-modules/pyvips/default.nix
++++ b/pkgs/development/python-modules/pyvips/default.nix
+@@ -49,14 +49,6 @@ buildPythonPackage rec {
  
    nativeCheckInputs = [ pytestCheckHook ];
  
+-  postPatch = ''
+-    substituteInPlace pyvips/__init__.py \
+-      --replace 'libvips.so.42' '${lib.getLib vips}/lib/libvips${stdenv.hostPlatform.extensions.sharedLibrary}' \
+-      --replace 'libvips.42.dylib' '${lib.getLib vips}/lib/libvips${stdenv.hostPlatform.extensions.sharedLibrary}' \
+-      --replace 'libgobject-2.0.so.0' '${glib.out}/lib/libgobject-2.0${stdenv.hostPlatform.extensions.sharedLibrary}' \
+-      --replace 'libgobject-2.0.dylib' '${glib.out}/lib/libgobject-2.0${stdenv.hostPlatform.extensions.sharedLibrary}' \
+-  '';
+-
+   pythonImportsCheck = [ "pyvips" ];
+ 
+   meta = with lib; {

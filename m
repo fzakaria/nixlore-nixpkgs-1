@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tsnet-serve: init at 1.3.2
-Date: Fri, 04 Jul 2025 19:14:54 +0000
-Message-ID: <421056.c3037093351@nixpkgs.nixlore.dev>
-In-Reply-To: <421056@nixpkgs.nixlore.dev>
-References: <421056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python3-application: 3.0.6 -> 3.0.9, add NGI team
+Date: Fri, 04 Jul 2025 19:44:10 +0000
+Message-ID: <421509.r2988221413@nixpkgs.nixlore.dev>
+In-Reply-To: <421509@nixpkgs.nixlore.dev>
+References: <421509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421056#issuecomment-3037093351
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421509#pullrequestreview-2988221413
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not automatically, someone with merge permissions must merge it
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

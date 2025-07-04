@@ -1,29 +1,23 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] agorakit: add ngi team
-Date: Fri, 04 Jul 2025 06:09:57 +0000
-Message-ID: <422302.patch.8aecdfddf5e3@nixpkgs.nixlore.dev>
-In-Reply-To: <422302@nixpkgs.nixlore.dev>
-References: <422302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: refactor sha256 = "sha256-*" to hash = "sha256-*"
+Date: Fri, 04 Jul 2025 06:11:35 +0000
+Message-ID: <422131.rc2184499530@nixpkgs.nixlore.dev>
+In-Reply-To: <422131@nixpkgs.nixlore.dev>
+References: <422131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422302/commits/8aecdfddf5e390020783e31b290f357aeaa57e81
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422131#discussion_r2184499530
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/agorakit/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/_0/_0verkill/package.nix b/pkgs/by-name/_0/_0verkill/package.nix
+> @@ -16,7 +16,7 @@ gccStdenv.mkDerivation {
+>      owner = "hackndev";
+>      repo = "0verkill";
+>      rev = "522f11a3e40670bbf85e0fada285141448167968";
+> -    sha256 = "WO7PN192HhcDl6iHIbVbH7MVMi1Tl2KyQbDa9DWRO6M=";
+> +    hash = "sha256-WO7PN192HhcDl6iHIbVbH7MVMi1Tl2KyQbDa9DWRO6M=";
 
-diff --git a/pkgs/by-name/ag/agorakit/package.nix b/pkgs/by-name/ag/agorakit/package.nix
-index 22d7e6274464..c1c9595eccac 100644
---- a/pkgs/by-name/ag/agorakit/package.nix
-+++ b/pkgs/by-name/ag/agorakit/package.nix
-@@ -39,5 +39,6 @@ php82.buildComposerProject2 (finalAttrs: {
-     license = lib.licenses.agpl3Only;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ shogo ];
-+    teams = with lib.teams; [ ngi ];
-   };
- })
+It's not that simple actually. SRI format also changes the hash.

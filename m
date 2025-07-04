@@ -1,106 +1,78 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-docprovider: 2.0.2 -> 2.1.0
-Date: Fri, 04 Jul 2025 13:57:54 +0000
-Message-ID: <422422.c3036372399@nixpkgs.nixlore.dev>
-In-Reply-To: <422422@nixpkgs.nixlore.dev>
-References: <422422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] docker_28: 28.2.2 -> 28.3.2, docker_25: 25.0.10 -> 25.0.11
+Date: Fri, 04 Jul 2025 14:01:04 +0000
+Message-ID: <422426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422422#issuecomment-3036372399
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422426
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Upstream changelogs:
+`25.x`
+https://github.com/moby/moby/compare/v25.0.10...v25.0.11
+Upstream did not tag a new release for `docker/cli`, and there are no new
+commits in the 25.0 branch:
+https://github.com/docker/cli/compare/43987fca488a535d810c429f75743d8c7b63bf4f...25.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+`28.x`
+https://github.com/moby/moby/compare/v28.2.2...v28.3.1
+https://github.com/docker/cli/compare/v28.2.2...v28.3.1
 
-Command: `nixpkgs-review pr 422422`
+Milestone 25.0.11
+https://github.com/moby/moby/milestone/197?closed=1
 
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16075245673
+Milestone 28.3.0
+https://github.com/moby/moby/milestone/200?closed=1
+https://github.com/docker/cli/milestone/147?closed=1
 
----
-### `x86_64-linux` (sandbox = true)
+Milestone 28.3.1
+https://github.com/moby/moby/milestone/204?closed=1
+No commits here:
+https://github.com/docker/cli/milestone/148?closed=1
 
-  :white_check_mark: 8 packages built:
+Milestone 28.3.2
+https://github.com/moby/moby/milestone/205?closed=1
+https://github.com/docker/cli/milestone/149?closed=1
 
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-docprovider.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-docprovider
-- python313Packages.jupyter-docprovider.dist
+- [x] Checked that there were no changes to https://github.com/moby/moby/tree/v28.3.2/hack/dockerfile/install/.
+- [x] Checked that there were no changes to https://github.com/moby/moby/tree/v25.0.11/hack/dockerfile/install/.
 
----
-### `aarch64-linux` (sandbox = true)
+Closes https://github.com/NixOS/nixpkgs/pull/419867.
 
-  :x: 2 packages failed to build:
+## Things done
 
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-docprovider.dist
-- python313Packages.jupyter-docprovider
-- python313Packages.jupyter-docprovider.dist
-
----
-
-Error logs: `aarch64-linux`
-
-python313Packages.jupyter-collaboration
-<pre>  see the appropriate new directories, set the environment variable
-  `JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.
-  The use of platformdirs will be the default in `jupyter_core` v6
-    from jupyter_core.paths import exists, is_file_hidden, is_hidden
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-============================= slowest 10 durations =============================
-3.20s call     tests/test_documents.py::test_room_sequential_opening
-1.53s call     tests/test_documents.py::test_dirty
-0.69s call     tests/test_handlers.py::test_fork_handler
-0.41s setup    tests/test_documents.py::test_room_sequential_opening
-0.35s call     tests/test_handlers.py::test_room_handler_doc_client_should_cleanup_room_file
-0.33s setup    tests/test_documents.py::test_room_concurrent_initialization
-0.33s setup    tests/test_handlers.py::test_session_handler_should_create_session_id
-0.30s call     tests/test_app.py::test_get_document_file_copy_is_independent
-0.29s call     tests/test_app.py::test_get_document_notebook[True]
-0.28s call     tests/test_documents.py::test_room_concurrent_initialization
-=========================== short test summary info ============================
-FAILED ../../../../nix/store/s6miiybvx9h9skqj7v3dx70dm36pfhy3-source/tests/test_documents.py::test_room_sequential_opening - assert 2.9508700370788574 < 1
-=================== 1 failed, 29 passed, 1 warning in 11.30s ===================</pre>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-docprovider.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-docprovider
-- python313Packages.jupyter-docprovider.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.jupyter-collaboration
-- python312Packages.jupyter-collaboration.dist
-- python312Packages.jupyter-docprovider
-- python312Packages.jupyter-docprovider.dist
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration.dist
-- python313Packages.jupyter-docprovider
-- python313Packages.jupyter-docprovider.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/422426
+base-commit: 20fd9f95cede54a97eef269c80616a86dec213c9

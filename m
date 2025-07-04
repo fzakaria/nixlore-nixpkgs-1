@@ -1,32 +1,27 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] assimp: 5.4.3 -> 6.0.2, modernize
-Date: Fri, 04 Jul 2025 10:29:47 +0000
-Message-ID: <422357.c3035438641@nixpkgs.nixlore.dev>
-In-Reply-To: <422357@nixpkgs.nixlore.dev>
-References: <422357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bongocat: init at 0.6.2
+Date: Fri, 04 Jul 2025 10:30:50 +0000
+Message-ID: <422358.rc2184995711@nixpkgs.nixlore.dev>
+In-Reply-To: <422358.rc2184875660@nixpkgs.nixlore.dev>
+References: <422358@nixpkgs.nixlore.dev> <422358.rc2184875660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422357#issuecomment-3035438641
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422358#discussion_r2184995711
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bo/bongocat/package.nix b/pkgs/by-name/bo/bongocat/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    gtk3
+> +    webkitgtk_4_1
+> +    libayatana-appindicator
+> +    cacert
+> +    libXtst
+> +  ];
+> +
+> +  patchPhase = ''
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422357 --package kdePackages.qt3d --package assimp`
-Commit: `27661a1142bada4e445b65c239ba3ca743a3cd22`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- assimp
-- assimp.dev (assimp.dev.dev, assimp.dev.lib)
-- assimp.lib (assimp.lib.dev, assimp.lib.lib)
-- kdePackages.qt3d
-- kdePackages.qt3d.debug (kdePackages.qt3d.debug.debug, kdePackages.qt3d.debug.dev)
-- kdePackages.qt3d.dev (kdePackages.qt3d.dev.debug, kdePackages.qt3d.dev.dev)
+Can you build successfully using `postPatch`? I get a build failure due to a missing private key

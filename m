@@ -1,77 +1,21 @@
-From: "connerohnesorge" <conneroisu@outlook.com>
+From: "PedrobyJoao" <PedrobyJoao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] container-use-mcp-server: init at v0.1.1
-Date: Fri, 04 Jul 2025 22:16:08 +0000
-Message-ID: <422540.patch.b4cd815d0b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <422540@nixpkgs.nixlore.dev>
-References: <422540@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nix-gc: No validation for nix.gc.options leads to silent runtime failures
+Date: Fri, 04 Jul 2025 22:16:43 +0000
+Message-ID: <422538.c3037313523@nixpkgs.nixlore.dev>
+In-Reply-To: <422538@nixpkgs.nixlore.dev>
+References: <422538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422540/commits/b4cd815d0b4d24aa0cf91abd19150bb3c73873a9
-X-GitHub-Login: connerohnesorge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422538#issuecomment-3037313523
+X-GitHub-Login: PedrobyJoao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../co/container-use-mcp-server/package.nix   | 52 +++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/co/container-use-mcp-server/package.nix
+At first thought. my thinking was to open a PR validating the options based on a hardcoded enum of valid flags.
 
-diff --git a/pkgs/by-name/co/container-use-mcp-server/package.nix b/pkgs/by-name/co/container-use-mcp-server/package.nix
-new file mode 100644
-index 000000000000..2879190d72f3
---- /dev/null
-+++ b/pkgs/by-name/co/container-use-mcp-server/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "container-use-mcp-server";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "dagger";
-+    repo = "container-use";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7AejiFWRzwxDc0DCgDTnmPpXBtZ1AAXrbiY3fCXjJj0=";
-+  };
-+
-+  vendorHash = "sha256-LvLSVP0Qox04bDoxfNtR5qls9B8AWii4icY+Ac1q9N4=";
-+
-+  subPackages = [ "cmd/cu" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  versionCheckProgram = "${placeholder "out"}/bin/cu";
-+
-+  versionCheckProgramArg = "version";
-+
-+  meta = {
-+    description = "Development environments for coding agents";
-+    longDescription = ''
-+      Container Use is an MCP (Model Context Protocol) server that provides
-+      isolated containerized environments for coding agents. It enables multiple
-+      agents to work safely and independently with real-time visibility into
-+      agent actions and direct terminal intervention capabilities.
-+    '';
-+    homepage = "https://github.com/dagger/container-use";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ connerohnesorge ];
-+    mainProgram = "cu";
-+  };
-+})
+Though, that does not seem reliable. A `Nix` update to the command's flags might mess things if `nixpkgs` is not updated together with its `Nix` version.
+
+Another possible solution that one might think of is: `nix-*` cmds shall implement a `nix-* --flags` which simply outputs all valid flags for the cmd. And then we get the output for it when evaluating the pkg for Nix itself (on postInstall), saving to a file as json, and then here on `nix-gc.nix` we would validate based on that. That way, we wouldn't have compatibility problems with Nix versions.
+
+but I don't know this code well, so there might be other better options

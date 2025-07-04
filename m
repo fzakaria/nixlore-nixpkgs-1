@@ -1,45 +1,15 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wireguard-go: use versionCheckHook
-Date: Fri, 04 Jul 2025 08:22:25 +0000
-Message-ID: <422334.patch.b8762938bc3e@nixpkgs.nixlore.dev>
-In-Reply-To: <422334@nixpkgs.nixlore.dev>
-References: <422334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-windows-ai-studio.windows-ai-studio: 0.14.4 -> 0.16.0
+Date: Fri, 04 Jul 2025 08:23:14 +0000
+Message-ID: <422333.merged.1751617394@nixpkgs.nixlore.dev>
+In-Reply-To: <422333@nixpkgs.nixlore.dev>
+References: <422333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422334/commits/b8762938bc3e0614bfadf8e9c0e96d2da59ca03b
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422333
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wireguard-go/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/wi/wireguard-go/package.nix b/pkgs/by-name/wi/wireguard-go/package.nix
-index e218fb838d56..438aacec0e10 100644
---- a/pkgs/by-name/wi/wireguard-go/package.nix
-+++ b/pkgs/by-name/wi/wireguard-go/package.nix
-@@ -2,8 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchgit,
--  testers,
--  wireguard-go,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -46,10 +45,8 @@ buildGoModule (finalAttrs: {
-     mv $out/bin/wireguard $out/bin/wireguard-go
-   '';
- 
--  passthru.tests.version = testers.testVersion {
--    package = wireguard-go;
--    version = "v${finalAttrs.version}";
--  };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
- 
-   meta = {
-     description = "Userspace Go implementation of WireGuard";
+Merged into master as 8cd22333f1d46f448b8c02fe6ae5703b5953295c.

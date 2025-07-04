@@ -1,133 +1,49 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: cowsql
-Date: Fri, 04 Jul 2025 15:10:58 +0000
-Message-ID: <422442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle_7: 7.6.5 -> 7.6.6
+Date: Fri, 04 Jul 2025 15:11:08 +0000
+Message-ID: <422443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422442
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422443
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Release notes: https://github.com/gradle/gradle/releases/tag/v7.6.6
+Full changelog: https://github.com/gradle/gradle/compare/v7.6.5...v7.6.6
 
-- Stable (25.05)
+## Things done
 
-### Steps to reproduce
-
-```sh
-git checkout nixos-25.05
-nix build .#cowsql
-```
-
-### Can Hydra reproduce this build failure?
-
-Please select the Hydra Status.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-error: build of '/nix/store/f9nm2xazp1ah51sjjh3n5nffa7kdwzl9-cowsql-1.15.8.drv' on REDACTED_BUILD_HOST
-failed: builder for '/nix/store/f9nm2xazp1ah51sjjh3n5nffa7kdwzl9-cowsql-1.15.8.drv' failed with exit code 2;
-       last 25 log lines:
-       >    40 | typedef double float_t;
-       >       |                ^~~~~~~
-       > In file included from /nix/store/05v1w86iss2qhfsfjldccibhsr3b0pvp-libuv-1.51.0-dev/include/uv.h:61,
-       >                  from src/lib/transport.h:8,
-       >                  from src/transport.c:1:
-       > /nix/store/41pf3md9zgpda9kwh6rzn5kaddf7i0lp-glibc-2.40-66-dev/include/math.h:163:15: note: previous declaration of 'float_t' with type 'float_t' {aka 'float'}
-       >   163 | typedef float float_t;
-       >       |               ^~~~~~~
-       > In file included from src/fsm.c:4:
-       > src/lib/serialize.h:40:16: error: conflicting types for 'float_t'; have 'double'
-       >    40 | typedef double float_t;
-       >       |                ^~~~~~~
-       > In file included from /nix/store/05v1w86iss2qhfsfjldccibhsr3b0pvp-libuv-1.51.0-dev/include/uv.h:61,
-       >                  from src/lib/serialize.h:7:
-       > /nix/store/41pf3md9zgpda9kwh6rzn5kaddf7i0lp-glibc-2.40-66-dev/include/math.h:163:15: note: previous declaration of 'float_t' with type 'float_t' {aka 'float'}
-       >   163 | typedef float float_t;
-       >       |               ^~~~~~~
-       > make: *** [Makefile:1538: src/libcowsql_la-message.lo] Error 1
-       > make: *** [Makefile:1587: src/libcowsql_la-roles.lo] Error 1
-       > make: *** [Makefile:1615: src/libcowsql_la-transport.lo] Error 1
-       > make: *** [Makefile:1447: src/libcowsql_la-conn.lo] Error 1
-       > make: *** [Makefile:1433: src/client/libcowsql_la-protocol.lo] Error 1
-       > make: *** [Makefile:1489: src/libcowsql_la-gateway.lo] Error 1
-       > make: *** [Makefile:1482: src/libcowsql_la-fsm.lo] Error 1
-       > make: *** [Makefile:1594: src/libcowsql_la-server.lo] Error 1
-       For full logs, run:
-         nix log /nix/store/f9nm2xazp1ah51sjjh3n5nffa7kdwzl9-cowsql-1.15.8.drv
-error: builder for '/nix/store/f9nm2xazp1ah51sjjh3n5nffa7kdwzl9-cowsql-1.15.8.drv' failed with exit code 1;
-       last 25 log lines:
-       >    40 | typedef double float_t;
-       >       |                ^~~~~~~
-       > In file included from /nix/store/05v1w86iss2qhfsfjldccibhsr3b0pvp-libuv-1.51.0-dev/include/uv.h:61,
-       >                  from src/lib/transport.h:8,
-       >                  from src/transport.c:1:
-       > /nix/store/41pf3md9zgpda9kwh6rzn5kaddf7i0lp-glibc-2.40-66-dev/include/math.h:163:15: note: previous declaration of 'float_t' with type 'float_t' {aka 'float'}
-       >   163 | typedef float float_t;
-       >       |               ^~~~~~~
-       > In file included from src/fsm.c:4:
-       > src/lib/serialize.h:40:16: error: conflicting types for 'float_t'; have 'double'
-       >    40 | typedef double float_t;
-       >       |                ^~~~~~~
-       > In file included from /nix/store/05v1w86iss2qhfsfjldccibhsr3b0pvp-libuv-1.51.0-dev/include/uv.h:61,
-       >                  from src/lib/serialize.h:7:
-       > /nix/store/41pf3md9zgpda9kwh6rzn5kaddf7i0lp-glibc-2.40-66-dev/include/math.h:163:15: note: previous declaration of 'float_t' with type 'float_t' {aka 'float'}
-       >   163 | typedef float float_t;
-       >       |               ^~~~~~~
-       > make: *** [Makefile:1538: src/libcowsql_la-message.lo] Error 1
-       > make: *** [Makefile:1587: src/libcowsql_la-roles.lo] Error 1
-       > make: *** [Makefile:1615: src/libcowsql_la-transport.lo] Error 1
-       > make: *** [Makefile:1447: src/libcowsql_la-conn.lo] Error 1
-       > make: *** [Makefile:1433: src/client/libcowsql_la-protocol.lo] Error 1
-       > make: *** [Makefile:1489: src/libcowsql_la-gateway.lo] Error 1
-       > make: *** [Makefile:1482: src/libcowsql_la-fsm.lo] Error 1
-       > make: *** [Makefile:1594: src/libcowsql_la-server.lo] Error 1
-       For full logs, run:
-         nix log /nix/store/f9nm2xazp1ah51sjjh3n5nffa7kdwzl9-cowsql-1.15.8.drv
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.10, NixOS, 25.05 (Warbler), 25.05.20250606.70c74b0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - nixpkgs: `/nix/store/x1lsj3bnjq6n909mjsnr6maf632bg41m-source`
-
-@aanderse @adamcstephens @jnsgruk @megheaiulian @mkg20001
-
-### Notify maintainers
-
-
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/422442
+GitHub: https://github.com/NixOS/nixpkgs/pull/422443
+base-commit: ec8b3dcbdc625ce8e9457aa9d8a3865fce35ccad

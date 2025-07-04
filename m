@@ -1,51 +1,115 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sysbar: init at 0-unstable-2026-08-12
-Date: Fri, 04 Jul 2025 11:56:28 +0000
-Message-ID: <422396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysbar: init at 0-unstable-2026-08-12
+Date: Fri, 04 Jul 2025 11:56:29 +0000
+Message-ID: <422396.patch.b5c766ecefa1@nixpkgs.nixlore.dev>
+In-Reply-To: <422396@nixpkgs.nixlore.dev>
+References: <422396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422396/commits/b5c766ecefa1ee750d2355f1fc718815ea565ef7
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #375668
-
-cc @Prince527GitHub for testing
-
-Most of the things are working, except loading the default config, because `sysbar` hard codes default config to `/usr/share/` (it's doable, only cuz my skill issue...), which I don't believe is a big problem for initial testing since the user config can just override the system-wide config.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] ~aarch64-darwin~
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] ~`sandbox = relaxed`~
-  - [ ] ~`sandbox = true`~
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] ~Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)~
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] ~(Package updates) Added a release notes entry if the change is major or breaking~
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] ~(Module updates) Added a release notes entry if the change is significant~
-  - [ ] ~(Module addition) Added a release notes entry if adding a new NixOS module~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/sy/sysbar/package.nix | 90 ++++++++++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+ create mode 100644 pkgs/by-name/sy/sysbar/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422396
-base-commit: f99df79a79b8451eb560e537ecff44ccfa96b95b
+diff --git a/pkgs/by-name/sy/sysbar/package.nix b/pkgs/by-name/sy/sysbar/package.nix
+new file mode 100644
+index 000000000000..838d93cf0c12
+--- /dev/null
++++ b/pkgs/by-name/sy/sysbar/package.nix
+@@ -0,0 +1,90 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  pkg-config,
++  wayland-scanner,
++  wrapGAppsHook4,
++
++  gtkmm4,
++  curl,
++  gtk4-layer-shell,
++  jsoncpp,
++  dbus,
++  wireplumber,
++  playerctl,
++  libnl,
++
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sysbar";
++  version = "0-unstable-2026-08-12";
++
++  src = fetchFromGitHub {
++    owner = "System64fumo";
++    repo = "sysbar";
++    rev = "03534d3c17f1711b48d80e6b51d9201959f17d4e";
++    hash = "sha256-eJ83dzLcbqfJV5+jskSXmy0b0ESk1vJ1lSzMJ/w/kss=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    wayland-scanner
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtkmm4
++    curl
++    gtk4-layer-shell
++    jsoncpp
++    dbus
++    wireplumber
++    playerctl
++    libnl
++  ];
++
++  enableParallelBuilding = true;
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  # Use the prefixed pkg-config and query libnl through it instead of the
++  # hardcoded /usr/include/libnl3.  Load libsysbar.so and the default
++  # configuration from the store, and populate the version info printed by
++  # `sysbar -v` since the source has no .git directory.
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail '$(shell pkg-config' '$(shell $(PKG_CONFIG)' \
++      --replace-fail 'CXXFLAGS += -I /usr/include/libnl3/ -lnl-3 -lnl-genl-3' \
++        'PKGS += libnl-3.0 libnl-genl-3.0'
++    substituteInPlace src/main.cpp \
++      --replace-fail '"libsysbar.so"' "\"$out/lib/libsysbar.so\"" \
++      --replace-fail /usr/share/sys64/bar/config.conf $out/share/sys64/bar/config.conf
++    substituteInPlace src/window.cpp \
++      --replace-fail /usr/share/sys64/bar/style.css $out/share/sys64/bar/style.css
++    substituteInPlace src/modules/clock.cpp \
++      --replace-fail /usr/share/sys64/bar/calendar.conf $out/share/sys64/bar/calendar.conf
++
++    cat > src/git_info.hpp <<EOF
++    #define GIT_COMMIT_MESSAGE "${finalAttrs.src.rev}"
++    #define GIT_COMMIT_DATE "${lib.removePrefix "0-unstable-" finalAttrs.version}"
++    EOF
++  '';
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    description = "Modular status bar for Wayland";
++    homepage = "https://github.com/System64fumo/sysbar";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "sysbar";
++    platforms = lib.platforms.linux;
++  };
++})

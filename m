@@ -1,22 +1,17 @@
-From: "thrix" <thrix@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] toolhive: init at 0.0.47
-Date: Fri, 04 Jul 2025 13:50:23 +0000
-Message-ID: <420384.c3036344639@nixpkgs.nixlore.dev>
-In-Reply-To: <420384@nixpkgs.nixlore.dev>
-References: <420384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sqlite-vec: init at 0.1.6
+Date: Fri, 04 Jul 2025 17:34:48 +0000
+Message-ID: <420393.c3036942155@nixpkgs.nixlore.dev>
+In-Reply-To: <420393@nixpkgs.nixlore.dev>
+References: <420393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420384#issuecomment-3036344639
-X-GitHub-Login: thrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420393#issuecomment-3036942155
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You only restored the maintainer entry, but did nothing to the package recipe.
+@SuperSandro2000 Thanks for the help earlier. This has been rewritten to supply the missing files. Please take a look.
 
-I am sorry for my lack of understanding, it is my first contribution. What should be done to the package recipe please @acid-bong ?
-
-> 
-> Also an obligatory one: squash your edits, there should be one commit per addition or change (including maintainers), new packages/modules are created in one go
-
-Done
+P.S. ~~I will also send a PR upstream.~~ https://github.com/asg017/sqlite-vec/issues/230

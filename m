@@ -1,19 +1,28 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets.stable.nixpkgs-review: init
-Date: Fri, 04 Jul 2025 12:28:39 +0000
-Message-ID: <418318.r2987017241@nixpkgs.nixlore.dev>
-In-Reply-To: <418318@nixpkgs.nixlore.dev>
-References: <418318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightning-terminal: fixed building frontend and embedding it into backend
+Date: Fri, 04 Jul 2025 14:20:07 +0000
+Message-ID: <418337.rc2185489267@nixpkgs.nixlore.dev>
+In-Reply-To: <418337.rc2183984738@nixpkgs.nixlore.dev>
+References: <418337@nixpkgs.nixlore.dev> <418337.rc2183984738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418318#pullrequestreview-2987017241
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418337#discussion_r2185489267
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
+> @@ -30,6 +35,18 @@ buildGoModule rec {
+> [...]
+> +    echo "Copying app build output into app/build dir to embed into litd."
+> +    cp -r ${lightning-app}/* source/app/build/
+> +
+> +    echo "Asserting that app/build/index.html exists."
+> +    if [ ! -f source/app/build/index.html ]; then
+> +      echo "ERROR: app/build/index.html not found!"
+> +      exit 1
+> +    fi
 
-Tested and works on x86_64-linux, although the change isn't as dramatic as I'd imagined (9m15s to 7m8s, so 23% faster). Still nice though!
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Thank you! Now I know about it :)
+I'll keep a note for myself in case `services.ligthning-terminal` is written.

@@ -1,61 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuvc: clean up & unstable-2020-11-29 -> 0.0.7-unstable-2024-03-05
-Date: Fri, 04 Jul 2025 06:47:28 +0000
-Message-ID: <422310.c3034724501@nixpkgs.nixlore.dev>
-In-Reply-To: <422310@nixpkgs.nixlore.dev>
-References: <422310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfsam-basic: fix
+Date: Fri, 04 Jul 2025 06:47:58 +0000
+Message-ID: <422289.rc2184551654@nixpkgs.nixlore.dev>
+In-Reply-To: <422289.patch.9b1bb7c00a5f@nixpkgs.nixlore.dev>
+References: <422289@nixpkgs.nixlore.dev> <422289.patch.9b1bb7c00a5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422310#issuecomment-3034724501
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422289#discussion_r2184551654
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/misc/pdfsam-basic/default.nix b/pkgs/applications/misc/pdfsam-basic/default.nix
+> @@ -1,65 +1,96 @@
+> [...]
+>  
+> -  preFixup = ''
+> -    gappsWrapperArgs+=(--set JAVA_HOME "${jdk21}" --set PDFSAM_JAVA_PATH "${jdk21}")
+> -  '';
+> +    substituteInPlace usr/share/applications/pdfsam-basic.desktop \
+> +      --replace-fail "/opt/pdfsam-basic/bin/" "" \
+> +      --replace-fail "Path=/opt/pdfsam-basic/" "Path=$out/share/pdfsam-basic" \
+> +      --replace-fail "/opt/pdfsam-basic/icon.svg" "pdfsam-basic"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 422310`
-
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/16067527190
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 14 packages built:
-
-- arcan
-- arcan-all-wrapped
-- arcan-wrapped
-- arcan.dev
-- arcan.lib
-- arcan.man
-- cat9-wrapped
-- durden-wrapped
-- envision
-- libuvc
-- monado
-- pipeworld-wrapped
-- prio-wrapped
-- xarcan
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 14 packages built:
-
-- arcan
-- arcan-all-wrapped
-- arcan-wrapped
-- arcan.dev
-- arcan.lib
-- arcan.man
-- cat9-wrapped
-- durden-wrapped
-- envision
-- libuvc
-- monado
-- pipeworld-wrapped
-- prio-wrapped
-- xarcan
+question(non-blocking): How about using `desktop-file-edit` for patching?

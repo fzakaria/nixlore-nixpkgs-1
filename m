@@ -1,102 +1,50 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ansible-doctor: 2.0.4 -> 7.0.8
-Date: Fri, 04 Jul 2025 02:07:03 +0000
-Message-ID: <422258.patch.96bbead009d3@nixpkgs.nixlore.dev>
-In-Reply-To: <422258@nixpkgs.nixlore.dev>
-References: <422258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cacert: 3.113 -> 3.113.1
+Date: Fri, 04 Jul 2025 02:07:53 +0000
+Message-ID: <422259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422258/commits/96bbead009d3de0eac5ff7b394cc30c95b84d7fc
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422259
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansible-doctor/package.nix | 47 ++++++++++------------
- 1 file changed, 22 insertions(+), 25 deletions(-)
+https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/D77eIlZXbr0/m/eQshPDkZAgAJ
 
-diff --git a/pkgs/by-name/an/ansible-doctor/package.nix b/pkgs/by-name/an/ansible-doctor/package.nix
-index 40ca46b861da..8bf83fc95f20 100644
---- a/pkgs/by-name/an/ansible-doctor/package.nix
-+++ b/pkgs/by-name/an/ansible-doctor/package.nix
-@@ -1,57 +1,54 @@
- {
-   lib,
-+  stdenv,
-+  python3Packages,
-   fetchFromGitHub,
--  fetchpatch,
--  python3,
-+  versionCheckHook,
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "ansible-doctor";
--  version = "2.0.4";
--  format = "pyproject";
-+  version = "7.0.8";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "thegeeklab";
-     repo = "ansible-doctor";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-nZv1PdR0kGrke2AjcDWjDWBdsw64UpHYFNDFAe/UoJo=";
-+    tag = "v${version}";
-+    hash = "sha256-BwmmAd1mmyGQ5QQo6uS3+JmPP9kmZe2OOBDNAKFqEl0=";
-   };
- 
--  patches = [
--    # https://github.com/thegeeklab/ansible-doctor/pull/541
--    (fetchpatch {
--      name = "poetry-dynamic-versioning-pep517.patch";
--      url = "https://github.com/thegeeklab/ansible-doctor/commit/b77ba9dccaef4b386bd54b128136c948665eb61a.patch";
--      hash = "sha256-XfdTkRk9B857V5DQnxlbwxTb098YwHzKGzNQBTQzWCM=";
--    })
--  ];
--
--  pythonRelaxDeps = true;
--
--  nativeBuildInputs = with python3.pkgs; [
-+  build-system = with python3Packages; [
-     poetry-core
-     poetry-dynamic-versioning
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3Packages; [
-     anyconfig
-     appdirs
-     colorama
-+    dynaconf
-     environs
-+    gitpython
-     jinja2
-     jsonschema
-     nested-lookup
-     pathspec
-     python-json-logger
-     ruamel-yaml
-+    structlog
-   ];
- 
--  # Module has no tests
--  doCheck = false;
-+  pythonRelaxDeps = true;
- 
--  pythonImportsCheck = [
--    "ansibledoctor"
--  ];
-+  doCheck = true;
-+
-+  pythonImportsCheck = [ "ansibledoctor" ];
-+
-+  # ansible.errors.AnsibleError: Unable to create local directories(/private/var/empty/.ansible/tmp)
-+  nativeCheckInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ versionCheckHook ];
-+
-+  versionCheckProgramArg = "--version";
- 
-   meta = {
-     description = "Annotation based documentation for your Ansible roles";
+For once a cacert-only nss release :shrug:
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422259
+base-commit: bb73d9a0ceb2d3e2f68b324265936127272845e6

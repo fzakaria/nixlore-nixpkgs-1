@@ -1,23 +1,33 @@
-From: "contre95" <contre95@users.noreply.github.com>
+From: "MichailiK" <MichailiK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Velocidrone
-Date: Sun, 01 Jun 2025 14:29:05 +0000
-Message-ID: <324683.c2927310963@nixpkgs.nixlore.dev>
-In-Reply-To: <324683@nixpkgs.nixlore.dev>
-References: <324683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtas: 1.4.5 -> 1.4.6
+Date: Fri, 04 Jul 2025 19:10:29 +0000
+Message-ID: <325049.c3037086276@nixpkgs.nixlore.dev>
+In-Reply-To: <325049@nixpkgs.nixlore.dev>
+References: <325049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324683#issuecomment-2927310963
-X-GitHub-Login: contre95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325049#issuecomment-3037086276
+X-GitHub-Login: MichailiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I kinda manage to make it work on NixOs using `steam-run` and the Debian Launcher they provider on their website.
- 
+> `undefined symbol: SDL_Log`
+
+Try applying https://github.com/clementgallet/libTAS/commit/779ff0fb0f3accfc62949680d85ecf96b28d18ef as a patch to get around this.
+
+Additionally, you may encounter an `Could not import symbol XIGetSelectedEvents` error, presumably when running libTAS through X11 (which you should do to be able to capture input.) libTAS seems to now depend on `libXi.so.6`, which is packaged as `xorg.libXi` in nixpkgs. So to fix that, make sure libTAS can find the lib. What I did is add a `LD_LIBRARY_PATH` environment variable to the postFixup script:
+
 ```
-UNITY_DISABLE_PLUGINS=1 SDL_VIDEO_FULLSCREEN_HEAD=0 SDL_VIDEO_FULLSCREEN_DISPLAY=0  SDL_VIDEODRIVER=x11  QT_QPA_PLATFORM=xcb steam-run ./Launcher  -screen-width 1280 -screen-height 720
+postFixup = ''
+  wrapProgram $out/bin/libTAS \
+  ...
+  --suffix LD_LIBRARY_PATH : ${
+    lib.makeLibraryPath [
+      xorg.libXi
+    ]
+  } \
+  ...
 ```
 
-FTR, I contacted the Velocidrone team and they responded quite reasonably:
-
-> This is so niche that there would be zero business reason for us to engage in doing specific work on this as in the 8 years we have been providing the simulator we have never until today been asked to do anything with this distribution of Linux.
+If you'd like, I can make a PR to apply both fixes & bump libtas to 1.4.6.

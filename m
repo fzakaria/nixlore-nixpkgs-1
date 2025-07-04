@@ -1,15 +1,35 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [25.05] Alt+Arrow suddenly changes TTY
-Date: Fri, 04 Jul 2025 12:30:15 +0000
-Message-ID: <422331.reopened.1751632215@nixpkgs.nixlore.dev>
-In-Reply-To: <422331@nixpkgs.nixlore.dev>
-References: <422331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] assimp: 5.4.3 -> 6.0.2, modernize
+Date: Fri, 04 Jul 2025 12:33:09 +0000
+Message-ID: <422357.c3036064710@nixpkgs.nixlore.dev>
+In-Reply-To: <422357@nixpkgs.nixlore.dev>
+References: <422357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422331
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422357#issuecomment-3036064710
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422357 --package kdePackages.qt3d --package assimp --package pkgsi686Linux.assimp`
+Commit: `521e3e5eca0d2f076fb4472ef5a36011b1a15559`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- assimp
+- assimp.dev (assimp.dev.dev, assimp.dev.lib)
+- assimp.lib (assimp.lib.dev, assimp.lib.lib)
+- kdePackages.qt3d
+- kdePackages.qt3d.debug (kdePackages.qt3d.debug.debug, kdePackages.qt3d.debug.dev)
+- kdePackages.qt3d.dev (kdePackages.qt3d.dev.debug, kdePackages.qt3d.dev.dev)
+- pkgsi686Linux.assimp
+- pkgsi686Linux.assimp.dev (pkgsi686Linux.assimp.dev.dev, pkgsi686Linux.assimp.dev.lib)
+- pkgsi686Linux.assimp.lib (pkgsi686Linux.assimp.lib.dev, pkgsi686Linux.assimp.lib.lib)

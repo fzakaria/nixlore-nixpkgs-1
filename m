@@ -1,37 +1,42 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "tanordheim" <tanordheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
-Date: Thu, 03 Jul 2025 23:31:07 +0000
-Message-ID: <419026.rc2183929707@nixpkgs.nixlore.dev>
-In-Reply-To: <419026.rc2180754568@nixpkgs.nixlore.dev>
-References: <419026@nixpkgs.nixlore.dev> <419026.rc2180754568@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 07:53:24 +0000
+Message-ID: <419026.c3034879811@nixpkgs.nixlore.dev>
+In-Reply-To: <419026@nixpkgs.nixlore.dev>
+References: <419026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#discussion_r2183929707
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3034879811
+X-GitHub-Login: tanordheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -155,6 +155,18 @@ let
-> [...]
-> +      $out/*/bin/*/linux/*/lib/python3.8/lib-dynload/* \
-> +      $out/*/plugins/*/bin/*/linux/*/lib/liblldb.so \
-> +      $out/*/plugins/*/bin/*/linux/*/lib/python3.8/lib-dynload/* |
-> +    xargs patchelf \
-> +      --replace-needed libssl.so.10 libssl.so \
-> +      --replace-needed libcrypto.so.10 libcrypto.so \
-> +      --replace-needed libcrypt.so.1 libcrypt.so \
-> +      ${lib.optionalString stdenv.hostPlatform.isAarch64 "--replace-needed libxml2.so.2 libxml2.so"}
+2025.1.4 also fails on my aarch64 system (see https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3031266695), I can see this error in the Rider backend logs:
 
-We only support aarch64:
 ```
-$ jq keys < pkgs/applications/editors/jetbrains/bin/versions.json
-[
-  "aarch64-darwin",
-  "aarch64-linux",
-  "x86_64-darwin",
-  "x86_64-linux"
-]
+/nix/store/9mkdry3qvkz2j00yvazmikppr9ciczia-rider-2025.1.4/rider/lib/ReSharperHost/linux-arm64/Rider.Backend --runtimeconfig /nix/store/9mkdry3qvkz2j00yvazmikppr9ciczia-rider-2025.1.4/rider/lib/ReSharperHost/Rider.Backend.netcore.runtimeconfig.json --Port=37935 --enablecpp
+Process terminated. Couldn't find a valid ICU package installed on the system. Please install libicu (or icu-libs) using your package manager and try again. Alternatively you can set the configuration flag System.Globalization.Invariant to true if you want to run with no globalization support. Please see https://aka.ms/dotnet-missing-libicu for more information.
+   at System.Environment.FailFast(System.String)
+   at System.Globalization.GlobalizationMode+Settings..cctor()
+   at System.Globalization.CultureData.CreateCultureWithInvariantData()
+   at System.Globalization.CultureData.get_Invariant()
+   at System.Globalization.CultureInfo..cctor()
+   at System.Globalization.CultureInfo.get_CurrentCulture()
+   at System.String.StartsWith(System.String, System.StringComparison)
+   at JetBrains.HabitatDetector.Impl.Linux.LinuxHelper.ConvertToLibC(System.String)
+   at JetBrains.HabitatDetector.Impl.Linux.LinuxHelper.GetElfInfo(System.IO.Stream)
+   at JetBrains.HabitatDetector.Impl.Linux.LinuxHelper.GetElfInfo(System.String)
+   at JetBrains.HabitatDetector.Impl.Linux.LinuxHelper.GetElfInfo()
+   at JetBrains.HabitatDetector.Impl.Helper..cctor()
+   at JetBrains.HabitatDetector.HabitatInfo.get_ClrImplementation()
+   at JetBrains.Util.PlatformUtil.get_IsRunningOnCore()
+   at JetBrains.Util.PlatformUtil..cctor()
+   at JetBrains.Util.PlatformUtil.get_IsRunningOnCore()
+   at JetBrains.Util.ProcessorUtil.GetProcessorCountWithAffinityMask()
+   at JetBrains.Util.Utils.StartupMeasurer..cctor()
+   at JetBrains.Util.Utils.StartupMeasurer.StartRecording()
+   at JetBrains.Rider.Backend.Product.RiderBackendProgram.Main()
 ```
-However I went with your suggestion, no reason for the code to not be more general. :slightly_smiling_face:
+
+The Rider version in nixpkgs unstable (2025.1.2) works just fine.

@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-development: 0.0.81 -> 0.0.83
-Date: Fri, 04 Jul 2025 15:02:10 +0000
-Message-ID: <422440.patch.495d226da075@nixpkgs.nixlore.dev>
-In-Reply-To: <422440@nixpkgs.nixlore.dev>
-References: <422440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clightning: add postgresql support
+Date: Fri, 04 Jul 2025 15:03:15 +0000
+Message-ID: <422151.rc2185586755@nixpkgs.nixlore.dev>
+In-Reply-To: <422151.rc2183306595@nixpkgs.nixlore.dev>
+References: <422151@nixpkgs.nixlore.dev> <422151.rc2183306595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422440/commits/495d226da075cba4c746defc6ed8fd1734109209
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422151#discussion_r2185586755
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cl/clightning/package.nix b/pkgs/by-name/cl/clightning/package.nix
+> @@ -62,12 +63,21 @@ stdenv.mkDerivation rec {
+> [...]
+> +  postPatch = ''
+> +      # Force PostgreSQL detection in configure script
+> +    sed -i configure \
+> +      -e '/We need a database, but neither sqlite3 nor postgres found/c\echo "PostgreSQL forced via Nix build"' \
+> +      -e 's/^HAVE_POSTGRES=.*/HAVE_POSTGRES=1/' \
+> +      -e "s|^POSTGRES_INCLUDE=.*|POSTGRES_INCLUDE=\"-I${postgresql.dev}/include\"|" \
+> +      -e "s|^POSTGRES_LDLIBS=.*|POSTGRES_LDLIBS=\"-L${postgresql.lib}/lib -lpq\"|"
+> +  '' +
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 1fa893d7f7dc..69ac5d349662 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -12,7 +12,7 @@ let
-         stable = "0.0.98";
-         ptb = "0.0.148";
-         canary = "0.0.702";
--        development = "0.0.81";
-+        development = "0.0.83";
-       }
-     else
-       {
-@@ -38,7 +38,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-njkuWtk+359feEYtWJSDukvbD5duXuRIr1m5cJVhNvs=";
-+        hash = "sha256-KpZ90VekGf3KNpNpFfZlVXorv86yK1OuY0uqgBuWIQ4=";
-       };
-     };
-     x86_64-darwin = {
+Will you update the PR to contain this improvement?

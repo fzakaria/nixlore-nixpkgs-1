@@ -1,60 +1,65 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] assimp: 5.4.3 -> 6.0.2, modernize
-Date: Fri, 04 Jul 2025 09:30:18 +0000
-Message-ID: <422357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] assimp: 5.4.3 -> 6.0.2
+Date: Fri, 04 Jul 2025 09:30:19 +0000
+Message-ID: <422357.patch.e2d2b2c0247c@nixpkgs.nixlore.dev>
+In-Reply-To: <422357@nixpkgs.nixlore.dev>
+References: <422357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422357/commits/e2d2b2c0247cf32ae3ee081f3a094d698a3d19bd
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Release notes:
+Release notes:
 https://github.com/assimp/assimp/releases/tag/v6.0.2
 https://github.com/assimp/assimp/releases/tag/v6.0.1
 https://github.com/assimp/assimp/releases/tag/v6.0.0
 
-## Security fixes:
+Security fixes:
 CVE-2025-2751: https://github.com/advisories/GHSA-345v-qrhv-w227
 CVE-2025-2757: https://github.com/advisories/GHSA-4p6w-747g-444c
 CVE-2025-2750: https://github.com/advisories/GHSA-6x45-4j6r-r8x8
 CVE-2025-3158: https://github.com/advisories/GHSA-6r79-vpvw-rfjj
 
-## Supersedes:
+Supersedes:
 https://github.com/NixOS/nixpkgs/pull/412783
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/as/assimp/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422357
-base-commit: 9bfd85c98c4531f21814121b6dcd86d34a441d79
+diff --git a/pkgs/by-name/as/assimp/package.nix b/pkgs/by-name/as/assimp/package.nix
+index 33a3a0b5de58..ce40511fb1e2 100644
+--- a/pkgs/by-name/as/assimp/package.nix
++++ b/pkgs/by-name/as/assimp/package.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "assimp";
+-  version = "5.4.3";
++  version = "6.0.2";
+   outputs = [
+     "out"
+     "lib"
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     owner = "assimp";
+     repo = "assimp";
+     rev = "v${version}";
+-    hash = "sha256-sOYhYHBz3Tg+pi1OIJ1mGmsjEc6dPO6nFH0aolfpLRA=";
++    hash = "sha256-ixtqK+3iiL17GEbEVHz5S6+gJDDQP7bVuSfRMJMGEOY=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -29,11 +29,6 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DASSIMP_BUILD_ASSIMP_TOOLS=ON" ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString ([
+-    # Needed with GCC 12
+-    "-Wno-error=array-bounds"
+-  ]);
+-
+   meta = with lib; {
+     description = "Library to import various 3D model formats";
+     mainProgram = "assimp";

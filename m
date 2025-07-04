@@ -1,50 +1,131 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudflared: enable darwin tests
-Date: Fri, 04 Jul 2025 19:02:28 +0000
-Message-ID: <422487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudflared: enable darwin tests
+Date: Fri, 04 Jul 2025 19:02:29 +0000
+Message-ID: <422487.patch.e34f36968e9b@nixpkgs.nixlore.dev>
+In-Reply-To: <422487@nixpkgs.nixlore.dev>
+References: <422487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422487/commits/e34f36968e9bdc5b1a87bf6d2be7c2b7e3966e18
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are no longer broken on Darwin, even with sandbox enabled.
-
-Edit: some tests turned out to be really flaky, disabling them.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [X] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/cl/cloudflared/package.nix | 102 ++++++++++++++----------
+ 1 file changed, 58 insertions(+), 44 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422487
-base-commit: 265550a16842b79f976270ece6ba12fab2d0116f
+diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
+index 9dd0007a36ac..d4986e4d8872 100644
+--- a/pkgs/by-name/cl/cloudflared/package.nix
++++ b/pkgs/by-name/cl/cloudflared/package.nix
+@@ -27,50 +27,64 @@ buildGoModule rec {
+     "-X github.com/cloudflare/cloudflared/cmd/cloudflared/updater.BuiltForPackageManager=nixpkgs"
+   ];
+ 
+-  preCheck = ''
+-    # Workaround for: sshgen_test.go:74: mkdir /homeless-shelter/.cloudflared: no such file or directory
+-    export HOME="$(mktemp -d)"
+-
+-    # Workaround for: protocol_test.go:11:
+-    #   lookup protocol-v2.argotunnel.com on [::1]:53: read udp [::1]:51876->[::1]:53: read: connection refused
+-    substituteInPlace "edgediscovery/protocol_test.go" \
+-      --replace "TestProtocolPercentage" "SkipProtocolPercentage"
+-
+-    # Workaround for: origin_icmp_proxy_test.go:46:
+-    #   cannot create ICMPv4 proxy: socket: permission denied nor ICMPv6 proxy: socket: permission denied
+-    substituteInPlace "ingress/origin_icmp_proxy_test.go" \
+-      --replace "TestICMPRouterEcho" "SkipICMPRouterEcho"
+-
+-    # Workaround for: origin_icmp_proxy_test.go:110:
+-    #   cannot create ICMPv4 proxy: socket: permission denied nor ICMPv6 proxy: socket: permission denied
+-    substituteInPlace "ingress/origin_icmp_proxy_test.go" \
+-      --replace "TestConcurrentRequestsToSameDst" "SkipConcurrentRequestsToSameDst"
+-
+-    # Workaround for: origin_icmp_proxy_test.go:242:
+-    #   cannot create ICMPv4 proxy: socket: permission denied nor ICMPv6 proxy: socket: permission denied
+-    substituteInPlace "ingress/origin_icmp_proxy_test.go" \
+-      --replace "TestICMPRouterRejectNotEcho" "SkipICMPRouterRejectNotEcho"
+-
+-    # Workaround for: origin_icmp_proxy_test.go:108:
+-    #   Received unexpected error: cannot create ICMPv4 proxy: Group ID 100 is not between ping group 65534 to 65534 nor ICMPv6 proxy: socket: permission denied
+-    substituteInPlace "ingress/origin_icmp_proxy_test.go" \
+-      --replace "TestTraceICMPRouterEcho" "SkipTraceICMPRouterEcho"
+-
+-    # Workaround for: icmp_posix_test.go:28: socket: permission denied
+-    substituteInPlace "ingress/icmp_posix_test.go" \
+-      --replace "TestFunnelIdleTimeout" "SkipFunnelIdleTimeout"
+-
+-    # Workaround for: icmp_posix_test.go:88: Received unexpected error: Group ID 100 is not between ping group 65534 to 65534
+-    substituteInPlace "ingress/icmp_posix_test.go" \
+-      --replace "TestReuseFunnel" "SkipReuseFunnel"
+-
+-    # Workaround for: manager_test.go:197:
+-    #   Should be false
+-    substituteInPlace "datagramsession/manager_test.go" \
+-      --replace "TestManagerCtxDoneCloseSessions" "SkipManagerCtxDoneCloseSessions"
+-  '';
+-
+-  doCheck = !stdenv.hostPlatform.isDarwin;
++  preCheck =
++    ''
++      # Workaround for: sshgen_test.go:74: mkdir /homeless-shelter/.cloudflared: no such file or directory
++      export HOME="$(mktemp -d)"
++
++      # Workaround for: protocol_test.go:11:
++      #   lookup protocol-v2.argotunnel.com on [::1]:53: read udp [::1]:51876->[::1]:53: read: connection refused
++      substituteInPlace "edgediscovery/protocol_test.go" \
++        --replace "TestProtocolPercentage" "SkipProtocolPercentage"
++
++      # Workaround for: origin_icmp_proxy_test.go:46:
++      #   cannot create ICMPv4 proxy: socket: permission denied nor ICMPv6 proxy: socket: permission denied
++      substituteInPlace "ingress/origin_icmp_proxy_test.go" \
++        --replace "TestICMPRouterEcho" "SkipICMPRouterEcho"
++
++      # Workaround for: origin_icmp_proxy_test.go:110:
++      #   cannot create ICMPv4 proxy: socket: permission denied nor ICMPv6 proxy: socket: permission denied
++      substituteInPlace "ingress/origin_icmp_proxy_test.go" \
++        --replace "TestConcurrentRequestsToSameDst" "SkipConcurrentRequestsToSameDst"
++
++      # Workaround for: origin_icmp_proxy_test.go:242:
++      #   cannot create ICMPv4 proxy: socket: permission denied nor ICMPv6 proxy: socket: permission denied
++      substituteInPlace "ingress/origin_icmp_proxy_test.go" \
++        --replace "TestICMPRouterRejectNotEcho" "SkipICMPRouterRejectNotEcho"
++
++      # Workaround for: origin_icmp_proxy_test.go:108:
++      #   Received unexpected error: cannot create ICMPv4 proxy: Group ID 100 is not between ping group 65534 to 65534 nor ICMPv6 proxy: socket: permission denied
++      substituteInPlace "ingress/origin_icmp_proxy_test.go" \
++        --replace "TestTraceICMPRouterEcho" "SkipTraceICMPRouterEcho"
++
++      # Workaround for: icmp_posix_test.go:28: socket: permission denied
++      substituteInPlace "ingress/icmp_posix_test.go" \
++        --replace "TestFunnelIdleTimeout" "SkipFunnelIdleTimeout"
++
++      # Workaround for: icmp_posix_test.go:88: Received unexpected error: Group ID 100 is not between ping group 65534 to 65534
++      substituteInPlace "ingress/icmp_posix_test.go" \
++        --replace "TestReuseFunnel" "SkipReuseFunnel"
++
++      # Workaround for: manager_test.go:197:
++      #   Should be false
++      substituteInPlace "datagramsession/manager_test.go" \
++        --replace "TestManagerCtxDoneCloseSessions" "SkipManagerCtxDoneCloseSessions"
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      # Workaround for panic: test timed out after 10m0s
++      substituteInPlace "quic/safe_stream_test.go" \
++        --replace-fail "TestSafeStreamClose" "SkipSafeStreamClose"
++
++      # Workaround for: []connection.Event(nil) does not contain connection.Event{Index:0x0, EventType:5, Location:"", Protocol:0, URL:"", EdgeAddress:net.IP(nil)}
++      substituteInPlace "connection/http2_test.go" \
++        --replace-fail "TestGracefulShutdownHTTP2" "SkipGracefulShutdownHTTP2"
++
++      # Workaround for: Fail in goroutine after TestReadServerEvent_InvalidWebSocketMessageType has completed
++      substituteInPlace "management/events_test.go" \
++        --replace-fail "TestReadServerEvent" "SkipReadServerEvent"
++    '';
++
++  __darwinAllowLocalNetworking = true;
+ 
+   passthru = {
+     tests.simple = callPackage ./tests.nix { inherit version; };

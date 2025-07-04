@@ -1,31 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: 3.113 -> 3.113.1
-Date: Fri, 04 Jul 2025 10:26:48 +0000
-Message-ID: <422259.rc2184985217@nixpkgs.nixlore.dev>
-In-Reply-To: <422259.rc2184453961@nixpkgs.nixlore.dev>
-References: <422259@nixpkgs.nixlore.dev> <422259.rc2184453961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] assimp: 5.4.3 -> 6.0.2, modernize
+Date: Fri, 04 Jul 2025 10:28:06 +0000
+Message-ID: <422357.c3035430439@nixpkgs.nixlore.dev>
+In-Reply-To: <422357@nixpkgs.nixlore.dev>
+References: <422357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422259#discussion_r2184985217
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422357#issuecomment-3035430439
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
-> @@ -23,7 +23,7 @@ let
->      lib.concatStringsSep "\n\n" extraCertificateStrings
->    );
->  
-> -  srcVersion = "3.113";
-> +  srcVersion = "3.113.1";
+## `nixpkgs-review` result
 
-Let the record show, that I used 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
- nix-update --build --commit cacert --version 3.113.1
-```
+Command: `nixpkgs-review pr 422357 --package assimp --package kdePackages.qt3d`
+Commit: `27661a1142bada4e445b65c239ba3ca743a3cd22`
 
-And this was the result. :melting_face: 
+---
+### `aarch64-darwin`
 
-Thanks for being so attentive.
+  :white_check_mark: 5 packages built:
+
+- assimp
+- assimp.dev (assimp.dev.dev, assimp.dev.lib)
+- assimp.lib (assimp.lib.dev, assimp.lib.lib)
+- kdePackages.qt3d
+- kdePackages.qt3d.dev (kdePackages.qt3d.dev.dev)

@@ -1,34 +1,34 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] php81: 8.1.32 -> 8.1.33
-Date: Fri, 04 Jul 2025 05:36:36 +0000
-Message-ID: <422287.patch.b5309c004685@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] php82: 8.2.28 -> 8.2.29
+Date: Fri, 04 Jul 2025 05:36:37 +0000
+Message-ID: <422287.patch.f8792321d725@nixpkgs.nixlore.dev>
 In-Reply-To: <422287@nixpkgs.nixlore.dev>
 References: <422287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422287/commits/b5309c0046853bb20b4aeb6fd43998f8645e81e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422287/commits/f8792321d725579e3c36a5c8f59049ce0d5b135f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://www.php.net/ChangeLog-8.php#8.1.33
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.2.29
 ---
- pkgs/development/interpreters/php/8.1.nix | 4 ++--
+ pkgs/development/interpreters/php/8.2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index d969e6c65a66..cc5fef956dcf 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
+diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
+index c7c9ba75fa7c..63f25b21ba66 100644
+--- a/pkgs/development/interpreters/php/8.2.nix
++++ b/pkgs/development/interpreters/php/8.2.nix
 @@ -4,8 +4,8 @@ let
    base = callPackage ./generic.nix (
-     (removeAttrs _args [ "fetchpatch" ])
+     _args
      // {
--      version = "8.1.32";
--      hash = "sha256-oE/dPfBflI34qPLF0nq1TB9DgixSXzH9IMGaKCRS0Hw=";
-+      version = "8.1.33";
-+      hash = "sha256-tlU0UYQcGlaYZdf9yDAkYh7kQ0zY+/6woxWIrJxwaF8=";
+-      version = "8.2.28";
+-      hash = "sha256-KRnMG5IZCljcF5BLkuYmYAuWzkmkxy53UTeGpEBqzOU=";
++      version = "8.2.29";
++      hash = "sha256-UZeejRmMut4qrU/+n1PdPwT5YC0wieWXmYXgWK3kJnw=";
      }
    );
  in

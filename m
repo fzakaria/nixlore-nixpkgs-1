@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-exploitdb: 0.6.0 -> 0.6.1
-Date: Fri, 04 Jul 2025 04:31:04 +0000
-Message-ID: <422277.patch.2cf70c09a6d2@nixpkgs.nixlore.dev>
-In-Reply-To: <422277@nixpkgs.nixlore.dev>
-References: <422277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] code-cursor: 1.1.3 -> 1.2.1
+Date: Fri, 04 Jul 2025 04:32:26 +0000
+Message-ID: <422271.r2985469695@nixpkgs.nixlore.dev>
+In-Reply-To: <422271@nixpkgs.nixlore.dev>
+References: <422271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422277/commits/2cf70c09a6d216387104e218fb643d70d5c2ed00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422271#pullrequestreview-2985469695
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-exploitdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/go-exploitdb/package.nix b/pkgs/by-name/go/go-exploitdb/package.nix
-index dc97c37de83b..68e01fffef22 100644
---- a/pkgs/by-name/go/go-exploitdb/package.nix
-+++ b/pkgs/by-name/go/go-exploitdb/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "go-exploitdb";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "vulsio";
-     repo = "go-exploitdb";
-     tag = "v${version}";
--    hash = "sha256-Mihy8qk9lQKXFn6Hx1QaHfrhuxq3WOCC3XdtIx3K8Ds=";
-+    hash = "sha256-2ldb+u5C9BdDOXzyuDxHgJ65Iot/+E4KCC6sm8nHv0U=";
-   };
- 
--  vendorHash = "sha256-Ya8l7BNRwsN1N9CpeiKGzJXHIvqrqcQphtvi+7DqwME=";
-+  vendorHash = "sha256-GEMwuVTHamNX/A6Btslp4pmYJd4lylrjw7w/0Q/wKF8=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

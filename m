@@ -1,57 +1,69 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] audit: build with libcap_ng
-Date: Fri, 04 Jul 2025 14:09:58 +0000
-Message-ID: <422427.patch.4db1e1cf1356@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] libmtp: fix built against `gettext-0.25`
+Date: Fri, 04 Jul 2025 14:09:59 +0000
+Message-ID: <422427.patch.be84b9978a39@nixpkgs.nixlore.dev>
 In-Reply-To: <422427@nixpkgs.nixlore.dev>
 References: <422427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422427/commits/4db1e1cf1356bf7569db932fb339efa83657ee5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422427/commits/be84b9978a3916e6e480e24f04e1988ba3071fea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See auditd-plugins(5) for motivation:
-> When the audit daemon starts your plugin, you will be running as root.
-> If you do not need root privileges, you should change uid/gid to lower
-> chances of being a target for exploit. If you need to retain capabilities,
-> using libcap-ng is the simplest way.
+Without the change the build fails as:
 
-`libcap_ng` is already in the closure via util-linux and thus does not
-unnecessarily bloat the system. It is also a very sane idea to allow
-plugins to drop privileges if they already conveniently support it.
+    configure.ac:265: the top level
+    configure:14220: error: possibly undefined macro: AC_LIB_PREPARE_PREFIX
+      If this token and others are legitimate, please use m4_pattern_allow.
+      See the Autoconf documentation.
 ---
- pkgs/by-name/au/audit/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/li/libmtp/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
-index ba908eddbd8f..62732842d66a 100644
---- a/pkgs/by-name/au/audit/package.nix
-+++ b/pkgs/by-name/au/audit/package.nix
-@@ -10,6 +10,7 @@
-   python3,
-   swig,
-   pkgsCross,
-+  libcap_ng,
+diff --git a/pkgs/by-name/li/libmtp/package.nix b/pkgs/by-name/li/libmtp/package.nix
+index d3edc7c2cf41..f5c2eb548f08 100644
+--- a/pkgs/by-name/li/libmtp/package.nix
++++ b/pkgs/by-name/li/libmtp/package.nix
+@@ -3,6 +3,7 @@
+   autoconf,
+   automake,
+   fetchFromGitHub,
++  fetchpatch,
+   gettext,
+   lib,
+   libiconv,
+@@ -23,6 +24,20 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-hIH6W8qQ6DB4ST7SlFz6CCnLsEGOWgmUb9HoHMNA3wY=";
+   };
  
-   # Enabling python support while cross compiling would be possible, but the
-   # configure script tries executing python to gather info instead of relying on
-@@ -78,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
++  patches = [
++    # gettext-0.25 support
++    (fetchpatch {
++      name = "gettext-0.25.patch";
++      url = "https://github.com/libmtp/libmtp/commit/5e53ee68e61cc6547476b942b6aa9776da5d4eda.patch";
++      hash = "sha256-eXDNDHg8K+ZiO9n4RqQPJrh4V9GNiK/ZxZOA/oIX83M=";
++    })
++    (fetchpatch {
++      name = "gettext-0.25-p2.patch";
++      url = "https://github.com/libmtp/libmtp/commit/122eb9d78b370955b9c4d7618b12a2429f01b81a.patch";
++      hash = "sha256-Skqr6REBl/Egf9tS5q8k5qmEhFY+rG2fymbiu9e4Mho=";
++    })
++  ];
++
+   outputs = [
+     "bin"
+     "dev"
+@@ -41,7 +56,10 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [
-     bash
-+    libcap_ng
-   ];
+   propagatedBuildInputs = [ libusb1 ];
  
-   configureFlags = [
-@@ -86,6 +88,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "--disable-zos-remote"
-     "--with-arm"
-     "--with-aarch64"
-+    # capability dropping, currently mostly for plugins as those get spawned as root
-+    # see auditd-plugins(5)
-+    "--with-libcap-ng=yes"
-     (if enablePython then "--with-python" else "--without-python")
-   ];
+-  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
++  preConfigure = ''
++    autopoint -f
++    NOCONFIGURE=1 ./autogen.sh
++  '';
+ 
+   configureFlags = [ "--with-udev=${placeholder "out"}/lib/udev" ];
  

@@ -1,46 +1,99 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sby: cleanup
-Date: Fri, 04 Jul 2025 15:30:02 +0000
-Message-ID: <422446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sby: cleanup
+Date: Fri, 04 Jul 2025 15:30:03 +0000
+Message-ID: <422446.patch.d5a615f27848@nixpkgs.nixlore.dev>
+In-Reply-To: <422446@nixpkgs.nixlore.dev>
+References: <422446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422446/commits/d5a615f278484b40439e0c59fe3e95e62daa3103
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/sb/sby/package.nix | 36 ++++++++++++++++-----------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422446
-base-commit: 751890b33476e0a9311b3534bccb60b13286ce9d
+diff --git a/pkgs/by-name/sb/sby/package.nix b/pkgs/by-name/sb/sby/package.nix
+index 8ac2b53c0824..c26a3906c79f 100644
+--- a/pkgs/by-name/sb/sby/package.nix
++++ b/pkgs/by-name/sb/sby/package.nix
+@@ -17,28 +17,17 @@ let
+   pythonEnv = python3.withPackages (ps: with ps; [ click ]);
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "sby";
+   version = "0.56";
+ 
+   src = fetchFromGitHub {
+     owner = "YosysHQ";
+     repo = "sby";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-uKndGUoLbG7SBhsOSYyM/v9g33pq7zFFajzvTUYa7NY=";
+   };
+ 
+-  nativeCheckInputs = [
+-    python3
+-    python3.pkgs.xmlschema
+-    yosys
+-    boolector
+-    yices
+-    z3
+-    aiger
+-    btor2tools
+-  ];
+-
+   postPatch = ''
+     patchShebangs --build \
+       docs/source/conf.py \
+@@ -54,9 +43,9 @@ stdenv.mkDerivation rec {
+ 
+     # Fix various executable references
+     substituteInPlace sbysrc/sby_core.py \
+-      --replace-fail '"/usr/bin/env", "bash"' '"${bash}/bin/bash"' \
+-      --replace-fail ', "btormc"'             ', "${boolector}/bin/btormc"' \
+-      --replace-fail ', "aigbmc"'             ', "${aiger}/bin/aigbmc"'
++      --replace-fail '"/usr/bin/env", "bash"' '"${lib.getExe bash}"' \
++      --replace-fail ', "btormc"'             ', "${lib.getExe' boolector "btormc"}"' \
++      --replace-fail ', "aigbmc"'             ', "${lib.getExe' aiger "aigbmc"}"'
+ 
+     substituteInPlace sbysrc/sby_core.py \
+       --replace-fail '##yosys-program-prefix##' '"${yosys}/bin/"'
+@@ -64,7 +53,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace sbysrc/sby.py \
+       --replace-fail '/usr/bin/env python3' '${pythonEnv}/bin/python'
+     substituteInPlace sbysrc/sby_autotune.py \
+-      --replace-fail '["btorsim", "--vcd"]' '["${btor2tools}/bin/btorsim", "--vcd"]'
++      --replace-fail '["btorsim", "--vcd"]' '["${lib.getExe' btor2tools "btorsim"}", "--vcd"]'
+   '';
+ 
+   dontBuild = true;
+@@ -80,6 +69,17 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  nativeCheckInputs = [
++    python3
++    python3.pkgs.xmlschema
++    yosys
++    boolector
++    yices
++    z3
++    aiger
++    btor2tools
++  ];
++
+   doCheck = true;
+ 
+   checkPhase = ''
+@@ -100,4 +100,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "sby";
+     platforms = lib.platforms.all;
+   };
+-}
++})

@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-generate-config: remove extra indentation in flake output
-Date: Fri, 04 Jul 2025 19:48:28 +0000
-Message-ID: <420274.merged.1751658508@nixpkgs.nixlore.dev>
-In-Reply-To: <420274@nixpkgs.nixlore.dev>
-References: <420274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] feat(git-fleet): add git fleet package
+Date: Fri, 04 Jul 2025 19:49:22 +0000
+Message-ID: <420327.c3037148853@nixpkgs.nixlore.dev>
+In-Reply-To: <420327@nixpkgs.nixlore.dev>
+References: <420327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420327#issuecomment-3037148853
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3376b10c736c2b49a43561b2a4b642b57bfc0914.
+Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) when naming your commits.

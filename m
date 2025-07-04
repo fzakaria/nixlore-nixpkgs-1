@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.twpayne.vscode-testscript: 0.0.6 -> 0.0.7
-Date: Fri, 04 Jul 2025 10:37:26 +0000
-Message-ID: <422375.patch.b108b7e4236e@nixpkgs.nixlore.dev>
-In-Reply-To: <422375@nixpkgs.nixlore.dev>
-References: <422375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bongocat: init at 0.6.2
+Date: Fri, 04 Jul 2025 10:38:31 +0000
+Message-ID: <422358.rc2185014352@nixpkgs.nixlore.dev>
+In-Reply-To: <422358.rc2184875660@nixpkgs.nixlore.dev>
+References: <422358@nixpkgs.nixlore.dev> <422358.rc2184875660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422375/commits/b108b7e4236e4985ef0ddb6c68b3cba3750c0dc1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422358#discussion_r2185014352
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bo/bongocat/package.nix b/pkgs/by-name/bo/bongocat/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    gtk3
+> +    webkitgtk_4_1
+> +    libayatana-appindicator
+> +    cacert
+> +    libXtst
+> +  ];
+> +
+> +  patchPhase = ''
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 2f4d095047fa..8e391ed616de 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4942,8 +4942,8 @@ let
-         mktplcRef = {
-           name = "vscode-testscript";
-           publisher = "twpayne";
--          version = "0.0.6";
--          hash = "sha256-y8Esm6nnLf+4FPxy4aZxrTPOxx+zoWm7mUrxZ1dsPyM=";
-+          version = "0.0.7";
-+          hash = "sha256-M7uowipFpEVqY6foLbOLMB0AI+DrXj/h25+EceiwlMw=";
-         };
-         meta = {
-           description = "Syntax highlighting support for testscript";
+Yes, during the Tauri build, if createUpdaterArtifacts is true (or not explicitly set to false), it tries to generate updater artifacts, which requires a private key for signing.
+In a sandboxed environment like Nix, where no private key is available, the build fails.
+That's why I had to explicitly disable createUpdaterArtifacts using jq or patching `tauri.conf.json`

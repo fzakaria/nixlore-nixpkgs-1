@@ -1,15 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "maddiehorger-fr" <maddiehorger-fr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jextract: 2024-03-13 -> 2025-01-22 (JDK 23)
-Date: Wed, 02 Jul 2025 22:54:03 +0000
-Message-ID: <384028.c3029569006@nixpkgs.nixlore.dev>
-In-Reply-To: <384028@nixpkgs.nixlore.dev>
-References: <384028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-bindata-assetfs: unstable-2022-04-12 -> unstable-2025-02-01
+Date: Fri, 04 Jul 2025 19:42:23 +0000
+Message-ID: <383987.closed.1751658143@nixpkgs.nixlore.dev>
+In-Reply-To: <383987@nixpkgs.nixlore.dev>
+References: <383987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384028#issuecomment-3029569006
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383987
+X-GitHub-Login: maddiehorger-fr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #412232 was merged, but I'll leave this open until I've verified that the merged jextract works for me.
+Closed without merging.

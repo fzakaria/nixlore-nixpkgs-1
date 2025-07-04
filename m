@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: 3.113 -> 3.113.1
-Date: Fri, 04 Jul 2025 13:48:19 +0000
-Message-ID: <422259.merged.1751636899@nixpkgs.nixlore.dev>
-In-Reply-To: <422259@nixpkgs.nixlore.dev>
-References: <422259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] cacert: 3.113 -> 3.113.1
+Date: Fri, 04 Jul 2025 13:49:04 +0000
+Message-ID: <422424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422259
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422424
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7f1ede96bf4d86c3c327b5a2dc0b4c8922377594.
+Bot-based backport to `staging-25.05`, triggered by a label in #422259.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422424
+base-commit: cbc4a2738e250a90a32a0d03140bc88a15ba3ede

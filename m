@@ -1,29 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysbar: init at 0-unstable-2026-08-12
-Date: Fri, 04 Jul 2025 12:34:25 +0000
-Message-ID: <422396.rc2185254231@nixpkgs.nixlore.dev>
-In-Reply-To: <422396.patch.b5c766ecefa1@nixpkgs.nixlore.dev>
-References: <422396@nixpkgs.nixlore.dev> <422396.patch.b5c766ecefa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] workflows/labels: manage "needs: reviewer" label
+Date: Fri, 04 Jul 2025 12:35:02 +0000
+Message-ID: <422403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422396#discussion_r2185254231
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422403
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/sysbar/package.nix b/pkgs/by-name/sy/sysbar/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +  NIX_CFLAGS_COMPILE = [ "-I${libnl.dev}/include/libnl3" ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    make install PREFIX=$out
-> +    runHook postInstall
-> +  '';
+Bot-based backport to `release-25.05`, triggered by a label in #422069.
 
-```suggestion
-  installFlags = [ "PREFIX=$(out)" ];
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422403
+base-commit: 4c9f5667d8ce279ab424ec06db827bd6eb924da7

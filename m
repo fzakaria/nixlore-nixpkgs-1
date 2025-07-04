@@ -1,48 +1,45 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: do not create result symlink in test/dry-activate
-Date: Fri, 04 Jul 2025 19:12:43 +0000
-Message-ID: <422490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild-ng: do not create result symlink in test/dry-activate
+Date: Fri, 04 Jul 2025 19:12:44 +0000
+Message-ID: <422490.patch.283d016460cb@nixpkgs.nixlore.dev>
+In-Reply-To: <422490@nixpkgs.nixlore.dev>
+References: <422490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422490/commits/283d016460cbb46c78c1c942554da92dc16fbd50
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #170000.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py | 3 ++-
+ pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py        | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422490
-base-commit: d3cd84d2b2ba88e0b5d91ccdbb0737cdc9726b56
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+index 5261a453fc57..4e01d6ba185f 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/services.py
+@@ -134,7 +134,8 @@ def _build_system(
+     flake_common_flags: Args,
+ ) -> Path:
+     dry_run = action == Action.DRY_BUILD
+-    no_link = action in (Action.SWITCH, Action.BOOT)
++    # actions that we will not add a /result symlink in CWD
++    no_link = action in (Action.SWITCH, Action.BOOT, Action.TEST, Action.DRY_ACTIVATE)
+ 
+     match (action, args.rollback, build_host, flake):
+         case (Action.SWITCH | Action.BOOT, True, _, _):
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+index 52aa00ccf5c5..c49bb43d3445 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_main.py
+@@ -1020,6 +1020,7 @@ def test_execute_test_flake(mock_run: Mock, tmp_path: Path) -> None:
+                     "build",
+                     "--print-out-paths",
+                     'github:user/repo#nixosConfigurations."hostname".config.system.build.toplevel',
++                    "--no-link",
+                 ],
+                 check=True,
+                 stdout=PIPE,

@@ -1,19 +1,29 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vue-language-server: 2.2.8 -> 3.0.1
-Date: Fri, 04 Jul 2025 04:52:06 +0000
-Message-ID: <422276.c3034513493@nixpkgs.nixlore.dev>
-In-Reply-To: <422276@nixpkgs.nixlore.dev>
-References: <422276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warp-lang: 1.7.2.post1 -> 1.8.0
+Date: Fri, 04 Jul 2025 04:53:06 +0000
+Message-ID: <422104.c3034515952@nixpkgs.nixlore.dev>
+In-Reply-To: <422104@nixpkgs.nixlore.dev>
+References: <422104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422276#issuecomment-3034513493
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422104#issuecomment-3034515952
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-one side effect of the git dependency is the update script fails `prefetch-npm-deps` 
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/blob/1e61ec1c5a6e408b5f4a6aa4be4fb417058d3b54/pkgs/by-name/vu/vue-language-server/update.sh#L26
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I have tried to pass `forceGitDeps` as a flag and environment parameter, but it would not work. So r-ryantm is going to fail on the next update attempt if the git dependency persists, unless there is a solution to patch the update script
+Command: `nixpkgs-review pr 422104 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.warp-lang.passthru.tests`
+Commit: `d023d684cd0116c8ebeafdf067c316ca6671f98c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python3Packages.warp-lang.passthru.tests.cpu
+- python3Packages.warp-lang.passthru.tests.cuda.cudaOnly
+- python3Packages.warp-lang.passthru.tests.cuda.cudaWithLibmathDx

@@ -1,24 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
-Date: Fri, 04 Jul 2025 08:51:49 +0000
-Message-ID: <421201.rc2184770434@nixpkgs.nixlore.dev>
-In-Reply-To: <421201.rc2178473104@nixpkgs.nixlore.dev>
-References: <421201@nixpkgs.nixlore.dev> <421201.rc2178473104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nominatim-ui: rewrite packaging to add missing files and add custom config support
+Date: Fri, 04 Jul 2025 09:39:27 +0000
+Message-ID: <421464.rc2184876350@nixpkgs.nixlore.dev>
+In-Reply-To: <421464.rc2180755316@nixpkgs.nixlore.dev>
+References: <421464@nixpkgs.nixlore.dev> <421464.rc2180755316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#discussion_r2184770434
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421464#discussion_r2184876350
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -454,6 +454,23 @@ See the Nixpkgs manual for more details on [standard meta-attributes](https://ni
+> diff --git a/pkgs/by-name/no/nominatim-ui/package.nix b/pkgs/by-name/no/nominatim-ui/package.nix
+> @@ -1,28 +1,58 @@
+> [...]
+>    };
 >  
->  Import From Derivation can be worked around in some cases by committing generated intermediate files to version control and reading those instead.
->  
-> +## `overrideAttrs` and `overridePythonAttrs`
+> +  offlineCache = fetchYarnDeps {
+> +    yarnLock = "${src}/yarn.lock";
+> +    hash = "sha256-IqwsXEd9RSJhkA4BONTJT4xYMTyG9+zddIpD47v6AFc=";
+> +  };
 > +
-> +Please do not introduce new uses of `overrideAttrs` or `overridePythonAttrs` in Nixpkgs.
+> +  packageJSON = ./package.json;
 
-Which verbiage specifically?
+Fixed now by reverting back to `mkDerivation`.

@@ -1,15 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] libjpeg8: 3.1.0 -> 3.1.1 (#417986)
-Date: Fri, 04 Jul 2025 14:09:26 +0000
-Message-ID: <422427.patch.ae534ece231e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] haskell.compiler.ghc902Binary: workaround com.apple.provenance xattr
+Date: Fri, 04 Jul 2025 14:09:27 +0000
+Message-ID: <422427.patch.d1779090326f@nixpkgs.nixlore.dev>
 In-Reply-To: <422427@nixpkgs.nixlore.dev>
 References: <422427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422427/commits/ae534ece231e731281f6d4380868e1ee177a4cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422427/commits/d1779090326fc6bd6eddfc606dd177055a199863
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ae534ece231e731281f6d4380868e1ee177a4cf7 is a merge and has no patch of its own.]
+See #413450.
+
+(Ported from 759f22430c78267e863e583c79dd2269b51d1e5c.)
+---
+ pkgs/development/compilers/ghc/9.0.2-binary.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/compilers/ghc/9.0.2-binary.nix b/pkgs/development/compilers/ghc/9.0.2-binary.nix
+index de15bd8e55f0..65f6d133287a 100644
+--- a/pkgs/development/compilers/ghc/9.0.2-binary.nix
++++ b/pkgs/development/compilers/ghc/9.0.2-binary.nix
+@@ -350,6 +350,15 @@ stdenv.mkDerivation {
+   # calls install-strip ...
+   dontBuild = true;
+ 
++  # GHC tries to remove xattrs when installing to work around Gatekeeper
++  # (see https://gitlab.haskell.org/ghc/ghc/-/issues/17418). This step normally
++  # succeeds in nixpkgs because xattrs are not allowed in the store, but it
++  # can fail when a file has the `com.apple.provenance` xattr, and it can’t be
++  # modified (such as target of the symlink to `libiconv.dylib`).
++  # The `com.apple.provenance` xattr is a new feature of macOS as of macOS 13.
++  # See: https://eclecticlight.co/2023/03/13/ventura-has-changed-app-quarantine-with-a-new-xattr/
++  makeFlags = lib.optionals stdenv.buildPlatform.isDarwin [ "XATTR=/does-not-exist" ];
++
+   # Patch scripts to include runtime dependencies in $PATH.
+   postInstall = ''
+     for i in "$out/bin/"*; do

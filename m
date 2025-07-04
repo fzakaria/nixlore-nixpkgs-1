@@ -1,41 +1,28 @@
-From: "Ophestra" <contrib@gensokyo.uk>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubootArmsomSige7: init
-Date: Fri, 04 Jul 2025 14:23:50 +0000
-Message-ID: <422430.patch.230538bfa486@nixpkgs.nixlore.dev>
-In-Reply-To: <422430@nixpkgs.nixlore.dev>
-References: <422430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages: remove --replace in some non-trivial cases
+Date: Fri, 04 Jul 2025 14:24:08 +0000
+Message-ID: <422428.rc2185495372@nixpkgs.nixlore.dev>
+In-Reply-To: <422428.patch.420f7cc4b7d0@nixpkgs.nixlore.dev>
+References: <422428@nixpkgs.nixlore.dev> <422428.patch.420f7cc4b7d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422430/commits/230538bfa48609dc36b403bf8f0d50304cc4fa19
-X-GitHub-Login: ophestra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428#discussion_r2185495372
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/development/python-modules/virtualenvwrapper/default.nix b/pkgs/development/python-modules/virtualenvwrapper/default.nix
+> @@ -29,51 +31,58 @@ buildPythonPackage rec {
+> [...]
+>      export PATH="${python}/bin:\$PATH"
+>      export VIRTUALENVWRAPPER_PYTHONPATH="$PYTHONPATH:$(toPythonPath $out)"
+>      source "$wrapped"
+>      EOF
+> 
+> -          chmod -x "$wrapped"
+> -          chmod +x "$wrapper"
+> -        done
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 13320be7065b..da349dc976a1 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -241,6 +241,18 @@ in
-     filesToInstall = [ "u-boot-sunxi-with-spl.bin" ];
-   };
- 
-+  ubootArmsomSige7 = buildUBoot {
-+    defconfig = "sige7-rk3588_defconfig";
-+    extraMeta.platforms = [ "aarch64-linux" ];
-+    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
-+    ROCKCHIP_TPL = rkbin.TPL_RK3588;
-+    filesToInstall = [
-+      "u-boot.itb"
-+      "idbloader.img"
-+      "u-boot-rockchip.bin"
-+    ];
-+  };
-+
-   # http://git.denx.de/?p=u-boot.git;a=blob;f=board/solidrun/clearfog/README;hb=refs/heads/master
-   ubootClearfog = buildUBoot {
-     defconfig = "clearfog_defconfig";
+This part was a victim of the treewide reformat.
+I assume the original author forgot about the fact that multiline strings strip leading whitespace up to a certain point.

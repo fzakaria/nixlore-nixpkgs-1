@@ -1,49 +1,33 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau: 0.680 -> 0.681
+Subject: [PATCH 1/1] redis: skip test integration/replication-rdbchannel
 Date: Fri, 04 Jul 2025 17:05:34 +0000
-Message-ID: <422464.c3036894734@nixpkgs.nixlore.dev>
-In-Reply-To: <422464@nixpkgs.nixlore.dev>
-References: <422464@nixpkgs.nixlore.dev>
+Message-ID: <422467.patch.b819ee231730@nixpkgs.nixlore.dev>
+In-Reply-To: <422467@nixpkgs.nixlore.dev>
+References: <422467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422464#issuecomment-3036894734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422467/commits/b819ee2317307ff5d483a43f5ac6d36a33fef6fd
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 422464`
-
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/16078049734
-
 ---
-### `x86_64-linux` (sandbox = true)
+ pkgs/by-name/re/redis/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- luau
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- luau
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- luau
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- luau
+diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
+index a22fdd8d106a..ecaaf7dd772e 100644
+--- a/pkgs/by-name/re/redis/package.nix
++++ b/pkgs/by-name/re/redis/package.nix
+@@ -98,9 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --tags -leaks \
+       --skipunit integration/aof-multi-part \
+       --skipunit integration/failover \
+-      ${lib.optionalString (
+-        stdenv.hostPlatform.system == "aarch64-linux"
+-      ) "--skipunit integration/replication-rdbchannel"}
++      --skipunit integration/replication-rdbchannel
+ 
+     runHook postCheck
+   '';

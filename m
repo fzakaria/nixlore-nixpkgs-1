@@ -1,19 +1,27 @@
-From: "Kernald" <Kernald@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] openbao: 2.2.2 -> 2.3.1
-Date: Fri, 04 Jul 2025 06:40:36 +0000
-Message-ID: <420477.c3034711529@nixpkgs.nixlore.dev>
-In-Reply-To: <420477@nixpkgs.nixlore.dev>
-References: <420477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] py-wacz: init at 0.5.0
+Date: Fri, 04 Jul 2025 07:00:18 +0000
+Message-ID: <420437.rc2184573774@nixpkgs.nixlore.dev>
+In-Reply-To: <420437.rc2177752484@nixpkgs.nixlore.dev>
+References: <420437@nixpkgs.nixlore.dev> <420437.rc2177752484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420477#issuecomment-3034711529
-X-GitHub-Login: Kernald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#discussion_r2184573774
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't dug much into it yet, but I believe this breaks on Darwin, which uses Go 1.24.3 in the branch `nixos-25.05` today but `openbao` requires 1.24.4 to build following this PR.
+> diff --git a/pkgs/development/python-modules/cdxj-indexer/default.nix b/pkgs/development/python-modules/cdxj-indexer/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    owner = "webrecorder";
+> +    repo = "cdxj-indexer";
+> +    tag = "v${version}";
+> +    hash = "sha256-E3b/IfjngyXhWvRYP9CkQGvBFeC8pAm4KxZA9MwOo4s=";
+> +  };
+> +
+> +  # This upstream performs the questionable practice of pinning transitive
+> +  # dependencies to resolve conflicts.
 
-Edit: facing the same issue on NixOS as well, I'll dig a bit more to see if I have anything overriding the Go version, but I don't believe I do.
-
-Edit 2: I don't - but somehow the Go backport isn't on `nixos-25.05` just yet. Same thing happened on Hydra a few days ago: https://hydra.nixos.org/build/301318489 but has since been fixed: https://hydra.nixos.org/build/301467992 - so I guess it's just a matter of days now.
+In general we do put our trust in upstream in these things, unless by chance you observe an upstream mistake like with `jsonlines`. It is better in general to do put all declared requirements there, because it is possible in the future one of the dependencies used in the current Nix expression will stop propagate a dependency you depend upon, and cdxj-indexer will break.

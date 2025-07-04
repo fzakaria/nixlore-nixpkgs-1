@@ -1,15 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] assimp: 5.4.3 -> 6.0.2, modernize
-Date: Fri, 04 Jul 2025 12:55:20 +0000
-Message-ID: <422357.merged.1751633720@nixpkgs.nixlore.dev>
-In-Reply-To: <422357@nixpkgs.nixlore.dev>
-References: <422357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: increase limit of PR reviewers and assign first few if too many
+Date: Fri, 04 Jul 2025 13:00:10 +0000
+Message-ID: <422380.c3036200957@nixpkgs.nixlore.dev>
+In-Reply-To: <422380@nixpkgs.nixlore.dev>
+References: <422380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422357
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422380#issuecomment-3036200957
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6817f33bd73d83b282bf795002c62e3af75d67c.
+> What about lowering the limit back to 10 but keep the change which allows to always assign first 10 instead of current behavior of not assigning anybody ? This can improve the situation until we have better solution.
+
+That doesn't address the biggest issue: controlling __which__ 10.
+
+I'm all for small iterative changes not needing to be perfect and complete solutions. But they must actually be improvements...
+
+In this case, you could argue that requesting the first 10 using some undefined order is actually _worse_ than not requesting any reviews at all, for the reasons outlined in https://github.com/NixOS/nixpkgs/pull/422380#issuecomment-3035617259

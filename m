@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stevenpetryk" <stevenpetryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/proxmox-lxc: allow importing module without activation
-Date: Mon, 28 Apr 2025 14:26:56 +0000
-Message-ID: <267764.c2835439745@nixpkgs.nixlore.dev>
-In-Reply-To: <267764@nixpkgs.nixlore.dev>
-References: <267764@nixpkgs.nixlore.dev>
+Subject: Re: OpenRGB crashes
+Date: Fri, 04 Jul 2025 05:54:57 +0000
+Message-ID: <267915.c3034627476@nixpkgs.nixlore.dev>
+In-Reply-To: <267915@nixpkgs.nixlore.dev>
+References: <267915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267764#issuecomment-2835439745
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267915#issuecomment-3034627476
+X-GitHub-Login: stevenpetryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/conflicting-bootloader-settings-in-virtualisation-proxmox-lxc-nix/63532/2
+This is not stale, it repros on NixOS 25.05.

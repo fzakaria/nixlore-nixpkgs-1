@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] yt-dlp: use fetchFromGitHub, use `nix-update-script`, generate manpages with pandoc
-Date: Fri, 04 Jul 2025 10:31:19 +0000
-Message-ID: <421372.rc2184996736@nixpkgs.nixlore.dev>
-In-Reply-To: <421372.patch.182bc1e5f931@nixpkgs.nixlore.dev>
-References: <421372@nixpkgs.nixlore.dev> <421372.patch.182bc1e5f931@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 10:37:50 +0000
+Message-ID: <421372.rc2185013084@nixpkgs.nixlore.dev>
+In-Reply-To: <421372.rc2184996736@nixpkgs.nixlore.dev>
+References: <421372@nixpkgs.nixlore.dev> <421372.rc2184996736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421372#discussion_r2184996736
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421372#discussion_r2185013084
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    install -Dm644 README.txt $out/share/doc/yt-dlp/README.txt
 > +    install -Dm644 Changelog.md $out/share/doc/yt-dlp/Changelog.md
 
+Might even squash it further
 ```suggestion
-    install -Dm644 README.md -t $out/share/doc/yt-dlp/
-    install -Dm644 Changelog.md -t $out/share/doc/yt-dlp/
+    install -Dm644 Changelog.md README.md -t $out/share/doc/yt-dlp
 ```

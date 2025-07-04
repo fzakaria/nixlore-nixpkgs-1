@@ -1,27 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "JacoMalan1" <JacoMalan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.mitmproxy: init
-Date: Fri, 04 Jul 2025 13:20:21 +0000
-Message-ID: <421815.rc2185366481@nixpkgs.nixlore.dev>
-In-Reply-To: <421815.rc2184738528@nixpkgs.nixlore.dev>
-References: <421815@nixpkgs.nixlore.dev> <421815.rc2184738528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monero: add `environmentFile` option
+Date: Fri, 04 Jul 2025 13:29:51 +0000
+Message-ID: <421759.rc2185381047@nixpkgs.nixlore.dev>
+In-Reply-To: <421759.rc2185230933@nixpkgs.nixlore.dev>
+References: <421759@nixpkgs.nixlore.dev> <421759.rc2185230933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421815#discussion_r2185366481
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421759#discussion_r2185381047
+X-GitHub-Login: JacoMalan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mitmproxy.nix b/nixos/tests/mitmproxy.nix
-> @@ -0,0 +1,129 @@
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -246,7 +270,16 @@ in
 > [...]
-> +      # rewrite
-> +
-> +      t.assertEqual("fail", curl("http://localhost:8000/old", False))
-> +
-> +      machine.send_chars("mitmdump -s ${addonScript}\n")
-> +      machine.wait_for_open_port(8080)
-> +
-> +      t.assertEqual("success", curl("http://localhost:8000/old", True))
+> +        ExecStartPre = [
+> +          "umask 077"
+> +          ''
+> +            ${pkgs.envsubst}/bin/envsubst \
+> +              -i ${configFile} \
+> +              -o ${cfg.dataDir}/monerod.conf
+> +          ''
+> +        ];
 
-Yes.  Only proxied traffic are modified.
+This won't quite work, since it's can't be in the serviceConfig section, but I did do it this way, just had to move the `preStart` attribute one block out.

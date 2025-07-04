@@ -1,15 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.3.7 -> 2.4.0
-Date: Fri, 04 Jul 2025 08:24:45 +0000
-Message-ID: <421744.c3034956077@nixpkgs.nixlore.dev>
-In-Reply-To: <421744@nixpkgs.nixlore.dev>
-References: <421744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monero: add `environmentFile` option
+Date: Fri, 04 Jul 2025 08:26:43 +0000
+Message-ID: <421759.rc2184723813@nixpkgs.nixlore.dev>
+In-Reply-To: <421759.rc2183318926@nixpkgs.nixlore.dev>
+References: <421759@nixpkgs.nixlore.dev> <421759.rc2183318926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421744#issuecomment-3034956077
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421759#discussion_r2184723813
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd have thought 16 cores / 32 threads & 64gb of ram would do. Maybe /tmp was filling or it needed more than 100GiB. I'll run again and keep an eye on it
+> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+> @@ -212,6 +212,18 @@ in
+> [...]
+> +        description = ''
+> +          Path to an EnvironmentFile for the monero service as defined in {manpage}`systemd.exec(5)`.
+> +
+> +          Secrets may be passed to the service by specifying placeholder variables in the Nix config
+> +          and setting values in the environment file.
+> +        '';
+> +      };
+> +
+
+Perfect, thank you!

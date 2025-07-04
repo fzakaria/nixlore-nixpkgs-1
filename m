@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfaktc: init at 0.23.5
-Date: Fri, 04 Jul 2025 03:04:45 +0000
-Message-ID: <420832.rc2184201288@nixpkgs.nixlore.dev>
-In-Reply-To: <420832.patch.573183beccc0@nixpkgs.nixlore.dev>
-References: <420832@nixpkgs.nixlore.dev> <420832.patch.573183beccc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exegol: relax argcomplete
+Date: Fri, 04 Jul 2025 03:04:59 +0000
+Message-ID: <421037.merged.1751598299@nixpkgs.nixlore.dev>
+In-Reply-To: <421037@nixpkgs.nixlore.dev>
+References: <421037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420832#discussion_r2184201288
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421037
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mf/mfaktc/package.nix b/pkgs/by-name/mf/mfaktc/package.nix
-> @@ -0,0 +1,65 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  cudatoolkit,
-> +  autoAddDriverRunpath,
-> +  cudaPackages,
-> +  fetchFromGitHub,
-> +  gnumake,
-
-```suggestion
-```
+Merged into master as 31804d726e93d201c05a3945f8641a736fa66dd5.

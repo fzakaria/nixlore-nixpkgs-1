@@ -1,171 +1,48 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfsam-basic: fix
-Date: Fri, 04 Jul 2025 05:38:17 +0000
-Message-ID: <422289.patch.9b1bb7c00a5f@nixpkgs.nixlore.dev>
-In-Reply-To: <422289@nixpkgs.nixlore.dev>
-References: <422289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mbedtls: 3.6.3 -> 3.6.4
+Date: Fri, 04 Jul 2025 05:39:23 +0000
+Message-ID: <422290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422289/commits/9b1bb7c00a5f99265e29da4762d8c118de1be350
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422290
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/pdfsam-basic/default.nix             | 101 ++++++++++++------
- pkgs/top-level/all-packages.nix               |   4 +-
- 2 files changed, 68 insertions(+), 37 deletions(-)
+Changes: https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.4
 
-diff --git a/pkgs/applications/misc/pdfsam-basic/default.nix b/pkgs/applications/misc/pdfsam-basic/default.nix
-index 8276f0cb2993..f2467b652603 100644
---- a/pkgs/applications/misc/pdfsam-basic/default.nix
-+++ b/pkgs/applications/misc/pdfsam-basic/default.nix
-@@ -1,65 +1,98 @@
- {
-   lib,
-   stdenv,
--  makeDesktopItem,
-   fetchurl,
--  jdk21,
-+  dpkg,
-   wrapGAppsHook3,
--  glib,
-+  desktop-file-utils,
-+  temurin-jre-bin-21, # use jdk21 will cause java.lang.NoSuchMethodError: 'javafx.application.Platform$Preferences javafx.application.Platform.getPreferences()'
-+  javaPackages,
-+  xorg,
-+  gtk3,
-+  libGL,
-+  alsa-lib,
-   nix-update-script,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pdfsam-basic";
-   version = "5.3.1";
- 
-   src = fetchurl {
--    url = "https://github.com/torakiki/pdfsam/releases/download/v${version}/pdfsam-basic_${version}-1_amd64.deb";
-+    url = "https://github.com/torakiki/pdfsam/releases/download/v${finalAttrs.version}/pdfsam-basic_${finalAttrs.version}-1_amd64.deb";
-     hash = "sha256-Fhj/MJnnm8nsuJmSb6PigJT6Qm+CkGg8lV0NaUMfur0=";
-   };
- 
--  unpackPhase = ''
--    ar vx ${src}
--    tar xvf data.tar.gz
--  '';
-+  nativeBuildInputs = [
-+    dpkg
-+    wrapGAppsHook3
-+    desktop-file-utils
-+  ];
- 
--  nativeBuildInputs = [ wrapGAppsHook3 ];
--  buildInputs = [ glib ];
-+  installPhase = ''
-+    runHook preInstall
- 
--  preFixup = ''
--    gappsWrapperArgs+=(--set JAVA_HOME "${jdk21}" --set PDFSAM_JAVA_PATH "${jdk21}")
--  '';
-+    desktop-file-edit usr/share/applications/pdfsam-basic.desktop \
-+      --set-key="Exec" --set-value="pdfsam-basic %F" \
-+      --set-key="Path" --set-value="$out/share/pdfsam-basic" \
-+      --set-icon="pdfsam-basic"
-+    mkdir $out
-+    cp -r usr/share $out/share
-+    mkdir $out/share/pdfsam-basic
-+    cp -r opt/pdfsam-basic/lib $out/share/pdfsam-basic/lib
-+    install -Dm0644 opt/pdfsam-basic/splash.png $out/share/pdfsam-basic/splash.png
-+    install -Dm0644 opt/pdfsam-basic/icon.svg $out/share/icons/hicolor/scalable/apps/pdfsam-basic.svg
-+    mkdir $out/bin
-+    makeWrapper ${temurin-jre-bin-21}/bin/java $out/bin/pdfsam-basic \
-+      "''${gappsWrapperArgs[@]}" \
-+      --set JAVA_HOME ${temurin-jre-bin-21} \
-+      --set PDFSAM_JAVA_PATH ${temurin-jre-bin-21} \
-+      --prefix LD_LIBRARY_PATH : ${
-+        lib.makeLibraryPath [
-+          javaPackages.openjfx21
-+          xorg.libXxf86vm
-+          xorg.libXtst
-+          gtk3
-+          libGL
-+          alsa-lib
-+        ]
-+      } \
-+      --add-flags ${
-+        lib.escapeShellArg (
-+          lib.escapeShellArgs [
-+            "--enable-preview"
-+            "--module-path"
-+            "${placeholder "out"}/share/pdfsam-basic/lib"
-+            "--module"
-+            "org.pdfsam.basic/org.pdfsam.basic.App"
-+            "-Xmx512M"
-+            "-splash:${placeholder "out"}/share/pdfsam-basic/splash.png"
-+            "-Dapp.name=\"pdfsam-basic\""
-+            "-Dapp.pid=\"$$\""
-+            "-Dapp.home=\"${placeholder "out"}/share/pdfsam-basic\""
-+            "-Dbasedir=\"${placeholder "out"}/share/pdfsam-basic\""
-+            "-Dprism.lcdtext=false"
-+          ]
-+        )
-+      }
- 
--  installPhase = ''
--    cp -R opt/pdfsam-basic/ $out/
--    mkdir -p "$out"/share/icons
--    cp --recursive ${desktopItem}/share/applications $out/share
--    cp $out/icon.svg "$out"/share/icons/pdfsam-basic.svg
-+    runHook postInstall
-   '';
- 
--  desktopItem = makeDesktopItem {
--    name = pname;
--    exec = pname;
--    icon = pname;
--    comment = meta.description;
--    desktopName = "PDFsam Basic";
--    genericName = "PDF Split and Merge";
--    mimeTypes = [ "application/pdf" ];
--    categories = [ "Office" ];
--  };
-+  dontWrapGApps = true;
- 
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/torakiki/pdfsam";
-     description = "Multi-platform software designed to extract pages, split, merge, mix and rotate PDF files";
-     mainProgram = "pdfsam-basic";
--    sourceProvenance = with sourceTypes; [
-+    sourceProvenance = with lib.sourceTypes; [
-       binaryBytecode
-       binaryNativeCode
-     ];
--    license = licenses.agpl3Plus;
-+    license = lib.licenses.agpl3Plus;
-     platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ _1000101 ];
-+    maintainers = with lib.maintainers; [ _1000101 ];
-   };
--}
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 970167f0b016..ae4fbeac6093 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13298,9 +13298,7 @@ with pkgs;
-     lua = lua5;
-   };
- 
--  pdfsam-basic = callPackage ../applications/misc/pdfsam-basic {
--    jdk21 = openjdk21.override { enableJavaFX = true; };
--  };
-+  pdfsam-basic = callPackage ../applications/misc/pdfsam-basic { };
- 
-   mupdf-headless = mupdf.override {
-     enableX11 = false;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422290
+base-commit: 22f4a3935b149dff9f14cd3eb18d34bb8ea19616

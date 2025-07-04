@@ -1,30 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yt-dlp: use fetchFromGitHub, use `nix-update-script`, generate manpages with pandoc
-Date: Fri, 04 Jul 2025 10:37:50 +0000
-Message-ID: <421372.rc2185013084@nixpkgs.nixlore.dev>
-In-Reply-To: <421372.rc2184996736@nixpkgs.nixlore.dev>
-References: <421372@nixpkgs.nixlore.dev> <421372.rc2184996736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] atlas: 0.33.0 -> 0.35.0
+Date: Fri, 04 Jul 2025 12:39:32 +0000
+Message-ID: <421436.c3036101810@nixpkgs.nixlore.dev>
+In-Reply-To: <421436@nixpkgs.nixlore.dev>
+References: <421436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421372#discussion_r2185013084
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421436#issuecomment-3036101810
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -68,21 +89,25 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +    install -Dm644 yt-dlp.1 $out/share/man/man1/yt-dlp.1
-> +
-> +    install -Dm644 completions/bash/yt-dlp $out/share/bash-completion/completions/yt-dlp
-> +    install -Dm644 completions/zsh/_yt-dlp $out/share/zsh/site-functions/_yt-dlp
-> +    install -Dm644 completions/fish/yt-dlp.fish $out/share/fish/vendor_completions.d/yt-dlp.fish
-> +
-> +    install -Dm644 README.txt $out/share/doc/yt-dlp/README.txt
-> +    install -Dm644 Changelog.md $out/share/doc/yt-dlp/Changelog.md
-
-Might even squash it further
-```suggestion
-    install -Dm644 Changelog.md README.md -t $out/share/doc/yt-dlp
-```
+Cc maintainer: @aaronjheng

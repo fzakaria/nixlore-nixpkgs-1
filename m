@@ -1,49 +1,60 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimap2: cleanup and add correct 32-bit ARM flag
-Date: Fri, 04 Jul 2025 18:50:52 +0000
-Message-ID: <422475.c3037059130@nixpkgs.nixlore.dev>
-In-Reply-To: <422475@nixpkgs.nixlore.dev>
-References: <422475@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_docling_2.31.2_=E2=86=92_2.40.0?=
+Date: Fri, 04 Jul 2025 18:51:45 +0000
+Message-ID: <422482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422475#issuecomment-3037059130
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422482
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#422475](https://github.com/NixOS/nixpkgs/pull/422475)
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Unstable (25.11)
 
-Command: `nixpkgs-review pr 422475`
+### Package name
 
-Logs: https://github.com/arcadio/nixpkgs-review-gha/actions/runs/16088975967
+docling
+
+### Upstream version
+
+2.40.0
+
+### Nixpkgs version
+
+2.31.2
+
+### Changelog
+
+https://github.com/docling-project/docling/releases/tag/v2.40.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@happysalada 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- minimap2
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 1 package built:
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-- minimap2
+### Is this issue important to you?
 
----
-### `x86_64-darwin` (sandbox = true)
+Add a :+1: [reaction] to [issues you find important].
 
-  :white_check_mark: 1 package built:
-
-- minimap2
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- minimap2
+GitHub: https://github.com/NixOS/nixpkgs/issues/422482

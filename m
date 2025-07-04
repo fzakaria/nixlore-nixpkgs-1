@@ -1,43 +1,115 @@
 From: "Lily Ballard" <lily@ballards.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/libvirtd-autosnapshot: fix option documentation
-Date: Fri, 04 Jul 2025 03:54:55 +0000
-Message-ID: <422272.patch.67da4887482e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/tor: add missing option documentation
+Date: Fri, 04 Jul 2025 03:54:56 +0000
+Message-ID: <422272.patch.b18d7a308955@nixpkgs.nixlore.dev>
 In-Reply-To: <422272@nixpkgs.nixlore.dev>
 References: <422272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272/commits/67da4887482ec772888aa84e9c43a109eb022193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272/commits/b18d7a308955f9a369f1f186308643f165e72fcc
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Option descriptions for a submodule were referencing config values from
-the parent module. This isn't allowed when building the manual, so just
-delete those references.
 ---
- nixos/modules/services/backup/libvirtd-autosnapshot.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/security/tor.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/backup/libvirtd-autosnapshot.nix b/nixos/modules/services/backup/libvirtd-autosnapshot.nix
-index 51412aa4f810..d2b0a7e87c23 100644
---- a/nixos/modules/services/backup/libvirtd-autosnapshot.nix
-+++ b/nixos/modules/services/backup/libvirtd-autosnapshot.nix
-@@ -185,7 +185,7 @@ in
-                     default = null;
-                     description = ''
-                       Type of snapshot to create (internal or external).
--                      If not specified, uses global snapshotType (${toString cfg.snapshotType}).
-+                      If not specified, uses global snapshotType.
-                     '';
-                   };
-                   keep = lib.mkOption {
-@@ -193,7 +193,7 @@ in
-                     default = null;
-                     description = ''
-                       Number of snapshots to keep for this VM.
--                      If not specified, uses global keep (${toString cfg.keep}).
-+                      If not specified, uses global keep.
-                     '';
-                   };
-                 };
+diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+index 1c2cc65862e6..b8652f67b0f2 100644
+--- a/nixos/modules/services/security/tor.nix
++++ b/nixos/modules/services/security/tor.nix
+@@ -91,6 +91,9 @@ let
+         (enum [ "auto" ])
+       ]);
+     default = null;
++    description = ''
++      Port number or "auto".
++    '';
+   };
+   optionPorts =
+     optionName:
+@@ -114,6 +117,7 @@ let
+             SessionGroup = lib.mkOption {
+               type = nullOr int;
+               default = null;
++              description = descriptionGeneric "SocksPort";
+             };
+           }
+           // lib.genAttrs isolateFlags (
+@@ -121,6 +125,7 @@ let
+             lib.mkOption {
+               type = types.bool;
+               default = false;
++              description = descriptionGeneric "SocksPort";
+             }
+           );
+           config = {
+@@ -183,6 +188,7 @@ let
+             SessionGroup = lib.mkOption {
+               type = nullOr int;
+               default = null;
++              description = descriptionGeneric "SocksPort";
+             };
+           }
+           // lib.genAttrs flags (
+@@ -190,6 +196,7 @@ let
+             lib.mkOption {
+               type = types.bool;
+               default = false;
++              description = descriptionGeneric "SocksPort";
+             }
+           );
+           config = lib.mkIf doConfig {
+@@ -204,6 +211,7 @@ let
+   optionFlags = lib.mkOption {
+     type = with lib.types; listOf str;
+     default = [ ];
++    internal = true;
+   };
+   optionORPort =
+     optionName:
+@@ -239,6 +247,7 @@ let
+                   lib.mkOption {
+                     type = types.bool;
+                     default = false;
++                    description = descriptionGeneric "ORPort";
+                   }
+                 );
+                 config = {
+@@ -727,7 +736,9 @@ in
+                         { ... }:
+                         {
+                           options = {
+-                            port = optionPort;
++                            port = optionPort // {
++                              description = "Virtual port number.";
++                            };
+                             target = lib.mkOption {
+                               default = null;
+                               type = nullOr (
+@@ -737,11 +748,14 @@ in
+                                     options = {
+                                       unix = optionUnix;
+                                       addr = optionAddress;
+-                                      port = optionPort;
++                                      port = optionPort // {
++                                        description = "Port number."; # we shouldn't accept auto here
++                                      };
+                                     };
+                                   }
+                                 )
+                               );
++                              description = descriptionGeneric "HiddenServicePort";
+                             };
+                           };
+                         }
+@@ -924,6 +938,7 @@ in
+                         lib.mkOption {
+                           type = types.bool;
+                           default = false;
++                          description = descriptionGeneric "ControlPort";
+                         }
+                       );
+                       config = {

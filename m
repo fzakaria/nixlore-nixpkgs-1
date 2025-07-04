@@ -1,22 +1,32 @@
-From: "jason-m" <jason-m@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Cloud ddns package
-Date: Fri, 04 Jul 2025 14:07:48 +0000
-Message-ID: <422214.c3036409772@nixpkgs.nixlore.dev>
-In-Reply-To: <422214@nixpkgs.nixlore.dev>
-References: <422214@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2025-07-04
+Date: Fri, 04 Jul 2025 14:09:00 +0000
+Message-ID: <422427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422214#issuecomment-3036409772
-X-GitHub-Login: jason-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422427
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Moin and welcome to Nixpkgs. A couple of nitpicks + must-haves:
-> 
-> * regroup your edits in this order: maintainer entry > new package > new module
-> * name the commits according to the conventions (last checklist item)
+##### Helpful links
 
-Thanks!, Your feedback is greatly appreciated.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/412425
 
-I will remove my module when i commit the changes you suggested to the package and then creat another commit with the module formatted as the document suggests,
+
+##### Important breakages
+
+_nothing notable so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422427
+base-commit: 9085efd37f788d497e51563270d7e7285cd2df84

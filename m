@@ -1,157 +1,77 @@
-From: =?utf-8?q?Arcadio_Rubio_Garc=C3=ADa?= <arcadio@pm.me>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kallisto: cleanup and migrate to pkgs/by-name
-Date: Fri, 04 Jul 2025 21:18:12 +0000
-Message-ID: <422528.patch.ed5ccae729e3@nixpkgs.nixlore.dev>
-In-Reply-To: <422528@nixpkgs.nixlore.dev>
-References: <422528@nixpkgs.nixlore.dev>
+Subject: elixir: build doesn't include source code for standard library
+Date: Fri, 04 Jul 2025 21:22:47 +0000
+Message-ID: <422529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422528/commits/ed5ccae729e341970cf9e32fb4c392d6b7f7405c
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422529
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/kallisto/default.nix      | 48 ---------------
- pkgs/by-name/ka/kallisto/package.nix          | 60 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 60 insertions(+), 52 deletions(-)
- delete mode 100644 pkgs/applications/science/biology/kallisto/default.nix
- create mode 100644 pkgs/by-name/ka/kallisto/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/applications/science/biology/kallisto/default.nix b/pkgs/applications/science/biology/kallisto/default.nix
-deleted file mode 100644
-index 9ba81327710d..000000000000
---- a/pkgs/applications/science/biology/kallisto/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  autoconf,
--  cmake,
--  hdf5,
--  zlib,
--  nix-update-script,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "kallisto";
--  version = "0.51.1";
--
--  src = fetchFromGitHub {
--    repo = "kallisto";
--    owner = "pachterlab";
--    rev = "v${version}";
--    sha256 = "sha256-hfdeztEyHvuOnLS71oSv8sPqFe2UCX5KlANqrT/Gfx8=";
--  };
--
--  nativeBuildInputs = [
--    autoconf
--    cmake
--  ];
--
--  buildInputs = [
--    hdf5
--    zlib
--  ];
--
--  cmakeFlags = [ "-DUSE_HDF5=ON" ];
--
--  # Parallel build fails in some cases: https://github.com/pachterlab/kallisto/issues/160
--  enableParallelBuilding = false;
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = with lib; {
--    description = "Program for quantifying abundances of transcripts from RNA-Seq data";
--    mainProgram = "kallisto";
--    homepage = "https://pachterlab.github.io/kallisto";
--    license = licenses.bsd2;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ arcadio ];
--  };
--}
-diff --git a/pkgs/by-name/ka/kallisto/package.nix b/pkgs/by-name/ka/kallisto/package.nix
-new file mode 100644
-index 000000000000..1a252345512e
---- /dev/null
-+++ b/pkgs/by-name/ka/kallisto/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoconf,
-+  cmake,
-+  hdf5,
-+  versionCheckHook,
-+  zlib,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "kallisto";
-+  version = "0.51.1";
-+
-+  src = fetchFromGitHub {
-+    repo = "kallisto";
-+    owner = "pachterlab";
-+    rev = "v${version}";
-+    sha256 = "sha256-hfdeztEyHvuOnLS71oSv8sPqFe2UCX5KlANqrT/Gfx8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoconf
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    hdf5
-+    zlib
-+  ];
-+
-+  cmakeFlags = [ "-DUSE_HDF5=ON" ];
-+
-+  enableParallelBuilding = false;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "Near-optimal quantification of transcripts from RNA-seq data";
-+    longDescription = ''
-+      kallisto is a program for quantifying abundances of transcripts
-+      from RNA sequencing data, or more generally of target sequences
-+      using high-throughput sequencing reads. It is based on the novel
-+      idea of pseudoalignment for rapidly determining the
-+      compatibility of reads with targets, without the need for
-+      alignment.
-+    '';
-+    mainProgram = "kallisto";
-+    homepage = "https://pachterlab.github.io/kallisto";
-+    license = licenses.bsd2;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.arcadio ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 165a1309d0d7..d5df4ebfeaa8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15312,10 +15312,6 @@ with pkgs;
-     inherit (llvmPackages) openmp;
-   };
- 
--  kallisto = callPackage ../applications/science/biology/kallisto {
--    autoconf = buildPackages.autoconf269;
--  };
--
-   mirtk = callPackage ../development/libraries/science/biology/mirtk { itk = itk_5_2; };
- 
-   nest = callPackage ../applications/science/biology/nest { };
+- Unstable (25.11)
+
+### Describe the bug
+
+When using an LSP such as elixir-ls, it is convenient to be able to look up the source code for built-in functions. With elixir and elixir-ls, that works well for erlang functions, such as `:rand.bytes(1)`, but not for Elixir, such as `Enum.map`. The error message I get is the dreaded `No definitions found for: LSP identifier at point`.
+
+According to [this comment](https://github.com/elixir-lsp/elixir-ls/issues/1098#issuecomment-2147864269), that is because the following Elixir expression does not point to a directory containing the source files of the Elixir standard library:
+
+```elixir
+Kernel.module_info(:compile)[:source] |> Path.join("..") |> Path.expand
+```
+
+And indeed, if I execute that line of code I get `"/build/source/lib/elixir/lib"`, which doesn't exist.
+
+Side note: The other expression in that comment does lead to a directory containing the source files for Erlang's standard library, explaining why `:rand.bytes` worked.
+
+I'm wondering what it would take to get the elixir from nixpkgs to include the source code of the standard library?
+
+### Steps to reproduce
+
+In an `iex` buffer:
+
+```elixir
+Kernel.module_info(:compile)[:source] |> Path.join("..") |> Path.expand
+```
+
+### Expected behaviour
+
+The path to a directory containing the source code for the standard library.
+
+### System metadata
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.33, NixOS, 25.11 (Xantusia), 25.11.20250617.9e83b64`
+ - multi-user?: `yes`
+^B - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nix2105-21.05, nixos, nixos-unstable"`
+ - channels(munksgaard): `""`
+ - nixpkgs: `/nix/store/ny8c07vsrfwcb1c4i3jcpbi3qi4w9wy6-source`
+```
+
+### Notify maintainers
+
+@NixOS/beam 
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/422529

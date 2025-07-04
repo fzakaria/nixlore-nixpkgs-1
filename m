@@ -1,82 +1,35 @@
 From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/bookstack: Module now creates themes directory
-Date: Fri, 04 Jul 2025 06:27:56 +0000
-Message-ID: <422309.patch.912ca9239a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bookstack: Changed to allow themes directory to be writable
+Date: Fri, 04 Jul 2025 06:27:57 +0000
+Message-ID: <422309.patch.bc5a563b5479@nixpkgs.nixlore.dev>
 In-Reply-To: <422309@nixpkgs.nixlore.dev>
 References: <422309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422309/commits/912ca9239a8ea3412b8fa205073066561a4032be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422309/commits/bc5a563b5479c8ded7dfcf8ce753dd0385f53831
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/bookstack.nix | 36 ++++++++-----------
- 1 file changed, 15 insertions(+), 21 deletions(-)
+ pkgs/by-name/bo/bookstack/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
-index b97934a4b93d..365088decd4e 100644
---- a/nixos/modules/services/web-apps/bookstack.nix
-+++ b/nixos/modules/services/web-apps/bookstack.nix
-@@ -16,21 +16,17 @@ let
+diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
+index bbe3ca1c1cf8..23c08c0e27fd 100644
+--- a/pkgs/by-name/bo/bookstack/package.nix
++++ b/pkgs/by-name/bo/bookstack/package.nix
+@@ -27,10 +27,11 @@ php83.buildComposerProject2 (finalAttrs: {
+   postInstall = ''
+     chmod -R u+w $out/share
+     mv $out/share/php/bookstack/* $out
+-    rm -R $out/share $out/storage $out/bootstrap/cache $out/public/uploads
++    rm -R $out/share $out/storage $out/bootstrap/cache $out/public/uploads $out/themes
+     ln -s ${dataDir}/storage $out/storage
+     ln -s ${dataDir}/cache $out/bootstrap/cache
+     ln -s ${dataDir}/public/uploads $out/public/uploads
++    ln -s ${dataDir}/themes $out/themes
+   '';
  
-   artisan = "${cfg.package}/artisan";
- 
--  env-file-values =
--    lib.attrsets.mapAttrs' (n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v)
--      (
--        lib.attrsets.filterAttrs (n: v: !builtins.isNull v) (
--          lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings
--        )
--      );
--  env-nonfile-values = lib.attrsets.filterAttrs (n: v: !lib.strings.hasSuffix "_FILE" n) cfg.settings;
-+  env-file-values = lib.mapAttrs' (n: v: {
-+    name = lib.removeSuffix "_FILE" n;
-+    value = v;
-+  }) (lib.filterAttrs (n: v: v != null && lib.match ".+_FILE" n != null) cfg.settings);
-+
-+  env-nonfile-values = lib.filterAttrs (n: v: lib.match ".+_FILE" n == null) cfg.settings;
- 
-   bookstack-maintenance = pkgs.writeShellScript "bookstack-maintenance.sh" ''
-     set -a
--    ${lib.strings.toShellVars env-nonfile-values}
--    ${lib.strings.concatLines (
--      lib.attrsets.mapAttrsToList (n: v: "${n}=\"$(< ${v})\"") env-file-values
--    )}
-+    ${lib.toShellVars env-nonfile-values}
-+    ${lib.concatLines (lib.mapAttrsToList (n: v: "${n}=\"$(< ${v})\"") env-file-values)}
-     set +a
-     ${artisan} optimize:clear
-     rm ${cfg.dataDir}/cache/*.php
-@@ -136,15 +132,12 @@ in
-       "database"
-       "user"
-     ] "Use services.bookstack.settings.DB_USERNAME instead.")
--    (lib.mkRemovedOptionModule
--      [
--        "services"
--        "bookstack"
--        "database"
--        "createLocally"
--      ]
--      "This option is deprecated. Please create your database manually or use services.mysql.ensureDatabases and services.mysql.ensureUsers."
--    )
-+    (lib.mkRemovedOptionModule [
-+      "services"
-+      "bookstack"
-+      "database"
-+      "createLocally"
-+    ] "Use services.mysql.ensureDatabases and services.mysql.ensureUsers instead.")
-     (lib.mkRemovedOptionModule [
-       "services"
-       "bookstack"
-@@ -472,6 +465,7 @@ in
-         "${cfg.dataDir}/storage/logs".d = defaultConfig;
-         "${cfg.dataDir}/storage/uploads".d = defaultConfig;
-         "${cfg.dataDir}/cache".d = defaultConfig;
-+        "${cfg.dataDir}/themes".d = defaultConfig;
-       };
- 
-     users = {
+   meta = {

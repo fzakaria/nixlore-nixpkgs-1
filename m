@@ -1,19 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add extraSecrets option
-Date: Fri, 04 Jul 2025 15:48:50 +0000
-Message-ID: <394136.r2987734448@nixpkgs.nixlore.dev>
-In-Reply-To: <394136@nixpkgs.nixlore.dev>
-References: <394136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: mark cross as broken
+Date: Fri, 04 Jul 2025 16:21:50 +0000
+Message-ID: <394291.r2987789426@nixpkgs.nixlore.dev>
+In-Reply-To: <394291@nixpkgs.nixlore.dev>
+References: <394291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394136#pullrequestreview-2987734448
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394291#pullrequestreview-2987789426
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I'm not sure I follow. Which `config.ini`? Do you mean `config.php`?
+Looks good to me, nice to know that this is the way to do this (and not via something like `hostPlatform != buildPlatform'. I'm also glad to hear people are cross compiling such leaf packages. As a fan of cross compilation, how did you end up cross compiling it?
 
-Also, how is this different from the `extraSecrets` option?
+P.S Let's give @markuskowa a day or 2 to respond.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

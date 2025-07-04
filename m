@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gettext: 0.22.5 -> 0.25
-Date: Fri, 04 Jul 2025 07:18:08 +0000
-Message-ID: <405793.c3034793698@nixpkgs.nixlore.dev>
-In-Reply-To: <405793@nixpkgs.nixlore.dev>
-References: <405793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] galene-stream: init at 0.2.0
+Date: Fri, 04 Jul 2025 13:01:37 +0000
+Message-ID: <405556.merged.1751634097@nixpkgs.nixlore.dev>
+In-Reply-To: <405556@nixpkgs.nixlore.dev>
+References: <405556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405793#issuecomment-3034793698
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405556
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed disabling `po4a` tests as:
-- https://github.com/NixOS/nixpkgs/pull/422319
+Merged into master as fc35b3067873146c4500c20ba7b7296ad1c347f7.

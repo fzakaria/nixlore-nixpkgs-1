@@ -1,59 +1,67 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python3Packages.python-snap7: fix broken --replace logic
-Date: Fri, 04 Jul 2025 14:14:39 +0000
-Message-ID: <422428.patch.541930a8b5f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.cocotb: remove outdated patches
+Date: Fri, 04 Jul 2025 14:14:40 +0000
+Message-ID: <422428.patch.c561071a0d60@nixpkgs.nixlore.dev>
 In-Reply-To: <422428@nixpkgs.nixlore.dev>
 References: <422428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/541930a8b5f5e7beda255f41c713824c1e610d69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/c561071a0d6035ebd93845e94ec0c7ebfb2863be
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-snap7/default.nix   | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../python-modules/cocotb/default.nix         | 23 +++----------------
+ 1 file changed, 3 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-snap7/default.nix b/pkgs/development/python-modules/python-snap7/default.nix
-index d509215d255d..cbfaa8f750b8 100644
---- a/pkgs/development/python-modules/python-snap7/default.nix
-+++ b/pkgs/development/python-modules/python-snap7/default.nix
-@@ -1,10 +1,14 @@
- {
-   lib,
+diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
+index a0503df66dc0..207ecc4d764a 100644
+--- a/pkgs/development/python-modules/cocotb/default.nix
++++ b/pkgs/development/python-modules/cocotb/default.nix
+@@ -3,7 +3,6 @@
    buildPythonPackage,
--  snap7,
    fetchFromGitHub,
--  setuptools,
-+  python,
-   pythonOlder,
-+
-+  setuptools,
-+
-+  click,
-+  snap7,
- }:
- 
+   setuptools,
+-  setuptools-scm,
+   cocotb-bus,
+   find-libpython,
+   pytestCheckHook,
+@@ -16,7 +15,7 @@
  buildPythonPackage rec {
-@@ -21,13 +25,14 @@ buildPythonPackage rec {
-     hash = "sha256-mcdzgR0z2P5inK9Q+ZQhP5H8vZSaPbRCSEnt+wzG+ro=";
+   pname = "cocotb";
+   version = "1.9.2";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   # pypi source doesn't include tests
+   src = fetchFromGitHub {
+@@ -26,25 +25,9 @@ buildPythonPackage rec {
+     hash = "sha256-7KCo7g2I1rfm8QDHRm3ZKloHwjDIICnJCF8KhaFdvqY=";
    };
  
--  prePatch = ''
--    substituteInPlace snap7/common.py \
--      --replace "lib_location = None" "lib_location = '${snap7}/lib/libsnap7.so'"
--  '';
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [ setuptools ];
+ 
+-  buildInputs = [ setuptools ];
+-  propagatedBuildInputs = [ find-libpython ];
 -
-   build-system = [ setuptools ];
+-  postPatch = ''
+-    patchShebangs bin/*.py
+-
+-    # POSIX portability (TODO: upstream this)
+-    for f in \
+-      cocotb/share/makefiles/Makefile.* \
+-      cocotb/share/makefiles/simulators/Makefile.*
+-    do
+-      substituteInPlace $f --replace 'shell which' 'shell command -v'
+-    done
+-
+-    # remove circular dependency cocotb-bus from setup.py
+-    substituteInPlace setup.py --replace "'cocotb-bus<1.0'" ""
+-  '';
++  dependencies = [ find-libpython ];
  
-+  dependencies = [ click ];
-+
-+  postInstall = ''
-+    ln -s ${snap7}/lib $out/${python.sitePackages}/snap7/lib
-+  '';
-+
-   # Tests require root privileges to open privileged ports
-   doCheck = false;
- 
+   disabledTests = [
+     # https://github.com/cocotb/cocotb/commit/425e1edb8e7133f4a891f2f87552aa2748cd8d2c#diff-4df986cbc2b1a3f22172caea94f959d8fcb4a128105979e6e99c68139469960cL33

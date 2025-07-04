@@ -1,16 +1,48 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine64Packages.{unstable,staging}: 10.7 -> 10.12
-Date: Thu, 03 Jul 2025 23:47:50 +0000
-Message-ID: <413303.c3033958254@nixpkgs.nixlore.dev>
-In-Reply-To: <413303@nixpkgs.nixlore.dev>
-References: <413303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.spacy-transformers: 1.3.8 -> 1.3.9
+Date: Fri, 04 Jul 2025 18:20:36 +0000
+Message-ID: <413419.c3037018341@nixpkgs.nixlore.dev>
+In-Reply-To: <413419@nixpkgs.nixlore.dev>
+References: <413419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413303#issuecomment-3033958254
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413419#issuecomment-3037018341
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assuming the issue is still present, do we have an issue or bug report upstream for tracking this?
-PS:  I haven't had any issues personally on 10.10
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 413419 --package python312Packages.spacy-transformers.tests`
+Commit: `9117069870ffe73155799b5e6cc3ad19ddfb01fa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.spacy-transformers.tests.annotation
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.spacy-transformers.tests.annotation
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.spacy-transformers.tests.annotation
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- python312Packages.spacy-transformers.tests.annotation

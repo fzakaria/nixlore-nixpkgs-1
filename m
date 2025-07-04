@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/monero: add `environmentFile` option
-Date: Fri, 04 Jul 2025 08:26:43 +0000
-Message-ID: <421759.rc2184723813@nixpkgs.nixlore.dev>
-In-Reply-To: <421759.rc2183318926@nixpkgs.nixlore.dev>
-References: <421759@nixpkgs.nixlore.dev> <421759.rc2183318926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
+Date: Fri, 04 Jul 2025 08:27:40 +0000
+Message-ID: <421740.c3034964625@nixpkgs.nixlore.dev>
+In-Reply-To: <421740@nixpkgs.nixlore.dev>
+References: <421740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421759#discussion_r2184723813
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740#issuecomment-3034964625
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
-> @@ -212,6 +212,18 @@ in
-> [...]
-> +        description = ''
-> +          Path to an EnvironmentFile for the monero service as defined in {manpage}`systemd.exec(5)`.
-> +
-> +          Secrets may be passed to the service by specifying placeholder variables in the Nix config
-> +          and setting values in the environment file.
-> +        '';
-> +      };
-> +
-
-Perfect, thank you!
+Looks like there's still a conflict.

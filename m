@@ -1,60 +1,23 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_bash_5.2p37_=E2=86=92_5.3?=
-Date: Fri, 04 Jul 2025 17:09:02 +0000
-Message-ID: <422468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: disable aarch64-linux failing test
+Date: Fri, 04 Jul 2025 17:09:11 +0000
+Message-ID: <422352.c3036899761@nixpkgs.nixlore.dev>
+In-Reply-To: <422352@nixpkgs.nixlore.dev>
+References: <422352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422468
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422352#issuecomment-3036899761
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Something doesn't make sense here.
+I would understand if aarch64-linux would fail after the redis update if there is something that differs from x86_64-linux, but I did build and ran redis after making the above commit.
+How does it fail on x86_64-linux now when it didn't before and how does it fail when locally it works.
+Does hydra differ somehow from a normal pc?
+Like... I don't understand how this is possible.
 
-- Unstable (25.11)
-
-### Package name
-
-bash
-
-### Upstream version
-
-5.3
-
-### Nixpkgs version
-
-5.2p37
-
-### Changelog
-
-https://lists.gnu.org/archive/html/bug-bash/2025-06/msg00004.html
-
-### Additional context
-
-https://cgit.git.savannah.gnu.org/cgit/bash.git/tag/?h=bash-5.3
-
-### Notify maintainers
-
-Sadly, there’s no maintainers for this package.
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/422468
+Also:
+wolfgangwalther said about removing this disabled test in the next release because of some commit
+How can one know that the above problem won't happen again by doing so if building locally is not a way to verify it?

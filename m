@@ -1,41 +1,48 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] haskell.compiler.ghc902Binary: workaround com.apple.provenance xattr
-Date: Fri, 04 Jul 2025 14:09:27 +0000
-Message-ID: <422427.patch.d1779090326f@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] haskell.compiler.ghc902Binary: add missing isHadrian annotations
+Date: Fri, 04 Jul 2025 14:09:28 +0000
+Message-ID: <422427.patch.190346e1cf53@nixpkgs.nixlore.dev>
 In-Reply-To: <422427@nixpkgs.nixlore.dev>
 References: <422427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422427/commits/d1779090326fc6bd6eddfc606dd177055a199863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422427/commits/190346e1cf5305b1fcf548291542046da9e1c31f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #413450.
-
-(Ported from 759f22430c78267e863e583c79dd2269b51d1e5c.)
+Interestingly, this did not break anything super obvious before, but now
+paths between GHC and separate libraries match.
 ---
- pkgs/development/compilers/ghc/9.0.2-binary.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/compilers/ghc/9.0.2-binary.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/compilers/ghc/9.0.2-binary.nix b/pkgs/development/compilers/ghc/9.0.2-binary.nix
-index de15bd8e55f0..65f6d133287a 100644
+index 65f6d133287a..77e78ecb6d17 100644
 --- a/pkgs/development/compilers/ghc/9.0.2-binary.nix
 +++ b/pkgs/development/compilers/ghc/9.0.2-binary.nix
-@@ -350,6 +350,15 @@ stdenv.mkDerivation {
-   # calls install-strip ...
-   dontBuild = true;
- 
-+  # GHC tries to remove xattrs when installing to work around Gatekeeper
-+  # (see https://gitlab.haskell.org/ghc/ghc/-/issues/17418). This step normally
-+  # succeeds in nixpkgs because xattrs are not allowed in the store, but it
-+  # can fail when a file has the `com.apple.provenance` xattr, and it can’t be
-+  # modified (such as target of the symlink to `libiconv.dylib`).
-+  # The `com.apple.provenance` xattr is a new feature of macOS as of macOS 13.
-+  # See: https://eclecticlight.co/2023/03/13/ventura-has-changed-app-quarantine-with-a-new-xattr/
-+  makeFlags = lib.optionals stdenv.buildPlatform.isDarwin [ "XATTR=/does-not-exist" ];
-+
-   # Patch scripts to include runtime dependencies in $PATH.
-   postInstall = ''
-     for i in "$out/bin/"*; do
+@@ -136,6 +136,7 @@ let
+             fileToCheckFor = null;
+           }
+         ];
++        isHadrian = true;
+       };
+       aarch64-darwin = {
+         variantSuffix = "";
+@@ -158,6 +159,7 @@ let
+             fileToCheckFor = null;
+           }
+         ];
++        isHadrian = true;
+       };
+     };
+     # Binary distributions for the musl libc for the respective system.
+@@ -179,6 +181,7 @@ let
+             fileToCheckFor = "libncursesw.so.6";
+           }
+         ];
++        isHadrian = true;
+       };
+     };
+   };

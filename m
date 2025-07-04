@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m1n1: init at 1.4.21
-Date: Thu, 03 Jul 2025 21:48:00 +0000
-Message-ID: <420888.c3033769052@nixpkgs.nixlore.dev>
-In-Reply-To: <420888@nixpkgs.nixlore.dev>
-References: <420888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-external-monitor-brightness: init at 0.0.1-unstable-2025-08-05
+Date: Fri, 04 Jul 2025 00:57:51 +0000
+Message-ID: <421030.c3034070366@nixpkgs.nixlore.dev>
+In-Reply-To: <421030@nixpkgs.nixlore.dev>
+References: <421030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888#issuecomment-3033769052
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421030#issuecomment-3034070366
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to triple check building the iso from an updated nixpkgs input in `nixos-apple-silicon`
-
-This m1n1 should be functionally suitable. The other interfaces like cross-comp and logo overrides can be better iterated afterwards.
+I can't test with an external monitor, but I mostly just this to have a taskbar way of switching light/dark mode. And it works perfectly for that. Thanks.

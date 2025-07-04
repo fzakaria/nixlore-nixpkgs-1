@@ -1,27 +1,35 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgns: init at 4.5.0
-Date: Fri, 04 Jul 2025 04:00:35 +0000
-Message-ID: <422205.rc2184271887@nixpkgs.nixlore.dev>
-In-Reply-To: <422205.rc2184264595@nixpkgs.nixlore.dev>
-References: <422205@nixpkgs.nixlore.dev> <422205.rc2184264595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynisland: 0.1.3 -> 0.1.4
+Date: Fri, 04 Jul 2025 04:02:41 +0000
+Message-ID: <422240.c3034366098@nixpkgs.nixlore.dev>
+In-Reply-To: <422240@nixpkgs.nixlore.dev>
+References: <422240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422205#discussion_r2184271887
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422240#issuecomment-3034366098
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cg/cgns/package.nix b/pkgs/by-name/cg/cgns/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +    (lib.cmakeBool "CGNS_ENABLE_HDF5" true)
-> +    (lib.cmakeBool "HDF5_NEED_MPI" hdf5.mpiSupport)
-> +    (lib.cmakeBool "CGNS_BUILD_CGNSTOOLS" withTools)
-> +    (lib.cmakeBool "CGNS_ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
-> +    (lib.cmakeBool "CGNS_BUILD_SHARED" (!stdenv.hostPlatform.isStatic))
-> +  ];
-> +
-> +  doCheck = true;
+## `nixpkgs-review` result for [#422240](https://github.com/NixOS/nixpkgs/pull/422240)
 
-is it conventional now, there is no need to disable some ctest items.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 422240`
+
+Logs: https://github.com/ryand56/nixpkgs-review-gha/actions/runs/16065337862
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dynisland
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dynisland

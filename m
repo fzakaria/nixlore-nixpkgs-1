@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Cloud ddns package
-Date: Fri, 04 Jul 2025 05:21:05 +0000
-Message-ID: <422214.rc2184442135@nixpkgs.nixlore.dev>
-In-Reply-To: <422214.patch.e6b97449daa8@nixpkgs.nixlore.dev>
-References: <422214@nixpkgs.nixlore.dev> <422214.patch.e6b97449daa8@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vl-convert-python
+Date: Fri, 04 Jul 2025 05:22:51 +0000
+Message-ID: <422253.c3034576261@nixpkgs.nixlore.dev>
+In-Reply-To: <422253@nixpkgs.nixlore.dev>
+References: <422253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422214#discussion_r2184442135
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422253#issuecomment-3034576261
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloud-ddns/package.nix b/pkgs/by-name/cl/cloud-ddns/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  pname = "cloud-ddns";
-> +  version = "0.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "jason-m";
-> +    repo = pname;
-> +    rev = "70b82c9";
-> +    sha256 = "sha256-4JGSWaEHeFRHBkGBOEefsdiLgql4zff1lZvzMsc8xg0=";
-
-```suggestion
-    hash = "sha256-4JGSWaEHeFRHBkGBOEefsdiLgql4zff1lZvzMsc8xg0=";
-```
+Thanks for the report! Sadly I'm without access to a proper machine for about 10 days, so that's the earliest moment I will be able to look at it.

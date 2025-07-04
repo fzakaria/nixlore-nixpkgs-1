@@ -1,48 +1,56 @@
-From: "Septias" <Septias@users.noreply.github.com>
+From: "Septias" <scoreplayer2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: fix several typos
-Date: Fri, 04 Jul 2025 07:13:22 +0000
-Message-ID: <422318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: fix several typos
+Date: Fri, 04 Jul 2025 07:13:23 +0000
+Message-ID: <422318.patch.d779a7da4aa7@nixpkgs.nixlore.dev>
+In-Reply-To: <422318@nixpkgs.nixlore.dev>
+References: <422318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422318/commits/d779a7da4aa7baaa29de5ea583889f65c70c1925
 X-GitHub-Login: Septias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix some formatting, small typos and a bad example.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ lib/fixed-points.nix     | 6 ++++--
+ pkgs/top-level/stage.nix | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422318
-base-commit: 070f53e1d14df2ead9bf62dc5c3428e90ca4903c
+diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+index e73cc7ec3dac..5f5b707debae 100644
+--- a/lib/fixed-points.nix
++++ b/lib/fixed-points.nix
+@@ -175,7 +175,8 @@ rec {
+     }
+     ```
+ 
+-    where `prev` refers to the result of the original function to `final`, and `final` is the result of the composition of the overlay and the original function.
++    where `prev` refers to the result of the original function applied to `final`,
++    and `final` is the result of the composition of the overlay and the original function.
+ 
+     Applying an overlay is done with `extends`:
+ 
+@@ -205,7 +206,8 @@ rec {
+     ```
+ 
+     :::{.note}
+-    The argument to the given fixed-point function after applying an overlay will *not* refer to its own return value, but rather to the value after evaluating the overlay function.
++    The argument to the given fixed-point function after applying an overlay will *not* refer to its own return value,
++    but rather to the value after evaluating the overlay function.
+ 
+     The given fixed-point function is called with a separate argument than if it was evaluated with `lib.fix`.
+     :::
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 2334242238d5..72e932eaccd2 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -201,7 +201,7 @@ let
+       ;
+   };
+ 
+-  # stdenvOverrides is used to avoid having multiple of versions
++  # stdenvOverrides is used to avoid having multiple versions
+   # of certain dependencies that were used in bootstrapping the
+   # standard environment.
+   stdenvOverrides = self: super: (super.stdenv.overrides or (_: _: { })) self super;

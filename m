@@ -1,17 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.srctools: init at 2.6.0
-Date: Fri, 04 Jul 2025 05:04:15 +0000
-Message-ID: <422236.r2985604918@nixpkgs.nixlore.dev>
-In-Reply-To: <422236@nixpkgs.nixlore.dev>
-References: <422236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdd: 0.2.0 -> 0.4.3
+Date: Fri, 04 Jul 2025 05:04:52 +0000
+Message-ID: <422148.c3034549570@nixpkgs.nixlore.dev>
+In-Reply-To: <422148@nixpkgs.nixlore.dev>
+References: <422148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422236#pullrequestreview-2985604918
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422148#issuecomment-3034549570
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Looks like you forgot to fetch the most recent version of the `master` branch.
+> 
+> Do you mean the most recent version of the `master` branch of `nixpkgs` or `jdd`?
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Nixpkgs since you reverted all the finalattrs changes, which is not a good idea.

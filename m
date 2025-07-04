@@ -1,15 +1,15 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atac: 0.20.1 -> 0.20.2
-Date: Fri, 04 Jul 2025 20:03:24 +0000
-Message-ID: <421112.c3037164110@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 20:03:33 +0000
+Message-ID: <421112.merged.1751659413@nixpkgs.nixlore.dev>
 In-Reply-To: <421112@nixpkgs.nixlore.dev>
 References: <421112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421112#issuecomment-3037164110
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421112
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0708dbaeed2304fc153c6811eea595cbbfd81329.

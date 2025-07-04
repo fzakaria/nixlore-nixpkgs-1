@@ -1,20 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] nwg-dock-hyprland: 0.4.6 -> 0.4.7
-Date: Fri, 04 Jul 2025 16:51:01 +0000
-Message-ID: <422465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-dock-hyprland: 0.4.6 -> 0.4.7
+Date: Fri, 04 Jul 2025 16:51:02 +0000
+Message-ID: <422465.patch.5265b43eeafc@nixpkgs.nixlore.dev>
+In-Reply-To: <422465@nixpkgs.nixlore.dev>
+References: <422465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422465/commits/5265b43eeafcc437ef8a67ee0213ab099a1a115b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #421712.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b17247099ebae363809d79194574bdcdaa37f07a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/422465
-base-commit: 241f62e860ca6ca255e6d9017f41269ded3bac86
+ pkgs/by-name/nw/nwg-dock-hyprland/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
+index c3eaf921a990..d11b8c10b68f 100644
+--- a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
++++ b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule rec {
+   pname = "nwg-dock-hyprland";
+-  version = "0.4.6";
++  version = "0.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "nwg-piotr";
+     repo = "nwg-dock-hyprland";
+     tag = "v${version}";
+-    hash = "sha256-qxJSSdRySCCHiILNzP7Idvts6sAOdaXl6uU7Kw6lngE=";
++    hash = "sha256-XsZUGvyn5fWbXLlu3Q4LZzFsFTaooySXltts7cDx0gc=";
+   };
+ 
+-  vendorHash = "sha256-TcDgsreaPLZSqaxwcVrRcLJ9frkG23uHVpEv7dizNz4=";
++  vendorHash = "sha256-xYNNEsfjXSR/hjQzkot0/tUbd373xt8tFAfb9vVwYcE=";
+ 
+   ldflags = [
+     "-s"

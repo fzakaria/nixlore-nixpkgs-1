@@ -1,26 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vector: skip failing tests
-Date: Fri, 04 Jul 2025 12:10:09 +0000
-Message-ID: <422373.rc2185201047@nixpkgs.nixlore.dev>
-In-Reply-To: <422373.patch.7c250bf676fb@nixpkgs.nixlore.dev>
-References: <422373@nixpkgs.nixlore.dev> <422373.patch.7c250bf676fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] paretosecurity: 0.2.34 -> 0.2.37
+Date: Fri, 04 Jul 2025 12:11:45 +0000
+Message-ID: <422399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422373#discussion_r2185201047
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422399
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vector/default.nix b/pkgs/development/python-modules/vector/default.nix
-> @@ -59,7 +59,19 @@ buildPythonPackage rec {
->    __darwinAllowLocalNetworking = true;
->  
->    disabledTests =
-> -    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-> +    [
-> +      # AssertionErrors in math tests
+Manual backport of #420761 #422109 to `release-25.05`.
 
-```suggestion
-      # AssertionErrors in sympy tests
-```
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422399
+base-commit: 4c9f5667d8ce279ab424ec06db827bd6eb924da7

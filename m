@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] local-content-share: init at 31
-Date: Fri, 04 Jul 2025 18:04:51 +0000
-Message-ID: <421331.rc2185868730@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 18:29:45 +0000
+Message-ID: <421331.rc2185916174@nixpkgs.nixlore.dev>
 In-Reply-To: <421331.rc2185714436@nixpkgs.nixlore.dev>
 References: <421331@nixpkgs.nixlore.dev> <421331.rc2185714436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421331#discussion_r2185868730
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421331#discussion_r2185916174
+X-GitHub-Login: e-v-o-l-v-e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "local-content-share";
 > +    platforms = lib.platforms.linux;
 
-No, just mark it as supported and see if it builds. You don't have to test it.
+nice, I didn't even think about it, it builds !

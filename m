@@ -1,15 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.deebot-client: 13.4.0 -> 13.5.0
-Date: Fri, 04 Jul 2025 19:39:35 +0000
-Message-ID: <422292.merged.1751657975@nixpkgs.nixlore.dev>
-In-Reply-To: <422292@nixpkgs.nixlore.dev>
-References: <422292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goshs: 1.0.6 -> 1.1.0
+Date: Fri, 04 Jul 2025 19:40:21 +0000
+Message-ID: <422412.c3037137346@nixpkgs.nixlore.dev>
+In-Reply-To: <422412@nixpkgs.nixlore.dev>
+References: <422412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422412#issuecomment-3037137346
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c99b35b30323b10b03fdb88361eeacd7b647d84.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422412`
+Commit: `612960b52e89979ef075d92fef24cdf16ffd5cfa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goshs

@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-dock-hyprland: 0.4.6 -> 0.4.7
-Date: Fri, 04 Jul 2025 16:51:02 +0000
-Message-ID: <421712.c3036873014@nixpkgs.nixlore.dev>
-In-Reply-To: <421712@nixpkgs.nixlore.dev>
-References: <421712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.intervals: init at 0.9.2
+Date: Fri, 04 Jul 2025 16:51:10 +0000
+Message-ID: <421622.rc2185778847@nixpkgs.nixlore.dev>
+In-Reply-To: <421622.patch.d8fd2cb10f38@nixpkgs.nixlore.dev>
+References: <421622@nixpkgs.nixlore.dev> <421622.patch.d8fd2cb10f38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421712#issuecomment-3036873014
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421622#discussion_r2185778847
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #422465
+> diff --git a/pkgs/development/python-modules/intervals/default.nix b/pkgs/development/python-modules/intervals/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  infinity,
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "intervals";
+> +  version = "0.9.2";
+> +
+
+Still `pyproject = true;`

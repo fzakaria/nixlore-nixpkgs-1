@@ -1,13 +1,13 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] terminal-toys: init at 0.5.0
-Date: Fri, 04 Jul 2025 07:39:06 +0000
-Message-ID: <391139.rc2184637759@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 07:54:08 +0000
+Message-ID: <391139.rc2184666907@nixpkgs.nixlore.dev>
 In-Reply-To: <391139.rc2184580650@nixpkgs.nixlore.dev>
 References: <391139@nixpkgs.nixlore.dev> <391139.rc2184580650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391139#discussion_r2184637759
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391139#discussion_r2184666907
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +rustPlatform.buildRustPackage rec {
 
-It looks like `rec` can't be removed or else `tag = "v${version}";` would cause an error.
+use `finalAttrs.version`

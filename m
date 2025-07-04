@@ -1,46 +1,141 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ansible-doctor: 2.0.4 -> 7.0.8
-Date: Fri, 04 Jul 2025 02:07:01 +0000
-Message-ID: <422258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.dynaconf: init at 3.2.11
+Date: Fri, 04 Jul 2025 02:07:02 +0000
+Message-ID: <422258.patch.7dc6f0653ce2@nixpkgs.nixlore.dev>
+In-Reply-To: <422258@nixpkgs.nixlore.dev>
+References: <422258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422258/commits/7dc6f0653ce2040593119fb2dbd4c74424212ed1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/dynaconf/default.nix       | 102 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 104 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dynaconf/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422258
-base-commit: cf2a92bed8bacdac07b19db9a1a5b38f63be5ab7
+diff --git a/pkgs/development/python-modules/dynaconf/default.nix b/pkgs/development/python-modules/dynaconf/default.nix
+new file mode 100644
+index 000000000000..c8540ba39bb0
+--- /dev/null
++++ b/pkgs/development/python-modules/dynaconf/default.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  ansible-core,
++  boto3,
++  commentjson,
++  configobj,
++  django,
++  django-debug-toolbar,
++  flask,
++  hvac,
++  ipython,
++  pytest-cov-stub,
++  pytest-mock,
++  pytest-xdist,
++  pytestCheckHook,
++  python-dotenv,
++  radon,
++  toml,
++  tox,
++  versionCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "dynaconf";
++  version = "3.2.11";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "dynaconf";
++    repo = "dynaconf";
++    tag = version;
++    hash = "sha256-9E9us6niUtPJkZ89uKXz6wByoEERwxS/xW5qvkIXIhQ=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ ansible-core ];
++
++  nativeCheckInputs = [
++    boto3
++    commentjson
++    configobj
++    django
++    django-debug-toolbar
++    flask
++    hvac
++    ipython
++    pytest-cov-stub
++    pytest-mock
++    pytest-xdist
++    pytestCheckHook
++    python-dotenv
++    radon
++    toml
++    tox
++    versionCheckHook
++  ];
++
++  disabledTestPaths = [
++    # import file mismatch
++    # imported module 'app_test' has this __file__ attribute:
++    # /build/source/tests_functional/issues/1005-key-type-error/app_test.py
++    # which is not the same as the test file we want to collect:
++    # /build/source/tests_functional/issues/994_validate_on_update_fix/app_test.py
++    "tests_functional/django_pytest_pure/app/tests"
++    "tests_functional/issues/575_603_666_690__envvar_with_template_substitution/app_test.py"
++    "tests_functional/issues/658_nested_envvar_override/app_test.py"
++    "tests_functional/issues/835_926_enable-merge-equal-false/app_test.py"
++    "tests_functional/issues/994_validate_on_update_fix/app_test.py"
++    "tests_functional/pytest_example/app/tests"
++    "tests_functional/pytest_example/flask/tests"
++    # flask.cli.NoAppException: Failed to find Flask application or factory in module 'app'
++    # Use 'app:name' to specify one
++    "tests/test_cli.py"
++    # sqlite3.OperationalError: no such table: auth_user
++    "tests_functional/django_pytest/app/tests/test_app.py::test_admin_user"
++    # unable connect port
++    "tests/test_redis.py"
++    # need docker
++    "tests/test_vault.py"
++  ];
++
++  # django.core.exceptions.ImproperlyConfigured: Requested setting LOGGING_CONFIG
++  # but settings are not configured
++  env.DJANGO_SETTINGS_MODULE = "project.settings";
++
++  pythonImportsCheck = [ "dynaconf" ];
++
++  versionCheckProgramArg = "--version";
++
++  meta = {
++    description = "Dynamic configurator for Python Project";
++    homepage = "https://github.com/dynaconf/dynaconf";
++    changelog = "https://github.com/dynaconf/dynaconf/blob/${src.tag}/CHANGELOG.md";
++    mainProgram = "dynaconf";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ emaryn ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 324afdf61bbe..9d4312ff9e4b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4396,6 +4396,8 @@ self: super: with self; {
+ 
+   dyn = callPackage ../development/python-modules/dyn { };
+ 
++  dynaconf = callPackage ../development/python-modules/dynaconf { };
++
+   dynalite-devices = callPackage ../development/python-modules/dynalite-devices { };
+ 
+   dynalite-panel = callPackage ../development/python-modules/dynalite-panel { };

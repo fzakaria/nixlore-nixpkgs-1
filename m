@@ -1,27 +1,27 @@
-From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parallel-launcher: init at 8.2.0
-Date: Thu, 03 Jul 2025 19:51:21 +0000
-Message-ID: <405452.rc2183647873@nixpkgs.nixlore.dev>
-In-Reply-To: <405452.rc2177607918@nixpkgs.nixlore.dev>
-References: <405452@nixpkgs.nixlore.dev> <405452.rc2177607918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimix-hyprcursor: init at 0-unstable-2024-09-20
+Date: Fri, 04 Jul 2025 03:40:32 +0000
+Message-ID: <405422.rc2184245516@nixpkgs.nixlore.dev>
+In-Reply-To: <405422.patch.22de08be00e4@nixpkgs.nixlore.dev>
+References: <405422@nixpkgs.nixlore.dev> <405422.patch.22de08be00e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405452#discussion_r2183647873
-X-GitHub-Login: WheelsForReals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405422#discussion_r2184245516
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/parallel-launcher/package.nix b/pkgs/by-name/pa/parallel-launcher/package.nix
-> @@ -0,0 +1,168 @@
+> diff --git a/pkgs/by-name/vi/vimix-hyprcursor/package.nix b/pkgs/by-name/vi/vimix-hyprcursor/package.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +  reformatVersion' = lib.replaceStrings [ "." ] [ ", " ];
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [ "--version=branch" ];
+> +  };
 > +
-> +  parallel-n64-core-default = (callPackage ./parallel-n64-next.nix { });
-> +
-> +  parallel-n64-core' =
-> +    if parallel-n64-core == null then parallel-n64-core-default else parallel-n64-core;
-> +
-> +  retroArchAssetsPath = "${retroarch-assets}/share/retroarch/assets";
+> +  meta = {
+> +    description = "Vimix theme for Hyprcursor";
+> +    homepage = "https://github.com/BlackFuffey/vimix-hyprcursor";
+> +    license = lib.licenses.gpl3Only;
 
-Gotcha, that makes sense. The most recent updates reflect this now as well.
+Actually, 0-unstable-2024-09-20 is technically unfree because no license was present. There are more recent commits with gpl3 license present on 2025-05-19. Please update the version so everything is right

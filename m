@@ -1,67 +1,52 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.cocotb: remove outdated patches
-Date: Fri, 04 Jul 2025 14:14:40 +0000
-Message-ID: <422428.patch.c561071a0d60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.pywatchman: fix broken --replace logic
+Date: Fri, 04 Jul 2025 14:14:41 +0000
+Message-ID: <422428.patch.9769782205c1@nixpkgs.nixlore.dev>
 In-Reply-To: <422428@nixpkgs.nixlore.dev>
 References: <422428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/c561071a0d6035ebd93845e94ec0c7ebfb2863be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422428/commits/9769782205c176e265e2c9e4d393548cdee9e148
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cocotb/default.nix         | 23 +++----------------
- 1 file changed, 3 insertions(+), 20 deletions(-)
+ pkgs/development/python-modules/pywatchman/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
-index a0503df66dc0..207ecc4d764a 100644
---- a/pkgs/development/python-modules/cocotb/default.nix
-+++ b/pkgs/development/python-modules/cocotb/default.nix
-@@ -3,7 +3,6 @@
+diff --git a/pkgs/development/python-modules/pywatchman/default.nix b/pkgs/development/python-modules/pywatchman/default.nix
+index f51d3c2dbce5..65e678dec000 100644
+--- a/pkgs/development/python-modules/pywatchman/default.nix
++++ b/pkgs/development/python-modules/pywatchman/default.nix
+@@ -2,22 +2,26 @@
+   lib,
    buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--  setuptools-scm,
-   cocotb-bus,
-   find-libpython,
-   pytestCheckHook,
-@@ -16,7 +15,7 @@
+   fetchPypi,
++  setuptools,
+   watchman,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "cocotb";
-   version = "1.9.2";
+   pname = "pywatchman";
+   version = "2.0.0";
 -  format = "setuptools";
 +  pyproject = true;
  
-   # pypi source doesn't include tests
-   src = fetchFromGitHub {
-@@ -26,25 +25,9 @@ buildPythonPackage rec {
-     hash = "sha256-7KCo7g2I1rfm8QDHRm3ZKloHwjDIICnJCF8KhaFdvqY=";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-JTVNnjZH+UQRpME+UQyDoc7swXl3sFJbpBsW5wGceww=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
 +  build-system = [ setuptools ];
++
+   postPatch = ''
+-    substituteInPlace pywatchman/__init__.py \
+-      --replace "'watchman'" "'${watchman}/bin/watchman'"
++    substituteInPlace pywatchman/__init__.py --replace-fail \
++      'os.environ.get("WATCHMAN_BINARY", "watchman")' \
++      'os.environ.get("WATCHMAN_BINARY", "${lib.getExe watchman}")' \
+   '';
  
--  buildInputs = [ setuptools ];
--  propagatedBuildInputs = [ find-libpython ];
--
--  postPatch = ''
--    patchShebangs bin/*.py
--
--    # POSIX portability (TODO: upstream this)
--    for f in \
--      cocotb/share/makefiles/Makefile.* \
--      cocotb/share/makefiles/simulators/Makefile.*
--    do
--      substituteInPlace $f --replace 'shell which' 'shell command -v'
--    done
--
--    # remove circular dependency cocotb-bus from setup.py
--    substituteInPlace setup.py --replace "'cocotb-bus<1.0'" ""
--  '';
-+  dependencies = [ find-libpython ];
- 
-   disabledTests = [
-     # https://github.com/cocotb/cocotb/commit/425e1edb8e7133f4a891f2f87552aa2748cd8d2c#diff-4df986cbc2b1a3f22172caea94f959d8fcb4a128105979e6e99c68139469960cL33
+   # No tests in archive

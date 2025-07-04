@@ -1,15 +1,19 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pluto: 5.21.7 -> 5.21.8
-Date: Fri, 04 Jul 2025 10:00:46 +0000
-Message-ID: <420303.c3035307734@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jul 2025 10:00:54 +0000
+Message-ID: <420303.c3035308117@nixpkgs.nixlore.dev>
 In-Reply-To: <420303@nixpkgs.nixlore.dev>
 References: <420303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420303#issuecomment-3035307734
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420303#issuecomment-3035308117
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+GitHub API error (#371492):
+@kashw2 merge failed:
+```
+403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
+```

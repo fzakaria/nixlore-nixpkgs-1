@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.15.3 -> 6.15.4
+Subject: [PATCH 0/1] [Backport release-25.05] linuxKernel.kernels.linux_lqx: 6.15.3 -> 6.15.4
 Date: Fri, 04 Jul 2025 08:58:44 +0000
-Message-ID: <422281.c3035061138@nixpkgs.nixlore.dev>
-In-Reply-To: <422281@nixpkgs.nixlore.dev>
-References: <422281@nixpkgs.nixlore.dev>
+Message-ID: <422346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422281#issuecomment-3035061138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422346
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #422346
+Bot-based backport to `release-25.05`, triggered by a label in #422281.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422346
+base-commit: 10a82ad3f25c1c3a618abd9577cba4ad612b8534

@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copybara: init at 20250501
-Date: Fri, 04 Jul 2025 05:09:31 +0000
-Message-ID: <422226.rc2184428786@nixpkgs.nixlore.dev>
-In-Reply-To: <422226.patch.745ca03c2dd9@nixpkgs.nixlore.dev>
-References: <422226@nixpkgs.nixlore.dev> <422226.patch.745ca03c2dd9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.VST: adapt to master
+Date: Fri, 04 Jul 2025 05:09:46 +0000
+Message-ID: <422128.c3034557045@nixpkgs.nixlore.dev>
+In-Reply-To: <422128@nixpkgs.nixlore.dev>
+References: <422128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422226#discussion_r2184428786
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422128#issuecomment-3034557045
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copybara/package.nix b/pkgs/by-name/co/copybara/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    gnused
-> +    gnugrep
-> +    gawk
-> +    which
-> +  ];
-> +
-> +  dontUnpack = true;
-> +  dontBuild = true;
-
-```suggestion
-```
-Not necessary, since there's no Makefile
+@vbgl CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/365 (and master tested on https://github.com/rocq-prover/stdlib )

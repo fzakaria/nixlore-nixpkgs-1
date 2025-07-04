@@ -1,27 +1,49 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c99sh: init at 1.1.1
-Date: Fri, 04 Jul 2025 16:57:20 +0000
-Message-ID: <422311.rc2185784310@nixpkgs.nixlore.dev>
-In-Reply-To: <422311.rc2185677687@nixpkgs.nixlore.dev>
-References: <422311@nixpkgs.nixlore.dev> <422311.rc2185677687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openlist: 4.0.1 -> 4.0.8
+Date: Fri, 04 Jul 2025 16:58:39 +0000
+Message-ID: <422409.c3036884230@nixpkgs.nixlore.dev>
+In-Reply-To: <422409@nixpkgs.nixlore.dev>
+References: <422409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422311#discussion_r2185784310
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422409#issuecomment-3036884230
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c9/c99sh/package.nix b/pkgs/by-name/c9/c99sh/package.nix
-> @@ -0,0 +1,38 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +stdenvNoCC.mkDerivation rec {
+## `nixpkgs-review` result
 
-```suggestion
-stdenv.mkDerivation {
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 422409`
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/16078063793
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openlist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openlist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- openlist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- openlist

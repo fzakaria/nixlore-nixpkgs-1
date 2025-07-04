@@ -1,29 +1,19 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune: fix statically-linked and cross-compiled build
-Date: Fri, 04 Jul 2025 13:30:37 +0000
-Message-ID: <422416.c3036291557@nixpkgs.nixlore.dev>
-In-Reply-To: <422416@nixpkgs.nixlore.dev>
-References: <422416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] python3Packages.cddlparser: init at 0.5.0
+Date: Fri, 04 Jul 2025 13:32:21 +0000
+Message-ID: <422400.r2987261443@nixpkgs.nixlore.dev>
+In-Reply-To: <422400@nixpkgs.nixlore.dev>
+References: <422400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422416#issuecomment-3036291557
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422400#pullrequestreview-2987261443
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Builds on x86_64-linux, and building #422394 works (also on x86_64-linux) with this as a base.
 
-Command: `nixpkgs-review pr 422416`
-Commit: `d2cc9d1b8d9243f6255b265b80a1358e4b7a882c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- kakoune
-- kakoune-unwrapped
-- kakounePlugins.kak-plumb
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>

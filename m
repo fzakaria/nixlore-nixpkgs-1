@@ -1,17 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: Could not acquire lock
-Date: Thu, 03 Jul 2025 17:05:40 +0000
-Message-ID: <398370.c3032970723@nixpkgs.nixlore.dev>
-In-Reply-To: <398370@nixpkgs.nixlore.dev>
-References: <398370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnirsi: init at unstable-2025-07-01
+Date: Fri, 04 Jul 2025 02:52:34 +0000
+Message-ID: <398068.rc2184186105@nixpkgs.nixlore.dev>
+In-Reply-To: <398068.patch.cb7c35283c5a@nixpkgs.nixlore.dev>
+References: <398068@nixpkgs.nixlore.dev> <398068.patch.cb7c35283c5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398370#issuecomment-3032970723
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398068#discussion_r2184186105
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unfortunately i find myself consistently running into this issue now with several machines
+> diff --git a/pkgs/development/python-modules/fnirsi/default.nix b/pkgs/development/python-modules/fnirsi/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  buildPythonPackage,
+> +  python3Packages,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "fnirsi-usb-power-data-logger";
+> +  # https://github.com/baryluk/fnirsi-usb-power-data-logger/pull/26
+> +  version = "unstable-2025-07-01";
 
-maybe we can get a special build of the tool that produces a ridiculous amount of logs that will help us figure this out? what do you think @jmbaur?
+Version must start with a digit
+
+[Versioning](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning)

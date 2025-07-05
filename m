@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abuild: 3.14.1 -> 3.15.0_rc3
-Date: Fri, 27 Jun 2025 20:27:39 +0000
-Message-ID: <397400.closed.1751056059@nixpkgs.nixlore.dev>
-In-Reply-To: <397400@nixpkgs.nixlore.dev>
-References: <397400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-unwrapped: permit system-level config
+Date: Sat, 05 Jul 2025 16:17:49 +0000
+Message-ID: <397410.closed.1751732269@nixpkgs.nixlore.dev>
+In-Reply-To: <397410@nixpkgs.nixlore.dev>
+References: <397410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397400
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397410
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

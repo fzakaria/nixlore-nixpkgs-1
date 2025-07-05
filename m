@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop pimeys
-Date: Sat, 05 Jul 2025 15:53:03 +0000
-Message-ID: <422730.merged.1751730783@nixpkgs.nixlore.dev>
-In-Reply-To: <422730@nixpkgs.nixlore.dev>
-References: <422730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netmaker-full: 0.99.0 -> 1.0.0
+Date: Sat, 05 Jul 2025 16:01:30 +0000
+Message-ID: <422633.merged.1751731290@nixpkgs.nixlore.dev>
+In-Reply-To: <422633@nixpkgs.nixlore.dev>
+References: <422633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422730
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422633
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32425b924a86f1500b2441be824c4892b41edbe2.
+Merged into master as 754dba71b4c5de8b905637d8daaf3fb08da9cc1e.

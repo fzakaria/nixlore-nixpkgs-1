@@ -1,53 +1,51 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] scion: clean up & add updateScript and NGI team
-Date: Sat, 05 Jul 2025 07:14:27 +0000
-Message-ID: <422630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] scion: use finalAttrs
+Date: Sat, 05 Jul 2025 07:14:28 +0000
+Message-ID: <422630.patch.c9ec396da2a3@nixpkgs.nixlore.dev>
+In-Reply-To: <422630@nixpkgs.nixlore.dev>
+References: <422630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422630/commits/c9ec396da2a3937a916046b4eed21eaf5fba8194
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes 0 rebuilds.
-
-Related-to:
-- https://github.com/ngi-nix/ngipkgs/issues/1047
-- https://github.com/NixOS/nixpkgs/issues/310373
-- https://github.com/NixOS/nixpkgs/issues/371862
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/sc/scion/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422630
-base-commit: eec93bfa5695303f06e9b36afa1a0917508730f8
+diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+index 6fd522c04f8b..9e66f15c08fa 100644
+--- a/pkgs/by-name/sc/scion/package.nix
++++ b/pkgs/by-name/sc/scion/package.nix
+@@ -4,19 +4,15 @@
+   fetchFromGitHub,
+   nixosTests,
+ }:
+-let
+-  version = "0.12.0";
+-in
+-
+-buildGoModule {
++buildGoModule (finalAttrs: {
+   pname = "scion";
+ 
+-  inherit version;
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "scionproto";
+     repo = "scion";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-J51GIQQhS623wFUU5dI/TwT2rkDH69518lpdCLZ/iM0=";
+   };
+ 
+@@ -57,4 +53,4 @@ buildGoModule {
+       matthewcroughan
+     ];
+   };
+-}
++})

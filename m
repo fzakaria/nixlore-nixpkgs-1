@@ -1,55 +1,56 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torch-geometric: disable failing tests
-Date: Sat, 05 Jul 2025 17:41:48 +0000
-Message-ID: <422750.patch.fa2929b89f08@nixpkgs.nixlore.dev>
-In-Reply-To: <422750@nixpkgs.nixlore.dev>
-References: <422750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] lightning-terminal: init `updateScript`
+Date: Sat, 05 Jul 2025 17:41:58 +0000
+Message-ID: <422751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422750/commits/fa2929b89f08e40e2a2a773a5164b086d7f72fd1
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422751
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multiple tests are failing with module 'torch.fx._symbolic_trace' has no attribute 'List'.
----
- .../torch-geometric/default.nix               | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/torch-geometric/default.nix b/pkgs/development/python-modules/torch-geometric/default.nix
-index b497c2d6a816..e36c30a0395c 100644
---- a/pkgs/development/python-modules/torch-geometric/default.nix
-+++ b/pkgs/development/python-modules/torch-geometric/default.nix
-@@ -162,6 +162,31 @@ buildPythonPackage rec {
- 
-       # AttributeError: type object 'Any' has no attribute '_name'
-       "test_type_repr"
-+
-+      # AttributeError: module 'torch.fx._symbolic_trace' has no attribute 'List'
-+      "test_set_clear_mask"
-+      "test_sequential_to_hetero"
-+      "test_to_fixed_size"
-+      "test_to_hetero_basic"
-+      "test_to_hetero_with_gcn"
-+      "test_to_hetero_with_basic_model"
-+      "test_to_hetero_and_rgcn_equal_output"
-+      "test_graph_level_to_hetero"
-+      "test_hetero_transformer_self_loop_error"
-+      "test_to_hetero_validate"
-+      "test_to_hetero_on_static_graphs"
-+      "test_to_hetero_with_bases"
-+      "test_to_hetero_with_bases_and_rgcn_equal_output"
-+      "test_to_hetero_with_bases_validate"
-+      "test_to_hetero_with_bases_on_static_graphs"
-+      "test_to_hetero_with_bases_save"
-+
-+      # Failed: DID NOT WARN.
-+      "test_to_hetero_validate"
-+      "test_to_hetero_with_bases_validate"
-+
-+      # Failed: DID NOT RAISE
-+      "test_scatter_backward"
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       # This test uses `torch.jit` which might not be working on darwin:
+- [X] Add `passthru.updateScript`. Can be used manually with:
+`nix-shell maintainers/scripts/update.nix --argstr package lightning-terminal --argstr commit true`.
+But I hope it will also be able to work during the automatic updates of packages.
+I was not able to make `nix-update` find the correct latest release tag, nor update all the hashes, so I used a custom script.
+
+- [X] Update `lightning-terminal` to latest (non release candidate) version.
+
+- [X] Rebase after https://github.com/NixOS/nixpkgs/pull/418337 has been merged.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+Ping @HannahMR and @starius
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422751
+base-commit: 4fca1a32a04af0d8870fd4c2a4478c883dae7e08

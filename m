@@ -1,53 +1,48 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpressPackages.plugins.sqlite-database-integration: init at 2.2.3
-Date: Sat, 05 Jul 2025 04:07:02 +0000
-Message-ID: <422599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpressPackages.plugins.sqlite-database-integration: init at 2.2.3
+Date: Sat, 05 Jul 2025 04:07:03 +0000
+Message-ID: <422599.patch.2851a5ad707c@nixpkgs.nixlore.dev>
+In-Reply-To: <422599@nixpkgs.nixlore.dev>
+References: <422599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422599/commits/2851a5ad707c7994ca9b297a86388f2d15e9f806
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `sqlite-database-integration` to `wordpressPackage.plugins`
-
-See:
-- https://make.wordpress.org/core/2022/09/12/lets-make-wordpress-officially-support-sqlite/
-- https://wordpress.org/plugins/sqlite-database-integration/#developers
-- https://github.com/WordPress/sqlite-database-integration
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ++++++
+ .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 +
+ 2 files changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422599
-base-commit: 585d0363b051c0c2b9c8c78f88926da17de5367f
+diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+index 05c6e1fc3ca4..4177f3bc20d7 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+@@ -143,6 +143,12 @@
+     "sha256": "1kqgmmaw99b164v554siygrxa3z7lxqhn0bwg7s01cm5fdg6i3dl",
+     "version": "4.0.2"
+   },
++  "sqlite-database-integration": {
++    "path": "sqlite-database-integration/tags/2.2.3",
++    "rev": "3322285",
++    "sha256": "1fggp3qpcdjk6a92wlv41kqmvnhs7dg1pb1ahan9n9wyja48acn8",
++    "version": "2.2.3"
++  },
+   "static-mail-sender-configurator": {
+     "path": "static-mail-sender-configurator/tags/0.10.0",
+     "rev": "2941521",
+diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+index ce32a1404fda..0c3b83416b25 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+@@ -23,6 +23,7 @@
+ , "simple-login-captcha": "gpl2Plus"
+ , "simple-mastodon-verification": "gpl2Plus"
+ , "so-clean-up-wp-seo": "gpl3Plus"
++, "sqlite-database-integration": "gpl2Plus"
+ , "static-mail-sender-configurator": "mit"
+ , "surge": "gpl3Only"
+ , "tc-custom-javascript": "gpl2Plus"

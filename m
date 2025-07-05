@@ -1,17 +1,15 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wemeet: Crash on wayland when camera activated
-Date: Sat, 05 Jul 2025 05:35:13 +0000
-Message-ID: <421983.c3038168243@nixpkgs.nixlore.dev>
-In-Reply-To: <421983@nixpkgs.nixlore.dev>
-References: <421983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-25.05] libxslt: Fix three security issues
+Date: Sat, 05 Jul 2025 08:55:17 +0000
+Message-ID: <422011.merged.1751705717@nixpkgs.nixlore.dev>
+In-Reply-To: <422011@nixpkgs.nixlore.dev>
+References: <422011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421983#issuecomment-3038168243
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422011
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please share the output and screenshot of running `nix run nixpkgs#xorg.xeyes`? Thanks!
-
-Edit: Xwayland should indeed run on your system since you can use flatpak version, which relys on x11. I noticed you're using Tencent Meeting - we have a NixOS Chinese discussion group available on [Matrix](https://matrix.to/#/#nixos-zhcn:nichi.co) or [Telegram](https://t.me/nixos_zhcn) if you'd like to join for more real-time communication.
+Merged into staging-25.05 as cc4fcb5baa478a4599b1df4f0224d45f1d4aa560.

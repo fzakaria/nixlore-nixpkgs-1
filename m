@@ -1,17 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] positron-bin: 2025.05.0-75 -> 2025.07.0-204; add aarch64-linux platform
-Date: Sat, 05 Jul 2025 14:04:15 +0000
-Message-ID: <422397.r2990102247@nixpkgs.nixlore.dev>
-In-Reply-To: <422397@nixpkgs.nixlore.dev>
-References: <422397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 4.5.2 -> 4.5.2-unstable-2025-07-03
+Date: Sat, 05 Jul 2025 14:04:16 +0000
+Message-ID: <422159.c3038979841@nixpkgs.nixlore.dev>
+In-Reply-To: <422159@nixpkgs.nixlore.dev>
+References: <422159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422397#pullrequestreview-2990102247
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422159#issuecomment-3038979841
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>
+Thank you for this, I am using this version and it works well!

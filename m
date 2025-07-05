@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: zed-editor
-Date: Sat, 05 Jul 2025 10:09:09 +0000
-Message-ID: <422673.c3038682463@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 10:11:40 +0000
+Message-ID: <422673.c3038689037@nixpkgs.nixlore.dev>
 In-Reply-To: <422673@nixpkgs.nixlore.dev>
 References: <422673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422673#issuecomment-3038682463
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422673#issuecomment-3038689037
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, a PR would be appreciated, but otherwise I can also get to it in about an hour :)
+I'll open a PR then.

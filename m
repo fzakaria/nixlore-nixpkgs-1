@@ -1,27 +1,51 @@
 From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minimap2: cleanup and add correct 32-bit ARM flag
-Date: Sat, 05 Jul 2025 15:42:42 +0000
-Message-ID: <422475.rc2187385527@nixpkgs.nixlore.dev>
-In-Reply-To: <422475.rc2187331804@nixpkgs.nixlore.dev>
-References: <422475@nixpkgs.nixlore.dev> <422475.rc2187331804@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 15:43:30 +0000
+Message-ID: <422475.c3039205815@nixpkgs.nixlore.dev>
+In-Reply-To: <422475@nixpkgs.nixlore.dev>
+References: <422475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422475#discussion_r2187385527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422475#issuecomment-3039205815
 X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minimap2/package.nix b/pkgs/by-name/mi/minimap2/package.nix
-> @@ -18,24 +21,36 @@ stdenv.mkDerivation rec {
-> [...]
-> +    install -m644 -Dt $out/share/man/man1 minimap2.1
-> +    runHook postInstall
->    '';
->  
-> +  passthru.tests.version = testers.testVersion {
-> +    package = minimap2;
-> +    command = "minimap2 --version";
-> +  };
+Reviewed again:
 
-Thanks, I thought `testVersion` was preferred, but `versionCheckHook` is probably more appropriate here so I followed your suggestion.
+## `nixpkgs-review` result for [#422475](https://github.com/NixOS/nixpkgs/pull/422475)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 422475`
+
+Logs: https://github.com/arcadio/nixpkgs-review-gha/actions/runs/16089584430
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minimap2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minimap2
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- minimap2
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- minimap2

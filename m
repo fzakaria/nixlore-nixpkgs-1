@@ -1,27 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yosys*: cleanup, update
-Date: Sat, 05 Jul 2025 13:45:46 +0000
-Message-ID: <397611.rc2187288683@nixpkgs.nixlore.dev>
-In-Reply-To: <397611.rc2181322616@nixpkgs.nixlore.dev>
-References: <397611@nixpkgs.nixlore.dev> <397611.rc2181322616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] peertube: 7.0.1 -> 7.2.1
+Date: Sat, 05 Jul 2025 18:11:16 +0000
+Message-ID: <397648.rc2187540668@nixpkgs.nixlore.dev>
+In-Reply-To: <397648.rc2129946793@nixpkgs.nixlore.dev>
+References: <397648@nixpkgs.nixlore.dev> <397648.rc2129946793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397611#discussion_r2187288683
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397648#discussion_r2187540668
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
-> @@ -105,28 +110,45 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
+> @@ -106,6 +106,42 @@ stdenv.mkDerivation rec {
 > [...]
-> +        pp: with pp; [
-> +          click
-> +        ]
-> +      ))
-> +      (boost.override {
-> +        enablePython = true;
-> +        python = python3;
-> +      })
+> +          ln -s "../../../../../../sass/sass.js" "$sass_bin"
+> +          ;;
+> +        "node_modules/@vitejs/plugin-basic-ssl/node_modules/vite/node_modules/.bin/sass")
+> +          ln -s "../../../../../../sass/sass.js" "$sass_bin"
+> +          ;;
+> +      esac
+> +    fi
+> +    done
 
-Done.
+> I clarified that this one doesn't work as is.
+
+if it doesn't "work", can we report this to upstream?

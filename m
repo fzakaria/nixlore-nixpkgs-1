@@ -1,83 +1,55 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lightning-terminal: add passthru.updateScript
-Date: Sat, 05 Jul 2025 17:41:59 +0000
-Message-ID: <422751.patch.7801b951804f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lightning-terminal: 0.14.1-alpha -> 0.15.0-alpha
+Date: Sat, 05 Jul 2025 17:42:00 +0000
+Message-ID: <422751.patch.23ab7d05b2ff@nixpkgs.nixlore.dev>
 In-Reply-To: <422751@nixpkgs.nixlore.dev>
 References: <422751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422751/commits/7801b951804fc25515bc53fc6b0cc6d748f02d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422751/commits/23ab7d05b2ff6636dbf872b5b70c4ba156d4c8df
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/li/lightning-terminal/package.nix | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
+ pkgs/by-name/li/lightning-terminal/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
-index f656f0670ead..a5fdb18c61cd 100644
+index a5fdb18c61cd..0d14db4f9380 100644
 --- a/pkgs/by-name/li/lightning-terminal/package.nix
 +++ b/pkgs/by-name/li/lightning-terminal/package.nix
-@@ -13,6 +13,11 @@
-   testers,
-   curl,
-   lightning-terminal,
-+  _experimental-update-script-combinators,
-+  gitUpdater,
-+  nurl,
-+  gitMinimal,
-+  writeShellScript,
- }:
+@@ -22,12 +22,12 @@
  
  buildGoModule rec {
-@@ -113,6 +118,48 @@ buildGoModule rec {
+   pname = "lightning-terminal";
+-  version = "0.14.1-alpha";
++  version = "0.15.0-alpha";
+   src = fetchFromGitHub {
+     owner = "lightninglabs";
+     repo = "lightning-terminal";
+     tag = "v${version}";
+-    hash = "sha256-sv/NsjAAF0vwD2xjRuGwHwV0L1gjCFQEw0SVp14Zyz0=";
++    hash = "sha256-g+pf2o0JFEFny/w5yn9KQswajw3gEBTPQjBY5ocdk0k=";
+     leaveDotGit = true;
+     # Populate values that require us to use git.
+     postFetch = ''
+@@ -40,7 +40,7 @@ buildGoModule rec {
      '';
    };
  
-+  # Usage: nix-shell maintainers/scripts/update.nix --argstr package lightning-terminal --argstr commit true
-+  passthru.updateScript = _experimental-update-script-combinators.sequence [
-+    (gitUpdater {
-+      rev-prefix = "v";
-+      ignoredVersions = ".*rc.*";
-+    })
-+    {
-+      command = [
-+        (writeShellScript "update-hashes.sh" ''
-+          set -euxo pipefail
-+
-+          . ${stdenv}/setup
-+          PATH="${
-+            lib.makeBinPath [
-+              gitMinimal
-+              nurl
-+            ]
-+          }:$PATH"
-+
-+          nixpkgs="$(git rev-parse --show-toplevel)"
-+          packageVersion=$(nix --extra-experimental-features nix-command eval --impure --raw -f "$nixpkgs" "$UPDATE_NIX_ATTR_PATH.version")
-+          if [ x"$UPDATE_NIX_OLD_VERSION" != x"$packageVersion" ]; then
-+            vendorHashOld=${lightning-terminal.vendorHash}
-+            vendorHashNew=$(nurl -e "(import $nixpkgs/. { }).$UPDATE_NIX_ATTR_PATH.goModules")
-+            yarnOfflineCacheHashOld=${lightning-app.yarnOfflineCache.outputHash}
-+            yarnOfflineCacheHashNew=$(nurl -e "let pkgs = (import $nixpkgs/. { }); in \
-+              pkgs.fetchYarnDeps \
-+                { yarnLock = pkgs.$UPDATE_NIX_ATTR_PATH.src + \"/app/yarn.lock\"; \
-+                  hash = pkgs.lib.fakeHash; \
-+                }")
-+
-+            substituteInPlace \
-+              "$nixpkgs"/pkgs/by-name/li/lightning-terminal/package.nix \
-+              --replace-fail "$vendorHashOld" "$vendorHashNew" \
-+              --replace-fail "$yarnOfflineCacheHashOld" "$yarnOfflineCacheHashNew"
-+          fi
-+        '')
-+      ];
-+      supportedFeatures = [ "silent" ];
-+    }
-+  ];
-+
-   lightning-app = stdenv.mkDerivation {
-     pname = "lightning-app";
-     src = "${src}/app";
+-  vendorHash = "sha256-Gbx4uz6q9Ef4QNv6DpIoCACjhT66iZ7GPNpd/g9MgKQ=";
++  vendorHash = "sha256-eGqM0cIC55/bZB1rcD9fKZ/CrP6w3HCZyZvFeUWnDZo=";
+ 
+   buildInputs = [ lightning-app ];
+   postUnpack = ''
+@@ -166,7 +166,7 @@ buildGoModule rec {
+     version = "0.0.1";
+     yarnOfflineCache = fetchYarnDeps {
+       yarnLock = "${src}/app/yarn.lock";
+-      hash = "sha256-ulOgKQRLG4cRi1N1DajmbZ0L7d08g5cYDA9itXu+Esw=";
++      hash = "sha256-FYRWyZxTPo4YwN5AiXsuubZoCVRcOeCrsUU/+ON4gx4=";
+     };
+ 
+     # Remove this command from package.json. It requires Git and it is not

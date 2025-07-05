@@ -1,63 +1,99 @@
-From: "Jon Hermansen" <jon@jh86.org>
+From: "mfenniak" <mfenniak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cypress: 13.17.0 -> 14.5.1
-Date: Sat, 05 Jul 2025 16:28:36 +0000
-Message-ID: <422736.patch.d5724940e744@nixpkgs.nixlore.dev>
-In-Reply-To: <422736@nixpkgs.nixlore.dev>
-References: <422736@nixpkgs.nixlore.dev>
+Subject: Build failure: calibre-web
+Date: Sat, 05 Jul 2025 16:29:50 +0000
+Message-ID: <422737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422736/commits/d5724940e7444b30b28014956fa2850c683b339e
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422737
+X-GitHub-Login: mfenniak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cypress/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cy/cypress/package.nix b/pkgs/by-name/cy/cypress/package.nix
-index 7bb238cd612c..7790f3930468 100644
---- a/pkgs/by-name/cy/cypress/package.nix
-+++ b/pkgs/by-name/cy/cypress/package.nix
-@@ -19,19 +19,19 @@ let
-   availableBinaries = {
-     x86_64-linux = {
-       platform = "linux-x64";
--      hash = "sha256-1W13AfXVRWTmDSRdsaPfSSJNlf59JXdI92tXBbYwdDI=";
-+      hash = "sha256-VkKC4ifUEB+2SJWwUrff7t5Yh6j1d7O7o2T8WJtK4rc=";
-     };
-     aarch64-linux = {
-       platform = "linux-arm64";
--      hash = "sha256-rB0ak6jYnJMb0aHDLAyhaGoOFK4FXDLEOeofNdW/Wk8=";
-+      hash = "sha256-zOM3mKwWzt42LP1c5pS/GIQOj35fTORYEwrLmsf46jw=";
-     };
-     aarch64-darwin = {
-       platform = "darwin-arm64";
--      hash = "sha256-L2rhtB/DIK7Qum2YNoWVBn4mf+DA3rbcBUfZEEa/C8c=";
-+      hash = "sha256-z/HtHiOv/gAq+L4TpI3ibSTpDUGT6UV5uT1mMlbeFuA=";
-     };
-     x86_64-darwin = {
-       platform = "darwin-x64";
--      hash = "sha256-glJscAp0oHS1pqBt6fsQm0I5anl2HQ5YawIJuPG33II=";
-+      hash = "sha256-g28b9fRsv+nsZ8TMFmp8b0K9kXnYpj+1s+vhaUHqG5E=";
-     };
-   };
-   inherit (stdenv.hostPlatform) system;
-@@ -41,7 +41,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cypress";
--  version = "13.17.0";
-+  version = "14.5.1";
- 
-   src = fetchzip {
-     url = "https://cdn.cypress.io/desktop/${version}/${platform}/cypress.zip";
-@@ -135,6 +135,7 @@ stdenv.mkDerivation rec {
-       tweber
-       mmahut
-       Crafter
-+      jonhermansen
-     ];
-   };
- }
+- Stable (25.05)
+
+### Steps to reproduce
+
+Updated server nixpkgs:
+```
+• Updated input 'nixpkgs':
+    'github:NixOS/nixpkgs/a676066377a2fe7457369dd37c31fd2263b662f4?narHash=sha256-zW/OFnotiz/ndPFdebpo3X0CrbVNf22n4DjN2vxlb58%3D' (2025-06-26)
+  → 'github:NixOS/nixpkgs/7a732ed41ca0dd64b4b71b563ab9805a80a7d693?narHash=sha256-u7ubvtxdTnFPpV27AHpgoKn7qHuE7sgWgza/1oj5nzA%3D' (2025-07-03)
+```
+Which has a config with a default calibre-web package:
+```
+ services.calibre-web = {
+    enable = true;
+    options = {
+      enableBookConversion = true;
+      enableBookUploading = true;
+      enableKepubify = true;
+    };
+  };
+```
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/301121138
+
+### Relevant log output
+```console
+calibre-web> adding 'calibreweb-0.6.24.dist-info/entry_points.txt'
+calibre-web> adding 'calibreweb-0.6.24.dist-info/top_level.txt'
+calibre-web> adding 'calibreweb-0.6.24.dist-info/RECORD'
+calibre-web> removing build/bdist.linux-x86_64/wheel
+calibre-web> Successfully built calibreweb-0.6.24-py3-none-any.whl
+calibre-web> Finished creating a wheel...
+calibre-web> /build/source/dist /build/source
+calibre-web> Unpacking to: unpacked/calibreweb-0.6.24...OK
+calibre-web> Repacking wheel as ./calibreweb-0.6.24-py3-none-any.whl...OK
+calibre-web> /build/source
+calibre-web> Finished executing pypaBuildPhase
+calibre-web> Running phase: pythonRuntimeDepsCheckHook
+calibre-web> Executing pythonRuntimeDepsCheck
+calibre-web> Checking runtime dependencies for calibreweb-0.6.24-py3-none-any.whl
+calibre-web>   - tornado<6.5,>=6.3 not satisfied by version 6.5.1
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.34, NixOS, 25.05 (Warbler), 25.05.20250626.a676066`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05"`
+ - channels(mfenniak): `"home-manager-22.11.tar.gz"`
+ - nixpkgs: `/nix/store/i56fkj8igf4wdvm6dglcj3lzi2j1r7pq-source`
+
+### Notify maintainers
+
+@pborzenkov
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/422737

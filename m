@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install-tools: enable flakes when using nixos-generate-config --flake
-Date: Sat, 05 Jul 2025 23:00:39 +0000
-Message-ID: <422717.c3040381627@nixpkgs.nixlore.dev>
-In-Reply-To: <422717@nixpkgs.nixlore.dev>
-References: <422717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pybbox: init at 0.0.5-alpha
+Date: Sat, 05 Jul 2025 23:00:52 +0000
+Message-ID: <422578.merged.1751756452@nixpkgs.nixlore.dev>
+In-Reply-To: <422578@nixpkgs.nixlore.dev>
+References: <422578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422717#issuecomment-3040381627
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422578
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @eclairevoyant Would you mind if I picked this back up and tried to fix the tests?
-
-Please do, I don't have the bandwidth to take it further atm
+Merged into master as ed59e8b6eebcfe6a2cb65153b32f11c327e9738a.

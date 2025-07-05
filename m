@@ -1,178 +1,118 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.llama-index-core: 0.12.44 -> 0.12.46
-Date: Sat, 05 Jul 2025 09:37:36 +0000
-Message-ID: <422665.c3038622462@nixpkgs.nixlore.dev>
-In-Reply-To: <422665@nixpkgs.nixlore.dev>
-References: <422665@nixpkgs.nixlore.dev>
+Subject: Build failure: zed-editor
+Date: Sat, 05 Jul 2025 09:42:35 +0000
+Message-ID: <422673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665#issuecomment-3038622462
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422673
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 422665`
-Commit: `e8eed44e5bb023d2e17c8ec7d29e4c6833822dcf`
+### Steps to reproduce
+
+Currently failing on **aarch64-darwin** only, see: https://hydra.nixos.org/eval/1816656?filter=zed-editor
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/301728237
+
+### Relevant log output
+
+```console
+running 26 tests
+test zed::open_listener::tests::test_open_workspace_with_directory ... FAILED(B
+test zed::open_listener::tests::test_parse_ssh_url ... ok(B
+test zed::tests::test_action_namespaces ... ok(B
+test zed::tests::test_actions_build_with_empty_input ... ok(B
+test zed::open_listener::tests::test_open_workspace_with_nonexistent_files ... ok(B
+test zed::tests::test_base_keymap ... ok(B
+test zed::tests::test_bundled_settings_and_themes ... ok(B
+test zed::tests::test_disabled_keymap_binding ... ok(B
+test zed::tests::test_generate_keymap_json_schema_for_registered_actions ... ok(B
+test zed::tests::test_navigation ... ok(B
+test zed::tests::test_new_empty_workspace ... ok(B
+test zed::tests::test_open_add_new ... ok(B
+test zed::tests::test_open_and_save_new_file ... ok(B
+test zed::tests::test_open_entry ... ok(B
+test zed::tests::test_open_file_in_many_spaces ... ok(B
+test zed::tests::test_open_non_existing_file ... ok(B
+test zed::tests::test_open_paths ... ok(B
+test zed::tests::test_open_paths_action ... ok(B
+test zed::tests::test_opening_excluded_paths ... ok(B
+test zed::tests::test_opening_project_settings_when_excluded ... ok(B
+test zed::tests::test_pane_actions ... ok(B
+test zed::tests::test_reopening_closed_items ... ok(B
+test zed::tests::test_save_conflicting_item ... ok(B
+test zed::tests::test_setting_language_when_saving_as_single_file_worktree ... ok(B
+test zed::tests::test_window_edit_state_restoring_disabled ... ok(B
+test zed::tests::test_bundled_languages ... ok(B
+
+failures:
+
+---- zed::open_listener::tests::test_open_workspace_with_directory stdout ----
+[2025-07-04T08:42:33Z ERROR client] Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+thread 'zed::open_listener::tests::test_open_workspace_with_directory' panicked at crates/sqlez/src/thread_safe_connection.rs:195:17:
+Initialize query failed to execute: PRAGMA foreign_keys = TRUE;
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    zed::open_listener::tests::test_open_workspace_with_directory
+
+test result: FAILED(B. 25 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.20s
+
+error: test failed, to rerun pass `--lib`
+```
+
+### Additional context
+
+It takes more than an hour to build this package! I would suggest putting
+```
+cargoTestFlags = [ "--no-fail-fast" ];
+```
+in the package definition so that it's easier to tally all test failures for debugging. Alternatively, we can move the tests into a separate derivation, but I don't know how to do this properly. Currently, if one test fails, we simply throw away 1h+ of compute 😢 Also, `checkpointBuild` (https://github.com/NixOS/nixpkgs/blob/master/doc/build-helpers/special/checkpoint-build.section.md) might be useful for us to cache the intermediate build artifacts. 
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.5.0, macOS 15.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: c860cf0b3a0829f0f6cf344ca8de83a2bbfab428
+
+### Notify maintainers
+
+@GaetanLepage @niklaskorz
 
 ---
-### `x86_64-linux`
 
-  :x: 14 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- private-gpt
-- private-gpt.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
-- python313Packages.private-gpt
-- python313Packages.private-gpt.dist
 
-  :white_check_mark: 135 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- newelle
-- python312Packages.llama-cloud
-- python312Packages.llama-cloud-services
-- python312Packages.llama-cloud-services.dist
-- python312Packages.llama-cloud.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-agent-openai
-- python312Packages.llama-index-agent-openai.dist
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-graph-stores-nebula
-- python312Packages.llama-index-graph-stores-nebula.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.llama-index-graph-stores-neptune
-- python312Packages.llama-index-graph-stores-neptune.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-program-openai
-- python312Packages.llama-index-program-openai.dist
-- python312Packages.llama-index-question-gen-openai
-- python312Packages.llama-index-question-gen-openai.dist
-- python312Packages.llama-index-readers-database
-- python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-twitter
-- python312Packages.llama-index-readers-twitter.dist
-- python312Packages.llama-index-readers-txtai
-- python312Packages.llama-index-readers-txtai.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
-- python313Packages.llama-cloud
-- python313Packages.llama-cloud-services
-- python313Packages.llama-cloud-services.dist
-- python313Packages.llama-cloud.dist
-- python313Packages.llama-index
-- python313Packages.llama-index-agent-openai
-- python313Packages.llama-index-agent-openai.dist
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-cli.dist
-- python313Packages.llama-index-core
-- python313Packages.llama-index-core.dist
-- python313Packages.llama-index-embeddings-gemini
-- python313Packages.llama-index-embeddings-gemini.dist
-- python313Packages.llama-index-embeddings-google
-- python313Packages.llama-index-embeddings-google.dist
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-ollama.dist
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai.dist
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neo4j.dist
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-graph-stores-neptune.dist
-- python313Packages.llama-index-indices-managed-llama-cloud
-- python313Packages.llama-index-indices-managed-llama-cloud.dist
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-legacy.dist
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-ollama.dist
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-llms-openai-like.dist
-- python313Packages.llama-index-llms-openai.dist
-- python313Packages.llama-index-multi-modal-llms-openai
-- python313Packages.llama-index-multi-modal-llms-openai.dist
-- python313Packages.llama-index-program-openai
-- python313Packages.llama-index-program-openai.dist
-- python313Packages.llama-index-question-gen-openai
-- python313Packages.llama-index-question-gen-openai.dist
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-database.dist
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-file.dist
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-json.dist
-- python313Packages.llama-index-readers-llama-parse
-- python313Packages.llama-index-readers-llama-parse.dist
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-s3.dist
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-twitter.dist
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-txtai.dist
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-readers-weather.dist
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-chroma.dist
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-google.dist
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-postgres.dist
-- python313Packages.llama-index-vector-stores-qdrant
-- python313Packages.llama-index-vector-stores-qdrant.dist
-- python313Packages.llama-index.dist
-- python313Packages.llama-parse
-- python313Packages.llama-parse.dist
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/422673

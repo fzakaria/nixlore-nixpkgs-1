@@ -1,15 +1,25 @@
-From: "GamerBene19" <GamerBene19@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juno-theme: 0.0.1 -> 0.0.3
-Date: Sat, 05 Jul 2025 20:14:40 +0000
-Message-ID: <420559.c3039838994@nixpkgs.nixlore.dev>
-In-Reply-To: <420559@nixpkgs.nixlore.dev>
-References: <420559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mautrix-whatsapp: upgrade default config
+Date: Sat, 05 Jul 2025 21:41:01 +0000
+Message-ID: <420722.rc2187767667@nixpkgs.nixlore.dev>
+In-Reply-To: <420722.patch.65a1a7985a70@nixpkgs.nixlore.dev>
+References: <420722@nixpkgs.nixlore.dev> <420722.patch.65a1a7985a70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420559#issuecomment-3039838994
-X-GitHub-Login: GamerBene19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420722#discussion_r2187767667
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gvolpe I don't want to put pressure on you (or anyone else for that matter), but is it normal to wait >1W for Pipeline runs?
+> diff --git a/nixos/modules/services/matrix/mautrix-whatsapp.nix b/nixos/modules/services/matrix/mautrix-whatsapp.nix
+> @@ -49,74 +70,87 @@ let
+>  in
+>  {
+>    options.services.mautrix-whatsapp = {
+> -    enable = lib.mkEnableOption "mautrix-whatsapp, a puppeting/relaybot bridge between Matrix and WhatsApp";
+> +    enable = lib.mkEnableOption "mautrix-whatsapp, a Matrix-Whatsapp puppeting bridge";
+
+```suggestion
+    enable = lib.mkEnableOption "mautrix-whatsapp, a Matrix-WhatsApp puppeting bridge";
+```

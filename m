@@ -1,15 +1,17 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kdenlive: add missing gtk3 gsettings-schemas
-Date: Sat, 05 Jul 2025 22:49:43 +0000
-Message-ID: <422809.c3040364072@nixpkgs.nixlore.dev>
-In-Reply-To: <422809@nixpkgs.nixlore.dev>
-References: <422809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install-tools: enable flakes when using nixos-generate-config --flake
+Date: Sat, 05 Jul 2025 23:00:39 +0000
+Message-ID: <422717.c3040381627@nixpkgs.nixlore.dev>
+In-Reply-To: <422717@nixpkgs.nixlore.dev>
+References: <422717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422809#issuecomment-3040364072
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422717#issuecomment-3040381627
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-had the same issue with qtcreator see https://github.com/NixOS/nixpkgs/pull/405950
+> @eclairevoyant Would you mind if I picked this back up and tried to fix the tests?
+
+Please do, I don't have the bandwidth to take it further atm

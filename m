@@ -1,56 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] python313Packages.llama-index-readers-file: 0.4.9 -> 0.4.11
-Date: Sat, 05 Jul 2025 09:05:29 +0000
-Message-ID: <422665.patch.d00c08941779@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] python313Packages.llama-index-workflows: 1.0.1 -> 1.1.0
+Date: Sat, 05 Jul 2025 09:05:30 +0000
+Message-ID: <422665.patch.6e2b7479d960@nixpkgs.nixlore.dev>
 In-Reply-To: <422665@nixpkgs.nixlore.dev>
 References: <422665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665/commits/d00c08941779799b1d32059e8d74c54366094ed4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665/commits/6e2b7479d960781fe2e2f9caae8fc3aefe56182f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-readers-file/default.nix     | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/llama-index-workflows/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-index d8faea57cbad..ed3ba1adece5 100644
---- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   beautifulsoup4,
-   buildPythonPackage,
-+  defusedxml,
-   fetchPypi,
-   hatchling,
-   llama-index-core,
-@@ -13,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-workflows/default.nix b/pkgs/development/python-modules/llama-index-workflows/default.nix
+index 78d738d83a71..225a1d0bcb34 100644
+--- a/pkgs/development/python-modules/llama-index-workflows/default.nix
++++ b/pkgs/development/python-modules/llama-index-workflows/default.nix
+@@ -10,13 +10,13 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-readers-file";
--  version = "0.4.9";
-+  version = "0.4.11";
+   pname = "llama-index-workflows";
+-  version = "1.0.1";
++  version = "1.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_readers_file";
+     pname = "llama_index_workflows";
      inherit version;
--    hash = "sha256-twX9QqKHWvA9NDxmsoE4RxgAzROmfvzEiuKYOznYFsc=";
-+    hash = "sha256-GyHLZteN1fYOhxZgfZpHzNgbs5EG1FlmW+HKd5npWXs=";
+-    hash = "sha256-B6aM9YBA1GmvjQX1YhdBiuZARVfwJUv/IqdIGYeBjj8=";
++    hash = "sha256-/wAdNiEAv8KjNTzF8lKKCttSJF5jIZGoa0vdrN5ytq8=";
    };
  
-   pythonRelaxDeps = [
-@@ -34,6 +35,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     beautifulsoup4
-+    defusedxml
-     llama-index-core
-     pymupdf
-     pypdf
+   pythonRelaxDeps = [ "pydantic" ];

@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/postfix: modernize, cleanup
-Date: Sat, 05 Jul 2025 19:12:16 +0000
-Message-ID: <416840.c3039759987@nixpkgs.nixlore.dev>
-In-Reply-To: <416840@nixpkgs.nixlore.dev>
-References: <416840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
+Date: Sat, 05 Jul 2025 19:50:42 +0000
+Message-ID: <417018.rc2187650795@nixpkgs.nixlore.dev>
+In-Reply-To: <417018.patch.b5586570626e@nixpkgs.nixlore.dev>
+References: <417018@nixpkgs.nixlore.dev> <417018.patch.b5586570626e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416840#issuecomment-3039759987
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2187650795
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still don't like duplicating the postfix defaults, but doesn't seem like we're going to get consensus on that and I like the idea of @dotlambda volunteering to be a module maintainer.
+> diff --git a/pkgs/by-name/lm/lmath/package.nix b/pkgs/by-name/lm/lmath/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    homepage = "https://lehtodigital.fi/lmath/";
+> +    mainProgram = "lmath";
+> +
+> +    license = {
+> +      fullName = "L'Math software license";
+> +      url = "https://lehtodigital.fi/lmath/license/";
+> +      free = false;
+> +      redistributable = false;
+
+If the application isn't redistributable, I don't think you should use `fetchurl` above, because then NixOS would be redistributing the application from the cache.
+
+But since the developer publishes an AppImage, probably distribution is OK then? Is there any license file contained inside the .AppImage file?

@@ -1,48 +1,80 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.fastdotcom: init at 0.0.6
-Date: Sat, 05 Jul 2025 05:46:55 +0000
-Message-ID: <422613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.fastdotcom: init at 0.0.6
+Date: Sat, 05 Jul 2025 05:46:56 +0000
+Message-ID: <422613.patch.fa58891bba22@nixpkgs.nixlore.dev>
+In-Reply-To: <422613@nixpkgs.nixlore.dev>
+References: <422613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422613/commits/fa58891bba22f18128b95e1d4fb575acf245186f
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `fastdotcom` python package is a dependency of the `fastdotcom` Home Assistant component
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/fastdotcom/default.nix     | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastdotcom/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422613
-base-commit: 85bc0f0eb8181114832e175439f9bd46956532ab
+diff --git a/pkgs/development/python-modules/fastdotcom/default.nix b/pkgs/development/python-modules/fastdotcom/default.nix
+new file mode 100644
+index 000000000000..e242227ec45f
+--- /dev/null
++++ b/pkgs/development/python-modules/fastdotcom/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  icmplib,
++  pythonOlder,
++  requests,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "fastdotcom";
++  version = "0.0.6";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    pname = "fastdotcom";
++    inherit version;
++    hash = "sha256-DAj5Bp8Vlg/NQSnz0yF/nHlIO7kStHlBABwvTWHVsIo=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    icmplib
++    requests
++  ];
++
++  # Project has no tests
++  doCheck = false;
++  pythonImportsCheck = [ "fastdotcom" ];
++
++  meta = {
++    description = "Python API for testing internet speed on Fast.com";
++    homepage = "https://github.com/nkgilley/fast.com";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cc0a20cbed23..920d8a915782 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4922,6 +4922,8 @@ self: super: with self; {
+ 
+   fastdiff = callPackage ../development/python-modules/fastdiff { };
+ 
++  fastdotcom = callPackage ../development/python-modules/fastdotcom { };
++
+   fastdownload = callPackage ../development/python-modules/fastdownload { };
+ 
+   fastdtw = callPackage ../development/python-modules/fastdtw { };

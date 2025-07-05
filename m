@@ -1,25 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanche-cli: init at 1.9.2
-Date: Sat, 05 Jul 2025 17:01:32 +0000
-Message-ID: <420680.c3039374324@nixpkgs.nixlore.dev>
-In-Reply-To: <420680@nixpkgs.nixlore.dev>
-References: <420680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mieru: 3.16.0 -> 3.16.1
+Date: Sat, 05 Jul 2025 17:02:58 +0000
+Message-ID: <420672.c3039380283@nixpkgs.nixlore.dev>
+In-Reply-To: <420672@nixpkgs.nixlore.dev>
+References: <420672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420680#issuecomment-3039374324
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420672#issuecomment-3039380283
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see
+## `nixpkgs-review` result
 
-```
-$ cat result/share/bash-completion/completions/avalanche.bash
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-[K[0;31mfailure initializing metrics default: open /homeless-shelter/.avalanche-cli/config.json: no such file or directory[0;0m
+Command: `nixpkgs-review pr 420672`
+Commit: `63ff4b68715e53195163836dedef6c8ef622925d`
 
-[K[0;31mfailure initializing metrics id: open /homeless-shelter/.avalanche-cli/config.json: no such file or directory[0;0m
+---
+### `x86_64-linux`
 
-[KError: failed doing request to https://api.github.com/repos/ava-labs/avalanche-cli/releases/latest: Get "https://api.github.com/repos/ava-labs/avalanche-cli/releases/latest": dial tcp: lookup api.github.com on [::1]:53: read udp [::1]:60117->[::1]:53: read: connection refused
-```
+  :white_check_mark: 1 package built:
+
+- mieru

@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] xen: finish moving to `by-name`; refactor
-Date: Sat, 05 Jul 2025 02:15:18 +0000
-Message-ID: <406638.rc2186404684@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 02:34:35 +0000
+Message-ID: <406638.rc2186442862@nixpkgs.nixlore.dev>
 In-Reply-To: <406638.rc2183197586@nixpkgs.nixlore.dev>
 References: <406638@nixpkgs.nixlore.dev> <406638.rc2183197586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406638#discussion_r2186404684
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406638#discussion_r2186442862
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +       tools/hotplug/Linux/systemd/{xen-qemu-dom0-disk-backend,xenconsoled}.service.in \
 > +        --replace-fail "/bin/mkdir" "${getExe' coreutils "mkdir"}"
 
-So... the patch is two thousand lines long.
+oh no

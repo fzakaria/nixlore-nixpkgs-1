@@ -1,15 +1,15 @@
-From: "ealap" <ealap@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl: Add native build using graalvm
-Date: Wed, 02 Jul 2025 07:43:45 +0000
-Message-ID: <404324.closed.1751442225@nixpkgs.nixlore.dev>
-In-Reply-To: <404324@nixpkgs.nixlore.dev>
-References: <404324@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.opensnitch.rules: Missing RFC3339 timestamp
+Date: Sat, 05 Jul 2025 09:37:16 +0000
+Message-ID: <404113.c3038621911@nixpkgs.nixlore.dev>
+In-Reply-To: <404113@nixpkgs.nixlore.dev>
+References: <404113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404324
-X-GitHub-Login: ealap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404113#issuecomment-3038621911
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as this is a configuration issue.

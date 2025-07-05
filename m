@@ -1,27 +1,19 @@
-From: "afermg" <afermg@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pynng: init at 0.8.1-unstable-2025-05-14
-Date: Sat, 05 Jul 2025 03:47:06 +0000
-Message-ID: <420566.rc2186502557@nixpkgs.nixlore.dev>
-In-Reply-To: <420566.rc2184523254@nixpkgs.nixlore.dev>
-References: <420566@nixpkgs.nixlore.dev> <420566.rc2184523254@nixpkgs.nixlore.dev>
+Subject: Re: quickshell: fails to launch on aarch64-linux
+Date: Sat, 05 Jul 2025 09:03:28 +0000
+Message-ID: <420685.c3038563170@nixpkgs.nixlore.dev>
+In-Reply-To: <420685@nixpkgs.nixlore.dev>
+References: <420685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420566#discussion_r2186502557
-X-GitHub-Login: afermg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420685#issuecomment-3038563170
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynng/default.nix b/pkgs/development/python-modules/pynng/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  pname = "pynng";
-> +  version = "0.8.1";
-> +  format = "pyproject";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "codypiersall";
-> +    repo = "pynng";
-> +    rev = "2179328f8a858bbb3e177f66ac132bde4a5aa859";
+I cannot reproduce this on an M1 Pro Macbook running [nixos-apple-silicon](https://github.com/nix-community/nixos-apple-silicon/). `quickshell` from Nixpkgs runs fine.
 
-I chose to use the unstable verison and updated the version+commit+PR title
+Do you have the exact path for the quickshell thing? `realpath $(which quickshell)` for the broken one.
+
+Is it possible your Nix store is corrupt? Try `nix store verify --all`

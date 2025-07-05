@@ -1,27 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netclient: 0.99.0 -> 1.0.0
-Date: Sat, 05 Jul 2025 15:39:38 +0000
-Message-ID: <422636.c3039199288@nixpkgs.nixlore.dev>
-In-Reply-To: <422636@nixpkgs.nixlore.dev>
-References: <422636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] icann-rdap: init at 0.0.22
+Date: Sat, 05 Jul 2025 15:39:40 +0000
+Message-ID: <422729.c3039199341@nixpkgs.nixlore.dev>
+In-Reply-To: <422729@nixpkgs.nixlore.dev>
+References: <422729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422636#issuecomment-3039199288
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422729#issuecomment-3039199341
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422636`
-Commit: `e0b088fecf10ec0cedd843db076775cc52427c2b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netclient
+It looks like I messed up a rebase...sorry for the spam - the bot messaged people faster than i could fix it.
+@Aleksanaa Thanks for your review!
+I implemented the requested changes (and rebased on the current master)

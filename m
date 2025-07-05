@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/35] nixosTests: handleTest -> runTest, batch 2
-Date: Sat, 05 Jul 2025 05:47:25 +0000
-Message-ID: <414711.c3038185609@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 06:36:10 +0000
+Message-ID: <414711.c3038283091@nixpkgs.nixlore.dev>
 In-Reply-To: <414711@nixpkgs.nixlore.dev>
 References: <414711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711#issuecomment-3038185609
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414711#issuecomment-3038283091
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change renamed test name from `cassandra_4` to `cassandra` and introduced eval failure. Proposed a possible fix as:
-- https://github.com/NixOS/nixpkgs/pull/422612
+@trofi Let's just add the suffixed ones back: https://github.com/NixOS/nixpkgs/pull/422624

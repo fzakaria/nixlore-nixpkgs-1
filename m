@@ -1,29 +1,28 @@
 From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] formats.kdl: init
-Date: Sat, 05 Jul 2025 07:34:58 +0000
-Message-ID: <412029.rc2186910486@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 07:41:16 +0000
+Message-ID: <412029.rc2186918569@nixpkgs.nixlore.dev>
 In-Reply-To: <412029.patch.e41739278171@nixpkgs.nixlore.dev>
 References: <412029@nixpkgs.nixlore.dev> <412029.patch.e41739278171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#discussion_r2186910486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#discussion_r2186918569
 X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -988,4 +990,172 @@ optionalAttrs allowAliases aliases
-> [...]
-> +                  description = ''
-> +                    The actual KDL value.
-> +                  '';
-> +                };
-> +              };
-> +            })
-> +            // {
-> +              description = "submodule: { type = /* type annotation */; value = /* KDL value */; }";
+> diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+> @@ -364,6 +364,67 @@ have a predefined type and string generator already declared under
+>      and returning a set with [CDN](https://github.com/dzikoysk/cdn)-specific
+>      attributes `type` and `generate` as specified [below](#pkgs-formats-result).
+>  
+> +`pkgs.formats.kdl` { `version` }
+> +
+> +:   A function taking a version number (which must be exactly `1`, for future extensibility)
 
-`submoduleWith` allows setting a type description "properly". that's already used in the `node` type. how come the difference?
+ooh! `jsonkdl` supports KDL version 1 *and* 2. this doc is now outdated! :D
 
-https://github.com/NixOS/nixpkgs/blob/63f04ed69c86f274fd3243c41f32f01cfb935b86/lib/types.nix#L1165-L1172
+```suggestion
+:   A function taking a KDL version (`version == 1 || version == 2`)
+```

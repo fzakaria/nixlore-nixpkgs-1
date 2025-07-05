@@ -1,17 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
-Date: Fri, 04 Jul 2025 14:09:50 +0000
-Message-ID: <404906.c3036421599@nixpkgs.nixlore.dev>
-In-Reply-To: <404906@nixpkgs.nixlore.dev>
-References: <404906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linkding: init at 1.36.0
+Date: Sat, 05 Jul 2025 15:53:48 +0000
+Message-ID: <404962.rc2187399325@nixpkgs.nixlore.dev>
+In-Reply-To: <404962.patch.e3d17c100454@nixpkgs.nixlore.dev>
+References: <404962@nixpkgs.nixlore.dev> <404962.patch.e3d17c100454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906#issuecomment-3036421599
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404962#discussion_r2187399325
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My theory is that they just don't care about updating the Linux changelog... My opinion is to add the available latest version, even if there's no changelog entry for it. It's closed source after all. Not that they would put really useful information into the changelog anyway.
+> diff --git a/pkgs/by-name/li/linkding/package.nix b/pkgs/by-name/li/linkding/package.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "Self-hosted bookmark manager";
+> +    homepage = "https://github.com/sissbruecker/linkding";
+> +    changelog = "https://github.com/sissbruecker/linkding/blob/v${version}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.linux;
 
-I'd like to get Slack Desktop updated because now the [Mac release notes](https://slack.com/release-notes/mac) DO mention a security relevant update (`4.44.65`).
+Depending on the way the dice fall regarding the e2e tests, this package can also run on darwin, I think.

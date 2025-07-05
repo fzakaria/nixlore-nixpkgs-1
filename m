@@ -1,24 +1,27 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-html-languageserver: init at 1.101.2
-Date: Sat, 05 Jul 2025 11:43:23 +0000
-Message-ID: <422691.c3038818004@nixpkgs.nixlore.dev>
-In-Reply-To: <422691@nixpkgs.nixlore.dev>
-References: <422691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpprobe: init at 0.7.2
+Date: Sat, 05 Jul 2025 11:43:47 +0000
+Message-ID: <422693.c3038818319@nixpkgs.nixlore.dev>
+In-Reply-To: <422693@nixpkgs.nixlore.dev>
+References: <422693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422691#issuecomment-3038818004
-X-GitHub-Login: ryota2357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422693#issuecomment-3038818319
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note:
+## `nixpkgs-review` result
 
-- Declare TypeScript as a runtime dependency for `vscode-html-languageserver`.
-  - Applied patch: `add-typescript-deps.patch`
-  - Rationale (guess): Upstream is a VS Code monorepo built via a root‑level gulp pipeline, so its own `package.json` probably doesn’t list TypeScript under dependencies.
-  - Runtime usage is [extensions/html-language-features/server/src/modes/javascriptSemanticTokens.ts#L7](https://github.com/microsoft/vscode/blob/1.101.2/extensions/html-language-features/server/src/modes/javascriptSemanticTokens.ts#L7)
-- The official name is `vscode-html-languageserver`, but the hyphenated version `vscode-html-language-server` is commonly used by other tools (e.g., [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig), [vscode-language-servers-extracted](https://github.com/hrsh7th/vscode-langservers-extracted)).
-- We cannot add an installCheck because:
-  - The `vscode-html-languageserver` binary does not offer a `--version` (or similar) flag
-  - The version field in the upstream [package.json](https://github.com/microsoft/vscode/blame/2901c5ac6db8a986a5666c3af51ff804d05af0d4/extensions/html-language-features/server/package.json#L4) is not maintained, so I use the matching VSCode version instead.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422693`
+Commit: `59be82e2b7f1cfdd511b46608a267300b9c53172`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wpprobe

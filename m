@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpprobe: init at 0.7.2
-Date: Sat, 05 Jul 2025 11:43:47 +0000
-Message-ID: <422693.c3038818319@nixpkgs.nixlore.dev>
-In-Reply-To: <422693@nixpkgs.nixlore.dev>
-References: <422693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: document nextcloud-occ command
+Date: Sat, 05 Jul 2025 11:47:02 +0000
+Message-ID: <422639.r2989912859@nixpkgs.nixlore.dev>
+In-Reply-To: <422639@nixpkgs.nixlore.dev>
+References: <422639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422693#issuecomment-3038818319
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422639#pullrequestreview-2989912859
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422693`
-Commit: `59be82e2b7f1cfdd511b46608a267300b9c53172`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wpprobe
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>

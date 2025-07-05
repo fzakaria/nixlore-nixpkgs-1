@@ -1,75 +1,43 @@
-From: "emmertex" <emmertex@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] kdePackages: Gear 25.04.2 -> 25.04.3
-Date: Sat, 05 Jul 2025 11:41:42 +0000
-Message-ID: <422176.c3038817338@nixpkgs.nixlore.dev>
-In-Reply-To: <422176@nixpkgs.nixlore.dev>
-References: <422176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hostname-debian: set main program and use in more places
+Date: Sat, 05 Jul 2025 11:54:28 +0000
+Message-ID: <422282.c3038833738@nixpkgs.nixlore.dev>
+In-Reply-To: <422282@nixpkgs.nixlore.dev>
+References: <422282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422176#issuecomment-3038817338
-X-GitHub-Login: emmertex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422282#issuecomment-3038833738
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compilation issue with kdenetwork or qtdeclarative
+> xdg-utils-test.drv
 
 ```
--- Build files have been written to: /build/kdenetwork-filesharing-25.04.3/build
-cmake: enabled parallel building
-cmake: enabled parallel installing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-build flags: -j32
-[1/26] Generating org.kde.filesharing.samba.policy
-[2/26] Generating ts...
-[3/26] Generating mo...
-[4/26] Automatic MOC for target authhelper
-[5/26] Automatic MOC for target SambaAcl
-[6/26] Automatic RCC for qml/qml.qrc
-[7/26] Automatic MOC for target sambausershareplugin
-[8/26] Automatic RCC for qml/qml.qrc
-[9/26] Building CXX object samba/aclproperties/CMakeFiles/SambaAcl.dir/SambaAcl_autogen/CCBC4FUR7J/qrc_qml.cpp.o
-[10/26] Building CXX object samba/filepropertiesplugin/CMakeFiles/sambausershareplugin.dir/sambausershareplugin_autogen/CCBC4FUR7J/qrc_qml.cpp.o
-[11/26] Building CXX object samba/aclproperties/CMakeFiles/SambaAcl.dir/plugin.cpp.o
-FAILED: samba/aclproperties/CMakeFiles/SambaAcl.dir/plugin.cpp.o 
-/nix/store/pbqah1qk4b5y14fqinr1h8zvhqy71v81-gcc-wrapper-14.3.0/bin/g++ -DKCOREADDONS_LIB -DKF_DEPRECATED_WARNINGS_SINCE=0x60000 -DKF_DISABLE_DEPRECATED_BEFORE_AND_AT=0x>
-In file included from /build/kdenetwork-filesharing-25.04.3/samba/aclproperties/plugin.cpp:7:
-/nix/store/g0ahmk2wixwwibdb49p29l69vhm6ymwa-qtdeclarative-6.9.0/include/QtQml/QQmlApplicationEngine:1:10: fatal error: qqmlapplicationengine.h: No such file or directory
-    1 | #include "qqmlapplicationengine.h" // IWYU pragma: export
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-[12/26] Building CXX object samba/filepropertiesplugin/CMakeFiles/sambausershareplugin.dir/sambausershareplugin.cpp.o
-FAILED: samba/filepropertiesplugin/CMakeFiles/sambausershareplugin.dir/sambausershareplugin.cpp.o 
-/nix/store/pbqah1qk4b5y14fqinr1h8zvhqy71v81-gcc-wrapper-14.3.0/bin/g++ -DKCOREADDONS_LIB -DKF_DEPRECATED_WARNINGS_SINCE=0x60000 -DKF_DISABLE_DEPRECATED_BEFORE_AND_AT=0x>
-In file included from /build/kdenetwork-filesharing-25.04.3/samba/filepropertiesplugin/sambausershareplugin.cpp:13:
-/nix/store/g0ahmk2wixwwibdb49p29l69vhm6ymwa-qtdeclarative-6.9.0/include/QtQml/QQmlApplicationEngine:1:10: fatal error: qqmlapplicationengine.h: No such file or directory
-    1 | #include "qqmlapplicationengine.h" // IWYU pragma: export
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-[13/26] Building CXX object samba/filepropertiesplugin/CMakeFiles/authhelper.dir/authhelper_autogen/mocs_compilation.cpp.o
-[14/26] Building CXX object samba/filepropertiesplugin/CMakeFiles/authhelper.dir/authhelper.cpp.o
-[15/26] Building CXX object samba/aclproperties/CMakeFiles/SambaAcl.dir/debug.cpp.o
-[16/26] Building CXX object samba/aclproperties/CMakeFiles/SambaAcl.dir/aceobject.cpp.o
-[17/26] Building CXX object samba/aclproperties/CMakeFiles/SambaAcl.dir/model.cpp.o
-[18/26] Building CXX object samba/filepropertiesplugin/CMakeFiles/sambausershareplugin.dir/groupmanager.cpp.o
-[19/26] Building CXX object samba/filepropertiesplugin/CMakeFiles/sambausershareplugin.dir/usermanager.cpp.o
-[20/26] Building CXX object samba/filepropertiesplugin/CMakeFiles/sambausershareplugin.dir/model.cpp.o
-[21/26] Building CXX object samba/aclproperties/CMakeFiles/SambaAcl.dir/SambaAcl_autogen/mocs_compilation.cpp.o
-[22/26] Building CXX object samba/filepropertiesplugin/CMakeFiles/sambausershareplugin.dir/sambausershareplugin_autogen/mocs_compilation.cpp.o
-In file included from /nix/store/nf1s35wx3jggz5xwc5xw6yjb2l4vcpc5-qcoro-0.12.0-dev/include/qcoro6/QCoro/Task:1,
-                 from /build/kdenetwork-filesharing-25.04.3/build/samba/filepropertiesplugin/sambausershareplugin_autogen/EWIEGA46WW/../../../../../samba/fileproperties>
-                 from /build/kdenetwork-filesharing-25.04.3/build/samba/filepropertiesplugin/sambausershareplugin_autogen/EWIEGA46WW/moc_permissionshelper.cpp:9,
-                 from /build/kdenetwork-filesharing-25.04.3/build/samba/filepropertiesplugin/sambausershareplugin_autogen/mocs_compilation.cpp:4:
-/nix/store/nf1s35wx3jggz5xwc5xw6yjb2l4vcpc5-qcoro-0.12.0-dev/include/qcoro6/qcoro/task.h:11:29: note: ‘#pragma message: The qcoro/task.h include header is deprecated an>
-   11 |                             "You can define QCORO_NO_WARN_DEPRECATED_TASK_H to suppress this warning."
-      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-[23/26] Building CXX object samba/filepropertiesplugin/CMakeFiles/sambausershareplugin.dir/permissionshelper.cpp.o
-In file included from /nix/store/nf1s35wx3jggz5xwc5xw6yjb2l4vcpc5-qcoro-0.12.0-dev/include/qcoro6/QCoro/Task:1,
-                 from /build/kdenetwork-filesharing-25.04.3/samba/filepropertiesplugin/permissionshelper.h:13,
-                 from /build/kdenetwork-filesharing-25.04.3/samba/filepropertiesplugin/permissionshelper.cpp:8:
-/nix/store/nf1s35wx3jggz5xwc5xw6yjb2l4vcpc5-qcoro-0.12.0-dev/include/qcoro6/qcoro/task.h:11:29: note: ‘#pragma message: The qcoro/task.h include header is deprecated an>
-   11 |                             "You can define QCORO_NO_WARN_DEPRECATED_TASK_H to suppress this warning."
-      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-ninja: build stopped: subcommand failed.
+❯ nom-build -A xdg-utils.tests
+these 3 derivations will be built:
+  /nix/store/p3r5dzi9ap4sxsd4mqmjsgfyi6z6q0gb-xdg-utils-1.2.1.drv
+  /nix/store/vb7y3wwzvcjby9sngfdy4pngnpxx7byq-kernelkisser.png.drv
+  /nix/store/qp3zz4n2vdap99ydxfmsqfwcggg50jmy-xdg-mime-test.drv
+kernelkisser.png> building '/nix/store/vb7y3wwzvcjby9sngfdy4pngnpxx7byq-kernelkisser.png.drv'
+xdg-utils> building '/nix/store/p3r5dzi9ap4sxsd4mqmjsgfyi6z6q0gb-xdg-utils-1.2.1.drv' on 'ssh://hexa@build1.darmstadt.ccc.de'
+kernelkisser.png> 
+kernelkisser.png> trying https://staging.cohostcdn.org/attachment/0f5d9832-0cda-4d07-b35f-832b287feb6c/kernelkisser.png
+kernelkisser.png>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+kernelkisser.png>                                  Dload  Upload   Total   Spent    Left  Speed
+kernelkisser.png>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+kernelkisser.png> 100  150k    0  150k    0     0   151k      0 --:--:-- --:--:-- --:--:--  302k
+error: hash mismatch in fixed-output derivation '/nix/store/vb7y3wwzvcjby9sngfdy4pngnpxx7byq-kernelkisser.png.drv':
+           likely URL: https://staging.cohostcdn.org/attachment/0f5d9832-0cda-4d07-b35f-832b287feb6c/kernelkisser.png https://static1.e621.net/data/0e/76/0e7672980d48e48c2d1373eb2505db5a.png
+            specified: sha256-SL95tM1AjOi7vDnCyT10s0tvQvc+ZSZBbkNOYXfbOy0=
+                  got: sha256-UrZclZZqAizqZgZxqya3tG8vApWoqQs29xhuz7brJG8=
+        expected path: /nix/store/b1id7i4xs4lfln5xjni08p0n2p1nphsp-kernelkisser.png
+             got path: /nix/store/ch7j8b8yp7i50pwc0ax2v6cjna67myff-kernelkisser.png
 ```
+
+> @ofborg test zfs_2_3
+
+```
+/nix/store/xns6v2607r1na3a0nksmifx2c71sp4wx-vm-test-run-installer-zfs-root
+/nix/store/vpn1qcqfwzqpq380d0dd5wxsqnm8gra8-vm-test-run-zfs_2_3

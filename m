@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python313Packages.llama-index-agent-openai: 0.4.9 -> 0.4.12
-Date: Sat, 05 Jul 2025 09:05:23 +0000
-Message-ID: <422665.patch.4c347300593c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python313Packages.llama-cloud: 0.1.29 -> 0.1.30
+Date: Sat, 05 Jul 2025 09:05:24 +0000
+Message-ID: <422665.patch.a3e6db43dae7@nixpkgs.nixlore.dev>
 In-Reply-To: <422665@nixpkgs.nixlore.dev>
 References: <422665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665/commits/4c347300593cd26d926e9f3a2cc66ba89d30eaf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665/commits/a3e6db43dae728854ff4b7ee7bcd8bd9a6c4fda9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-agent-openai/default.nix       | 4 ++--
+ pkgs/development/python-modules/llama-cloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-agent-openai/default.nix b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-index bc80353ca4a3..a7b7ca7ed607 100644
---- a/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
+diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
+index c0468d9d5979..33b3812bbec2 100644
+--- a/pkgs/development/python-modules/llama-cloud/default.nix
++++ b/pkgs/development/python-modules/llama-cloud/default.nix
 @@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-agent-openai";
--  version = "0.4.9";
-+  version = "0.4.12";
+   pname = "llama-cloud";
+-  version = "0.1.29";
++  version = "0.1.30";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
 @@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_agent_openai";
+     pname = "llama_cloud";
      inherit version;
--    hash = "sha256-FTzA9J3KoMxEeV4tPqIO+33RJRNowNdwSm4mqsZhHJ0=";
-+    hash = "sha256-0v5T/rac/kV1LttzKL8NJfapBxs8BWeH5mG5Plt0iig=";
+-    hash = "sha256-aZWUPtTx0f5lT36l0BlwYRxdxwYC3q+TeGt/lUXnDx4=";
++    hash = "sha256-yFmWXW/SkkKtZEM1oMfIvb4fti0fAb7wvzcuh3Eg3a0=";
    };
  
-   pythonRelaxDeps = [ "llama-index-llms-openai" ];
+   build-system = [ poetry-core ];

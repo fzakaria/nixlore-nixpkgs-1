@@ -1,31 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: installShellFiles when cross compiling
-Date: Sat, 05 Jul 2025 13:20:59 +0000
-Message-ID: <422602.c3038921939@nixpkgs.nixlore.dev>
-In-Reply-To: <422602@nixpkgs.nixlore.dev>
-References: <422602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] barman: specify path to file
+Date: Sat, 05 Jul 2025 13:23:05 +0000
+Message-ID: <422683.merged.1751721785@nixpkgs.nixlore.dev>
+In-Reply-To: <422683@nixpkgs.nixlore.dev>
+References: <422683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422602#issuecomment-3038921939
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422683
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/nix/store/ix3ka1xnacqlnvajifa0v663vmd4qfa9-dprint-aarch64-unknown-linux-gnu-0.50.0
-├── bin
-│   └── dprint
-└── share
-    ├── bash-completion
-    │   └── completions
-    │       └── dprint.bash
-    ├── fish
-    │   └── vendor_completions.d
-    │       └── dprint.fish
-    └── zsh
-        └── site-functions
-            └── _dprint
-
-9 directories, 4 files
-```
+Merged into master as defb5cb01c4bc40e87f6918446e8916395634691.

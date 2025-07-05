@@ -1,83 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.mechanicalsoup: disable failing test
-Date: Sat, 05 Jul 2025 08:18:15 +0000
-Message-ID: <422652.patch.ccd3ab897151@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] trevorspray: init at 2.3.1
+Date: Sat, 05 Jul 2025 08:18:16 +0000
+Message-ID: <422652.patch.4c7b571daad9@nixpkgs.nixlore.dev>
 In-Reply-To: <422652@nixpkgs.nixlore.dev>
 References: <422652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422652/commits/ccd3ab8971512b0f83ff1ac637a9eb1c3f4b7b1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422652/commits/4c7b571daad9d3f1586c54c15e421206976347f6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- refactor
----
- .../python-modules/mechanicalsoup/default.nix | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+Modular password spraying tool
 
-diff --git a/pkgs/development/python-modules/mechanicalsoup/default.nix b/pkgs/development/python-modules/mechanicalsoup/default.nix
-index 75692db12f22..50f9b41924fd 100644
---- a/pkgs/development/python-modules/mechanicalsoup/default.nix
-+++ b/pkgs/development/python-modules/mechanicalsoup/default.nix
-@@ -4,20 +4,19 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lxml,
-+  pytest-cov-stub,
-   pytest-httpbin,
-   pytest-mock,
-   pytestCheckHook,
--  pythonOlder,
--  requests,
-   requests-mock,
-+  requests,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "mechanicalsoup";
-   version = "1.4.0";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MechanicalSoup";
-@@ -31,10 +30,12 @@ buildPythonPackage rec {
-     substituteInPlace setup.py \
-       --replace "'pytest-runner'" ""
-     substituteInPlace setup.cfg \
--      --replace " --cov --cov-config .coveragerc --flake8" ""
-+      --replace " --flake8" ""
-   '';
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
+https://github.com/blacklanternsecurity/TREVORspray
+---
+ pkgs/by-name/tr/trevorspray/package.nix | 37 +++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trevorspray/package.nix
+
+diff --git a/pkgs/by-name/tr/trevorspray/package.nix b/pkgs/by-name/tr/trevorspray/package.nix
+new file mode 100644
+index 000000000000..9b3e5efadf6b
+--- /dev/null
++++ b/pkgs/by-name/tr/trevorspray/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  python3,
++  fetchPypi,
++}:
 +
-+  dependencies = [
-     beautifulsoup4
-     lxml
-     requests
-@@ -43,6 +44,7 @@ buildPythonPackage rec {
-   __darwinAllowLocalNetworking = true;
- 
-   nativeCheckInputs = [
-+    pytest-cov-stub
-     pytest-httpbin
-     pytest-mock
-     pytestCheckHook
-@@ -51,6 +53,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "mechanicalsoup" ];
- 
-+  disabledTests = [
-+    # Missing module
-+    "test_select_form_associated_elements"
++python3.pkgs.buildPythonApplication rec {
++  pname = "trevorspray";
++  version = "2.3.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-2kprXyZUAe8lBV48mBpmkhBtOoxgrP/TOTdS3Kw2WTE=";
++  };
++
++  build-system = with python3.pkgs; [ poetry-core ];
++
++  dependencies = with python3.pkgs; [
++    beautifulsoup4
++    exchangelib
++    mechanicalsoup
++    pygments
++    pysocks
++    sh
++    tldextract
++    trevorproxy
 +  ];
 +
-   meta = with lib; {
-     description = "Python library for automating interaction with websites";
-     homepage = "https://github.com/hickford/MechanicalSoup";
++  meta = {
++    description = "Modular password spraying tool";
++    homepage = "https://github.com/blacklanternsecurity/TREVORspray";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "trevorspray";
++  };
++}

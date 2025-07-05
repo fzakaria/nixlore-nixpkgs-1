@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "HawksDarris" <HawksDarris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosfstools: fix build
-Date: Sat, 05 Jul 2025 03:31:19 +0000
-Message-ID: <421760.merged.1751686279@nixpkgs.nixlore.dev>
-In-Reply-To: <421760@nixpkgs.nixlore.dev>
-References: <421760@nixpkgs.nixlore.dev>
+Subject: Re: wemeet: Crash on wayland when camera activated
+Date: Sat, 05 Jul 2025 03:55:02 +0000
+Message-ID: <421983.c3037860536@nixpkgs.nixlore.dev>
+In-Reply-To: <421983@nixpkgs.nixlore.dev>
+References: <421983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421760
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421983#issuecomment-3037860536
+X-GitHub-Login: HawksDarris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a47f9b143f2cd6eb02612e082e3bcc3a87af5884.
+This is my configuration at present: [https://gitee.com/darrishawks/nixfiles/tree/master](url)
+
+I believe I am running xwayland because I have this: 
+```
+    wayland.windowManager.hyprland = {
+      enable = true;
+      package = pkgs.hyprland;
+      xwayland.enable = true;
+
+      systemd = {
+        enable = true;
+        variables = ["--all"];
+      };
+```

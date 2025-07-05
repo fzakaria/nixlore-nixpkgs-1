@@ -1,48 +1,19 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
-Date: Sat, 05 Jul 2025 20:16:48 +0000
-Message-ID: <417018.rc2187666236@nixpkgs.nixlore.dev>
-In-Reply-To: <417018.rc2187650795@nixpkgs.nixlore.dev>
-References: <417018@nixpkgs.nixlore.dev> <417018.rc2187650795@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustc for powerpc64 ELFv2 ABI
+Date: Sat, 05 Jul 2025 20:18:33 +0000
+Message-ID: <416907.c3039853147@nixpkgs.nixlore.dev>
+In-Reply-To: <416907@nixpkgs.nixlore.dev>
+References: <416907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2187666236
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416907#issuecomment-3039853147
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lm/lmath/package.nix b/pkgs/by-name/lm/lmath/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    homepage = "https://lehtodigital.fi/lmath/";
-> +    mainProgram = "lmath";
-> +
-> +    license = {
-> +      fullName = "L'Math software license";
-> +      url = "https://lehtodigital.fi/lmath/license/";
-> +      free = false;
-> +      redistributable = false;
+Out of curiosity, do you *require* glibc ELFv2 on powerpc64 for anything, or would ELFv1 work for you as well and this is more of a "this platform example isn't functional enough"-kinda issue? I'm currently working on bootstrapping glibc ELFv1 on hardware, after previously abandoning a similar effort using glibc ELFv2 due to various issues with tools only expecting, or being precompiled for, the former. Would be curious about your input.
 
-https://lehtodigital-fi.translate.goog/lmath/license/?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en-US
+> - This comment mentions a distro which automatically patches rustc to compile for ABI v2
 
-> Your rights
-> 
-> You may use the L'Math software personally (1) on your own device (2)
-> 
-> You can use L'Math to produce your own content
-> 
-> You can share your own creations with others
-> Restrictions
-> 
-> You may not install L'Math on a school or company device.
-> 
-> You may not distribute⁽³⁾ L'Math program files without permission*
-> 
-> You may not use L'Math commercially or to make money.
-> 
-> You may not decrypt the L'Math program code*
-> 
-> You do not own L'Math or related files.
-
-Ah ok, so they really mean no redistribution. In that case, maybe you want something like what's done in [Balatro](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ba/balatro/package.nix#L18). The file is non-free, there's no direct link to download, but you can add it to your Nix store, and then proceed with the Nix install.
+Do you happen to know which patch allows for that? Judging by their profile, it might be a patch from Chimera Linux, but the closest thing I can find there is a patch to add a custom target for their platforms to `rustc`, and those all use *musl* instead of glibc.

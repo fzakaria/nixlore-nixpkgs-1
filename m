@@ -1,27 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] codex: 0.1.2504301751 -> 0.2.0 (rust version)
-Date: Sat, 05 Jul 2025 14:22:56 +0000
-Message-ID: <418238.rc2187322501@nixpkgs.nixlore.dev>
-In-Reply-To: <418238.rc2187314160@nixpkgs.nixlore.dev>
-References: <418238@nixpkgs.nixlore.dev> <418238.rc2187314160@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 14:24:22 +0000
+Message-ID: <418238.r2990126472@nixpkgs.nixlore.dev>
+In-Reply-To: <418238@nixpkgs.nixlore.dev>
+References: <418238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418238#discussion_r2187322501
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418238#pullrequestreview-2990126472
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-> @@ -1,80 +1,62 @@
-> [...]
-> -    runHook postInstall
-> -  '';
-> +  checkFlags = [
-> +    "--skip=keeps_previous_response_id_between_tasks" # Requires network access
-> +    "--skip=retries_on_early_close" # Requires network access
-> +  ];
->  
-> +  nativeCheckInputs = [
+Approved.
 
-Done
+Reviewed-by: drupol <drupol@users.noreply.github.com>

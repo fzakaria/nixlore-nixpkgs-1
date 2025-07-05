@@ -1,26 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: installShellFiles when cross compiling
-Date: Sat, 05 Jul 2025 10:19:27 +0000
-Message-ID: <422602.rc2187060279@nixpkgs.nixlore.dev>
-In-Reply-To: <422602.rc2187014334@nixpkgs.nixlore.dev>
-References: <422602@nixpkgs.nixlore.dev> <422602.rc2187014334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: skip test test_open_workspace_with_directory
+Date: Sat, 05 Jul 2025 10:20:14 +0000
+Message-ID: <422680.r2989740784@nixpkgs.nixlore.dev>
+In-Reply-To: <422680@nixpkgs.nixlore.dev>
+References: <422680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422602#discussion_r2187060279
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422680#pullrequestreview-2989740784
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-> @@ -50,17 +47,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      "--skip=utils::url::test::unsafe_ignore_cert"
->    ];
->  
-> -  postInstall =
-> -    ''
-> -      rm "$out/bin/test-process-plugin"
-> -    ''
-> -    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+Approved.
 
-you're right, I assumed there was a reason for adding it. I had `boot.binfmt.emulatedSystems = [ "aarch64-linux" ];` enabled on my system which unfortunately also works in the nix sandbox (which I assumed it won't) so the cross compilation worked.
+I would suggest adding `cargoTestFlags = [ "--no-fail-fast" ];` as it costs a lot (1h+) to rebuild the package. But this is just a non-blocking suggestion, I am also okay with the change as-is.
+
+Reviewed-by: bryango <bryango@users.noreply.github.com>

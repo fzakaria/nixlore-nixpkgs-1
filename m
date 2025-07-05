@@ -1,50 +1,85 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] treewide: remove usage of emulator for shell completions
-Date: Sat, 05 Jul 2025 13:51:17 +0000
-Message-ID: <422712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] flawz: don't use emulator for manpages and shell completions
+Date: Sat, 05 Jul 2025 13:51:18 +0000
+Message-ID: <422712.patch.1270d950ff93@nixpkgs.nixlore.dev>
+In-Reply-To: <422712@nixpkgs.nixlore.dev>
+References: <422712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422712/commits/1270d950ff9384dcecd4dcc5f880e12ed4706b47
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-context: https://github.com/NixOS/nixpkgs/issues/308283#issuecomment-2443991607 and https://github.com/NixOS/nixpkgs/pull/308055#discussion_r1586598623
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
-cc @sky1e
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
+ pkgs/by-name/fl/flawz/package.nix | 52 ++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422712
-base-commit: 30a3eceaaa20ee5ad670d63b2f1c60116cb91950
+diff --git a/pkgs/by-name/fl/flawz/package.nix b/pkgs/by-name/fl/flawz/package.nix
+index 3e7ffcc60516..d37e6a1f6ab4 100644
+--- a/pkgs/by-name/fl/flawz/package.nix
++++ b/pkgs/by-name/fl/flawz/package.nix
+@@ -38,31 +38,39 @@ rustPlatform.buildRustPackage rec {
+     "man"
+   ];
+ 
+-  postInstall =
+-    let
+-      emulator = stdenv.hostPlatform.emulator buildPackages;
+-      flawz-mangen = "${emulator} $out/bin/flawz-mangen";
+-      flawz-completions = "${emulator} $out/bin/flawz-completions";
+-    in
+-    lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+-      export OUT_DIR=$(mktemp -d)
++  postInstall = ''
++    ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
++      # bash
++      ''
++        export OUT_DIR=$(mktemp -d)
+ 
+-      # Generate the man pages
+-      ${flawz-mangen}
+-      installManPage $OUT_DIR/flawz.1
++        # Generate the man pages
++        $out/bin/flawz-mangen
++        installManPage $OUT_DIR/flawz.1
+ 
+-      # Generate shell completions
+-      ${flawz-completions}
+-      installShellCompletion \
+-        --bash $OUT_DIR/flawz.bash \
+-        --fish $OUT_DIR/flawz.fish \
+-        --zsh $OUT_DIR/_flawz
++        # Generate shell completions
++        $out/bin/flawz-completions
++        installShellCompletion \
++          --bash $OUT_DIR/flawz.bash \
++          --fish $OUT_DIR/flawz.fish \
++          --zsh $OUT_DIR/_flawz
+ 
+-      # Clean up temporary directory
+-      rm -rf $OUT_DIR
+-      # No need for these binaries to end up in the output
+-      rm $out/bin/flawz-{completions,mangen}
+-    '';
++        # Clean up temporary directory
++        rm -rf $OUT_DIR
++      ''
++    }
++    ${lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)
++      # bash
++      ''
++        # copy man pages and shell completions from buildPackage
++        mkdir -p $out/share $man/share/man
++        cp -rp ${buildPackages.flawz}/share $out
++        cp -rp ${buildPackages.flawz.man}/share $man
++      ''
++    }
++    # No need for these binaries to end up in the output
++    rm $out/bin/flawz-{completions,mangen}
++  '';
+ 
+   meta = {
+     description = "Terminal UI for browsing CVEs";

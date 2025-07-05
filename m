@@ -1,23 +1,40 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.cassandra_4: add back, nixosTests.cassandra: add
+Subject: [PATCH 1/1] s7: 11.5-unstable-2025-06-25 -> 11.5-unstable-2025-07-04
 Date: Sat, 05 Jul 2025 06:47:30 +0000
-Message-ID: <422624.rc2186890846@nixpkgs.nixlore.dev>
-In-Reply-To: <422624.rc2186885769@nixpkgs.nixlore.dev>
-References: <422624@nixpkgs.nixlore.dev> <422624.rc2186885769@nixpkgs.nixlore.dev>
+Message-ID: <422626.patch.7880683a6583@nixpkgs.nixlore.dev>
+In-Reply-To: <422626@nixpkgs.nixlore.dev>
+References: <422626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422624#discussion_r2186890846
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422626/commits/7880683a658356460540ea7b4315f4eedd14f9c5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/cassandra.nix b/nixos/tests/cassandra.nix
-> @@ -1,7 +1,7 @@
->  {
->    pkgs,
->    lib,
-> -  getPackage ? pkgs: pkgs.cassandra_4,
-> +  getPackage ? pkgs: pkgs.cassandra,
+---
+ pkgs/by-name/s7/s7/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-We can keep this, it's harmless.  Also, we would want to test the latest version by default.
+diff --git a/pkgs/by-name/s7/s7/package.nix b/pkgs/by-name/s7/s7/package.nix
+index 8893db7f6332..5e658baf0f60 100644
+--- a/pkgs/by-name/s7/s7/package.nix
++++ b/pkgs/by-name/s7/s7/package.nix
+@@ -19,14 +19,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "s7";
+-  version = "11.5-unstable-2025-06-25";
++  version = "11.5-unstable-2025-07-04";
+ 
+   src = fetchFromGitLab {
+     domain = "cm-gitlab.stanford.edu";
+     owner = "bil";
+     repo = "s7";
+-    rev = "0030b5a1e968bc0d6d3cdfd083703c9f5dcf93aa";
+-    hash = "sha256-SqRzPSzahZeWxbWhQIUyXzRBq0x6gxb6Sd7oVqTIaF4=";
++    rev = "3bf6fbd10602b1148addb1d5c59560a3599472a1";
++    hash = "sha256-cI7DIZNFL1QmTYlP+yQp/BbgIvn8ej59PxzvfhTnpwM=";
+   };
+ 
+   buildInputs = [

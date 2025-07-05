@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xbyak: init at 7.28
-Date: Sat, 05 Jul 2025 01:55:35 +0000
-Message-ID: <420353.rc2186394616@nixpkgs.nixlore.dev>
-In-Reply-To: <420353.patch.ce9f005b4894@nixpkgs.nixlore.dev>
-References: <420353@nixpkgs.nixlore.dev> <420353.patch.ce9f005b4894@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 02:00:30 +0000
+Message-ID: <420353.rc2186397455@nixpkgs.nixlore.dev>
+In-Reply-To: <420353.rc2186394616@nixpkgs.nixlore.dev>
+References: <420353@nixpkgs.nixlore.dev> <420353.rc2186394616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420353#discussion_r2186394616
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420353#discussion_r2186397455
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/herumi/xbyak/blob/v${finalAttrs.version}/doc/changelog.md";
 > +    license = lib.licenses.bsd3;
 
-missing `mainProgram` and `platforms`?
+mainProgram not needed, because this is a library. I don't think platforms need to be specified either here.

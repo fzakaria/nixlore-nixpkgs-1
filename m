@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index: 0.12.46 -> 0.12.52.post1
-Date: Sat, 05 Jul 2025 03:29:47 +0000
-Message-ID: <422596.patch.3b012d6ee9fa@nixpkgs.nixlore.dev>
-In-Reply-To: <422596@nixpkgs.nixlore.dev>
-References: <422596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eiffelstudio: init at 25.02.98732
+Date: Sat, 05 Jul 2025 03:36:08 +0000
+Message-ID: <422556.rc2186499001@nixpkgs.nixlore.dev>
+In-Reply-To: <422556.patch.bcb6670f5c1c@nixpkgs.nixlore.dev>
+References: <422556@nixpkgs.nixlore.dev> <422556.patch.bcb6670f5c1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422596/commits/3b012d6ee9fa79056c5f5a048d923d3f19c0cda4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422556#discussion_r2186499001
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ei/eiffelstudio/package.nix b/pkgs/by-name/ei/eiffelstudio/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +    url = "https://ftp.eiffel.com/pub/download/latest/pp/PorterPackage_${lib.versions.majorMinor version}_rev_${lib.versions.patch version}.tar";
+> +    sha256 = "sha256-/XoewqCeh1NfB3ve9UL+0WZfZ5DEa4N7REl67Ftlxt0=";
+> +  };
+> +
+> +  nativeBuildInputs =
+> +    with pkgs;
+> +    [
+> +      coreutils
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 3109f18373b7..be2e2645637a 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -39,7 +39,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.12.46";
-+  version = "0.12.52.post1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     tag = "v${version}";
--    hash = "sha256-B1i5zabacapc/ipPTQtQzLVZql5ifqxfFoDhaBR+eYc=";
-+    hash = "sha256-WNtLv0o1H/YzW3vGj84XZ3D0f6PfiyI9Qb9BWi/MXNg=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
+At least coreutils and sed are part of stdenv iirc, so we should not duplicate them here.

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.std2: unstable-2023-10-07 -> 0.1.10-unstable-2025-01-20
-Date: Sat, 05 Jul 2025 10:04:42 +0000
-Message-ID: <377881.closed.1751709882@nixpkgs.nixlore.dev>
-In-Reply-To: <377881@nixpkgs.nixlore.dev>
-References: <377881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minio: harden service
+Date: Sat, 05 Jul 2025 13:21:54 +0000
+Message-ID: <377887.c3038923839@nixpkgs.nixlore.dev>
+In-Reply-To: <377887@nixpkgs.nixlore.dev>
+References: <377887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377881
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377887#issuecomment-3038923839
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@newAM Did you also test this with custom `dataDir` and `configDir`? If this works I can merge the change.

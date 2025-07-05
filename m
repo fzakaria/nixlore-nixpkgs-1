@@ -1,50 +1,66 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "Fazzi" <faaris.ansari@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] app2unit: 0.9.2 -> 1.0.0
-Date: Sat, 05 Jul 2025 22:46:09 +0000
-Message-ID: <422808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] app2unit: 0.9.2 -> 1.0.0
+Date: Sat, 05 Jul 2025 22:46:10 +0000
+Message-ID: <422808.patch.50ada830bf81@nixpkgs.nixlore.dev>
+In-Reply-To: <422808@nixpkgs.nixlore.dev>
+References: <422808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422808/commits/50ada830bf812183b5ef3e5ce747e19d7b92e033
 X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- updates the package to v1.0.0
-- installs new man file
-- creates all required symlinks as the official makefile does
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ap/app2unit/package.nix | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422808
-base-commit: ed59e8b6eebcfe6a2cb65153b32f11c327e9738a
+diff --git a/pkgs/by-name/ap/app2unit/package.nix b/pkgs/by-name/ap/app2unit/package.nix
+index bed97c7bdfb5..860f1af9a2cf 100644
+--- a/pkgs/by-name/ap/app2unit/package.nix
++++ b/pkgs/by-name/ap/app2unit/package.nix
+@@ -2,23 +2,39 @@
+   lib,
+   stdenvNoCC,
+   dash,
++  scdoc,
+   fetchFromGitHub,
+ }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "app2unit";
+-  version = "0.9.2";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Vladimir-csp";
+     repo = "app2unit";
+     tag = "v${version}";
+-    sha256 = "sha256-CwiB/Co75BbVXem2XD2i7kccgjcDk8a0lXCOoz0QVIc=";
++    sha256 = "sha256-xHqPCA9ycPcImmyMrJZEfnfrFZ3sKfP/mhJ86CHLTQ8=";
+   };
+ 
++  nativeBuildInputs = [ scdoc ];
++
++  buildPhase = ''
++    scdoc < app2unit.1.scd > app2unit.1
++  '';
++
+   installPhase = ''
+     install -Dt $out/bin app2unit
+-    ln -s $out/bin/app2unit $out/bin/app2unit-open
+-    ln -s $out/bin/app2unit $out/bin/app2unit-term
++
++    for link in \
++      app2unit-open \
++      app2unit-open-scope \
++      app2unit-open-service \
++      app2unit-term \
++      app2unit-term-scope \
++      app2unit-term-service
++    do
++      ln -s $out/bin/app2unit $out/bin/$link
++    done
+   '';
+ 
+   dontPatchShebangs = true;

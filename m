@@ -1,20 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oink: add `environmentFile` option
-Date: Thu, 03 Jul 2025 08:47:12 +0000
-Message-ID: <415394.c3031421645@nixpkgs.nixlore.dev>
-In-Reply-To: <415394@nixpkgs.nixlore.dev>
-References: <415394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-extensions.ghidra-firmware-utils: init at 2024.04.20
+Date: Sat, 05 Jul 2025 13:35:01 +0000
+Message-ID: <415414.c3038947907@nixpkgs.nixlore.dev>
+In-Reply-To: <415414@nixpkgs.nixlore.dev>
+References: <415414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415394#issuecomment-3031421645
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415414#issuecomment-3038947907
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are many `LoadCredential` examples in nixpkgs (and some might be more relevant -- e.g. load secret into env var -- but I don't know which):
-
-```
-$ git grep LoadCredential | wc -l
-129
-```
+Changes in latest push: Rebased onto current `master` to take advantage of the new `finalAttrs` support.

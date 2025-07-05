@@ -1,21 +1,26 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint: installShellFiles when cross compiling
-Date: Sat, 05 Jul 2025 09:25:32 +0000
-Message-ID: <422602.c3038604049@nixpkgs.nixlore.dev>
-In-Reply-To: <422602@nixpkgs.nixlore.dev>
-References: <422602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: fix app bundle on darwin
+Date: Sat, 05 Jul 2025 09:26:18 +0000
+Message-ID: <422657.rc2187013598@nixpkgs.nixlore.dev>
+In-Reply-To: <422657.rc2187006643@nixpkgs.nixlore.dev>
+References: <422657@nixpkgs.nixlore.dev> <422657.rc2187006643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422602#issuecomment-3038604049
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422657#discussion_r2187013598
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
+> @@ -117,9 +121,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>        ''
+>          runHook preInstall
+>  
+> -        mkdir -p $out/{Applications/dbeaver.app,bin}
+> +        mkdir -p $out/Applications/dbeaver.app
+>          cp -R . $out/Applications/dbeaver.app
+> -        makeWrapper $out/{Applications/dbeaver.app/Contents/MacOS,bin}/dbeaver \
+> +        wrapProgram $out/Applications/dbeaver.app/Contents/MacOS/dbeaver \
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 422602`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16086727031
+I’m guessing no one uses the command line to launch this GUI program? so I removed it.

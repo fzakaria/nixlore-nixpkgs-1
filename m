@@ -1,15 +1,20 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: barman: file errors
-Date: Sat, 05 Jul 2025 10:20:54 +0000
-Message-ID: <422635.c3038698873@nixpkgs.nixlore.dev>
-In-Reply-To: <422635@nixpkgs.nixlore.dev>
-References: <422635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] firefox-bin-unwrapped: 140.0.1 -> 140.0.2
+Date: Sat, 05 Jul 2025 10:22:42 +0000
+Message-ID: <422681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422635#issuecomment-3038698873
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422681
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll open a PR to fix this.
+Bot-based backport to `release-25.05`, triggered by a label in #422513.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422681
+base-commit: c32517e48a87f818766069cbfd1732ead589c947

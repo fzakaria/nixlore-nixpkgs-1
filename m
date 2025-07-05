@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release: disallow aliases
-Date: Tue, 01 Jul 2025 06:13:06 +0000
-Message-ID: <316680.c3021985053@nixpkgs.nixlore.dev>
-In-Reply-To: <316680@nixpkgs.nixlore.dev>
-References: <316680@nixpkgs.nixlore.dev>
+Subject: Re: ociTools.buildContainer erroring with "path [foo] is not in the Nix store"
+Date: Sat, 05 Jul 2025 23:22:21 +0000
+Message-ID: <316652.c3040441741@nixpkgs.nixlore.dev>
+In-Reply-To: <316652@nixpkgs.nixlore.dev>
+References: <316652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316680#issuecomment-3021985053
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316652#issuecomment-3040441741
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So these nixpkgs jobs seem dropped by this PR:
-https://hydra.nixos.org/eval/1816553#tabs-removed
-EDIT: also the same in NixOS jobset
-https://hydra.nixos.org/eval/1816581#tabs-removed
+This issue looks to have been fixed.
+
+Thanks @ShamrockLee and @aib for diagnosis!

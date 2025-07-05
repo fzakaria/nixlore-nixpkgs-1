@@ -1,27 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] similarity: init at 0.2.4
-Date: Sat, 05 Jul 2025 09:55:37 +0000
-Message-ID: <419901.rc2187033530@nixpkgs.nixlore.dev>
-In-Reply-To: <419901.patch.91fa73c0a8ac@nixpkgs.nixlore.dev>
-References: <419901@nixpkgs.nixlore.dev> <419901.patch.91fa73c0a8ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-lint: init at 0.3.0
+Date: Sat, 05 Jul 2025 09:56:32 +0000
+Message-ID: <419837.merged.1751709392@nixpkgs.nixlore.dev>
+In-Reply-To: <419837@nixpkgs.nixlore.dev>
+References: <419837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419901#discussion_r2187033530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419837
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/similarity/package.nix b/pkgs/by-name/si/similarity/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Code similarity detection tool";
-> +    homepage = "https://github.com/mizchi/similarity";
-> +    changelog = "https://github.com/mizchi/similarity/blob/v${finalAttrs.version}/CHANGELOG.md";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ airrnot ];
-
-Missing `mainProgram`?
+Merged into master as 33b957e3abe48079e70e3b422d4faafd08c49210.

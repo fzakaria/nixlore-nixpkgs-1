@@ -1,15 +1,15 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: skip test test_open_workspace_with_directory
-Date: Sat, 05 Jul 2025 11:28:52 +0000
-Message-ID: <422680.merged.1751714932@nixpkgs.nixlore.dev>
-In-Reply-To: <422680@nixpkgs.nixlore.dev>
-References: <422680@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zed-editor
+Date: Sat, 05 Jul 2025 11:28:53 +0000
+Message-ID: <422673.closed.1751714933@nixpkgs.nixlore.dev>
+In-Reply-To: <422673@nixpkgs.nixlore.dev>
+References: <422673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422673
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c946072e9833051845c5e574fa1e21c1e079f1b9.
+Closed.

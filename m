@@ -1,34 +1,23 @@
-From: "Luchang Jin" <ljin.luchang@gmail.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add alternative url for typora
-Date: Sat, 05 Jul 2025 07:17:59 +0000
-Message-ID: <422631.patch.02729bfc5b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <422631@nixpkgs.nixlore.dev>
-References: <422631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mullvad{,-vpn}: 2025.{6,3} -> 2025.7, openvpn-mullvad: 2.6.0 -> 2.6.8
+Date: Sat, 05 Jul 2025 07:19:30 +0000
+Message-ID: <422561.rc2186902672@nixpkgs.nixlore.dev>
+In-Reply-To: <422561.patch.56b96d047913@nixpkgs.nixlore.dev>
+References: <422561@nixpkgs.nixlore.dev> <422561.patch.56b96d047913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422631/commits/02729bfc5b1e227cbaf3e8a3ae983af29a1da496
-X-GitHub-Login: jinluchang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422561#discussion_r2186902672
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typora/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/mullvad/openvpn.nix b/pkgs/applications/networking/mullvad/openvpn.nix
+> @@ -69,38 +69,38 @@ openvpn.overrideAttrs (
+>        # https://github.com/mullvad/openvpn/tags
+>        (fetchMullvadPatch {
+>          # "Reduce PUSH_REQUEST_INTERVAL to one second"
+> -        commit = "4084b49de84e64c56584a378e85faf37973b6d6d";
+> +        commit = "6fb5e33345831e2bb1df884343893b67ecb83be3";
 
-diff --git a/pkgs/by-name/ty/typora/package.nix b/pkgs/by-name/ty/typora/package.nix
-index d7e4ba177195..fd8e2a6944dd 100644
---- a/pkgs/by-name/ty/typora/package.nix
-+++ b/pkgs/by-name/ty/typora/package.nix
-@@ -24,7 +24,10 @@ let
-   pname = "typora";
-   version = "1.10.8";
-   src = fetchurl {
--    url = "https://download.typora.io/linux/typora_${version}_amd64.deb";
-+    urls = [
-+      "https://download.typora.io/linux/typora_${version}_amd64.deb"
-+      "https://download2.typoraio.cn/linux/typora_${version}_amd64.deb"
-+    ];
-     hash = "sha256-7auxTtdVafvM2fIpQVvEey1Q6eLVG3mLdjdZXcqSE/Q=";
-   };
- 
+Every other line where the commit changed, the hash immediately below it also changed. Except for this line. Possibly a bug with the update process?

@@ -1,29 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "iwanb" <iwanb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cloud-ddns: init package and module
-Date: Sat, 05 Jul 2025 19:21:20 +0000
-Message-ID: <422757.rc2187636733@nixpkgs.nixlore.dev>
-In-Reply-To: <422757.patch.037701508613@nixpkgs.nixlore.dev>
-References: <422757@nixpkgs.nixlore.dev> <422757.patch.037701508613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jacktrip: 2.6.0 -> 2.7.1
+Date: Sat, 05 Jul 2025 19:25:12 +0000
+Message-ID: <422723.c3039780093@nixpkgs.nixlore.dev>
+In-Reply-To: <422723@nixpkgs.nixlore.dev>
+References: <422723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422757#discussion_r2187636733
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422723#issuecomment-3039780093
+X-GitHub-Login: iwanb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cloud-ddns.nix b/nixos/modules/services/networking/cloud-ddns.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  cfg = config.services.cloud-ddns;
-> +in
-> +{
-> +  options.services.cloud-ddns = {
-> +    enable = lib.mkEnableOption "cloud-ddns, a simple DDNS server for Cloud API DNS updates";
-> +
-> +    package = lib.mkPackageOption pkgs "cloud-ddns" { };
-> +    };
-
-```suggestion
-
-```
+@NixOS/nixpkgs-merge-bot merge

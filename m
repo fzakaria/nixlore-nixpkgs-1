@@ -1,54 +1,80 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: document nextcloud-occ command
-Date: Sat, 05 Jul 2025 07:48:30 +0000
-Message-ID: <422639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: document nextcloud-occ command
+Date: Sat, 05 Jul 2025 07:48:31 +0000
+Message-ID: <422639.patch.5a6f0a43ae1d@nixpkgs.nixlore.dev>
+In-Reply-To: <422639@nixpkgs.nixlore.dev>
+References: <422639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422639/commits/5a6f0a43ae1d7c4a8ec71e749cf623076c9dcfa1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not clear how to use this command in other systemd units, this section gives a recommendation.
+It's not clear how to use this command in other systemd units, this
+section gives a recommendation.
 
-I realized that there's no explicit mention of `nextcloud-occ` in the first place, so I wrote some introductory sentences as well.
-
-cc @SuperSandro2000 because you asked me about this
-cc @networkException becaues you authored the current version of occ
-cc @provokateurin @britter
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+I realized that there's no explicit mention of `nextcloud-occ` in the
+first place, so I wrote some introductory sentences as well.
 ---
+ nixos/doc/manual/redirects.json              |  3 ++
+ nixos/modules/services/web-apps/nextcloud.md | 31 ++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422639
-base-commit: 24552871fcb1f2239d6957da86ab2e6c52600356
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 867e369d79f1..f431b0857f73 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -617,6 +617,9 @@
+   "module-services-nextcloud-httpd": [
+     "index.html#module-services-nextcloud-httpd"
+   ],
++  "module-services-nextcloud-occ": [
++    "index.html#module-services-nextcloud-occ"
++  ],
+   "installing-apps-php-extensions-nextcloud": [
+     "index.html#installing-apps-php-extensions-nextcloud"
+   ],
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
+index 700cee34f4f8..18ee61b43583 100644
+--- a/nixos/modules/services/web-apps/nextcloud.md
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -56,6 +56,37 @@ it's needed to add them to
+ Auto updates for Nextcloud apps can be enabled using
+ [`services.nextcloud.autoUpdateApps`](#opt-services.nextcloud.autoUpdateApps.enable).
+ 
++## `nextcloud-occ` {#module-services-nextcloud-occ}
++
++The management command [`occ`](https://docs.nextcloud.com/server/stable/admin_manual/occ_command.html) can be
++invoked by using the `nextcloud-occ` wrapper that's globally available on a system with Nextcloud enabled.
++
++It requires elevated permissions to become the `nextcloud` user. Given the way the privilege
++escalation is implemented, parameters passed via the environment to Nextcloud (e.g. `OC_PASS`) are
++currently ignored.
++
++Custom service units that need to run `nextcloud-occ` either need elevated privileges
++or the systemd configuration from `nextcloud-setup.service` (recommended):
++
++```nix
++{ config, ... }: {
++  systemd.services.my-custom-service = {
++    script = ''
++      nextcloud-occ …
++    '';
++    serviceConfig = {
++      inherit (config.systemd.services.nextcloud-cron.serviceConfig)
++        User
++        LoadCredential
++        KillMode;
++    };
++  };
++}
++```
++
++Please note that the options required are subject to change. Please make sure to read the
++release notes when upgrading.
++
+ ## Common problems {#module-services-nextcloud-pitfalls-during-upgrade}
+ 
+   - **General notes.**

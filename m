@@ -1,27 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crates-lsp: init at version 0.4.3
-Date: Sat, 05 Jul 2025 12:31:36 +0000
-Message-ID: <380675.rc2187200094@nixpkgs.nixlore.dev>
-In-Reply-To: <380675.rc2187081798@nixpkgs.nixlore.dev>
-References: <380675@nixpkgs.nixlore.dev> <380675.rc2187081798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] change kube-scheduler and kube-controller-manager default port to 10259 and 10257
+Date: Sat, 05 Jul 2025 12:53:49 +0000
+Message-ID: <380811.r2990006007@nixpkgs.nixlore.dev>
+In-Reply-To: <380811@nixpkgs.nixlore.dev>
+References: <380811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380675#discussion_r2187200094
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380811#pullrequestreview-2990006007
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crates-lsp/package.nix b/pkgs/by-name/cr/crates-lsp/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "MathiasPius";
-> +    repo = "crates-lsp";
-> +    rev = "v${version}";
-> +    hash = "sha256-331HbziZPb+y292mlElQec8VKzL2afVAZ/QY3iMdPo8=";
-> +  };
-> +
-> +  useFetchCargoVendor = true;
+Changes requested.
 
-Correct
+Thanks for the contribution! And sorry that it slipped under the radar.
+
+Please add a `mkRenamedOptionModule` for the `port` -> `securePort` option rename. And a rel note for the change of default port numbers. Then it should be good to go :)

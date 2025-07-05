@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: 0.9.23 -> 0.9.24
-Date: Sat, 05 Jul 2025 01:45:38 +0000
-Message-ID: <422581.patch.2de08862ffbe@nixpkgs.nixlore.dev>
-In-Reply-To: <422581@nixpkgs.nixlore.dev>
-References: <422581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] backrest: never download restic from an external URL
+Date: Sat, 05 Jul 2025 01:54:38 +0000
+Message-ID: <422582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422581/commits/2de08862ffbee7455eb34a3cba8001a7b7dd30b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #422233.
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index 050093fb3f82..d68e66f62a93 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,17 +18,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook-desktop";
--  version = "0.9.23";
-+  version = "0.9.24";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-1SHAlhcQFuhwiYQReVOILX2T0gufNBojuy/E/EcECNw=";
-+    hash = "sha256-NEKmZlBw1OkikHHeohZH01/+E6bslQ6+EK0lhleI9UA=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-TAa/HuRDwRr5GBObcQwxebTiBjRrWeq52HFYT9h6Rq4=";
-+  cargoHash = "sha256-UDidgvZlFkUrNpnwJijEQ8ib2kiou0cHKOuBnk0u704=";
- 
-   nativeBuildInputs = [
-     pkg-config
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422582
+base-commit: bccdc925e1f2afd8597dca58df02577a3630047c

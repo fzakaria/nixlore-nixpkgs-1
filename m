@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ase: fix build
-Date: Sat, 05 Jul 2025 13:26:41 +0000
-Message-ID: <420916.rc2187260917@nixpkgs.nixlore.dev>
-In-Reply-To: <420916.patch.50044f22b7a9@nixpkgs.nixlore.dev>
-References: <420916@nixpkgs.nixlore.dev> <420916.patch.50044f22b7a9@nixpkgs.nixlore.dev>
+Subject: Re: arduino-ide: program not starting
+Date: Sat, 05 Jul 2025 14:40:07 +0000
+Message-ID: <421018.c3039029017@nixpkgs.nixlore.dev>
+In-Reply-To: <421018@nixpkgs.nixlore.dev>
+References: <421018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420916#discussion_r2187260917
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421018#issuecomment-3039029017
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-> @@ -1,6 +1,7 @@
->  {
->    buildPythonPackage,
->    lib,
-> +  stdenv,
+> 🤔 alright, I'll test after 10 hours.
 
-Are you using `stdenv` anywhere in this derivation?
+Did you ever test this?

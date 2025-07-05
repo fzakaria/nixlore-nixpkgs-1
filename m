@@ -1,56 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycrdt: 0.12.22 -> 0.12.23
-Date: Sat, 05 Jul 2025 08:30:22 +0000
-Message-ID: <422655.patch.b41b8cffd10a@nixpkgs.nixlore.dev>
-In-Reply-To: <422655@nixpkgs.nixlore.dev>
-References: <422655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradia: 1.5.0 -> 1.6.1
+Date: Sat, 05 Jul 2025 08:40:55 +0000
+Message-ID: <422656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422655/commits/b41b8cffd10ac5b67a3ff02595338a33043a885b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422656
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycrdt/Cargo.lock  | 3 ++-
- pkgs/development/python-modules/pycrdt/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
+Update Gradia to v1.6.1
 
-diff --git a/pkgs/development/python-modules/pycrdt/Cargo.lock b/pkgs/development/python-modules/pycrdt/Cargo.lock
-index 4abf8ce1e64d..d3ae6abe0189 100644
---- a/pkgs/development/python-modules/pycrdt/Cargo.lock
-+++ b/pkgs/development/python-modules/pycrdt/Cargo.lock
-@@ -245,9 +245,10 @@ dependencies = [
- 
- [[package]]
- name = "pycrdt"
--version = "0.12.22"
-+version = "0.12.23"
- dependencies = [
-  "pyo3",
-+ "serde_json",
-  "yrs",
- ]
- 
-diff --git a/pkgs/development/python-modules/pycrdt/default.nix b/pkgs/development/python-modules/pycrdt/default.nix
-index 9002c6b1f465..521f1d65a461 100644
---- a/pkgs/development/python-modules/pycrdt/default.nix
-+++ b/pkgs/development/python-modules/pycrdt/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "pycrdt";
--  version = "0.12.22";
-+  version = "0.12.23";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "y-crdt";
-     repo = "pycrdt";
-     tag = version;
--    hash = "sha256-1RTH6u+B+u4+ILvQufHgKCRW1Pj3Tyz5PFOBP/bDWD4=";
-+    hash = "sha256-xMGu7L6aisTLzLx8pw/k4rXvjTiZsPANXsU1T1FOXKM=";
-   };
- 
-   postPatch = ''
+Changelog:
+[https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.6.0](https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.6.0)
+
+[https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.6.1](https://github.com/AlexanderVanhee/Gradia/releases/tag/v1.6.1)
+
+Diff: [https://github.com/AlexanderVanhee/Gradia/compare/v1.5.0...v1.6.1](https://github.com/AlexanderVanhee/Gradia/compare/v1.5.0...v1.6.1)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422656
+base-commit: a122a4c9177abee5f9caba70a60c9282d5fe9094

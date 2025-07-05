@@ -1,71 +1,57 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vodozemac-bindings-cpp: init at 0.2.0
-Date: Sat, 05 Jul 2025 16:36:56 +0000
-Message-ID: <422739.patch.d48d23b27b5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libkazv: 0.7.0 -> 0.8.0
+Date: Sat, 05 Jul 2025 16:36:57 +0000
+Message-ID: <422739.patch.a9431a0cd9e8@nixpkgs.nixlore.dev>
 In-Reply-To: <422739@nixpkgs.nixlore.dev>
 References: <422739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422739/commits/d48d23b27b5f7336cd3ca58935518fa9c31d71d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422739/commits/a9431a0cd9e8f8dcdac8843bebaf2cceae16fb9a
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vo/vodozemac-bindings-cpp/package.nix     | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/vo/vodozemac-bindings-cpp/package.nix
+ pkgs/by-name/li/libkazv/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/vo/vodozemac-bindings-cpp/package.nix b/pkgs/by-name/vo/vodozemac-bindings-cpp/package.nix
-new file mode 100644
-index 000000000000..0cebf21e882b
---- /dev/null
-+++ b/pkgs/by-name/vo/vodozemac-bindings-cpp/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  cargo,
-+  perl,
-+  rustPlatform,
-+  rustc,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "vodozemac-bindings-cpp";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "lily-is.land";
-+    owner = "kazv";
-+    repo = "vodozemac-bindings";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DOc5GxMgpecJeQtkDSwvGD+bOyCZ8XRQ/uC/RAnKQv4=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-puMPW87zCTJhhtO6HXUa2xl7edAk546xT1x1rpyDJWU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cargo
-+    perl
-+    rustPlatform.cargoSetupHook
-+    rustc
-+  ];
-+
-+  makeFlags = [ "-Ccpp" ];
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = {
-+    description = "C++ bindings for the vodozemac cryptographic library";
-+    homepage = "https://lily-is.land/kazv/vodozemac-bindings";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fgaz ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+diff --git a/pkgs/by-name/li/libkazv/package.nix b/pkgs/by-name/li/libkazv/package.nix
+index e4206da49575..49d8193d242e 100644
+--- a/pkgs/by-name/li/libkazv/package.nix
++++ b/pkgs/by-name/li/libkazv/package.nix
+@@ -12,21 +12,21 @@
+   libhttpserver,
+   libmicrohttpd,
+   nlohmann_json,
+-  olm,
+   pkg-config,
++  vodozemac-bindings-cpp,
+   zug,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libkazv";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitLab {
+     domain = "lily-is.land";
+     owner = "kazv";
+     repo = "libkazv";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-bKujiuAR5otF7nc/BdVWVaEW9fSxdh2bcAgsQ5UO1Aw=";
++    hash = "sha256-rXQLbYPmD9UH0iXXqrAQSPF3KgIvjEyZ/97Q+/tl9Ec=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,8 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libcpr
+     libhttpserver
+     libmicrohttpd
+-    olm
+     nlohmann_json
++    vodozemac-bindings-cpp
+     zug
+   ];
+ 

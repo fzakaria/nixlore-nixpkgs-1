@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portfolio_rs: init at 0.6.0
-Date: Sat, 05 Jul 2025 14:39:26 +0000
-Message-ID: <422709.rc2187336392@nixpkgs.nixlore.dev>
-In-Reply-To: <422709.patch.8fcdda901ef7@nixpkgs.nixlore.dev>
-References: <422709@nixpkgs.nixlore.dev> <422709.patch.8fcdda901ef7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webrtc-audio-processing: apply patch for gcc 15 compat
+Date: Sat, 05 Jul 2025 14:39:27 +0000
+Message-ID: <422690.merged.1751726367@nixpkgs.nixlore.dev>
+In-Reply-To: <422690@nixpkgs.nixlore.dev>
+References: <422690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422709#discussion_r2187336392
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422690
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/portfolio_rs/package.nix b/pkgs/by-name/po/portfolio_rs/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-YUSAgfO6b55FaPKWxwJgi0RTf2s+xO51sNaFZTKD+p4=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ openssl ];
-> +
-> +  doCheck = false;
-
-```suggestion
-  doCheck = false; # reason
-```
+Merged into staging-next as e0766ea99488871d5cfebdb04105b213a8d1a626.

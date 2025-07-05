@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mcpelauncher: error parsing derivation '/nix/store/qkkaxqqi8gcli4bpx2p22vkl9cjbjhvi-mcpelauncher-ui-qt-1.4.0-qt6.drv': error: expected string 'D'
-Date: Sat, 05 Jul 2025 02:24:08 +0000
-Message-ID: <422573.closed.1751682248@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 02:24:26 +0000
+Message-ID: <422573.reopened.1751682266@nixpkgs.nixlore.dev>
 In-Reply-To: <422573@nixpkgs.nixlore.dev>
 References: <422573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

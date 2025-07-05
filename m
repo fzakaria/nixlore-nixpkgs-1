@@ -1,42 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python313Packages.llama-cloud-services: 0.6.41 -> 0.6.46
-Date: Sat, 05 Jul 2025 09:05:26 +0000
-Message-ID: <422665.patch.37e9fb609ae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python313Packages.llama-index-cli: 0.4.3 -> 0.4.4
+Date: Sat, 05 Jul 2025 09:05:27 +0000
+Message-ID: <422665.patch.7560c6390d9c@nixpkgs.nixlore.dev>
 In-Reply-To: <422665@nixpkgs.nixlore.dev>
 References: <422665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665/commits/37e9fb609ae7edf8dc147d224ad0689e02313c4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665/commits/7560c6390d9cff0ff6751bf44289d74e4cb06af0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/run-llama/llama_cloud_services/compare/refs/tags/v0.6.41...refs/tags/v0.6.46
-
-Changelog: https://github.com/run-llama/llama_cloud_services/releases/tag/v0.6.46
 ---
- .../python-modules/llama-cloud-services/default.nix           | 4 ++--
+ pkgs/development/python-modules/llama-index-cli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-cloud-services/default.nix b/pkgs/development/python-modules/llama-cloud-services/default.nix
-index 4ac8dd594d5e..4314adb729dc 100644
---- a/pkgs/development/python-modules/llama-cloud-services/default.nix
-+++ b/pkgs/development/python-modules/llama-cloud-services/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/llama-index-cli/default.nix b/pkgs/development/python-modules/llama-index-cli/default.nix
+index d5c2e61913fa..64e8f8d4d8ec 100644
+--- a/pkgs/development/python-modules/llama-index-cli/default.nix
++++ b/pkgs/development/python-modules/llama-index-cli/default.nix
+@@ -11,13 +11,13 @@
  
  buildPythonPackage rec {
-   pname = "llama-cloud-services";
--  version = "0.6.41";
-+  version = "0.6.46";
+   pname = "llama-index-cli";
+-  version = "0.4.3";
++  version = "0.4.4";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "run-llama";
-     repo = "llama_cloud_services";
-     tag = "v${version}";
--    hash = "sha256-TNcBUW0pJa6WoK7rNGHitm9xbdie4JV/ZmOc169/XzY=";
-+    hash = "sha256-GRMoRRmAvtcaNFyPHEbiuCohmYji1j9shlPbriJqfIM=";
+   src = fetchPypi {
+     pname = "llama_index_cli";
+     inherit version;
+-    hash = "sha256-2ugYOhBVG72JaGuU7SlKbPRGM8PdYoXE+ZHIUDG3pV8=";
++    hash = "sha256-w68M8eKn5e9E0Lrlqo6IcrVMXda3Ma+66fE//rSZe+A=";
    };
  
-   pythonRelaxDeps = [ "llama-cloud" ];
+   build-system = [ hatchling ];

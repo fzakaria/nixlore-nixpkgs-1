@@ -1,29 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: network.target depends on netdev service directly
-Date: Sat, 05 Jul 2025 23:59:02 +0000
-Message-ID: <421010.c3040462161@nixpkgs.nixlore.dev>
-In-Reply-To: <421010@nixpkgs.nixlore.dev>
-References: <421010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ace: 7.0.11 -> 8.0.4
+Date: Sat, 05 Jul 2025 23:59:03 +0000
+Message-ID: <420816.rc2187848926@nixpkgs.nixlore.dev>
+In-Reply-To: <420816.patch.a98bd4f17694@nixpkgs.nixlore.dev>
+References: <420816@nixpkgs.nixlore.dev> <420816.patch.a98bd4f17694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421010#issuecomment-3040462161
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420816#discussion_r2187848926
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  It is NixOS default
+> diff --git a/pkgs/by-name/ac/ace/package.nix b/pkgs/by-name/ac/ace/package.nix
+> @@ -2,18 +2,18 @@
+>    lib,
+>    stdenv,
+>    fetchurl,
+> -  pkg-config,
+>    libtool,
+> +  pkg-config,
 
-Part of the problem really, that we expose this interface so prominently, when it is really inferior to any developed network management stack.
-
-> Shouldn't NixOS change it's default backend at some point?
-
-We could flip `useNetworkd` on by default, but then we are still maintaining two interfaces for the same backend. The scripted networking options should be deprecated, but it will be hard, because many people don't generally like touching their network bits once they're set up.
-
-> Has there been deprecation notices that I've missed?
-
-There is broad agreement in #networking:nixos.org to toggle `useNetworkd` on and remove the scripted backend after all relevant options have been implemented in the networkd backend. E.g. https://github.com/NixOS/nixpkgs/pull/420912 is one step in that direction. 
-
-But the scope of scripted networking is just a lot, so it's hard to find people to put work into all of this, when it's not their actual problem, since they don't rely on the interface in the first place.
-
-I don't think there has been any official deprecation notice yet. It's a bit unclear for when to do that, if we want to actually follow the `useNetworkd` route for now.
+Moving `pkg-config` attr around can be dropped from the diff.

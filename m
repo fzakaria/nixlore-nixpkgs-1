@@ -1,26 +1,29 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Sat, 05 Jul 2025 11:24:11 +0000
-Message-ID: <419604.c3038792078@nixpkgs.nixlore.dev>
-In-Reply-To: <419604@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] similarity: init at 0.2.4
+Date: Sat, 05 Jul 2025 12:54:09 +0000
+Message-ID: <419901.rc2187223226@nixpkgs.nixlore.dev>
+In-Reply-To: <419901.rc2187033530@nixpkgs.nixlore.dev>
+References: <419901@nixpkgs.nixlore.dev> <419901.rc2187033530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#issuecomment-3038792078
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419901#discussion_r2187223226
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/si/similarity/package.nix b/pkgs/by-name/si/similarity/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Code similarity detection tool";
+> +    homepage = "https://github.com/mizchi/similarity";
+> +    changelog = "https://github.com/mizchi/similarity/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ airrnot ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Originally, there was only the `similarity-ts` executable, but now there is also `similarity-rs` and `similarity-py`.
 
-Command: `nixpkgs-review pr 419604`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+I don't think we can set a good `mainProgram`

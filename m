@@ -1,21 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rustc for powerpc64 ELFv2 ABI
-Date: Sat, 05 Jul 2025 21:03:13 +0000
-Message-ID: <416907.c3040189633@nixpkgs.nixlore.dev>
-In-Reply-To: <416907@nixpkgs.nixlore.dev>
-References: <416907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
+Date: Sat, 05 Jul 2025 21:09:08 +0000
+Message-ID: <417018.rc2187740856@nixpkgs.nixlore.dev>
+In-Reply-To: <417018.patch.b5586570626e@nixpkgs.nixlore.dev>
+References: <417018@nixpkgs.nixlore.dev> <417018.patch.b5586570626e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416907#issuecomment-3040189633
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2187740856
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Out of curiosity, do you require glibc ELFv2 on powerpc64 for anything, or would ELFv1 work for you as well and this is more of a "this platform example isn't functional enough"-kinda issue?
+> diff --git a/pkgs/by-name/lm/lmath/package.nix b/pkgs/by-name/lm/lmath/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    install -Dm 444 ${appimageContents}/lmath.png $out/share/icons/hicolor/512x512/apps/lmath.png
+> +
+> +    wrapProgram $out/bin/${pname} \
+> +      --add-flags "--skip-updated-bundle-check"
+> +
+> +    substituteInPlace $out/share/applications/${pname}.desktop \
+> +      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+> +  '';
 
-It is rather the latter. I ran into some issues, like for example [`kexec-tools` hardcoding ELFv2 for PowerPC no-matter-what](https://github.com/NixOS/nixpkgs/blob/d3b248481cb9d62ca3fe783d641012c861e18205/pkgs/by-name/ke/kexec-tools/package.nix#L27-L30), which led me to believe ELFv2 would actually work better out-of-the-box.
-
-> Do you happen to know which patch allows for that?
-
-No, but I would be very interested to know!
+don't use pname like this. it breaks overrides and is generally just poor practice.

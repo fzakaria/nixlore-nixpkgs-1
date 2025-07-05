@@ -1,71 +1,48 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
-Date: Sat, 05 Jul 2025 11:18:47 +0000
-Message-ID: <422562.c3038787917@nixpkgs.nixlore.dev>
-In-Reply-To: <422562@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webrtc-audio-processing: apply patch for gcc 15 compat
+Date: Sat, 05 Jul 2025 11:18:55 +0000
+Message-ID: <422690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3038787917
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422690
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compilation fail on my side, with Linux NixOS on x86-64
+cc #422427
 
-```
-Running phase: qtPreHook
-@nix { "action": "setPhase", "phase": "qtPreHook" }
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/19gw05klgwc0fxn72nspi15m7pqahvma-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-fixing cmake files...
-cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/32a4vplbk2bzzz1mgpdyzxdjb8jwh49j-openmw-0.49.0/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/32a4vplbk2bzzz1mgpdyzxd>
--- The C compiler identification is GNU 14.3.0
--- The CXX compiler identification is GNU 14.3.0
--- Detecting C compiler ABI info
--- Detecting C compiler ABI info - done
--- Check for working C compiler: /nix/store/pbqah1qk4b5y14fqinr1h8zvhqy71v81-gcc-wrapper-14.3.0/bin/gcc - skipped
--- Detecting C compile features
--- Detecting C compile features - done
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /nix/store/pbqah1qk4b5y14fqinr1h8zvhqy71v81-gcc-wrapper-14.3.0/bin/g++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
--- Configuring OpenMW...
--- Found OpenGL: /nix/store/3cic5m22knb2y20fb90y0l0r8sw41mdk-libglvnd-1.7.0/lib/libOpenGL.so
--- Found LZ4: /nix/store/f74v77dg03g4xakb6sff4bcr82vnqawk-lz4-1.10.0-lib/lib/liblz4.so
-CMake Error at /nix/store/vi1g8i1qi7xhfs6a5bvpiw2l3hz38cbd-qtbase-5.15.17-dev/lib/cmake/Qt5/Qt5Config.cmake:28 (find_package):
-  By not providing "FindQt5LinguistTools.cmake" in CMAKE_MODULE_PATH this
-  project has asked CMake to find a package configuration file provided by
-  "Qt5LinguistTools", but CMake did not find one.
+## Things done
 
-  Could not find a package configuration file provided by "Qt5LinguistTools"
-  with any of the following names:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-    Qt5LinguistToolsConfig.cmake
-    qt5linguisttools-config.cmake
+---
 
-  Add the installation prefix of "Qt5LinguistTools" to CMAKE_PREFIX_PATH or
-  set "Qt5LinguistTools_DIR" to a directory containing one of the above
-  files.  If "Qt5LinguistTools" provides a separate development package or
-  SDK, be sure it has been installed.
-Call Stack (most recent call first):
-  CMakeLists.txt:254 (find_package)
+Add a :+1: [reaction] to [pull requests you find important].
 
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
--- Configuring incomplete, errors occurred!
-```
-
-(as a result of running ``nix shell github:SigmaSquadron/NixPkgs/push-mysovyvvvsrm#openmw`` and then ``nix log /nix/store/q9j542hh61r290znmvkm11y8kvvxag6m-openmw-0.49.0.drv``)
-
-And let me check that NixOS org. Don’t even remember what it’s used for.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422690
+base-commit: 2d8cca0a45cee8a931afeebf353babf796b288c6

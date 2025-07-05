@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Sat, 05 Jul 2025 15:36:35 +0000
-Message-ID: <416148.rc2187379083@nixpkgs.nixlore.dev>
-In-Reply-To: <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
-References: <416148@nixpkgs.nixlore.dev> <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 15:42:06 +0000
+Message-ID: <416148.rc2187385365@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.rc2187379083@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.rc2187379083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2187379083
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2187385365
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ### TODO:
 > +    # make tunnels declarative by calling API
 
-What is the time scope for this "TODO"? Should it be solved before merging this PR?
+Not for this PR, will come when the upstream API is stable. Still too new to really depend on that :)

@@ -1,13 +1,13 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: deploy-rs: `--targets` broke when passing more than two target
-Date: Sat, 05 Jul 2025 16:15:38 +0000
-Message-ID: <422524.closed.1751732138@nixpkgs.nixlore.dev>
-In-Reply-To: <422524@nixpkgs.nixlore.dev>
-References: <422524@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_mullvad-vpn_2025.3_=E2=86=92_2025.7?=
+Date: Sat, 05 Jul 2025 16:27:22 +0000
+Message-ID: <422530.closed.1751732842@nixpkgs.nixlore.dev>
+In-Reply-To: <422530@nixpkgs.nixlore.dev>
+References: <422530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422524
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422530
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

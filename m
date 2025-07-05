@@ -1,29 +1,15 @@
-From: "SimmyD" <SimmyD@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: barman: file errors
-Date: Sat, 05 Jul 2025 08:24:54 +0000
-Message-ID: <422635.c3038499618@nixpkgs.nixlore.dev>
-In-Reply-To: <422635@nixpkgs.nixlore.dev>
-References: <422635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: Add alternative src url
+Date: Sat, 05 Jul 2025 08:25:59 +0000
+Message-ID: <422651.merged.1751703959@nixpkgs.nixlore.dev>
+In-Reply-To: <422651@nixpkgs.nixlore.dev>
+References: <422651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422635#issuecomment-3038499618
-X-GitHub-Login: SimmyD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422651
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking at it.
-
-How would i do that?  I am a rather new Nix user sorry.
-
-All i have done is add the barman package to my system packages.
-
-```
-  environment.systemPackages = with pkgs; [
-    neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    wget
-    tmux
-    barman
-    git
-    postgresql_15
-  ];
+Merged into master as 0a1327461e5321f2bb43268a74197db79782b414.

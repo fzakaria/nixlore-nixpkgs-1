@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{pyhdfe,linearmodels}: init at {0.2.0,6.1}
-Date: Sat, 05 Jul 2025 02:58:22 +0000
-Message-ID: <421758.rc2186463602@nixpkgs.nixlore.dev>
-In-Reply-To: <421758.patch.35688eeb4312@nixpkgs.nixlore.dev>
-References: <421758@nixpkgs.nixlore.dev> <421758.patch.35688eeb4312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosfstools: fix build
+Date: Sat, 05 Jul 2025 03:31:19 +0000
+Message-ID: <421760.merged.1751686279@nixpkgs.nixlore.dev>
+In-Reply-To: <421760@nixpkgs.nixlore.dev>
+References: <421760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421758#discussion_r2186463602
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421760
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyhdfe/default.nix b/pkgs/development/python-modules/pyhdfe/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ];
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  pythonImportsCheck = [ "pyhdfe" ];
-> +
-> +  meta = {
-> +    description = "PyHDFE is a Python 3 implementation of algorithms for absorbing high dimensional fixed effects.";
-
-```suggestion
-    description = "Python 3 implementation of algorithms for absorbing high dimensional fixed effects";
-```
+Merged into staging as a47f9b143f2cd6eb02612e082e3bcc3a87af5884.

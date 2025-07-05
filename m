@@ -1,17 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_workout-tracker:_2.3.0_=E2=86=92_2.4.0?=
-Date: Sat, 05 Jul 2025 15:14:33 +0000
-Message-ID: <422544.r2990170889@nixpkgs.nixlore.dev>
-In-Reply-To: <422544@nixpkgs.nixlore.dev>
-References: <422544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bookstack: Updated to accommodate passwordless login for mysql & Module now creates themes directory; nixosTests.bookstack: Updated to also test passwordless login for mysql; bookstack: Changed to allow themes directory to be writable
+Date: Sat, 05 Jul 2025 15:15:58 +0000
+Message-ID: <422309.c3039122011@nixpkgs.nixlore.dev>
+In-Reply-To: <422309@nixpkgs.nixlore.dev>
+References: <422309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422544#pullrequestreview-2990170889
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422309#issuecomment-3039122011
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Added commits to also fix https://github.com/NixOS/nixpkgs/issues/379899

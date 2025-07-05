@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] terminal-toys: init at 0.5.0
-Date: Sat, 05 Jul 2025 02:44:30 +0000
-Message-ID: <391139.rc2186449304@nixpkgs.nixlore.dev>
-In-Reply-To: <391139.patch.0e13c2d6f8ba@nixpkgs.nixlore.dev>
-References: <391139@nixpkgs.nixlore.dev> <391139.patch.0e13c2d6f8ba@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 02:54:48 +0000
+Message-ID: <391139.rc2186461587@nixpkgs.nixlore.dev>
+In-Reply-To: <391139.rc2186449304@nixpkgs.nixlore.dev>
+References: <391139@nixpkgs.nixlore.dev> <391139.rc2186449304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391139#discussion_r2186449304
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391139#discussion_r2186461587
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.mit;
 > +    platforms = lib.platforms.all;
 
-```suggestion
-```
+Sorry, I'm new to Nixpkgs.  Is there a reason for removing platforms?

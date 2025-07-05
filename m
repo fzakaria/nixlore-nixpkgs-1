@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] re-isearch: clean up & add updateScript
-Date: Sat, 05 Jul 2025 14:42:33 +0000
-Message-ID: <422668.rc2187340384@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 14:43:25 +0000
+Message-ID: <422668.rc2187340534@nixpkgs.nixlore.dev>
 In-Reply-To: <422668.rc2187334047@nixpkgs.nixlore.dev>
 References: <422668@nixpkgs.nixlore.dev> <422668.rc2187334047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422668#discussion_r2187340384
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422668#discussion_r2187340534
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -stdenv.mkDerivation (finalAttr: {
 > +stdenv.mkDerivation (finalAttrs: {
 
-Yes.  Do you want that to be removed?
+What do you think of it?

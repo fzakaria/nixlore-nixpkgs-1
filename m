@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] crates-lsp: init at version 0.4.3
-Date: Sat, 05 Jul 2025 10:37:21 +0000
-Message-ID: <380675.rc2187081798@nixpkgs.nixlore.dev>
-In-Reply-To: <380675.patch.f2dc774b222b@nixpkgs.nixlore.dev>
-References: <380675@nixpkgs.nixlore.dev> <380675.patch.f2dc774b222b@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 12:31:36 +0000
+Message-ID: <380675.rc2187200094@nixpkgs.nixlore.dev>
+In-Reply-To: <380675.rc2187081798@nixpkgs.nixlore.dev>
+References: <380675@nixpkgs.nixlore.dev> <380675.rc2187081798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380675#discussion_r2187081798
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380675#discussion_r2187200094
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  useFetchCargoVendor = true;
 
-Judging by #421558, this is not required anymore, I think.
-
-```suggestion
-```
-
-@TomaSajt correct?
+Correct

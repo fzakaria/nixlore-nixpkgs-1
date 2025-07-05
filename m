@@ -1,20 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] backrest: never download restic from an external URL
-Date: Sat, 05 Jul 2025 01:54:38 +0000
-Message-ID: <422582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] backrest: never download restic from an external URL
+Date: Sat, 05 Jul 2025 01:54:39 +0000
+Message-ID: <422582.patch.d1760b773c77@nixpkgs.nixlore.dev>
+In-Reply-To: <422582@nixpkgs.nixlore.dev>
+References: <422582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422582/commits/d1760b773c77ba7ebda93e77a8663a4371878fbf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #422233.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 125ae45fe620e2730738fe513d7f76228c99e45c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/422582
-base-commit: bccdc925e1f2afd8597dca58df02577a3630047c
+ pkgs/by-name/ba/backrest/package.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
+index 73472f3d62b0..fa42dab819ea 100644
+--- a/pkgs/by-name/ba/backrest/package.nix
++++ b/pkgs/by-name/ba/backrest/package.nix
+@@ -8,6 +8,7 @@
+   restic,
+   stdenv,
+   util-linux,
++  makeBinaryWrapper,
+ }:
+ let
+   pname = "backrest";
+@@ -53,9 +54,19 @@ in
+ buildGoModule {
+   inherit pname src version;
+ 
++  postPatch = ''
++    sed -i -e \
++      '/func installRestic(targetPath string) error {/a\
++        return fmt.Errorf("installing restic from an external source is prohibited by nixpkgs")' \
++      internal/resticinstaller/resticinstaller.go
++  '';
++
+   vendorHash = "sha256-AINnBkP+e9C/f/C3t6NK+6PYSVB4NON0C71S6SwUXbE=";
+ 
+-  nativeBuildInputs = [ gzip ];
++  nativeBuildInputs = [
++    gzip
++    makeBinaryWrapper
++  ];
+ 
+   preBuild = ''
+     mkdir -p ./webui/dist
+@@ -87,6 +98,11 @@ buildGoModule {
+     export HOME=$(pwd)
+   '';
+ 
++  postInstall = ''
++    wrapProgram $out/bin/backrest \
++      --set-default BACKREST_RESTIC_COMMAND "${lib.getExe restic}"
++  '';
++
+   meta = {
+     description = "Web UI and orchestrator for restic backup";
+     homepage = "https://github.com/garethgeorge/backrest";

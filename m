@@ -1,23 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassandra.tests: fix the eval
-Date: Sat, 05 Jul 2025 05:54:32 +0000
-Message-ID: <422612.rc2186790833@nixpkgs.nixlore.dev>
-In-Reply-To: <422612.rc2186786703@nixpkgs.nixlore.dev>
-References: <422612@nixpkgs.nixlore.dev> <422612.rc2186786703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.50.0 -> 0.50.1 by adjusting RUSTFLAGS on darwin
+Date: Sat, 05 Jul 2025 05:56:11 +0000
+Message-ID: <422610.r2989348896@nixpkgs.nixlore.dev>
+In-Reply-To: <422610@nixpkgs.nixlore.dev>
+References: <422610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422612#discussion_r2186790833
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422610#pullrequestreview-2989348896
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-> @@ -118,7 +118,7 @@ stdenv.mkDerivation rec {
->    passthru = {
->      tests =
->        let
-> -        test = nixosTests."cassandra_${generation}";
-> +        test = nixosTests.cassandra;
+Approved.
 
-Sorry, forgot that nixosTests use getPackage now.
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

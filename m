@@ -1,83 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.trevorproxy: init at 1.0.9
-Date: Sat, 05 Jul 2025 08:18:14 +0000
-Message-ID: <422652.patch.a7d40f2f3b2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.mechanicalsoup: disable failing test
+Date: Sat, 05 Jul 2025 08:18:15 +0000
+Message-ID: <422652.patch.ccd3ab897151@nixpkgs.nixlore.dev>
 In-Reply-To: <422652@nixpkgs.nixlore.dev>
 References: <422652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422652/commits/a7d40f2f3b2de0565c44585cb32ed61999134ae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422652/commits/ccd3ab8971512b0f83ff1ac637a9eb1c3f4b7b1d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to rotate the source IP address via SSH proxies and other methods
-
-https://github.com/blacklanternsecurity/TREVORproxy
+- refactor
 ---
- pkgs/by-name/tr/trevorproxy/package.nix       |  1 +
- .../python-modules/trevorproxy/default.nix    | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/tr/trevorproxy/package.nix
- create mode 100644 pkgs/development/python-modules/trevorproxy/default.nix
+ .../python-modules/mechanicalsoup/default.nix | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trevorproxy/package.nix b/pkgs/by-name/tr/trevorproxy/package.nix
-new file mode 100644
-index 000000000000..c255035084d9
---- /dev/null
-+++ b/pkgs/by-name/tr/trevorproxy/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: with python3Packages; toPythonApplication trevorproxy
-diff --git a/pkgs/development/python-modules/trevorproxy/default.nix b/pkgs/development/python-modules/trevorproxy/default.nix
-new file mode 100644
-index 000000000000..d53e76b6b0a2
---- /dev/null
-+++ b/pkgs/development/python-modules/trevorproxy/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  poetry-core,
-+  sh,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "trevorproxy";
-+  version = "1.0.9";
+diff --git a/pkgs/development/python-modules/mechanicalsoup/default.nix b/pkgs/development/python-modules/mechanicalsoup/default.nix
+index 75692db12f22..50f9b41924fd 100644
+--- a/pkgs/development/python-modules/mechanicalsoup/default.nix
++++ b/pkgs/development/python-modules/mechanicalsoup/default.nix
+@@ -4,20 +4,19 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   lxml,
++  pytest-cov-stub,
+   pytest-httpbin,
+   pytest-mock,
+   pytestCheckHook,
+-  pythonOlder,
+-  requests,
+   requests-mock,
++  requests,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mechanicalsoup";
+   version = "1.4.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
 +  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-ZUOqtJmLiZbe2LBkpTGELeKFkmzA0WCJ/TXPi9eyRXs=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [ sh ];
-+
-+  pythonImportsCheck = [ "trevorproxy" ];
-+
-+  meta = {
-+    description = "Module to rotate the source IP address via SSH proxies and other methods";
-+    homepage = "https://github.com/blacklanternsecurity/TREVORproxy";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "trevorproxy";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5e6721686eb1..584e5e843cad 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18067,6 +18067,8 @@ self: super: with self; {
  
-   treq = callPackage ../development/python-modules/treq { };
+   src = fetchFromGitHub {
+     owner = "MechanicalSoup";
+@@ -31,10 +30,12 @@ buildPythonPackage rec {
+     substituteInPlace setup.py \
+       --replace "'pytest-runner'" ""
+     substituteInPlace setup.cfg \
+-      --replace " --cov --cov-config .coveragerc --flake8" ""
++      --replace " --flake8" ""
+   '';
  
-+  trevorproxy = callPackage ../development/python-modules/trevorproxy { };
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-   trezor = callPackage ../development/python-modules/trezor { };
++  dependencies = [
+     beautifulsoup4
+     lxml
+     requests
+@@ -43,6 +44,7 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
  
-   trezor-agent = callPackage ../development/python-modules/trezor-agent {
+   nativeCheckInputs = [
++    pytest-cov-stub
+     pytest-httpbin
+     pytest-mock
+     pytestCheckHook
+@@ -51,6 +53,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "mechanicalsoup" ];
+ 
++  disabledTests = [
++    # Missing module
++    "test_select_form_associated_elements"
++  ];
++
+   meta = with lib; {
+     description = "Python library for automating interaction with websites";
+     homepage = "https://github.com/hickford/MechanicalSoup";

@@ -1,38 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] python313Packages.llama-index-workflows: 1.0.1 -> 1.1.0
-Date: Sat, 05 Jul 2025 09:05:30 +0000
-Message-ID: <422665.patch.6e2b7479d960@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] python313Packages.llama-parse: 0.6.41 -> 0.6.46
+Date: Sat, 05 Jul 2025 09:05:31 +0000
+Message-ID: <422665.patch.20b6a7bb9765@nixpkgs.nixlore.dev>
 In-Reply-To: <422665@nixpkgs.nixlore.dev>
 References: <422665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665/commits/6e2b7479d960781fe2e2f9caae8fc3aefe56182f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665/commits/20b6a7bb9765cab0140170fb130e694ab06deac8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-workflows/default.nix          | 4 ++--
+ pkgs/development/python-modules/llama-parse/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-workflows/default.nix b/pkgs/development/python-modules/llama-index-workflows/default.nix
-index 78d738d83a71..225a1d0bcb34 100644
---- a/pkgs/development/python-modules/llama-index-workflows/default.nix
-+++ b/pkgs/development/python-modules/llama-index-workflows/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/llama-parse/default.nix b/pkgs/development/python-modules/llama-parse/default.nix
+index f9d685218048..26e74400371f 100644
+--- a/pkgs/development/python-modules/llama-parse/default.nix
++++ b/pkgs/development/python-modules/llama-parse/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-workflows";
--  version = "1.0.1";
-+  version = "1.1.0";
+   pname = "llama-parse";
+-  version = "0.6.41";
++  version = "0.6.46";
    pyproject = true;
  
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_workflows";
+     pname = "llama_parse";
      inherit version;
--    hash = "sha256-B6aM9YBA1GmvjQX1YhdBiuZARVfwJUv/IqdIGYeBjj8=";
-+    hash = "sha256-/wAdNiEAv8KjNTzF8lKKCttSJF5jIZGoa0vdrN5ytq8=";
+-    hash = "sha256-zLX8PQQ7iauSVya4gcDpWAXi9EFFXoImAw4IBQlQHbM=";
++    hash = "sha256-YFQ/90Es+9JwNSLlmtuJE+2pZr5+keOVvxFNY1T05e8=";
    };
  
-   pythonRelaxDeps = [ "pydantic" ];
+   build-system = [ poetry-core ];

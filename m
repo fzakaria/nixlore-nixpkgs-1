@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ivandimitrov8080" <ivandimitrov8080@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termusic: 0.10.0 -> 0.11.0
-Date: Sat, 05 Jul 2025 10:29:30 +0000
-Message-ID: <421498.c3038715547@nixpkgs.nixlore.dev>
-In-Reply-To: <421498@nixpkgs.nixlore.dev>
-References: <421498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero: allow pruning with option
+Date: Sat, 05 Jul 2025 11:33:47 +0000
+Message-ID: <421289.c3038810889@nixpkgs.nixlore.dev>
+In-Reply-To: <421289@nixpkgs.nixlore.dev>
+References: <421289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421498#issuecomment-3038715547
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421289#issuecomment-3038810889
+X-GitHub-Login: ivandimitrov8080
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@rnhmjoj pls see this

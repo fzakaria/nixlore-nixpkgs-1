@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nat: Add hairpin functionality for dmz host
-Date: Mon, 16 Jun 2025 06:03:40 +0000
-Message-ID: <315974.c2975210999@nixpkgs.nixlore.dev>
-In-Reply-To: <315974@nixpkgs.nixlore.dev>
-References: <315974@nixpkgs.nixlore.dev>
+Subject: Re: Unity3d misses vulkan-loader lib
+Date: Sat, 05 Jul 2025 20:13:28 +0000
+Message-ID: <315708.c3039837274@nixpkgs.nixlore.dev>
+In-Reply-To: <315708@nixpkgs.nixlore.dev>
+References: <315708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315974#issuecomment-2975210999
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315708#issuecomment-3039837274
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bjornfor Do you have any news on the iptables rule?
-
-Sorry, no.
+Was fixed at some point, please re-open if not.

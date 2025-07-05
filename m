@@ -1,65 +1,102 @@
 From: "jason" <jason@whydoesnothing.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cloud-ddns: init at 0.5
-Date: Sat, 05 Jul 2025 18:08:20 +0000
-Message-ID: <422757.patch.d778918ada18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/cloud-ddns: add service module
+Date: Sat, 05 Jul 2025 18:08:21 +0000
+Message-ID: <422757.patch.037701508613@nixpkgs.nixlore.dev>
 In-Reply-To: <422757@nixpkgs.nixlore.dev>
 References: <422757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422757/commits/d778918ada186d9335e799ab4aec2f038b51df5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422757/commits/03770150861357ee62fdecd4e57871412a6b7300
 X-GitHub-Login: jason-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cloud-ddns: init at 0.5
-
-cloud-ddns: init at 0.5
-
 nixos/cloud-ddns: add service module
 
-cloud-ddns: init at 0.5
----
- pkgs/by-name/cl/cloud-ddns/package.nix | 33 ++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/cl/cloud-ddns/package.nix
+Update nixos/modules/services/networking/cloud-ddns.nix
 
-diff --git a/pkgs/by-name/cl/cloud-ddns/package.nix b/pkgs/by-name/cl/cloud-ddns/package.nix
+Co-authored-by: Acid Bong <acidbong@tilde.club>
+
+Update nixos/modules/services/networking/cloud-ddns.nix
+
+Co-authored-by: Acid Bong <acidbong@tilde.club>
+
+Update nixos/modules/services/networking/cloud-ddns.nix
+
+Co-authored-by: Acid Bong <acidbong@tilde.club>
+
+Update nixos/modules/services/networking/cloud-ddns.nix
+
+Co-authored-by: Acid Bong <acidbong@tilde.club>
+
+nixos/cloud-ddns: add service module
+---
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/networking/cloud-ddns.nix        | 45 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 nixos/modules/services/networking/cloud-ddns.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1877ccb20044..6f82d7afdf0f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1091,6 +1091,7 @@
+   ./services/networking/chisel-server.nix
+   ./services/networking/cjdns.nix
+   ./services/networking/clatd.nix
++  ./services/networking/cloud-ddns.nix
+   ./services/networking/cloudflare-dyndns.nix
+   ./services/networking/cloudflare-warp.nix
+   ./services/networking/cloudflared.nix
+diff --git a/nixos/modules/services/networking/cloud-ddns.nix b/nixos/modules/services/networking/cloud-ddns.nix
 new file mode 100644
-index 000000000000..80f27765ce89
+index 000000000000..30d1059f67fc
 --- /dev/null
-+++ b/pkgs/by-name/cl/cloud-ddns/package.nix
-@@ -0,0 +1,33 @@
++++ b/nixos/modules/services/networking/cloud-ddns.nix
+@@ -0,0 +1,45 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
++  pkgs,
++  ...
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "cloud-ddns";
-+  version = "0.5";
++let
++  cfg = config.services.cloud-ddns;
++in
++{
++  options.services.cloud-ddns = {
++    enable = lib.mkEnableOption "cloud-ddns, a simple DDNS server for Cloud API DNS updates";
 +
-+  src = fetchFromGitHub {
-+    owner = "jason-m";
-+    repo = "cloud-ddns";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4JGSWaEHeFRHBkGBOEefsdiLgql4zff1lZvzMsc8xg0=";
++    package = lib.mkPackageOption pkgs "cloud-ddns" { };
++
++    ipAddr = lib.mkOption {
++      type = lib.types.str;
++      default = "0.0.0.0";
++      description = "IP address to bind to.";
++    };
++
++    port = lib.mkOption {
++      type = lib.types.port;
++      default = 8080;
++      description = "Port to bind to.";
++    };
++
 +  };
 +
-+  vendorHash = "sha256-gD766ZPFJ9km3udSAB8TtmDk/J8OMd0863bvHqalMFo=";
-+
-+  meta = {
-+    description = "Dynamic DNS bridge converting DynDNS requests to cloud DNS API calls";
-+    longDescription = ''
-+      This is a Go application that acts as a Dynamic DNS (DDNS) bridge,
-+      converting DynDNS-formatted HTTP requests into API calls for cloud DNS services.
-+      Supports AWS Route53, Cloudflare, Azure DNS, and DigitalOcean.
-+    '';
-+    homepage = "https://github.com/jason-m/cloud-ddns";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ jason-m ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "cloud-ddns";
++  config = lib.mkIf cfg.enable {
++    systemd.services.cloud-ddns = {
++      description = "Cloud DDNS service";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = "${lib.getExe cfg.package} ${cfg.ipAddr} ${toString cfg.port}";
++        Restart = "always";
++      };
++    };
 +  };
-+})
++  meta.maintainers = with lib.maintainers; [
++    jason-m
++  ];
++}

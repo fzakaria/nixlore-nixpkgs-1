@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] junicode: 2.209 -> 2.211
-Date: Sat, 05 Jul 2025 10:12:11 +0000
-Message-ID: <378747.closed.1751710331@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 10:12:13 +0000
+Message-ID: <378747.reopened.1751710333@nixpkgs.nixlore.dev>
 In-Reply-To: <378747@nixpkgs.nixlore.dev>
 References: <378747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,16 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcitx5: fix ignoreUserConfig being ignored in some cases
-Date: Sat, 05 Jul 2025 11:02:25 +0000
-Message-ID: <417180.c3038774866@nixpkgs.nixlore.dev>
-In-Reply-To: <417180@nixpkgs.nixlore.dev>
-References: <417180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fast-simplification: init at 0.1.11
+Date: Sat, 05 Jul 2025 11:03:28 +0000
+Message-ID: <417553.c3038775338@nixpkgs.nixlore.dev>
+In-Reply-To: <417553@nixpkgs.nixlore.dev>
+References: <417553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417180#issuecomment-3038774866
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417553#issuecomment-3038775338
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #422688
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 417553`
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16087434818
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.fast-simplification
+- python312Packages.fast-simplification.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.fast-simplification
+- python312Packages.fast-simplification.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.fast-simplification
+- python312Packages.fast-simplification.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.fast-simplification
+- python312Packages.fast-simplification.dist

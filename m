@@ -1,15 +1,53 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: skip test test_open_workspace_with_directory
-Date: Sat, 05 Jul 2025 11:29:03 +0000
-Message-ID: <422680.c3038805019@nixpkgs.nixlore.dev>
-In-Reply-To: <422680@nixpkgs.nixlore.dev>
-References: <422680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] ytdl-sub: 2025.06.19.post1 -> 2025.07.04
+Date: Sat, 05 Jul 2025 11:29:35 +0000
+Message-ID: <422614.c3038805663@nixpkgs.nixlore.dev>
+In-Reply-To: <422614@nixpkgs.nixlore.dev>
+References: <422614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422680#issuecomment-3038805019
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422614#issuecomment-3038805663
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 422614`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16087568170
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- ytdl-sub
+- ytdl-sub.dist

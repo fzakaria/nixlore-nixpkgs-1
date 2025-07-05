@@ -1,25 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hickle: fix testing with numpy 2.3
-Date: Sat, 05 Jul 2025 16:51:48 +0000
-Message-ID: <420940.rc2187449924@nixpkgs.nixlore.dev>
-In-Reply-To: <420940.rc2184243129@nixpkgs.nixlore.dev>
-References: <420940@nixpkgs.nixlore.dev> <420940.rc2184243129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mieru: 3.16.0 -> 3.16.1
+Date: Sat, 05 Jul 2025 16:55:40 +0000
+Message-ID: <420672.r2990332969@nixpkgs.nixlore.dev>
+In-Reply-To: <420672@nixpkgs.nixlore.dev>
+References: <420672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420940#discussion_r2187449924
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420672#pullrequestreview-2990332969
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
-> @@ -34,6 +34,12 @@ buildPythonPackage rec {
->        url = "https://github.com/cjwatson/hickle/commit/246d8e82c805e2e49ea0abd39abc9b2d800bde59.patch";
->        hash = "sha256-IEVw2K7S1nCkzgn9q0xghm4brfXcallNjzXpt2cRq1M=";
->      })
-> +    # fixes test failing with numpy 2.3 as ndarray.tostring was deleted
-> +    # FIXME: delete once https://github.com/telegraphic/hickle/pull/187 is merged
-> +    (fetchpatch {
-> +      url = "https://github.com/taranarmo/hickle/commit/7a0d0e625dd9e92159a145a26dd68ef3b61fde6e.patch";
+Approved.
 
-Done, also I made the first patch vendored in a separate commit
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,44 +1,15 @@
-From: "J. J. Ramsey" <jjramsey@pobox.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix indentation
-Date: Sat, 05 Jul 2025 15:10:05 +0000
-Message-ID: <422726.patch.578a897f6270@nixpkgs.nixlore.dev>
-In-Reply-To: <422726@nixpkgs.nixlore.dev>
-References: <422726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forecast: 0-unstable-2025-05-25 -> 0-unstable-2025-07-03
+Date: Sat, 05 Jul 2025 15:10:55 +0000
+Message-ID: <422722.c3039098191@nixpkgs.nixlore.dev>
+In-Reply-To: <422722@nixpkgs.nixlore.dev>
+References: <422722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422726/commits/578a897f6270c441d68d3d64c0a553068e8cc267
-X-GitHub-Login: jjramsey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422722#issuecomment-3039098191
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/workrave/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/wo/workrave/package.nix b/pkgs/by-name/wo/workrave/package.nix
-index bec006507825..69acac3a04f0 100644
---- a/pkgs/by-name/wo/workrave/package.nix
-+++ b/pkgs/by-name/wo/workrave/package.nix
-@@ -86,14 +86,14 @@ stdenv.mkDerivation rec {
-   patches = [ ./fix-workrave-paths.patch ];
- 
-   postPatch = ''
--     substituteInPlace frontend/applets/gnome-shell-45/src/extension.js \
--        --subst-var-by workrave_typelib_path "$out/lib/girepository-1.0"
-+    substituteInPlace frontend/applets/gnome-shell-45/src/extension.js \
-+       --subst-var-by workrave_typelib_path "$out/lib/girepository-1.0"
- 
--     substituteInPlace backend/src/GSettingsConfigurator.cc \
--        frontend/applets/common/src/control.c \
--        frontend/applets/common/src/timerbox.c \
--        frontend/applets/indicator/src/indicator-workrave.c \
--        --subst-var-by workrave_schema_path ${glib.makeSchemaPath "$out" "${pname}-${version}"}
-+    substituteInPlace backend/src/GSettingsConfigurator.cc \
-+       frontend/applets/common/src/control.c \
-+       frontend/applets/common/src/timerbox.c \
-+       frontend/applets/indicator/src/indicator-workrave.c \
-+       --subst-var-by workrave_schema_path ${glib.makeSchemaPath "$out" "${pname}-${version}"}
-   '';
- 
-   enableParallelBuilding = true;
+![image](https://github.com/user-attachments/assets/92ffefd9-ce32-4a78-9b3b-66430271322b)

@@ -1,15 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.polars: 1.27.1 -> 1.31.0
-Date: Sat, 05 Jul 2025 09:17:06 +0000
-Message-ID: <422638.c3038585095@nixpkgs.nixlore.dev>
-In-Reply-To: <422638@nixpkgs.nixlore.dev>
-References: <422638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: fix app bundle on darwin
+Date: Sat, 05 Jul 2025 09:18:00 +0000
+Message-ID: <422657.rc2187006643@nixpkgs.nixlore.dev>
+In-Reply-To: <422657.patch.7201afec6ec5@nixpkgs.nixlore.dev>
+References: <422657@nixpkgs.nixlore.dev> <422657.patch.7201afec6ec5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422638#issuecomment-3038585095
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422657#discussion_r2187006643
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or did i misunderstand the PR, is rust 1.88 on master yet, does this build successfully ?
+> diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
+> @@ -117,9 +121,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>        ''
+>          runHook preInstall
+>  
+> -        mkdir -p $out/{Applications/dbeaver.app,bin}
+> +        mkdir -p $out/Applications/dbeaver.app
+>          cp -R . $out/Applications/dbeaver.app
+> -        makeWrapper $out/{Applications/dbeaver.app/Contents/MacOS,bin}/dbeaver \
+> +        wrapProgram $out/Applications/dbeaver.app/Contents/MacOS/dbeaver \
+
+Where is `$out/bin/dbeaver` then?

@@ -1,17 +1,19 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: _1password-gui-beta: adopt Wayland
-Date: Sat, 05 Jul 2025 21:24:57 +0000
-Message-ID: <422068.c3040271558@nixpkgs.nixlore.dev>
-In-Reply-To: <422068@nixpkgs.nixlore.dev>
-References: <422068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cxt: init at 0.1.0
+Date: Sat, 05 Jul 2025 21:25:15 +0000
+Message-ID: <422547.r2990686416@nixpkgs.nixlore.dev>
+In-Reply-To: <422547@nixpkgs.nixlore.dev>
+References: <422547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422068#issuecomment-3040271558
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422547#pullrequestreview-2990686416
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can test on KDE, Niri, and Hyprland; no problem. 
+Changes requested.
 
-You just need confirmation copy and paste is consistent?
+these are the changes for the derivation.
+
+As a related note, I do not believe it is appropriate for this package to be included in Nixpkgs. It has 0 stars on GitHub and looks to be just recently created.

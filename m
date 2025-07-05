@@ -1,22 +1,33 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery: 2.53.3 -> 3.4.0
-Date: Fri, 04 Jul 2025 07:16:53 +0000
-Message-ID: <417877.rc2184600033@nixpkgs.nixlore.dev>
-In-Reply-To: <417877.rc2177506382@nixpkgs.nixlore.dev>
-References: <417877@nixpkgs.nixlore.dev> <417877.rc2177506382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-cxx: init at 2.6.1
+Date: Sat, 05 Jul 2025 10:54:57 +0000
+Message-ID: <417589.rc2187097323@nixpkgs.nixlore.dev>
+In-Reply-To: <417589.patch.89f56d4b736a@nixpkgs.nixlore.dev>
+References: <417589@nixpkgs.nixlore.dev> <417589.patch.89f56d4b736a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417877#discussion_r2184600033
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417589#discussion_r2187097323
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -855,6 +855,7 @@ mapAliases {
->    godot-export-templates = lib.warnOnInstantiate "godot-export-templates has been renamed to godot-export-templates-bin" godot-export-templates-bin;
->  
->    go-thumbnailer = thud; # Added 2023-09-21
-> +  go-mockery_3 = go-mockery; # Added 2025-06-18
+> diff --git a/pkgs/by-name/db/dbus-cxx/package.nix b/pkgs/by-name/db/dbus-cxx/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [ libsigcxx30 ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/dbus-cxx/dbus-cxx";
+> +    description = "DBus-cxx provides an object-oriented interface to DBus";
+> +    license = lib.licenses.lgpl3;
 
-Can you drop this and fix the merge conflicts?
+```suggestion
+    license = withlib.licenses; [
+      lgpl3Plus
+      # or
+      bsd3
+    ];
+```

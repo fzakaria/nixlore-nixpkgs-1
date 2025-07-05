@@ -1,78 +1,49 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.optuna: disable flaky test
-Date: Sat, 05 Jul 2025 20:09:26 +0000
-Message-ID: <422771.c3039829793@nixpkgs.nixlore.dev>
-In-Reply-To: <422771@nixpkgs.nixlore.dev>
-References: <422771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] unityhub: drop 2019 support to fix build, 3.12.1 -> 3.13.1
+Date: Sat, 05 Jul 2025 20:10:36 +0000
+Message-ID: <422785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422771#issuecomment-3039829793
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422785
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Closes #412803
+Closes #418451
+Closes #419634
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422771`
-Commit: `3a676b016d290c867062b50b94792e389eea4ba9`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 52 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- beets (beetsPackages.beets, beetsPackages.beets-stable)
-- beets-unstable (beetsPackages.beets-unstable)
-- beets-unstable.dist (beetsPackages.beets-unstable.dist)
-- beets-unstable.doc (beetsPackages.beets-unstable.doc)
-- beets-unstable.man (beetsPackages.beets-unstable.man)
-- beets.dist (beetsPackages.beets-stable.dist, beetsPackages.beets.dist)
-- beets.doc (beetsPackages.beets-stable.doc, beetsPackages.beets.doc)
-- beets.man (beetsPackages.beets-stable.man, beetsPackages.beets.man)
-- pianotrans
-- pianotrans.dist
-- python312Packages.librosa
-- python312Packages.librosa.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.piano-transcription-inference
-- python312Packages.piano-transcription-inference.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- python312Packages.resampy
-- python312Packages.resampy.dist
-- python312Packages.torch-audiomentations
-- python312Packages.torch-audiomentations.dist
-- python312Packages.torchcrepe
-- python312Packages.torchcrepe.dist
-- python312Packages.torchlibrosa
-- python312Packages.torchlibrosa.dist
-- python312Packages.whisperx
-- python312Packages.whisperx.dist
-- python313Packages.librosa
-- python313Packages.librosa.dist
-- python313Packages.optuna
-- python313Packages.optuna.dist
-- python313Packages.piano-transcription-inference
-- python313Packages.piano-transcription-inference.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pyannote-pipeline
-- python313Packages.pyannote-pipeline.dist
-- python313Packages.resampy
-- python313Packages.resampy.dist
-- python313Packages.torch-audiomentations
-- python313Packages.torch-audiomentations.dist
-- python313Packages.torchcrepe
-- python313Packages.torchcrepe.dist
-- python313Packages.torchlibrosa
-- python313Packages.torchlibrosa.dist
-- whisperx (python313Packages.whisperx)
-- whisperx.dist (python313Packages.whisperx.dist)
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422785
+base-commit: f9efa51c5fcb3476e36b1729a80308d419483c3f

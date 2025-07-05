@@ -1,59 +1,54 @@
 From: "aileot" <46470475+aileot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] gibo: use versionCheckHook
-Date: Sat, 05 Jul 2025 09:32:00 +0000
-Message-ID: <422670.patch.9a036b3b3666@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] gibo: enable shell completions only if emulators are available
+Date: Sat, 05 Jul 2025 09:32:01 +0000
+Message-ID: <422670.patch.020ec9e45c9a@nixpkgs.nixlore.dev>
 In-Reply-To: <422670@nixpkgs.nixlore.dev>
 References: <422670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422670/commits/9a036b3b3666302f86b98fed045f447950c80299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422670/commits/020ec9e45c9a71b16b6cc5dffd374db0736947c3
 X-GitHub-Login: aileot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that `writableTmpDirAsHomeHook` with `$HOME` is necessary to pass
-the version check; `gibo` requires either `$XDG_CACHE_HOME` or `$HOME`,
-none of which are otherwise defined in running `versionCheckHook`, to
-store `gibo`'s boilerplate caches.
-
-https://github.com/NixOS/nixpkgs/pull/422670#pullrequestreview-3021069843
-
-Co-authored-by: Grimmauld <soeren@benjos.de>
 ---
- pkgs/by-name/gi/gibo/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/by-name/gi/gibo/package.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gibo/package.nix b/pkgs/by-name/gi/gibo/package.nix
-index 06531674971b..f1b736f95658 100644
+index f1b736f95658..bddfd825e5d8 100644
 --- a/pkgs/by-name/gi/gibo/package.nix
 +++ b/pkgs/by-name/gi/gibo/package.nix
-@@ -3,7 +3,9 @@
+@@ -1,5 +1,7 @@
+ {
+   lib,
++  stdenv,
++  buildPackages,
    buildGoModule,
    fetchFromGitHub,
    nix-update-script,
-+  versionCheckHook,
-   installShellFiles,
-+  writableTmpDirAsHomeHook,
- }:
- buildGoModule (finalAttrs: {
-   pname = "gibo";
-@@ -35,11 +37,13 @@ buildGoModule (finalAttrs: {
-       --zsh <($out/bin/gibo completion zsh)
-   '';
+@@ -30,12 +32,17 @@ buildGoModule (finalAttrs: {
+     installShellFiles
+   ];
  
--  installCheckPhase = ''
--    runHook preInstallCheck
--    $out/bin/gibo version | grep -F "${finalAttrs.version}"
--    runHook postInstallCheck
+-  postInstall = ''
+-    installShellCompletion --cmd gibo \
+-      --bash <($out/bin/gibo completion bash) \
+-      --fish <($out/bin/gibo completion fish) \
+-      --zsh <($out/bin/gibo completion zsh)
 -  '';
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+  versionCheckProgramArg = "version";
-+  versionCheckKeepEnvironment = [ "HOME" ];
++  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
++    let
++      emulator = stdenv.hostPlatform.emulator buildPackages;
++    in
++    ''
++      installShellCompletion --cmd gibo \
++        --bash <(${emulator} $out/bin/gibo completion bash) \
++        --fish <(${emulator} $out/bin/gibo completion fish) \
++        --zsh <(${emulator} $out/bin/gibo completion zsh)
++    ''
++  );
  
-   passthru.updateScript = nix-update-script { };
- 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [

@@ -1,46 +1,54 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ncspot: use versionCheckHook, general cleanup
-Date: Sat, 05 Jul 2025 02:55:38 +0000
-Message-ID: <422590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ncspot: use finalAttrs
+Date: Sat, 05 Jul 2025 02:55:39 +0000
+Message-ID: <422590.patch.d2fb32001394@nixpkgs.nixlore.dev>
+In-Reply-To: <422590@nixpkgs.nixlore.dev>
+References: <422590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422590/commits/d2fb3200139488d293412a33d3338ccfd1cfc4f9
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/nc/ncspot/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422590
-base-commit: d8b7679769d2121e5da5fb80e457e2f6aa795a6a
+diff --git a/pkgs/by-name/nc/ncspot/package.nix b/pkgs/by-name/nc/ncspot/package.nix
+index 2afbec1ace85..9f716216aba4 100644
+--- a/pkgs/by-name/nc/ncspot/package.nix
++++ b/pkgs/by-name/nc/ncspot/package.nix
+@@ -32,14 +32,14 @@
+   withTermion ? false,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ncspot";
+   version = "1.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "hrkfdn";
+     repo = "ncspot";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-4zeBTi1WBy9tXowsehUo4qou6bhznWPeCXFg+R3akho=";
+   };
+ 
+@@ -91,7 +91,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Cross-platform ncurses Spotify client written in Rust, inspired by ncmpc and the likes";
+     homepage = "https://github.com/hrkfdn/ncspot";
+-    changelog = "https://github.com/hrkfdn/ncspot/releases/tag/v${version}";
++    changelog = "https://github.com/hrkfdn/ncspot/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [
+       liff
+@@ -99,4 +99,4 @@ rustPlatform.buildRustPackage rec {
+     ];
+     mainProgram = "ncspot";
+   };
+-}
++})

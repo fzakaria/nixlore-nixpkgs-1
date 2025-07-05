@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] opencode: 0.0.52 -> 0.1.194
-Date: Sat, 05 Jul 2025 13:41:18 +0000
-Message-ID: <419604.rc2187278924@nixpkgs.nixlore.dev>
-In-Reply-To: <419604.patch.4acc22caf616@nixpkgs.nixlore.dev>
-References: <419604@nixpkgs.nixlore.dev> <419604.patch.4acc22caf616@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 13:53:27 +0000
+Message-ID: <419604.rc2187298818@nixpkgs.nixlore.dev>
+In-Reply-To: <419604.rc2187278924@nixpkgs.nixlore.dev>
+References: <419604@nixpkgs.nixlore.dev> <419604.rc2187278924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#discussion_r2187278924
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419604#discussion_r2187298818
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      export HOME=$(mktemp -d)
 
-```suggestion
-```
-
-Add `writableTmpDirAsHomeHook` to `nativeBuildInputs` instead.
+Done

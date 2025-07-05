@@ -1,35 +1,20 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eiffelstudio: init at 25.02.98732
-Date: Sat, 05 Jul 2025 00:16:34 +0000
-Message-ID: <422556.c3037463423@nixpkgs.nixlore.dev>
-In-Reply-To: <422556@nixpkgs.nixlore.dev>
-References: <422556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] alertmanager-ntfy: 1.0.0 -> 1.0.1
+Date: Sat, 05 Jul 2025 00:18:46 +0000
+Message-ID: <422567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422556#issuecomment-3037463423
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422567
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #422555.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 422556`
-
-Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16082269780
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eiffelstudio
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eiffelstudio
+GitHub: https://github.com/NixOS/nixpkgs/pull/422567
+base-commit: 6d91eae22fdd3eca6085ac510025bf6a1aa26111

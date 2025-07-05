@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove primeos from maintainers
-Date: Fri, 04 Jul 2025 21:51:49 +0000
-Message-ID: <415587.c3037292653@nixpkgs.nixlore.dev>
-In-Reply-To: <415587@nixpkgs.nixlore.dev>
-References: <415587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] znc: 1.9.1 -> 1.10.0
+Date: Sat, 05 Jul 2025 16:55:20 +0000
+Message-ID: <415565.r2990332786@nixpkgs.nixlore.dev>
+In-Reply-To: <415565@nixpkgs.nixlore.dev>
+References: <415565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415587#issuecomment-3037292653
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415565#pullrequestreview-2990332786
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's fair I suppose. 
+Approved.
 
-I kind of had a thought that those in the Nixpkgs-committer should be in the Nixpkgs-maintainer team too.
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

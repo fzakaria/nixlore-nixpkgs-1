@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cxt: init at 0.1.0
-Date: Sat, 05 Jul 2025 21:24:38 +0000
-Message-ID: <422547.rc2187752735@nixpkgs.nixlore.dev>
-In-Reply-To: <422547.patch.2971867d20e0@nixpkgs.nixlore.dev>
-References: <422547@nixpkgs.nixlore.dev> <422547.patch.2971867d20e0@nixpkgs.nixlore.dev>
+Subject: Re: _1password-gui-beta: adopt Wayland
+Date: Sat, 05 Jul 2025 21:24:57 +0000
+Message-ID: <422068.c3040271558@nixpkgs.nixlore.dev>
+In-Reply-To: <422068@nixpkgs.nixlore.dev>
+References: <422068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422547#discussion_r2187752735
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422068#issuecomment-3040271558
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cx/cxt/package.nix b/pkgs/by-name/cx/cxt/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    sha256 = "ubqM485fPSb/sGfsdq3Yzg0nFduaV7WcWjlBeExutFw=";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
-> +
-> +  meta = with lib; {
+I can test on KDE, Niri, and Hyprland; no problem. 
 
-remove with lib; as it increases eval times
+You just need confirmation copy and paste is consistent?

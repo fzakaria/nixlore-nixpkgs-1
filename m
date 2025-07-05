@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.exercism-cli-fish-wrapper: 0-unstable-2025-06-23 -> 0-unstable-2025-06-27
-Date: Sat, 05 Jul 2025 04:18:51 +0000
-Message-ID: <422600.patch.f9ca0ff00b4f@nixpkgs.nixlore.dev>
-In-Reply-To: <422600@nixpkgs.nixlore.dev>
-References: <422600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eiffelstudio: init at 25.02.98732
+Date: Sat, 05 Jul 2025 04:21:22 +0000
+Message-ID: <422556.rc2186582107@nixpkgs.nixlore.dev>
+In-Reply-To: <422556.rc2186500394@nixpkgs.nixlore.dev>
+References: <422556@nixpkgs.nixlore.dev> <422556.rc2186500394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422600/commits/f9ca0ff00b4fbb53dc09ef6a2f74f7d7d2ba86db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422556#discussion_r2186582107
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ei/eiffelstudio/package.nix b/pkgs/by-name/ei/eiffelstudio/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +  #patches = [ ./build-debugging.patch ]; # Leaving this here in case I need it later
+> +  postPatch = ''
+> +    # A script inside this tarball depends on hardcoded coreutils + gnused paths
+> +    tar -xf c.tar.bz2
+> +
+> +    # All of these (not shebang) references to /bin must be replaced
+> +    for i in cp ln mv rm; do
+> +      substituteInPlace C/CONFIGS/${platformName} --replace-fail "/bin/$i" "${pkgs.coreutils}/bin/$i"
 
-diff --git a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-index a4698a070e4c..6ab563ac960f 100644
---- a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-+++ b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-@@ -6,13 +6,13 @@
- }:
- buildFishPlugin {
-   pname = "exercism-cli-fish-wrapper";
--  version = "0-unstable-2025-06-23";
-+  version = "0-unstable-2025-06-27";
- 
-   src = fetchFromGitHub {
-     owner = "glennj";
-     repo = "exercism-cli-fish-wrapper";
--    rev = "eaaa6f482a635a12b844794f173a692e69d89688";
--    hash = "sha256-9TKCiGlYhNCnAJ52BWOeuEPY2Cu/Z+CsBYM1IJ8/On0=";
-+    rev = "ab03e0a670d07ccaa4e72be7c1f3da1d1092ce3e";
-+    hash = "sha256-wtxddxEob8L2tavoaZaM/AaEgDzMVkAo3Z1oEtIHxYU=";
-   };
- 
-   passthru.updateScript = unstableGitUpdater { };
+We probably can, I will try it. It would certainly make the replacement easier.

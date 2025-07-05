@@ -1,347 +1,170 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] readline: 8.2p13 -> 8.3p1
-Date: Sat, 05 Jul 2025 06:12:05 +0000
-Message-ID: <422619.patch.27347f2adbdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bash: 5.2.p37 -> 5.3p0
+Date: Sat, 05 Jul 2025 06:12:06 +0000
+Message-ID: <422619.patch.a69b60694055@nixpkgs.nixlore.dev>
 In-Reply-To: <422619@nixpkgs.nixlore.dev>
 References: <422619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422619/commits/27347f2adbdfb32a46a7851519a8606dba91bc7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422619/commits/a69b606940554f835e5922ed01f42ea220344ded
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://lists.gnu.org/archive/html/bug-bash/2025-06/msg00004.html
 ---
- pkgs/development/libraries/readline/8.2.nix   | 122 ------------------
- pkgs/development/libraries/readline/8.3.nix   | 122 ++++++++++++++++++
- .../readline/readline-8.2-patches.nix         |  17 ---
- .../readline/readline-8.3-patches.nix         |   5 +
- pkgs/shells/bash/update-patch-set.sh          |   2 +-
- pkgs/top-level/all-packages.nix               |   4 +-
- 6 files changed, 129 insertions(+), 143 deletions(-)
- delete mode 100644 pkgs/development/libraries/readline/8.2.nix
- create mode 100644 pkgs/development/libraries/readline/8.3.nix
- delete mode 100644 pkgs/development/libraries/readline/readline-8.2-patches.nix
- create mode 100644 pkgs/development/libraries/readline/readline-8.3-patches.nix
+ pkgs/shells/bash/5.nix                        | 14 ++-----
+ pkgs/shells/bash/bash-5.2-patches.nix         | 41 -------------------
+ pkgs/shells/bash/bash-5.3-patches.nix         |  4 ++
+ .../bash/fix-pop-var-context-error.patch      | 17 --------
+ pkgs/shells/bash/parallel.patch               | 12 ------
+ 5 files changed, 8 insertions(+), 80 deletions(-)
+ delete mode 100644 pkgs/shells/bash/bash-5.2-patches.nix
+ create mode 100644 pkgs/shells/bash/bash-5.3-patches.nix
+ delete mode 100644 pkgs/shells/bash/fix-pop-var-context-error.patch
+ delete mode 100644 pkgs/shells/bash/parallel.patch
 
-diff --git a/pkgs/development/libraries/readline/8.2.nix b/pkgs/development/libraries/readline/8.2.nix
+diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+index 66172bddd125..9a4e81572852 100644
+--- a/pkgs/shells/bash/5.nix
++++ b/pkgs/shells/bash/5.nix
+@@ -16,10 +16,10 @@
+ }:
+ 
+ let
+-  upstreamPatches = import ./bash-5.2-patches.nix (
++  upstreamPatches = import ./bash-5.3-patches.nix (
+     nr: sha256:
+     fetchurl {
+-      url = "mirror://gnu/bash/bash-5.2-patches/bash52-${nr}";
++      url = "mirror://gnu/bash/bash-5.3-patches/bash53-${nr}";
+       inherit sha256;
+     }
+   );
+@@ -31,12 +31,12 @@ lib.warnIf (withDocs != null)
+   stdenv.mkDerivation
+   rec {
+     pname = "bash${lib.optionalString interactive "-interactive"}";
+-    version = "5.2${patch_suffix}";
++    version = "5.3${patch_suffix}";
+     patch_suffix = "p${toString (builtins.length upstreamPatches)}";
+ 
+     src = fetchurl {
+       url = "mirror://gnu/bash/bash-${lib.removeSuffix patch_suffix version}.tar.gz";
+-      sha256 = "sha256-oTnBZt9/9EccXgczBRZC7lVWwcyKSnjxRVg8XIGrMvs=";
++      hash = "sha256-Yt1JxEw5ntGz9/cx6Hp4IzTYNPCOCYo18sh1R9Xbsmk=";
+     };
+ 
+     hardeningDisable =
+@@ -75,12 +75,6 @@ lib.warnIf (withDocs != null)
+ 
+     patches = upstreamPatches ++ [
+       ./pgrp-pipe-5.patch
+-      # Apply parallel build fix pending upstream inclusion:
+-      #   https://savannah.gnu.org/patch/index.php?10373
+-      # Had to fetch manually to workaround -p0 default.
+-      ./parallel.patch
+-      # Fix `pop_var_context: head of shell_variables not a function context`.
+-      ./fix-pop-var-context-error.patch
+     ];
+ 
+     configureFlags =
+diff --git a/pkgs/shells/bash/bash-5.2-patches.nix b/pkgs/shells/bash/bash-5.2-patches.nix
 deleted file mode 100644
-index 0434a749390e..000000000000
---- a/pkgs/development/libraries/readline/8.2.nix
+index b5197b6e0bca..000000000000
+--- a/pkgs/shells/bash/bash-5.2-patches.nix
 +++ /dev/null
-@@ -1,122 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchpatch,
--  fetchurl,
--  updateAutotoolsGnuConfigScriptsHook,
--  ncurses,
--  termcap,
--  curses-library ? if stdenv.hostPlatform.isWindows then termcap else ncurses,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "readline";
--  version = "8.2p${toString (builtins.length finalAttrs.upstreamPatches)}";
--
--  src = fetchurl {
--    url = "mirror://gnu/readline/readline-${finalAttrs.meta.branch}.tar.gz";
--    sha256 = "sha256-P+txcfFqhO6CyhijbXub4QmlLAT0kqBTMx19EJUAfDU=";
--  };
--
--  outputs = [
--    "out"
--    "dev"
--    "man"
--    "doc"
--    "info"
--  ];
--
--  strictDeps = true;
--  propagatedBuildInputs = [ curses-library ];
--  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
--
--  patchFlags = [ "-p0" ];
--
--  upstreamPatches = (
--    let
--      patch =
--        nr: sha256:
--        fetchurl {
--          url = "mirror://gnu/readline/readline-${finalAttrs.meta.branch}-patches/readline82-${nr}";
--          inherit sha256;
--        };
--    in
--    import ./readline-8.2-patches.nix patch
--  );
--
--  patches =
--    lib.optionals (curses-library.pname == "ncurses") [
--      ./link-against-ncurses.patch
--    ]
--    ++ [
--      ./no-arch_only-8.2.patch
--    ]
--    ++ finalAttrs.upstreamPatches
--    ++ lib.optionals stdenv.hostPlatform.isWindows [
--      (fetchpatch {
--        name = "0001-sigwinch.patch";
--        url = "https://github.com/msys2/MINGW-packages/raw/90e7536e3b9c3af55c336d929cfcc32468b2f135/mingw-w64-readline/0001-sigwinch.patch";
--        stripLen = 1;
--        hash = "sha256-sFK6EJrSNl0KLWqFv5zBXaQRuiQoYIZVoZfa8BZqfKA=";
--      })
--      (fetchpatch {
--        name = "0002-event-hook.patch";
--        url = "https://github.com/msys2/MINGW-packages/raw/3476319d2751a676b911f3de9e1ec675081c03b8/mingw-w64-readline/0002-event-hook.patch";
--        stripLen = 1;
--        hash = "sha256-F8ytYuIjBtH83ZCJdf622qjwSw+wZEVyu53E/mPsoAo=";
--      })
--      (fetchpatch {
--        name = "0003-fd_set.patch";
--        url = "https://github.com/msys2/MINGW-packages/raw/35830ab27e5ed35c2a8d486961ab607109f5af50/mingw-w64-readline/0003-fd_set.patch";
--        stripLen = 1;
--        hash = "sha256-UiaXZRPjKecpSaflBMCphI2kqOlcz1JkymlCrtpMng4=";
--      })
--      (fetchpatch {
--        name = "0004-locale.patch";
--        url = "https://github.com/msys2/MINGW-packages/raw/f768c4b74708bb397a77e3374cc1e9e6ef647f20/mingw-w64-readline/0004-locale.patch";
--        stripLen = 1;
--        hash = "sha256-dk4343KP4EWXdRRCs8GRQlBgJFgu1rd79RfjwFD/nJc=";
--      })
--    ];
--
--  # Make mingw-w64 provide a dummy alarm() function
--  #
--  # Method borrowed from
--  # https://github.com/msys2/MINGW-packages/commit/35830ab27e5ed35c2a8d486961ab607109f5af50
--  CFLAGS = lib.optionalString stdenv.hostPlatform.isMinGW "-D__USE_MINGW_ALARM -D_POSIX";
--
--  # This install error is caused by a very old libtool. We can't autoreconfHook this package,
--  # so this is the best we've got!
--  postInstall = lib.optionalString stdenv.hostPlatform.isOpenBSD ''
--    ln -s $out/lib/libhistory.so* $out/lib/libhistory.so
--    ln -s $out/lib/libreadline.so* $out/lib/libreadline.so
--  '';
--
--  meta = with lib; {
--    description = "Library for interactive line editing";
--
--    longDescription = ''
--      The GNU Readline library provides a set of functions for use by
--      applications that allow users to edit command lines as they are
--      typed in.  Both Emacs and vi editing modes are available.  The
--      Readline library includes additional functions to maintain a
--      list of previously-entered command lines, to recall and perhaps
--      reedit those lines, and perform csh-like history expansion on
--      previous commands.
--
--      The history facilities are also placed into a separate library,
--      the History library, as part of the build process.  The History
--      library may be used without Readline in applications which
--      desire its capabilities.
--    '';
--
--    homepage = "https://savannah.gnu.org/projects/readline/";
--
--    license = licenses.gpl3Plus;
--
--    maintainers = with maintainers; [ dtzWill ];
--
--    platforms = platforms.unix ++ platforms.windows;
--    branch = "8.2";
--  };
--})
-diff --git a/pkgs/development/libraries/readline/8.3.nix b/pkgs/development/libraries/readline/8.3.nix
-new file mode 100644
-index 000000000000..bc157f294ea8
---- /dev/null
-+++ b/pkgs/development/libraries/readline/8.3.nix
-@@ -0,0 +1,122 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchpatch,
-+  fetchurl,
-+  updateAutotoolsGnuConfigScriptsHook,
-+  ncurses,
-+  termcap,
-+  curses-library ? if stdenv.hostPlatform.isWindows then termcap else ncurses,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "readline";
-+  version = "8.3p${toString (builtins.length finalAttrs.upstreamPatches)}";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/readline/readline-${finalAttrs.meta.branch}.tar.gz";
-+    hash = "sha256-/lODIERngozUle6NHTwDen66E4nCK8agQfYnl2+QYcw=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "man"
-+    "doc"
-+    "info"
-+  ];
-+
-+  strictDeps = true;
-+  propagatedBuildInputs = [ curses-library ];
-+  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
-+
-+  patchFlags = [ "-p0" ];
-+
-+  upstreamPatches = (
-+    let
-+      patch =
-+        nr: sha256:
-+        fetchurl {
-+          url = "mirror://gnu/readline/readline-${finalAttrs.meta.branch}-patches/readline83-${nr}";
-+          inherit sha256;
-+        };
-+    in
-+    import ./readline-8.3-patches.nix patch
-+  );
-+
-+  patches =
-+    lib.optionals (curses-library.pname == "ncurses") [
-+      ./link-against-ncurses.patch
-+    ]
-+    ++ [
-+      ./no-arch_only-8.2.patch
-+    ]
-+    ++ finalAttrs.upstreamPatches
-+    ++ lib.optionals stdenv.hostPlatform.isWindows [
-+      (fetchpatch {
-+        name = "0001-sigwinch.patch";
-+        url = "https://github.com/msys2/MINGW-packages/raw/90e7536e3b9c3af55c336d929cfcc32468b2f135/mingw-w64-readline/0001-sigwinch.patch";
-+        stripLen = 1;
-+        hash = "sha256-sFK6EJrSNl0KLWqFv5zBXaQRuiQoYIZVoZfa8BZqfKA=";
-+      })
-+      (fetchpatch {
-+        name = "0002-event-hook.patch";
-+        url = "https://github.com/msys2/MINGW-packages/raw/3476319d2751a676b911f3de9e1ec675081c03b8/mingw-w64-readline/0002-event-hook.patch";
-+        stripLen = 1;
-+        hash = "sha256-F8ytYuIjBtH83ZCJdf622qjwSw+wZEVyu53E/mPsoAo=";
-+      })
-+      (fetchpatch {
-+        name = "0003-fd_set.patch";
-+        url = "https://github.com/msys2/MINGW-packages/raw/35830ab27e5ed35c2a8d486961ab607109f5af50/mingw-w64-readline/0003-fd_set.patch";
-+        stripLen = 1;
-+        hash = "sha256-UiaXZRPjKecpSaflBMCphI2kqOlcz1JkymlCrtpMng4=";
-+      })
-+      (fetchpatch {
-+        name = "0004-locale.patch";
-+        url = "https://github.com/msys2/MINGW-packages/raw/f768c4b74708bb397a77e3374cc1e9e6ef647f20/mingw-w64-readline/0004-locale.patch";
-+        stripLen = 1;
-+        hash = "sha256-dk4343KP4EWXdRRCs8GRQlBgJFgu1rd79RfjwFD/nJc=";
-+      })
-+    ];
-+
-+  # Make mingw-w64 provide a dummy alarm() function
-+  #
-+  # Method borrowed from
-+  # https://github.com/msys2/MINGW-packages/commit/35830ab27e5ed35c2a8d486961ab607109f5af50
-+  CFLAGS = lib.optionalString stdenv.hostPlatform.isMinGW "-D__USE_MINGW_ALARM -D_POSIX";
-+
-+  # This install error is caused by a very old libtool. We can't autoreconfHook this package,
-+  # so this is the best we've got!
-+  postInstall = lib.optionalString stdenv.hostPlatform.isOpenBSD ''
-+    ln -s $out/lib/libhistory.so* $out/lib/libhistory.so
-+    ln -s $out/lib/libreadline.so* $out/lib/libreadline.so
-+  '';
-+
-+  meta = with lib; {
-+    description = "Library for interactive line editing";
-+
-+    longDescription = ''
-+      The GNU Readline library provides a set of functions for use by
-+      applications that allow users to edit command lines as they are
-+      typed in.  Both Emacs and vi editing modes are available.  The
-+      Readline library includes additional functions to maintain a
-+      list of previously-entered command lines, to recall and perhaps
-+      reedit those lines, and perform csh-like history expansion on
-+      previous commands.
-+
-+      The history facilities are also placed into a separate library,
-+      the History library, as part of the build process.  The History
-+      library may be used without Readline in applications which
-+      desire its capabilities.
-+    '';
-+
-+    homepage = "https://savannah.gnu.org/projects/readline/";
-+
-+    license = licenses.gpl3Plus;
-+
-+    maintainers = with maintainers; [ dtzWill ];
-+
-+    platforms = platforms.unix ++ platforms.windows;
-+    branch = "8.3";
-+  };
-+})
-diff --git a/pkgs/development/libraries/readline/readline-8.2-patches.nix b/pkgs/development/libraries/readline/readline-8.2-patches.nix
-deleted file mode 100644
-index 7d98ff1fc71f..000000000000
---- a/pkgs/development/libraries/readline/readline-8.2-patches.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
+@@ -1,41 +0,0 @@
 -# Automatically generated by `update-patch-set.sh'; do not edit.
 -
 -patch: [
--  (patch "001" "1xxgfgr6hn3ads8m8xsrdi1kbx1f3s69k0danpd9x4haqhg7zydv")
--  (patch "002" "0ly0siy6qy3l7hv12847adpfa34yq1w4qz9qkw6vrxv25j106rg0")
--  (patch "003" "1c5cwvvkx9mfmpaapymq9cavmzh4fnagkjlchsqx4vml8sx8gx94")
--  (patch "004" "1b15sndx9v5vj3x1f3h73099nlagknx4rbfpd5ldrbw2xgm2wmvr")
--  (patch "005" "16ac25jz1a1mgkpfp1sydqf6qpsfh0s0dcmrnjpqbhg5va3s6av2")
--  (patch "006" "18gmh6y3klh0vv28cyqz4is3rlb32pl7f1kf5r482kfjq3w5zd67")
--  (patch "007" "1xmnpahs983n4w0gn3j0wr8nh1dpva33yj7fvfmhm46ph2wsa4ar")
--  (patch "008" "0smjjzhwxi2ibpdisnk53lh1pzgka6rhlqyh3662xy69v34ysxx1")
--  (patch "009" "05m1fwbs7mbs3pz3pg87gbbayandrrcgaqawzliqb6g1jbk8b61x")
--  (patch "010" "0k3vyrjs2g6y2cfs03l2gp37fhxgqpiwvxb1c7z4q88cbb32x3km")
--  (patch "011" "1msdahvz56l9m5m69a87zp2c7qrfv0dxwd09rj1697isgy83s0g0")
--  (patch "012" "1lybzig73pqpcbw79im0kn6299lkcbnh24yigygn5jm2sj7dz2kc")
--  (patch "013" "1a48lyrhvn6nbj5qhradfpbbs3md5maz7wb32yvaghvfgnak990y")
+-  (patch "001" "02iibpd3jq8p1bhdzgik8ps6gi1145vr463a82gj1hivjbp2ybzl")
+-  (patch "002" "1f6p1z85qh1lavdp3xikgp0bfv0vqhvgpgwmdzlywl35hwdmxk25")
+-  (patch "003" "1zxsi869jd90hksx3nyypgyqwrxhw2ws3r6hmk76yc1lsgdhq2ba")
+-  (patch "004" "04i5liw5cg6dqkdxfgazqc2jrw40bmclx3dx45bwy259pcj7g0iq")
+-  (patch "005" "0mykflv9qnbx3jz71l4f7isadiw9knm4qimqkwsv9cv88dafpq7c")
+-  (patch "006" "13265akl8w6zyrg0l7f0x6arjgqjhllcwl6lk46rl53x4mm5dq6i")
+-  (patch "007" "146lrwkn5wgxzs6vx34wl47g69zsxdy032k40qzi626b47ya6015")
+-  (patch "008" "1s5i8hcayrv25lc8fxcr431v634yx5sii53b8fmip789s0pxjjvb")
+-  (patch "009" "1kfk25151ka9wkmk1myf12irgcmvhsd8b0nfifvhrszah9w82npr")
+-  (patch "010" "1kf1jrwm30js0v3d1r2rk4x09s1pyjp70wnd1qqhf9bmkw15ww67")
+-  (patch "011" "1x5nkvbj6hci7gx42q7qa72hg2a9wwxh85dk79gn521ypwjmy6w3")
+-  (patch "012" "0b6lcwzm7v5bzjiwaz2c8n5aj77w8ckhp2vwk4v3zsdq3z70gc9g")
+-  (patch "013" "1rkwpibd6j2ghppfhqsva2jm4kdni6b7jpdsxdps52643gc4yjq9")
+-  (patch "014" "09766vqqw4ffnmysm725v35qkhp1g9j4qgqag941xvq655pj9y9y")
+-  (patch "015" "12im449abnq5gaqjmdxr5i38kmp02fa8l8wffad3jryvd58r0wzg")
+-  (patch "016" "05arb0hzmng03cr357lf6p8af0x2a1pznsd3psll03nibfy56n0m")
+-  (patch "017" "129cvx4gfz8n23iw1lhbknbw86fyw6vh60jqj1wj3d5pr75wwj0w")
+-  (patch "018" "105am94qxjc27gga4a8asvsi01090xwjfim3s16lafwjvm4xsha6")
+-  (patch "019" "10njgv5mrc5rhsp5lvxcbm0pnzn59a8spi2nhdasifyl1a32cp1j")
+-  (patch "020" "07f0wlmqjdfarp44w3gj9gdqbqm5x20rvlhpn34ngklmxcm2bz5n")
+-  (patch "021" "1kahfqqalcwi4m73pg3ssz6lh0kcqsqax09myac7a15d2y0vhd43")
+-  (patch "022" "0w74aym0g1fh48864a3qxh89f26iaq7wsbg7244c6kjr94527dbq")
+-  (patch "023" "1lywjqbc36j5pdzfcvnz1zy30j76aqmsm190p888av0hw815b45g")
+-  (patch "024" "1hq23djqbr7s9y2324jq9mxr5bwdkmgizn3zgpchbsqp054k85cp")
+-  (patch "025" "0x9hc4silzl4d3zw4p43i5dm7w86k50j47f87lracwfgwy3z8f2i")
+-  (patch "026" "1b1fhm1dsi67r8ip17s0xvx2qq31fsxc1g9n3r931dd0k9a1zvln")
+-  (patch "027" "0fdbhvs9dkf4knncifh98a76q4gylhyvfrffq5p9q3ag5q58jap1")
+-  (patch "028" "1hdacd6sssjshmry1sscdnxxfb2r51bvdyghlfjaqgc9l85phhk0")
+-  (patch "029" "11wrlb20w6v89b96krg0gwxipwhvrda6rq1y9f972m32gsrsqp0j")
+-  (patch "030" "13v9fqgim082dmvkslsr0hs793yzhsij2s91mjswsfhj1qip7zy3")
+-  (patch "031" "15d7rddj6spwc1fy997lxx6zvzq0zbxgf2h20mhi4wgp5nzbglf2")
+-  (patch "032" "05ia6yf32hjprmyyxqawhgckxs3684ikfx8xg08zfgx9xkd7g73v")
+-  (patch "033" "1qm2aad9mf2xah6xwchga7s5pk3v308mrv9lgh50d65d236ccgh1")
+-  (patch "034" "0bi38dhkkwpm2qrzp8zpykglq6gibvv2n9f8m59gwj406cxvp7w9")
+-  (patch "035" "1r8k34y82v02yfkgws17j7i53ybb74dqnwl2jjiv0av9z93hl6l2")
+-  (patch "036" "0mwhr9hfbh2czf8klbxg6nbd2g9xl9kygvgk061vird56r4kzj8m")
+-  (patch "037" "156sbi3srzkyxajkmhb7iigq0j4nvwnpsbw88xdsxn95a4xiqb4a")
 -]
-diff --git a/pkgs/development/libraries/readline/readline-8.3-patches.nix b/pkgs/development/libraries/readline/readline-8.3-patches.nix
+diff --git a/pkgs/shells/bash/bash-5.3-patches.nix b/pkgs/shells/bash/bash-5.3-patches.nix
 new file mode 100644
-index 000000000000..39f31814ee83
+index 000000000000..b8019fb33502
 --- /dev/null
-+++ b/pkgs/development/libraries/readline/readline-8.3-patches.nix
-@@ -0,0 +1,5 @@
++++ b/pkgs/shells/bash/bash-5.3-patches.nix
+@@ -0,0 +1,4 @@
 +# Automatically generated by `update-patch-set.sh'; do not edit.
 +
 +patch: [
-+  (patch "001" "1pl4midx7kc56bw4ansrdpdjpanv1vmp0p6jghrrgrnv0qqs1w11")
 +]
-diff --git a/pkgs/shells/bash/update-patch-set.sh b/pkgs/shells/bash/update-patch-set.sh
-index ee785cc83123..df47e379ee77 100755
---- a/pkgs/shells/bash/update-patch-set.sh
-+++ b/pkgs/shells/bash/update-patch-set.sh
-@@ -39,7 +39,7 @@ do
-     wget -P "$DIR" "ftp.gnu.org/gnu/$PROJECT/$PROJECT-$VERSION-patches/$PROJECT$VERSION_CONDENSED-$i.sig"
-     gpg --verify "$DIR/$PROJECT$VERSION_CONDENSED-$i.sig"
-     hash=$(nix-hash --flat --type sha256 --base32 "$DIR/$PROJECT$VERSION_CONDENSED-$i")
--    echo "(patch \"$i\" \"$hash\")"	\
-+    echo "  (patch \"$i\" \"$hash\")"	\
-     >> "$PATCH_LIST"
- 
-     rm -f "$DIR/$PROJECT$VERSION_CONDENSED-$i"{,.sig}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80a1ad392d14..9f20b266a635 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9344,11 +9344,9 @@ with pkgs;
-     }
-   );
- 
--  readline = readline82;
+diff --git a/pkgs/shells/bash/fix-pop-var-context-error.patch b/pkgs/shells/bash/fix-pop-var-context-error.patch
+deleted file mode 100644
+index 1b8d5ae20b31..000000000000
+--- a/pkgs/shells/bash/fix-pop-var-context-error.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+-Excerpted from <https://git.savannah.gnu.org/cgit/bash.git/commit/?h=devel&id=055a4552c901e43e6a6007f5bc664a33698dbf85>.
 -
-   readline70 = callPackage ../development/libraries/readline/7.0.nix { };
- 
--  readline82 = callPackage ../development/libraries/readline/8.2.nix { };
-+  readline = callPackage ../development/libraries/readline/8.3.nix { };
- 
-   readmdict = with python3Packages; toPythonApplication readmdict;
- 
+-Original author: Chet Ramey <chet.ramey@case.edu>
+-
+---- variables.c
+-+++ variables.c
+-@@ -5413,7 +5413,9 @@ pop_var_context ()
+-   vcxt = shell_variables;
+-   if (vc_isfuncenv (vcxt) == 0)
+-     {
+--      internal_error (_("pop_var_context: head of shell_variables not a function context"));
+-+      /* If we haven't flushed all of the local contexts already, flag an error */
+-+      if (shell_variables != global_variables || variable_context > 0)
+-+	internal_error (_("pop_var_context: head of shell_variables not a function context"));
+-       return;
+-     }
+- 
+diff --git a/pkgs/shells/bash/parallel.patch b/pkgs/shells/bash/parallel.patch
+deleted file mode 100644
+index d9a0cc28ce04..000000000000
+--- a/pkgs/shells/bash/parallel.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-From https://savannah.gnu.org/patch/index.php?10373
+-  https://savannah.gnu.org/patch/download.php?file_id=54964
+---- Makefile.in
+-+++ Makefile.in
+-@@ -1432,6 +1432,7 @@ siglist.o: bashintl.h ${LIBINTL_H} $(BASHINCDIR)/gettext.h
+- subst.o: bashintl.h ${LIBINTL_H} $(BASHINCDIR)/gettext.h
+- test.o: bashintl.h ${LIBINTL_H} $(BASHINCDIR)/gettext.h
+- trap.o: bashintl.h ${LIBINTL_H} $(BASHINCDIR)/gettext.h
+-+unwind_prot.o: bashintl.h ${LIBINTL_H} $(BASHINCDIR)/gettext.h
+- variables.o: bashintl.h ${LIBINTL_H} $(BASHINCDIR)/gettext.h
+- version.o: bashintl.h ${LIBINTL_H} $(BASHINCDIR)/gettext.h
+- xmalloc.o: bashintl.h ${LIBINTL_H} $(BASHINCDIR)/gettext.h

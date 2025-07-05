@@ -1,15 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 4.5.2 -> 4.5.2-unstable-2025-07-03
-Date: Sat, 05 Jul 2025 14:04:16 +0000
-Message-ID: <422159.c3038979841@nixpkgs.nixlore.dev>
-In-Reply-To: <422159@nixpkgs.nixlore.dev>
-References: <422159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clightning: add postgresql support
+Date: Sat, 05 Jul 2025 14:10:10 +0000
+Message-ID: <422151.c3038985051@nixpkgs.nixlore.dev>
+In-Reply-To: <422151@nixpkgs.nixlore.dev>
+References: <422151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422159#issuecomment-3038979841
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422151#issuecomment-3038985051
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this, I am using this version and it works well!
+Unfortunately, the formatting is still not right. You need to run `treefmt` in `nix-shell` do fix it - see the failing CI job, there are also some instructions in the log there.

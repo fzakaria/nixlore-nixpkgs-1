@@ -1,15 +1,28 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "ananthb" <ananthb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.46.0 -> 2.47.0
-Date: Sat, 05 Jul 2025 11:06:24 +0000
-Message-ID: <422554.merged.1751713584@nixpkgs.nixlore.dev>
-In-Reply-To: <422554@nixpkgs.nixlore.dev>
-References: <422554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
+Date: Sat, 05 Jul 2025 11:06:30 +0000
+Message-ID: <422479.c3038777307@nixpkgs.nixlore.dev>
+In-Reply-To: <422479@nixpkgs.nixlore.dev>
+References: <422479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422554
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#issuecomment-3038777307
+X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 943c6f32169976658d0a3256740a97349394ede0.
+It's building a wheel but now failing at:
+
+```shell
+      ...
+       > Successfully built miraie_ac-1.1.1-py3-none-any.whl
+       > Finished creating a wheel...
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for miraie_ac-1.1.1-py3-none-any.whl
+       >   - asyncio not installed
+       For full logs, run:
+         nix log /nix/store/9a2awksv37nk0pq5ivxcgwq93szfhncl-python3.13-miraie_ac-1.1.1.drv
+```

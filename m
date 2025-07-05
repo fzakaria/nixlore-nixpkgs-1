@@ -1,43 +1,34 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "balor" <balor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.compress: disable tests that hang pytest on Darwin
-Date: Sat, 05 Jul 2025 23:29:43 +0000
-Message-ID: <422812.patch.abcaf7ce4df2@nixpkgs.nixlore.dev>
-In-Reply-To: <422812@nixpkgs.nixlore.dev>
-References: <422812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] walker: 0.12.23 -> 0.12.28
+Date: Sat, 05 Jul 2025 23:29:52 +0000
+Message-ID: <422813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422812/commits/abcaf7ce4df2344bc5732c4d6d223b4101c9964c
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422813
+X-GitHub-Login: balor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tests hang pytest after all the tests have been run.
----
- pkgs/development/python-modules/compressai/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/compressai/default.nix b/pkgs/development/python-modules/compressai/default.nix
-index a3b4e3238d79..2749d88def59 100644
---- a/pkgs/development/python-modules/compressai/default.nix
-+++ b/pkgs/development/python-modules/compressai/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -93,6 +94,12 @@ buildPythonPackage rec {
-     "test_find_close"
-   ];
- 
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Cause pytest to hang on Darwin after the tests are done
-+    "tests/test_eval_model.py"
-+    "tests/test_train.py"
-+  ];
-+
-   meta = {
-     description = "PyTorch library and evaluation platform for end-to-end compression research";
-     homepage = "https://github.com/InterDigitalInc/CompressAI";
+Updates walker to version 0.12.28.
+
+## Changes
+- Updated version from 0.12.23 to 0.12.28
+- Added `libqalculate` as build dep
+
+## Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+## Testing
+- [x] Package builds successfully with `nix-build -A walker`
+- [x] Application runs and displays correct version
+- [x] No build warnings or errors
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422813
+base-commit: 598820e0ddc19ff2d93ab73185d6a65520fcb470

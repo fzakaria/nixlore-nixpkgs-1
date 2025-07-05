@@ -1,23 +1,15 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mullvad{,-vpn}: 2025.{6,3} -> 2025.7, openvpn-mullvad: 2.6.0 -> 2.6.8
-Date: Sat, 05 Jul 2025 07:57:25 +0000
-Message-ID: <422561.rc2186943040@nixpkgs.nixlore.dev>
-In-Reply-To: <422561.rc2186902672@nixpkgs.nixlore.dev>
-References: <422561@nixpkgs.nixlore.dev> <422561.rc2186902672@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jul 2025 07:58:21 +0000
+Message-ID: <422561.c3038420020@nixpkgs.nixlore.dev>
+In-Reply-To: <422561@nixpkgs.nixlore.dev>
+References: <422561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422561#discussion_r2186943040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422561#issuecomment-3038420020
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mullvad/openvpn.nix b/pkgs/applications/networking/mullvad/openvpn.nix
-> @@ -69,38 +69,38 @@ openvpn.overrideAttrs (
->        # https://github.com/mullvad/openvpn/tags
->        (fetchMullvadPatch {
->          # "Reduce PUSH_REQUEST_INTERVAL to one second"
-> -        commit = "4084b49de84e64c56584a378e85faf37973b6d6d";
-> +        commit = "6fb5e33345831e2bb1df884343893b67ecb83be3";
-
-Nope, the hash is correct. It seems that this commit is identical.
+The failures are a bit concerning. Can you check the permissions of the chrome sandbox in your builder's /nix/store?

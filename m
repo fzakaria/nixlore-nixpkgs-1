@@ -1,26 +1,15 @@
-From: "TheButlah" <TheButlah@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mixxx: build fails on aarch64-linux
-Date: Sat, 05 Jul 2025 18:09:06 +0000
-Message-ID: <422551.c3039514222@nixpkgs.nixlore.dev>
-In-Reply-To: <422551@nixpkgs.nixlore.dev>
-References: <422551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Cloud ddns package
+Date: Sat, 05 Jul 2025 18:18:06 +0000
+Message-ID: <422214.c3039527369@nixpkgs.nixlore.dev>
+In-Reply-To: <422214@nixpkgs.nixlore.dev>
+References: <422214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422551#issuecomment-3039514222
-X-GitHub-Login: TheButlah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422214#issuecomment-3039527369
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: I was able to fix by doing:
-```
-self: super: {
-  libdjinterop = super.libdjinterop.overrideAttrs (oldAttrs: rec {
-    cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [
-      "-DCMAKE_C_FLAGS=-Wno-error=stringop-overflow"
-      "-DCMAKE_CXX_FLAGS=-Wno-error=stringop-overflow"
-    ];
-  });
-}
-```
-as an overlay.
+You could've just `git reset --hard` to the original commit :neutral_face:

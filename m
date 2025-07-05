@@ -1,19 +1,24 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aqualung: init at 2.0
-Date: Fri, 04 Jul 2025 20:08:46 +0000
-Message-ID: <410096.r2988270690@nixpkgs.nixlore.dev>
-In-Reply-To: <410096@nixpkgs.nixlore.dev>
-References: <410096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfn-changeset-viewer: init at 0.1.0
+Date: Sat, 05 Jul 2025 15:28:17 +0000
+Message-ID: <410231.rc2187375693@nixpkgs.nixlore.dev>
+In-Reply-To: <410231.rc2158093459@nixpkgs.nixlore.dev>
+References: <410231@nixpkgs.nixlore.dev> <410231.rc2158093459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410096#pullrequestreview-2988270690
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410231#discussion_r2187375693
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cf/cfn-changeset-viewer/package.nix b/pkgs/by-name/cf/cfn-changeset-viewer/package.nix
+> @@ -0,0 +1,39 @@
+> +{
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +  gitUpdater,
+> +  lib,
+> +  versionCheckHook,
 
-Builds and runs on `x86_64-linux`
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Does it have any effect on the package? Because if not then I prefer to just have it sorted alphabetically

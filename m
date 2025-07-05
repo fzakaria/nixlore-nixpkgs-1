@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
-Date: Sat, 05 Jul 2025 19:59:23 +0000
-Message-ID: <422562.c3039818050@nixpkgs.nixlore.dev>
-In-Reply-To: <422562@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduke32: 0-unstable-2025-04-11 -> 0-unstable-2025-07-04
+Date: Sat, 05 Jul 2025 19:59:55 +0000
+Message-ID: <422743.c3039819096@nixpkgs.nixlore.dev>
+In-Reply-To: <422743@nixpkgs.nixlore.dev>
+References: <422743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3039818050
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422743#issuecomment-3039819096
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't test as I'm encountering this issue: https://github.com/NixOS/nixpkgs/issues/326874
+@NixOS/nixpkgs-merge-bot merge

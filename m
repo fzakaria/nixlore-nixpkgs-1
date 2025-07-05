@@ -1,15 +1,27 @@
-From: "pimeys" <pimeys@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop pimeys
-Date: Sat, 05 Jul 2025 15:39:09 +0000
-Message-ID: <422730.c3039198741@nixpkgs.nixlore.dev>
-In-Reply-To: <422730@nixpkgs.nixlore.dev>
-References: <422730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netclient: 0.99.0 -> 1.0.0
+Date: Sat, 05 Jul 2025 15:39:38 +0000
+Message-ID: <422636.c3039199288@nixpkgs.nixlore.dev>
+In-Reply-To: <422636@nixpkgs.nixlore.dev>
+References: <422636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422730#issuecomment-3039198741
-X-GitHub-Login: pimeys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422636#issuecomment-3039199288
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah. Hey, sorry. My GitHub inbox is exploding, please drop me as a maintainer.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422636`
+Commit: `e0b088fecf10ec0cedd843db076775cc52427c2b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netclient

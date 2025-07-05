@@ -1,27 +1,22 @@
-From: "arcadio" <arcadio@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minimap2: cleanup and add correct 32-bit ARM flag
-Date: Sat, 05 Jul 2025 15:45:12 +0000
-Message-ID: <422475.rc2187386958@nixpkgs.nixlore.dev>
-In-Reply-To: <422475.rc2187331703@nixpkgs.nixlore.dev>
-References: <422475@nixpkgs.nixlore.dev> <422475.rc2187331703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/drupal: extend module tests
+Date: Sat, 05 Jul 2025 15:57:06 +0000
+Message-ID: <422485.rc2187402427@nixpkgs.nixlore.dev>
+In-Reply-To: <422485.rc2186135388@nixpkgs.nixlore.dev>
+References: <422485@nixpkgs.nixlore.dev> <422485.rc2186135388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422475#discussion_r2187386958
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422485#discussion_r2187402427
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minimap2/package.nix b/pkgs/by-name/mi/minimap2/package.nix
-> @@ -18,24 +21,36 @@ stdenv.mkDerivation rec {
-> [...]
->    installPhase = ''
-> -    mkdir -p $out/bin
-> -    cp minimap2 $out/bin
-> -    mkdir -p $out/share/man/man1
-> -    cp minimap2.1 $out/share/man/man1
-> +    runHook preInstall
-> +    install -m755 -Dt $out/bin minimap2
-> +    install -m644 -Dt $out/share/man/man1 minimap2.1
+> diff --git a/nixos/tests/drupal.nix b/nixos/tests/drupal.nix
+> @@ -1,27 +1,83 @@
+>  { lib, ... }:
+>  
+> -{
+> +rec {
 
-A bit longer but more idiomatic, changed.
+Fixed in the new push. I replaced it with the `let` `in` pattern and an `inherit` call. The tests run and appear to work the same as before.

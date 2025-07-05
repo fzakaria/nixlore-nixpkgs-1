@@ -1,51 +1,36 @@
-From: "paumr" <paum@bdisk.eu>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] icann-rdap: 0.0.22 -> 0.0.23
-Date: Sat, 05 Jul 2025 15:33:36 +0000
-Message-ID: <422729.patch.788284bef556@nixpkgs.nixlore.dev>
-In-Reply-To: <422729@nixpkgs.nixlore.dev>
-References: <422729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop pimeys
+Date: Sat, 05 Jul 2025 15:35:13 +0000
+Message-ID: <422730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422729/commits/788284bef5569f04c0d27030e98c8bf386d97dbd
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422730
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/icann-rdap/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+No activity since October 2024 as can be seen when going back in the list of PRs/Issues with pings:
 
-diff --git a/pkgs/by-name/ic/icann-rdap/package.nix b/pkgs/by-name/ic/icann-rdap/package.nix
-index b4fe5460059f..1893b5a1dbee 100644
---- a/pkgs/by-name/ic/icann-rdap/package.nix
-+++ b/pkgs/by-name/ic/icann-rdap/package.nix
-@@ -9,24 +9,23 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "icann-rdap";
--  version = "0.0.22";
-+  version = "0.0.23";
- 
-   src = fetchFromGitHub {
-     owner = "icann";
-     repo = "icann-rdap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-J8uvFTjFY7YrohxlD7UwzrQUUoHHEb5mzZoQ64XUQHY=";
-+    hash = "sha256-1e8r8JkRUokleQnDzxYLClC82R4HXlctNXxfSN3DicY=";
-   };
- 
--  cargoHash = "sha256-2R6GrcuksEOk8GiVkFhMljS12V2n0J1rCw9MCOtwMjA=";
-+  cargoHash = "sha256-4PFLQeLMcUYEK2v0dR0EmHUcqtRqZ3UamFVOzUNAPwE=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
- 
-   env.OPENSSL_NO_VENDOR = true;
- 
--  # https://github.com/icann/icann-rdap/issues/138
--  doCheck = !stdenv.hostPlatform.isDarwin;
-+  __darwinAllowLocalNetworking = true;
- 
-   meta = {
-     description = "Official ICANN RDAP tools, containing cli client and server";
+https://github.com/NixOS/nixpkgs/pulls?q=involves%3Apimeys%20sort%3Aupdated-desc
+
+Also doesn't seem to be a member of the org (anymore), so can't actually be "requested for review", just pinged by r-ryantm.
+
+@pimeys if you'd like to remain a maintainer, please say so. Ofc, also welcome to say so, if you're OK with the drop.
+
+Will wait for [about a week](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-lose-maintainer-status) before merging.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422730
+base-commit: 4728c5d8e0730345ab4d04285512fecdf45b90d3

@@ -1,80 +1,50 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rat-king-adventure: 2.1.1 -> 2.2.0
-Date: Sat, 05 Jul 2025 08:56:40 +0000
-Message-ID: <422660.patch.453c48c1ec00@nixpkgs.nixlore.dev>
-In-Reply-To: <422660@nixpkgs.nixlore.dev>
-References: <422660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vunnel: 0.34.1 -> 0.34.2
+Date: Sat, 05 Jul 2025 08:57:14 +0000
+Message-ID: <422661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422660/commits/453c48c1ec00dec7db9cec5cbedaf7bf725f1c8b
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../rat-king-adventure/default.nix            |  4 ++--
- .../rat-king-adventure/deps.json              | 20 ++++++++++---------
- 2 files changed, 13 insertions(+), 11 deletions(-)
+Diff: https://github.com/anchore/vunnel/compare/refs/tags/v0.34.1...refs/tags/v0.34.2
 
-diff --git a/pkgs/games/shattered-pixel-dungeon/rat-king-adventure/default.nix b/pkgs/games/shattered-pixel-dungeon/rat-king-adventure/default.nix
-index 416787483277..3945aebb2aff 100644
---- a/pkgs/games/shattered-pixel-dungeon/rat-king-adventure/default.nix
-+++ b/pkgs/games/shattered-pixel-dungeon/rat-king-adventure/default.nix
-@@ -5,13 +5,13 @@
- 
- callPackage ../generic.nix rec {
-   pname = "rat-king-adventure";
--  version = "2.1.1";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "TrashboxBobylev";
-     repo = "Rat-King-Adventure";
-     rev = version;
--    hash = "sha256-fuCDzY6DWspLhajB/Z8mS2oEegFPpgRCwQWy8n3V7P0=";
-+    hash = "sha256-IdaUnCpE8xZzPTjrUYdTPzJmL4Z0FFIc2zxrIXKSWkE=";
-   };
- 
-   desktopName = "Rat King Adventure";
-diff --git a/pkgs/games/shattered-pixel-dungeon/rat-king-adventure/deps.json b/pkgs/games/shattered-pixel-dungeon/rat-king-adventure/deps.json
-index 76260aee3636..5650bc438ef9 100644
---- a/pkgs/games/shattered-pixel-dungeon/rat-king-adventure/deps.json
-+++ b/pkgs/games/shattered-pixel-dungeon/rat-king-adventure/deps.json
-@@ -1,25 +1,27 @@
- {
-  "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
-  "!version": 1,
-- "https://oss.sonatype.org/content/repositories/snapshots/com/badlogicgames": {
--  "gdx-controllers#gdx-controllers-core/2.2.4-20231021.200112-6/SNAPSHOT": {
--   "jar": "sha256-Gdz2J1IvDJFktUD2XeGNS0SIrOyym19X/+dCbbbe3/U=",
--   "pom": "sha256-90QW/Mtz1jbDUhKjdJ88ekhulZR2a7eCaEJoswmeny4="
-+ "https://central.sonatype.com/repository/maven-snapshots/com/badlogicgames": {
-+  "gdx-controllers#gdx-controllers-core/2.2.4-20250608.150029-6/SNAPSHOT": {
-+   "jar": "sha256-fyJB8353OKQAxuBSQxgK9TIvX7C36c0r6+WinDfHajw=",
-+   "module": "sha256-4aW8P+W7M9gQic97kWSAOEUNvlRXAB72YIt26pshIYQ=",
-+   "pom": "sha256-NiKnqhpzSHduvXygZKdClHu4YUjUf536KP1JX6GpTM0="
-   },
--  "gdx-controllers#gdx-controllers-desktop/2.2.4-20231021.200114-6/SNAPSHOT": {
--   "jar": "sha256-4mhLijZwQHk2pP5qXIIzrsO9CwNC3CDti/5szclkVa8=",
--   "pom": "sha256-10+zD8flpKIPzji5NFgtYcwE5O74hSzzvvqBh84wLf4="
-+  "gdx-controllers#gdx-controllers-desktop/2.2.4-20250608.150029-6/SNAPSHOT": {
-+   "jar": "sha256-kfZsNO7OdEBFqREJcvBk4dVTtvXSYLdl6Yuo52atuDs=",
-+   "module": "sha256-VPLkp7CdM0QXhekrmM0KrBCc/r3ILIwkv2OyGzRBUlQ=",
-+   "pom": "sha256-HLPRBZpoTtJuJr/CZrFRzY42npXROrwYzDSIyPCoNJk="
-   },
-   "gdx-controllers/gdx-controllers-core/2.2.4-SNAPSHOT/maven-metadata": {
-    "xml": {
-     "groupId": "com.badlogicgames.gdx-controllers",
--    "lastUpdated": "20231021200112"
-+    "lastUpdated": "20250608150029"
-    }
-   },
-   "gdx-controllers/gdx-controllers-desktop/2.2.4-SNAPSHOT/maven-metadata": {
-    "xml": {
-     "groupId": "com.badlogicgames.gdx-controllers",
--    "lastUpdated": "20231021200114"
-+    "lastUpdated": "20250608150029"
-    }
-   }
-  },
+Changelog: https://github.com/anchore/vunnel/releases/tag/v0.34.2
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422661
+base-commit: 8a6a469fd38c26e65da6068208e3661d4df2ee46

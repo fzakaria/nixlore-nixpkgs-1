@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.django-pghistory: init at 3.7.0
-Date: Sat, 05 Jul 2025 15:09:45 +0000
-Message-ID: <421616.merged.1751728185@nixpkgs.nixlore.dev>
-In-Reply-To: <421616@nixpkgs.nixlore.dev>
-References: <421616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: 1.7.8 -> 1.7.9
+Date: Sat, 05 Jul 2025 15:11:10 +0000
+Message-ID: <421962.r2990166903@nixpkgs.nixlore.dev>
+In-Reply-To: <421962@nixpkgs.nixlore.dev>
+References: <421962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421616
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421962#pullrequestreview-2990166903
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27d71409a9fff6edeb6d0d1e46c716c7281126c8.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

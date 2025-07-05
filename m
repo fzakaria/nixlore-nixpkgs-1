@@ -1,26 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noseyparker: fix cross, modernize
-Date: Sat, 05 Jul 2025 14:51:56 +0000
-Message-ID: <422064.rc2187346915@nixpkgs.nixlore.dev>
-In-Reply-To: <422064.patch.c06a3245fdc2@nixpkgs.nixlore.dev>
-References: <422064@nixpkgs.nixlore.dev> <422064.patch.c06a3245fdc2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sql-formatter: 15.6.5 -> 15.6.6
+Date: Sat, 05 Jul 2025 15:03:28 +0000
+Message-ID: <422244.c3039071087@nixpkgs.nixlore.dev>
+In-Reply-To: <422244@nixpkgs.nixlore.dev>
+References: <422244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422064#discussion_r2187346915
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422244#issuecomment-3039071087
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noseyparker/package.nix b/pkgs/by-name/no/noseyparker/package.nix
-> @@ -44,13 +45,20 @@ rustPlatform.buildRustPackage rec {
->      cmake
->      pkg-config
->    ];
-> +
-> +  depsBuildBuild = [
-> +    # Fix error: failed to run custom build command for `vectorscan-rs-sys v0.0.5`
-> +    # Failed to get C++ compiler version: Os { code: 2, kind: NotFound, message: "No such file or directory" }
-> +    buildPackages.stdenv.cc
+## `nixpkgs-review` result
 
-Is this really the case? I feel like it's just searching for cxx without prefix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422244`
+Commit: `2b6bfe2339fe8814aa0f6ab25535f6a94068ddcd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sql-formatter

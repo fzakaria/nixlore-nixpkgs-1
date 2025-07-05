@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbyak: init at 7.28
-Date: Sat, 05 Jul 2025 02:07:46 +0000
-Message-ID: <420353.rc2186400817@nixpkgs.nixlore.dev>
-In-Reply-To: <420353.rc2186394616@nixpkgs.nixlore.dev>
-References: <420353@nixpkgs.nixlore.dev> <420353.rc2186394616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] online-judge-verify-helper: init at 5.6.0
+Date: Sat, 05 Jul 2025 02:40:41 +0000
+Message-ID: <420544.r2988838733@nixpkgs.nixlore.dev>
+In-Reply-To: <420544@nixpkgs.nixlore.dev>
+References: <420544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420353#discussion_r2186400817
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420544#pullrequestreview-2988838733
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xb/xbyak/package.nix b/pkgs/by-name/xb/xbyak/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  meta = {
-> +    description = "JIT assembler for x86/x64 architectures supporting advanced instruction sets up to AVX10.2";
-> +    homepage = "https://github.com/herumi/xbyak";
-> +    changelog = "https://github.com/herumi/xbyak/blob/v${finalAttrs.version}/doc/changelog.md";
-> +    license = lib.licenses.bsd3;
+Approved.
 
-At least `platforms` is needed. Otherwise nixos search won't show any platforms.
+Reviewed-by: ghost <ghost@users.noreply.github.com>

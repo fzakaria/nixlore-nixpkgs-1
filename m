@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nhost-cli: 1.29.9 -> 1.31.0
-Date: Sat, 05 Jul 2025 10:48:07 +0000
-Message-ID: <422685.patch.3d6e7bc34e8e@nixpkgs.nixlore.dev>
-In-Reply-To: <422685@nixpkgs.nixlore.dev>
-References: <422685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] hut: embed version string, modernize
+Date: Sat, 05 Jul 2025 10:49:15 +0000
+Message-ID: <422686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422685/commits/3d6e7bc34e8e8face9d0781f6e6d0f35cf838520
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422686
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nh/nhost-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #418532.
 
-diff --git a/pkgs/by-name/nh/nhost-cli/package.nix b/pkgs/by-name/nh/nhost-cli/package.nix
-index 25037454fcae..3cdc0281414a 100644
---- a/pkgs/by-name/nh/nhost-cli/package.nix
-+++ b/pkgs/by-name/nh/nhost-cli/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "nhost-cli";
--  version = "1.29.9";
-+  version = "1.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "nhost";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-9UxB/tshTwMg4K7K0Fs1Ld96ET6Drg77GJgONj4cRmM=";
-+    hash = "sha256-JMRFvJv/Ynnk0maT27sprTpWjCgGDw0x2sK+woS9uQk=";
-   };
- 
-   vendorHash = null;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422686
+base-commit: c32517e48a87f818766069cbfd1732ead589c947

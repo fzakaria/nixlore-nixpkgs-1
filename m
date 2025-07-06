@@ -1,21 +1,48 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: use electron_36 as required by upstream
-Date: Sun, 06 Jul 2025 10:40:20 +0000
-Message-ID: <422852.r2991148650@nixpkgs.nixlore.dev>
-In-Reply-To: <422852@nixpkgs.nixlore.dev>
-References: <422852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psqlodbc: 17.00.0002 -> 17.00.0006
+Date: Sun, 06 Jul 2025 10:40:46 +0000
+Message-ID: <422891.c3041303352@nixpkgs.nixlore.dev>
+In-Reply-To: <422891@nixpkgs.nixlore.dev>
+References: <422891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422852#pullrequestreview-2991148650
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422891#issuecomment-3041303352
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this is "required" by upstream. Since we've packaged Vesktop, we have never really tried to keep in step with the Electron version used upstream, as it seems to just be whatever is the latest version
+## `nixpkgs-review` result
 
-> Fixes #422842
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'm also not sure this is a Vesktop-specific issue, since AFAIK Vesktop does little to nothing to even touch this functionality. It's much more likely this is an edge case with Electron 35 and Discord (which keep in mind isn't at all meant to be running on these newer versions), and I'd imagine at least *some* other applications
+Command: `nixpkgs-review pr 422891 --package psqlodbc`
+Commit: `505b444fb6e991bc379065a2d2ffe9d263352895`
 
-I don't see much reason to merge this over waiting for the tree-wide default to be bumped in https://github.com/NixOS/nixpkgs/pull/422425
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psqlodbc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psqlodbc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- psqlodbc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- psqlodbc

@@ -1,18 +1,15 @@
-From: "jfraudeau" <jfraudeau@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pnpm.fetchDeps: non-deterministic hash
-Date: Sun, 06 Jul 2025 10:06:11 +0000
-Message-ID: <422889.c3041276185@nixpkgs.nixlore.dev>
-In-Reply-To: <422889@nixpkgs.nixlore.dev>
-References: <422889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2154 -> 2.0.2156
+Date: Sun, 06 Jul 2025 10:07:11 +0000
+Message-ID: <422640.merged.1751796431@nixpkgs.nixlore.dev>
+In-Reply-To: <422640@nixpkgs.nixlore.dev>
+References: <422640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422889#issuecomment-3041276185
-X-GitHub-Login: jfraudeau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422640
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, here is a minimal repo with which I was able to reproduce the issue : https://github.com/jfraudeau/repro-pnpm-deps
-The hash is correct on my laptop and fails in our custom CI worker where `/nix` is on a different partition.
-
-Not sure how to provide an easy repro for the partition setup, I will try to do something with docker
+Merged into master as 9f9c0409d01951d459de856cbd35b596f54387a4.

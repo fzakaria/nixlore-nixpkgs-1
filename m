@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Felipe-9" <Felipe-9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxopts: 3.2.1 -> 3.3.1
-Date: Mon, 30 Jun 2025 20:15:29 +0000
-Message-ID: <411129.r2972508700@nixpkgs.nixlore.dev>
-In-Reply-To: <411129@nixpkgs.nixlore.dev>
-References: <411129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.gitui: init at 0-unstable-2025-05-26
+Date: Sun, 06 Jul 2025 14:34:27 +0000
+Message-ID: <411158.c3041820305@nixpkgs.nixlore.dev>
+In-Reply-To: <411158@nixpkgs.nixlore.dev>
+References: <411158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411129#pullrequestreview-2972508700
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411158#issuecomment-3041820305
+X-GitHub-Login: Felipe-9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Breaks `python313Packages.docling-parse`.
+Thankyou sm for merging my prs!

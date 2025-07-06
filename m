@@ -1,57 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tpm2: check kernel config if TCG_CRB is available
-Date: Sun, 06 Jul 2025 22:06:36 +0000
-Message-ID: <423032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tpm2: check kernel config if TCG_CRB is available
+Date: Sun, 06 Jul 2025 22:06:37 +0000
+Message-ID: <423032.patch.b80f3cd50a32@nixpkgs.nixlore.dev>
+In-Reply-To: <423032@nixpkgs.nixlore.dev>
+References: <423032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423032/commits/b80f3cd50a329c2780316b19f3a1d14b3df57a59
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 With the Raspberry Pi 4 kernel I got the following error:
-```
+
 linux-rpi> root module: tpm-tis
 linux-rpi>   copying dependency: /nix/store/difr7fjwgg5dnl5zj3fv6g9hby2c4kyb-linux-rpi-6.6.51-stable_20241008-modules/lib/modules/6.6.51/kernel/drivers/char/tpm/tpm.ko.xz
 linux-rpi>   copying dependency: /nix/store/difr7fjwgg5dnl5zj3fv6g9hby2c4kyb-linux-rpi-6.6.51-stable_20241008-modules/lib/modules/6.6.51/kernel/drivers/char/tpm/tpm_tis_core.ko.xz
 linux-rpi>   copying dependency: /nix/store/difr7fjwgg5dnl5zj3fv6g9hby2c4kyb-linux-rpi-6.6.51-stable_20241008-modules/lib/modules/6.6.51/kernel/drivers/char/tpm/tpm_tis.ko.xz
 linux-rpi> root module: tpm-crb
 linux-rpi> modprobe: FATAL: Module tpm-crb not found in directory /nix/store/difr7fjwgg5dnl5zj3fv6g9hby2c4kyb-linux-rpi-6.6.51-stable_20241008-modules/lib/modules/6.6.51
-```
-Idea copied from https://github.com/NixOS/nixpkgs/pull/189676/files#r1020393709
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/system/boot/systemd/tpm2.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423032
-base-commit: 6a7d91d53ac0fdf6dffac103b616a548938f84fc
+diff --git a/nixos/modules/system/boot/systemd/tpm2.nix b/nixos/modules/system/boot/systemd/tpm2.nix
+index dcdd08b24783..94dad6b48fc6 100644
+--- a/nixos/modules/system/boot/systemd/tpm2.nix
++++ b/nixos/modules/system/boot/systemd/tpm2.nix
+@@ -67,9 +67,7 @@
+         boot.initrd.availableKernelModules = [
+           "tpm-tis"
+         ]
+-        ++ lib.optional (
+-          !(pkgs.stdenv.hostPlatform.isRiscV64 || pkgs.stdenv.hostPlatform.isArmv7)
+-        ) "tpm-crb";
++        ++ lib.optional (config.boot.kernelPackages.kernel.config.isEnabled "TCG_CRB") "tpm-crb";
+         boot.initrd.systemd.storePaths = [
+           pkgs.tpm2-tss
+           "${cfg.package}/lib/systemd/systemd-tpm2-setup"

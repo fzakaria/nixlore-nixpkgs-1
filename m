@@ -1,15 +1,17 @@
-From: "wvhulle" <wvhulle@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcpm-aider: init at 1.2.0
-Date: Sun, 06 Jul 2025 11:20:03 +0000
-Message-ID: <422791.c3041335972@nixpkgs.nixlore.dev>
-In-Reply-To: <422791@nixpkgs.nixlore.dev>
-References: <422791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [staging-next] Pile of assorted fixes found while rebuilding my flake
+Date: Sun, 06 Jul 2025 11:20:20 +0000
+Message-ID: <422890.r2991189346@nixpkgs.nixlore.dev>
+In-Reply-To: <422890@nixpkgs.nixlore.dev>
+References: <422890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422791#issuecomment-3041335972
-X-GitHub-Login: wvhulle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890#pullrequestreview-2991189346
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed feedback, waiting for CI
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

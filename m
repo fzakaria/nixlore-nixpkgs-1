@@ -1,38 +1,24 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland: 1.23.1 -> 1.24.0
-Date: Sun, 06 Jul 2025 20:56:25 +0000
-Message-ID: <423023.patch.27063df46af3@nixpkgs.nixlore.dev>
-In-Reply-To: <423023@nixpkgs.nixlore.dev>
-References: <423023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bosh-cli: reference casual openssh
+Date: Sun, 06 Jul 2025 20:56:32 +0000
+Message-ID: <423021.rc2188603330@nixpkgs.nixlore.dev>
+In-Reply-To: <423021.patch.de2b0ffc0bcc@nixpkgs.nixlore.dev>
+References: <423021@nixpkgs.nixlore.dev> <423021.patch.de2b0ffc0bcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423023/commits/27063df46af3631e094d9ec5dcf3f3af28de82a6
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423021#discussion_r2188603330
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wayland/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bo/bosh-cli/package.nix b/pkgs/by-name/bo/bosh-cli/package.nix
+> @@ -24,14 +24,15 @@ buildGoModule rec {
+>    '';
+>  
+>    nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ (openssh.override({ withSecurityKey = false; withFIDO = false; withPAM = false; })) ];
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 388184f03da0..36537ef3622a 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wayland";
--  version = "1.23.1";
-+  version = "1.24.0";
- 
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://gitlab.freedesktop.org/wayland/wayland/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
--    hash = "sha256-hk+yqDmeLQ7DnVbp2bdTwJN3W+rcYCLOgfRBkpqB5e0=";
-+    hash = "sha256-gokkh6Aa1nszTsqDtUMXp8hqA6ic+trP71IR8RpdBTY=";
-   };
- 
-   patches = [
+`buildInputs` is only for libraries to link against, not for runtime executables. The original commit was better. 
+
+Also format the file

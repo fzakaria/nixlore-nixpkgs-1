@@ -1,30 +1,15 @@
-From: "bricked-dev" <bricked-dev@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildMozillaMach: add release passthru
-Date: Sun, 06 Jul 2025 14:41:39 +0000
-Message-ID: <422944.c3041841674@nixpkgs.nixlore.dev>
-In-Reply-To: <422944@nixpkgs.nixlore.dev>
-References: <422944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-k8s-go: 0.3.5 -> 0.4.0
+Date: Sun, 06 Jul 2025 14:43:09 +0000
+Message-ID: <422710.c3041847392@nixpkgs.nixlore.dev>
+In-Reply-To: <422710@nixpkgs.nixlore.dev>
+References: <422710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422944#issuecomment-3041841674
-X-GitHub-Login: bricked-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422710#issuecomment-3041847392
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand [this](https://github.com/NixOS/nixpkgs/actions/runs/16100036201/job/45427987852?pr=422944#step:5:607) build error:
-
-```console
-       >        error: attribute 'version' missing
-       >        at /nix/store/wh16bfiml8j74hq1yzdgb1pfnagpk2ad-source/pkgs/applications/networking/browsers/librewolf/default.nix:22:5:
-       >            21|     packageVersion
-       >            22|     version
-       >              |     ^
-       >            23|     extraConfigureFlags
-```
-
-The referenced code is here:
-https://github.com/NixOS/nixpkgs/blob/9fde94ef12d4f7653281fdfe5f356bf243fca84e/pkgs/applications/networking/browsers/librewolf/default.nix#L20-L22
-
-The version attribute should be defined here:
-https://github.com/NixOS/nixpkgs/blob/9fde94ef12d4f7653281fdfe5f356bf243fca84e/pkgs/applications/networking/browsers/librewolf/src.nix#L11
+@NixOS/nixpkgs-merge-bot merge

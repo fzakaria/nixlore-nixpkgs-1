@@ -1,35 +1,27 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "nixos/dovecot: improve and harden systemd unit"
-Date: Sun, 06 Jul 2025 16:36:13 +0000
-Message-ID: <422829.rc2188457896@nixpkgs.nixlore.dev>
-In-Reply-To: <422829.rc2188079839@nixpkgs.nixlore.dev>
-References: <422829@nixpkgs.nixlore.dev> <422829.rc2188079839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql.withPackages: add dev output
+Date: Sun, 06 Jul 2025 16:41:57 +0000
+Message-ID: <422969.rc2188459799@nixpkgs.nixlore.dev>
+In-Reply-To: <422969.patch.7451df7a5ee5@nixpkgs.nixlore.dev>
+References: <422969@nixpkgs.nixlore.dev> <422969.patch.7451df7a5ee5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422829#discussion_r2188457896
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422969#discussion_r2188459799
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -692,23 +692,69 @@ in
->  
->      environment.etc."dovecot/dovecot.conf".source = cfg.configFile;
->  
-> -    systemd.services.dovecot2 = {
-> +    systemd.services.dovecot = {
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -641,76 +641,84 @@ let
+> [...]
+> +                  makeBinaryWrapper
+> +                  postgresql
+> +                  ;
+> +              } (ps: installedExtensions ++ f' ps);
+> +          };
+> +        }).overrideAttrs
+> +          {
+> +            # buildEnv doesn't support passing `outputs`, so going via overrideAttrs.
 
-This is the reason why I originally suggested 
-
-
-```suggestion
-    systemd.services.dovecot2 = {
-      name = "dovecot";
-```
-
-btw; however ideally of course the attr and service name match up.
-
-> Now I Just need to find a clean way in nixos-mailserver to understand whether dovecot or dovecot2 is the unit name used.
-
-Add an internal option services.dovecot2.serviceNameIsDovecot, set it to true here and check whether it exists and is true in nixos-mailserver? Kinda awful but works (:
+Not a big fan of this, but OK.

@@ -1,15 +1,20 @@
-From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.ms-azuretools.vscode-containers: init at 2.0.3
-Date: Sun, 06 Jul 2025 18:00:40 +0000
-Message-ID: <422902.c3042312991@nixpkgs.nixlore.dev>
-In-Reply-To: <422902@nixpkgs.nixlore.dev>
-References: <422902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] meshcentral: 1.1.44 -> 1.1.45
+Date: Sun, 06 Jul 2025 18:01:16 +0000
+Message-ID: <422986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422902#issuecomment-3042312991
-X-GitHub-Login: M0NsTeRRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've used output of `./pkgs/applications/editors/vscode/extensions/update_installed_exts.sh` script so it should be good now
+Bot-based backport to `release-25.05`, triggered by a label in #411960.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422986
+base-commit: 4d5ef9ea7c892e405a0862104966f90b81a973b4

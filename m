@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.compressai: disable tests that hang pytest on Darwin
-Date: Sun, 06 Jul 2025 03:26:36 +0000
-Message-ID: <422812.c3040684704@nixpkgs.nixlore.dev>
-In-Reply-To: <422812@nixpkgs.nixlore.dev>
-References: <422812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pyps4-2ndscreen: init at 1.3.1
+Date: Sun, 06 Jul 2025 03:37:12 +0000
+Message-ID: <422837.r2990937125@nixpkgs.nixlore.dev>
+In-Reply-To: <422837@nixpkgs.nixlore.dev>
+References: <422837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422812#issuecomment-3040684704
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422837#pullrequestreview-2990937125
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage this one is good to go.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

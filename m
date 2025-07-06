@@ -1,27 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Sat, 05 Jul 2025 16:21:20 +0000
-Message-ID: <416148.rc2187426486@nixpkgs.nixlore.dev>
-In-Reply-To: <416148.rc2187378516@nixpkgs.nixlore.dev>
-References: <416148@nixpkgs.nixlore.dev> <416148.rc2187378516@nixpkgs.nixlore.dev>
+Subject: Re: teams/stdenv: please consider adopting orphaned stdenv dependencies
+Date: Sun, 06 Jul 2025 16:24:40 +0000
+Message-ID: <416200.c3042174892@nixpkgs.nixlore.dev>
+In-Reply-To: <416200@nixpkgs.nixlore.dev>
+References: <416200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2187426486
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416200#issuecomment-3042174892
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-> @@ -0,0 +1,590 @@
-> [...]
-> +      };
-> +      openFirewall = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = false;
-> +        description = ''
-> +          Whether to open TCP ports 80 and 443, and UDP port 51820 in the firewall for the Pangolin service(s).
-> +        '';
-> +      };
-
-Neat trick, TIL :)
+Any progress on this? We have *many* unmaintained packages, some in stdenv and many many more in even minimal VMs. It'd be good if these central software components got the maintenance they need...

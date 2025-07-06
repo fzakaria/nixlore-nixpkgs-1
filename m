@@ -1,12 +1,12 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Fix native stdenv build on ppc64
-Date: Sun, 06 Jul 2025 16:34:52 +0000
-Message-ID: <421280.rc2188457548@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 16:51:04 +0000
+Message-ID: <421280.rc2188467535@nixpkgs.nixlore.dev>
 In-Reply-To: <421280.rc2183176477@nixpkgs.nixlore.dev>
 References: <421280@nixpkgs.nixlore.dev> <421280.rc2183176477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280#discussion_r2188457548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280#discussion_r2188467535
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    else if stdenv.hostPlatform.isPower64 then
 > +      # x <= 1.0L assertion fails. Maybe an issue with long double behaviour - on POWER, IBM double-double implementation is used instead of an IEEE 754 compliant one.
 
-Sent a mail to the ML, will add a link to it as a comment in the affected packages once it shows up in the mail archive.
+https://lists.gnu.org/archive/html/bug-gnulib/2025-07/msg00021.html

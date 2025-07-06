@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] rsrpc: init at 0.24.2
-Date: Sun, 06 Jul 2025 17:49:21 +0000
-Message-ID: <422904.merged.1751824161@nixpkgs.nixlore.dev>
-In-Reply-To: <422904@nixpkgs.nixlore.dev>
-References: <422904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoekt: 3.7.2-2-unstable-2025-06-26 -> 3.7.2-2-unstable-2025-06-27
+Date: Sun, 06 Jul 2025 17:51:46 +0000
+Message-ID: <422892.merged.1751824306@nixpkgs.nixlore.dev>
+In-Reply-To: <422892@nixpkgs.nixlore.dev>
+References: <422892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422892
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4d5ef9ea7c892e405a0862104966f90b81a973b4.
+Merged into master as e4097b55758cfaa13336857214f83f74b593b7c5.

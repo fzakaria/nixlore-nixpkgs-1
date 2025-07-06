@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/monero: add `environmentFile` option
-Date: Sun, 06 Jul 2025 12:02:49 +0000
-Message-ID: <421759.merged.1751803369@nixpkgs.nixlore.dev>
-In-Reply-To: <421759@nixpkgs.nixlore.dev>
-References: <421759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webrtc-audio-processing: fix build with gcc15
+Date: Sun, 06 Jul 2025 12:53:42 +0000
+Message-ID: <421991.c3041442589@nixpkgs.nixlore.dev>
+In-Reply-To: <421991@nixpkgs.nixlore.dev>
+References: <421991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421759
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421991#issuecomment-3041442589
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a473d6701358974f67f646c80344ada2c649cfd.
+Done in https://github.com/NixOS/nixpkgs/commit/74a074a92b44112cab540f3a42eb5d4281f0c0e9.

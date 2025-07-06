@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
-Date: Sun, 06 Jul 2025 06:31:47 +0000
-Message-ID: <422562.c3041000069@nixpkgs.nixlore.dev>
-In-Reply-To: <422562@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: use electron_36 as required by upstream
+Date: Sun, 06 Jul 2025 06:32:55 +0000
+Message-ID: <422852.c3041003119@nixpkgs.nixlore.dev>
+In-Reply-To: <422852@nixpkgs.nixlore.dev>
+References: <422852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3041000069
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422852#issuecomment-3041003119
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess so?
+it has
+![изображение](https://github.com/user-attachments/assets/ee9d885d-446f-4084-b832-ef6b21c164de)

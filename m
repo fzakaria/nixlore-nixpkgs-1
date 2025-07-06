@@ -1,37 +1,36 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stdenv: structuredAttrs breaks phases when nested lists are present in inputs
-Date: Sun, 06 Jul 2025 18:10:47 +0000
-Message-ID: <422989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop mrityunjaygr8
+Date: Sun, 06 Jul 2025 18:11:48 +0000
+Message-ID: <422990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422989
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422990
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example:
+Inactive since April 2023.
 
-```
-let
-  pkgs = import ./. { };
-in
-pkgs.stdenv.mkDerivation {
-  pname = "example";
-  version = "0.0.1";
+Added two packages, left one review, then was never seen again for the other 13-14 PRs:
 
-  dontUnpack = true;
+https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr%20involves%3Amrityunjaygr8%20
 
-  __structuredAttrs = true;
+Still active on GitHub apparently.
 
-  buildInputs = [
-    pkgs.meson
-    [ pkgs.hello ]
-  ];
-}
-```
+@mrityunjaygr8 do you still intend to maintain these packages?
 
-With `[ pkgs.hello ]` in the inputs list, `mesonConfigurePhase` does not run. Removing it makes the phase run as intended. This is extremely footgunny and we need to fix that.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/422989
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422990
+base-commit: e4097b55758cfaa13336857214f83f74b593b7c5

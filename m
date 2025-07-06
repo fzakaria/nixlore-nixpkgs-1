@@ -1,43 +1,36 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python313Packages.geventhttpclient: 2.3.3 -> 2.3.4
-Date: Sun, 06 Jul 2025 09:22:17 +0000
-Message-ID: <422890.patch.9fc5cfc3dfb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] libqalculate: remove doxygen hack
+Date: Sun, 06 Jul 2025 09:22:18 +0000
+Message-ID: <422890.patch.0e49a8d5a6eb@nixpkgs.nixlore.dev>
 In-Reply-To: <422890@nixpkgs.nixlore.dev>
 References: <422890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890/commits/9fc5cfc3dfb2dac7e53d7bb06707e01f8cb7c535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890/commits/0e49a8d5a6ebd6d1e3c27c32b42b8979dd2684cf
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/geventhttpclient/geventhttpclient/compare/refs/tags/2.3.3...refs/tags/2.3.4
-
-Changelog: https://github.com/geventhttpclient/geventhttpclient/releases/tag/2.3.4
+Doesn't actually work, the build system calls it correctly
 ---
- pkgs/development/python-modules/geventhttpclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libqalculate/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/geventhttpclient/default.nix b/pkgs/development/python-modules/geventhttpclient/default.nix
-index d3a615957f55..cdcfe2a80f1f 100644
---- a/pkgs/development/python-modules/geventhttpclient/default.nix
-+++ b/pkgs/development/python-modules/geventhttpclient/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/by-name/li/libqalculate/package.nix b/pkgs/by-name/li/libqalculate/package.nix
+index c665e4bce2bb..28220adbc9a4 100644
+--- a/pkgs/by-name/li/libqalculate/package.nix
++++ b/pkgs/by-name/li/libqalculate/package.nix
+@@ -75,12 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail '"gnuplot - ' '"${gnuplotBinary} - '
+   '';
  
- buildPythonPackage rec {
-   pname = "geventhttpclient";
--  version = "2.3.3";
-+  version = "2.3.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     tag = version;
-     # TODO: unvendor llhttp
-     fetchSubmodules = true;
--    hash = "sha256-0ltTmF09EKs+55Mitfe5vxPjmCtnhla6q6SAvhyIQPk=";
-+    hash = "sha256-X85co03fMG7OSpkL02n3ektRNzu7oHChtwZzkspsSTk=";
-   };
- 
-   build-system = [ setuptools ];
+-  preBuild = ''
+-    pushd docs/reference
+-    doxygen Doxyfile
+-    popd
+-  '';
+-
+   meta = {
+     description = "Advanced calculator library";
+     homepage = "http://qalculate.github.io";

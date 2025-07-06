@@ -1,15 +1,22 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bosh-cli: reference casual openssh
-Date: Sun, 06 Jul 2025 20:56:37 +0000
-Message-ID: <423021.r2991673180@nixpkgs.nixlore.dev>
-In-Reply-To: <423021@nixpkgs.nixlore.dev>
-References: <423021@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 20:56:59 +0000
+Message-ID: <423021.rc2188603604@nixpkgs.nixlore.dev>
+In-Reply-To: <423021.rc2188603330@nixpkgs.nixlore.dev>
+References: <423021@nixpkgs.nixlore.dev> <423021.rc2188603330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423021#pullrequestreview-2991673180
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423021#discussion_r2188603604
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/bo/bosh-cli/package.nix b/pkgs/by-name/bo/bosh-cli/package.nix
+> @@ -24,14 +24,15 @@ buildGoModule rec {
+>    '';
+>  
+>    nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ (openssh.override({ withSecurityKey = false; withFIDO = false; withPAM = false; })) ];
+
+its in draft, you need to wait 10 minutes :)

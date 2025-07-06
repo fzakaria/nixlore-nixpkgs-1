@@ -1,29 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add two MCP servers for use with the Lean proof assistant
-Date: Sun, 06 Jul 2025 07:21:15 +0000
-Message-ID: <422796.rc2188078633@nixpkgs.nixlore.dev>
-In-Reply-To: <422796.patch.6baae1d7eed1@nixpkgs.nixlore.dev>
-References: <422796@nixpkgs.nixlore.dev> <422796.patch.6baae1d7eed1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "nixos/dovecot: improve and harden systemd unit"
+Date: Sun, 06 Jul 2025 07:23:44 +0000
+Message-ID: <422829.c3041082055@nixpkgs.nixlore.dev>
+In-Reply-To: <422829@nixpkgs.nixlore.dev>
+References: <422829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422796#discussion_r2188078633
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422829#issuecomment-3041082055
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lean-lsp-mcp/package.nix b/pkgs/by-name/le/lean-lsp-mcp/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +  version = "0.3.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "oOo0oOo";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-hCEbVoxiUBRysDiNvZyx9nZTxbaAQsgsQTiQvhyLosM=";
-
-```suggestion
-    hash = "sha256-hCEbVoxiUBRysDiNvZyx9nZTxbaAQsgsQTiQvhyLosM=";
-```
+Just a hint:
+Renaming the systemd service also broke my config because i had overrides setup for `dovecot2.service`.
+We should at least include an assertion or something on the old service name to make it fail for people still using it.

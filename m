@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nekomeowww" <nekomeowww@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.50.1 -> 3.50.2
-Date: Sun, 06 Jul 2025 10:10:02 +0000
-Message-ID: <420837.merged.1751796602@nixpkgs.nixlore.dev>
-In-Reply-To: <420837@nixpkgs.nixlore.dev>
-References: <420837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airi: init at 0.7.0
+Date: Sun, 06 Jul 2025 11:19:07 +0000
+Message-ID: <420632.rc2188194365@nixpkgs.nixlore.dev>
+In-Reply-To: <420632.rc2187970342@nixpkgs.nixlore.dev>
+References: <420632@nixpkgs.nixlore.dev> <420632.rc2187970342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420837
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420632#discussion_r2188194365
+X-GitHub-Login: nekomeowww
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2d01f41e02400e149b995d751376baeb7361ee29.
+> diff --git a/pkgs/by-name/ai/airi-tamagotchi/package.nix b/pkgs/by-name/ai/airi-tamagotchi/package.nix
+> @@ -0,0 +1,171 @@
+> +{
+> +  lib,
+> +  stdenvNoCC,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  autoPatchelfHook,
+> +  cargo-tauri,
+> +  cudaPackages,
+
+Yes. After [fix(stage-tamagotchi): windows build](https://github.com/moeru-ai/airi/commit/87c799c4ff92e5a578e332b526ba1b100225532c), it's possible to build without CUDA. Sorry for my previous implementation.

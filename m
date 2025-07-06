@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: fix build for riscv64-linux
-Date: Sun, 06 Jul 2025 12:50:29 +0000
-Message-ID: <422903.r2991247162@nixpkgs.nixlore.dev>
-In-Reply-To: <422903@nixpkgs.nixlore.dev>
-References: <422903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontforge: remove unused uthash dependency
+Date: Sun, 06 Jul 2025 12:50:32 +0000
+Message-ID: <422906.c3041437971@nixpkgs.nixlore.dev>
+In-Reply-To: <422906@nixpkgs.nixlore.dev>
+References: <422906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422903#pullrequestreview-2991247162
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422906#issuecomment-3041437971
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+@wolfgangwalther take a look at this ofBorg label addition!

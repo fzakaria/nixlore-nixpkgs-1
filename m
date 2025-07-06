@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v4l-utils: fix build for musl
-Date: Sun, 06 Jul 2025 16:57:00 +0000
-Message-ID: <422973.c3042208535@nixpkgs.nixlore.dev>
-In-Reply-To: <422973@nixpkgs.nixlore.dev>
-References: <422973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-mitm: remove override for paramiko
+Date: Sun, 06 Jul 2025 16:59:49 +0000
+Message-ID: <422955.c3042209890@nixpkgs.nixlore.dev>
+In-Reply-To: <422955@nixpkgs.nixlore.dev>
+References: <422955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422973#issuecomment-3042208535
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422955#issuecomment-3042209890
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Note that on current staging a dependency fails to build, which I'm working on with upstream. I tested this on top of https://github.com/alyssais/nixpkgs/commit/9e25ab57b1ca9976934e3094c78ddcfeeaae87be.)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422955`
+Commit: `6675bb5710be535e66914c013d7087fd71f44cb2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ssh-mitm
+- ssh-mitm.dist

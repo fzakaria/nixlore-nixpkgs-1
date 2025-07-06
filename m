@@ -1,19 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] walker 0.12.23 -> 0.12.28
-Date: Sun, 06 Jul 2025 11:12:29 +0000
-Message-ID: <422876.r2991157501@nixpkgs.nixlore.dev>
-In-Reply-To: <422876@nixpkgs.nixlore.dev>
-References: <422876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stalwart-mail: Fix spam-filter missing from `/etc`
+Date: Sun, 06 Jul 2025 11:12:31 +0000
+Message-ID: <422909.rc2188166660@nixpkgs.nixlore.dev>
+In-Reply-To: <422909.rc2188162843@nixpkgs.nixlore.dev>
+References: <422909@nixpkgs.nixlore.dev> <422909.rc2188162843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422876#pullrequestreview-2991157501
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422909#discussion_r2188166660
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/st/stalwart-mail/spam-filter.nix b/pkgs/by-name/st/stalwart-mail/spam-filter.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "Spam Filter Rules";
+> +    homepage = "https://github.com/stalwartlabs/spam-filter";
+> +    changelog = "https://github.com/stalwartlabs/spam-filter/blob/${src.tag}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
 
-Anyway, it builds successfully (although for 12 minutes, both build and test). Welcome to Nixpkgs and good luck nixing
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+Thank you :)

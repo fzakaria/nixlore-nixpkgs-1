@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gel: 7.3.0 -> 7.7.0
-Date: Sun, 06 Jul 2025 02:29:38 +0000
-Message-ID: <419762.c3040566112@nixpkgs.nixlore.dev>
-In-Reply-To: <419762@nixpkgs.nixlore.dev>
-References: <419762@nixpkgs.nixlore.dev>
+Subject: Re: Can't create any project in UnityHub
+Date: Sun, 06 Jul 2025 03:51:06 +0000
+Message-ID: <419634.c3040743196@nixpkgs.nixlore.dev>
+In-Reply-To: <419634@nixpkgs.nixlore.dev>
+References: <419634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419762#issuecomment-3040566112
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419634#issuecomment-3040743196
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ifiokjr thank you !
+@aabizri is the symlink solution recommended right now to fix the issue? or is there something else in place that means I should hold of before patching?

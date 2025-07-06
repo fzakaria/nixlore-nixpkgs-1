@@ -1,17 +1,17 @@
-From: "kusold" <kusold@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmagent fails to build if the configuration contains environment variables
-Date: Wed, 25 Jun 2025 14:39:21 +0000
-Message-ID: <367447.c3005043955@nixpkgs.nixlore.dev>
-In-Reply-To: <367447@nixpkgs.nixlore.dev>
-References: <367447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chime: init at 0.7-unstable-2023-03-06
+Date: Sun, 06 Jul 2025 21:24:11 +0000
+Message-ID: <367491.r2991697444@nixpkgs.nixlore.dev>
+In-Reply-To: <367491@nixpkgs.nixlore.dev>
+References: <367491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367447#issuecomment-3005043955
-X-GitHub-Login: kusold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367491#pullrequestreview-2991697444
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also applies to `services.victoriametrics`: https://github.com/NixOS/nixpkgs/pull/353950
+Approved.
 
-AlertManager has an option to disable the config check, and the same approach should work here: https://github.com/NixOS/nixpkgs/blob/c7ab75210cb8cb16ddd8f290755d9558edde7ee1/nixos/modules/services/monitoring/prometheus/alertmanager.nix#L11-L19
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

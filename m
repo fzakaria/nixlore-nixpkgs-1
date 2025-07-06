@@ -1,24 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [staging-next] Pile of assorted fixes found while rebuilding my flake
-Date: Sun, 06 Jul 2025 10:42:26 +0000
-Message-ID: <422890.rc2188159204@nixpkgs.nixlore.dev>
-In-Reply-To: <422890.rc2188156583@nixpkgs.nixlore.dev>
-References: <422890@nixpkgs.nixlore.dev> <422890.rc2188156583@nixpkgs.nixlore.dev>
+Subject: Re: nixos/postgresql: fails to run in nixos-unstable (25.11.20250704.5c724ed)
+Date: Sun, 06 Jul 2025 10:44:09 +0000
+Message-ID: <422835.c3041305516@nixpkgs.nixlore.dev>
+In-Reply-To: <422835@nixpkgs.nixlore.dev>
+References: <422835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890#discussion_r2188159204
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422835#issuecomment-3041305516
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/frameworks/kimageformats/default.nix b/pkgs/kde/frameworks/kimageformats/default.nix
-> @@ -15,7 +15,8 @@ mkKdeDerivation {
->    extraBuildInputs = [
->      libheif
->      libjxl
-> -    libavif
-> +    # FIXME: cmake files are broken, disabled for now
-> +    # libavif
-
-No, this is entirely our problem, #417080.
+Yeah, there is *very* likely a custom post-start script involved. My bet is that it uses `$PSQL`, but this variable is not set anymore. We switched to providing `psql` on `PATH` and caling it as `psql`. It's good that this fails, though, because the current post-start script needs to be adjusted after #403645 anyway.

@@ -1,12 +1,12 @@
 From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-statuses: init at 0.3.1
-Date: Sun, 06 Jul 2025 09:22:43 +0000
-Message-ID: <422885.rc2188128452@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 09:22:55 +0000
+Message-ID: <422885.rc2188128492@nixpkgs.nixlore.dev>
 In-Reply-To: <422885.patch.07b4778c42d7@nixpkgs.nixlore.dev>
 References: <422885@nixpkgs.nixlore.dev> <422885.patch.07b4778c42d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422885#discussion_r2188128452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422885#discussion_r2188128492
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,6 +17,11 @@ Content-Transfer-Encoding: 8bit
 > +{
 > +  lib,
 > +
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  fetchpatch,
+> +
+> +  # nativeBuildInputs
 
 ```suggestion
 ```

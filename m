@@ -1,87 +1,93 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.bytesrw: init at 0.1.0
-Date: Sun, 06 Jul 2025 17:00:24 +0000
-Message-ID: <422974.patch.87b82644db67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.jsont: init at 0.1.1
+Date: Sun, 06 Jul 2025 17:00:25 +0000
+Message-ID: <422974.patch.835238f0437c@nixpkgs.nixlore.dev>
 In-Reply-To: <422974@nixpkgs.nixlore.dev>
 References: <422974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422974/commits/87b82644db67d6ec811ab6652606a5e86ae18c22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422974/commits/835238f0437c3f7add881967530934ae83012f94
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/bytesrw/default.nix         | 48 +++++++++++++++++++
+ .../ocaml-modules/jsont/default.nix           | 54 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/bytesrw/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/jsont/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/bytesrw/default.nix b/pkgs/development/ocaml-modules/bytesrw/default.nix
+diff --git a/pkgs/development/ocaml-modules/jsont/default.nix b/pkgs/development/ocaml-modules/jsont/default.nix
 new file mode 100644
-index 000000000000..4894c14df29f
+index 000000000000..9703155b11f7
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/bytesrw/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/ocaml-modules/jsont/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  fetchzip,
-+  libblake3,
-+  libmd,
-+  xxHash,
-+  zlib,
-+  zstd,
 +  buildTopkgPackage,
++  brr,
++  bytesrw,
++  cmdliner,
 +}:
 +
 +buildTopkgPackage rec {
-+  pname = "bytesrw";
-+  version = "0.1.0";
++  pname = "jsont";
++  version = "0.1.1";
 +
 +  minimalOCamlVersion = "4.14.0";
 +
 +  src = fetchzip {
-+    url = "https://erratique.ch/software/bytesrw/releases/bytesrw-${version}.tbz";
-+    hash = "sha256-leH3uo5Q8ba22A/Mbl9pio0tW/IxCTGp77Cra7l4D80=";
++    url = "https://erratique.ch/software/jsont/releases/jsont-${version}.tbz";
++    hash = "sha256-bLbTfRVz/Jzuy2LnQeTEHQGojfA34M+Xj7LODpBAVK4=";
 +  };
 +
-+  # docs say these are optional, but buildTopkgPackage doesn’t handle missing
-+  # dependencies
++  # docs say these dependendencies are optional, but buildTopkgPackage doesn’t
++  # handle missing dependencies
 +
 +  buildInputs = [
-+    libblake3
-+    libmd
-+    xxHash
-+    zlib
-+    zstd
++    cmdliner
++  ];
++
++  propagatedBuildInputs = [
++    brr
++    bytesrw
 +  ];
 +
 +  meta = {
-+    description = "composable, memory efficient, byte stream readers and writers compatible with effect-based concurrency";
++    description = "declarative JSON data manipulation";
 +    longDescription = ''
-+      Bytesrw extends the OCaml Bytes module with composable, memory efficient,
-+      byte stream readers and writers compatible with effect-based concurrency.
++      Jsont is an OCaml library for declarative JSON data manipulation. it
++      provides:
 +
-+      Except for byte slice life-times, these abstractions intentionnaly
-+      separate away ressource management and the specifics of reading and
-+      writing bytes.
++      • Combinators for describing JSON data using the OCaml values of your
++        choice. The descriptions can be used by generic functions to decode,
++        encode, query and update JSON data without having to construct a
++        generic JSON representation
++      • A JSON codec with optional text location tracking and best-effort
++        layout preservation. The codec is compatible with effect-based
++        concurrency.
++
++      The descriptions are independent from the codec and can be used by
++      third-party processors or codecs.
 +    '';
-+    homepage = "https://erratique.ch/software/bytesrw";
++    homepage = "https://erratique.ch/software/jsont";
 +    license = lib.licenses.isc;
 +    maintainers = with lib.maintainers; [ toastal ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5ccb767f9f93..5be7ecaf6532 100644
+index 5be7ecaf6532..aa6267c2c585 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -141,6 +141,8 @@ let
+@@ -952,6 +952,8 @@ let
  
-         bwd = callPackage ../development/ocaml-modules/bwd { };
+         jsonm = callPackage ../development/ocaml-modules/jsonm { };
  
-+        bytesrw = callPackage ../development/ocaml-modules/bytesrw { };
++        jsont = callPackage ../development/ocaml-modules/jsont { };
 +
-         bytestring = callPackage ../development/ocaml-modules/bytestring { };
+         jsonrpc = callPackage ../development/ocaml-modules/ocaml-lsp/jsonrpc.nix { };
  
-         bz2 = callPackage ../development/ocaml-modules/bz2 { };
+         junit = callPackage ../development/ocaml-modules/junit { };

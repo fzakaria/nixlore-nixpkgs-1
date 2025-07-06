@@ -1,13 +1,13 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gz-math: init at 9.1.0
-Date: Sat, 05 Jul 2025 17:37:01 +0000
-Message-ID: <401753.rc2187510850@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 13:42:32 +0000
+Message-ID: <401753.rc2188297413@nixpkgs.nixlore.dev>
 In-Reply-To: <401753.rc2108919839@nixpkgs.nixlore.dev>
 References: <401753@nixpkgs.nixlore.dev> <401753.rc2108919839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#discussion_r2187510850
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#discussion_r2188297413
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "-DPYTHON_EXECUTABLE=${python3Packages.python}/bin/python"
 > +      "-DPython3_EXECUTABLE=${python3Packages.python}/bin/python"
 
-This seems unfair. I think both point are valid and easily actionable.
+What do you mean by unfair? The lines of code he refers to are no longer in the code. How am I supposed to answer this question?

@@ -1,26 +1,58 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn2nix: regenerate lockfile
-Date: Sun, 06 Jul 2025 19:06:10 +0000
-Message-ID: <423003.patch.96d3d9133baa@nixpkgs.nixlore.dev>
-In-Reply-To: <423003@nixpkgs.nixlore.dev>
-References: <423003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui{,-beta}: Re-enable Wayland support
+Date: Sun, 06 Jul 2025 19:08:35 +0000
+Message-ID: <422792.c3042345166@nixpkgs.nixlore.dev>
+In-Reply-To: <422792@nixpkgs.nixlore.dev>
+References: <422792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423003/commits/96d3d9133baae4e985cfa76dd722d0654d15c4d5
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422792#issuecomment-3042345166
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes some vulnerabilities in dependencies.
----
- .../tools/yarn2nix-moretea/yarn.nix           | 2158 +++++++++-----
- .../tools/yarn2nix-moretea/yarn2nix/yarn.lock | 2564 +++++++++++------
- 2 files changed, 3044 insertions(+), 1678 deletions(-)
+> After fixing the build, it doesn't seem to resolve issue for me. cant copy out of 1password still on hyprland, sadly.
 
-[nixlore: this patch is 396984 bytes, so its hunks are left out. The file headers below are complete.]
+This is my test setup with `nixpkgs` flake input pointing to `github:nixos/nixpkgs/refs/pull/422792/head`
 
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn.nix b/pkgs/development/tools/yarn2nix-moretea/yarn.nix
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.lock b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.lock
+```
+nix-repl> flake.inputs.nixpkgs.sourceInfo
+{
+  lastModified = 1751811877;
+  lastModifiedDate = "20250706142437";
+  narHash = "sha256-3zqXduUO70BFtDQe62NUOqR5LorbBaorzHlH1MTZ8cs=";
+  outPath = "/nix/store/zwv9nkanibn3lxk0fb9y1p6iqahy0g5k-source";
+  rev = "cea6d77f662d2b06b714c44d5df4a7eae7df9ed7";
+  shortRev = "cea6d77";
+}
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/96d3d9133baae4e985cfa76dd722d0654d15c4d5.patch
+nix-repl> config.programs._1password-gui.enable
+true
+
+nix-repl> :p config.programs._1password-gui.package.preFixup
+# makeWrapper defaults to makeBinaryWrapper due to wrapGAppsHook
+# but we need a shell wrapper specifically for `NIXOS_OZONE_WL`.
+# Electron is trying to open udev via dlopen()
+# and for some reason that doesn't seem to be impacted from the rpath.
+# Adding udev to LD_LIBRARY_PATH fixes that.
+# Make xdg-open overrideable at runtime.
+makeShellWrapper $out/share/1password/1password $out/bin/1password \
+  "${gappsWrapperArgs[@]}" \
+  --suffix PATH : /nix/store/ycs78inxj1xdsc5xyv1mlfbizqqkzmni-xdg-utils-1.2.1/bin \
+  --prefix LD_LIBRARY_PATH : /nix/store/2bg4m8ylkqdrsqvkxk7dgn219cpzmgzz-systemd-minimal-libs-257.6/lib \
+  --add-flags "\${NIXOS_OZONE_WL:+--ozone-platform-hint=auto}"
+```
+
+With `NIXOS_OZONE_WL=1` in the session, I can observe 1password is being run with the only flag it's passed:
+
+```
+% pgrep -af 1password\ --ozone
+86417 /nix/store/wcr3xjab99qddxr4m1cp83nqpw1yid49-1password-8.10.82/share/1password/1password --ozone-platform-hint=auto
+```
+
+I can visually observe if my 1P is running under Wayland by the presence of fractional scaling, but just to be sure I also check `xlsclients` to ensure it's not running under Xwayland.
+
+To be positively sure, I _think_ you can use `nixpkgs#lswt` to list Wayland top levels. Mutter doesn't support the required protocol for lswt but looks like Hyprland does (https://wayland.app/protocols/wlr-foreign-toplevel-management-unstable-v1)
+
+Clipboard access works for me under Gnome (Mutter).

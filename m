@@ -1,19 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-relay: 1.29.7 -> 1.30.0
-Date: Sun, 06 Jul 2025 13:01:38 +0000
-Message-ID: <422910.r2991256011@nixpkgs.nixlore.dev>
-In-Reply-To: <422910@nixpkgs.nixlore.dev>
-References: <422910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-25.05] chafa: 1.14.5 -> 1.16.2
+Date: Sun, 06 Jul 2025 13:02:18 +0000
+Message-ID: <422935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422910#pullrequestreview-2991256011
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422935
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Manual backport of #409337 #422571 to `release-25.05`.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+- [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+    * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422935
+base-commit: 9d61874b45e64152efa594b47ab83f7893b9288f

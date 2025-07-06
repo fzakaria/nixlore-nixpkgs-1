@@ -1,29 +1,29 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.yargc: init at 1.1.2
-Date: Sun, 06 Jul 2025 17:41:39 +0000
-Message-ID: <422982.patch.0e80b47e2f65@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.starlink-grpc-core: init at 1.2.3
+Date: Sun, 06 Jul 2025 17:41:40 +0000
+Message-ID: <422982.patch.3dc6001f94fc@nixpkgs.nixlore.dev>
 In-Reply-To: <422982@nixpkgs.nixlore.dev>
 References: <422982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422982/commits/0e80b47e2f6520dd6cfad5ef178f3d6f3b43539b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422982/commits/3dc6001f94fc01250197f0b47b4b8dfe237bc99a
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/yagrc/default.nix          | 57 +++++++++++++++++++
+ .../starlink-grpc-core/default.nix            | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/yagrc/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/starlink-grpc-core/default.nix
 
-diff --git a/pkgs/development/python-modules/yagrc/default.nix b/pkgs/development/python-modules/yagrc/default.nix
+diff --git a/pkgs/development/python-modules/starlink-grpc-core/default.nix b/pkgs/development/python-modules/starlink-grpc-core/default.nix
 new file mode 100644
-index 000000000000..885973956df7
+index 000000000000..f84b01013280
 --- /dev/null
-+++ b/pkgs/development/python-modules/yagrc/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/starlink-grpc-core/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,25 +32,25 @@ index 000000000000..885973956df7
 +  setuptools,
 +  setuptools-scm,
 +  grpcio,
-+  grpcio-reflection,
 +  protobuf,
-+  pytestCheckHook,
-+  pytest-grpc,
++  yagrc,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "yagrc";
-+  version = "1.1.2";
++  pname = "starlink-grpc-core";
++  version = "1.2.3";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "sparky8512";
-+    repo = "yagrc";
++    repo = "starlink-grpc-tools";
 +    tag = "v${version}";
-+    hash = "sha256-nqUzDJfLsI8n8UjfCuOXRG6T8ibdN6fSGPPxm5RJhQk=";
++    hash = "sha256-TXj8cU5abVIA81vEylYgZCIAUk31BppwRdHMl9kOEPQ=";
 +  };
++
++  pypaBuildFlags = [ "packaging" ];
 +
 +  build-system = [
 +    setuptools
@@ -59,38 +59,33 @@ index 000000000000..885973956df7
 +
 +  dependencies = [
 +    grpcio
-+    grpcio-reflection
 +    protobuf
++    yagrc
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-grpc
-+  ];
-+
-+  # tests fail due to pytest-grpc compatibility issues with newer grpcio versions
++  # no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "yagrc" ];
++  pythonImportsCheck = [ "starlink_grpc" ];
 +
 +  meta = {
-+    description = "Yet another gRPC reflection client";
-+    homepage = "https://github.com/sparky8512/yagrc";
-+    changelog = "https://github.com/sparky8512/yagrc/releases";
-+    license = lib.licenses.asl20;
++    description = "Core functions for Starlink gRPC communication";
++    homepage = "https://github.com/sparky8512/starlink-grpc-tools";
++    changelog = "https://github.com/sparky8512/starlink-grpc-tools/releases/tag/v${version}";
++    license = lib.licenses.unlicense;
 +    maintainers = [ lib.maintainers.jamiemagee ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a4e739e70e5b..b56d9758064c 100644
+index b56d9758064c..c68453554d2a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19735,6 +19735,8 @@ self: super: with self; {
+@@ -17116,6 +17116,8 @@ self: super: with self; {
  
-   yacs = callPackage ../development/python-modules/yacs { };
+   starline = callPackage ../development/python-modules/starline { };
  
-+  yagrc = callPackage ../development/python-modules/yagrc { };
++  starlink-grpc-core = callPackage ../development/python-modules/starlink-grpc-core { };
 +
-   yalesmartalarmclient = callPackage ../development/python-modules/yalesmartalarmclient { };
+   stashy = callPackage ../development/python-modules/stashy { };
  
-   yalexs = callPackage ../development/python-modules/yalexs { };
+   static3 = callPackage ../development/python-modules/static3 { };

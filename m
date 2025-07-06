@@ -1,26 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix native stdenv build on ppc64
-Date: Sun, 06 Jul 2025 17:22:14 +0000
-Message-ID: <421280.rc2188482755@nixpkgs.nixlore.dev>
-In-Reply-To: <421280.rc2188471524@nixpkgs.nixlore.dev>
-References: <421280@nixpkgs.nixlore.dev> <421280.rc2188471524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 13.0.10 -> 14.0.5
+Date: Sun, 06 Jul 2025 17:30:42 +0000
+Message-ID: <421369.c3042280226@nixpkgs.nixlore.dev>
+In-Reply-To: <421369@nixpkgs.nixlore.dev>
+References: <421369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280#discussion_r2188482755
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421369#issuecomment-3042280226
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
-> @@ -3,7 +3,8 @@
->    stdenv,
->    fetchurl,
->    updateAutotoolsGnuConfigScriptsHook,
-> -  withJitSealloc ? true,
-> +  # Causes consistent segfaults on ELFv1 PPC64 when trying to use Perl regex in gnugrep
-> +  withJitSealloc ? !(stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isAbiElfv1),
-
-Yeah, that makes sense. I think this is fine but would be nice to report it still.
-
-Enabling it is at least justified with "fix pcre jit in systemd units that set MemoryDenyWriteExecute=true like gitea", which does sound desirable…
+Maybe we could update this to 14.0.5 directly instead as it contains a lot of bugfixes.

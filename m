@@ -1,34 +1,36 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.Po4a: backport upstream test fix
-Date: Sun, 06 Jul 2025 11:14:37 +0000
-Message-ID: <422913.patch.68db9c0ed89b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "po4a: disable tests"
+Date: Sun, 06 Jul 2025 11:14:38 +0000
+Message-ID: <422913.patch.193cad7ea69b@nixpkgs.nixlore.dev>
 In-Reply-To: <422913@nixpkgs.nixlore.dev>
 References: <422913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422913/commits/68db9c0ed89bb269846124f1cbe6f9738ce170cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422913/commits/193cad7ea69bca6c648ece9b6f887bf662df6a15
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 0be5477be0b7345b58bcfde31f1aa7664ce18d5b.
+
+Fix is now applied.
 ---
- pkgs/development/perl-modules/Po4a/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/perl-modules/Po4a/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/development/perl-modules/Po4a/default.nix b/pkgs/development/perl-modules/Po4a/default.nix
-index 399149b839f1..19dca9e70b46 100644
+index 19dca9e70b46..9974cc217752 100644
 --- a/pkgs/development/perl-modules/Po4a/default.nix
 +++ b/pkgs/development/perl-modules/Po4a/default.nix
-@@ -62,6 +62,11 @@ buildPerlPackage rec {
-       url = "https://github.com/mquinson/po4a/commit/28fe52651eb8096d97d6bd3a97b3168522ba5306.patch";
-       hash = "sha256-QUXxkSzcnwRvU+2y2KoBXmtfE8qTZ2BV0StkJHqZehQ=";
-     })
-+    (fetchpatch {
-+      name = "gettext-0.25.patch";
-+      url = "https://github.com/mquinson/po4a/commit/7d88a5e59606a9a29ffe73325fff4a5ddb865d5c.patch";
-+      hash = "sha256-5x+EX++v7DxOHOZgRM2tv5eNN1Gy28f+qaqH27emZhk=";
-+    })
-   ];
+@@ -105,9 +105,7 @@ buildPerlPackage rec {
+   # https://git.alpinelinux.org/aports/tree/main/po4a/APKBUILD#n11
+   #
+   # Disabling tests on Darwin until https://github.com/NixOS/nixpkgs/issues/236560 is resolved.
+-  #
+-  # Disabling tests on linux (gettext-0.25): https://github.com/mquinson/po4a/issues/580
+-  doCheck = false;
++  doCheck = (!stdenv.hostPlatform.isMusl) && (!stdenv.hostPlatform.isDarwin);
  
-   # TODO: TermReadKey was temporarily removed from propagatedBuildInputs to unfreeze the build
+   checkPhase = ''
+     export SGML_CATALOG_FILES=${docbook_sgml_dtd_41}/sgml/dtd/docbook-4.1/docbook.cat

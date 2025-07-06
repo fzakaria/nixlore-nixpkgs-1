@@ -1,33 +1,15 @@
-From: "Robert James Hernandez" <rob@sarcasticadmin.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] js8call: add sarcasticadmin as maintainer
-Date: Sun, 06 Jul 2025 17:30:25 +0000
-Message-ID: <422981.patch.4693d31ff12c@nixpkgs.nixlore.dev>
-In-Reply-To: <422981@nixpkgs.nixlore.dev>
-References: <422981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ignition: 2.1.1 -> 2.1.2
+Date: Sun, 06 Jul 2025 17:32:55 +0000
+Message-ID: <422979.merged.1751823175@nixpkgs.nixlore.dev>
+In-Reply-To: <422979@nixpkgs.nixlore.dev>
+References: <422979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422981/commits/4693d31ff12c423e66f52eb10073e2eee6056600
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422979
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/js8call/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/radio/js8call/default.nix b/pkgs/applications/radio/js8call/default.nix
-index 413b2d1193ec..6b3a2ee76d7f 100644
---- a/pkgs/applications/radio/js8call/default.nix
-+++ b/pkgs/applications/radio/js8call/default.nix
-@@ -56,6 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://js8call.com/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ melling ];
-+    maintainers = with maintainers; [
-+      melling
-+      sarcasticadmin
-+    ];
-   };
- })
+Merged into master as 6b52eb609e56da8e699cb5cc9258419a738f0722.

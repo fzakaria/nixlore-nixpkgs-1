@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paraview: fix build by downgrading to python 3.12
-Date: Sun, 06 Jul 2025 22:23:58 +0000
-Message-ID: <422222.merged.1751840638@nixpkgs.nixlore.dev>
-In-Reply-To: <422222@nixpkgs.nixlore.dev>
-References: <422222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos: stop using/installing nettools by default
+Date: Sun, 06 Jul 2025 22:32:19 +0000
+Message-ID: <422270.merged.1751841139@nixpkgs.nixlore.dev>
+In-Reply-To: <422270@nixpkgs.nixlore.dev>
+References: <422270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422270
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54e784c56e3ab291c2b51c9c0794e28055ab6fcf.
+Merged into master as 5f9db3b50674c1ce5d2c4a78201559a3fed9d3d3.

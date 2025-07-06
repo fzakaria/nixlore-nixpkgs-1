@@ -1,23 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/pr: don't run Reviewers/request when the PR is a draft
-Date: Sun, 06 Jul 2025 14:11:57 +0000
-Message-ID: <422941.r2991347648@nixpkgs.nixlore.dev>
-In-Reply-To: <422941@nixpkgs.nixlore.dev>
-References: <422941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "nixos/dovecot: improve and harden systemd unit"
+Date: Sun, 06 Jul 2025 14:13:01 +0000
+Message-ID: <422829.rc2188334500@nixpkgs.nixlore.dev>
+In-Reply-To: <422829.rc2188079839@nixpkgs.nixlore.dev>
+References: <422829@nixpkgs.nixlore.dev> <422829.rc2188079839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422941#pullrequestreview-2991347648
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422829#discussion_r2188334500
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It doesn't do anything when the PR is a draft
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -692,23 +692,69 @@ in
+>  
+>      environment.etc."dovecot/dovecot.conf".source = cfg.configFile;
+>  
+> -    systemd.services.dovecot2 = {
+> +    systemd.services.dovecot = {
 
-That's not really true. It runs everything, *except* actually pinging the maintainers.
-
-This means:
-- on a `pull_request` trigger, we get test coverage when making changes to this file
-- on a `pull_request_target` trigger, we can actually look into the logs of this job to see which maintainers *would have been pinged* if the PR wasn't a draft. This allows picking some of them as reviewers already, while still in draft. At least in theory.
-
-Is there any situation where running this for drafts hurts?
+Just out of curiosity, why even rename it at all?

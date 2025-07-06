@@ -1,37 +1,46 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] aldente: 1.33 -> 1.34.1
-Date: Sun, 06 Jul 2025 18:56:37 +0000
-Message-ID: <422999.patch.a435f7fe7078@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainer: update entry for stepbrobd
+Date: Sun, 06 Jul 2025 18:56:38 +0000
+Message-ID: <422999.patch.ebf8bd851b87@nixpkgs.nixlore.dev>
 In-Reply-To: <422999@nixpkgs.nixlore.dev>
 References: <422999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422999/commits/a435f7fe707816b9766c909e3fc2000f615b1cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422999/commits/ebf8bd851b87fdbe9b5c9cdbb9e804d5126f798a
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/aldente/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .mailmap                        | 2 ++
+ maintainers/maintainer-list.nix | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/al/aldente/package.nix b/pkgs/by-name/al/aldente/package.nix
-index f3a63b58a25d..eca10db31173 100644
---- a/pkgs/by-name/al/aldente/package.nix
-+++ b/pkgs/by-name/al/aldente/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "aldente";
--  version = "1.33";
-+  version = "1.34.1";
- 
-   src = fetchurl {
--    url = "https://github.com/davidwernhart/aldente-charge-limiter/releases/download/${finalAttrs.version}/AlDente.dmg";
--    hash = "sha256-uUklxpQEVVXp2eZLYBpmAsVo5ziV0zvHRJA4JRiJAJk=";
-+    url = "https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/releases/download/${finalAttrs.version}/AlDente.dmg";
-+    hash = "sha256-hwlIYnd+ZYx+6+OQ1IPSzXKRaKDsKVJyeQCUhvhFMPU=";
+diff --git a/.mailmap b/.mailmap
+index 49df384b5a67..9dc0ba7a17d5 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -27,5 +27,7 @@ superherointj <5861043+superherointj@users.noreply.github.com>
+ Tomodachi94 <tomodachi94@protonmail.com> Tomo <68489118+Tomodachi94@users.noreply.github.com>
+ Vladimír Čunát <v@cunat.cz> <vcunat@gmail.com>
+ Vladimír Čunát <v@cunat.cz> <vladimir.cunat@nic.cz>
++Yifei Sun <ysun@hey.com>
++Yifei Sun <ysun@hey.com> StepBroBD <ysun@hey.com>
+ Yifei Sun <ysun@hey.com> StepBroBD <Hi@StepBroBD.com>
+ Yifei Sun <ysun@hey.com> <ysun+git@stepbrobd.com>
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 813c267fe665..790f9a04f3ed 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24057,9 +24057,9 @@
+   stepbrobd = {
+     name = "Yifei Sun";
+     email = "ysun@hey.com";
++    matrix = "@stepbrobd:matrix.org";
+     github = "stepbrobd";
+     githubId = 81826728;
+-    keys = [ { fingerprint = "AC7C 52E6 BA2F E8DE 8F0F  5D78 D973 170F 9B86 DB70"; } ];
    };
- 
-   dontBuild = true;
+   stephank = {
+     email = "nix@stephank.nl";

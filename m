@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.unisim_archisec: 0.0.10 -> 0.0.11
-Date: Sun, 06 Jul 2025 01:52:26 +0000
-Message-ID: <422831.patch.b9c5f0d4b1a4@nixpkgs.nixlore.dev>
-In-Reply-To: <422831@nixpkgs.nixlore.dev>
-References: <422831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] switch-to-configuration: bump deps and add more logging
+Date: Sun, 06 Jul 2025 01:53:00 +0000
+Message-ID: <422798.rc2187887591@nixpkgs.nixlore.dev>
+In-Reply-To: <422798.rc2187877762@nixpkgs.nixlore.dev>
+References: <422798@nixpkgs.nixlore.dev> <422798.rc2187877762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422831/commits/b9c5f0d4b1a4687e8f01b1e228a3bedeba1fd073
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422798#discussion_r2187887591
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/unisim_archisec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+> @@ -123,7 +123,14 @@ impl From<&Action> for &'static str {
+> [...]
+> +    let code = match std::io::Error::last_os_error().raw_os_error().unwrap_or(1) {
+> +        // Ensure that even if errno did not point to a helpful error code, we still have a
+> +        // non-zero exit code
+> +        0 => 1,
+> +        other => other,
+> +    };
+> +
+> +    std::process::exit(code);
 
-diff --git a/pkgs/development/ocaml-modules/unisim_archisec/default.nix b/pkgs/development/ocaml-modules/unisim_archisec/default.nix
-index 5a8e8f48e2bf..3da7a2ce79a2 100644
---- a/pkgs/development/ocaml-modules/unisim_archisec/default.nix
-+++ b/pkgs/development/ocaml-modules/unisim_archisec/default.nix
-@@ -6,11 +6,11 @@
- 
- buildDunePackage {
-   pname = "unisim_archisec";
--  version = "0.0.10";
-+  version = "0.0.11";
- 
-   src = fetchurl {
--    url = "https://github.com/binsec/unisim_archisec/releases/download/0.0.10/unisim_archisec-0.0.10.tbz";
--    sha256 = "sha256-lMWiShhl3YWI764EgHqoXXce+NGRe2clOBVrq9OqLfg=";
-+    url = "https://github.com/binsec/unisim_archisec/releases/download/0.0.11/unisim_archisec-0.0.11.tbz";
-+    sha256 = "sha256-stzs1BQ7M+q2R82CUdzvP0FVBUvupychbm8z89o4ORY=";
-   };
- 
-   duneVersion = "3";
+Broken out into separate commit

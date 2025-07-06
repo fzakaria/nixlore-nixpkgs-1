@@ -1,24 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: Add commit conventions for reverts
-Date: Sun, 06 Jul 2025 19:26:59 +0000
-Message-ID: <422793.c3042354067@nixpkgs.nixlore.dev>
-In-Reply-To: <422793@nixpkgs.nixlore.dev>
-References: <422793@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 19:27:02 +0000
+Message-ID: <422793.rc2188525335@nixpkgs.nixlore.dev>
+In-Reply-To: <422793.rc2188131814@nixpkgs.nixlore.dev>
+References: <422793@nixpkgs.nixlore.dev> <422793.rc2188131814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422793#issuecomment-3042354067
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422793#discussion_r2188525335
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do I really revert that much? :)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -524,6 +524,12 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
+> [...]
+>    - [Commit conventions](./doc/README.md#commit-conventions) for changes to `doc`, the Nixpkgs manual.
+>  
+> +- When reverting a commit, use the generated summary line `Revert "..."` and `Reapply "..."`.
+> +  (For repeated reverts and reapply commits, the summary line it may be simplified if it gets too complex.)
+> +  Include an explanation for why the revert is needed in the commit message body.
+> +  If there are any additional fixes, put the fixes in separate commits.
+> +  The revert commit should only revert the original change.
+> +
 
-I think it was 10 for you. @K900 was leading with 25 this year ;)
-
-> The text looks fine to me.
-
-I think my main questions are:
-- Should we *require* commit references in reverts to the exact commit they are reverting? GitHub UI revert **don't** do this, but `git revert` on the command line does it.
-- Should we *require* explanation for the revert in the commit message? GitHub UI reverts doesn't provide one and the explanation would need to be added either via manual push or \*cough\*... squash merge. If we force `git revert` anyway it's easy.
-- Once we have hashes, how much value would there be in a CI job similar to the check-cherry-picks job to confirm the contents of the revert automatically?
+I'm strongly against reverts without explanation in commit messages, but whether that's done through GitHub, the git CLI, or anything else doesn't matter!

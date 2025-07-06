@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.acme: 2.32.0 -> 2.32.1
-Date: Sat, 05 Jul 2025 23:46:53 +0000
-Message-ID: <421518.merged.1751759213@nixpkgs.nixlore.dev>
-In-Reply-To: <421518@nixpkgs.nixlore.dev>
-References: <421518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.128.0 -> 0.129.0
+Date: Sun, 06 Jul 2025 02:06:32 +0000
+Message-ID: <421249.r2990876905@nixpkgs.nixlore.dev>
+In-Reply-To: <421249@nixpkgs.nixlore.dev>
+References: <421249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421518
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421249#pullrequestreview-2990876905
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8b67334d3201280460db901448a3441ff8d92f3.
+Approved.
+
+Builds and runs on `aarch64-darwin`.
+
+Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Tarinaky" <Tarinaky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.withPackages.pg_config: fix paths
-Date: Sun, 06 Jul 2025 16:19:08 +0000
-Message-ID: <419486.c3042168219@nixpkgs.nixlore.dev>
-In-Reply-To: <419486@nixpkgs.nixlore.dev>
-References: <419486@nixpkgs.nixlore.dev>
+Subject: Re: vmware-modules-workstation: Doesn't build on Zen kernel
+Date: Sun, 06 Jul 2025 19:06:45 +0000
+Message-ID: <419131.c3042344289@nixpkgs.nixlore.dev>
+In-Reply-To: <419131@nixpkgs.nixlore.dev>
+References: <419131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419486#issuecomment-3042168219
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419131#issuecomment-3042344289
+X-GitHub-Login: Tarinaky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix in #422969.
+The LQX kernel has been bumped to 6.15 so now that's not an option as a workaround.

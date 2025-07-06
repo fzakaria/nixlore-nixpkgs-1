@@ -1,93 +1,32 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.jsont: init at 0.1.1
-Date: Sun, 06 Jul 2025 17:00:25 +0000
-Message-ID: <422974.patch.835238f0437c@nixpkgs.nixlore.dev>
-In-Reply-To: <422974@nixpkgs.nixlore.dev>
-References: <422974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-azuretools.vscode-containers: init at 2.0.3
+Date: Sun, 06 Jul 2025 17:00:54 +0000
+Message-ID: <422902.r2991515257@nixpkgs.nixlore.dev>
+In-Reply-To: <422902@nixpkgs.nixlore.dev>
+References: <422902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422974/commits/835238f0437c3f7add881967530934ae83012f94
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422902#pullrequestreview-2991515257
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/jsont/default.nix           | 54 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/jsont/default.nix
+Changes requested.
 
-diff --git a/pkgs/development/ocaml-modules/jsont/default.nix b/pkgs/development/ocaml-modules/jsont/default.nix
-new file mode 100644
-index 000000000000..9703155b11f7
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/jsont/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  fetchzip,
-+  buildTopkgPackage,
-+  brr,
-+  bytesrw,
-+  cmdliner,
-+}:
-+
-+buildTopkgPackage rec {
-+  pname = "jsont";
-+  version = "0.1.1";
-+
-+  minimalOCamlVersion = "4.14.0";
-+
-+  src = fetchzip {
-+    url = "https://erratique.ch/software/jsont/releases/jsont-${version}.tbz";
-+    hash = "sha256-bLbTfRVz/Jzuy2LnQeTEHQGojfA34M+Xj7LODpBAVK4=";
-+  };
-+
-+  # docs say these dependendencies are optional, but buildTopkgPackage doesn’t
-+  # handle missing dependencies
-+
-+  buildInputs = [
-+    cmdliner
-+  ];
-+
-+  propagatedBuildInputs = [
-+    brr
-+    bytesrw
-+  ];
-+
-+  meta = {
-+    description = "declarative JSON data manipulation";
-+    longDescription = ''
-+      Jsont is an OCaml library for declarative JSON data manipulation. it
-+      provides:
-+
-+      • Combinators for describing JSON data using the OCaml values of your
-+        choice. The descriptions can be used by generic functions to decode,
-+        encode, query and update JSON data without having to construct a
-+        generic JSON representation
-+      • A JSON codec with optional text location tracking and best-effort
-+        layout preservation. The codec is compatible with effect-based
-+        concurrency.
-+
-+      The descriptions are independent from the codec and can be used by
-+      third-party processors or codecs.
-+    '';
-+    homepage = "https://erratique.ch/software/jsont";
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ toastal ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5be7ecaf6532..aa6267c2c585 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -952,6 +952,8 @@ let
- 
-         jsonm = callPackage ../development/ocaml-modules/jsonm { };
- 
-+        jsont = callPackage ../development/ocaml-modules/jsont { };
-+
-         jsonrpc = callPackage ../development/ocaml-modules/ocaml-lsp/jsonrpc.nix { };
- 
-         junit = callPackage ../development/ocaml-modules/junit { };
+Hi, thanks for the PR.
+
+Looks like there's a hash mismatch:
+
+```
+building '/nix/store/1fxcid87pqya0wk0bh355y25z8a6clk5-ms-azuretools-vscode-containers.zip.drv'...
+
+trying https://ms-azuretools.gallery.vsassets.io/_apis/public/gallery/publisher/ms-azuretools/extension/vscode-containers/2.0.3/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 1452k  100 1452k    0     0  1214k      0  0:00:01  0:00:01 --:--:-- 1214k
+error: hash mismatch in fixed-output derivation '/nix/store/1fxcid87pqya0wk0bh355y25z8a6clk5-ms-azuretools-vscode-containers.zip.drv':
+         specified: sha256-8KnkTptw49xigU+0Zns30YMhIAve70Q6Myx4pFHnOao=
+            got:    sha256-MAeE99XmjIjYbr72UymnkrDKsNRSjNiB1jdffKTosHQ=
+error: 1 dependencies of derivation '/nix/store/c4bfrimgiv3fk98w831ykcjdxkvn3sj3-vscode-extension-ms-azuretools-vscode-containers-2.0.3.drv' failed to build
+```

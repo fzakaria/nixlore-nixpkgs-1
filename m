@@ -1,133 +1,50 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "cornservant" <cornservant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spideroak: 7.5.0 -> 7.5.2
-Date: Sun, 06 Jul 2025 04:16:06 +0000
-Message-ID: <422851.patch.1fa853b0850d@nixpkgs.nixlore.dev>
-In-Reply-To: <422851@nixpkgs.nixlore.dev>
-References: <422851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vesktop: use electron_36 as required by upstream
+Date: Sun, 06 Jul 2025 04:17:52 +0000
+Message-ID: <422852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422851/commits/1fa853b0850de02632069fb602b0e460039b0381
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422852
+X-GitHub-Login: cornservant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spideroak/package.nix | 73 +++++++++++++--------------
- 1 file changed, 35 insertions(+), 38 deletions(-)
+Upgrade Electron version from 35 to 36, which is required according to upstream: https://github.com/Vencord/Vesktop/commit/e760e58ed7d6a47f0b0e15b585a6a21bdb4b94fc
 
-diff --git a/pkgs/by-name/sp/spideroak/package.nix b/pkgs/by-name/sp/spideroak/package.nix
-index e89cfeffe789..596978efce29 100644
---- a/pkgs/by-name/sp/spideroak/package.nix
-+++ b/pkgs/by-name/sp/spideroak/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  desktop-file-utils,
-   makeWrapper,
-   patchelf,
-   fontconfig,
-@@ -15,63 +16,59 @@
-   zlib,
- }:
- 
--let
--  sha256 = "6d6ca2b383bcc81af1217c696eb77864a2b6db7428f4b5bde5b5913ce705eec5";
--
--  ldpath = lib.makeLibraryPath [
--    fontconfig
--    freetype
--    glib
--    libICE
--    libSM
--    libX11
--    libXext
--    libXrender
--    zlib
--  ];
--
--  version = "7.5.0";
--
--in
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "spideroak";
--  inherit version;
-+  version = "7.5.2";
- 
-   src = fetchurl {
--    name = "SpiderOakONE-${version}-slack_tar_x64.tgz";
--    url = "https://spideroak-releases.s3.us-east-2.amazonaws.com/SpiderOakONE-${version}-slack_tar_x64.tgz";
--    inherit sha256;
-+    url = "https://spideroak-releases.s3.us-east-2.amazonaws.com/SpiderOakONE-${finalAttrs.version}-x86_64-1.tgz";
-+    hash = "sha256-L9AF5gOmvbN+Ur1k0oIjJJT15RZvWA7mhDgveVowu7E=";
-   };
- 
-   sourceRoot = ".";
- 
-   unpackCmd = "tar -xzf $curSrc";
- 
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    patchelf
-+    makeWrapper
-+  ];
-+
-   installPhase = ''
--    mkdir "$out"
--    cp -r "./"* "$out"
--    mkdir "$out/bin"
--    rm "$out/usr/bin/SpiderOakONE"
--    rmdir $out/usr/bin || true
--    mv $out/usr/share $out/
-+    runHook preInstall
-+
-+    cp -r . $out
-+    mv $out/usr/share $out/share
-+    rm -rf $out/usr
- 
-     rm -f $out/opt/SpiderOakONE/lib/libz*
- 
-     patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux-x86-64.so.2 \
-       "$out/opt/SpiderOakONE/lib/SpiderOakONE"
- 
--    RPATH=$out/opt/SpiderOakONE/lib:${ldpath}
--    makeWrapper $out/opt/SpiderOakONE/lib/SpiderOakONE $out/bin/spideroak --set LD_LIBRARY_PATH $RPATH \
-+    makeWrapper $out/opt/SpiderOakONE/lib/SpiderOakONE $out/bin/spideroak \
-+      --set LD_LIBRARY_PATH $out/opt/SpiderOakONE/lib:${
-+        lib.makeLibraryPath [
-+          fontconfig
-+          freetype
-+          glib
-+          libICE
-+          libSM
-+          libX11
-+          libXext
-+          libXrender
-+          zlib
-+        ]
-+      } \
-       --set QT_PLUGIN_PATH $out/opt/SpiderOakONE/lib/plugins/ \
-       --set SpiderOak_EXEC_SCRIPT $out/bin/spideroak
- 
--    sed -i 's/^Exec=.*/Exec=spideroak/' $out/share/applications/SpiderOakONE.desktop
--  '';
-+    desktop-file-edit $out/share/applications/SpiderOakONE.desktop \
-+      --set-key="Exec" --set-value="spideroak"
- 
--  nativeBuildInputs = [
--    patchelf
--    makeWrapper
--  ];
-+    runHook postInstall
-+  '';
- 
-   meta = {
-     homepage = "https://spideroak.com";
-@@ -82,4 +79,4 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.linux;
-     mainProgram = "spideroak";
-   };
--}
-+})
+Fixes #422842
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422852
+base-commit: 4b6e5cb1ad64eb5da7bc1e9910d012ec182348ed

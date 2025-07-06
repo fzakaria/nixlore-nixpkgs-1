@@ -1,57 +1,46 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.{valkey,limits}: fix broken tests on Darwin
-Date: Sun, 06 Jul 2025 04:08:07 +0000
-Message-ID: <422850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.valkey: cleanup
+Date: Sun, 06 Jul 2025 04:08:08 +0000
+Message-ID: <422850.patch.c9cba7a1ea80@nixpkgs.nixlore.dev>
+In-Reply-To: <422850@nixpkgs.nixlore.dev>
+References: <422850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422850/commits/c9cba7a1ea804dfcbd4bbef723373b9966f0b624
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**python3Packages.valkey**
-1. Cleanup
-2. Allow local networking (Darwin)
-3. Disable failing tests
-
-**python3Packages.limits** (was broken in `nixpkgs-review`)
-1. Cleanup
-2. Add sarahec as maintainer
-3. Disable flaky tests
-4. Version bump
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/python-modules/valkey/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422850
-base-commit: 4b6e5cb1ad64eb5da7bc1e9910d012ec182348ed
+diff --git a/pkgs/development/python-modules/valkey/default.nix b/pkgs/development/python-modules/valkey/default.nix
+index 3f56124ed71d..48801cf68b73 100644
+--- a/pkgs/development/python-modules/valkey/default.nix
++++ b/pkgs/development/python-modules/valkey/default.nix
+@@ -32,8 +32,6 @@ buildPythonPackage rec {
+   version = "6.1.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchFromGitHub {
+     owner = "valkey-io";
+     repo = "valkey-py";
+@@ -86,11 +84,11 @@ buildPythonPackage rec {
+     "test_psync"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python client for Redis key-value store";
+     homepage = "https://github.com/valkey-io/valkey-py";
+     changelog = "https://github.com/valkey-io/valkey-py/releases/tag/${src.tag}";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ hexa ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hexa ];
+   };
+ }

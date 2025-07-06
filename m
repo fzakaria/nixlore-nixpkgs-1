@@ -1,27 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.starlink-grpc-core: init at 1.1.2
-Date: Sun, 06 Jul 2025 20:58:09 +0000
-Message-ID: <422982.rc2188604095@nixpkgs.nixlore.dev>
-In-Reply-To: <422982.rc2188597643@nixpkgs.nixlore.dev>
-References: <422982@nixpkgs.nixlore.dev> <422982.rc2188597643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bosh-cli: reference casual openssh
+Date: Sun, 06 Jul 2025 21:00:44 +0000
+Message-ID: <423021.c3042592110@nixpkgs.nixlore.dev>
+In-Reply-To: <423021@nixpkgs.nixlore.dev>
+References: <423021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422982#discussion_r2188604095
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423021#issuecomment-3042592110
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/starlink-grpc-core/default.nix b/pkgs/development/python-modules/starlink-grpc-core/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    repo = "starlink-grpc-tools";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-TXj8cU5abVIA81vEylYgZCIAUk31BppwRdHMl9kOEPQ=";
-> +  };
-> +
-> +  preBuild = ''
-> +    cd packaging
-> +  '';
+> > so many unnecessary dependencies are pulled (e.g. libfido2 and the like)
+> 
+> Why unnecessary?
 
-Then add `preBuild = "chmod +w ..";`
+long story short: we need to judge for inclusion of tools which we reference in our image / SBOM and do not need. BOSH cli just communicates with an oauth server called UAA and the bosh director. Once authenticated with the bosh director ("server"), it just receives a credential set for VM login. It is a tool which is running on a server, not on a client. E.g. libfido is used for desktop installations

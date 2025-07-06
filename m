@@ -1,18 +1,17 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dovecot: improve and harden systemd unit
-Date: Sun, 06 Jul 2025 00:50:11 +0000
-Message-ID: <418722.c3040495020@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 01:02:53 +0000
+Message-ID: <418722.c3040501068@nixpkgs.nixlore.dev>
 In-Reply-To: <418722@nixpkgs.nixlore.dev>
 References: <418722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418722#issuecomment-3040495020
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418722#issuecomment-3040501068
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can try and gather details tomorrow or on monday.
+I think we might be just missing `CAP_KILL` on the unit for the first error, because it wants to SIGINT its child process.
 
-My suspicion is that the `~@privileged` filter might remove the ability to kill or send signals to its own child processes.
-I removed it for me now without applying your revert and will see if my server stops crashing randomly.
+The following crash might just be an assertion because of the failed kill.

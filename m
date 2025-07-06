@@ -1,19 +1,29 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirtd: Make all OVMF images from QEMU package available
-Date: Sun, 06 Jul 2025 14:48:03 +0000
-Message-ID: <421549.c3041865052@nixpkgs.nixlore.dev>
-In-Reply-To: <421549@nixpkgs.nixlore.dev>
-References: <421549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
+Date: Sun, 06 Jul 2025 15:12:19 +0000
+Message-ID: <421115.rc2188384754@nixpkgs.nixlore.dev>
+In-Reply-To: <421115.rc2188164694@nixpkgs.nixlore.dev>
+References: <421115@nixpkgs.nixlore.dev> <421115.rc2188164694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#issuecomment-3041865052
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#discussion_r2188384754
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> all the current VMs in production, using `virtualisation.libvirtd` uses these exact images, distributed by QEMU. The `[...].qemu.ovmf` submodule, allowed bringing in a configurable subset of images from `pkgs.OVMF`, compiling them from Debian Salsa hosted repository of edk2; but they were never used for the last 6 years, because of the aforementioned change in libvirt in 2019.
-> 
-> This PR does not subtly change the threat model for the current users under them.
+> diff --git a/pkgs/by-name/pk/pkg-config-unwrapped/gcc-15.patch b/pkgs/by-name/pk/pkg-config-unwrapped/gcc-15.patch
+> @@ -0,0 +1,35 @@
+> [...]
+> +             case G_OPTION_ARG_NONE:
+> +-              *(gboolean *)change->arg_data = change->prev.bool;
+> ++              *(gboolean *)change->arg_data = change->prev.bool_value;
+> +               break;
+> +             case G_OPTION_ARG_INT:
+> +               *(gint *)change->arg_data = change->prev.integer;
+> +--
+> +2.47.2
 
-It is not true that the behaviour has been unchanged for the last 6 years. Only VMs created after https://github.com/NixOS/nixpkgs/pull/365435 are affected. (This is also the reason why the issue about the breakage has only been raised this year.)
+Upstream effectively said [use the maintained fork](https://gitlab.freedesktop.org/pkg-config/pkg-config/-/issues/85), so no.
+
+I wasn't aware of ~this patch~ the patch you linked, I can `fetchurl` it instead if you prefer.

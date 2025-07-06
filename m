@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sharkey: init at 2025.4.3
-Date: Sun, 06 Jul 2025 16:15:02 +0000
-Message-ID: <411635.merged.1751818502@nixpkgs.nixlore.dev>
-In-Reply-To: <411635@nixpkgs.nixlore.dev>
-References: <411635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcentral: 1.1.44 -> 1.1.45
+Date: Sun, 06 Jul 2025 18:01:17 +0000
+Message-ID: <411960.c3042313349@nixpkgs.nixlore.dev>
+In-Reply-To: <411960@nixpkgs.nixlore.dev>
+References: <411960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411635
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411960#issuecomment-3042313349
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28fd24ce1ba29361e2b3d379df618c5ea3570bbf.
+Successfully created backport PR for `release-25.05`:
+- #422986

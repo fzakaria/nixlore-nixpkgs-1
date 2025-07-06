@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 3.4.1 -> 3.4.3
-Date: Sun, 06 Jul 2025 17:33:07 +0000
-Message-ID: <422063.c3042284793@nixpkgs.nixlore.dev>
-In-Reply-To: <422063@nixpkgs.nixlore.dev>
-References: <422063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 3.3.5 -> 4.0.3
+Date: Sun, 06 Jul 2025 18:27:29 +0000
+Message-ID: <422546.c3042326443@nixpkgs.nixlore.dev>
+In-Reply-To: <422546@nixpkgs.nixlore.dev>
+References: <422546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422063#issuecomment-3042284793
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422546#issuecomment-3042326443
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+hey @kira-bruneau 
+
+thanks for the update, but i suggest we use the `4.0.3`?: https://gitlab.com/news-flash/news_flash_gtk/-/tags/v.4.0.3
+
+sorry i was away, and in the meantime the new release came out.

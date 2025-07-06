@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hishel: 0.1.2 -> 0.1.3
-Date: Sun, 06 Jul 2025 19:37:24 +0000
-Message-ID: <423009.patch.bf4dbbf57c90@nixpkgs.nixlore.dev>
-In-Reply-To: <423009@nixpkgs.nixlore.dev>
-References: <423009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: Add commit conventions for reverts
+Date: Sun, 06 Jul 2025 19:37:43 +0000
+Message-ID: <422793.rc2188530690@nixpkgs.nixlore.dev>
+In-Reply-To: <422793.patch.58cbf97df6bd@nixpkgs.nixlore.dev>
+References: <422793@nixpkgs.nixlore.dev> <422793.patch.58cbf97df6bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423009/commits/bf4dbbf57c905e40f932e55f418388f1c8716673
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422793#discussion_r2188530690
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hishel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -524,6 +524,12 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
+>    - [Commit conventions](./nixos/README.md#commit-conventions) for changes to `nixos`.
+>    - [Commit conventions](./doc/README.md#commit-conventions) for changes to `doc`, the Nixpkgs manual.
+>  
+> +- When reverting a commit, use the generated summary line `Revert "..."` and `Reapply "..."`.
+> +  For repeated reverts and reapply commits, the summary line it may be simplified if it gets too complex.
+> +  Include an explanation for why the revert is needed in the commit message body.
+> +  If there are any additional fixes, put the fixes in separate commits.
+> +  The revert commit should only revert the original change.
 
-diff --git a/pkgs/development/python-modules/hishel/default.nix b/pkgs/development/python-modules/hishel/default.nix
-index dac2158d8a07..8c5ac62601ad 100644
---- a/pkgs/development/python-modules/hishel/default.nix
-+++ b/pkgs/development/python-modules/hishel/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "hishel";
--  version = "0.1.2";
-+  version = "0.1.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "karpetrosyan";
-     repo = "hishel";
-     tag = version;
--    hash = "sha256-EaVE70lzjvMqMJlXObz450FwunaPZv86kJCKgI174a8=";
-+    hash = "sha256-3dcXj9MPPtHBzafdccrOeh+Wrn9hulDA8L3itOe8ZXw=";
-   };
- 
-   build-system = [
+I think it's also fine to have a single commit that reverts some change and also does other stuff to keep the package working, but in that case it should follow the normal commit guidelines and just mention that it includes a revert.

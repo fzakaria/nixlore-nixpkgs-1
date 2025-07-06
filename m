@@ -1,15 +1,15 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "limouren" <limouren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocdbgapi
-Date: Sun, 06 Jul 2025 18:07:34 +0000
-Message-ID: <421822.c3042316950@nixpkgs.nixlore.dev>
-In-Reply-To: <421822@nixpkgs.nixlore.dev>
-References: <421822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.1.7 -> 0.1.9
+Date: Sun, 06 Jul 2025 18:11:49 +0000
+Message-ID: <421992.c3042319034@nixpkgs.nixlore.dev>
+In-Reply-To: <421992@nixpkgs.nixlore.dev>
+References: <421992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421822#issuecomment-3042316950
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421992#issuecomment-3042319034
+X-GitHub-Login: limouren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried reverting `doxygen` to 1.12.0 and 1.13.2, neither worked. I suspect it may be a latex problem.
+@deftdawg I have successes with using `npm-lockfile-fix` in `fetchFromGitHub.postFetch`: https://github.com/limouren/dotfiles/blob/352cec24447cd696b0dd862454ff9594b15463c6/packages/gemini-cli.nix#L16

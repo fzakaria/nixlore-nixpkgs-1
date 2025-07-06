@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.{valkey,limits}: fix broken tests on Darwin
-Date: Sun, 06 Jul 2025 11:37:49 +0000
-Message-ID: <422850.merged.1751801869@nixpkgs.nixlore.dev>
-In-Reply-To: <422850@nixpkgs.nixlore.dev>
-References: <422850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.Po4a: backport upstream test fix
+Date: Sun, 06 Jul 2025 11:37:54 +0000
+Message-ID: <422913.c3041346213@nixpkgs.nixlore.dev>
+In-Reply-To: <422913@nixpkgs.nixlore.dev>
+References: <422913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422850
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422913#issuecomment-3041346213
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cb87f17f7f5fda8345837ced2bb53f0cdbbc6df.
+Yeah seems this doesn't cause surprises down the line. polkit, gtk4, sdl3, libadwaita all build perfectly on top of this. Thanks :)

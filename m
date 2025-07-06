@@ -1,15 +1,32 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.ms-azuretools.vscode-containers: init at 2.0.3
-Date: Sun, 06 Jul 2025 20:04:13 +0000
-Message-ID: <422902.c3042456125@nixpkgs.nixlore.dev>
-In-Reply-To: <422902@nixpkgs.nixlore.dev>
-References: <422902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add two MCP servers for use with the Lean proof assistant
+Date: Sun, 06 Jul 2025 20:05:11 +0000
+Message-ID: <422796.rc2188554082@nixpkgs.nixlore.dev>
+In-Reply-To: <422796.patch.6baae1d7eed1@nixpkgs.nixlore.dev>
+References: <422796@nixpkgs.nixlore.dev> <422796.patch.6baae1d7eed1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422902#issuecomment-3042456125
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422796#discussion_r2188554082
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait for the CI now ;)
+> diff --git a/pkgs/development/python-modules/openai-agents/default.nix b/pkgs/development/python-modules/openai-agents/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  doCheck = false;
+> +  pythonImportsCheck = [ "agents" ];
+> +
+> +  meta = with lib; {
+> +    description = "OpenAI Agents SDK - A lightweight, powerful framework for multi-agent workflows";
+> +    homepage = "https://github.com/openai/openai-agents-python";
+> +    license = licenses.mit;
+> +    maintainers = [ wvhulle ];
+
+> @acid-bong I don't understand why CI is failing on my maintainer entry. It is visible in maintainer-list.nix. (Although I added it recently in a git ammend)
+
+It's because of this:
+```suggestion
+    maintainers = with maintainers; [ wvhulle ];
+```

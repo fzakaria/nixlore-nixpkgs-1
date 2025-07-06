@@ -1,22 +1,23 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] [staging-next] Pile of assorted fixes found while rebuilding my flake
-Date: Sun, 06 Jul 2025 10:30:33 +0000
-Message-ID: <422890.rc2188156395@nixpkgs.nixlore.dev>
-In-Reply-To: <422890.patch.55c4235d2652@nixpkgs.nixlore.dev>
-References: <422890@nixpkgs.nixlore.dev> <422890.patch.55c4235d2652@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 10:30:54 +0000
+Message-ID: <422890.rc2188156521@nixpkgs.nixlore.dev>
+In-Reply-To: <422890.patch.26f8e78c342c@nixpkgs.nixlore.dev>
+References: <422890@nixpkgs.nixlore.dev> <422890.patch.26f8e78c342c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890#discussion_r2188156395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890#discussion_r2188156521
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-ld/package.nix b/pkgs/by-name/ni/nix-ld/package.nix
-> @@ -17,6 +17,8 @@ rustPlatform.buildRustPackage rec {
->      hash = "sha256-ULoitJD5bMu0pFvh35cY5EEYywxj4e2fYOpqZwKB1lk=";
->    };
->  
-> +  patches = [ ./rust-1.88.patch ];
+> diff --git a/pkgs/by-name/we/webrtc-audio-processing/package.nix b/pkgs/by-name/we/webrtc-audio-processing/package.nix
+> @@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        with lib.platforms;
+>        lib.intersectLists
+>          # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/webrtc/rtc_base/system/arch.h
+> -        (arm ++ aarch64 ++ mips ++ power ++ riscv ++ x86 ++ loongarch64)
+> +        (arm ++ aarch64 ++ mips ++ power ++ riscv ++ x86_64 ++ loongarch64)
 
-Upstream?
+Comment needs to be updated.

@@ -1,49 +1,115 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dart: 3.8.0 -> 3.8.1
-Date: Sun, 06 Jul 2025 21:21:46 +0000
-Message-ID: <423024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dart: update update.sh
+Date: Sun, 06 Jul 2025 21:21:47 +0000
+Message-ID: <423024.patch.96afc8452900@nixpkgs.nixlore.dev>
+In-Reply-To: <423024@nixpkgs.nixlore.dev>
+References: <423024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423024/commits/96afc8452900b72d108c40be9424b7335e9cf348
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dart-lang/sdk/releases/tag/3.8.1
-https://github.com/dart-lang/sdk/compare/3.8.0...3.8.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/compilers/dart/update.sh | 83 ++++-------------------
+ 1 file changed, 12 insertions(+), 71 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423024
-base-commit: e7a6f05ac72f39a78993afda83f4998170016ad0
+diff --git a/pkgs/development/compilers/dart/update.sh b/pkgs/development/compilers/dart/update.sh
+index 38940a696b19..e8cfc3b432a6 100755
+--- a/pkgs/development/compilers/dart/update.sh
++++ b/pkgs/development/compilers/dart/update.sh
+@@ -1,80 +1,21 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq
++#!nix-shell -i bash -p curl jq common-updater-scripts
+ 
+ set -euo pipefail
+ 
+-# so if the script fails, debug logs are on stderr
+-log() {
+-  >&2 echo "DART_UPDATER: $@"
+-}
++latestVersion=$(curl -sL https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION | jq --raw-output .version)
++currentVersion=$(nix eval --raw -f . dart.version)
+ 
+-# fetch the latest version number from upstream
+-NEW_VER_DETAILS=$(curl -sL https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION)
+-NEW_VER=$(jq -r '.version' <<< "$NEW_VER_DETAILS")
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++  exit 0
++fi
+ 
+ MY_PATH=$(dirname $(realpath "$0"))
+-SRC_FILE=$(mktemp)
+ 
+-log "file to write is $SRC_FILE"
++update-source-version dart $latestVersion --file=$MY_PATH/sources.nix
+ 
+-PRELUDE="let
+-  version = \"$NEW_VER\";
+-in
+-{ fetchurl }:
+-{
+-  versionUsed = version;"
+-echo "$PRELUDE" > "$SRC_FILE"
+-log "wrote prelude"
+-
+-# Fetches the source, then  writes the fetcher and hash into the sources file.
+-# Arguments:
+-#   - $1: VARIABLE NAME of (table of nix platform -> dart platform mappings) ("DARWIN_PLATFORMS"|"LIN_PLATFORMS")
+-#   - $2: Dart-OS ("macos"|"linux")
+-write_for_platform() {
+-  BASE_OF_ALL_URLS='https://storage.googleapis.com/dart-archive/channels/stable/release'
+-  BASE_URL_WRITTEN="$BASE_OF_ALL_URLS/\${version}/sdk"
+-  BASE_URL_FETCHED="$BASE_OF_ALL_URLS/$NEW_VER/sdk"
+-
+-  TABLE_NAME=$1
+-  declare -n TABLE=$TABLE_NAME
+-
+-  for platform in "${!TABLE[@]}"; do
+-    DART_PLATFORM="${TABLE[$platform]}"
+-    log "trying for dartplatform $DART_PLATFORM (platform $platform) (OS $2)"
+-
+-    URL_POSTFIX="dartsdk-$2-$DART_PLATFORM-release.zip"
+-    URL="$BASE_URL_FETCHED/$URL_POSTFIX"
+-    log "URL for $DART_PLATFORM: $URL"
+-
+-    HASH=$(nix-prefetch-url "$URL" --type sha256)
+-    log "hash for platform $platform: $HASH"
+-
+-    FETCHER="  \"\${version}-$platform\" = fetchurl {
+-    url = \"$BASE_URL_WRITTEN/$URL_POSTFIX\";
+-    sha256 = \"$HASH\";
+-  };"
+-
+-    echo "$FETCHER" >> $SRC_FILE
+-  done
+-  log "finished for $1"
+-
+-}
+-
+-# Map nix platforms -> Dart platforms
+-X8664="x64"
+-AARCH64="arm64"
+-I686="ia32"
+-declare -A DARWIN_PLATFORMS=(["aarch64-darwin"]="$AARCH64"
+-        ["x86_64-darwin"]="$X8664")
+-
+-declare -A LIN_PLATFORMS=( ["x86_64-linux"]="$X8664"
+-        ["i686-linux"]="$I686"
+-        ["aarch64-linux"]="$AARCH64")
+-
+-write_for_platform "DARWIN_PLATFORMS" "macos"
+-write_for_platform "LIN_PLATFORMS" "linux"
+-
+-echo '}' >> $SRC_FILE
+-
+-log "moving tempfile to target directory"
+-mv "$SRC_FILE" "$MY_PATH/sources.nix"
++systems=$(nix eval --json -f . dart.meta.platforms | jq --raw-output '.[]')
++for system in $systems; do
++  hash=$(nix hash convert --to sri --hash-algo sha256 $(nix-prefetch-url $(nix eval --raw -f . dart.src.url --system "$system")))
++  update-source-version dart $latestVersion $hash --file=$MY_PATH/sources.nix --system=$system --ignore-same-version --ignore-same-hash
++done

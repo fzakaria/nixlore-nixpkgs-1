@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "nixos/dovecot: improve and harden systemd unit"
-Date: Sun, 06 Jul 2025 13:48:50 +0000
-Message-ID: <422829.rc2188306186@nixpkgs.nixlore.dev>
-In-Reply-To: <422829.rc2188079839@nixpkgs.nixlore.dev>
-References: <422829@nixpkgs.nixlore.dev> <422829.rc2188079839@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: Doesn't take into account repo files checked out elsewhere than besides the `.git` (read bare) folder
+Date: Sun, 06 Jul 2025 13:49:39 +0000
+Message-ID: <422940.c3041662217@nixpkgs.nixlore.dev>
+In-Reply-To: <422940@nixpkgs.nixlore.dev>
+References: <422940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422829#discussion_r2188306186
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422940#issuecomment-3041662217
+X-GitHub-Login: x10an14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -692,23 +692,69 @@ in
->  
->      environment.etc."dovecot/dovecot.conf".source = cfg.configFile;
->  
-> -    systemd.services.dovecot2 = {
-> +    systemd.services.dovecot = {
-
-Now I Just need to find a clean way in nixos-mailserver to understand whether dovecot or dovecot2 is the unit name used.
+Additional context, potential location of source to fix: https://matrix.to/#/!6oudZq5zJjAyrxL2uY:0upti.me/$PX7vE8fK2A7sGs6FWPL6bv4AVyKgWOpiX2qct-ctELw?via=laas.fr&via=matrix.org&via=envs.net

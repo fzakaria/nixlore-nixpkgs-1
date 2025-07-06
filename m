@@ -1,27 +1,57 @@
-From: "skaphi" <skaphi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpi-imager: fails to launch. module "gtk2" is not installed
-Date: Sun, 06 Jul 2025 22:06:20 +0000
-Message-ID: <423026.c3042856439@nixpkgs.nixlore.dev>
-In-Reply-To: <423026@nixpkgs.nixlore.dev>
-References: <423026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tpm2: check kernel config if TCG_CRB is available
+Date: Sun, 06 Jul 2025 22:06:36 +0000
+Message-ID: <423032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423026#issuecomment-3042856439
-X-GitHub-Login: skaphi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423032
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha! 
-
-I have set 
-
+With the Raspberry Pi 4 kernel I got the following error:
 ```
-qt.enable = true;
-qt.platformTheme = "gtk2";
-qt.style = "gtk2";
+linux-rpi> root module: tpm-tis
+linux-rpi>   copying dependency: /nix/store/difr7fjwgg5dnl5zj3fv6g9hby2c4kyb-linux-rpi-6.6.51-stable_20241008-modules/lib/modules/6.6.51/kernel/drivers/char/tpm/tpm.ko.xz
+linux-rpi>   copying dependency: /nix/store/difr7fjwgg5dnl5zj3fv6g9hby2c4kyb-linux-rpi-6.6.51-stable_20241008-modules/lib/modules/6.6.51/kernel/drivers/char/tpm/tpm_tis_core.ko.xz
+linux-rpi>   copying dependency: /nix/store/difr7fjwgg5dnl5zj3fv6g9hby2c4kyb-linux-rpi-6.6.51-stable_20241008-modules/lib/modules/6.6.51/kernel/drivers/char/tpm/tpm_tis.ko.xz
+linux-rpi> root module: tpm-crb
+linux-rpi> modprobe: FATAL: Module tpm-crb not found in directory /nix/store/difr7fjwgg5dnl5zj3fv6g9hby2c4kyb-linux-rpi-6.6.51-stable_20241008-modules/lib/modules/6.6.51
 ```
+Idea copied from https://github.com/NixOS/nixpkgs/pull/189676/files#r1020393709
 
-to get the same theme for QT as for GTK. Commenting it out solved the issue. So adding these lines to your config is an easy way to reproduce the issue at least.
+## Things done
 
-But is it still a packaging or upstream issue? Or is the hack for configuring QT theme the same as GTK no longer supported in modern QT?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423032
+base-commit: 6a7d91d53ac0fdf6dffac103b616a548938f84fc

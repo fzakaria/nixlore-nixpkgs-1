@@ -1,40 +1,27 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: update component packages
-Date: Sun, 06 Jul 2025 17:41:41 +0000
-Message-ID: <422982.patch.6e9ee3543346@nixpkgs.nixlore.dev>
-In-Reply-To: <422982@nixpkgs.nixlore.dev>
-References: <422982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: ensure consistent permissions, add versioning
+Date: Sun, 06 Jul 2025 17:44:55 +0000
+Message-ID: <422975.rc2188491137@nixpkgs.nixlore.dev>
+In-Reply-To: <422975.rc2188489349@nixpkgs.nixlore.dev>
+References: <422975@nixpkgs.nixlore.dev> <422975.rc2188489349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422982/commits/6e9ee3543346bdac2eec705a6dc24b4fa8a1475f
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422975#discussion_r2188491137
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -22,6 +22,15 @@ in
+> [...]
+> +      # This is the version of the fetchDeps script.
+> +      # New bug fixes that would change the final hash must only affect a newer version,
+> +      # hash of the same version must not change.
+> +      # Users are expected to opt-in to newer versions by setting this argument.
+> +      # Version history:
+> +      # - 1: Initial version, nothing special
+> +      # - 2: Ensure consistent permissions, fixes https://github.com/NixOS/nixpkgs/issues/422889
+> +      version ? 1,
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 2cd5d9ae89a1..15594be898e6 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -5578,7 +5578,8 @@
-       ]; # missing inputs: starlingbank
-     "starlink" =
-       ps: with ps; [
--      ]; # missing inputs: starlink-grpc-core
-+        starlink-grpc-core
-+      ];
-     "startca" =
-       ps: with ps; [
-         xmltodict
-@@ -7562,6 +7563,7 @@
-     "srp_energy"
-     "ssdp"
-     "starline"
-+    "starlink"
-     "startca"
-     "statistics"
-     "statsd"
+Also: this should probably have a more descriptive name as it could be confused with pnpm's version. Maybe `fetcherVersion`?

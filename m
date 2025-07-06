@@ -1,50 +1,61 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] networkminer: 2.8 -> 3.0, .NET 6 -> .NET 8, refactor
-Date: Sun, 06 Jul 2025 08:15:28 +0000
-Message-ID: <422877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] networkminer: .NET 6 -> .NET 8
+Date: Sun, 06 Jul 2025 08:15:29 +0000
+Message-ID: <422877.patch.d69064983232@nixpkgs.nixlore.dev>
+In-Reply-To: <422877@nixpkgs.nixlore.dev>
+References: <422877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422877/commits/d690649832325953674fb3fbae6fa1cd59ed3f16
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/326335
-
-Note that it uses `msbuild` which depends on .NET 6, is there an other way to build applications still using .NET Framework 4.8?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Since it still depends on `msbuild`, it uses insecure .NET 6.
 ---
+ pkgs/by-name/ne/networkminer/deps.json   | 12 ++++++------
+ pkgs/by-name/ne/networkminer/package.nix |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422877
-base-commit: 9827cb3b71fd727977537ebf42a61376206e8ae6
+diff --git a/pkgs/by-name/ne/networkminer/deps.json b/pkgs/by-name/ne/networkminer/deps.json
+index f239ca8b229b..8f6e50e1cbe3 100644
+--- a/pkgs/by-name/ne/networkminer/deps.json
++++ b/pkgs/by-name/ne/networkminer/deps.json
+@@ -1,17 +1,17 @@
+ [
+   {
+     "pname": "Microsoft.NETFramework.ReferenceAssemblies",
+-    "version": "1.0.2",
+-    "sha256": "0i42rn8xmvhn08799manpym06kpw89qy9080myyy2ngy565pqh0a"
++    "version": "1.0.3",
++    "hash": "sha256-FBoJP5DHZF0QHM0xLm9yd4HJZVQOuSpSKA+VQRpphEE="
+   },
+   {
+     "pname": "Microsoft.NETFramework.ReferenceAssemblies.net461",
+-    "version": "1.0.2",
+-    "sha256": "0js3dp26nszx82q0phv7hmsm5z23dva7javbmk6a91lbkm07y8p2"
++    "version": "1.0.3",
++    "hash": "sha256-vVIonl+4dlCQuxibOZoGR3o1DAhjAYpFW15dnkUpjMk="
+   },
+   {
+     "pname": "Microsoft.NETFramework.ReferenceAssemblies.net472",
+-    "version": "1.0.2",
+-    "sha256": "1dny43jksy6dm9zrkdm8j80gb25w6wdvjlxnphj7ngf0fbg3dd2c"
++    "version": "1.0.3",
++    "hash": "sha256-/6ClVwo5+RE5kWTQWB/93vmbXj37ql8iDlziKWm89Xw="
+   }
+ ]
+diff --git a/pkgs/by-name/ne/networkminer/package.nix b/pkgs/by-name/ne/networkminer/package.nix
+index 88918a1b1115..0a6c95a6c4b3 100644
+--- a/pkgs/by-name/ne/networkminer/package.nix
++++ b/pkgs/by-name/ne/networkminer/package.nix
+@@ -21,7 +21,7 @@ buildDotnetModule rec {
+     sha256 = "1n2312acq5rq0jizlcfk0crslx3wgcsd836p47nk3pnapzw0cqvv";
+   };
+ 
+-  dotnet-sdk = dotnetCorePackages.sdk_6_0-bin;
++  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+ 
+   nativeBuildInputs = [
+     unzip

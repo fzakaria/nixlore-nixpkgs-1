@@ -1,46 +1,46 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.pg_net: remove general -Wno-error
-Date: Sun, 06 Jul 2025 03:37:58 +0000
-Message-ID: <422848.patch.101c6df67b2d@nixpkgs.nixlore.dev>
-In-Reply-To: <422848@nixpkgs.nixlore.dev>
-References: <422848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongosh: 2.5.2 -> 2.5.5
+Date: Sun, 06 Jul 2025 03:42:15 +0000
+Message-ID: <422849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422848/commits/101c6df67b2dd214f797585fab07a83749ded36c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422849
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wondered if this is strictly needed and it turns out that except from
-the postgresql_18 version failing with
+## Things done
 
-    pg_net> src/worker.c:20:14: error: no previous extern declaration for non-static variable 'worker_state' [-Werror,-Wmissing-variable-declarations]
-    pg_net>    20 | WorkerState *worker_state = NULL;
-    pg_net>       |              ^
-    pg_net> src/worker.c:20:1: note: declare 'static' if the variable is not intended to be used outside of this translation unit
-    pg_net>    20 | WorkerState *worker_state = NULL;
-    pg_net>       | ^
-    pg_net> 1 error generated.
-    pg_net> make: *** [<builtin>: src/worker.o] Error 1
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-the package builds without it.
 ---
- pkgs/servers/sql/postgresql/ext/pg_net.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_net.nix b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-index 2249f0563892..c754b7104f43 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_net.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-@@ -19,7 +19,9 @@ postgresqlBuildExtension (finalAttrs: {
- 
-   buildInputs = [ curl ];
- 
--  env.NIX_CFLAGS_COMPILE = "-Wno-error";
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    lib.optional (lib.versionAtLeast postgresql.version "18") "-Wno-error=missing-variable-declarations"
-+  );
- 
-   meta = {
-     description = "Async networking for Postgres";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422849
+base-commit: 4b6e5cb1ad64eb5da7bc1e9910d012ec182348ed

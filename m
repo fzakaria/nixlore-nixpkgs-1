@@ -1,29 +1,29 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.tessie-api: init at 0.1.2
-Date: Sun, 06 Jul 2025 20:48:45 +0000
-Message-ID: <422987.rc2188595276@nixpkgs.nixlore.dev>
-In-Reply-To: <422987.patch.3da49d9d85c0@nixpkgs.nixlore.dev>
-References: <422987@nixpkgs.nixlore.dev> <422987.patch.3da49d9d85c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.starlink-grpc-core: init at 1.1.2
+Date: Sun, 06 Jul 2025 20:49:39 +0000
+Message-ID: <422982.rc2188595904@nixpkgs.nixlore.dev>
+In-Reply-To: <422982.patch.3dc6001f94fc@nixpkgs.nixlore.dev>
+References: <422982@nixpkgs.nixlore.dev> <422982.patch.3dc6001f94fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422987#discussion_r2188595276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422982#discussion_r2188595904
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tessie-api/default.nix b/pkgs/development/python-modules/tessie-api/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/development/python-modules/starlink-grpc-core/default.nix b/pkgs/development/python-modules/starlink-grpc-core/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
 > +  pyproject = true;
 > +
-> +  disabled = pythonOlder "3.5";
+> +  disabled = pythonOlder "3.7";
 > +
 > +  src = fetchFromGitHub {
-> +    owner = "andrewgierens";
-> +    repo = "tessie_python_api";
-> +    tag = "ref/tags/${version}";
+> +    owner = "sparky8512";
+> +    repo = "starlink-grpc-tools";
+> +    rev = "refs/tags/v${version}";
 
 ```suggestion
-    tag = version;
+    tag = "v${version}";
 ```

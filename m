@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webrtc-audio-processing: fix build with gcc15
-Date: Sun, 06 Jul 2025 12:53:42 +0000
-Message-ID: <421991.closed.1751806422@nixpkgs.nixlore.dev>
-In-Reply-To: <421991@nixpkgs.nixlore.dev>
-References: <421991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] thunderbird-esr: 128.11.1esr -> 128.12.0esr
+Date: Sun, 06 Jul 2025 14:24:36 +0000
+Message-ID: <421918.merged.1751811876@nixpkgs.nixlore.dev>
+In-Reply-To: <421918@nixpkgs.nixlore.dev>
+References: <421918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421991
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421918
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.05 as 7c14379857f8d81b26d577d20a7c560b6b90b613.

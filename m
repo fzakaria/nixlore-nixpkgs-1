@@ -1,15 +1,15 @@
-From: "ShadowApex" <ShadowApex@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inputplumber: 0.59.1 -> 0.59.2
+Subject: Re: [PATCH 0/1] opengamepadui: 0.40.1 -> 0.40.3
 Date: Sun, 06 Jul 2025 22:52:04 +0000
-Message-ID: <423014.c3042937625@nixpkgs.nixlore.dev>
-In-Reply-To: <423014@nixpkgs.nixlore.dev>
-References: <423014@nixpkgs.nixlore.dev>
+Message-ID: <423031.c3042937633@nixpkgs.nixlore.dev>
+In-Reply-To: <423031@nixpkgs.nixlore.dev>
+References: <423031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423014#issuecomment-3042937625
-X-GitHub-Login: ShadowApex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423031#issuecomment-3042937633
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merge completed (#306934)

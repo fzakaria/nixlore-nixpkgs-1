@@ -1,37 +1,49 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unicon: 11.7 -> 13.2-unstable-2025-06-02
-Date: Sun, 06 Jul 2025 14:40:17 +0000
-Message-ID: <415118.c3041834205@nixpkgs.nixlore.dev>
-In-Reply-To: <415118@nixpkgs.nixlore.dev>
-References: <415118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unnethack: 5.3.2 -> 6.0.14
+Date: Sun, 06 Jul 2025 14:58:33 +0000
+Message-ID: <415119.c3041898303@nixpkgs.nixlore.dev>
+In-Reply-To: <415119@nixpkgs.nixlore.dev>
+References: <415119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415118#issuecomment-3041834205
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415119#issuecomment-3041898303
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me too:
-
-## `nixpkgs-review` result for [#415118](https://github.com/NixOS/nixpkgs/pull/415118)
+## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 415118 `
+Command: `nixpkgs-review pr 415119`
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16100009510
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/16100213550
 
 ---
-### `x86_64-linux` (sandbox = true)
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- unicon-lang
+- unnethack
 
 ---
-### `aarch64-linux` (sandbox = true)
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- unicon-lang
+- unnethack
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- unnethack
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- unnethack

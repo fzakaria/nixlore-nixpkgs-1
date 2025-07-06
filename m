@@ -1,37 +1,31 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart-mail: Fix spam-filter missing from `/etc`
-Date: Sun, 06 Jul 2025 23:49:20 +0000
-Message-ID: <422909.rc2188741553@nixpkgs.nixlore.dev>
-In-Reply-To: <422909.patch.7177cb151724@nixpkgs.nixlore.dev>
-References: <422909@nixpkgs.nixlore.dev> <422909.patch.7177cb151724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.motionblinds: 0.6.28 -> 0.6.29
+Date: Sun, 06 Jul 2025 23:49:32 +0000
+Message-ID: <423052.c3043148789@nixpkgs.nixlore.dev>
+In-Reply-To: <423052@nixpkgs.nixlore.dev>
+References: <423052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422909#discussion_r2188741553
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423052#issuecomment-3043148789
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-mail/spam-filter.nix b/pkgs/by-name/st/stalwart-mail/spam-filter.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  '';
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    description = "Spam Filter Rules";
+## `nixpkgs-review` result
 
-I think I would at least mention this is related to stalwart
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-    description = "Stalwart Mail Spam Filter Rules";
-```
+Command: `nixpkgs-review pr 423052`
+Commit: `f5073194173c40747112b006679b1611b55ce330`
 
-Alternatively, like the webadmin module:
+---
+### `x86_64-linux`
 
-```suggestion
-    description = "Secure & modern all-in-one mail server Stalwart (spam-filter module)";
-```
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.motion_blinds
+- python312Packages.motionblinds
+- python312Packages.motionblinds.dist
+- python313Packages.motionblinds
+- python313Packages.motionblinds.dist

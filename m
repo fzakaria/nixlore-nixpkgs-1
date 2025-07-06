@@ -1,48 +1,93 @@
-From: "qxrein" <qxrein@users.noreply.github.com>
+From: "qxrein" <manavrj.07@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-modules/fastcov: Init at v1.16
-Date: Sun, 06 Jul 2025 22:50:49 +0000
-Message-ID: <423044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-modules/fastcov: Init at v1.16
+Date: Sun, 06 Jul 2025 22:50:50 +0000
+Message-ID: <423044.patch.05623acb5d47@nixpkgs.nixlore.dev>
+In-Reply-To: <423044@nixpkgs.nixlore.dev>
+References: <423044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423044/commits/05623acb5d47c46efee20c1d5582bb298e9979c2
 X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #389542
+python-modules/fastcov: formatting fixes
 
-## Things done
-
-- Built on platform(s)
-  - [-] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [-] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [-] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [-] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+python-modules/fastconv: suggested fixes
 ---
+ .../python-modules/fastcov/default.nix        | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastcov/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423044
-base-commit: 4308cec8dbd25eea453cf3ef1504fff5d37b7316
+diff --git a/pkgs/development/python-modules/fastcov/default.nix b/pkgs/development/python-modules/fastcov/default.nix
+new file mode 100644
+index 000000000000..ffa87216a6a1
+--- /dev/null
++++ b/pkgs/development/python-modules/fastcov/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "fastcov";
++  version = "1.16";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "RPGillespie6";
++    repo = "fastcov";
++    tag = "v${version}";
++    hash = "sha256-frpX0b8jqKfsxQrts5XkOkjgKlmi7p1r/+Mu7Dl4mm8=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  doCheck = false;
++
++  pythonImportsCheck = [ "fastcov" ];
++
++  postInstall = ''
++    install -Dm755 utils/fastcov_summary.py $out/bin/fastcov_summary
++    install -Dm755 utils/fastcov_to_sonarqube.py $out/bin/fastcov_to_sonarqube
++  '';
++
++  meta = {
++    description = "A parallelized gcov wrapper for generating intermediate coverage formats fast";
++    longDescription = ''
++      The goal of fastcov is to generate code coverage intermediate formats as fast as possible,
++      even for large projects with hundreds of gcda objects. The intermediate formats may then
++      be consumed by a report generator such as lcov's genhtml, or a dedicated front end such
++      as coveralls, codecov, etc. fastcov was originally designed to be a drop-in replacement
++      for lcov (application coverage only, not kernel coverage).
++    '';
++    homepage = "https://github.com/RPGillespie6/fastcov";
++    changelog = "https://github.com/RPGillespie6/fastcov/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.qxrein ];
++    mainProgram = "fastcov";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a4e739e70e5b..af843d47f8ea 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4928,6 +4928,8 @@ self: super: with self; {
+ 
+   fastcore = callPackage ../development/python-modules/fastcore { };
+ 
++  fastcov = callPackage ../development/python-modules/fastcov { };
++
+   fastcrc = callPackage ../development/python-modules/fastcrc { };
+ 
+   fastdiff = callPackage ../development/python-modules/fastdiff { };

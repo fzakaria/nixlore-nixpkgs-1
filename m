@@ -1,29 +1,46 @@
-From: "jfraudeau" <jfraudeau@users.noreply.github.com>
+From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pnpm.fetchDeps: non-deterministic hash
-Date: Sun, 06 Jul 2025 10:17:10 +0000
-Message-ID: <422889.c3041288586@nixpkgs.nixlore.dev>
-In-Reply-To: <422889@nixpkgs.nixlore.dev>
-References: <422889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.ms-azuretools.vscode-containers: init at 2.0.3
+Date: Sun, 06 Jul 2025 10:18:27 +0000
+Message-ID: <422902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422889#issuecomment-3041288586
-X-GitHub-Login: jfraudeau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422902
+X-GitHub-Login: M0NsTeRRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to reproduce the following docker command:
-```
-docker run --volume $(pwd)/tmp:/tmp nixos/nix nix build github:jfraudeau/repro-pnpm-deps --extra-experimental-features nix-command --extra-experimental-features flakes
-```
+## Things done
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/7rak92cxhwd294v644z4bf2w0cq5viha-repro-pnpm-deps-pnpm-deps.drv':
-         specified: sha256-9V5OSyYjlg7pYBZFrzaIsQXWudtMoNstkK3zNZ5SwdA=
-            got:    sha256-pujz8LubvkaLuRcJgCc/agDDiiJEqJ9JqPcC+nvs1kU=
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-One of the offending files will be : `/nix/store/c2v2mddy8hv4fi65xpvq8ykjc8zi22ly-repro-pnpm-deps-pnpm-deps/v10/files/08/8
-57352b7958603e77f9b30b27a6ace21861cefd25969ce4c7b669e635cddd71a94dc0f1a072172fdab63f719004e0f4a8bcc291668174e79e92f2a6351a61b`
+---
 
-When manually inspecting the tarball from npm at https://registry.npmjs.org/napi-postinstall/-/napi-postinstall-0.3.0.tgz we can see that the executable bit is not set which is highly variable across the npm ecosystem
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422902
+base-commit: fa50093d3bb32dcfaaa689a3e89cdf4702c95365

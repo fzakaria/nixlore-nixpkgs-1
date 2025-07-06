@@ -1,15 +1,15 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: etesync-dav: radicale[1317]: [1317/Thread-7 (process_request_thread)] [ERROR] An exception occurred during PROPFIND request on '/${username}/': Storage.discover() takes from 2 to 3 positional arguments but 5 were given
-Date: Thu, 26 Jun 2025 10:56:05 +0000
-Message-ID: <361241.reopened.1750935365@nixpkgs.nixlore.dev>
-In-Reply-To: <361241@nixpkgs.nixlore.dev>
-References: <361241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wasabibackend: 2.0.2.1 -> 2.3.1
+Date: Sun, 06 Jul 2025 07:29:40 +0000
+Message-ID: <361232.c3041089704@nixpkgs.nixlore.dev>
+In-Reply-To: <361232@nixpkgs.nixlore.dev>
+References: <361232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361241
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361232#issuecomment-3041089704
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Fixed merge conflict with f34483be5ee2

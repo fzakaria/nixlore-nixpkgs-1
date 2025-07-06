@@ -1,15 +1,27 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ferretdb: 1.24.0 -> 2.2.0, init intelrdfpmathlib, init documentdb-ferretdb
-Date: Thu, 03 Jul 2025 07:46:13 +0000
-Message-ID: <395216.closed.1751528773@nixpkgs.nixlore.dev>
-In-Reply-To: <395216@nixpkgs.nixlore.dev>
-References: <395216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandraTestHook: init
+Date: Sun, 06 Jul 2025 12:14:32 +0000
+Message-ID: <395157.rc2188225038@nixpkgs.nixlore.dev>
+In-Reply-To: <395157.patch.144d770e5cd6@nixpkgs.nixlore.dev>
+References: <395157@nixpkgs.nixlore.dev> <395157.patch.144d770e5cd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395216
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395157#discussion_r2188225038
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ca/cassandraTestHook/package.nix b/pkgs/by-name/ca/cassandraTestHook/package.nix
+> @@ -0,0 +1,13 @@
+> [...]
+> +}:
+> +
+> +makeSetupHook {
+> +  name = "cassandra-test-hook";
+> +  passthru.tests = {
+> +    simple = callPackage ./test.nix { };
+> +  };
+> +  meta.broken = stdenv.hostPlatform.isDarwin;
+
+Could you provide the reason in a comment?

@@ -1,27 +1,28 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.ruamel-yaml: some improvements
-Date: Sun, 06 Jul 2025 19:47:05 +0000
-Message-ID: <421313.rc2188539678@nixpkgs.nixlore.dev>
-In-Reply-To: <421313@nixpkgs.nixlore.dev>
-References: <421313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcx: 2025.05.09 -> 2025.06.30
+Date: Sun, 06 Jul 2025 20:44:35 +0000
+Message-ID: <421146.c3042548985@nixpkgs.nixlore.dev>
+In-Reply-To: <421146@nixpkgs.nixlore.dev>
+References: <421146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421313#discussion_r2188539678
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421146#issuecomment-3042548985
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
-> @@ -3,39 +3,37 @@
-> [...]
-> -  # TODO: statically check if mercurial as the https support if the url starts with https.
-> -  stdenvNoCC.mkDerivation {
-> -    name = "hg-archive" + (lib.optionalString (name != null) "-${name}");
-> -    builder = ./builder.sh;
-> -    nativeBuildInputs = [ mercurial ];
-> +lib.extendMkDerivation {
-> +  constructDrv = stdenvNoCC.mkDerivation;
-> +  excludeDrvArgNames = [ "name" ];
+## `nixpkgs-review` result
 
-This can be omitted as `name` is updated in `extendDrvArgs`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421146`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16102985288
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vrcx

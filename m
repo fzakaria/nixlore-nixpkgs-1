@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-abbr: 6.2.1 -> 6.3.2
-Date: Sun, 06 Jul 2025 02:41:22 +0000
-Message-ID: <422839.patch.e7036499c61e@nixpkgs.nixlore.dev>
-In-Reply-To: <422839@nixpkgs.nixlore.dev>
-References: <422839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] switch-to-configuration: bump deps and add more logging
+Date: Sun, 06 Jul 2025 02:43:27 +0000
+Message-ID: <422798.rc2187902186@nixpkgs.nixlore.dev>
+In-Reply-To: <422798.rc2187878018@nixpkgs.nixlore.dev>
+References: <422798@nixpkgs.nixlore.dev> <422798.rc2187878018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422839/commits/e7036499c61eb30e4c26d47facd7dd3847043984
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422798#discussion_r2187902186
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-abbr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+> @@ -988,15 +995,23 @@ dry-activate: show what would be done if this configuration were activated
+> [...]
+>      let out = PathBuf::from(required_env("OUT")?);
+>      let toplevel = PathBuf::from(required_env("TOPLEVEL")?);
+>      let distro_id = required_env("DISTRO_ID")?;
+>      let pre_switch_check = required_env("PRE_SWITCH_CHECK")?;
+>      let install_bootloader = required_env("INSTALL_BOOTLOADER")?;
+>      let locale_archive = required_env("LOCALE_ARCHIVE")?;
+>      let new_systemd = PathBuf::from(required_env("SYSTEMD")?);
+> +    let log_level = if std::env::var("STC_DEBUG").is_ok() {
 
-diff --git a/pkgs/by-name/zs/zsh-abbr/package.nix b/pkgs/by-name/zs/zsh-abbr/package.nix
-index f19a155067a8..95c215a88092 100644
---- a/pkgs/by-name/zs/zsh-abbr/package.nix
-+++ b/pkgs/by-name/zs/zsh-abbr/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "zsh-abbr";
--  version = "6.2.1";
-+  version = "6.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "olets";
-     repo = "zsh-abbr";
-     tag = "v${version}";
--    hash = "sha256-idwCtAwXa7qNZlKE8KdS9cUgEOCSdf6tec0YuXINcl8=";
-+    hash = "sha256-XSmDcAMovQ4sDLp6e1PeRlvU7bY6rl7wbCh66VsUBD0=";
-     fetchSubmodules = true;
-   };
- 
+Added documentation

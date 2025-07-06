@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pineapple-pictures: 1.0.0 -> 1.1.0
-Date: Sun, 06 Jul 2025 08:16:20 +0000
-Message-ID: <422874.merged.1751789780@nixpkgs.nixlore.dev>
-In-Reply-To: <422874@nixpkgs.nixlore.dev>
-References: <422874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.56 -> 0.1.57
+Date: Sun, 06 Jul 2025 08:17:16 +0000
+Message-ID: <422868.r2991093491@nixpkgs.nixlore.dev>
+In-Reply-To: <422868@nixpkgs.nixlore.dev>
+References: <422868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422874
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422868#pullrequestreview-2991093491
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 200268d9a313c62447ae03d3f894322810079435.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

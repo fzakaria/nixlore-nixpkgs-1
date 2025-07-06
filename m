@@ -1,15 +1,15 @@
-From: "Pablo1107" <Pablo1107@users.noreply.github.com>
+From: "Enderteck" <Enderteck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 13.0.10 -> 14.0.5
-Date: Sun, 06 Jul 2025 17:30:42 +0000
-Message-ID: <421369.c3042280226@nixpkgs.nixlore.dev>
-In-Reply-To: <421369@nixpkgs.nixlore.dev>
-References: <421369@nixpkgs.nixlore.dev>
+Subject: Re: Ghostty: slowdowns with kernel 6.15.4
+Date: Sun, 06 Jul 2025 17:43:17 +0000
+Message-ID: <421442.c3042290659@nixpkgs.nixlore.dev>
+In-Reply-To: <421442@nixpkgs.nixlore.dev>
+References: <421442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421369#issuecomment-3042280226
-X-GitHub-Login: Pablo1107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421442#issuecomment-3042290659
+X-GitHub-Login: Enderteck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we could update this to 14.0.5 directly instead as it contains a lot of bugfixes.
++1 on Fedora 42 and kernel 6.15.4-200.fc42

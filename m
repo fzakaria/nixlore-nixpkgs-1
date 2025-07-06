@@ -1,56 +1,48 @@
-From: "K900" <me@0upti.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] python313Packages.polars: fix build with Rust 1.88.0
+Subject: [PATCH 0/1] psqlodbc: 17.00.0002 -> 17.00.0006
 Date: Sun, 06 Jul 2025 09:22:19 +0000
-Message-ID: <422890.patch.55b0d38442aa@nixpkgs.nixlore.dev>
-In-Reply-To: <422890@nixpkgs.nixlore.dev>
-References: <422890@nixpkgs.nixlore.dev>
+Message-ID: <422891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890/commits/55b0d38442aac04f892f03b6a53cd9bb4c6cfc1c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422891
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/polars/avx512.patch            | 15 +++++++++++++++
- .../development/python-modules/polars/default.nix |  4 ++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/python-modules/polars/avx512.patch
+Changes: https://github.com/postgresql-interfaces/psqlodbc/compare/REL-17_00_0002...REL-17_00_0006
 
-diff --git a/pkgs/development/python-modules/polars/avx512.patch b/pkgs/development/python-modules/polars/avx512.patch
-new file mode 100644
-index 000000000000..5a4d5ecc9530
---- /dev/null
-+++ b/pkgs/development/python-modules/polars/avx512.patch
-@@ -0,0 +1,15 @@
-+diff --git a/crates/polars-compute/src/lib.rs b/crates/polars-compute/src/lib.rs
-+index ebe1ef753..6e1eee897 100644
-+--- a/crates/polars-compute/src/lib.rs
-++++ b/crates/polars-compute/src/lib.rs
-+@@ -5,6 +5,10 @@
-+     all(feature = "simd", target_arch = "x86_64"),
-+     feature(stdarch_x86_avx512)
-+ )]
-++#![cfg_attr(
-++    all(feature = "simd", target_arch = "x86_64"),
-++    feature(avx512_target_feature)
-++)]
-+ 
-+ use arrow::types::NativeType;
-+ 
-diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
-index d5f576e9306f..6b2bf5d213ba 100644
---- a/pkgs/development/python-modules/polars/default.nix
-+++ b/pkgs/development/python-modules/polars/default.nix
-@@ -59,6 +59,10 @@ buildPythonPackage rec {
-     hash = "sha256-OZ7guV/uxa3jGesAh+ubrFjQSNVp5ImfXfPAQxagTj0=";
-   };
- 
-+  patches = [
-+    ./avx512.patch
-+  ];
-+
-   # Do not type-check assertions because some of them use unstable features (`is_none_or`)
-   postPatch = ''
-     while IFS= read -r -d "" path ; do
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422891
+base-commit: 6160106d1097dc3e34ccdefb0aaaf9fd3b3e2504

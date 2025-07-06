@@ -1,15 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "rrix" <rrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: bees 0.10 -> 0.11
-Date: Sun, 06 Jul 2025 00:02:33 +0000
-Message-ID: <422269.closed.1751760153@nixpkgs.nixlore.dev>
-In-Reply-To: <422269@nixpkgs.nixlore.dev>
-References: <422269@nixpkgs.nixlore.dev>
+Subject: Re: dqlite: build fail with "conflicting types for 'float_t'; have 'double'"
+Date: Sun, 06 Jul 2025 01:29:18 +0000
+Message-ID: <422385.c3040514392@nixpkgs.nixlore.dev>
+In-Reply-To: <422385@nixpkgs.nixlore.dev>
+References: <422385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422269
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422385#issuecomment-3040514392
+X-GitHub-Login: rrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+i think 79bd3e9c48b26697c0b6ef4ec3b736e0de62b0be needs to be backported.

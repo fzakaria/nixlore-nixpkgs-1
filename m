@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wvhulle" <wvhulle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.Po4a: backport upstream test fix
-Date: Sun, 06 Jul 2025 11:18:55 +0000
-Message-ID: <422913.c3041334511@nixpkgs.nixlore.dev>
-In-Reply-To: <422913@nixpkgs.nixlore.dev>
-References: <422913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpm-aider: init at 1.2.0
+Date: Sun, 06 Jul 2025 11:20:03 +0000
+Message-ID: <422791.c3041335972@nixpkgs.nixlore.dev>
+In-Reply-To: <422791@nixpkgs.nixlore.dev>
+References: <422791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422913#issuecomment-3041334511
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422791#issuecomment-3041335972
+X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are we sure the tests pass with this?
+Addressed feedback, waiting for CI

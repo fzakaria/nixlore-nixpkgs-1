@@ -1,50 +1,86 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.kdl: init at 0.2.0
-Date: Sun, 06 Jul 2025 09:27:48 +0000
-Message-ID: <422893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.kdl: init at 0.2.0
+Date: Sun, 06 Jul 2025 09:27:49 +0000
+Message-ID: <422893.patch.29d17a2b5b6a@nixpkgs.nixlore.dev>
+In-Reply-To: <422893@nixpkgs.nixlore.dev>
+References: <422893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422893/commits/29d17a2b5b6a0935d14f06aff0d268dc5b362ce1
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../development/ocaml-modules/kdl/default.nix | 47 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/kdl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422893
-base-commit: fa50093d3bb32dcfaaa689a3e89cdf4702c95365
+diff --git a/pkgs/development/ocaml-modules/kdl/default.nix b/pkgs/development/ocaml-modules/kdl/default.nix
+new file mode 100644
+index 000000000000..bd30bc8c8747
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/kdl/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildDunePackage,
++  menhir,
++  menhirLib,
++  ppx_expect,
++  sexplib0,
++  zarith,
++}:
++
++buildDunePackage rec {
++  pname = "kdl";
++  version = "0.2.0";
++
++  minimalOCamlVersion = "4.14";
++
++  nativeBuildInputs = [
++    menhir
++  ];
++
++  propagatedBuildInputs = [
++    menhirLib
++    sexplib0
++  ];
++
++  checkInputs = [
++    ppx_expect
++    zarith
++  ];
++
++  doCheck = true;
++
++  src = fetchFromGitHub {
++    owner = "eilvelia";
++    repo = "ocaml-kdl";
++    tag = "v${version}";
++    hash = "sha256-0MiJe0XbWAlS2NvGxLplsgVfCNaA/7iCMx4+F+6FAtM=";
++  };
++
++  meta = {
++    description = "OCaml implementation of the KDL Document Language v2";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ toastal ];
++    homepage = "https://github.com/eilvelia/ocaml-kdl";
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 5ccb767f9f93..b77ac0a0ac67 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -968,6 +968,8 @@ let
+ 
+         kdf = callPackage ../development/ocaml-modules/kdf { };
+ 
++        kdl = callPackage ../development/ocaml-modules/kdl { };
++
+         ke = callPackage ../development/ocaml-modules/ke { };
+ 
+         kicadsch = callPackage ../development/ocaml-modules/kicadsch { };

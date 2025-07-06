@@ -1,57 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiorussound: 4.6.1 -> 4.8.0
-Date: Sun, 06 Jul 2025 23:40:30 +0000
-Message-ID: <423051.patch.c2e07c76ad57@nixpkgs.nixlore.dev>
-In-Reply-To: <423051@nixpkgs.nixlore.dev>
-References: <423051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.motionblinds: 0.6.28 -> 0.6.29
+Date: Sun, 06 Jul 2025 23:40:38 +0000
+Message-ID: <423052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423051/commits/c2e07c76ad57e9f06225cfa2737f392e28d0bbba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423052
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/noahhusby/aiorussound/releases/tag/4.8.0
----
- pkgs/development/python-modules/aiorussound/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Diff: https://github.com/starkillerOG/motion-blinds/compare/refs/tags/0.6.28...refs/tags/0.6.29
 
-diff --git a/pkgs/development/python-modules/aiorussound/default.nix b/pkgs/development/python-modules/aiorussound/default.nix
-index 088f04c3b122..dd636bfcfbad 100644
---- a/pkgs/development/python-modules/aiorussound/default.nix
-+++ b/pkgs/development/python-modules/aiorussound/default.nix
-@@ -10,6 +10,7 @@
-   # dependencies
-   mashumaro,
-   orjson,
-+  pyserial-asyncio-fast,
- 
-   # tests
-   pytestCheckHook,
-@@ -17,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiorussound";
--  version = "4.6.1";
-+  version = "4.8.0";
-   pyproject = true;
- 
-   # requires newer f-strings introduced in 3.12
-@@ -27,7 +28,7 @@ buildPythonPackage rec {
-     owner = "noahhusby";
-     repo = "aiorussound";
-     tag = version;
--    hash = "sha256-ZpN+wMLEcHNzi46ObYClaf7A+Zk9BtfVEvBXOq9ATjo=";
-+    hash = "sha256-JKHuCDabW/OuwM+Kcm8lkLqgql8fhEuTL5pVEGibwzY=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -35,6 +36,7 @@ buildPythonPackage rec {
-   dependencies = [
-     mashumaro
-     orjson
-+    pyserial-asyncio-fast
-   ];
- 
-   nativeCheckInputs = [
+Changelog: https://github.com/starkillerOG/motion-blinds/releases/tag/0.6.29
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423052
+base-commit: 875be8c56d5d40913448ddcc3ebfd357a97e4c2c

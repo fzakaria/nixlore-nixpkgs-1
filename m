@@ -1,19 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Enable Virtualbox guest modules
-Date: Sun, 06 Jul 2025 11:51:40 +0000
-Message-ID: <421925.r2991206063@nixpkgs.nixlore.dev>
-In-Reply-To: <421925@nixpkgs.nixlore.dev>
-References: <421925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monero: add `environmentFile` option
+Date: Sun, 06 Jul 2025 12:01:33 +0000
+Message-ID: <421759.r2991212392@nixpkgs.nixlore.dev>
+In-Reply-To: <421759@nixpkgs.nixlore.dev>
+References: <421759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421925#pullrequestreview-2991206063
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421759#pullrequestreview-2991212392
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.
+- Secrets substitution works
+- Service is running with or without environmentFile
+- File permissions are ok
+- Manual builds and looks ok
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

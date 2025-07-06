@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tree-sitter: unbreak, remove useFetchCargoVendor
-Date: Sun, 06 Jul 2025 07:01:13 +0000
-Message-ID: <421659.closed.1751785273@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 07:01:14 +0000
+Message-ID: <421659.reopened.1751785274@nixpkgs.nixlore.dev>
 In-Reply-To: <421659@nixpkgs.nixlore.dev>
 References: <421659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

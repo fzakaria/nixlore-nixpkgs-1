@@ -1,27 +1,23 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart-mail: Fix spam-filter missing from `/etc`
-Date: Sun, 06 Jul 2025 11:07:22 +0000
-Message-ID: <422909.rc2188165366@nixpkgs.nixlore.dev>
-In-Reply-To: <422909.rc2188162843@nixpkgs.nixlore.dev>
-References: <422909@nixpkgs.nixlore.dev> <422909.rc2188162843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [staging-next] Pile of assorted fixes found while rebuilding my flake
+Date: Sun, 06 Jul 2025 11:08:06 +0000
+Message-ID: <422890.rc2188165512@nixpkgs.nixlore.dev>
+In-Reply-To: <422890.rc2188161577@nixpkgs.nixlore.dev>
+References: <422890@nixpkgs.nixlore.dev> <422890.rc2188161577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422909#discussion_r2188165366
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890#discussion_r2188165512
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-mail/spam-filter.nix b/pkgs/by-name/st/stalwart-mail/spam-filter.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    description = "Spam Filter Rules";
-> +    homepage = "https://github.com/stalwartlabs/spam-filter";
-> +    changelog = "https://github.com/stalwartlabs/spam-filter/blob/${src.tag}/CHANGELOG.md";
-> +    license = lib.licenses.mit;
+> diff --git a/pkgs/by-name/we/webrtc-audio-processing/package.nix b/pkgs/by-name/we/webrtc-audio-processing/package.nix
+> @@ -65,5 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+>          (arm ++ aarch64 ++ mips ++ power ++ riscv ++ x86 ++ loongarch64)
+>          # https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/blob/master/meson.build
+>          (linux ++ windows ++ freebsd ++ netbsd ++ openbsd ++ darwin);
+> +    # currently broken due to SIMD usage in random places, should be fixed in next release
+> +    badPlatforms = lib.platforms.i686;
 
-You can use a list and put both licenses in there.
+Can't read, have a better fix.

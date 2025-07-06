@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] paperless-ngx: unpin pathvalidate
-Date: Sun, 06 Jul 2025 17:54:48 +0000
-Message-ID: <422984.patch.6778773934c4@nixpkgs.nixlore.dev>
-In-Reply-To: <422984@nixpkgs.nixlore.dev>
-References: <422984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manuskript: 0.16.1 -> 0.17.0
+Date: Sun, 06 Jul 2025 17:54:49 +0000
+Message-ID: <422861.c3042304393@nixpkgs.nixlore.dev>
+In-Reply-To: <422861@nixpkgs.nixlore.dev>
+References: <422861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422984/commits/6778773934c4e42cfb3027bb72e36275ad2faaaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422861#issuecomment-3042304393
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@StillToad looks like you didn't accept the invite to the nixos organisation after becoming maintainer last year. That's why you can't be requested for review for those updates.
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 84e93dc8cb72..3fe7d328a2d7 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -150,6 +150,7 @@ python.pkgs.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [
-     "django-allauth"
-+    "pathvalidate"
-     "redis"
-   ];
- 
+If you'd still like to maintain this package, you can re-request the invite, see here: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers.

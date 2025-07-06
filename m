@@ -1,17 +1,23 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
-Date: Sun, 06 Jul 2025 16:15:32 +0000
-Message-ID: <421115.c3042163283@nixpkgs.nixlore.dev>
-In-Reply-To: <421115@nixpkgs.nixlore.dev>
-References: <421115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix native stdenv build on ppc64
+Date: Sun, 06 Jul 2025 16:34:52 +0000
+Message-ID: <421280.rc2188457548@nixpkgs.nixlore.dev>
+In-Reply-To: <421280.rc2183176477@nixpkgs.nixlore.dev>
+References: <421280@nixpkgs.nixlore.dev> <421280.rc2183176477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#issuecomment-3042163283
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280#discussion_r2188457548
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, upstream just dropped support for pre-standard compilers and switched to c23. I guess I can just upgrade bash version, and drop my patches. https://lists.gnu.org/archive/html/bug-bash/2025-07/msg00005.html
+> diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+> @@ -36,6 +36,11 @@ stdenv.mkDerivation {
+>        ''
+>          sed -i 's:gnulib-tests::g' Makefile.in
+>        ''
+> +    else if stdenv.hostPlatform.isPower64 then
+> +      # x <= 1.0L assertion fails. Maybe an issue with long double behaviour - on POWER, IBM double-double implementation is used instead of an IEEE 754 compliant one.
 
-@Ma27 WDYT?
+Sent a mail to the ML, will add a link to it as a comment in the affected packages once it shows up in the mail archive.

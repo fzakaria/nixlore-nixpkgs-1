@@ -1,67 +1,19 @@
-From: =?utf-8?q?Na=C3=AFm_Camille_Favier?= <n@monade.li>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: add commandLineArgs
-Date: Sun, 06 Jul 2025 15:59:41 +0000
-Message-ID: <422964.patch.0025e0ec6e81@nixpkgs.nixlore.dev>
-In-Reply-To: <422964@nixpkgs.nixlore.dev>
-References: <422964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf: fix cross build
+Date: Sun, 06 Jul 2025 16:00:10 +0000
+Message-ID: <422949.r2991465846@nixpkgs.nixlore.dev>
+In-Reply-To: <422949@nixpkgs.nixlore.dev>
+References: <422949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422964/commits/0025e0ec6e81ca9920f09df37d8f15dcd86619f5
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422949#pullrequestreview-2991465846
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an option to append arbitrary command-line arguments to the wrapper.
+Approved.
 
-This allows fixing an issue with DPI scaling in Electron apps by passing
-`--force-device-scale-factor=<scale>`, like for Chrome and VSCode.
----
- .../networking/instant-messengers/discord/darwin.nix          | 4 +++-
- .../networking/instant-messengers/discord/linux.nix           | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+Diff LGTM.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-index 46ef6977cc75..179d0651a839 100644
---- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-@@ -19,6 +19,7 @@
-   vencord,
-   withMoonlight ? false,
-   moonlight,
-+  commandLineArgs ? "",
- }:
- 
- assert lib.assertMsg (
-@@ -64,7 +65,8 @@ stdenv.mkDerivation {
-     # wrap executable to $out/bin
-     mkdir -p $out/bin
-     makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}" \
--      --run ${lib.getExe disableBreakingUpdates}
-+      --run ${lib.getExe disableBreakingUpdates} \
-+      --add-flags ${lib.escapeShellArg commandLineArgs}
- 
-     runHook postInstall
-   '';
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index be1542797e95..dcc952198f5d 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -70,6 +70,7 @@
-   # The intended use-case for this is when SKIP_HOST_UPDATE is enabled via other means,
-   # for example if a settings.json is linked declaratively (e.g., with home-manager).
-   disableUpdates ? true,
-+  commandLineArgs ? "",
- }:
- assert lib.assertMsg (
-   !(withMoonlight && withVencord)
-@@ -184,7 +185,8 @@ stdenv.mkDerivation rec {
-         ${lib.strings.optionalString enableAutoscroll "--add-flags \"--enable-blink-features=MiddleClickAutoscroll\""} \
-         --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
-         --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/${binaryName} \
--        ${lib.strings.optionalString disableUpdates "--run ${lib.getExe disableBreakingUpdates}"}
-+        ${lib.strings.optionalString disableUpdates "--run ${lib.getExe disableBreakingUpdates}"} \
-+        --add-flags ${lib.escapeShellArg commandLineArgs}
- 
-     ln -s $out/opt/${binaryName}/${binaryName} $out/bin/
-     # Without || true the install would fail on case-insensitive filesystems
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

@@ -1,31 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.withPackages: add dev output
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: ensure consistent permissions, add versioning
 Date: Sun, 06 Jul 2025 17:38:45 +0000
-Message-ID: <422969.rc2188489350@nixpkgs.nixlore.dev>
-In-Reply-To: <422969.rc2188459799@nixpkgs.nixlore.dev>
-References: <422969@nixpkgs.nixlore.dev> <422969.rc2188459799@nixpkgs.nixlore.dev>
+Message-ID: <422975.rc2188489349@nixpkgs.nixlore.dev>
+In-Reply-To: <422975.patch.71e3980f188d@nixpkgs.nixlore.dev>
+References: <422975@nixpkgs.nixlore.dev> <422975.patch.71e3980f188d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422969#discussion_r2188489350
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422975#discussion_r2188489349
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -641,76 +641,84 @@ let
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -22,6 +22,15 @@ in
 > [...]
-> +                  makeBinaryWrapper
-> +                  postgresql
-> +                  ;
-> +              } (ps: installedExtensions ++ f' ps);
-> +          };
-> +        }).overrideAttrs
-> +          {
-> +            # buildEnv doesn't support passing `outputs`, so going via overrideAttrs.
+> +      # This is the version of the fetchDeps script.
+> +      # New bug fixes that would change the final hash must only affect a newer version,
+> +      # hash of the same version must not change.
+> +      # Users are expected to opt-in to newer versions by setting this argument.
+> +      # Version history:
+> +      # - 1: Initial version, nothing special
+> +      # - 2: Ensure consistent permissions, fixes https://github.com/NixOS/nixpkgs/issues/422889
+> +      version ? 1,
 
-Hmm, I haven't tested yet, but are there ways this could mess up splicing?
+IMO, this should be set to some invalid value (i.e. `null`) and we should have an assertion that this must be set by the caller.
 
-Like, the fix is good enouh and I done pretty much the same, but I do wonder if it'd be OK to just accept `outputs` in `buildEnv`. Like, in the end it's another derivation (that can be modified with overrideAttrs -- as done right now), so I'd argue this is OK even though it's technically a larger API surface :thinking: 
+We would obviously update every occurrence of fetchDeps in nixpkgs accordingly here.
 
-Thoughts?
+We can then use this same mechanism to deprecate and remove versions at some point.

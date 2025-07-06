@@ -1,27 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Sun, 06 Jul 2025 14:46:07 +0000
-Message-ID: <371092.rc2188365704@nixpkgs.nixlore.dev>
-In-Reply-To: <371092.rc2187029651@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev> <371092.rc2187029651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zbg: init at 0.2.0
+Date: Sun, 06 Jul 2025 16:28:40 +0000
+Message-ID: <371106.r2991499581@nixpkgs.nixlore.dev>
+In-Reply-To: <371106@nixpkgs.nixlore.dev>
+References: <371106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2188365704
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371106#pullrequestreview-2991499581
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/variants.nix b/pkgs/top-level/variants.nix
-> @@ -86,6 +86,20 @@ self: super: {
-> [...]
-> +    ] ++ overlays;
-> +    crossSystem = {
-> +      config = lib.systems.parse.tripleFromSystem (
-> +        stdenv.hostPlatform.parsed // { abi = lib.systems.parse.abis.mlibc; }
-> +      );
-> +    };
-> +  };
-> +
+Changes requested.
 
-We can add more, however we want to remember to limit it's usage within nixpkgs since we will be disabling variants in CI.
+yeah this needs to be in `pkgs/by-name`.
+
+See here for an example: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/sl/slipshow/package.nix

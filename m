@@ -1,46 +1,60 @@
 From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wannier90: fix broken
-Date: Sun, 06 Jul 2025 23:12:14 +0000
-Message-ID: <423048.patch.a34ec3a2c39e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wannier90: cleanup
+Date: Sun, 06 Jul 2025 23:12:15 +0000
+Message-ID: <423048.patch.666ad10dfdc9@nixpkgs.nixlore.dev>
 In-Reply-To: <423048@nixpkgs.nixlore.dev>
 References: <423048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423048/commits/a34ec3a2c39e05903c65455c203c818b7810f856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423048/commits/666ad10dfdc9abdbac0cc19a63181b60c8870c73
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- rev -> tag
+- use finalAttrs instead of rec
+- remove `with lib;`
 ---
- pkgs/by-name/wa/wannier90/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/wa/wannier90/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/wa/wannier90/package.nix b/pkgs/by-name/wa/wannier90/package.nix
-index 631fcd276de4..f7b855f53611 100644
+index f7b855f53611..ad181af836ce 100644
 --- a/pkgs/by-name/wa/wannier90/package.nix
 +++ b/pkgs/by-name/wa/wannier90/package.nix
-@@ -6,6 +6,7 @@
-   lapack,
-   python3,
-   fetchFromGitHub,
-+  fetchpatch,
- }:
+@@ -11,7 +11,7 @@
  assert (!blas.isILP64);
  assert blas.isILP64 == lapack.isILP64;
-@@ -27,6 +28,15 @@ stdenv.mkDerivation rec {
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "wannier90";
+   version = "3.1.0";
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "wannier-developers";
+     repo = "wannier90";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-+Mq7lM6WuwAnK/2FlDz9gNRIg2sRazQRezb3BfD0veY=";
    };
  
-+  patches = [
-+    # Upstream issue: https://github.com/wannier-developers/wannier90/pull/531
-+    (fetchpatch {
-+      name = "pipe-subprocess.patch";
-+      url = "https://github.com/wannier-developers/wannier90/commit/8aef6edaa4f169d45b479dc5d5c5efb8b9385a49.patch";
-+      hash = "sha256-6ZfHd8CVTzfaj99AA3dsJJ/EOeCZmzACAM5pe2wBo8g=";
-+    })
-+  ];
-+
-   # test cases are removed as error bounds of wannier90 are obviously to tight
-   postPatch = ''
-     rm -r test-suite/tests/testpostw90_{fe_kpathcurv,fe_kslicecurv,si_geninterp,si_geninterp_wsdistance}
+@@ -77,11 +77,12 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Calculation of maximally localised Wannier functions";
+     homepage = "https://github.com/wannier-developers/wannier90";
+-    license = licenses.gpl2Plus;
++    changelog = "https://github.com/wannier-developers/wannier90/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2Plus;
+     platforms = [ "x86_64-linux" ];
+-    maintainers = [ maintainers.sheepforce ];
++    maintainers = [ lib.maintainers.sheepforce ];
+   };
+-}
++})

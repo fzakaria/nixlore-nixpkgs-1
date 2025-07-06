@@ -1,17 +1,21 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [WIP] prrte/pmix: major updates
-Date: Sun, 06 Jul 2025 07:21:51 +0000
-Message-ID: <411370.c3041080650@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 07:28:41 +0000
+Message-ID: <411370.c3041087257@nixpkgs.nixlore.dev>
 In-Reply-To: <411370@nixpkgs.nixlore.dev>
 References: <411370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411370#issuecomment-3041080650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411370#issuecomment-3041087257
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure what is the idea you are suggesting regarding `SOURCE_DATE_EPOCH`
+> However I tried it and still got many failures - just like before. I still pushed this change for you and others to see what I tried.
 
-I suggest delete env SOURCE_DATE_EPOCH in openmpi recipe as it will be handled by nix stdenv.
+Sorry, the fix should be 
+```
+env.MPI4PY_TEST_SPAWN = if mpi.pname == "openmpi" then 0 else 1;
+```
+bool false will not be passed to build environment.

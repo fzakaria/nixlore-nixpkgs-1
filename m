@@ -1,126 +1,43 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tellmeY18" <tellmeY18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pg_net: 0.16.0 -> 0.18.0
-Date: Sun, 06 Jul 2025 09:45:23 +0000
-Message-ID: <422848.c3041256269@nixpkgs.nixlore.dev>
-In-Reply-To: <422848@nixpkgs.nixlore.dev>
-References: <422848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] semaphoreui: init at v2.19.17
+Date: Sun, 06 Jul 2025 09:45:44 +0000
+Message-ID: <422896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422848#issuecomment-3041256269
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422896
+X-GitHub-Login: tellmeY18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Summary
+Added semaphoreui package - a modern UI and powerful API for Ansible, Terraform, OpenTofu, PowerShell and other DevOps tools.
+Homepage: https://semaphoreui.com/
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 422848`
-Commit: `101c6df67b2dd214f797585fab07a83749ded36c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pg_net
-- postgresql14Packages.pg_net
-- postgresql15Packages.pg_net
-- postgresql16Packages.pg_net
-- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
-- postgresql18Packages.pg_net
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pg_net
-- postgresql14Packages.pg_net
-- postgresql15Packages.pg_net
-- postgresql16Packages.pg_net
-- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
-- postgresql18Packages.pg_net
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [[Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html)](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [[NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [[nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [[package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [[lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests)](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [[pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [[linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [[nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [[Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md)](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [[25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md)](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+- [[NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md)](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [[25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [[CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [[pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [[maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- postgresql18Packages.pg_net
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.pg_net
-- postgresql14Packages.pg_net
-- postgresql15Packages.pg_net
-- postgresql16Packages.pg_net
-- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- postgresql18Packages.pg_net
-
-  :white_check_mark: 5 packages built:
-
-- postgresql13Packages.pg_net
-- postgresql14Packages.pg_net
-- postgresql15Packages.pg_net
-- postgresql16Packages.pg_net
-- postgresqlPackages.pg_net (postgresql17Packages.pg_net)
-
----
-
-Error logs: `x86_64-darwin`
-
-postgresql18Packages.pg_net
-<pre>  164 |         ereport_domain(elevel, TEXTDOMAIN, __VA_ARGS__)
-      |                                            ^~~~~~~~~~~
-/nix/store/4a5xdp3hlskxkd8p02nyqxzmg08xnxdk-postgresql-18beta1-dev/include/server/utils/elog.h:147:4: note: expanded from macro 'ereport_domain'
-  147 |                         __VA_ARGS__, errfinish(__FILE__, __LINE__, __func__); \
-      |                         ^~~~~~~~~~~
-src/worker.c:184:47: error: format specifies type 'size_t' (aka 'unsigned long') but the argument has type 'uint64' (aka 'unsigned long long') [-Werror,-Wformat]
-  184 |     elog(DEBUG1, "Consumed %zu request rows", requests_consumed);
-      |                            ~~~                ^~~~~~~~~~~~~~~~~
-      |                            %llu
-/nix/store/4a5xdp3hlskxkd8p02nyqxzmg08xnxdk-postgresql-18beta1-dev/include/server/utils/elog.h:240:34: note: expanded from macro 'elog'
-  240 |         ereport(elevel, errmsg_internal(__VA_ARGS__))
-      |                                         ^~~~~~~~~~~
-/nix/store/4a5xdp3hlskxkd8p02nyqxzmg08xnxdk-postgresql-18beta1-dev/include/server/utils/elog.h:164:37: note: expanded from macro 'ereport'
-  164 |         ereport_domain(elevel, TEXTDOMAIN, __VA_ARGS__)
-      |                                            ^~~~~~~~~~~
-/nix/store/4a5xdp3hlskxkd8p02nyqxzmg08xnxdk-postgresql-18beta1-dev/include/server/utils/elog.h:147:4: note: expanded from macro 'ereport_domain'
-  147 |                         __VA_ARGS__, errfinish(__FILE__, __LINE__, __func__); \
-      |                         ^~~~~~~~~~~
-1 warning and 2 errors generated.
-make: *** [<builtin>: src/worker.o] Error 1</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-postgresql18Packages.pg_net
-<pre>  164 |         ereport_domain(elevel, TEXTDOMAIN, __VA_ARGS__)
-      |                                            ^~~~~~~~~~~
-/nix/store/lyq7lg8jb1z0k5qjkwvb1lqzbqz670w7-postgresql-18beta1-dev/include/server/utils/elog.h:147:4: note: expanded from macro 'ereport_domain'
-  147 |                         __VA_ARGS__, errfinish(__FILE__, __LINE__, __func__); \
-      |                         ^~~~~~~~~~~
-src/worker.c:184:47: error: format specifies type 'size_t' (aka 'unsigned long') but the argument has type 'uint64' (aka 'unsigned long long') [-Werror,-Wformat]
-  184 |     elog(DEBUG1, "Consumed %zu request rows", requests_consumed);
-      |                            ~~~                ^~~~~~~~~~~~~~~~~
-      |                            %llu
-/nix/store/lyq7lg8jb1z0k5qjkwvb1lqzbqz670w7-postgresql-18beta1-dev/include/server/utils/elog.h:240:34: note: expanded from macro 'elog'
-  240 |         ereport(elevel, errmsg_internal(__VA_ARGS__))
-      |                                         ^~~~~~~~~~~
-/nix/store/lyq7lg8jb1z0k5qjkwvb1lqzbqz670w7-postgresql-18beta1-dev/include/server/utils/elog.h:164:37: note: expanded from macro 'ereport'
-  164 |         ereport_domain(elevel, TEXTDOMAIN, __VA_ARGS__)
-      |                                            ^~~~~~~~~~~
-/nix/store/lyq7lg8jb1z0k5qjkwvb1lqzbqz670w7-postgresql-18beta1-dev/include/server/utils/elog.h:147:4: note: expanded from macro 'ereport_domain'
-  147 |                         __VA_ARGS__, errfinish(__FILE__, __LINE__, __func__); \
-      |                         ^~~~~~~~~~~
-1 warning and 2 errors generated.
-make: *** [<builtin>: src/worker.o] Error 1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/422896
+base-commit: 385ae7b6a92ac5f1369c9d943dfeb3e85f0dc783

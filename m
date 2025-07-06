@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pg_net: 0.16.0 -> 0.18.0
-Date: Sun, 06 Jul 2025 10:12:33 +0000
-Message-ID: <422848.merged.1751796753@nixpkgs.nixlore.dev>
-In-Reply-To: <422848@nixpkgs.nixlore.dev>
-References: <422848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] postgresqlPackages.pg_net: 0.16.0 -> 0.18.0
+Date: Sun, 06 Jul 2025 10:13:14 +0000
+Message-ID: <422900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422848
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d35398071c1dd70a48f23fd38d67cd313d8d724.
+Bot-based backport to `release-25.05`, triggered by a label in #422848.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422900
+base-commit: 9a7a12d0edc2b2701a1005c3ccc744e2b5e65eae

@@ -1,20 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] andcli: 2.1.3 -> 2.2.0
-Date: Sun, 06 Jul 2025 16:09:24 +0000
-Message-ID: <422966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] andcli: 2.1.3 -> 2.2.0
+Date: Sun, 06 Jul 2025 16:09:25 +0000
+Message-ID: <422966.patch.7e4093386cb0@nixpkgs.nixlore.dev>
+In-Reply-To: <422966@nixpkgs.nixlore.dev>
+References: <422966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422966/commits/7e4093386cb0a57875635cd0245d0aed72cbf69c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #422965.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d2d453ab8dbf1ea4d1767f73f02b7e1b55fff416)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/422966
-base-commit: 447ad90bd39ba3e2e51bbc6be2b9519fb9c77589
+ pkgs/by-name/an/andcli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
+index eef0b52280f0..f283d48c4d46 100644
+--- a/pkgs/by-name/an/andcli/package.nix
++++ b/pkgs/by-name/an/andcli/package.nix
+@@ -6,7 +6,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "andcli";
+-  version = "2.1.3";
++  version = "2.2.0";
+ 
+   subPackages = [ "cmd/andcli" ];
+ 
+@@ -14,10 +14,10 @@ buildGoModule (finalAttrs: {
+     owner = "tjblackheart";
+     repo = "andcli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MfhChaowSkCggeyubYdlcmU3+dd+yXlVrgdr85xjlI8=";
++    hash = "sha256-wAatlCckSpa/BE4UVR/L6SkVmNyW2/cl//JOy62EaLc=";
+   };
+ 
+-  vendorHash = "sha256-C5XW3nxTUjcH6YaFYSxuKdtMF5SvrbOjErWIQXNwSJA=";
++  vendorHash = "sha256-/rmx9g7OfsZXr3zb1UfR1qLxdV2/ELzc/wXn0fJRzbE=";
+ 
+   ldflags = [
+     "-s"

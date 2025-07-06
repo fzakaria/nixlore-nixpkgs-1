@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtfocli: 0.0.5 -> 0.0.6
-Date: Sun, 06 Jul 2025 14:08:10 +0000
-Message-ID: <422942.patch.6256848b641f@nixpkgs.nixlore.dev>
-In-Reply-To: <422942@nixpkgs.nixlore.dev>
-References: <422942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/pr: don't run Reviewers/request when the PR is a draft
+Date: Sun, 06 Jul 2025 14:11:57 +0000
+Message-ID: <422941.r2991347648@nixpkgs.nixlore.dev>
+In-Reply-To: <422941@nixpkgs.nixlore.dev>
+References: <422941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422942/commits/6256848b641f4aa7bf3a5f5f22fabdc412a2e58e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422941#pullrequestreview-2991347648
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtfocli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> It doesn't do anything when the PR is a draft
 
-diff --git a/pkgs/by-name/gt/gtfocli/package.nix b/pkgs/by-name/gt/gtfocli/package.nix
-index 914f968cab36..fd326219b9f5 100644
---- a/pkgs/by-name/gt/gtfocli/package.nix
-+++ b/pkgs/by-name/gt/gtfocli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "gtfocli";
--  version = "0.0.5";
-+  version = "0.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "cmd-tools";
-     repo = "gtfocli";
-     tag = version;
--    hash = "sha256-yvL9H9yOiYTaWtm5cj9A8y+kKXLQgLqUMu9JMnm1llI=";
-+    hash = "sha256-w3x01ZoJHeze0eGyx5jLqWHSd4taS+P+MdVlq2BcI2o=";
-   };
- 
--  vendorHash = "sha256-M1/XTY4ihkPNDiCv87I+kPgsTPU+sCqdnRoP09iVFu4=";
-+  vendorHash = "sha256-FyClL+3fOe56+Y7CSNJtGoJaYnMeo2hoxYNPpg5FQJ8=";
- 
-   ldflags = [
-     "-s"
+That's not really true. It runs everything, *except* actually pinging the maintainers.
+
+This means:
+- on a `pull_request` trigger, we get test coverage when making changes to this file
+- on a `pull_request_target` trigger, we can actually look into the logs of this job to see which maintainers *would have been pinged* if the PR wasn't a draft. This allows picking some of them as reviewers already, while still in draft. At least in theory.
+
+Is there any situation where running this for drafts hurts?

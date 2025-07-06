@@ -1,25 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "nixos/dovecot: improve and harden systemd unit"
-Date: Sun, 06 Jul 2025 21:51:53 +0000
-Message-ID: <422829.rc2188653590@nixpkgs.nixlore.dev>
-In-Reply-To: <422829.rc2188079839@nixpkgs.nixlore.dev>
-References: <422829@nixpkgs.nixlore.dev> <422829.rc2188079839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtorrent: 0.15.4 -> 0.15.5
+Date: Sun, 06 Jul 2025 22:00:52 +0000
+Message-ID: <423030.r2991734248@nixpkgs.nixlore.dev>
+In-Reply-To: <423030@nixpkgs.nixlore.dev>
+References: <423030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422829#discussion_r2188653590
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423030#pullrequestreview-2991734248
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -692,23 +692,69 @@ in
->  
->      environment.etc."dovecot/dovecot.conf".source = cfg.configFile;
->  
-> -    systemd.services.dovecot2 = {
-> +    systemd.services.dovecot = {
+Approved.
 
-> btw; however ideally of course the attr and service name match up.
-
-I didn't want to touch any parts that would conflict with the ongoing PRs, but I agree that it should become `services.dovecot` eventually.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

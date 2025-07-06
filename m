@@ -1,34 +1,19 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "bricked-dev" <bricked-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpi-imager: unset qt style
-Date: Sun, 06 Jul 2025 22:48:36 +0000
-Message-ID: <423043.patch.e93fef6a3348@nixpkgs.nixlore.dev>
-In-Reply-To: <423043@nixpkgs.nixlore.dev>
-References: <423043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxpwa: add firefoxRuntime parameter
+Date: Sun, 06 Jul 2025 22:49:04 +0000
+Message-ID: <423036.c3042935144@nixpkgs.nixlore.dev>
+In-Reply-To: <423036@nixpkgs.nixlore.dev>
+References: <423036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423043/commits/e93fef6a3348961d290206d480eb8003ebba1178
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423036#issuecomment-3042935144
+X-GitHub-Login: bricked-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpi-imager/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Tested it with `firefoxpwa.override { runtime = librewolf-unwrapped; }` and without override.
 
-diff --git a/pkgs/by-name/rp/rpi-imager/package.nix b/pkgs/by-name/rp/rpi-imager/package.nix
-index 22acbd7b304a..273336b8235f 100644
---- a/pkgs/by-name/rp/rpi-imager/package.nix
-+++ b/pkgs/by-name/rp/rpi-imager/package.nix
-@@ -77,6 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
-       (lib.cmakeBool "ENABLE_TELEMETRY" false)
-     ];
- 
-+  qtWrapperArgs = [
-+    "--unset QT_QPA_PLATFORMTHEME"
-+    "--unset QT_STYLE_OVERRIDE"
-+  ];
-+
-   passthru = {
-     tests.version = testers.testVersion {
-       package = finalAttrs.finalPackage;
+Show screenshots
+![PWA Window](https://github.com/user-attachments/assets/6097f70d-2074-4bd5-ac90-37a380e07303)
+![About LibreWolf Window](https://github.com/user-attachments/assets/daa7802a-d185-41a1-a54c-3e71536c71c1)

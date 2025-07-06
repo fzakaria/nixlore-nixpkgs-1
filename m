@@ -1,15 +1,41 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "erkingoksuu" <erkingoksuu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-pgpubsub: init at 1.3.1
-Date: Sun, 06 Jul 2025 14:00:18 +0000
-Message-ID: <422315.merged.1751810418@nixpkgs.nixlore.dev>
-In-Reply-To: <422315@nixpkgs.nixlore.dev>
-References: <422315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] update some hashes, and update maintainers list added erkin (me)
+Date: Sun, 06 Jul 2025 14:07:21 +0000
+Message-ID: <422452.c3041719012@nixpkgs.nixlore.dev>
+In-Reply-To: <422452@nixpkgs.nixlore.dev>
+References: <422452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422315
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422452#issuecomment-3041719012
+X-GitHub-Login: erkingoksuu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20d93e55cf93485bf79e7bbc6b8f78c65c8950da.
+>@erkingoksuu Nobody said anything about theft
+
+in #410741 @pluiedev said that,
+
+>I hate to generalize, but all Nix code I've seen that were produced by LLMs are, frankly, kinda shit, and in the case of https://github.com/NixOS/nixpkgs/pull/422452 what ultimately pissed me off is that the author simply took my (and others') code without even attempting to credit us. That is theft.
+
+I apologized in every answer. Even when @pluiedev asked me,
+
+>am I talking to an LLM?
+
+I said,
+
+>LLMs can explain it better than me
+
+I did not hide using LLM in any way. I also stated why I opened a new PR as,
+
+>In this context, assuming that this PR https://github.com/NixOS/nixpkgs/pull/405548 is now inactive, I opened a new active PR, including the commits that @Tibso, @pluiedev and @langsjo had already made.
+
+I understood that it would make more sense to contribute directly to the PR #405548 after feedbacks of @pluiedev. Then, when I said,
+
+>Finally, as you indicated, I'll put my changes directly in https://github.com/NixOS/nixpkgs/pull/405548, thank you.
+
+Despite that, @pluiedev said,
+
+>No need to send "your" patches back to the old PR — you didn't write them, and they don't make sense. Bye for now.
+
+I don't want to get into a debate about right and wrong, I would like to end the debate here. and I apologize again for any my misunderstandings or mistakes. Thanks.

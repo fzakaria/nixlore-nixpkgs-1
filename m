@@ -1,32 +1,31 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.reflex: disable broken test due to use of magic string
-Date: Sun, 06 Jul 2025 19:01:37 +0000
-Message-ID: <423001.patch.8e990d860979@nixpkgs.nixlore.dev>
-In-Reply-To: <423001@nixpkgs.nixlore.dev>
-References: <423001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: 5.2.p37 -> 5.3p0
+Date: Sun, 06 Jul 2025 19:02:27 +0000
+Message-ID: <422619.rc2188519621@nixpkgs.nixlore.dev>
+In-Reply-To: <422619.patch.27347f2adbdf@nixpkgs.nixlore.dev>
+References: <422619@nixpkgs.nixlore.dev> <422619.patch.27347f2adbdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423001/commits/8e990d860979e8214a55d291d6090b30a4d69b76
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422619#discussion_r2188519621
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reflex/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9344,11 +9344,9 @@ with pkgs;
+>      }
+>    );
+>  
+> -  readline = readline82;
+> -
+>    readline70 = callPackage ../development/libraries/readline/7.0.nix { };
+>  
+> -  readline82 = callPackage ../development/libraries/readline/8.2.nix { };
 
-diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
-index c6183a2fbe26..83c179a05136 100644
---- a/pkgs/development/python-modules/reflex/default.nix
-+++ b/pkgs/development/python-modules/reflex/default.nix
-@@ -125,6 +125,9 @@ buildPythonPackage rec {
-     "test_state_with_invalid_yield"
-     # tries to run bun or npm
-     "test_output_system_info"
-+    # Comparison with magic string
-+    # TODO Recheck on next update as it appears to be fixed in 8.0.x
-+    "test_background_task_no_block"
-   ];
- 
-   disabledTestPaths = [
+Nit: with the removal of `8.2` in a lot of places there is still a 8.2 in the name of:
+https://github.com/NixOS/nixpkgs/blob/cd0c161fa3c34cc6c8f4da2146f9706e7ac3ea19/pkgs/development/libraries/readline/no-arch_only-8.2.patch
+
+It was introduced in https://github.com/NixOS/nixpkgs/pull/207083. Sadly I got no darwin here to test if this is still needed.
+
+And bear with me if I just found something that is completely fine as it is :innocent:

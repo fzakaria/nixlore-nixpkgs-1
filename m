@@ -1,51 +1,90 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.tessie-api: init at 0.1.2
-Date: Sun, 06 Jul 2025 18:08:24 +0000
-Message-ID: <422987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.tessie-api: init at 0.1.2
+Date: Sun, 06 Jul 2025 18:08:25 +0000
+Message-ID: <422987.patch.3da49d9d85c0@nixpkgs.nixlore.dev>
+In-Reply-To: <422987@nixpkgs.nixlore.dev>
+References: <422987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422987/commits/3da49d9d85c087ff58e859a5c5f73c507ccce814
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See:
-- https://www.home-assistant.io/integrations/tessie/
-- https://github.com/andrewgierens/tessie_python_api
-- https://pypi.org/project/tessie-api/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/tessie-api/default.nix     | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tessie-api/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/422987
-base-commit: ba24d1775a27c643bee6ebc74becbdf5d643e5ab
+diff --git a/pkgs/development/python-modules/tessie-api/default.nix b/pkgs/development/python-modules/tessie-api/default.nix
+new file mode 100644
+index 000000000000..36ab73a4abcb
+--- /dev/null
++++ b/pkgs/development/python-modules/tessie-api/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  aiohttp,
++  pythonOlder,
++  hatchling,
++  pytz,
++  pytestCheckHook,
++  pytest-asyncio,
++}:
++
++buildPythonPackage rec {
++  pname = "tessie-api";
++  version = "0.1.2";
++  pyproject = true;
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "andrewgierens";
++    repo = "tessie_python_api";
++    tag = version;
++    hash = "sha256-uY52SSG2u4lcX9X7Ql/pn31uOwpqIy3kkuLMvsFBA3s=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    aiohttp
++    pytz
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++  ];
++
++  pythonImportsCheck = [ "tessie_api" ];
++
++  # Tests require API credentials
++  doCheck = false;
++
++  meta = {
++    description = "Python wrapper for the Tessie API";
++    homepage = "https://github.com/andrewgierens/tessie_python_api";
++    changelog = "https://github.com/andrewgierens/tessie_python_api/releases/tag/${version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a4e739e70e5b..05eca24caf40 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17669,6 +17669,8 @@ self: super: with self; {
+ 
+   tesserocr = callPackage ../development/python-modules/tesserocr { };
+ 
++  tessie-api = callPackage ../development/python-modules/tessie-api { };
++
+   test-results-parser = callPackage ../development/python-modules/test-results-parser { };
+ 
+   test-tube = callPackage ../development/python-modules/test-tube { };

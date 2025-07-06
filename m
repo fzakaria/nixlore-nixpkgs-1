@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "bwhmather" <bwhmather@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] galene-stream: init at 0.2.0
-Date: Fri, 04 Jul 2025 13:01:37 +0000
-Message-ID: <405556.merged.1751634097@nixpkgs.nixlore.dev>
-In-Reply-To: <405556@nixpkgs.nixlore.dev>
-References: <405556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ssort: disable for >=3.13
+Date: Sun, 06 Jul 2025 21:02:06 +0000
+Message-ID: <405620.c3042595422@nixpkgs.nixlore.dev>
+In-Reply-To: <405620@nixpkgs.nixlore.dev>
+References: <405620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405556
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405620#issuecomment-3042595422
+X-GitHub-Login: bwhmather
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc35b3067873146c4500c20ba7b7296ad1c347f7.
+Fixed in 0.15.0.
+
+> I assumed that correctness cannot be guaranteed when new python builtins are introduced, which seems to be the case.
+
+This was the case, but might not be any more as we've made ssort a fair bit more tolerant of missing dependencies over the last few releases.  May be able to remove the list and drop the test.  In any case, new python releases tend to break ssort as it needs to be able to handle all python syntax.

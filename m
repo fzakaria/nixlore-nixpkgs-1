@@ -1,30 +1,29 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-ollama: 0.11.0 -> 0.12.0
-Date: Sun, 06 Jul 2025 15:19:56 +0000
-Message-ID: <422954.c3041962773@nixpkgs.nixlore.dev>
-In-Reply-To: <422954@nixpkgs.nixlore.dev>
-References: <422954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonring: init at 0.0.950
+Date: Sun, 06 Jul 2025 15:27:56 +0000
+Message-ID: <422840.rc2188402540@nixpkgs.nixlore.dev>
+In-Reply-To: <422840.rc2188060601@nixpkgs.nixlore.dev>
+References: <422840@nixpkgs.nixlore.dev> <422840.rc2188060601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422954#issuecomment-3041962773
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422840#discussion_r2188402540
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mo/moonring/package.nix b/pkgs/by-name/mo/moonring/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  version = "0.0.950";
+> +
+> +  src = requireFile {
+> +    name = "moonring-win.zip"; # Windows build is easiest to extract
+> +    url = "https://dene.itch.io/moonring#download";
+> +    # Use `nix --extra-experimental-features nix-command hash file --sri --type sha256` to get the correct hash
+> +    hash = "sha256-DHTgl5wTv0yM416AzUNOsz0iTcRrcSKUg1lPoojQXLA=";
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+For Balatro, the end-user is expected to download the game from Steam, rename the .exe to include the version, and then add it to the store this way. I removed the intermediate step of renaming anything, but the version of the game is specified and the hash should only match this particular version of the game?
 
-Command: `nixpkgs-review pr 422954`
-Commit: `bd0648a81788386d867da9a6d1536e1aef5aad58`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.llm-ollama
-- python312Packages.llm-ollama.dist
-- python313Packages.llm-ollama
-- python313Packages.llm-ollama.dist
+If you like, I'll change it so that the file is added to the store with the version in the name, e.g. moonring-win-0.0.950.zip or something

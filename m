@@ -1,15 +1,17 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonring: init at 0.0.950
-Date: Sun, 06 Jul 2025 03:22:38 +0000
-Message-ID: <422840.c3040674347@nixpkgs.nixlore.dev>
-In-Reply-To: <422840@nixpkgs.nixlore.dev>
-References: <422840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.41 -> 1.0.43
+Date: Sun, 06 Jul 2025 03:25:33 +0000
+Message-ID: <422745.r2990931048@nixpkgs.nixlore.dev>
+In-Reply-To: <422745@nixpkgs.nixlore.dev>
+References: <422745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422840#issuecomment-3040674347
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422745#pullrequestreview-2990931048
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah, duh, the CI pipeline is not going to work because the package is non-free.
+Approved.
+
+Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>

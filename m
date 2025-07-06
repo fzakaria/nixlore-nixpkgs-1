@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] postgresqlPackages.pg_net: 0.16.0 -> 0.18.0
-Date: Sun, 06 Jul 2025 03:37:57 +0000
-Message-ID: <422848.patch.49ec00ec7f73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] postgresqlPackages.pg_net: remove general -Wno-error
+Date: Sun, 06 Jul 2025 03:37:58 +0000
+Message-ID: <422848.patch.101c6df67b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <422848@nixpkgs.nixlore.dev>
 References: <422848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422848/commits/49ec00ec7f73d7be35132d2055847e7b6a55c242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422848/commits/101c6df67b2dd214f797585fab07a83749ded36c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I wondered if this is strictly needed and it turns out that except from
+the postgresql_18 version failing with
+
+    pg_net> src/worker.c:20:14: error: no previous extern declaration for non-static variable 'worker_state' [-Werror,-Wmissing-variable-declarations]
+    pg_net>    20 | WorkerState *worker_state = NULL;
+    pg_net>       |              ^
+    pg_net> src/worker.c:20:1: note: declare 'static' if the variable is not intended to be used outside of this translation unit
+    pg_net>    20 | WorkerState *worker_state = NULL;
+    pg_net>       | ^
+    pg_net> 1 error generated.
+    pg_net> make: *** [<builtin>: src/worker.o] Error 1
+
+the package builds without it.
 ---
- pkgs/servers/sql/postgresql/ext/pg_net.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_net.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/sql/postgresql/ext/pg_net.nix b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-index b3d24025c2b9..2249f0563892 100644
+index 2249f0563892..c754b7104f43 100644
 --- a/pkgs/servers/sql/postgresql/ext/pg_net.nix
 +++ b/pkgs/servers/sql/postgresql/ext/pg_net.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg_net";
--  version = "0.16.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "pg_net";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Jtb4jGvci70Yb6YoEsr8sSHz30kFeYFitnLjtJK1CGI=";
-+    hash = "sha256-MXZewz6vb1ZEGMzbk/x0VtBDH2GxnwYWsy3EjJnas2U=";
-   };
+@@ -19,7 +19,9 @@ postgresqlBuildExtension (finalAttrs: {
  
    buildInputs = [ curl ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error";
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optional (lib.versionAtLeast postgresql.version "18") "-Wno-error=missing-variable-declarations"
++  );
+ 
+   meta = {
+     description = "Async networking for Postgres";

@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: Fix missing pre/post hooks everywhere
-Date: Sat, 24 May 2025 22:12:13 +0000
-Message-ID: <318737.merged.1748124733@nixpkgs.nixlore.dev>
-In-Reply-To: <318737@nixpkgs.nixlore.dev>
-References: <318737@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/9]_kminion:_2.2.7_=E2=86=92_2.2.13,_init_module?=
+Date: Sun, 06 Jul 2025 08:02:48 +0000
+Message-ID: <318792.r2991084165@nixpkgs.nixlore.dev>
+In-Reply-To: <318792@nixpkgs.nixlore.dev>
+References: <318792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318737
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318792#pullrequestreview-2991084165
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4684fd6b0c01e4b7d99027a34c93c2e09ecafee2.
+Merge conflicts need to be resolved before this can proceed.

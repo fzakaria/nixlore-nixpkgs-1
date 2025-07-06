@@ -1,22 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [staging-next] Pile of assorted fixes found while rebuilding my flake
-Date: Sun, 06 Jul 2025 10:37:14 +0000
-Message-ID: <422890.rc2188157844@nixpkgs.nixlore.dev>
-In-Reply-To: <422890.rc2188156395@nixpkgs.nixlore.dev>
-References: <422890@nixpkgs.nixlore.dev> <422890.rc2188156395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: use electron_36 as required by upstream
+Date: Sun, 06 Jul 2025 10:40:20 +0000
+Message-ID: <422852.r2991148650@nixpkgs.nixlore.dev>
+In-Reply-To: <422852@nixpkgs.nixlore.dev>
+References: <422852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890#discussion_r2188157844
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422852#pullrequestreview-2991148650
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-ld/package.nix b/pkgs/by-name/ni/nix-ld/package.nix
-> @@ -17,6 +17,8 @@ rustPlatform.buildRustPackage rec {
->      hash = "sha256-ULoitJD5bMu0pFvh35cY5EEYywxj4e2fYOpqZwKB1lk=";
->    };
->  
-> +  patches = [ ./rust-1.88.patch ];
+I'm not sure this is "required" by upstream. Since we've packaged Vesktop, we have never really tried to keep in step with the Electron version used upstream, as it seems to just be whatever is the latest version
 
-https://github.com/nix-community/nix-ld/pull/169, will add a comment.
+> Fixes #422842
+
+I'm also not sure this is a Vesktop-specific issue, since AFAIK Vesktop does little to nothing to even touch this functionality. It's much more likely this is an edge case with Electron 35 and Discord (which keep in mind isn't at all meant to be running on these newer versions), and I'd imagine at least *some* other applications
+
+I don't see much reason to merge this over waiting for the tree-wide default to be bumped in https://github.com/NixOS/nixpkgs/pull/422425

@@ -1,16 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/keycloak: keycloak should run as non-root
-Date: Sun, 06 Jul 2025 00:59:01 +0000
-Message-ID: <422823@nixpkgs.nixlore.dev>
+Subject: Package request: hammer-editor
+Date: Sun, 06 Jul 2025 00:59:47 +0000
+Message-ID: <422824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422823
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422824
+X-GitHub-Login: SpiderUnderUrBed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-apps/keycloak.nix, it does not appear a non-root user is used to run the systemd services. This increases potential attack surface. A non-root user and group with minimal permissions should be created to better sandbox keycloak.
+Hammer-editor is a FOSS world building tool, there is not many world-building tools that are FOSS. So on other distributions (arch), I used hammer for my own world building endeavors, I think hammer would be a nice addition to NixOS to cater for this niche, especially since its underrated and one of the top tools in this area:
+https://github.com/Wavesonics/hammer-editor
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/422823
+GitHub: https://github.com/NixOS/nixpkgs/issues/422824

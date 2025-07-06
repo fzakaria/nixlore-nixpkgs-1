@@ -1,49 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] sql-formatter: 15.6.1 -> 15.6.6
-Date: Sun, 06 Jul 2025 13:12:26 +0000
-Message-ID: <422934.c3041480057@nixpkgs.nixlore.dev>
-In-Reply-To: <422934@nixpkgs.nixlore.dev>
-References: <422934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: 1.1.0 -> 1.1.53
+Date: Sun, 06 Jul 2025 13:12:51 +0000
+Message-ID: <422605.c3041480441@nixpkgs.nixlore.dev>
+In-Reply-To: <422605@nixpkgs.nixlore.dev>
+References: <422605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422934#issuecomment-3041480057
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422605#issuecomment-3041480441
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 422934 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16099330819
+Command: `nixpkgs-review pr 422605`
+Commit: `646e8e5b45f76a611bba15d6ee61dc900ebabf20`
 
 ---
-### `x86_64-linux` (sandbox = true)
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- sql-formatter
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sql-formatter
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sql-formatter
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sql-formatter
+- ente-web

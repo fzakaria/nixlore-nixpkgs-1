@@ -1,17 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyside6-fluent-widgets: 1.8.2 -> 1.8.3
-Date: Sun, 06 Jul 2025 18:23:48 +0000
-Message-ID: <422991.r2991560052@nixpkgs.nixlore.dev>
-In-Reply-To: <422991@nixpkgs.nixlore.dev>
-References: <422991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] perf: fix cross build
+Date: Sun, 06 Jul 2025 18:24:07 +0000
+Message-ID: <422993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422991#pullrequestreview-2991560052
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #422949.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/422993
+base-commit: 4d5ef9ea7c892e405a0862104966f90b81a973b4

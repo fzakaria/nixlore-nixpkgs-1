@@ -1,28 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustical: init at 0.4.11
-Date: Sun, 06 Jul 2025 19:38:47 +0000
-Message-ID: <422997.rc2188531528@nixpkgs.nixlore.dev>
-In-Reply-To: <422997.patch.5320b897a0c8@nixpkgs.nixlore.dev>
-References: <422997@nixpkgs.nixlore.dev> <422997.patch.5320b897a0c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
+Date: Sun, 06 Jul 2025 19:38:50 +0000
+Message-ID: <422562.c3042379476@nixpkgs.nixlore.dev>
+In-Reply-To: <422562@nixpkgs.nixlore.dev>
+References: <422562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422997#discussion_r2188531528
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3042379476
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-> @@ -0,0 +1,38 @@
-> +{
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  pkg-config,
-> +  openssl,
-> +  perl,
-> +  ...
+Interesting. I don’t remember the lack of collada causing a fatal error on 0.48. I have this PR ( #339058 ), if you need some help into that. I’ll be happy if you include the work there into this PR. I can also provide a mod using those DAE model if needed.
 
-```suggestion
-```
-Package recipes aren't supposed to use ellipsis
+(in any case, adding the good version of opencollada in this PR will obsolete this other PR)

@@ -1,32 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
-Date: Sun, 06 Jul 2025 11:25:58 +0000
-Message-ID: <421115.rc2188197217@nixpkgs.nixlore.dev>
-In-Reply-To: <421115.patch.7b9606965db1@nixpkgs.nixlore.dev>
-References: <421115@nixpkgs.nixlore.dev> <421115.patch.7b9606965db1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS test framework: add overriding methods
+Date: Sun, 06 Jul 2025 11:40:19 +0000
+Message-ID: <421480.rc2188201926@nixpkgs.nixlore.dev>
+In-Reply-To: <421480.rc2185598921@nixpkgs.nixlore.dev>
+References: <421480@nixpkgs.nixlore.dev> <421480.rc2185598921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#discussion_r2188197217
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421480#discussion_r2188201926
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -95,6 +95,22 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+> @@ -275,6 +275,31 @@ added using the parameter `extraPythonPackages`. For example, you could add
 > [...]
-> +    #      > /nix/store/[...]-gcc-15.1.0/include/c++/15.1.0/cstddef:81:21: error: redefinition of 'struct std::__byte_operand<unsigned char>'
-> +    #      >    81 |   template<> struct __byte_operand<unsigned char> { using __type = byte; };
-> +    #      >       |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> +    #      > /nix/store/[...]-gcc-15.1.0/include/c++/15.1.0/cstddef:78:21: note: previous definition of 'struct std::__byte_operand<unsigned char>'
-> +    #      >    78 |   template<> struct __byte_operand<bool> { using __type = byte; };
-> +    #
-> +    ++ [
-> +      "cf_cv_type_of_bool=bool"
+> +    :   An extension function, e.g. `finalAttrs: prevAttrs: { /* … */ }`, the result of which is passed to [`mkDerivation`](https://nixos.org/manual/nixpkgs/stable/#sec-using-stdenv).
+> +        Just as with `overrideAttrs`, an abbreviated form can be used, e.g. `prevAttrs: { /* … */ }` or even `{ /* … */ }`.
+> +        See [`lib.extends`](https://nixos.org/manual/nixpkgs/stable/#function-library-lib.fixedPoints.extends).
+> +
+> +`extend { modules = ` *modules* `; specialArgs = ` *specialArgs* `; }`
+> +:   Adds new `nixosTest` modules and/or module arguments to the test, which are evaluated together with the existing modules and [built-in options](#sec-test-options-reference).
+> +
+> +    If you're only looking to extend the _NixOS_ configurations of the test, and not something else about the test, you may use the `extendNixOS` convenience function instead.
 
-OK, this breaks on GCC<15 unfortunately.
-
-Perhaps we have to make an exception here and gate this behind a `lib.optionals`?
-Or do you think of another workaround to fix this? :thinking:
-
-Alternatively see https://gitlab.archlinux.org/archlinux/packaging/packages/ncurses/-/issues/3, there seems to be an upstream fix for this?
+Done

@@ -1,22 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Sun, 06 Jul 2025 19:50:19 +0000
-Message-ID: <416148.r2991593600@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jul 2025 20:47:26 +0000
+Message-ID: <416148.c3042551428@nixpkgs.nixlore.dev>
 In-Reply-To: <416148@nixpkgs.nixlore.dev>
 References: <416148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#pullrequestreview-2991593600
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#issuecomment-3042551428
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This PR is a bit too large for my time right now as I am middle of my uni finals.
 
-Overall LGTM. However, I lack experience reviewing NixOS modules.
-I would appreciate if a more confident committer could double-check this PR.
-
-@JohnRTitor would you please mind having a quick look at it?
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I can take a look in weekends of next week (ping me if I miss).
+If any other commiter wants to chime in and review/merge, that's fine with me.

@@ -1,37 +1,34 @@
-From: "K900" <me@0upti.me>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] python313Packages.scikit-learn: skip tests that assert on specific warnings
+Subject: [PATCH 1/1] psqlodbc: 17.00.0002 -> 17.00.0006
 Date: Sun, 06 Jul 2025 09:22:20 +0000
-Message-ID: <422890.patch.b5fefecb74f4@nixpkgs.nixlore.dev>
-In-Reply-To: <422890@nixpkgs.nixlore.dev>
-References: <422890@nixpkgs.nixlore.dev>
+Message-ID: <422891.patch.505b444fb6e9@nixpkgs.nixlore.dev>
+In-Reply-To: <422891@nixpkgs.nixlore.dev>
+References: <422891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890/commits/b5fefecb74f47d028c44e500a7d9edfae1605b45
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422891/commits/505b444fb6e991bc379065a2d2ffe9d263352895
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scipy update added more warnings, so these tests now fail.
-Upstream has stopped using deprecated APIs, but it's not in a release yet.
+Changes: https://github.com/postgresql-interfaces/psqlodbc/compare/REL-17_00_0002...REL-17_00_0006
 ---
- pkgs/development/python-modules/scikit-learn/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ps/psqlodbc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
-index ac73ec1f4b9c..319d7c71e7f2 100644
---- a/pkgs/development/python-modules/scikit-learn/default.nix
-+++ b/pkgs/development/python-modules/scikit-learn/default.nix
-@@ -79,6 +79,12 @@ buildPythonPackage rec {
-     [
-       # Skip test_feature_importance_regression - does web fetch
-       "test_feature_importance_regression"
-+
-+      # Fail due to new deprecation warnings in scipy
-+      # FIXME: reenable when fixed upstream
-+      "test_logistic_regression_path_convergence_fail"
-+      "test_linalg_warning_with_newton_solver"
-+      "test_newton_cholesky_fallback_to_lbfgs"
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-       # doesn't seem to produce correct results?
+diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
+index 9f86aabed1d4..65c15460903c 100644
+--- a/pkgs/by-name/ps/psqlodbc/package.nix
++++ b/pkgs/by-name/ps/psqlodbc/package.nix
+@@ -21,8 +21,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "postgresql-interfaces";
+     repo = "psqlodbc";
+-    tag = "REL-17_00_0002";
+-    hash = "sha256-zCjoX+Ew8sS5TWkFSgoqUN5ukEF38kq+MdfgCQQGv9w=";
++    tag = "REL-17_00_0006";
++    hash = "sha256-iu1PWkfOyWtMmy7/8W+acu8v+e8nUPkCIHtVNZ8HzRg=";
+   };
+ 
+   buildInputs =

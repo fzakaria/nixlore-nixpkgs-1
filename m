@@ -1,42 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] python313Packages.django-lasuite: 0.0.9 -> 0.0.10
-Date: Sun, 06 Jul 2025 09:22:13 +0000
-Message-ID: <422890.patch.4221cef84596@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] webrtc-audio-processing: disable inline SSE on i686
+Date: Sun, 06 Jul 2025 09:22:14 +0000
+Message-ID: <422890.patch.26f8e78c342c@nixpkgs.nixlore.dev>
 In-Reply-To: <422890@nixpkgs.nixlore.dev>
 References: <422890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890/commits/4221cef84596d234efc62996f94bfd0d31a17882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422890/commits/26f8e78c342cd1af989a32a0bd33f377687eb6bc
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/suitenumerique/django-lasuite/compare/refs/tags/v0.0.9...refs/tags/v0.0.10
-
-Changelog: https://github.com/suitenumerique/django-lasuite/blob/v0.0.10/CHANGELOG.md
+We don't require SSE support so things break.
 ---
- pkgs/development/python-modules/django-lasuite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/we/webrtc-audio-processing/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/django-lasuite/default.nix b/pkgs/development/python-modules/django-lasuite/default.nix
-index ec0f593ef088..67fbefc9fda6 100644
---- a/pkgs/development/python-modules/django-lasuite/default.nix
-+++ b/pkgs/development/python-modules/django-lasuite/default.nix
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/by-name/we/webrtc-audio-processing/package.nix b/pkgs/by-name/we/webrtc-audio-processing/package.nix
+index eaa6cced2410..03f309134a6d 100644
+--- a/pkgs/by-name/we/webrtc-audio-processing/package.nix
++++ b/pkgs/by-name/we/webrtc-audio-processing/package.nix
+@@ -45,7 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
+     abseil-cpp
+   ];
  
- buildPythonPackage rec {
-   pname = "django-lasuite";
--  version = "0.0.9";
-+  version = "0.0.10";
-   pyproject = true;
+-  mesonFlags = lib.lists.optional (!stdenv.hostPlatform.isAarch64) "-Dneon=disabled";
++  mesonFlags =
++    lib.lists.optional (!stdenv.hostPlatform.isAarch64) "-Dneon=disabled"
++    ++ lib.lists.optional (stdenv.hostPlatform.isi686) "-Dinline-sse=false";
  
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "django-lasuite";
-     tag = "v${version}";
--    hash = "sha256-vUtWBR9uRc99jTe0Gg7k4EZZAkqHct5+GCOHp1mTIkA=";
-+    hash = "sha256-2rSPGioyG/2VeyBPfsNU4TL2jvlLjRQpxQSl1AHLL10=";
-   };
- 
-   build-system = [ hatchling ];
+   passthru.tests.pkg-config = testers.hasPkgConfigModules {
+     package = finalAttrs.finalPackage;

@@ -1,75 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanche-cli: init at 1.9.2
-Date: Sun, 06 Jul 2025 13:57:43 +0000
-Message-ID: <420680.c3041679634@nixpkgs.nixlore.dev>
-In-Reply-To: <420680@nixpkgs.nixlore.dev>
-References: <420680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1n1: init at 1.4.21
+Date: Sun, 06 Jul 2025 17:23:06 +0000
+Message-ID: <420888.c3042249569@nixpkgs.nixlore.dev>
+In-Reply-To: <420888@nixpkgs.nixlore.dev>
+References: <420888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420680#issuecomment-3041679634
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888#issuecomment-3042249569
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I have not looked at this in detail yet but:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+1) Rumors are that newer versions of m1n1 will require Rust to build in all cases. I don't think that's a big deal for us but let's wait until we figure that out.
 
-Command: `nixpkgs-review pr 420680`
+2) We still need a custom kernel to boot and we will not be up-streaming a particular kernel into nixpkgs, so the utility of this is not immediate to me, especially if we are removing the utilities that would be useful on another system
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16099696519
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- avalanche-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- avalanche-cli
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- avalanche-cli
-
----
-
-Error logs: `x86_64-darwin`
-
-avalanche-cli
-<pre>Building subPackage ./tests/e2e/testcases/subnet
-Building subPackage ./tests/e2e/testcases/subnet/non-sov/local
-Building subPackage ./tests/e2e/testcases/subnet/non-sov/public
-Building subPackage ./tests/e2e/testcases/subnet/sov/addRemoveValidatorPoA
-Building subPackage ./tests/e2e/testcases/subnet/sov/addRemoveValidatorPoS
-Building subPackage ./tests/e2e/testcases/subnet/sov/addValidatorLocal
-Building subPackage ./tests/e2e/testcases/subnet/sov/etna
-Building subPackage ./tests/e2e/testcases/subnet/sov/local
-Building subPackage ./tests/e2e/testcases/subnet/sov/public
-Building subPackage ./tests/e2e/testcases/upgrade/non-sov
-Building subPackage ./tests/e2e/testcases/upgrade/sov
-Building subPackage ./tests/e2e/testcases/validatormanager
-Building subPackage ./tests/e2e/utils
-buildPhase completed in 6 minutes 14 seconds
-Running phase: installPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-Caught SIGILL in blst_cgo_init, consult <blst>/bindings/go/README.md.
-Caught SIGILL in blst_cgo_init, consult <blst>/bindings/go/README.md.
-Caught SIGILL in blst_cgo_init, consult <blst>/bindings/go/README.md.
-ERROR: installShellCompletion: installShellCompletion: installed shell completion file `/nix/store/qkfk6swrkg7smg85za0h12rwxsy6ass1-avalanche-cli-1.9.0/share/bash-completion/completions/avalanche.bash' does not exist or has zero size</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- avalanche-cli
+So I think stuff might need some more baking time

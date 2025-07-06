@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] perl540: fix cross compilation
-Date: Sun, 06 Jul 2025 15:30:36 +0000
-Message-ID: <422947.merged.1751815836@nixpkgs.nixlore.dev>
-In-Reply-To: <422947@nixpkgs.nixlore.dev>
-References: <422947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui{,-beta}: Re-enable Wayland support
+Date: Sun, 06 Jul 2025 15:33:37 +0000
+Message-ID: <422792.c3042003732@nixpkgs.nixlore.dev>
+In-Reply-To: <422792@nixpkgs.nixlore.dev>
+References: <422792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422947
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422792#issuecomment-3042003732
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 447ad90bd39ba3e2e51bbc6be2b9519fb9c77589.
+> After fixing the build, it doesn't seem to resolve issue for me. cant copy out of 1password still on hyprland, sadly. 
+
+Hmm. That's strange! It worked for me. 
+
+Is your 1Password definitely running as a Wayland application?

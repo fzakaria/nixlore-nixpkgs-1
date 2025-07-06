@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabiew: 0.10.0 -> 0.10.1
-Date: Sun, 06 Jul 2025 20:01:40 +0000
-Message-ID: <423006.r2991610259@nixpkgs.nixlore.dev>
-In-Reply-To: <423006@nixpkgs.nixlore.dev>
-References: <423006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-azuretools.vscode-containers: init at 2.0.3
+Date: Sun, 06 Jul 2025 20:04:13 +0000
+Message-ID: <422902.c3042456125@nixpkgs.nixlore.dev>
+In-Reply-To: <422902@nixpkgs.nixlore.dev>
+References: <422902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423006#pullrequestreview-2991610259
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422902#issuecomment-3042456125
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Let's wait for the CI now ;)

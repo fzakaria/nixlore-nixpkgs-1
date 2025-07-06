@@ -1,30 +1,15 @@
-From: "0-wiz-0" <0-wiz-0@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libzip: dependency cleanup
-Date: Sun, 06 Jul 2025 09:54:51 +0000
-Message-ID: <422899@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: no custom "port" option
+Date: Sun, 06 Jul 2025 09:55:52 +0000
+Message-ID: <422897.c3041265388@nixpkgs.nixlore.dev>
+In-Reply-To: <422897@nixpkgs.nixlore.dev>
+References: <422897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422899
-X-GitHub-Login: 0-wiz-0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422897#issuecomment-3041265388
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! libzip upstream here.
-
-I browsed
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/li/libzip/package.nix
-
-and noticed it lists perl and groff as dependencies.
-perl is not a dependency any longer, the tests are now run with nihtest, a Python program.
-I don't know nixpkgs well, so I can't say if groff should be listed - the package does install man pages, but doesn't need groff at build time.
-
-Also, the complete  `preCheck`
-https://github.com/NixOS/nixpkgs/blob/6a7f422b1fd34f9a7204572fe8cfc2ab500af48e/pkgs/by-name/li/libzip/package.nix#L51
-section can be removed, the `runtest` script doesn't exist any longer since the switch to nihtest (in 1.10, June 2023).
-
-Thanks for packaging libzip!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/422899
+Nextcloud uses php-fpm and you could change its port, however you need a webserver like nginx which proxies the requests to php-fpm. So you probably want to change your nginx config, but like @Ma27 said it's not really clear what you are expecting.

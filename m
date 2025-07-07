@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.3.145 -> 0.3.149
-Date: Mon, 07 Jul 2025 15:30:27 +0000
-Message-ID: <423238.patch.73ad097b9eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <423238@nixpkgs.nixlore.dev>
-References: <423238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jaq: 2.2.0 -> 2.3.0
+Date: Mon, 07 Jul 2025 15:32:42 +0000
+Message-ID: <423235.c3045638510@nixpkgs.nixlore.dev>
+In-Reply-To: <423235@nixpkgs.nixlore.dev>
+References: <423235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423238/commits/73ad097b9eb7f1f7692d2f3339eb3e4d8384018b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423235#issuecomment-3045638510
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index 52fbfab29283..375b4ba53aa7 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.145";
-+  version = "0.3.149";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-fMBKuIzycuBMtkaGZPJmfRhYntER+yFzAA6mTCLuhws=";
-+    hash = "sha256-9kzyQH5oJr8e0yYgTi7wBmnYRjyeiFffJccuPiAF5JQ=";
-   };
- 
-   vendorHash = "sha256-G+RT2teg1+AoLJRjYKnQtVcGH3sbtrxhklQfGMIod+0=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423235`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16121082508
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jaq
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- jaq

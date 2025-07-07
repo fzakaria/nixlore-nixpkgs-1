@@ -1,25 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.ruamel-yaml: some improvements
-Date: Mon, 07 Jul 2025 15:56:54 +0000
-Message-ID: <421313.rc2190475098@nixpkgs.nixlore.dev>
-In-Reply-To: <421313.patch.78df1ee0356c@nixpkgs.nixlore.dev>
-References: <421313@nixpkgs.nixlore.dev> <421313.patch.78df1ee0356c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NixOS test framework: add overriding methods
+Date: Mon, 07 Jul 2025 16:00:07 +0000
+Message-ID: <421480.c3045722604@nixpkgs.nixlore.dev>
+In-Reply-To: <421480@nixpkgs.nixlore.dev>
+References: <421480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421313#discussion_r2190475098
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421480#issuecomment-3045722604
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -15786,6 +15786,8 @@ self: super: with self; {
->  
->    ruamel-yaml-string = callPackage ../development/python-modules/ruamel-yaml-string { };
->  
-> +  ruamel-yaml_0_17_21 = callPackage ../development/python-modules/ruamel-yaml/version_0_17_21.nix { };
+Bisect says 63e2606ddf48204a320a34787b51182c374316c5 `nixos.runTest: Add extend, overrideTestDerivation` introduced attributes that fail to eval with error that can't be caught. For example:
 
-```suggestion
-  ruamel-yaml_0_17_21 = callPackage ../development/python-modules/ruamel-yaml/0_17_21.nix { };
 ```
-We are tracking the minor version here, so we don't need to be overly specific about the patch version.
+$ nix eval --impure --expr 'with import ./. {}; bind.tests.kubernetes-dns-multi-node.extend'
+error:
+       … while evaluating a branch condition
+         at nixos/tests/all-tests.nix:23:5:
+           22|     val:
+           23|     if isAttrs val then
+             |     ^
+           24|       if hasAttr "test" val then
+
+       … while calling the 'isAttrs' builtin
+         at nixos/tests/all-tests.nix:23:8:
+           22|     val:
+           23|     if isAttrs val then
+             |        ^
+           24|       if hasAttr "test" val then
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: function 'extend' called without required argument 'modules'
+       at nixos/lib/testing/call-test.nix:31:7:
+           30|     passthru.extend =
+           31|       args@{
+             |       ^
+           32|         modules,
+```

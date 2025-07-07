@@ -1,29 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: 0.2.11 -> 0.2.12
-Date: Mon, 07 Jul 2025 12:12:59 +0000
-Message-ID: <423059.rc2189883192@nixpkgs.nixlore.dev>
-In-Reply-To: <423059.patch.d48f3a2948ef@nixpkgs.nixlore.dev>
-References: <423059@nixpkgs.nixlore.dev> <423059.patch.d48f3a2948ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalonia: 11.0.11 -> 11.3.2
+Date: Mon, 07 Jul 2025 12:15:50 +0000
+Message-ID: <423073.c3044786800@nixpkgs.nixlore.dev>
+In-Reply-To: <423073@nixpkgs.nixlore.dev>
+References: <423073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423059#discussion_r2189883192
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423073#issuecomment-3044786800
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitea-actions-runner/package.nix b/pkgs/by-name/gi/gitea-actions-runner/package.nix
-> @@ -1,24 +1,24 @@
-> [...]
-> -  buildGo123Module,
-> +  buildGo124Module,
->    testers,
->    gitea-actions-runner,
->  }:
->  
-> -buildGo123Module rec {
-> +buildGo124Module rec {
+> I tried to test it with nexusmods-app where I uncommented [avalonia](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ne/nexusmods-app/package.nix#L47), but it still used version 11.3.0.0 instead of this package, I'm not sure how to test it :/
 
-```suggestion
-buildGoModule rec {
-```
+Unfortunately there's no easy way to test it right now.  I'm working on a change to use it in various avalonia-based packages (like `nexusmods-app`), but as you discovered, it requires overriding versions, etc.
+
+The upside is I'm fairly certain nobody is actually using it :)

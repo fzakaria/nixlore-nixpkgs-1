@@ -1,33 +1,30 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] postgresql18Packages.pg_safeupdate: unbreak
-Date: Mon, 07 Jul 2025 12:35:00 +0000
-Message-ID: <423189.patch.59e77beb3b83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] postgresql18Packages.pg_hint_plan: add note about upstream ticket
+Date: Mon, 07 Jul 2025 12:35:01 +0000
+Message-ID: <423189.patch.53c381fdf368@nixpkgs.nixlore.dev>
 In-Reply-To: <423189@nixpkgs.nixlore.dev>
 References: <423189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423189/commits/59e77beb3b833acc3d8d5bc194dcfcb06ecfa4a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423189/commits/53c381fdf368991575005a4cb39dcc17ae918454
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-index cedcb3ffc6f4..7b9249ad64b1 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_safeupdate.nix
-@@ -27,6 +27,10 @@ let
-       version = "1.5";
-       hash = "sha256-RRSpkWLFuif+6RCncnsb1NnjKnIIRY9KgebKkjCN5cs=";
-     };
-+    "18" = {
-+      version = "1.5";
-+      hash = "sha256-RRSpkWLFuif+6RCncnsb1NnjKnIIRY9KgebKkjCN5cs=";
-+    };
-   };
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix b/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
+index ac7c46041125..10b86ef58d97 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_hint_plan.nix
+@@ -7,6 +7,7 @@
  
-   source =
+ let
+   sources = {
++    # For v18, see https://github.com/ossc-db/pg_hint_plan/issues/224
+     "17" = {
+       version = "1.7.0";
+       hash = "sha256-MNQMePDmGxC8OFIJuVJrhfgU566vkng00+tjeGpGKvs=";

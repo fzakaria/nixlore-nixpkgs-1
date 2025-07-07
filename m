@@ -1,28 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] froide-govplan: 0-unstable-2025-01-27 -> 0-unstable-2025-06-25
-Date: Mon, 07 Jul 2025 13:55:54 +0000
-Message-ID: <422026.rc2190196965@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 13:56:32 +0000
+Message-ID: <422026.rc2190198781@nixpkgs.nixlore.dev>
 In-Reply-To: <422026.r2993999649@nixpkgs.nixlore.dev>
 References: <422026@nixpkgs.nixlore.dev> <422026.r2993999649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026#discussion_r2190196965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026#discussion_r2190198781
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/channels/default.nix b/pkgs/development/python-modules/channels/default.nix
-> @@ -45,6 +45,11 @@ buildPythonPackage rec {
->      pytestCheckHook
->    ] ++ lib.flatten (builtins.attrValues optional-dependencies);
->  
-> +  # Test is flaky on slow machines
-> +  disabledTestsPath = [
-> +    "tests/test_http.py"
+> diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+> @@ -216,6 +216,8 @@ buildPythonPackage rec {
+>      # https://github.com/psycopg/psycopg/pull/915
+>      "tests/test_notify.py"
+>      "tests/test_notify_async.py"
+> +    # Flaky on slower machines
 
 ```suggestion
-  disabledTestsPath = [
     # Tests can be flaky under high load
-    "tests/test_http.py"
 ```

@@ -1,74 +1,49 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] kubescape: fix version check test
-Date: Mon, 07 Jul 2025 11:09:26 +0000
-Message-ID: <423172.patch.108b08fb340e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] kubescape: 3.0.25 -> 3.0.35
+Date: Mon, 07 Jul 2025 11:09:27 +0000
+Message-ID: <423172.patch.f8ce5abdb027@nixpkgs.nixlore.dev>
 In-Reply-To: <423172@nixpkgs.nixlore.dev>
 References: <423172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423172/commits/108b08fb340ea4d899614c696a678bc1d9849f4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423172/commits/f8ce5abdb0275f1a41a1ae63d6c5738e65bd9ca5
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove remote check for updates which breaks version check test
-in sandbox.
----
- .../kubescape/no_remote_version_check.patch   | 31 +++++++++++++++++++
- pkgs/by-name/ku/kubescape/package.nix         |  4 ++-
- 2 files changed, 34 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ku/kubescape/no_remote_version_check.patch
+Diff: https://github.com/kubescape/kubescape/compare/refs/tags/v3.0.25...refs/tags/v3.0.35
 
-diff --git a/pkgs/by-name/ku/kubescape/no_remote_version_check.patch b/pkgs/by-name/ku/kubescape/no_remote_version_check.patch
-new file mode 100644
-index 000000000000..e8bf7e8adf2d
---- /dev/null
-+++ b/pkgs/by-name/ku/kubescape/no_remote_version_check.patch
-@@ -0,0 +1,31 @@
-+diff --git a/cmd/version/version.go b/cmd/version/version.go
-+index 9945f53b..ea180336 100644
-+--- a/cmd/version/version.go
-++++ b/cmd/version/version.go
-+@@ -4,8 +4,8 @@ import (
-+ 	"fmt"
-+ 
-+ 	"github.com/kubescape/kubescape/v3/core/meta"
-++	"github.com/kubescape/kubescape/v3/core/cautils"
-+ 
-+-	"github.com/kubescape/backend/pkg/versioncheck"
-+ 	"github.com/spf13/cobra"
-+ )
-+ 
-+@@ -15,15 +15,9 @@ func GetVersionCmd(ks meta.IKubescape) *cobra.Command {
-+ 		Short: "Get current version",
-+ 		Long:  ``,
-+ 		RunE: func(cmd *cobra.Command, args []string) error {
-+-			v := versioncheck.NewIVersionCheckHandler(ks.Context())
-+-			versionCheckRequest := versioncheck.NewVersionCheckRequest("", versioncheck.BuildNumber, "", "", "version", nil)
-+-			if err := v.CheckLatestVersion(ks.Context(), versionCheckRequest); err != nil {
-+-				return err
-+-			}
-+-
-+ 			fmt.Fprintf(cmd.OutOrStdout(),
-+ 				"Your current version is: %s\n",
-+-				versionCheckRequest.ClientVersion,
-++				cautils.BuildNumber,
-+ 			)
-+ 			return nil
-+ 		},
+Changelog: https://github.com/kubescape/kubescape/releases/tag/v3.0.35
+---
+ pkgs/by-name/ku/kubescape/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
 diff --git a/pkgs/by-name/ku/kubescape/package.nix b/pkgs/by-name/ku/kubescape/package.nix
-index 691a34aa4e8c..39a5a0cb6d86 100644
+index 39a5a0cb6d86..f0990bd60f52 100644
 --- a/pkgs/by-name/ku/kubescape/package.nix
 +++ b/pkgs/by-name/ku/kubescape/package.nix
-@@ -18,7 +18,9 @@ buildGoModule rec {
-     hash = "sha256-1KwFa0FixlzgRd2hSUj/ODf0SJKxZ496/xg374uV4fI=";
+@@ -9,20 +9,20 @@
+ 
+ buildGoModule rec {
+   pname = "kubescape";
+-  version = "3.0.25";
++  version = "3.0.35";
+ 
+   src = fetchFromGitHub {
+     owner = "kubescape";
+     repo = "kubescape";
+     tag = "v${version}";
+-    hash = "sha256-1KwFa0FixlzgRd2hSUj/ODf0SJKxZ496/xg374uV4fI=";
++    hash = "sha256-in+IURIUpHx5U0FeO0nCYF2/rsroHszUzXb/TThoFEI=";
      fetchSubmodules = true;
    };
--
-+  patches = [
-+    ./no_remote_version_check.patch
-+  ];
+   patches = [
+     ./no_remote_version_check.patch
+   ];
    proxyVendor = true;
-   vendorHash = "sha256-GL5V3f2hiTzNDhBKyvyT8BlbRCaPSJXLy/+xiYjhsvw=";
+-  vendorHash = "sha256-GL5V3f2hiTzNDhBKyvyT8BlbRCaPSJXLy/+xiYjhsvw=";
++  vendorHash = "sha256-HDiSkj6GYDzQoLZWLQHH64GmYr9k9SSTaGNHJBNaeGU=";
+ 
+   subPackages = [ "." ];
  

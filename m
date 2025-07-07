@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.eccodes: 2.41.0 -> 2.42.0
-Date: Mon, 07 Jul 2025 15:39:17 +0000
-Message-ID: <423239.patch.8e4b43119d0a@nixpkgs.nixlore.dev>
-In-Reply-To: <423239@nixpkgs.nixlore.dev>
-References: <423239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espflash: 4.0.0 -> 4.0.1
+Date: Mon, 07 Jul 2025 15:39:56 +0000
+Message-ID: <423233.c3045660712@nixpkgs.nixlore.dev>
+In-Reply-To: <423233@nixpkgs.nixlore.dev>
+References: <423233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423239/commits/8e4b43119d0ac9002a920f2af2bc757d21a847b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423233#issuecomment-3045660712
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/eccodes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
-index 6ca3c51412c8..ac1da8d37440 100644
---- a/pkgs/development/libraries/eccodes/default.nix
-+++ b/pkgs/development/libraries/eccodes/default.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eccodes";
--  version = "2.41.0";
-+  version = "2.42.0";
- 
-   src = fetchurl {
-     url = "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-${version}-Source.tar.gz";
--    hash = "sha256-oUZ4QuEe1/YqL1zBmC4E7sYjmPSWLmugOs52RvMs8nA=";
-+    hash = "sha256-YDcbNXywEd7lRtsuq6zlt+J/D4fT6kpa3eeJE3GzwSg=";
-   };
- 
-   postPatch = ''
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-423233-to-release-25.05 origin/release-25.05
+cd .worktree/backport-423233-to-release-25.05
+git switch --create backport-423233-to-release-25.05
+git cherry-pick -x 72da41d4a862d5b60c5ffde51bb4288a921dfd43
+```

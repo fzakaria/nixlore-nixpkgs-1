@@ -1,19 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Python supabase
-Date: Wed, 02 Jul 2025 05:10:05 +0000
-Message-ID: <398562.r2977751208@nixpkgs.nixlore.dev>
-In-Reply-To: <398562@nixpkgs.nixlore.dev>
-References: <398562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/firewalld: init
+Date: Mon, 07 Jul 2025 15:02:24 +0000
+Message-ID: <398587.c3045542341@nixpkgs.nixlore.dev>
+In-Reply-To: <398587@nixpkgs.nixlore.dev>
+References: <398587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398562#pullrequestreview-2977751208
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#issuecomment-3045542341
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks for the work on this PR
-
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+@ofborg test firewalld firewall-firewalld firewall firewall-nftables

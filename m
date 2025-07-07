@@ -1,12 +1,12 @@
 From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: Add commit conventions for reverts
-Date: Mon, 07 Jul 2025 03:03:46 +0000
-Message-ID: <422793.rc2188874727@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 03:09:10 +0000
+Message-ID: <422793.rc2188878034@nixpkgs.nixlore.dev>
 In-Reply-To: <422793.rc2188530690@nixpkgs.nixlore.dev>
 References: <422793@nixpkgs.nixlore.dev> <422793.rc2188530690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422793#discussion_r2188874727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422793#discussion_r2188878034
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  If there are any additional fixes, put the fixes in separate commits.
 > +  The revert commit should only revert the original change.
 
-I'm not sure how to word this without making this an entire section on a honestly rarely used workflow.
-
-I can change this whole bullet point to just "`Revert "..."` and `Reapply "..."` is permitted", and leave the rest to maintainer judgement, but I don't think we really *need* that fast given that reverts are relatively rare.
+The idea to treat a revert as a cherry-pick but backwards seems tempting though

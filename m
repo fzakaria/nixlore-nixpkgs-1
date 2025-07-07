@@ -1,35 +1,19 @@
 From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.11 -> 1.4.12
-Date: Mon, 07 Jul 2025 09:35:09 +0000
-Message-ID: <422454.c3044185669@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 09:35:10 +0000
+Message-ID: <422454.r2992966842@nixpkgs.nixlore.dev>
 In-Reply-To: <422454@nixpkgs.nixlore.dev>
 References: <422454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422454#issuecomment-3044185669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422454#pullrequestreview-2992966842
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 422454`
-
-Logs: https://github.com/PatrickDaG/nixpkgs-review-gha/actions/runs/16113118741
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- firezone-gateway
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- firezone-gateway
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

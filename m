@@ -1,62 +1,35 @@
-From: "bodison" <bodison@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zapzap: ZapZap 6.0.1.8 still crashes on start
-Date: Mon, 07 Jul 2025 17:15:50 +0000
-Message-ID: <423107.c3045975642@nixpkgs.nixlore.dev>
-In-Reply-To: <423107@nixpkgs.nixlore.dev>
-References: <423107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: fix OpenGL dependencies
+Date: Mon, 07 Jul 2025 17:24:36 +0000
+Message-ID: <423076.rc2190681403@nixpkgs.nixlore.dev>
+In-Reply-To: <423076.rc2188855006@nixpkgs.nixlore.dev>
+References: <423076@nixpkgs.nixlore.dev> <423076.rc2188855006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423107#issuecomment-3045975642
-X-GitHub-Login: bodison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423076#discussion_r2190681403
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here it is! Thank you for your immediate response @hatch01 !
+> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+> @@ -44,6 +46,17 @@ flutter332.buildFlutterApplication (
+>  
+>      inherit targetFlutterPlatform;
+>  
+> +    # Provide OpenGL and PulseAudio for the Flutter application.
+> +    extraWrapProgramArgs = ''
+> +      --set LD_LIBRARY_PATH ${
+> +        lib.makeLibraryPath [
+> +          mesa
 
+I found that the following works for me:
 ```
-# https://discourse.nixos.org/t/psa-for-those-with-hibernation-issues-on-nvidia/61834
-boot.extraModprobeConfig = ''
-  options nvidia_modeset vblank_sem_control=0
-'';
-# https://wiki.hyprland.org/Nvidia/
-boot.kernelParams = [ "nvidia.NVreg_PreserveVideoMemoryAllocations=1" ];
-```
-
-```
-xserver = {
-      enable = true;
-      displayManager.gdm = {
-        enable = true;
-        wayland = true;
-      };
-      desktopManager.gnome.enable = true;
-      xkb = {
-        layout = "us";
-        variant = "";
-      };
-      videoDrivers = [ "nvidia" ];
-    };
+LD_LIBRARY_PATH=/nix/store/w4jg7b7f7kbq5c8xai4wzck3z1y34bih-mesa-25.1.5/lib/ fluffychat
 ```
 
-```
-hardware = {
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
+(fluffychat from master nixpkgs.)
 
-    nvidia = {
-      modesetting.enable = true;
-      powerManagement.enable = true;
-      open = false;
-      nvidiaSettings = false;
-      package = config.boot.kernelPackages.nvidiaPackages.beta;
+This is easier than using nixGL.
 
-      #     nix run github:eclairevoyant/pcids
-      # PCI:38:0:0
-      #         NVIDIA Corporation [10de]
-      #         GP106 [GeForce GTX 1060 6GB] [1c03]
-    };
-  };
-```
+So this PR is not needed. I'll close it. Just want to ask if it makes sense to collect such workarounds somewhere in "docs"? So there is one place with Howto's for non-Nixos users.

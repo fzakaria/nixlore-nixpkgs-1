@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pynetdicom: 3.0.2 -> 3.0.3
-Date: Mon, 07 Jul 2025 09:44:32 +0000
-Message-ID: <423159.patch.c380b468354d@nixpkgs.nixlore.dev>
-In-Reply-To: <423159@nixpkgs.nixlore.dev>
-References: <423159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] kdePackages: Frameworks 6.14.0 -> 6.14.1
+Date: Mon, 07 Jul 2025 09:50:02 +0000
+Message-ID: <423160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423159/commits/c380b468354dc711633e526b88e50725455664ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423160
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynetdicom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #407830.
 
-diff --git a/pkgs/development/python-modules/pynetdicom/default.nix b/pkgs/development/python-modules/pynetdicom/default.nix
-index 0e403b473eb5..93666e9c17da 100644
---- a/pkgs/development/python-modules/pynetdicom/default.nix
-+++ b/pkgs/development/python-modules/pynetdicom/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pynetdicom";
--  version = "3.0.2";
-+  version = "3.0.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydicom";
-     repo = "pynetdicom";
-     tag = "v${version}";
--    hash = "sha256-0ylx0EMPfvXxT7kQJYK+gsAFb/bkfRPDiC7Z7s/PvTk=";
-+    hash = "sha256-CiCP5H0RVbbeNQKO/GpP/hZ6nBE5Q9Wp+/b/wHehIpA=";
-   };
- 
-   build-system = [ flit-core ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423160
+base-commit: e28ed01078bf6bd7c6e7da01464631d8c51fbcac

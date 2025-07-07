@@ -1,17 +1,21 @@
-From: "biscotty666" <biscotty666@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rstudio: fails to launch
-Date: Mon, 07 Jul 2025 03:42:41 +0000
-Message-ID: <422962.c3043387529@nixpkgs.nixlore.dev>
-In-Reply-To: <422962@nixpkgs.nixlore.dev>
-References: <422962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustical: init at 0.4.11
+Date: Mon, 07 Jul 2025 03:44:01 +0000
+Message-ID: <422997.r2992071492@nixpkgs.nixlore.dev>
+In-Reply-To: <422997@nixpkgs.nixlore.dev>
+References: <422997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422962#issuecomment-3043387529
-X-GitHub-Login: biscotty666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422997#pullrequestreview-2992071492
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this has to do with the plasma upgrade. I rolled back to last week's nixpkgs and it works again.
+Approved.
 
-PS. I must say that, having to work in vscode today, I really love rstudio!
+Hell yeah. Thx for the contribution
+
+(offtopic: i absolutely adore your pfp :pray:)
+
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>

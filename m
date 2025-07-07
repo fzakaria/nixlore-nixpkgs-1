@@ -1,18 +1,23 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 6.0.1 -> 6.1.0
-Date: Mon, 07 Jul 2025 08:06:07 +0000
-Message-ID: <423008.c3043900979@nixpkgs.nixlore.dev>
-In-Reply-To: <423008@nixpkgs.nixlore.dev>
-References: <423008@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 08:06:32 +0000
+Message-ID: <423008.rc2189305217@nixpkgs.nixlore.dev>
+In-Reply-To: <423008.rc2189218695@nixpkgs.nixlore.dev>
+References: <423008@nixpkgs.nixlore.dev> <423008.rc2189218695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423008#issuecomment-3043900979
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423008#discussion_r2189305217
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[6 failures](https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/16102517640/job/45433468419) on x86_64-darwin
-[5 failures](https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/16102517640/job/45433468414) on aarch64-darwin
+> diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
+> @@ -10,7 +10,7 @@
+>    menhir,
+>    menhirLib,
+>    sedlex,
+> -  version ? if lib.versionAtLeast ocaml.version "4.11" then "6.0.1" else "5.8.2",
+> +  version ? if lib.versionAtLeast ocaml.version "4.13" then "6.1.0" else "5.9.1",
 
-both linux builds timed out
+What do you mean?

@@ -1,25 +1,25 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/testing: Add `onVMHost` attribute to all tests
-Date: Mon, 07 Jul 2025 20:19:33 +0000
-Message-ID: <423276.c3046412491@nixpkgs.nixlore.dev>
-In-Reply-To: <423276@nixpkgs.nixlore.dev>
-References: <423276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/testing: Add test attribute to please discoverTests
+Date: Mon, 07 Jul 2025 20:24:38 +0000
+Message-ID: <423272.rc2190953241@nixpkgs.nixlore.dev>
+In-Reply-To: <423272.rc2190914706@nixpkgs.nixlore.dev>
+References: <423272@nixpkgs.nixlore.dev> <423272.rc2190914706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423276#issuecomment-3046412491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423272#discussion_r2190953241
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also I wonder how this "is for linux" comes into play.
+> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+> @@ -106,6 +106,11 @@ in
+>      # useful for inspection (debugging / exploration)
+>      passthru.config = config;
+>  
+> +    /**
+> +      For discoverTests only. Deprecated. Will be removed when discoverTests can be removed from NixOS all-tests.nix.
+> +    */
+> +    passthru.test = config.test;
 
-Complete example:
-
-```plain
-nix build .#legacyPackages.aarch64-linux.podman.tests.oci-containers-podman.onVMHost.aarch64-darwin
-```
-
-> Am I going to think about anything "cross"
-
-No. "VM Host" is one term here, and it's the same "host" as in `hostPkgs`. Not great, but no idea what else to call it, and changing `hostPkgs` would be a project, but I'm open to suggestions.
+Done

@@ -1,19 +1,38 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/testing: Add test attribute to please discoverTests
-Date: Mon, 07 Jul 2025 19:27:10 +0000
-Message-ID: <423272.r2995053782@nixpkgs.nixlore.dev>
-In-Reply-To: <423272@nixpkgs.nixlore.dev>
-References: <423272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayfx-unwrapped: 0.5 -> 0.5.3; scenefx: 0.2.1 -> 0.4.1
+Date: Mon, 07 Jul 2025 19:29:48 +0000
+Message-ID: <423292.c3046300574@nixpkgs.nixlore.dev>
+In-Reply-To: <423292@nixpkgs.nixlore.dev>
+References: <423292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423272#pullrequestreview-2995053782
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423292#issuecomment-3046300574
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Diff looks good. I've **not** tested if this resolved the reported issue.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Command: `nixpkgs-review pr 423292`
+Commit: `21f99d521b515beb090958530b1cf1230ca90bb6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- scenefx
+- swayfx
+- swayfx-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- scenefx
+- swayfx
+- swayfx-unwrapped

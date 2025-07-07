@@ -1,17 +1,27 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt-with-scala-native: 1.11.2 -> 1.11.3
-Date: Mon, 07 Jul 2025 07:41:16 +0000
-Message-ID: <422833.r2992577387@nixpkgs.nixlore.dev>
-In-Reply-To: <422833@nixpkgs.nixlore.dev>
-References: <422833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.bytesrw: init at 0.1.0; ocamlPackages.jsont: init at 0.1.1
+Date: Mon, 07 Jul 2025 07:44:46 +0000
+Message-ID: <422974.rc2189250726@nixpkgs.nixlore.dev>
+In-Reply-To: <422974.patch.835238f0437c@nixpkgs.nixlore.dev>
+References: <422974@nixpkgs.nixlore.dev> <422974.patch.835238f0437c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422833#pullrequestreview-2992577387
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422974#discussion_r2189250726
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/jsont/default.nix b/pkgs/development/ocaml-modules/jsont/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    hash = "sha256-bLbTfRVz/Jzuy2LnQeTEHQGojfA34M+Xj7LODpBAVK4=";
+> +  };
+> +
+> +  buildInputs = [
+> +    # docs say these are option, but buildTopkgPackage doesn’t handle missing
+> +    # dependencies
+> +    brr
+> +    bytesrw
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Those must be propagated.

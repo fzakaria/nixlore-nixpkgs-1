@@ -1,47 +1,39 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] rshim-user-space: 2.2.4 -> 2.4.2
-Date: Mon, 07 Jul 2025 07:31:34 +0000
-Message-ID: <423129.patch.5afac852f362@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] mlxbf-bootimages: 4.10.0-13520 -> 4.11.0-13611
+Date: Mon, 07 Jul 2025 07:31:35 +0000
+Message-ID: <423129.patch.fe748ee89180@nixpkgs.nixlore.dev>
 In-Reply-To: <423129@nixpkgs.nixlore.dev>
 References: <423129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423129/commits/5afac852f362f037374d59942575c79f8d777595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423129/commits/fe748ee89180b3b64f282ccbc3609c93cd81133d
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From upstream changelog:
-* Update bfb-tool - support NIC FW replacing
-* Reduce CPU usage by polling optimization
-* bfb-install: Support trimmed NIC_FW
-* bfdump support
-* Use BREADCRUMB.BIT32 to indicate NIC mode
-* Added bfb-tool script
+Update to current revision. No good changelog found.
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- pkgs/by-name/rs/rshim-user-space/package.nix | 4 ++--
+ pkgs/by-name/ml/mlxbf-bootimages/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/rs/rshim-user-space/package.nix b/pkgs/by-name/rs/rshim-user-space/package.nix
-index 347958bd6d04..e7ae7f02e0c8 100644
---- a/pkgs/by-name/rs/rshim-user-space/package.nix
-+++ b/pkgs/by-name/rs/rshim-user-space/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/ml/mlxbf-bootimages/package.nix b/pkgs/by-name/ml/mlxbf-bootimages/package.nix
+index 63a8317bc572..d95122cef9e9 100644
+--- a/pkgs/by-name/ml/mlxbf-bootimages/package.nix
++++ b/pkgs/by-name/ml/mlxbf-bootimages/package.nix
+@@ -7,11 +7,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "rshim-user-space";
--  version = "2.2.4";
-+  version = "2.4.2";
+   pname = "mlxbf-bootimages";
+-  version = "4.10.0-13520";
++  version = "4.11.0-13611";
  
-   src = fetchFromGitHub {
-     owner = "Mellanox";
-     repo = "rshim-user-space";
-     rev = "rshim-${version}";
--    hash = "sha256-z0Uk520vsBERbeVtxBqXPXSWhO0sLD5GCQy1dQsJdEg=";
-+    hash = "sha256-J/gCACqpUY+KraVOLWpd+UVyZ1f2o77EfpAgUVtZL9w=";
+   src = fetchurl {
+     url = "https://linux.mellanox.com/public/repo/bluefield/${version}/bootimages/prod/${pname}-signed_${version}_arm64.deb";
+-    hash = "sha256-lPclxhKmn1hvGXWI1A+Q1yXK7FZzKUcOtBoXG6KRsCA=";
++    hash = "sha256-bZpZ6qnC3Q/BuOngS4ZoU6vjeekPjVom0KdDoJF5iko=";
    };
  
    nativeBuildInputs = [

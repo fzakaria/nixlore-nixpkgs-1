@@ -1,30 +1,20 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] seppo: add ngi team
-Date: Mon, 07 Jul 2025 10:05:46 +0000
-Message-ID: <423163.patch.2addc1473d71@nixpkgs.nixlore.dev>
-In-Reply-To: <423163@nixpkgs.nixlore.dev>
-References: <423163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.1.9 -> 0.1.10
+Date: Mon, 07 Jul 2025 10:10:09 +0000
+Message-ID: <423157.rc2189583827@nixpkgs.nixlore.dev>
+In-Reply-To: <423157.patch.4eaf368512e5@nixpkgs.nixlore.dev>
+References: <423157@nixpkgs.nixlore.dev> <423157.patch.4eaf368512e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423163/commits/2addc1473d718cdb13dc0d7d4bd7dce9d9009dc1
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423157#discussion_r2189583827
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seppo/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ob/oboete/package.nix b/pkgs/by-name/ob/oboete/package.nix
+> @@ -9,17 +9,17 @@
+>  
+>  rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/by-name/se/seppo/package.nix b/pkgs/by-name/se/seppo/package.nix
-index ed7253426908..260013a5b09e 100644
---- a/pkgs/by-name/se/seppo/package.nix
-+++ b/pkgs/by-name/se/seppo/package.nix
-@@ -69,6 +69,7 @@ ocamlPackages.buildDunePackage {
-     description = "Personal Social Web";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ infinidoge ];
-+    teams = with lib.teams; [ ngi ];
-     mainProgram = "seppo";
-   };
- }
+We could perhaps get rid of `rec`?

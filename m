@@ -1,76 +1,30 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "Jon Hermansen" <jon@jh86.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos-install-tools: enable flakes when using nixos-generate-config --flake
-Date: Mon, 07 Jul 2025 00:07:37 +0000
-Message-ID: <423058.patch.7d1724966b20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos-install-tools: fix test for nixos-generate-config --flake
+Date: Mon, 07 Jul 2025 00:07:38 +0000
+Message-ID: <423058.patch.f32eccbb58ed@nixpkgs.nixlore.dev>
 In-Reply-To: <423058@nixpkgs.nixlore.dev>
 References: <423058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423058/commits/7d1724966b200bda30dfccd7f01604431990016d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423058/commits/f32eccbb58ede5555796235ea0f86d2bd26ef827
 X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-generate-config.pl |  6 ++++++
- nixos/modules/installer/tools/tools.nix                |  1 +
- nixos/tests/nixos-generate-config.nix                  | 10 ++++++++++
- 3 files changed, 17 insertions(+)
+ nixos/tests/nixos-generate-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index 7c404fa25dc6..b89370fadd82 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -652,8 +652,14 @@ if ($showHardwareConfig) {
-     mkpath($outDir, 0, 0755);
-     write_file($fn, $hwConfig);
- 
-+    my $nixConfig = "";
-     $fn = "$outDir/flake.nix";
-     if ($flake) {
-+        $nixConfig = <<EOF;
-+  # Enable flakes to allow rebuilding the system.
-+  nix.settings.experimental-features = [ "flakes" "nix-command" ];
-+
-+EOF
-         if ($force || ! -e $fn) {
-             print STDERR "writing $fn...\n";
-             mkpath($outDir, 0, 0755);
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index aa3aaed54cea..c9cc8cd0fc80 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -106,6 +106,7 @@ let
-           ./hardware-configuration.nix
-         ];
- 
-+    $nixConfig
-     $bootLoaderConfig
-       # networking.hostName = "nixos"; # Define your hostname.
- 
 diff --git a/nixos/tests/nixos-generate-config.nix b/nixos/tests/nixos-generate-config.nix
-index 175849bcac62..30d859e55140 100644
+index 30d859e55140..a6ce77fcba89 100644
 --- a/nixos/tests/nixos-generate-config.nix
 +++ b/nixos/tests/nixos-generate-config.nix
-@@ -43,10 +43,20 @@
-         "grep 'services\\.desktopManager\\.gnome\\.enable = true;' /etc/nixos/configuration.nix"
-     )
- 
-+    # Ensure flakes are not enabled by default.
-+    machine.fail(
-+        "grep -F 'nix.settings.experimental-features = [ \"flakes\" \"nix-command\" ];' /etc/nixos/configuration.nix"
-+    )
-+
-     machine.succeed("rm -rf /etc/nixos")
-     machine.succeed("nixos-generate-config --flake")
-     machine.succeed("nix-instantiate --parse /etc/nixos/flake.nix /etc/nixos/configuration.nix /etc/nixos/hardware-configuration.nix")
- 
-+    # Ensure flakes are enabled when `--flake` was passed.
-+    machine.succeed(
-+        "grep -F 'nix.settings.experimental-features = [ \"flakes\" \"nix-command\" ];' /etc/nixos/configuration.nix"
-+    )
-+
-     machine.succeed("mv /etc/nixos /etc/nixos-with-flake-arg")
-     machine.succeed("printf '[Defaults]\nFlake = 1\n' > /etc/nixos-generate-config.conf")
-     machine.succeed("nixos-generate-config")
+@@ -8,6 +8,7 @@
+       { config, pkgs, ... }: {
+         imports = [ ./hardware-configuration.nix ];
+       $bootLoaderConfig
++      $nixConfig
+       $desktopConfiguration
+       }
+     '';

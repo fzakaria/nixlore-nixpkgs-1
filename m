@@ -1,27 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nominatim-ui: rewrite packaging to add missing files and add custom config support
-Date: Mon, 07 Jul 2025 12:32:03 +0000
-Message-ID: <421464.rc2189939117@nixpkgs.nixlore.dev>
-In-Reply-To: <421464.rc2185556674@nixpkgs.nixlore.dev>
-References: <421464@nixpkgs.nixlore.dev> <421464.rc2185556674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
+Date: Mon, 07 Jul 2025 12:45:05 +0000
+Message-ID: <421115.rc2189974362@nixpkgs.nixlore.dev>
+In-Reply-To: <421115.rc2188195680@nixpkgs.nixlore.dev>
+References: <421115@nixpkgs.nixlore.dev> <421115.rc2188195680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421464#discussion_r2189939117
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#discussion_r2189974362
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nominatim-ui/package.nix b/pkgs/by-name/no/nominatim-ui/package.nix
-> @@ -2,8 +2,30 @@
+> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+> @@ -162,6 +162,13 @@ stdenv.mkDerivation (
 > [...]
-> +let
-> +  configFile =
-> +    if customConfig != null then
-> +      writeText "config.theme.js" customConfig
-> +    else
-> +      writeText "config.theme.js" ''
-> +        // Default configuration
-> +        Nominatim_Config.Nominatim_API_Endpoint='https://localhost/';
+>          EOF
+> +      ''
+> +      # For some reason, with gcc-15 build fails with the following error:
+> +      #
+> +      #     zic.c:3767:1: note: did you mean to specify it after ')' following function parameters?
+> +      #     zic.c:3781:1: error: standard 'reproducible' attribute can only be applied to function declarators or type specifiers with function type []
+> +      + ''
+> +        substituteInPlace timezone/private.h --replace-fail "[[reproducible]]" ""
 
-SSL certificates are not a problem with NixOS's Nginx module. Self-signed certificate is automatically generated as a fallback if Let's Encrypt fails. Replacing localhost with `127.0.0.1` makes a sense.
+I see. Okay, I can try to do it this way.

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.122.0 -> 1.124.0
-Date: Mon, 07 Jul 2025 03:12:10 +0000
-Message-ID: <422711.c3043353232@nixpkgs.nixlore.dev>
-In-Reply-To: <422711@nixpkgs.nixlore.dev>
-References: <422711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: do not resolve Flake
+Date: Mon, 07 Jul 2025 03:13:36 +0000
+Message-ID: <422971.c3043354877@nixpkgs.nixlore.dev>
+In-Reply-To: <422971@nixpkgs.nixlore.dev>
+References: <422971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422711#issuecomment-3043353232
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422971#issuecomment-3043354877
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I'm not sure if this is making a bad idea worse but what about `.resolvedUrl` from `nix flake metadata --json`?

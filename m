@@ -1,50 +1,106 @@
-From: "sielicki" <sielicki@users.noreply.github.com>
+From: "Nicholas Sielicki" <nix@opensource.nslick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] malloc improvements
-Date: Mon, 07 Jul 2025 02:47:57 +0000
-Message-ID: <423081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rpmalloc: init at unstable
+Date: Mon, 07 Jul 2025 02:47:58 +0000
+Message-ID: <423081.patch.276a67c5de31@nixpkgs.nixlore.dev>
+In-Reply-To: <423081@nixpkgs.nixlore.dev>
+References: <423081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423081/commits/276a67c5de31e970d356013ac0a08eb8ad6d4da5
 X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add rpmalloc
+v1.4.5 cannot be used due to lacking [1], which is needed
+for the nixpkgs python3 @ 3.13.
 
-add malloc backends for tcmalloc/rpmalloc.
+[1]: https://github.com/mjansson/rpmalloc/commit/89e9a46618f266f8f82668e87fc16f2fef992a73
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Nicholas Sielicki <nix@opensource.nslick.com>
 ---
+ pkgs/by-name/rp/rpmalloc/package.nix | 75 ++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/rp/rpmalloc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423081
-base-commit: f6446ca7ddf1118a52dfd58793cdd23fbec55e9b
+diff --git a/pkgs/by-name/rp/rpmalloc/package.nix b/pkgs/by-name/rp/rpmalloc/package.nix
+new file mode 100644
+index 000000000000..dbb5955153a0
+--- /dev/null
++++ b/pkgs/by-name/rp/rpmalloc/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  ninja,
++  python3,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rpmalloc";
++  version = "unstable-2025-05-26";
++
++  src = fetchFromGitHub {
++    owner = "mjansson";
++    repo = "rpmalloc";
++    rev = "66fd705a811764035ec80f54928748d2b31a3827";
++    hash = "sha256-UBEZkeEP6YwpUIOVLc94AKq2dJS8jvcSfHMpPe88oI0=";
++  };
++
++  nativeBuildInputs = [
++    ninja
++    python3
++  ];
++  buildInputs = [ stdenv.cc ];
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  configurePhase =
++    let
++      # despite the `gcc' label, the gcc implementation reads standard envvars
++      # and is the best choice for a fallback. see upstream: `build/ninja/gcc.py'.
++      toolchain = if stdenv.cc.isClang then "clang" else "gcc";
++    in
++    ''
++      python3 $src/configure.py --toolchain ${toolchain} --config release
++    '';
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  checkPhase = ''
++    for testBin in bin/**/release/**/*-test ; do
++      test -x $testBin && $testBin
++    done
++  '';
++
++  installPhase =
++    ''
++      mkdir -p "''${!outputDev}/include"
++      cp -r rpmalloc "''${!outputDev}/include/rpmalloc"
++    ''
++    + (lib.optionalString stdenv.hostPlatform.hasSharedLibraries ''
++      mkdir -p $out/lib
++      for shlib in build/ninja/**/release/**/rpmalloc-*/*.so ; do
++        install $shlib $out/lib
++      done
++    '')
++    + (lib.optionalString stdenv.hostPlatform.isStatic ''
++      mkdir -p $out/lib
++      for archive in build/ninja/**/release/**/rpmalloc-*/*.a ; do
++        install $archive $out/lib
++      done
++    '');
++
++  meta = {
++    description = "Public domain cross platform lock free thread caching 16-byte aligned memory allocator implemented in C";
++    homepage = " https://github.com/mjansson/rpmalloc";
++    changelog = "https://github.com/mjansson/rpmalloc/blob/${src.rev}/CHANGELOG";
++    license = lib.licenses.bsd0;
++    maintainers = with lib.maintainers; [ sielicki ];
++    mainProgram = "rpmalloc";
++    platforms = lib.platforms.all;
++  };
++}

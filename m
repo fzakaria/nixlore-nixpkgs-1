@@ -1,17 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libunwind: add fake libgcc
-Date: Thu, 19 Jun 2025 04:44:11 +0000
-Message-ID: <330037.c2986585162@nixpkgs.nixlore.dev>
-In-Reply-To: <330037@nixpkgs.nixlore.dev>
-References: <330037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firewall/nat: use --or-mark and mask to allow other bitmarks to coexist on packets
+Date: Mon, 07 Jul 2025 12:57:31 +0000
+Message-ID: <329728.c3044967326@nixpkgs.nixlore.dev>
+In-Reply-To: <329728@nixpkgs.nixlore.dev>
+References: <329728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#issuecomment-2986585162
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329728#issuecomment-3044967326
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this broke the cross-compile target for `pkgsCross.ucrtAarch64`. Windows keeps its shared libraries under `/bin` with `.dll` extensions so this code creates broken symlinks.
-
-I've opened https://github.com/NixOS/nixpkgs/pull/418054 to try and fix that.
+@misuzu you seem to have reviewed last PR to this file; would you mind giving a look into this, please?

@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixVersions.nix_2_3: add knownVulnerabilities
-Date: Mon, 07 Jul 2025 22:47:36 +0000
-Message-ID: <420974.rc2191130563@nixpkgs.nixlore.dev>
-In-Reply-To: <420974.patch.16660826dac6@nixpkgs.nixlore.dev>
-References: <420974@nixpkgs.nixlore.dev> <420974.patch.16660826dac6@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 22:58:55 +0000
+Message-ID: <420974.rc2191147262@nixpkgs.nixlore.dev>
+In-Reply-To: <420974.rc2191130563@nixpkgs.nixlore.dev>
+References: <420974@nixpkgs.nixlore.dev> <420974.rc2191130563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420974#discussion_r2191130563
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420974#discussion_r2191147262
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +            "CVE-2025-46415"
 > +            "CVE-2025-46416"
 
-From my understanding, also later versions of `nix` are vulnerable to CVE-2025-46416 since abstract unix sockets can be created in the main network namespace. So we should add it to `knownVulnerabilities` for the other packages in `nixVersions` for consistency?!
+That weakness about abstract domain sockets is still present, but not the vulnerability described in the CVE. Known exploit chains are fixed.

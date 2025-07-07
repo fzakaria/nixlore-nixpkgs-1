@@ -1,20 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] netlistsvg: regenerate lockfile
-Date: Mon, 07 Jul 2025 13:48:00 +0000
-Message-ID: <423213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netlistsvg: regenerate lockfile
+Date: Mon, 07 Jul 2025 13:48:01 +0000
+Message-ID: <423213.patch.8ab5a5a9f502@nixpkgs.nixlore.dev>
+In-Reply-To: <423213@nixpkgs.nixlore.dev>
+References: <423213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423213/commits/8ab5a5a9f502407193f832ff0788bf81eab5ebfe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #422963.
+Updates some dependencies with security vulnerabilities.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 934f5e0f0fd38ac14c9e70ea73f46179b44fc591)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/423213
-base-commit: d66ac34184e952c52535d3660461fbbb3821e82b
+ pkgs/by-name/ne/netlistsvg/package-lock.json | 3963 ++++++++++++------
+ pkgs/by-name/ne/netlistsvg/package.nix       |    2 +-
+ 2 files changed, 2625 insertions(+), 1340 deletions(-)
+
+[nixlore: this patch is 406138 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/ne/netlistsvg/package-lock.json b/pkgs/by-name/ne/netlistsvg/package-lock.json
+diff --git a/pkgs/by-name/ne/netlistsvg/package.nix b/pkgs/by-name/ne/netlistsvg/package.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8ab5a5a9f502407193f832ff0788bf81eab5ebfe.patch

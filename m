@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zwave-js-ui: 10.7.0 -> 10.8.0
-Date: Mon, 07 Jul 2025 12:52:12 +0000
-Message-ID: <423195.patch.c0b8a2bb51b3@nixpkgs.nixlore.dev>
-In-Reply-To: <423195@nixpkgs.nixlore.dev>
-References: <423195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.15.3+20250627git13a58e863 -> 1.15.3+20250707gita02ab2a10
+Date: Mon, 07 Jul 2025 12:54:14 +0000
+Message-ID: <423184.c3044955204@nixpkgs.nixlore.dev>
+In-Reply-To: <423184@nixpkgs.nixlore.dev>
+References: <423184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423195/commits/c0b8a2bb51b303dc3512eb5d19be311c5e0e0f18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423184#issuecomment-3044955204
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zw/zwave-js-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
-index e5be947e8239..5af7505bb0e1 100644
---- a/pkgs/by-name/zw/zwave-js-ui/package.nix
-+++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
-@@ -7,15 +7,15 @@
- 
- buildNpmPackage rec {
-   pname = "zwave-js-ui";
--  version = "10.7.0";
-+  version = "10.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "zwave-js";
-     repo = "zwave-js-ui";
-     tag = "v${version}";
--    hash = "sha256-8dRotb1MH/MPq/YzWc0W7a08h+Iq8G3S0qSddZ7PG4g=";
-+    hash = "sha256-/YXt5yvlYdslxtc6dVGJXsgoMMmIXt8lRoYPn6nNjYY=";
-   };
--  npmDepsHash = "sha256-bqqZ4uc5SaQD7BOjzWScpDov90xdqVPb2g11e0S3A/s=";
-+  npmDepsHash = "sha256-qQJ/TCaRvdaKok1ud4MzrM8dtYjlNpESxiN/sJbPexY=";
- 
-   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
- 
+@NixOS/nixpkgs-merge-bot merge

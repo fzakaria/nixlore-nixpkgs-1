@@ -1,15 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "lavafroth" <lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocdbgapi
-Date: Mon, 07 Jul 2025 07:32:27 +0000
-Message-ID: <421822.c3043802846@nixpkgs.nixlore.dev>
-In-Reply-To: <421822@nixpkgs.nixlore.dev>
-References: <421822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seagoat: 1.0.9 -> 1.0.10
+Date: Mon, 07 Jul 2025 07:33:30 +0000
+Message-ID: <422037.c3043805897@nixpkgs.nixlore.dev>
+In-Reply-To: <422037@nixpkgs.nixlore.dev>
+References: <422037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421822#issuecomment-3043802846
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422037#issuecomment-3043805897
+X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this might be this right here https://github.com/doxygen/doxygen/issues/11634
+@NixOS/nixpkgs-merge-bot merge

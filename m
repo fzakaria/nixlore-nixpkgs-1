@@ -1,35 +1,30 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] librecast: fix license
-Date: Mon, 07 Jul 2025 08:31:20 +0000
-Message-ID: <423145.patch.829db1ebd752@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] librecast: add ngi team
+Date: Mon, 07 Jul 2025 08:31:21 +0000
+Message-ID: <423145.patch.aef40445c1bc@nixpkgs.nixlore.dev>
 In-Reply-To: <423145@nixpkgs.nixlore.dev>
 References: <423145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423145/commits/829db1ebd752d9f59ed4b5bff4c7e00d469c58b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423145/commits/aef40445c1bc9fc4a4121879f7c70ce55782eb27
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/librecast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/librecast/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/librecast/package.nix b/pkgs/by-name/li/librecast/package.nix
-index 12ef09231727..1c652edb2757 100644
+index 1c652edb2757..09788ebe8f46 100644
 --- a/pkgs/by-name/li/librecast/package.nix
 +++ b/pkgs/by-name/li/librecast/package.nix
-@@ -29,9 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://codeberg.org/librecast/librecast/src/tag/v${finalAttrs.version}/CHANGELOG.md";
-     description = "IPv6 multicast library";
-     homepage = "https://librecast.net/librecast.html";
--    license = [
--      lib.licenses.gpl2
--      lib.licenses.gpl3
-+    license = with lib.licenses; [
-+      gpl2Only
-+      gpl3Only
+@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+       jasonodoom
+       jleightcap
      ];
-     maintainers = with lib.maintainers; [
-       albertchae
++    teams = with lib.teams; [ ngi ];
+     platforms = lib.platforms.gnu;
+   };
+ })

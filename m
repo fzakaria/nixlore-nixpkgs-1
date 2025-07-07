@@ -1,15 +1,35 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llm-llama-server: fix meta.description
-Date: Mon, 07 Jul 2025 09:30:00 +0000
-Message-ID: <423105.c3044170144@nixpkgs.nixlore.dev>
-In-Reply-To: <423105@nixpkgs.nixlore.dev>
-References: <423105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apko: 0.29.1 -> 0.29.2
+Date: Mon, 07 Jul 2025 09:31:29 +0000
+Message-ID: <423155.c3044174705@nixpkgs.nixlore.dev>
+In-Reply-To: <423155@nixpkgs.nixlore.dev>
+References: <423155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423105#issuecomment-3044170144
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423155#issuecomment-3044174705
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...Why is `meta.description` affecting derivation?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423155`
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/16113102512
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- apko

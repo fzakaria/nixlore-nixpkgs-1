@@ -1,77 +1,44 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] bfscripts: unstable-2023-05-15 -> unstable-2025-06-27
-Date: Mon, 07 Jul 2025 07:31:37 +0000
-Message-ID: <423129.patch.04514c4b7de3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mstflint_access: use kernel Makefile for install
+Date: Mon, 07 Jul 2025 07:31:38 +0000
+Message-ID: <423129.patch.405f561c3775@nixpkgs.nixlore.dev>
 In-Reply-To: <423129@nixpkgs.nixlore.dev>
 References: <423129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423129/commits/04514c4b7de3cc1b91aa7fe6c0063f90d9bd1182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423129/commits/405f561c3775f7c11e173150352675cc96848024
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multiple fixes since 2023, mlx-mkbfb faster and more
-features.
-
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- pkgs/by-name/bf/bfscripts/package.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/mstflint_access/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/bf/bfscripts/package.nix b/pkgs/by-name/bf/bfscripts/package.nix
-index 65be3bf4cdb6..80bc09cc4a38 100644
---- a/pkgs/by-name/bf/bfscripts/package.nix
-+++ b/pkgs/by-name/bf/bfscripts/package.nix
-@@ -1,8 +1,10 @@
- {
--  stdenv,
-   fetchFromGitHub,
-+  git,
-   lib,
-   python3,
-+  rpm,
-+  stdenv,
- }:
+diff --git a/pkgs/os-specific/linux/mstflint_access/default.nix b/pkgs/os-specific/linux/mstflint_access/default.nix
+index 2b90ddf7ae65..9c4576c9256c 100644
+--- a/pkgs/os-specific/linux/mstflint_access/default.nix
++++ b/pkgs/os-specific/linux/mstflint_access/default.nix
+@@ -26,13 +26,13 @@ stdenv.mkDerivation rec {
  
- let
-@@ -36,19 +38,24 @@ let
- in
- stdenv.mkDerivation {
-   pname = "bfscripts";
--  version = "unstable-2023-05-15";
-+  version = "unstable-2025-06-27";
+   enableParallelBuilding = true;
  
-   src = fetchFromGitHub {
-     owner = "Mellanox";
-     repo = "bfscripts";
--    rev = "1da79f3ece7cdf99b2571c00e8b14d2e112504a4";
--    hash = "sha256-pTubrnZKEFmtAj/omycFYeYwrCog39zBDEszoCrsQNQ=";
-+    rev = "ed8ede79fa002a2d83719a1bef6fbe0f7dcf37a4";
-+    hash = "sha256-x+hpH6D5HTl39zD0vYj6wRFw881M4AcfM+ePcgXMst8=";
-   };
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D ${pname}.ko $out/lib/modules/${kernel.modDirVersion}/extra/${pname}.ko
+-
+-    runHook postInstall
+-  '';
++  installTargets = [ "modules_install" ];
++  installFlags = [
++    "-C"
++    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "M=$(PWD)"
++  ] ++ makeFlags;
  
-   buildInputs = [
-     python3
-   ];
- 
-+  nativeBuildInputs = [
-+    git
-+    rpm
-+  ];
-+
-   installPhase = ''
-     ${lib.concatStringsSep "\n" (map (b: "install -D ${b} $out/bin/${b}") binaries)}
-   '';
-@@ -58,6 +65,9 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/Mellanox/bfscripts";
-     license = licenses.bsd2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ nikstur ];
-+    maintainers = with maintainers; [
-+      nikstur
-+      thillux
-+    ];
-   };
- }
+   meta = with lib; {
+     description = "Kernel module for Nvidia NIC firmware update";

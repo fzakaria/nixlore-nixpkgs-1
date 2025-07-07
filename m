@@ -1,31 +1,21 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] xivlauncher: 1.2.0 -> 1.2.1
-Date: Mon, 07 Jul 2025 19:04:01 +0000
-Message-ID: <423012.r2995002069@nixpkgs.nixlore.dev>
-In-Reply-To: <423012@nixpkgs.nixlore.dev>
-References: <423012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umu-launcher-unwrapped: 1.2.6 -> 1.2.7
+Date: Mon, 07 Jul 2025 19:06:21 +0000
+Message-ID: <422875.c3046248554@nixpkgs.nixlore.dev>
+In-Reply-To: <422875@nixpkgs.nixlore.dev>
+References: <422875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423012#pullrequestreview-2995002069
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422875#issuecomment-3046248554
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> One thing I will mention is that they downgraded pyzstd upstream: https://github.com/Open-Wine-Components/umu-launcher/pull/462. There isn't much of an explanation, but I think they did so due to a test fail, which succeeds with the newer pyzstd version in nixpkgs, so I'm not sure what's going on.
 
-## `nixpkgs-review` result
+Good spot!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Any insight @R1kaB3rN ?
 
-Command: `nixpkgs-review pr 423012`
-Commit: `716ff1a860cb97efab848c3dae18e968c72e8030`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xivlauncher
-
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+I'd suggest as the test is passing for us, we merge optimistically, being ready to investigate or revert if issues are reported.

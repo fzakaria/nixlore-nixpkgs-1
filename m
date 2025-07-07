@@ -1,19 +1,60 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pfcarp" <pfcarp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/testing: Add `onVMHost` attribute to all tests
-Date: Mon, 07 Jul 2025 19:18:12 +0000
-Message-ID: <423276.c3046275541@nixpkgs.nixlore.dev>
-In-Reply-To: <423276@nixpkgs.nixlore.dev>
-References: <423276@nixpkgs.nixlore.dev>
+Subject: Update Request: Incus SERVER 6.14
+Date: Mon, 07 Jul 2025 19:18:28 +0000
+Message-ID: <423296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423276#issuecomment-3046275541
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423296
+X-GitHub-Login: pfcarp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm thinking about how to use this while developing for linux from darwin. Am I going to think about anything "cross" or am I thinking "native linux" instead? What I'm after is: Could `onVMHost` be misleading, depending on context? I understand "Host" to be the host-vs-guest for the VM - but there is also a Build/Host/Target "Host".
+### Nixpkgs version
 
-> and then build something like `(pkg.overrideAttrs someFunction).tests.nixos.onVMHost.aarch64-darwin` (where `pkg` is for Linux).
+- Unstable (25.11)
 
-Also I wonder how this "is for linux" comes into play. How would this look like in practice, aka a full call? Just to get an idea of how confusing that might be.
+### Package name
+
+Incus
+
+### Upstream version
+
+server version 6.14
+
+### Nixpkgs version
+
+incusVersion: 6.14.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+There seems to be an issue with the server version not updating, as it is still reporting 6.0.4 despite the client reporting 6.14
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/423296

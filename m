@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shfmt: 3.11.0 -> 3.12.0
-Date: Mon, 07 Jul 2025 02:13:30 +0000
-Message-ID: <423075.patch.93ca2c8e103b@nixpkgs.nixlore.dev>
-In-Reply-To: <423075@nixpkgs.nixlore.dev>
-References: <423075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalonia: 11.0.11 -> 11.3.2
+Date: Mon, 07 Jul 2025 02:16:00 +0000
+Message-ID: <423073.c3043287366@nixpkgs.nixlore.dev>
+In-Reply-To: <423073@nixpkgs.nixlore.dev>
+References: <423073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423075/commits/93ca2c8e103b0ee34ca5c66f21321031cbb7af5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423073#issuecomment-3043287366
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shfmt/package.nix b/pkgs/by-name/sh/shfmt/package.nix
-index 177b053edcd4..a95bf270afa7 100644
---- a/pkgs/by-name/sh/shfmt/package.nix
-+++ b/pkgs/by-name/sh/shfmt/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "shfmt";
--  version = "3.11.0";
-+  version = "3.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = "sh";
-     rev = "v${version}";
--    hash = "sha256-PFUjJOVW7bCFOxi5/6D4dOu96T8jj1L5clMVLC/W1Fk=";
-+    hash = "sha256-3a0N5GsqZvJVx1qhsTzwtC2SBtexdXJMalerM+joNIc=";
-   };
- 
--  vendorHash = "sha256-2TSQYcKSzAHbqocQ5iboEUGM1DRis3J1TFlz0fOYQog=";
-+  vendorHash = "sha256-jvsX0nn9cHq2cZUrD9E1eMtOiy5I4wfpngAc+6qUbEE=";
- 
-   subPackages = [ "cmd/shfmt" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423073`
+Commit: `87f2eb609a88bf91ffdf22b4ed52b2074df51fb8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- avalonia

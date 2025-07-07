@@ -1,33 +1,57 @@
-From: "TheAllSeeingOwl" <43109743+TheAllSeeingOwl@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update default.nix
-Date: Mon, 07 Jul 2025 20:46:08 +0000
-Message-ID: <423310.patch.3bd19334da62@nixpkgs.nixlore.dev>
-In-Reply-To: <423310@nixpkgs.nixlore.dev>
-References: <423310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llm-github-copilot: init at 0.3.1
+Date: Mon, 07 Jul 2025 20:48:31 +0000
+Message-ID: <423311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423310/commits/3bd19334da62ca165a5e1d19945b8d2d028dc293
-X-GitHub-Login: TheAllSeeingOwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423311
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some plugins (for example ReaImGui) when installed give this error upon Reaper startup: swell: dlopen() failed: libgtk-3.so.0: cannot open shared object file: No such file or directory
+✅ **Resolved** ~~Kindly requesting some help from folks who might be more knowledgeable about the issue mentioned in the comment (copied here for convenience). I wonder if there is an opportunity for an upstream patch, so that the tests run in an isolated environment.~~
+```
+    # The following tests fail on darwin even with the writableTmpDirAsHomeHook
+    # nativeCheckInput, because the code path they test calls methods from the
+    # llm package, which use os.path.expanduser. Despite the documentation for
+    # os.path.expanduser stating that
+    # "an initial ~ is replaced by the environment variable HOME if it is set"
+    # somehow neither $HOME or a $LLM_USER_PATH variable exported in the
+    # preCheck phase resolve the issue:
+    # Operation not permitted: '/var/empty/Library'
+```
+## Things done
 
-The problem is that the built reaper package does not include gtk3 in the lib.makeLibraryPath function and reaper cannot find the libgtk library.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/applications/audio/reaper/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
-index a2fcd05f28ee..5aa9a7a112f8 100644
---- a/pkgs/applications/audio/reaper/default.nix
-+++ b/pkgs/applications/audio/reaper/default.nix
-@@ -117,6 +117,7 @@ stdenv.mkDerivation rec {
-           --prefix LD_LIBRARY_PATH : "${
-             lib.makeLibraryPath [
-               curl
-+              gtk3
-               lame
-               libxml2
-               ffmpeg
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423311
+base-commit: f2d7b6c4b5581c3b703baae4938884557ca0b497

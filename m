@@ -1,32 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opentelemetry-cpp: version update and extra configurability
-Date: Tue, 01 Jul 2025 11:07:26 +0000
-Message-ID: <390485.r2974928018@nixpkgs.nixlore.dev>
-In-Reply-To: <390485@nixpkgs.nixlore.dev>
-References: <390485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.watchdog: fix `checkPhase` on sandboxed Darwin
+Date: Mon, 07 Jul 2025 09:27:19 +0000
+Message-ID: <390494.closed.1751880439@nixpkgs.nixlore.dev>
+In-Reply-To: <390494@nixpkgs.nixlore.dev>
+References: <390494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390485#pullrequestreview-2974928018
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390485`
-Commit: `58f9fdb6925d0247c86b8beed73cb57929e5b88f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opentelemetry-cpp
-- opentelemetry-cpp.dev
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+Closed without merging.

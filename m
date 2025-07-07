@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: 3.42.3 -> 3.44.0
-Date: Mon, 07 Jul 2025 11:26:38 +0000
-Message-ID: <419822.merged.1751887598@nixpkgs.nixlore.dev>
-In-Reply-To: <419822@nixpkgs.nixlore.dev>
-References: <419822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceship-prompt: 4.18.0 -> 4.19.0
+Date: Mon, 07 Jul 2025 11:27:02 +0000
+Message-ID: <419871.c3044590166@nixpkgs.nixlore.dev>
+In-Reply-To: <419871@nixpkgs.nixlore.dev>
+References: <419871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419822
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419871#issuecomment-3044590166
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 733dbf79815d32eb1cdf11aa8f6bc4e18fbda60b.
+@NixOS/nixpkgs-merge-bot merge

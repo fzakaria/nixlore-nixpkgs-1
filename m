@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable: 1.15.3+20250627git13a58e863 -> 1.15.3+20250707gita02ab2a10
-Date: Mon, 07 Jul 2025 11:52:50 +0000
-Message-ID: <423184.patch.8529bd7341da@nixpkgs.nixlore.dev>
-In-Reply-To: <423184@nixpkgs.nixlore.dev>
-References: <423184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-06-24 -> 0-unstable-2025-07-04
+Date: Mon, 07 Jul 2025 11:53:11 +0000
+Message-ID: <423178.c3044692907@nixpkgs.nixlore.dev>
+In-Reply-To: <423178@nixpkgs.nixlore.dev>
+References: <423178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423184/commits/8529bd7341da6c0c0cf9693a55db7135e2bdc6a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423178#issuecomment-3044692907
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index 374e4a413e7c..85ab1af50016 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -7,11 +7,11 @@
- renode.overrideAttrs (
-   finalAttrs: _: {
-     pname = "renode-unstable";
--    version = "1.15.3+20250627git13a58e863";
-+    version = "1.15.3+20250707gita02ab2a10";
- 
-     src = fetchurl {
-       url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-dotnet.tar.gz";
--      hash = "sha256-FLFWi17ThhxXzKVYjUhF7rKqiDsiLQaGWB3dKrIgl2w=";
-+      hash = "sha256-T5ptBT0xuxCRwPOR9YnCvVSgrj6aJh7YVeRgRsjJhvI=";
-     };
- 
-     passthru.updateScript =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423178`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16116080918
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pkgsite
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pkgsite

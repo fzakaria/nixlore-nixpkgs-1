@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moon: 1.38.0 -> 1.38.3
-Date: Mon, 07 Jul 2025 19:17:13 +0000
-Message-ID: <423295.patch.5b6935f63a21@nixpkgs.nixlore.dev>
-In-Reply-To: <423295@nixpkgs.nixlore.dev>
-References: <423295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/testing: Add `onVMHost` attribute to all tests
+Date: Mon, 07 Jul 2025 19:18:12 +0000
+Message-ID: <423276.c3046275541@nixpkgs.nixlore.dev>
+In-Reply-To: <423276@nixpkgs.nixlore.dev>
+References: <423276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423295/commits/5b6935f63a2149a1d06153c31b3e2255525cd0bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423276#issuecomment-3046275541
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm thinking about how to use this while developing for linux from darwin. Am I going to think about anything "cross" or am I thinking "native linux" instead? What I'm after is: Could `onVMHost` be misleading, depending on context? I understand "Host" to be the host-vs-guest for the VM - but there is also a Build/Host/Target "Host".
 
-diff --git a/pkgs/by-name/mo/moon/package.nix b/pkgs/by-name/mo/moon/package.nix
-index 59736215c51b..18e780198120 100644
---- a/pkgs/by-name/mo/moon/package.nix
-+++ b/pkgs/by-name/mo/moon/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "moon";
--  version = "1.38.0";
-+  version = "1.38.3";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "moon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z1wMXbpKtHei2cLehfYFd0hUAl8yooZlqeLA/sozFoo=";
-+    hash = "sha256-PDXH+61Awx9sG/xPvvt78xlcHjU1bV3f9FRqx8I262g=";
-   };
- 
--  cargoHash = "sha256-m7nQE+6rp1RHVgR5xt41RCIgcWm+2jomYDQQUIpsfIE=";
-+  cargoHash = "sha256-yB0sbS3OXFnDQkq/bHYIsCDxnuzXCxvcGKSOxXpiE8U=";
- 
-   env = {
-     RUSTFLAGS = "-C strip=symbols";
+> and then build something like `(pkg.overrideAttrs someFunction).tests.nixos.onVMHost.aarch64-darwin` (where `pkg` is for Linux).
+
+Also I wonder how this "is for linux" comes into play. How would this look like in practice, aka a full call? Just to get an idea of how confusing that might be.

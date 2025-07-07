@@ -1,38 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ci/labels: init from workflows/labels
-Date: Mon, 07 Jul 2025 19:53:09 +0000
-Message-ID: <423304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] workflows/labels: small refactor
+Date: Mon, 07 Jul 2025 19:53:10 +0000
+Message-ID: <423304.patch.e90c62d5abd0@nixpkgs.nixlore.dev>
+In-Reply-To: <423304@nixpkgs.nixlore.dev>
+References: <423304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423304/commits/e90c62d5abd0162421dd6ffefe8b2a45ae679b58
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moves the labels job into a separate `ci/` subfolder to run it locally. This eases debugging *a lot*.
-
-The idea is to create a local environment that mostly matches `actions/github-script` in the key components that we use.
-
-Ultimately, I'd like to merge this more with the nix code about labels, but I don't have the path to that goal fully sketched out, yet.
-
-This should be a good first step, because it actually.. works. I can run this locally to test. In dry mode, so that I don't accidentally set wrong labels. We might want to add a better interface on top - something where it's possible to pass PR numbers to test, maybe? This would make working with special cases much easier.
-
-The main commit moving the big chunk from the workflow file to the javascript file is a 1:1 move - no changes except indentation and wrapping it inside the function. This should make it reviewable.
-
-## Things done
-
-- [x] Test whether the workflow still works.
-- [x] Tested locally.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+To avoid having a diff when moving the file in the next commit.
 ---
+ .github/workflows/labels.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423304
-base-commit: f8e3d1afbb3c784541aa1eab10db8deffb937e16
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index c6ffd31ee1a2..b27a937098ec 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -377,7 +377,7 @@ jobs:
+                   github.rest.search.issuesAndPullRequests,
+                   {
+                     q: [
+-                      `repo:"${process.env.GITHUB_REPOSITORY}"`,
++                      `repo:"${context.repo.owner}/${context.repo.repo}"`,
+                       'is:open',
+                       `updated:>=${cutoff.toISOString()}`
+                     ].join(' AND '),

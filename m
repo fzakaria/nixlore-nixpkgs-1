@@ -1,27 +1,29 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.redis(-lwt): init at 0.5
-Date: Mon, 07 Jul 2025 18:48:39 +0000
-Message-ID: <423287.rc2190813246@nixpkgs.nixlore.dev>
-In-Reply-To: <423287.patch.e8687dc75039@nixpkgs.nixlore.dev>
-References: <423287@nixpkgs.nixlore.dev> <423287.patch.e8687dc75039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] teamviewer: 15.66.5 -> 15.67.4
+Date: Mon, 07 Jul 2025 18:48:40 +0000
+Message-ID: <423282.c3046202047@nixpkgs.nixlore.dev>
+In-Reply-To: <423282@nixpkgs.nixlore.dev>
+References: <423282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423287#discussion_r2190813246
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423282#issuecomment-3046202047
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/redis/default.nix b/pkgs/development/ocaml-modules/redis/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  minimalOCamlVersion = "4.03";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/0xffea/ocaml-redis/releases/download/v${version}/redis-${version}.tbz";
-> +    hash = "sha256-Cli30Elur3tL/0bWK6PBBy229TK4jsQnN/0oVQux01I=";
-> +  };
-> +
-> +  buildInputs = [ ];
+## `nixpkgs-review` result
 
-Remove?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423282`
+
+Logs: https://github.com/c4patino/nixpkgs-review-gha/actions/runs/16125242165
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teamviewer
+- teamviewer.dev

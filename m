@@ -1,27 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] froide-govplan: 0-unstable-2025-01-27 -> 0-unstable-2025-06-25
-Date: Mon, 07 Jul 2025 13:50:35 +0000
-Message-ID: <422026.rc2190184124@nixpkgs.nixlore.dev>
-In-Reply-To: <422026.patch.9f863f5c56ec@nixpkgs.nixlore.dev>
-References: <422026@nixpkgs.nixlore.dev> <422026.patch.9f863f5c56ec@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 13:55:54 +0000
+Message-ID: <422026.rc2190196965@nixpkgs.nixlore.dev>
+In-Reply-To: <422026.r2993999649@nixpkgs.nixlore.dev>
+References: <422026@nixpkgs.nixlore.dev> <422026.r2993999649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026#discussion_r2190184124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026#discussion_r2190196965
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-allauth/default.nix b/pkgs/development/python-modules/django-allauth/default.nix
-> @@ -40,16 +40,17 @@
-> [...]
-> +    owner = "allauth";
->      repo = "django-allauth";
->      tag = version;
-> -    hash = "sha256-1HmEJ5E4Vp/CoyzUegqQXpzKUuz3dLx2EEv7dk8fq8w=";
-> +    hash = "sha256-gusA9TnsgSSnWBPwHsNYeESD9nX5DWh4HqMgcsoJRw0=";
->    };
+> diff --git a/pkgs/development/python-modules/channels/default.nix b/pkgs/development/python-modules/channels/default.nix
+> @@ -45,6 +45,11 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ] ++ lib.flatten (builtins.attrValues optional-dependencies);
 >  
->    nativeBuildInputs = [ gettext ];
+> +  # Test is flaky on slow machines
+> +  disabledTestsPath = [
+> +    "tests/test_http.py"
 
-Please update metadata
+```suggestion
+  disabledTestsPath = [
+    # Tests can be flaky under high load
+    "tests/test_http.py"
+```

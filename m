@@ -1,27 +1,27 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gccNGPackages: init
-Date: Mon, 07 Jul 2025 21:22:01 +0000
-Message-ID: <414299.rc2191030522@nixpkgs.nixlore.dev>
-In-Reply-To: <414299.rc2191029934@nixpkgs.nixlore.dev>
-References: <414299@nixpkgs.nixlore.dev> <414299.rc2191029934@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 21:22:37 +0000
+Message-ID: <414299.rc2191031255@nixpkgs.nixlore.dev>
+In-Reply-To: <414299.patch.e51bc1ab23bb@nixpkgs.nixlore.dev>
+References: <414299@nixpkgs.nixlore.dev> <414299.patch.e51bc1ab23bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2191030522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2191031255
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/ng/common/default.nix b/pkgs/development/compilers/gcc/ng/common/default.nix
-> @@ -0,0 +1,236 @@
+> diff --git a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
+> @@ -0,0 +1,246 @@
 > [...]
-> +          targetGccPackages.libgcc
-> +        ];
-> +        extraBuildCommands =
-> +          ''
-> +            echo "-B${targetGccPackages.libgcc}/lib" >> $out/nix-support/cc-cflags
-> +            echo "-B${targetGccPackages.libssp}/lib" >> $out/nix-support/cc-cflags
-> +            echo "-B${targetGccPackages.libatomic}/lib" >> $out/nix-support/cc-cflags
-> +          ''
+> +    #
+> +    # In Git: https://github.com/Ericson2314/gcc/tree/prog-target-14
+> +    #
+> +    # This is all 3 commits squashed.
+> +    (getVersionFile "gcc/find-prefixed-progs.patch")
+> +    (getVersionFile "gcc/custom-threading-model.patch")
+> +
+> +    # TODO: fix up and send to upstream
 
-(Frankly we should also make LLVM < 13 do that too. Is that even a mass rebuild anymore?)
+We might want to do that before merging?

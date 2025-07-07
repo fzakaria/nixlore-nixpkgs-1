@@ -1,53 +1,142 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ha-iotwattpy: init at 0.1.2
-Date: Mon, 07 Jul 2025 06:51:36 +0000
-Message-ID: <423117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ha-iotwattpy: init at 0.1.2
+Date: Mon, 07 Jul 2025 06:51:37 +0000
+Message-ID: <423117.patch.5dd71dda4eac@nixpkgs.nixlore.dev>
+In-Reply-To: <423117@nixpkgs.nixlore.dev>
+References: <423117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423117/commits/5dd71dda4eac43e4223dcf72d6975cc51d8a55fc
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`iotawattpy` was renamed to `ha-iotawattpy`.
-See:
-- https://www.home-assistant.io/integrations/iotawatt/
-- https://pypi.org/project/ha-iotawattpy/
-- https://pypi.org/project/iotawattpy/
-- https://github.com/gtdiehl/iotawattpy
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/ha-iotawattpy/default.nix  | 38 +++++++++++++++++++
+ .../python-modules/iotawattpy/default.nix     | 35 -----------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 4 files changed, 41 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ha-iotawattpy/default.nix
+ delete mode 100644 pkgs/development/python-modules/iotawattpy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423117
-base-commit: 46f68382d2a09c7c3100ecd2a9a9faf2192fe927
+diff --git a/pkgs/development/python-modules/ha-iotawattpy/default.nix b/pkgs/development/python-modules/ha-iotawattpy/default.nix
+new file mode 100644
+index 000000000000..c50c500e31f5
+--- /dev/null
++++ b/pkgs/development/python-modules/ha-iotawattpy/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  httpx,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "ha-iotawattpy";
++  version = "0.1.2";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-eMsBEbmENjbJME9Gzo4O9LbGo1i0MP0IuwLUAYqxbI8=";
++  };
++
++  build-system = [ setuptools ];
++
++  propagatedBuildInputs = [ httpx ];
++
++  # Project doesn't tag releases or ship the tests with PyPI
++  # https://github.com/gtdiehl/iotawattpy/issues/14
++  doCheck = false;
++
++  pythonImportsCheck = [ "iotawattpy" ];
++
++  meta = with lib; {
++    description = "Python library for the IoTaWatt Energy device";
++    homepage = "https://github.com/gtdiehl/iotawattpy";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/development/python-modules/iotawattpy/default.nix b/pkgs/development/python-modules/iotawattpy/default.nix
+deleted file mode 100644
+index d7a4be359467..000000000000
+--- a/pkgs/development/python-modules/iotawattpy/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  httpx,
+-  pythonOlder,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "iotawattpy";
+-  version = "0.1.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1pyxm87lvd6zy0rx7r9jivk2li267r3xr0b9p6vf0v0vp9fmgsw3";
+-  };
+-
+-  propagatedBuildInputs = [ httpx ];
+-
+-  # Project doesn't tag releases or ship the tests with PyPI
+-  # https://github.com/gtdiehl/iotawattpy/issues/14
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "iotawattpy" ];
+-
+-  meta = with lib; {
+-    description = "Python interface for the IoTaWatt device";
+-    homepage = "https://github.com/gtdiehl/iotawattpy";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 040c91738a09..cb90d3b467a7 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -338,6 +338,7 @@ mapAliases ({
+   imgaug = throw "imgaug has been removed as it is no longer maintained"; # added 2023-07-10
+   imgtool = throw "imgtool has been promoted to a top-level attribute name: `mcuboot-imgtool`"; # added 2024-10-09
+   intreehook = throw "intreehooks has been removed because it is obsolete as a backend-path key was added to PEP 517"; # added 2023-04-11
++  iotawattpy = ha-iotawattpy; # added 2025-07-06
+   ipaddress = throw "ipaddress has been removed because it is no longer required since python 2.7."; # added 2022-05-30
+   ipdbplugin = throw "ipdbplugin has been removed because it has no longer maintained for 6 years"; # added 2024-05-21
+   ipython_genutils = ipython-genutils; # added 2023-10-12
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f6c19bdf00f9..27524ffd0139 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6328,6 +6328,8 @@ self: super: with self; {
+ 
+   ha-ffmpeg = callPackage ../development/python-modules/ha-ffmpeg { };
+ 
++  ha-iotawattpy = callPackage ../development/python-modules/ha-iotawattpy { };
++
+   ha-mqtt-discoverable = callPackage ../development/python-modules/ha-mqtt-discoverable { };
+ 
+   ha-philipsjs = callPackage ../development/python-modules/ha-philipsjs { };
+@@ -7040,8 +7042,6 @@ self: super: with self; {
+ 
+   iosbackup = callPackage ../development/python-modules/iosbackup { };
+ 
+-  iotawattpy = callPackage ../development/python-modules/iotawattpy { };
+-
+   iottycloud = callPackage ../development/python-modules/iottycloud { };
+ 
+   iowait = callPackage ../development/python-modules/iowait { };

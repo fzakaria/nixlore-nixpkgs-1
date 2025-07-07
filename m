@@ -1,15 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocdbgapi
-Date: Mon, 07 Jul 2025 05:44:54 +0000
-Message-ID: <421822.c3043549269@nixpkgs.nixlore.dev>
-In-Reply-To: <421822@nixpkgs.nixlore.dev>
-References: <421822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/LANraragi: Add `openFirewall` option
+Date: Mon, 07 Jul 2025 05:47:51 +0000
+Message-ID: <421882.c3043553673@nixpkgs.nixlore.dev>
+In-Reply-To: <421882@nixpkgs.nixlore.dev>
+References: <421882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421822#issuecomment-3043549269
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421882#issuecomment-3043553673
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If reverting the TexLive update fixes this, could you check if the follow-up TexLive update in #422381 would fix it as well?
+Both pr and commits, branch names don't matter

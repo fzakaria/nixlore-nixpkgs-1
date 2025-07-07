@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.sqlite-vec: init at 0.1.6
-Date: Mon, 07 Jul 2025 20:06:28 +0000
-Message-ID: <420393.rc2190928323@nixpkgs.nixlore.dev>
-In-Reply-To: <420393.patch.d29355f82e5f@nixpkgs.nixlore.dev>
-References: <420393@nixpkgs.nixlore.dev> <420393.patch.d29355f82e5f@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 20:26:09 +0000
+Message-ID: <420393.rc2190955433@nixpkgs.nixlore.dev>
+In-Reply-To: <420393.rc2190928323@nixpkgs.nixlore.dev>
+References: <420393@nixpkgs.nixlore.dev> <420393.rc2190928323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420393#discussion_r2190928323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420393#discussion_r2190955433
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    # This is the actual `sourceRoot` post-`fetchpatch`
 
-1. Is it possible to use `sourceRoot` ?
-2. Move the comment out of the shell script
+Move all the comments :)

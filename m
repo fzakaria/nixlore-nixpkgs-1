@@ -1,31 +1,26 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llm-llama-server: fix meta.description
-Date: Mon, 07 Jul 2025 05:09:09 +0000
-Message-ID: <423105.patch.36f08359064e@nixpkgs.nixlore.dev>
-In-Reply-To: <423105@nixpkgs.nixlore.dev>
-References: <423105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: fix OpenGL dependencies
+Date: Mon, 07 Jul 2025 05:12:56 +0000
+Message-ID: <423076.rc2188985075@nixpkgs.nixlore.dev>
+In-Reply-To: <423076.rc2188855006@nixpkgs.nixlore.dev>
+References: <423076@nixpkgs.nixlore.dev> <423076.rc2188855006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423105/commits/36f08359064e78cf9f9c4461ea36939c899dcfc5
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423076#discussion_r2188985075
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm-llama-server/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
+> @@ -44,6 +46,17 @@ flutter332.buildFlutterApplication (
+>  
+>      inherit targetFlutterPlatform;
+>  
+> +    # Provide OpenGL and PulseAudio for the Flutter application.
+> +    extraWrapProgramArgs = ''
+> +      --set LD_LIBRARY_PATH ${
+> +        lib.makeLibraryPath [
+> +          mesa
 
-diff --git a/pkgs/development/python-modules/llm-llama-server/default.nix b/pkgs/development/python-modules/llm-llama-server/default.nix
-index cb0887020d41..4ea9f73c5a97 100644
---- a/pkgs/development/python-modules/llm-llama-server/default.nix
-+++ b/pkgs/development/python-modules/llm-llama-server/default.nix
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-   passthru.tests = llm.mkPluginTest llm-llama-server;
- 
-   meta = {
--    description = "LLM plugin providing access to Mistral models using the Mistral API";
-+    description = "LLM plugin for interacting with llama-server models";
-     homepage = "https://github.com/simonw/llm-llama-server";
-     changelog = "https://github.com/simonw/llm-llama-server/releases/tag/${version}/CHANGELOG.md";
-     license = lib.licenses.asl20;
+I don't think this app has anything special in rendering. What's the status of other flutter apps for you?

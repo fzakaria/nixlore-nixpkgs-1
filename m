@@ -1,15 +1,35 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.paho-mqtt: enable darwin tests
-Date: Mon, 07 Jul 2025 09:26:48 +0000
-Message-ID: <422489.merged.1751880408@nixpkgs.nixlore.dev>
-In-Reply-To: <422489@nixpkgs.nixlore.dev>
-References: <422489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.11 -> 1.4.12
+Date: Mon, 07 Jul 2025 09:35:09 +0000
+Message-ID: <422454.c3044185669@nixpkgs.nixlore.dev>
+In-Reply-To: <422454@nixpkgs.nixlore.dev>
+References: <422454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422489
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422454#issuecomment-3044185669
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d92aff2791b3bf68e6c59a154cb9c70c6ff42c25.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 422454`
+
+Logs: https://github.com/PatrickDaG/nixpkgs-review-gha/actions/runs/16113118741
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- firezone-gateway
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- firezone-gateway

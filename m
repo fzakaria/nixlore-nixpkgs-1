@@ -1,51 +1,63 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] kubescape: use writableTmpDirAsHomeHook
-Date: Mon, 07 Jul 2025 11:09:29 +0000
-Message-ID: <423172.patch.6a89c5249034@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] kubescape: fix completion generation when cross compiling
+Date: Mon, 07 Jul 2025 11:09:30 +0000
+Message-ID: <423172.patch.089d3aa510e4@nixpkgs.nixlore.dev>
 In-Reply-To: <423172@nixpkgs.nixlore.dev>
 References: <423172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423172/commits/6a89c52490346a98f2c3a0ba0d30a86196ead015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423172/commits/089d3aa510e488d18b8715767c68fa645bb57775
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kubescape/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/ku/kubescape/package.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ku/kubescape/package.nix b/pkgs/by-name/ku/kubescape/package.nix
-index 71bf911ab05a..c46ca6f0a6fd 100644
+index c46ca6f0a6fd..bb7edef00de8 100644
 --- a/pkgs/by-name/ku/kubescape/package.nix
 +++ b/pkgs/by-name/ku/kubescape/package.nix
-@@ -3,6 +3,7 @@
+@@ -1,11 +1,13 @@
+ {
+   lib,
++  stdenv,
    buildGoModule,
    fetchFromGitHub,
    git,
-+  writableTmpDirAsHomeHook,
+   writableTmpDirAsHomeHook,
    installShellFiles,
    versionCheckHook,
++  buildPackages,
  }:
-@@ -31,7 +32,10 @@ buildGoModule (finalAttrs: {
-     versionCheckHook
-   ];
  
--  nativeCheckInputs = [ git ];
-+  nativeCheckInputs = [
-+    git
-+    writableTmpDirAsHomeHook
-+  ];
+ buildGoModule (finalAttrs: {
+@@ -61,12 +63,20 @@ buildGoModule (finalAttrs: {
+       --replace-fail "TestSetContextMetadata" "SkipSetContextMetadata"
+   '';
  
-   ldflags = [
-     "-s"
-@@ -40,8 +44,6 @@ buildGoModule (finalAttrs: {
-   ];
+-  postInstall = ''
+-    installShellCompletion --cmd kubescape \
+-      --bash <($out/bin/kubescape completion bash) \
+-      --fish <($out/bin/kubescape completion fish) \
+-      --zsh <($out/bin/kubescape completion zsh)
+-  '';
++  postInstall =
++    let
++      kubescape =
++        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
++          placeholder "out"
++        else
++          buildPackages.kubescape;
++    in
++    ''
++      installShellCompletion --cmd kubescape \
++        --bash <(${kubescape}/bin/kubescape completion bash) \
++        --fish <(${kubescape}/bin/kubescape completion fish) \
++        --zsh <(${kubescape}/bin/kubescape completion zsh)
++    '';
  
-   preCheck = ''
--    export HOME=$(mktemp -d)
--
-     # Remove tests that use networking
-     rm core/pkg/resourcehandler/urlloader_test.go
-     rm core/pkg/opaprocessor/*_test.go
+   doInstallCheck = true;
+ 

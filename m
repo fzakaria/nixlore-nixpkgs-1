@@ -1,55 +1,74 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] kubescape: 3.0.25 -> 3.0.35
-Date: Mon, 07 Jul 2025 11:09:25 +0000
-Message-ID: <423172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] kubescape: fix version check test
+Date: Mon, 07 Jul 2025 11:09:26 +0000
+Message-ID: <423172.patch.108b08fb340e@nixpkgs.nixlore.dev>
+In-Reply-To: <423172@nixpkgs.nixlore.dev>
+References: <423172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423172/commits/108b08fb340ea4d899614c696a678bc1d9849f4a
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- kubescape: fix version check test
-- kubescape: 3.0.25 -> 3.0.35
-- kubescape: move to finalAttrs pattern
-- kubescape: use writableTmpDirAsHomeHook
-- kubescape: fix completion generation when cross compiling
-- kubescape: move versionCheckHook to correct input
-
+Remove remote check for updates which breaks version check test
+in sandbox.
 ---
+ .../kubescape/no_remote_version_check.patch   | 31 +++++++++++++++++++
+ pkgs/by-name/ku/kubescape/package.nix         |  4 ++-
+ 2 files changed, 34 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ku/kubescape/no_remote_version_check.patch
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423172
-base-commit: e132761152fd0cc999376ddead8afbe6bbb13dad
+diff --git a/pkgs/by-name/ku/kubescape/no_remote_version_check.patch b/pkgs/by-name/ku/kubescape/no_remote_version_check.patch
+new file mode 100644
+index 000000000000..e8bf7e8adf2d
+--- /dev/null
++++ b/pkgs/by-name/ku/kubescape/no_remote_version_check.patch
+@@ -0,0 +1,31 @@
++diff --git a/cmd/version/version.go b/cmd/version/version.go
++index 9945f53b..ea180336 100644
++--- a/cmd/version/version.go
+++++ b/cmd/version/version.go
++@@ -4,8 +4,8 @@ import (
++ 	"fmt"
++ 
++ 	"github.com/kubescape/kubescape/v3/core/meta"
+++	"github.com/kubescape/kubescape/v3/core/cautils"
++ 
++-	"github.com/kubescape/backend/pkg/versioncheck"
++ 	"github.com/spf13/cobra"
++ )
++ 
++@@ -15,15 +15,9 @@ func GetVersionCmd(ks meta.IKubescape) *cobra.Command {
++ 		Short: "Get current version",
++ 		Long:  ``,
++ 		RunE: func(cmd *cobra.Command, args []string) error {
++-			v := versioncheck.NewIVersionCheckHandler(ks.Context())
++-			versionCheckRequest := versioncheck.NewVersionCheckRequest("", versioncheck.BuildNumber, "", "", "version", nil)
++-			if err := v.CheckLatestVersion(ks.Context(), versionCheckRequest); err != nil {
++-				return err
++-			}
++-
++ 			fmt.Fprintf(cmd.OutOrStdout(),
++ 				"Your current version is: %s\n",
++-				versionCheckRequest.ClientVersion,
+++				cautils.BuildNumber,
++ 			)
++ 			return nil
++ 		},
+diff --git a/pkgs/by-name/ku/kubescape/package.nix b/pkgs/by-name/ku/kubescape/package.nix
+index 691a34aa4e8c..39a5a0cb6d86 100644
+--- a/pkgs/by-name/ku/kubescape/package.nix
++++ b/pkgs/by-name/ku/kubescape/package.nix
+@@ -18,7 +18,9 @@ buildGoModule rec {
+     hash = "sha256-1KwFa0FixlzgRd2hSUj/ODf0SJKxZ496/xg374uV4fI=";
+     fetchSubmodules = true;
+   };
+-
++  patches = [
++    ./no_remote_version_check.patch
++  ];
+   proxyVendor = true;
+   vendorHash = "sha256-GL5V3f2hiTzNDhBKyvyT8BlbRCaPSJXLy/+xiYjhsvw=";
+ 

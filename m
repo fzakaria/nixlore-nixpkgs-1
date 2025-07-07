@@ -1,46 +1,83 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.fcsl-pcm: init at 2.2.0
-Date: Mon, 07 Jul 2025 08:46:49 +0000
-Message-ID: <423151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.fcsl-pcm: init at 2.2.0
+Date: Mon, 07 Jul 2025 08:46:50 +0000
+Message-ID: <423151.patch.c139b02c9214@nixpkgs.nixlore.dev>
+In-Reply-To: <423151@nixpkgs.nixlore.dev>
+References: <423151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423151/commits/c139b02c9214bdddf14dc162934c573f06369f89
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../coq-modules/fcsl-pcm/default.nix          | 45 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/fcsl-pcm/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423151
-base-commit: 5dbc8a39b5e8ef70341156f3898616d1280b73b3
+diff --git a/pkgs/development/coq-modules/fcsl-pcm/default.nix b/pkgs/development/coq-modules/fcsl-pcm/default.nix
+new file mode 100644
+index 000000000000..98c743ad06cc
+--- /dev/null
++++ b/pkgs/development/coq-modules/fcsl-pcm/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  mkCoqDerivation,
++  coq,
++  mathcomp-algebra,
++  stdlib,
++  version ? null,
++}:
++
++mkCoqDerivation {
++  pname = "fcsl-pcm";
++  owner = "imdea-software";
++  inherit version;
++
++  defaultVersion =
++    let
++      case = coq: mc: out: {
++        cases = [
++          coq
++          mc
++        ];
++        inherit out;
++      };
++    in
++    with lib.versions;
++    lib.switch
++      [ coq.coq-version mathcomp-algebra.version ]
++      [
++        (case (range "9.0" "9.0") (range "2.4.0" "2.4.0") "2.2.0")
++      ]
++      null;
++  release."2.2.0".sha256 = "sha256-VnfK+RHWiq27hxEJ9stpVp609/dMiPH6UHFhzaHdAnM=";
++  releaseRev = v: "v${v}";
++
++  propagatedBuildInputs = [
++    mathcomp-algebra
++    stdlib
++  ];
++
++  meta = with lib; {
++    description = "Coq library of Partial Commutative Monoids";
++    license = licenses.asl20;
++    maintainers = [ maintainers.proux01 ];
++  };
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 83cc3bde1585..15a9552708e3 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -102,6 +102,7 @@ let
+       equations = callPackage ../development/coq-modules/equations { };
+       ExtLib = callPackage ../development/coq-modules/ExtLib { };
+       extructures = callPackage ../development/coq-modules/extructures { };
++      fcsl-pcm = callPackage ../development/coq-modules/fcsl-pcm { };
+       flocq = callPackage ../development/coq-modules/flocq { };
+       fourcolor = callPackage ../development/coq-modules/fourcolor { };
+       gaia = callPackage ../development/coq-modules/gaia { };

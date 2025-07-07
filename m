@@ -1,35 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] unicon: 11.7 -> 13.2-unstable-2025-06-02
-Date: Mon, 07 Jul 2025 14:19:57 +0000
-Message-ID: <423217.c3045395024@nixpkgs.nixlore.dev>
-In-Reply-To: <423217@nixpkgs.nixlore.dev>
-References: <423217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: move js runtimes and git to nativeCheckInputs
+Date: Mon, 07 Jul 2025 14:20:10 +0000
+Message-ID: <423202.c3045395772@nixpkgs.nixlore.dev>
+In-Reply-To: <423202@nixpkgs.nixlore.dev>
+References: <423202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423217#issuecomment-3045395024
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423202#issuecomment-3045395772
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 423217 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16119263128
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unicon-lang
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- unicon-lang
+@ofborg eval

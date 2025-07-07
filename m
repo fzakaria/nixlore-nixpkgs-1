@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tellmeY18" <tellmeY18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsStatic.postgrest (darwin)
-Date: Mon, 07 Jul 2025 18:27:31 +0000
-Message-ID: <422911.c3046151264@nixpkgs.nixlore.dev>
-In-Reply-To: <422911@nixpkgs.nixlore.dev>
-References: <422911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] semaphoreui: init at v2.19.17
+Date: Mon, 07 Jul 2025 18:30:59 +0000
+Message-ID: <422896.c3046159835@nixpkgs.nixlore.dev>
+In-Reply-To: <422896@nixpkgs.nixlore.dev>
+References: <422896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422911#issuecomment-3046151264
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422896#issuecomment-3046159835
+X-GitHub-Login: tellmeY18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #383165, we also make this change:
+Hey @acid-bong Updated almost everything as you have mentioned. (I haven't dealt with a repo this big and was finding difficulties with cloning the repo locally for dev. figured out some random hacks to finally make almost all the changes you have requested. 
 
-> The simplest solution for this is, to just use the host compiler for Setup.hs, as long as we can run the code it produces. With the canExecute check we only provide a single GHC whenever we're compiling "native cross".
-
-I assume this means that `Setup.hs` is now built with static linking (?). Not sure whether that's related at all, because the seg fault also happens on release-25.05, where this change is certainly not applied. It's another data-point, though.
+I did see the repo for semaphoreui and it's possible to make derivation to support build from source. but it seemed to complex for a first time contribution. I wrote this module for local usage and though I'd maybe contribute. I'll learn more and maybe later package it with built from source method.

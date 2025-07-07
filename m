@@ -1,47 +1,39 @@
-From: =?utf-8?q?Leon_Schwarz=C3=A4ugl?= <leon.schwarzaeugl@imba.oeaw.ac.at>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.82.3 -> 0.83.0
-Date: Mon, 07 Jul 2025 17:33:02 +0000
-Message-ID: <423269.patch.c81b583afea2@nixpkgs.nixlore.dev>
-In-Reply-To: <423269@nixpkgs.nixlore.dev>
-References: <423269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: fix build after assimp update
+Date: Mon, 07 Jul 2025 17:34:05 +0000
+Message-ID: <423267.c3046020555@nixpkgs.nixlore.dev>
+In-Reply-To: <423267@nixpkgs.nixlore.dev>
+References: <423267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423269/commits/c81b583afea28b7ef05c99b47e818fb84a984125
-X-GitHub-Login: Swarsel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423267#issuecomment-3046020555
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index cc2c34d0c3f9..b63e2d477bdb 100644
---- a/pkgs/by-name/te/terragrunt/package.nix
-+++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "terragrunt";
--  version = "0.82.3";
-+  version = "0.83.0";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "terragrunt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qDzqJRjRcK0CIn1ARL+InnPtzRIqN/AIxPLE+J9pE1k=";
-+    hash = "sha256-AvBWcl1F4dVpXsoaJTWKAkWp5IbzFtKgiloUvVFgtDM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
-     make generate-mocks
-   '';
- 
--  vendorHash = "sha256-d8h/mdcqnL7wkg+ZqWt2ywSLD37Oddb8ub59XGEmSWk=";
-+  vendorHash = "sha256-iSS19vUuXA6qqtZQbkJlXkTZtxikkypFdlmRwmM63+k=";
- 
-   doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423267`
+Commit: `1d903c2ec50dfbb790e0d517f00da6e50a22c57c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- exhibit
+- f3d
+- f3d.man
+- f3d_egl
+- f3d_egl.man
+- python312Packages.f3d
+- python312Packages.f3d.man
+- python312Packages.f3d_egl
+- python312Packages.f3d_egl.man
+- python313Packages.f3d
+- python313Packages.f3d.man
+- python313Packages.f3d_egl
+- python313Packages.f3d_egl.man

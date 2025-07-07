@@ -1,15 +1,22 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "complexspaces" <complexspaces@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
-Date: Mon, 07 Jul 2025 17:53:34 +0000
-Message-ID: <422562.c3046067257@nixpkgs.nixlore.dev>
-In-Reply-To: <422562@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui{,-beta}: Re-enable Wayland support
+Date: Mon, 07 Jul 2025 18:12:19 +0000
+Message-ID: <422792.c3046113996@nixpkgs.nixlore.dev>
+In-Reply-To: <422792@nixpkgs.nixlore.dev>
+References: <422792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3046067257
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422792#issuecomment-3046113996
+X-GitHub-Login: complexspaces
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as tes3mp is concerned, however, it looks like this custom OSG is causing issues. I haven’t tested, but something along the line of (in `openmw.nix`) `(openmw.override { openscenegraph = openscenegraph; }).overrideAttrs` might do the trick.
+> Copy from 1Password, paste into [...]: ❌ does not work
+> Copy from some other app (Ghostty, Firefox); paste into 1Password: ✔️ works.
+...
+>  But pasting into 1P works as reported, without any drama in the logs.
+
+This matches my understanding of the intended behavior. I probably could have been clearer in my previous message as well. Copying goes through `arboard` exclusively but pasting is more feature-dependent:
+- Pasting through the context menu/window shortcuts as end-user interactions will use Electron/Chromium's clipboard handling (which works in GNOME/mutter because it uses the "standard" APIs available when the focused window is receiving interaction events).
+- Pasting through features like the new SSH key item's `Paste Key from Clipboard` button, and most other "programmatic" cases, will use `arboard`'s `get_text`.

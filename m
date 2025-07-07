@@ -1,60 +1,40 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: graalvm-oracle 23 -> 24
-Date: Mon, 07 Jul 2025 01:32:47 +0000
-Message-ID: <423071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/test-driver: correct regex in pythonize_name()
+Date: Mon, 07 Jul 2025 01:35:29 +0000
+Message-ID: <423064.c3043240789@nixpkgs.nixlore.dev>
+In-Reply-To: <423064@nixpkgs.nixlore.dev>
+References: <423064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423071
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423064#issuecomment-3043240789
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-graalvmPackages.graalvm-oracle
-
-### Upstream version
-
-24
-
-### Nixpkgs version
-
-23
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix
-
-### Notify maintainers
-
-
+Command: `nixpkgs-review pr 423064 --checkout commit`
+Commit: `98b97a20115cdeadf48f0c76e2232f16e9adbb46`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 1 package marked as broken and skipped:
 
+- tests.testers.runNixOSTest-extendNixOS
 
-### I assert that this issue is relevant for Nixpkgs
+  :fast_forward: 2 packages blacklisted:
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-### Is this issue important to you?
+  :white_check_mark: 5 packages built:
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/423071
+- tests.devShellTools.nixos
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references

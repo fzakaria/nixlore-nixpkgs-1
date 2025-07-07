@@ -1,22 +1,36 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] py-wacz: init at 0.5.0
-Date: Mon, 07 Jul 2025 05:51:45 +0000
-Message-ID: <420437.c3043559893@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 05:53:01 +0000
+Message-ID: <420437.c3043562087@nixpkgs.nixlore.dev>
 In-Reply-To: <420437@nixpkgs.nixlore.dev>
 References: <420437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#issuecomment-3043559893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420437#issuecomment-3043562087
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error from `frictionless --help`:
+Similar error from `wacz --help`:
 ```
+/nix/store/bjz340ph317fr5rx61ws2dd1zbppjggk-python3.12-surt-0.3.1/lib/python3.12/site-packages/surt/handyurl.py:37: SyntaxWarning: invalid escape sequence '\+'
+  _RE_HAS_PROTOCOL = re.compile(b"^([a-zA-Z][a-zA-Z0-9\+\-\.]*):")
+/nix/store/bjz340ph317fr5rx61ws2dd1zbppjggk-python3.12-surt-0.3.1/lib/python3.12/site-packages/surt/handyurl.py:100: SyntaxWarning: invalid escape sequence '\?'
+  ^(([^:/?#]+):)?(//([^/?#]*))?([^?#]*)(\?([^#]*))?(#(.*))?
+/nix/store/bjz340ph317fr5rx61ws2dd1zbppjggk-python3.12-surt-0.3.1/lib/python3.12/site-packages/surt/URLRegexTransformer.py:31: SyntaxWarning: invalid escape sequence '\('
+  re.compile(b"^(.*/)(\((?:[a-z]\([0-9a-z]{24}\))+\)/)([^\?]+\.aspx.*)$", re.I),
+/nix/store/bjz340ph317fr5rx61ws2dd1zbppjggk-python3.12-surt-0.3.1/lib/python3.12/site-packages/surt/GoogleURLCanonicalizer.py:168: SyntaxWarning: invalid escape sequence '\]'
+  input, safe=b'''!"$&'()*+,-./:;<=>?@[\]^_`{|}~''').encode(
+/nix/store/bjz340ph317fr5rx61ws2dd1zbppjggk-python3.12-surt-0.3.1/lib/python3.12/site-packages/surt/IAURLCanonicalizer.py:127: SyntaxWarning: invalid escape sequence '\d'
+  _RE_WWWDIGITS = re.compile(b'www\d*\.')
 Traceback (most recent call last):
-  File "/nix/store/6ixlfr3vp8pq7kiap0dfpss2yyyk4706-python3.13-frictionless-5.18.1/bin/.frictionless-wrapped", line 6, in <module>
-    from frictionless.__main__ import console
+  File "/nix/store/fm8z6yq209yy8af7f5jbhk530y401w0p-python3.13-wacz-0.5.0/bin/.wacz-wrapped", line 6, in <module>
+    from wacz.main import main
+  File "/nix/store/nzqprls72maf3sfsw4da8ac5krdwy56i-python3.12-wacz-0.5.0/lib/python3.12/site-packages/wacz/main.py", line 6, in <module>
+    from wacz.validate import Validation, OUTDATED_WACZ
+  File "/nix/store/nzqprls72maf3sfsw4da8ac5krdwy56i-python3.12-wacz-0.5.0/lib/python3.12/site-packages/wacz/validate.py", line 2, in <module>
+    from frictionless import validate
   File "/nix/store/8wag4y4li7421xm0alrgddjqa1qcippz-python3.12-frictionless-5.18.1/lib/python3.12/site-packages/frictionless/__init__.py", line 1, in <module>
     from .actions import convert as convert
   File "/nix/store/8wag4y4li7421xm0alrgddjqa1qcippz-python3.12-frictionless-5.18.1/lib/python3.12/site-packages/frictionless/actions/__init__.py", line 1, in <module>

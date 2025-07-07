@@ -1,29 +1,15 @@
-From: "svistoi" <svistoi@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: 0.2.11 -> 0.2.12
-Date: Mon, 07 Jul 2025 23:01:44 +0000
-Message-ID: <423059.rc2191151872@nixpkgs.nixlore.dev>
-In-Reply-To: <423059.rc2189883192@nixpkgs.nixlore.dev>
-References: <423059@nixpkgs.nixlore.dev> <423059.rc2189883192@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Tammy (a matrix client)
+Date: Mon, 07 Jul 2025 23:04:35 +0000
+Message-ID: <423147.c3046747054@nixpkgs.nixlore.dev>
+In-Reply-To: <423147@nixpkgs.nixlore.dev>
+References: <423147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423059#discussion_r2191151872
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423147#issuecomment-3046747054
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitea-actions-runner/package.nix b/pkgs/by-name/gi/gitea-actions-runner/package.nix
-> @@ -1,24 +1,24 @@
-> [...]
-> -  buildGo123Module,
-> +  buildGo124Module,
->    testers,
->    gitea-actions-runner,
->  }:
->  
-> -buildGo123Module rec {
-> +buildGo124Module rec {
-
-Thanks, I assume master branch won't revert to set buildGoModule below 124. 
-
-I'm going to apply the suggestion, @techknowlogick let me know if you have a strong preference to keep it explicit at 1.24
+Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).

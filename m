@@ -1,52 +1,31 @@
-From: "June Stepp" <git@junestepp.me>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/peertube: support auto transcription
-Date: Mon, 07 Jul 2025 16:34:48 +0000
-Message-ID: <423251.patch.c3adbcfb385e@nixpkgs.nixlore.dev>
-In-Reply-To: <423251@nixpkgs.nixlore.dev>
-References: <423251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codex: fix build by adding openssl.dev to buildInputs
+Date: Mon, 07 Jul 2025 16:35:15 +0000
+Message-ID: <423191.rc2190594562@nixpkgs.nixlore.dev>
+In-Reply-To: <423191.patch.92b2f6bee1c1@nixpkgs.nixlore.dev>
+References: <423191@nixpkgs.nixlore.dev> <423191.patch.92b2f6bee1c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423251/commits/c3adbcfb385e3b07dc25acb0603b5f9281964554
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423191#discussion_r2190594562
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ProcSubset = "pid"` was removed, because /proc/cpuinfo needs to be
-accessed.
----
- nixos/modules/services/web-apps/peertube.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+> @@ -27,6 +27,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      pkg-config
+>      openssl
+>    ];
+> +  buildInputs = [
+> +    openssl.dev
+> +  ];
 
-diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-index d4c9c25a9280..b2ae9d3374e1 100644
---- a/nixos/modules/services/web-apps/peertube.nix
-+++ b/nixos/modules/services/web-apps/peertube.nix
-@@ -20,6 +20,8 @@ let
-     NPM_CONFIG_CACHE = "/var/cache/peertube/.npm";
-     NPM_CONFIG_PREFIX = cfg.package;
-     HOME = cfg.package;
-+    # Used for auto video transcription
-+    HF_HOME = "/var/cache/peertube/huggingface";
-   };
- 
-   systemCallsList = [
-@@ -36,7 +38,6 @@ let
- 
-   cfgService = {
-     # Proc filesystem
--    ProcSubset = "pid";
-     ProtectProc = "invisible";
-     # Access write directories
-     UMask = "0027";
-@@ -420,6 +421,10 @@ in
-             };
-           };
-         };
-+        video_transcription = {
-+          engine = lib.mkDefault "whisper-ctranslate2";
-+          engine_path = lib.mkDefault (lib.getExe pkgs.whisper-ctranslate2);
-+        };
-       }
-       (lib.mkIf cfg.redis.enableUnixSocket {
-         redis = {
+1. `dev` outputs are already added in mkDerivation, no need to specify them.
+2. The fix is actually more prosaic than it seems: the previous author incorrectly put `openssl` to `nativeBuildInputs`, when it's a library
+```suggestion
+  ];
+  buildInputs = [
+    openssl
+  ];
+```

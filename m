@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dvc: 3.60.1 -> 3.61.0
+Subject: [PATCH 0/4] ci/labels: init from workflows/labels
 Date: Mon, 07 Jul 2025 19:53:09 +0000
-Message-ID: <423303.patch.7fc227e51f61@nixpkgs.nixlore.dev>
-In-Reply-To: <423303@nixpkgs.nixlore.dev>
-References: <423303@nixpkgs.nixlore.dev>
+Message-ID: <423304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423303/commits/7fc227e51f61e213b090a334e1143bf49a42906c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423304
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc/compare/refs/tags/3.60.1...refs/tags/3.61.0
+Moves the labels job into a separate `ci/` subfolder to run it locally. This eases debugging *a lot*.
 
-Changelog: https://github.com/iterative/dvc/releases/tag/3.61.0
+The idea is to create a local environment that mostly matches `actions/github-script` in the key components that we use.
+
+Ultimately, I'd like to merge this more with the nix code about labels, but I don't have the path to that goal fully sketched out, yet.
+
+This should be a good first step, because it actually.. works. I can run this locally to test. In dry mode, so that I don't accidentally set wrong labels. We might want to add a better interface on top - something where it's possible to pass PR numbers to test, maybe? This would make working with special cases much easier.
+
+The main commit moving the big chunk from the workflow file to the javascript file is a 1:1 move - no changes except indentation and wrapping it inside the function. This should make it reviewable.
+
+## Things done
+
+- [x] Test whether the workflow still works.
+- [x] Tested locally.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/development/python-modules/dvc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
-index 564efefd6e00..8df7e8f5ee98 100644
---- a/pkgs/development/python-modules/dvc/default.nix
-+++ b/pkgs/development/python-modules/dvc/default.nix
-@@ -65,7 +65,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvc";
--  version = "3.60.1";
-+  version = "3.61.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -74,7 +74,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = "dvc";
-     tag = version;
--    hash = "sha256-e5QOWpx0Q47BJxnw9zWi483uezDN1pRevuBCrFGNpp0=";
-+    hash = "sha256-M7McpKDiTHAMM8FY/TFLVqSAhQsgHH2am6yWZa3cSR4=";
-   };
- 
-   pythonRelaxDeps = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423304
+base-commit: f8e3d1afbb3c784541aa1eab10db8deffb937e16

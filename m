@@ -1,19 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] toolhive: init at 0.0.47
-Date: Mon, 07 Jul 2025 14:17:43 +0000
-Message-ID: <420384.r2994104083@nixpkgs.nixlore.dev>
-In-Reply-To: <420384@nixpkgs.nixlore.dev>
-References: <420384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.05] linuxPackages_ham: fold into standard kernels
+Date: Mon, 07 Jul 2025 14:22:37 +0000
+Message-ID: <420276.c3045404579@nixpkgs.nixlore.dev>
+In-Reply-To: <420276@nixpkgs.nixlore.dev>
+References: <420276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420384#pullrequestreview-2994104083
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420276#issuecomment-3045404579
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good so far. Welcome to the team and good luck nixing
-
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+@alyssa squashed as suggested :)

@@ -1,39 +1,57 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mlxbf-bootimages: 4.10.0-13520 -> 4.11.0-13611
-Date: Mon, 07 Jul 2025 07:31:35 +0000
-Message-ID: <423129.patch.fe748ee89180@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mlxbf-bootctl: 1.1-6 -> unstable-2025-01-16
+Date: Mon, 07 Jul 2025 07:31:36 +0000
+Message-ID: <423129.patch.c8f46a60b962@nixpkgs.nixlore.dev>
 In-Reply-To: <423129@nixpkgs.nixlore.dev>
 References: <423129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423129/commits/fe748ee89180b3b64f282ccbc3609c93cd81133d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423129/commits/c8f46a60b9628ca2ec2454806644db4359dd43e7
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to current revision. No good changelog found.
+Update to current state, as no release was made for years,
+but bug fixes on master arrive.
+
+Notable additions:
+- better support for watchdog config
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- pkgs/by-name/ml/mlxbf-bootimages/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ml/mlxbf-bootctl/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ml/mlxbf-bootimages/package.nix b/pkgs/by-name/ml/mlxbf-bootimages/package.nix
-index 63a8317bc572..d95122cef9e9 100644
---- a/pkgs/by-name/ml/mlxbf-bootimages/package.nix
-+++ b/pkgs/by-name/ml/mlxbf-bootimages/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/by-name/ml/mlxbf-bootctl/package.nix b/pkgs/by-name/ml/mlxbf-bootctl/package.nix
+index 8db85e010dd5..cad1b8a116f2 100644
+--- a/pkgs/by-name/ml/mlxbf-bootctl/package.nix
++++ b/pkgs/by-name/ml/mlxbf-bootctl/package.nix
+@@ -6,13 +6,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "mlxbf-bootimages";
--  version = "4.10.0-13520";
-+  version = "4.11.0-13611";
+   pname = "mlxbf-bootctl";
+-  version = "1.1-6";
++  version = "unstable-2025-01-16";
  
-   src = fetchurl {
-     url = "https://linux.mellanox.com/public/repo/bluefield/${version}/bootimages/prod/${pname}-signed_${version}_arm64.deb";
--    hash = "sha256-lPclxhKmn1hvGXWI1A+Q1yXK7FZzKUcOtBoXG6KRsCA=";
-+    hash = "sha256-bZpZ6qnC3Q/BuOngS4ZoU6vjeekPjVom0KdDoJF5iko=";
+   src = fetchFromGitHub {
+     owner = "Mellanox";
+     repo = "mlxbf-bootctl";
+-    rev = "mlxbf-bootctl-${version}";
+-    hash = "sha256-F49ZZtty+NARXA/doAFLhsQn4XkPW6GWLXGy4waIaM0=";
++    rev = "278160ca8e08251cff5e7989e5a1010bd247a6ae";
++    hash = "sha256-qS35wCb8zvuF2Zs/5hPZkoZAapr7fwKQ/0ZOBPtrkRQ=";
    };
  
-   nativeBuildInputs = [
+   installPhase = ''
+@@ -27,6 +27,9 @@ stdenv.mkDerivation rec {
+     # This package is supposed to only run on a BlueField. Thus aarch64-linux
+     # is the only relevant platform.
+     platforms = [ "aarch64-linux" ];
+-    maintainers = with lib.maintainers; [ nikstur ];
++    maintainers = with lib.maintainers; [
++      nikstur
++      thillux
++    ];
+   };
+ }

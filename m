@@ -1,30 +1,27 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] librecast: add ngi team
-Date: Mon, 07 Jul 2025 08:31:21 +0000
-Message-ID: <423145.patch.aef40445c1bc@nixpkgs.nixlore.dev>
-In-Reply-To: <423145@nixpkgs.nixlore.dev>
-References: <423145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] cargo-llvm-cov: 0.6.14 -> 0.6.17
+Date: Mon, 07 Jul 2025 08:32:38 +0000
+Message-ID: <423139.c3043979302@nixpkgs.nixlore.dev>
+In-Reply-To: <423139@nixpkgs.nixlore.dev>
+References: <423139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423145/commits/aef40445c1bc9fc4a4121879f7c70ce55782eb27
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423139#issuecomment-3043979302
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librecast/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librecast/package.nix b/pkgs/by-name/li/librecast/package.nix
-index 1c652edb2757..09788ebe8f46 100644
---- a/pkgs/by-name/li/librecast/package.nix
-+++ b/pkgs/by-name/li/librecast/package.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-       jasonodoom
-       jleightcap
-     ];
-+    teams = with lib.teams; [ ngi ];
-     platforms = lib.platforms.gnu;
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423139`
+Commit: `5d1d7b638d1a0503cd67a700d9af02138b6d4595`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-llvm-cov

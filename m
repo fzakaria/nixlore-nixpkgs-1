@@ -1,19 +1,20 @@
-From: "AntonLydike" <AntonLydike@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.fwupd: Conflicting definition values for `services.fwupd.daemonSettings.EspLocation'
-Date: Mon, 07 Jul 2025 14:06:39 +0000
-Message-ID: <423212.c3045343785@nixpkgs.nixlore.dev>
-In-Reply-To: <423212@nixpkgs.nixlore.dev>
-References: <423212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.05] unicon: 11.7 -> 13.2-unstable-2025-06-02
+Date: Mon, 07 Jul 2025 14:07:06 +0000
+Message-ID: <423217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423212#issuecomment-3045343785
-X-GitHub-Login: AntonLydike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I'm not sure if your intended config is valid per se either.
+Bot-based backport to `release-25.05`, triggered by a label in #415118.
 
-Me too, but I am currently stuck with a weird buggy `fwupd` ([fwupd#9014](https://github.com/fwupd/fwupd/issues/9014)), and this was/is the next item on my debugging to-do list.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-None-the-less this should probably not be broken 😅
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423217
+base-commit: d66ac34184e952c52535d3660461fbbb3821e82b

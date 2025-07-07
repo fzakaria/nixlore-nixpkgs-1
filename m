@@ -1,21 +1,19 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd/repart: add extraArgs option and Encrypt=tpm2 test
-Date: Mon, 07 Jul 2025 19:06:37 +0000
-Message-ID: <422511.r2995007833@nixpkgs.nixlore.dev>
-In-Reply-To: <422511@nixpkgs.nixlore.dev>
-References: <422511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] {electron-source.electron_37,electron_37-bin,electron-chromedriver_37}: init at 37.1.0
+Date: Mon, 07 Jul 2025 19:06:53 +0000
+Message-ID: <422401.r2995008367@nixpkgs.nixlore.dev>
+In-Reply-To: <422401@nixpkgs.nixlore.dev>
+References: <422401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422511#pullrequestreview-2995007833
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422401#pullrequestreview-2995008367
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nixosTests.systemd-repart.after-initrd` seems to be quite flaky, failing somewhere between 25-33% of all runs for me. But this seems to be true on current `master` as well, as I just checked.
+LGTM
 
-The new `encrypt-tpm2` test seems to work reliably and the flag surely is useful.
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

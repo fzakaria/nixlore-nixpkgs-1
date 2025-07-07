@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] postgresql18Packages: mark as broken without available source
-Date: Mon, 07 Jul 2025 12:43:55 +0000
-Message-ID: <423189.c3044911639@nixpkgs.nixlore.dev>
-In-Reply-To: <423189@nixpkgs.nixlore.dev>
-References: <423189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dependabot-cli: 1.67.1 -> 1.68.0
+Date: Mon, 07 Jul 2025 12:46:21 +0000
+Message-ID: <423170.c3044922310@nixpkgs.nixlore.dev>
+In-Reply-To: <423170@nixpkgs.nixlore.dev>
+References: <423170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423189#issuecomment-3044911639
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423170#issuecomment-3044922310
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,53 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 423189`
-Commit: `a160bd4bfb1ca62eed6264990b86fd871012a901`
+Command: `nixpkgs-review pr 423170 --package dependabot-cli.withDockerImages --package dependabot-cli`
+Commit: `c36c268109316c03e5e0ed384fbc9306dafb63dd`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 2 packages built:
 
-- postgresql13Packages.pgaudit
-- postgresql14Packages.pgaudit
-- postgresql15Packages.pgaudit
-- postgresql16Packages.pgaudit
-- postgresqlPackages.pgaudit (postgresql17Packages.pgaudit)
-- postgresql18Packages.pg_safeupdate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pgaudit
-- postgresql14Packages.pgaudit
-- postgresql15Packages.pgaudit
-- postgresql16Packages.pgaudit
-- postgresqlPackages.pgaudit (postgresql17Packages.pgaudit)
-- postgresql18Packages.pg_safeupdate
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pgaudit
-- postgresql14Packages.pgaudit
-- postgresql15Packages.pgaudit
-- postgresql16Packages.pgaudit
-- postgresqlPackages.pgaudit (postgresql17Packages.pgaudit)
-- postgresql18Packages.pg_safeupdate
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql13Packages.pgaudit
-- postgresql14Packages.pgaudit
-- postgresql15Packages.pgaudit
-- postgresql16Packages.pgaudit
-- postgresqlPackages.pgaudit (postgresql17Packages.pgaudit)
-- postgresql18Packages.pg_safeupdate
+- dependabot-cli
+- dependabot-cli.withDockerImages

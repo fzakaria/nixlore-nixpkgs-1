@@ -1,38 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "SSL certificate problem: unable to get local issuer certificate" on several packages
-Date: Mon, 07 Jul 2025 14:31:11 +0000
-Message-ID: <409848.c3045434921@nixpkgs.nixlore.dev>
-In-Reply-To: <409848@nixpkgs.nixlore.dev>
-References: <409848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Add CPE fields to meta
+Date: Mon, 07 Jul 2025 14:58:54 +0000
+Message-ID: <409797.rc2190342717@nixpkgs.nixlore.dev>
+In-Reply-To: <409797.rc2157223441@nixpkgs.nixlore.dev>
+References: <409797@nixpkgs.nixlore.dev> <409797.rc2157223441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409848#issuecomment-3045434921
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#discussion_r2190342717
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I think I may have got it.
-I think the issue is that your nix-daemon does not inherit the impure `NIX_SSL_CERT_FILE` env var from your user, which is pretty common on linux.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -623,6 +628,50 @@ let
+> [...]
+> +            edition = "";
+> +            sw_edition = "";
+> +            target_sw = "";
+> +            target_hw = "";
+> +            language = "";
+> +            other = "";
+> +          } // attrs.meta.identifiers.cpeParts or { };
+> +          cpe =
 
-To make FODs correctly inherit the impure env var, add this to your `/etc/nix/nix.conf`
-```
-experimental-features = some-other-feature1 some-other-feature2 configurable-impure-env
-impure-env = NIX_SSL_CERT_FILE=/absolute/path/to/your/cert/bundle
-```
-
-If you're using NixOS you can configure `nix.settings` in your nixos configuration:
-```nix
-nix.settings = {
-  experimental-features = [
-    "some-other-feature1"
-    "some-other-feature2"
-    "configurable-impure-env"
-  ];
-  impure-env = [ "NIX_SSL_CERT_FILE=/absolute/path/to/your/cert/bundle" ];
-};
-```
-
-Very, very hacky.
-
-There are currently discussions in some Nix and Lix development channels about making this automatically work.
+Could it be that we have two pieces of software in one derivation so that we need two identifiers for them? I think that could happen, so making it a list is just future proof even if it is only used by 5 packages and not even by default.

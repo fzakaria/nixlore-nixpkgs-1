@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "apgrucza" <apgrucza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.certipy-ad: 4.8.2 -> 5.0.2
-Date: Sun, 06 Jul 2025 21:12:05 +0000
-Message-ID: <409361.merged.1751836325@nixpkgs.nixlore.dev>
-In-Reply-To: <409361@nixpkgs.nixlore.dev>
-References: <409361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
+Date: Mon, 07 Jul 2025 06:52:47 +0000
+Message-ID: <409394.rc2189128617@nixpkgs.nixlore.dev>
+In-Reply-To: <409394.rc2157494411@nixpkgs.nixlore.dev>
+References: <409394@nixpkgs.nixlore.dev> <409394.rc2157494411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409361
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#discussion_r2189128617
+X-GitHub-Login: apgrucza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7a6f05ac72f39a78993afda83f4998170016ad0.
+> diff --git a/pkgs/by-name/so/sonar-scanner-cli/minimal.nix b/pkgs/by-name/so/sonar-scanner-cli/minimal.nix
+
+@SuperSandro2000 @commiterate are you able to merge this now?

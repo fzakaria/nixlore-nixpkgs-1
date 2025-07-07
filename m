@@ -1,15 +1,29 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zapzap: ZapZap 6.0.1.8 still crashes on start
-Date: Mon, 07 Jul 2025 12:07:49 +0000
-Message-ID: <423107.c3044751227@nixpkgs.nixlore.dev>
-In-Reply-To: <423107@nixpkgs.nixlore.dev>
-References: <423107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea-actions-runner: 0.2.11 -> 0.2.12
+Date: Mon, 07 Jul 2025 12:12:59 +0000
+Message-ID: <423059.rc2189883192@nixpkgs.nixlore.dev>
+In-Reply-To: <423059.patch.d48f3a2948ef@nixpkgs.nixlore.dev>
+References: <423059@nixpkgs.nixlore.dev> <423059.patch.d48f3a2948ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423107#issuecomment-3044751227
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423059#discussion_r2189883192
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, is your NixOS config available on the internet ? To see if there are differences in your NVIDIA config and my NVIDIA config. (my flake : https://github.com/hatch01/flake
+> diff --git a/pkgs/by-name/gi/gitea-actions-runner/package.nix b/pkgs/by-name/gi/gitea-actions-runner/package.nix
+> @@ -1,24 +1,24 @@
+> [...]
+> -  buildGo123Module,
+> +  buildGo124Module,
+>    testers,
+>    gitea-actions-runner,
+>  }:
+>  
+> -buildGo123Module rec {
+> +buildGo124Module rec {
+
+```suggestion
+buildGoModule rec {
+```

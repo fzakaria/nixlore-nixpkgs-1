@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koboldcpp: 1.94 -> 1.95.1
-Date: Mon, 07 Jul 2025 21:25:06 +0000
-Message-ID: <423317.patch.69d5f8c674fa@nixpkgs.nixlore.dev>
-In-Reply-To: <423317@nixpkgs.nixlore.dev>
-References: <423317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: remove dependencies on build time only dependencies
+Date: Mon, 07 Jul 2025 21:25:41 +0000
+Message-ID: <423266.c3046565915@nixpkgs.nixlore.dev>
+In-Reply-To: <423266@nixpkgs.nixlore.dev>
+References: <423266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423317/commits/69d5f8c674fa8b83b644e404c3814eb58ead6872
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423266#issuecomment-3046565915
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> [salsa.debian.org/php-team/php/-/blob/debian/main/8.4/debian/patches/0033-In-phpize-also-copy-config.guess-config.sub-ltmain.s.patch?ref_type=tags](https://salsa.debian.org/php-team/php/-/blob/debian/main/8.4/debian/patches/0033-In-phpize-also-copy-config.guess-config.sub-ltmain.s.patch?ref_type=tags)
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 35551dadaef1..d5fc0c3e8122 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -41,13 +41,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.94";
-+  version = "1.95.1";
- 
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qWH8yGjDTkMPLHjfMopfQKyBA5T1HHgllEH9Joceq3s=";
-+    hash = "sha256-aoVOEPK3hPuzkrHIFvDrnAw2D/OxXlRLXXP0CZJghx4=";
-   };
- 
-   enableParallelBuilding = true;
+This link gives me 404.
+
+Also, could you use commits instead of branches so that in the future, we can see which version this was based on?

@@ -1,19 +1,19 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.80.113 -> 1.80.115
-Date: Mon, 07 Jul 2025 16:06:52 +0000
-Message-ID: <422895.r2994482259@nixpkgs.nixlore.dev>
-In-Reply-To: <422895@nixpkgs.nixlore.dev>
-References: <422895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui{,-beta}: Re-enable Wayland support
+Date: Mon, 07 Jul 2025 16:10:14 +0000
+Message-ID: <422792.c3045752281@nixpkgs.nixlore.dev>
+In-Reply-To: <422792@nixpkgs.nixlore.dev>
+References: <422792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422895#pullrequestreview-2994482259
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422792#issuecomment-3045752281
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Setting `NIXOS_OZONE_WL` seems to break clipboard for me. When running through Xwayland on Hyprland, it works fine. With and without this PR clipboard doesn't work for me as soon as I set `NIXOS_OZONE_WL`.
+> 
+> NIXOS_OZONE_WL environment variable's sole purpose is to be a predicate for enabling Wayland specific Ozone flags (or their equivalent env vars like you had in your global config) in packages. Without this PR, that env var shouldn't be material to how 1password is launched; so makes me wonder if there are some other global configs left around, predicated of this env var's value in your setup.
 
-Working well on the two systems I tried it on.
-
-Reviewed-by: jonhermansen <jonhermansen@users.noreply.github.com>
+What other things would I look for? I have a single module for defining these options. https://github.com/khaneliman/khanelinix/blob/main/modules/home/programs/graphical/addons/electron-support/default.nix Disabling the wayland support fixes clipboard, but enabling wayland support breaks it. My point about `before vs after` was that it didn't fix it for me, as stated earlier.

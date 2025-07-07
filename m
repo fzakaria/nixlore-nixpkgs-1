@@ -1,43 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.0.1417 -> 3.0.1418
-Date: Mon, 07 Jul 2025 22:51:04 +0000
-Message-ID: <423333.patch.543a5b42313d@nixpkgs.nixlore.dev>
-In-Reply-To: <423333@nixpkgs.nixlore.dev>
-References: <423333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesen: 2.0.0-unstable-2025-04-01 -> 2.1.1
+Date: Mon, 07 Jul 2025 22:52:59 +0000
+Message-ID: <423323.r2995469951@nixpkgs.nixlore.dev>
+In-Reply-To: <423323@nixpkgs.nixlore.dev>
+References: <423323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423333/commits/543a5b42313d0a36483b8f960b85692a0bdbe75c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423323#pullrequestreview-2995469951
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1417...refs/tags/3.0.1418
+Approved.
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1418/CHANGELOG.md
+Working well for supported systems on x86_64-linux.
+
+## `nixpkgs-review` result for [#423323](https://github.com/NixOS/nixpkgs/pull/423323)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423323`
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/16129247917
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 18c9b4ccfd4a..d3c79e8cc447 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1417";
-+  version = "3.0.1418";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = version;
--    hash = "sha256-B/qY903tbNJvzrlpDqpnUUVOFWFPkZOQHedpng86kVg=";
-+    hash = "sha256-5Od11muwnm0yb+3NmRyAUc4zX9PZcnHscWsljwEFiwE=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- mesen
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mesen
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mesen
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- mesen
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

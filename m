@@ -1,21 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.reflex: disable flaky test
-Date: Mon, 07 Jul 2025 18:21:07 +0000
-Message-ID: <423001.c3046135964@nixpkgs.nixlore.dev>
-In-Reply-To: <423001@nixpkgs.nixlore.dev>
-References: <423001@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.postgrest (darwin)
+Date: Mon, 07 Jul 2025 18:27:31 +0000
+Message-ID: <422911.c3046151264@nixpkgs.nixlore.dev>
+In-Reply-To: <422911@nixpkgs.nixlore.dev>
+References: <422911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423001#issuecomment-3046135964
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422911#issuecomment-3046151264
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage I'm not sure what more I can do. 
+In #383165, we also make this change:
 
-Before this fix, the problem shows up under `nixpkgs-review` but not under `nix-build`. The build log from review truncates the strings such that I can't point to a specific error. There's nothing in the upstream repo's issues. There's not enough detail to file an issue.
+> The simplest solution for this is, to just use the host compiler for Setup.hs, as long as we can run the code it produces. With the canExecute check we only provide a single GHC whenever we're compiling "native cross".
 
-Blame on the test shows numerous changes since the release in nixpkgs. https://github.com/reflex-dev/reflex/blame/35da6a25a2e9f3eb9ca200d3f40e94fe2afb5e05/tests/units/test_state.py#L2205
-
-I locally overrode the dependenies to build the next release and it didn't show the bug, so I said it "appears" fixed. I can't get any more precise on this as it's apparently flaky and may be due to an interaction in our infrastructure.
+I assume this means that `Setup.hs` is now built with static linking (?). Not sure whether that's related at all, because the seg fault also happens on release-25.05, where this change is certainly not applied. It's another data-point, though.

@@ -1,45 +1,41 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inko: use finalAttrs
-Date: Mon, 07 Jul 2025 07:38:09 +0000
-Message-ID: <423132.patch.edfd40fecda8@nixpkgs.nixlore.dev>
-In-Reply-To: <423132@nixpkgs.nixlore.dev>
-References: <423132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchsnapshot: fix torch.load call
+Date: Mon, 07 Jul 2025 07:38:35 +0000
+Message-ID: <423123.c3043819644@nixpkgs.nixlore.dev>
+In-Reply-To: <423123@nixpkgs.nixlore.dev>
+References: <423123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423132/commits/edfd40fecda8baffd86721da899a48ecf8a48f3a
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423123#issuecomment-3043819644
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inko/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/inko/package.nix b/pkgs/by-name/in/inko/package.nix
-index 9e6110919dd9..3f4ce544f627 100644
---- a/pkgs/by-name/in/inko/package.nix
-+++ b/pkgs/by-name/in/inko/package.nix
-@@ -13,14 +13,14 @@
-   nix-update-script,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "inko";
-   version = "0.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "inko-lang";
-     repo = "inko";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-jVfAfR02R2RaTtzFSBoLuq/wdPaaI/eochrZaRVdmHY=";
-   };
- 
-@@ -72,4 +72,4 @@ rustPlatform.buildRustPackage rec {
-     platforms = lib.platforms.unix;
-     mainProgram = "inko";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423123`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16110630116
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.torchsnapshot
+- python312Packages.torchsnapshot.dist
+- python313Packages.torchsnapshot
+- python313Packages.torchsnapshot.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.torchsnapshot
+- python312Packages.torchsnapshot.dist
+- python313Packages.torchsnapshot
+- python313Packages.torchsnapshot.dist

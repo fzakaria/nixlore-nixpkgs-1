@@ -1,13 +1,13 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "miampf" <miampf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanri: init at 0.8.1
-Date: Mon, 07 Jul 2025 14:13:22 +0000
-Message-ID: <422496.rc2190236183@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 14:20:34 +0000
+Message-ID: <422496.rc2190253958@nixpkgs.nixlore.dev>
 In-Reply-To: <422496.rc2189025192@nixpkgs.nixlore.dev>
 References: <422496@nixpkgs.nixlore.dev> <422496.rc2189025192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422496#discussion_r2190236183
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422496#discussion_r2190253958
+X-GitHub-Login: miampf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://www.kanriapp.com/";
 > +    license = lib.licenses.gpl3;
 
-> The Kanri logo, name and other branding are NOT open source, full copyright belongs to trobonox.
-
-I think they meant the art pieces, not the assets with them. Assets seem to be licensed under [GPL-3.0-or-later](https://github.com/kanriapp/kanri/blob/main/src-tauri/icons/icon.png.license)
+Still, the logo itself is not under GPL but strict copyright. I'll go with unfree, it seems like the safest and most logical route in this situation :)

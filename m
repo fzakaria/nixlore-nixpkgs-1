@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cables: 0.6.0 -> 0.7.0
-Date: Mon, 07 Jul 2025 14:43:02 +0000
-Message-ID: <423229.patch.1a95e72bce24@nixpkgs.nixlore.dev>
-In-Reply-To: <423229@nixpkgs.nixlore.dev>
-References: <423229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] portunus: 2.1.2 -> 2.1.4
+Date: Mon, 07 Jul 2025 14:44:41 +0000
+Message-ID: <423227.c3045481329@nixpkgs.nixlore.dev>
+In-Reply-To: <423227@nixpkgs.nixlore.dev>
+References: <423227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423229/commits/1a95e72bce24df8f2f4414c55b66e26b133540d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423227#issuecomment-3045481329
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cables/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cables/package.nix b/pkgs/by-name/ca/cables/package.nix
-index 5f84e677c7b7..f1a68d13863b 100644
---- a/pkgs/by-name/ca/cables/package.nix
-+++ b/pkgs/by-name/ca/cables/package.nix
-@@ -7,12 +7,12 @@
- 
- let
-   pname = "cables";
--  version = "0.6.0";
-+  version = "0.7.0";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/cables-gl/cables_electron/releases/download/v${version}/cables-${version}-linux-x64.AppImage";
--    sha256 = "sha256-EvlKcSYLC9gIzXHJSHrxPY984AdKCL7psj2F2vdfaZY=";
-+    sha256 = "sha256-8PYHX23E91rUEfzU6fthSTVOnnHeoRjbcNFbuOyeBS8=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423227`
+Commit: `fc70d1bea15b5d51ac70dbf35c85ca0c1076a37b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- portunus

@@ -1,22 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Mon, 07 Jul 2025 15:01:19 +0000
-Message-ID: <402198.rc2190348465@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.rc2094087837@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.rc2094087837@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 15:01:26 +0000
+Message-ID: <402198.r2994234682@nixpkgs.nixlore.dev>
+In-Reply-To: <402198@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2190348465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#pullrequestreview-2994234682
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -242,6 +242,28 @@ let
->  
->          installPhase = "mv $buildRoot/.config $out";
->  
-> +        doCheck = true;
-
-Looks like it's back in checkPhase? Something go wrong with a rebase?
+Changes requested.

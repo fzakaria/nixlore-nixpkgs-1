@@ -1,56 +1,43 @@
 From: "ArchercatNEO" <tururu.pompella@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] carla: use pyliblo3
-Date: Mon, 07 Jul 2025 17:11:34 +0000
-Message-ID: <423263.patch.5af77115eb39@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] raysession: use pyliblo3
+Date: Mon, 07 Jul 2025 17:11:35 +0000
+Message-ID: <423263.patch.9f79b4afd5a0@nixpkgs.nixlore.dev>
 In-Reply-To: <423263@nixpkgs.nixlore.dev>
 References: <423263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423263/commits/5af77115eb395c81be779f6f7b0b9959fb8a04c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423263/commits/9f79b4afd5a0bb4964a7a0b51161234fdf08c274
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0702aae2176088e419752fe618553bf5332474e7)
+(cherry picked from commit 56157c3f8528351fa70616d971511e86231244e9)
 ---
- pkgs/applications/audio/carla/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/raysession/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
-index 7748d68206e7..eec155591d35 100644
---- a/pkgs/applications/audio/carla/default.nix
-+++ b/pkgs/applications/audio/carla/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   alsa-lib,
-   file,
-   fluidsynth,
-@@ -36,6 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-FM/6TtNhDml1V9C5VisjLcZ3CzXsuwCZrsoz4yP3kI8=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      # https://github.com/falkTX/Carla/pull/1933
-+      name = "prefer-pyliblo3-over-pyliblo.patch";
-+      url = "https://github.com/falkTX/Carla/commit/a81a2a545d2529233a6e0faa776fbd2d851442fb.patch?full_index=1";
-+      hash = "sha256-CHK3Aq/W9PdfMGsJunLN/WAxOmWJHc0jr/3TdEaIcMM=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     python3Packages.wrapPython
-     pkg-config
-@@ -47,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-     with python3Packages;
-     [
-       rdflib
--      pyliblo
-+      pyliblo3
-     ]
-     ++ lib.optional withFrontend pyqt5;
+diff --git a/pkgs/applications/audio/raysession/default.nix b/pkgs/applications/audio/raysession/default.nix
+index 38c6b78d72d7..ad6ae6e03dd9 100644
+--- a/pkgs/applications/audio/raysession/default.nix
++++ b/pkgs/applications/audio/raysession/default.nix
+@@ -3,7 +3,7 @@
+   fetchurl,
+   buildPythonApplication,
+   libjack2,
+-  pyliblo,
++  pyliblo3,
+   pyqt5,
+   which,
+   bash,
+@@ -39,8 +39,8 @@ buildPythonApplication rec {
+     libjack2
+     bash
+   ];
+-  propagatedBuildInputs = [
+-    pyliblo
++  dependencies = [
++    pyliblo3
+     pyqt5
+   ];
  

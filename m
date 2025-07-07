@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.midea_ac: 2025.6.0 -> 2025.7.0
-Date: Mon, 07 Jul 2025 15:01:55 +0000
-Message-ID: <423072.merged.1751900515@nixpkgs.nixlore.dev>
-In-Reply-To: <423072@nixpkgs.nixlore.dev>
-References: <423072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.satel-integra: init at 0.3.7
+Date: Mon, 07 Jul 2025 15:02:40 +0000
+Message-ID: <423109.merged.1751900560@nixpkgs.nixlore.dev>
+In-Reply-To: <423109@nixpkgs.nixlore.dev>
+References: <423109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423109
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b65f49e86c34358f5e3a6a9ce1520252dc7c8336.
+Merged into master as 81f3c6522818238b064db50b9b38eb08f0125b02.

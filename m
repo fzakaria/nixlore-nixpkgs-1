@@ -1,57 +1,100 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llm-github-copilot: init at 0.3.1
-Date: Mon, 07 Jul 2025 20:48:31 +0000
-Message-ID: <423311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llm-github-copilot: init at 0.3.1
+Date: Mon, 07 Jul 2025 20:48:32 +0000
+Message-ID: <423311.patch.9522316d4f3d@nixpkgs.nixlore.dev>
+In-Reply-To: <423311@nixpkgs.nixlore.dev>
+References: <423311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423311/commits/9522316d4f3d1a0fcbb3ac1ca482f7ad8e63003b
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-✅ **Resolved** ~~Kindly requesting some help from folks who might be more knowledgeable about the issue mentioned in the comment (copied here for convenience). I wonder if there is an opportunity for an upstream patch, so that the tests run in an isolated environment.~~
-```
-    # The following tests fail on darwin even with the writableTmpDirAsHomeHook
-    # nativeCheckInput, because the code path they test calls methods from the
-    # llm package, which use os.path.expanduser. Despite the documentation for
-    # os.path.expanduser stating that
-    # "an initial ~ is replaced by the environment variable HOME if it is set"
-    # somehow neither $HOME or a $LLM_USER_PATH variable exported in the
-    # preCheck phase resolve the issue:
-    # Operation not permitted: '/var/empty/Library'
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../llm-github-copilot/default.nix            | 48 +++++++++++++++++++
+ .../python-modules/llm/default.nix            |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-github-copilot/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423311
-base-commit: f2d7b6c4b5581c3b703baae4938884557ca0b497
+diff --git a/pkgs/development/python-modules/llm-github-copilot/default.nix b/pkgs/development/python-modules/llm-github-copilot/default.nix
+new file mode 100644
+index 000000000000..7810f800a593
+--- /dev/null
++++ b/pkgs/development/python-modules/llm-github-copilot/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  llm,
++  llm-github-copilot,
++  writableTmpDirAsHomeHook,
++  pytestCheckHook,
++  pytest-vcr,
++  pytest-asyncio,
++}:
++
++buildPythonPackage rec {
++  pname = "llm-github-copilot";
++  version = "0.3.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jmdaly";
++    repo = "llm-github-copilot";
++    tag = version;
++    hash = "sha256-BUVpt1Vv0+kxbTYHDdiYy3+ySJKWJ9b+dYexV7YS+NI=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ llm ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++    pytest-vcr
++    pytest-asyncio
++  ];
++
++  pythonImportsCheck = [ "llm_github_copilot" ];
++
++  passthru.tests = llm.mkPluginTest llm-github-copilot;
++
++  meta = {
++    description = "LLM plugin providing access to GitHub Copilot";
++    homepage = "https://github.com/jmdaly/llm-github-copilot";
++    changelog = "https://github.com/jmdaly/llm-github-copilot/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ afh ];
++  };
++}
+diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
+index da9d75d496eb..121d7c4571db 100644
+--- a/pkgs/development/python-modules/llm/default.nix
++++ b/pkgs/development/python-modules/llm/default.nix
+@@ -75,6 +75,7 @@ let
+       llm-gemini ? false,
+       llm-gguf ? false,
+       llm-git ? false,
++      llm-github-copilot ? false,
+       llm-grok ? false,
+       llm-groq ? false,
+       llm-hacker-news ? false,
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c954353961a..18576d28d8b9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8480,6 +8480,8 @@ self: super: with self; {
+ 
+   llm-git = callPackage ../development/python-modules/llm-git { };
+ 
++  llm-github-copilot = callPackage ../development/python-modules/llm-github-copilot { };
++
+   llm-grok = callPackage ../development/python-modules/llm-grok { };
+ 
+   llm-groq = callPackage ../development/python-modules/llm-groq { };

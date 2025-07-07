@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
-Date: Mon, 07 Jul 2025 12:47:50 +0000
-Message-ID: <422562.c3044928337@nixpkgs.nixlore.dev>
-In-Reply-To: <422562@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.05] jetbrains: 2025.1 -> 2025.1.3; plugin additions and updates
+Date: Mon, 07 Jul 2025 12:52:07 +0000
+Message-ID: <423018.c3044946554@nixpkgs.nixlore.dev>
+In-Reply-To: <423018@nixpkgs.nixlore.dev>
+References: <423018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3044928337
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423018#issuecomment-3044946554
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now *that* is one broken reverse dependency path. Pretty late over here, but tomorrow I'll see what I can do about `portmod` and the Darwin builds.
+@ofborg build jetbrains.plugins.tests

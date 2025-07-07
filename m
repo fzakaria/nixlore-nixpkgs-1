@@ -1,27 +1,25 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Backport to Stable: linuxPackages.nvidiaPackages.latest: 570.153.02 -> 575.64.03
-Date: Mon, 07 Jul 2025 20:18:27 +0000
-Message-ID: <423245.c3046410013@nixpkgs.nixlore.dev>
-In-Reply-To: <423245@nixpkgs.nixlore.dev>
-References: <423245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/testing: Add `onVMHost` attribute to all tests
+Date: Mon, 07 Jul 2025 20:19:33 +0000
+Message-ID: <423276.c3046412491@nixpkgs.nixlore.dev>
+In-Reply-To: <423276@nixpkgs.nixlore.dev>
+References: <423276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423245#issuecomment-3046410013
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423276#issuecomment-3046412491
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I wouldnt be comfortable backporting this to stable. Updating the driver practically guarantees problems with in-place upgrades and this is also a major upgrade, so you'd potentially get different driver behavior for stable users.
+> Also I wonder how this "is for linux" comes into play.
 
-When people explicitly need a version for their personal system, I'd recommend copying the attributes from the drivers on unstable and passing them to `boot.kernelPackages.nvidiaPackages.mkDriver`:
-```nix
-hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
-  version = "575.64.03";
-  sha256_64bit = "sha256-S7eqhgBLLtKZx9QwoGIsXJAyfOOspPbppTHUxB06DKA=";
-  sha256_aarch64 = "sha256-s2Jm2wjdmXZ2hPewHhi6hmd+V1YQ+xmVxRWBt68mLUQ=";
-  openSha256 = "sha256-SAl1+XH4ghz8iix95hcuJ/EVqt6ylyzFAao0mLeMmMI=";
-  settingsSha256 = "sha256-o8rPAi/tohvHXcBV+ZwiApEQoq+ZLhCMyHzMxIADauI=";
-  persistencedSha256 = "sha256-/3OAZx8iMxQLp1KD5evGXvp0nBvWriYapMwlMSc57h8=";
-};
+Complete example:
+
+```plain
+nix build .#legacyPackages.aarch64-linux.podman.tests.oci-containers-podman.onVMHost.aarch64-darwin
 ```
+
+> Am I going to think about anything "cross"
+
+No. "VM Host" is one term here, and it's the same "host" as in `hostPkgs`. Not great, but no idea what else to call it, and changing `hostPkgs` would be a project, but I'm open to suggestions.

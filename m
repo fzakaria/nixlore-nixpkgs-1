@@ -1,51 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pphack: migrate to finalAttrs
-Date: Mon, 07 Jul 2025 22:42:47 +0000
-Message-ID: <423329.patch.c18fdfa1f04a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pphack: add versionCheckHook
+Date: Mon, 07 Jul 2025 22:42:48 +0000
+Message-ID: <423329.patch.aab4b8a85e3d@nixpkgs.nixlore.dev>
 In-Reply-To: <423329@nixpkgs.nixlore.dev>
 References: <423329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423329/commits/c18fdfa1f04abec54202b3960025fc3679ff808c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423329/commits/aab4b8a85e3d2a776ed661e9a66e5ddbe8462b81
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pp/pphack/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/pp/pphack/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/pp/pphack/package.nix b/pkgs/by-name/pp/pphack/package.nix
-index d6ad3b3e9361..82ea5c824af4 100644
+index 82ea5c824af4..94a54d7ab23c 100644
 --- a/pkgs/by-name/pp/pphack/package.nix
 +++ b/pkgs/by-name/pp/pphack/package.nix
-@@ -4,14 +4,14 @@
+@@ -2,6 +2,7 @@
+   lib,
+   buildGoModule,
    fetchFromGitHub,
++  versionCheckHook,
  }:
  
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "pphack";
-   version = "0.1.0";
+ buildGoModule (finalAttrs: {
+@@ -17,11 +18,15 @@ buildGoModule (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "edoardottt";
-     repo = "pphack";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-SWMY+t8NzbUqAeLsqia5KAXXOjoMRMZVVa8YdTLcG5A=";
-   };
+   vendorHash = "sha256-smJp3GDo1KOrEjEJnxtyrlHmb/L70QqhDWjCZ4U1qJs=";
  
-@@ -25,9 +25,9 @@ buildGoModule rec {
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   ldflags = [
+     "-s"
+     "-w"
+   ];
+ 
++  doInstallCheck = true;
++
    meta = {
      description = "Client-Side Prototype Pollution Scanner";
      homepage = "https://github.com/edoardottt/pphack";
--    changelog = "https://github.com/edoardottt/pphack/releases/tag/${src.tag}";
-+    changelog = "https://github.com/edoardottt/pphack/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "pphack";
-   };
--}
-+})

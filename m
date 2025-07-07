@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] distroav: 6.0.0 -> 6.1.1, ndi-6: 6.1.1 -> 6.2.0
-Date: Mon, 07 Jul 2025 11:59:21 +0000
-Message-ID: <422537.c3044711816@nixpkgs.nixlore.dev>
-In-Reply-To: <422537@nixpkgs.nixlore.dev>
-References: <422537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cloudsmith-cli: 1.2.5 -> 1.8.3; cloudsmith-{cli,api}: add myself to maintainers
+Date: Mon, 07 Jul 2025 14:02:35 +0000
+Message-ID: <422384.merged.1751896955@nixpkgs.nixlore.dev>
+In-Reply-To: <422384@nixpkgs.nixlore.dev>
+References: <422384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422537#issuecomment-3044711816
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422384
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build obs-studio-plugins.distroav
+Merged into master as d34a2fc463d689716cdae0dedcec56f51d9eeb4c.

@@ -1,30 +1,89 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastmcp: 2.7.0 -> 2.8.0
-Date: Mon, 07 Jul 2025 22:44:20 +0000
-Message-ID: <423284.rc2191125429@nixpkgs.nixlore.dev>
-In-Reply-To: <423284.patch.ce6537ec0737@nixpkgs.nixlore.dev>
-References: <423284@nixpkgs.nixlore.dev> <423284.patch.ce6537ec0737@nixpkgs.nixlore.dev>
+Subject: nixos/chrony: incorrect incompatibility assertion
+Date: Mon, 07 Jul 2025 22:47:03 +0000
+Message-ID: <423330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423284#discussion_r2191125429
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423330
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
-> @@ -69,6 +69,11 @@ buildPythonPackage rec {
->    disabledTests = [
->      # AssertionError: assert 'INFO' == 'DEBUG'
->      "test_temporary_settings"
-> +    # Permission denied: '/homeless-shelter'
-> +    "test_oauth_literal_sets_up_oauth_shttp"
-> +    "test_oauth_literal_pass_direct_to_transport"
-> +    "test_oauth_literal_sets_up_oauth_sse"
-> +    "test_oauth_literal_pass_direct_to_transport_sse"
+### Nixpkgs version
 
-Here, the software tries to write (or read) in the `$HOME` directory.
-However, in the nix sandbox, by default, `$HOME` is set to `/homeless-shelter`, a non-writable folder`.
+- Unstable (25.11)
 
-To circumvent this, you can add `writableTmpDirAsHomeHook` to `nativeCheckInputs`.
-This hook will export the `$HOME` variable to some temporary writable directory.
+### Describe the bug
+
+the chrony module has an assertion that does not allow one to use chrony on a system with the graphene-hardened memory allocator.
+
+### Steps to reproduce
+
+1. set graphene-hardened memory allocator
+2. enable chrony service
+3. nixos-rebuild
+
+### Expected behaviour
+
+the system rebuilds
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+       error:
+       Failed assertions:
+       - Chrony doesn't work with the graphene-hardened memory allocator set by
+       `environment.memoryAllocator.provider`.
+```
+
+### Additional context
+
+the assertion message says
+
+> Chrony doesn't work with the graphene-hardened memory allocator set by `environment.memoryAllocator.provider`.
+
+by my own testing and [this comment](https://github.com/NixOS/nixpkgs/pull/416005#issuecomment-2972637271) it seems that @fpletz (who wrote the assertion) overlooked that chrony *does* work with the graphene-hardened memory allocator when the `-m` flag is not provided to chrony. that's why the the option `services.chrony.enableMemoryLocking` exists with the default that disables memory locking when the memory allocator is graphene-hardened or graphene-light.
+
+i think this was ignorant of all the people using the graphene-hardened malloc with chrony who suddenly couldn't update or rebuild their systemd anymore without extra hacky steps.
+
+@fpletz is also the one who created the original PR (#248247) to fix #222629
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.35, NixOS, 25.11 (Xantusia), 25.11.20250630.3016b4b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/h2bn031b0fj0ymv9v7bv5rcdjx58y2l9-source`
+
+### Notify maintainers
+
+@vifino @thoughtpolice 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/423330

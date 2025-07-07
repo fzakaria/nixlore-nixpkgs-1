@@ -1,17 +1,17 @@
-From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pencil2d: enforced media plugin runtime dependencies
-Date: Sun, 06 Jul 2025 19:37:52 +0000
-Message-ID: <415260.c3042376023@nixpkgs.nixlore.dev>
-In-Reply-To: <415260@nixpkgs.nixlore.dev>
-References: <415260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
+Date: Mon, 07 Jul 2025 11:03:03 +0000
+Message-ID: <415184.c3044514734@nixpkgs.nixlore.dev>
+In-Reply-To: <415184@nixpkgs.nixlore.dev>
+References: <415184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415260#issuecomment-3042376023
-X-GitHub-Login: agvantibo-again
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#issuecomment-3044514734
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@scribblemaniac Sorry for the long wait — had some trouble with the exams but since that's now sorted, I'm back on track. The issue turned out to be dead simple to resolve — adding gstreamer's libav (ffmpeg) backend makes clips import and play properly, and keeps the application size to a minimum.
+> Still can't build, I think it's enough to mark darwin as broken for now. I don’t have the energy to review anymore.
 
-I pushed the relevant changes in just now, so hopefully they would go through without further ado.
+Cypari is now marked as broken on darwin.

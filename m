@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "afranchuk" <afranchuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dbt-semantic-interfaces: 0.8.4 -> 0.8.5
-Date: Mon, 07 Jul 2025 14:50:06 +0000
-Message-ID: <422261.merged.1751899806@nixpkgs.nixlore.dev>
-In-Reply-To: <422261@nixpkgs.nixlore.dev>
-References: <422261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreswan: remove afranchuk as maintainer
+Date: Mon, 07 Jul 2025 14:52:46 +0000
+Message-ID: <422191.c3045508734@nixpkgs.nixlore.dev>
+In-Reply-To: <422191@nixpkgs.nixlore.dev>
+References: <422191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422261
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422191#issuecomment-3045508734
+X-GitHub-Login: afranchuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86d3d387bba6755b27c534c6d61c95ae5fd1c0c2.
+> Do you want to remove your entry from `maintainers`? Or do you want to keep the opportunity to maintain smth in Nixpkgs?
+
+I think it best to keep it (at least for this PR). I'd like to run and contribute to NixOS again sometime, circumstances don't make it easy right now :)

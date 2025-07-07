@@ -1,61 +1,62 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "bodison" <bodison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/chromium: Out of Date Documentation
-Date: Mon, 07 Jul 2025 17:15:47 +0000
-Message-ID: <423124.c3045975506@nixpkgs.nixlore.dev>
-In-Reply-To: <423124@nixpkgs.nixlore.dev>
-References: <423124@nixpkgs.nixlore.dev>
+Subject: Re: zapzap: ZapZap 6.0.1.8 still crashes on start
+Date: Mon, 07 Jul 2025 17:15:50 +0000
+Message-ID: <423107.c3045975642@nixpkgs.nixlore.dev>
+In-Reply-To: <423107@nixpkgs.nixlore.dev>
+References: <423107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423124#issuecomment-3045975506
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423107#issuecomment-3045975642
+X-GitHub-Login: bodison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [...] but instead the links provided were either incorrect and did not work [...]
->
-> [...]
->
-> ## Proposed solution
-> 
-> ### programs.chromium.extensions
-> 
-> provided
-> 
->        1. https://chrome.google.com/webstore/category/extensions
->        2. https://cloud.google.com/docs/chrome-enterprise/policies/?policy=ExtensionInstallForcelist
-> 
-> replacement
-> 
->        1. https://chromewebstore.google.com/category/extensions
->        2. https://chromeenterprise.google/policies/?policy=ExtensionInstallForcelist
-> 
-> ### programs.chromium.extraOpts
-> 
-> provided
-> 
->        1. https://cloud.google.com/docs/chrome-enterprise/policies/
-> 
-> replacement
-> 
->        1. https://chromeenterprise.google/policies/
+Here it is! Thank you for your immediate response @hatch01 !
 
-I am confused. The current links redirect to your proposed links. They aren't incorrect and work just fine.
+```
+# https://discourse.nixos.org/t/psa-for-those-with-hibernation-issues-on-nvidia/61834
+boot.extraModprobeConfig = ''
+  options nvidia_modeset vblank_sem_control=0
+'';
+# https://wiki.hyprland.org/Nvidia/
+boot.kernelParams = [ "nvidia.NVreg_PreserveVideoMemoryAllocations=1" ];
+```
 
-> ### programs.chromium.initialPrefs
-> 
-> provided
-> 
->        1. https://www.chromium.org/administrators/configuring-other-preferences/
-> 
-> replacement
-> 
->        1. https://serverfault.com/questions/635202/how-can-i-customize-the-default-settings-when-deploying-google-chrome-for-busine/635203#635203
->        2. https://chromium.googlesource.com/chromium/src/+/32352ad08ee673a4d43e8593ce988b224f6482d3/chrome/common/pref_names.cc
->        3. https://chromium.googlesource.com/chromium/src/+/32352ad08ee673a4d43e8593ce988b224f6482d3/chrome/common/pref_names.h
-> 
-> _the current link for the above config worked but didnt provide a comprehensive text of the configuration, the replacement urls provide subsequently further details respectively and the user may choose to use the appropriate reference out of the above for the depth of settings they wish to change_
+```
+xserver = {
+      enable = true;
+      displayManager.gdm = {
+        enable = true;
+        wayland = true;
+      };
+      desktopManager.gnome.enable = true;
+      xkb = {
+        layout = "us";
+        variant = "";
+      };
+      videoDrivers = [ "nvidia" ];
+    };
+```
 
-You are proposing to link to an 11-year-old revision of chromium. For reference, that was chromium M40, we are at M138 right now.
-Render me even more confused. There have been countless changes to those files since then.
-If anything, we could add https://www.chromium.org/developers/design-documents/first-run-customizations/ as link but /shrug
+```
+hardware = {
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
+
+    nvidia = {
+      modesetting.enable = true;
+      powerManagement.enable = true;
+      open = false;
+      nvidiaSettings = false;
+      package = config.boot.kernelPackages.nvidiaPackages.beta;
+
+      #     nix run github:eclairevoyant/pcids
+      # PCI:38:0:0
+      #         NVIDIA Corporation [10de]
+      #         GP106 [GeForce GTX 1060 6GB] [1c03]
+    };
+  };
+```

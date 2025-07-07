@@ -1,18 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "starius" <starius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
-Date: Mon, 07 Jul 2025 18:03:01 +0000
-Message-ID: <421115.c3046090525@nixpkgs.nixlore.dev>
-In-Reply-To: <421115@nixpkgs.nixlore.dev>
-References: <421115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sideswap: 1.8.0 -> 1.8.1
+Date: Mon, 07 Jul 2025 18:13:18 +0000
+Message-ID: <421333.c3046116297@nixpkgs.nixlore.dev>
+In-Reply-To: <421333@nixpkgs.nixlore.dev>
+References: <421333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#issuecomment-3046090525
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421333#issuecomment-3046116297
+X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so I applied suggestion about glibc, fixed missing header on ncurses and we discussed pkg-config patch upstreaming. And here is succesful build: [gcc-14](https://builds.sr.ht/~kaction/job/1525751), [gcc-15](https://builds.sr.ht/~kaction/job/1525830)
-@Ma27  Anything else before the PR can be merged?
-
-I'd rather bump bash and fix m4 in different PRs.
+@emaryn I removed "mesa" and "libglvnd" dependencies.

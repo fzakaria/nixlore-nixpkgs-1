@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
-Date: Mon, 07 Jul 2025 10:32:40 +0000
-Message-ID: <419026.c3044385417@nixpkgs.nixlore.dev>
-In-Reply-To: <419026@nixpkgs.nixlore.dev>
-References: <419026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_6_{13,14}{,_hardened}: remove
+Date: Mon, 07 Jul 2025 11:03:35 +0000
+Message-ID: <418956.c3044516767@nixpkgs.nixlore.dev>
+In-Reply-To: <418956@nixpkgs.nixlore.dev>
+References: <418956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3044385417
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418956#issuecomment-3044516767
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Again, please do not merge this until somebody has confirmed the other three targets as working.
+bcachefs in 6.12 is sadly quite broken as well, but that's what you sign up for with experimental filesystems.

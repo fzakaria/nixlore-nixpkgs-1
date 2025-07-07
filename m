@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyenphase: 2.2.0 -> 2.2.1
-Date: Mon, 07 Jul 2025 06:26:53 +0000
-Message-ID: <423054.c3043626410@nixpkgs.nixlore.dev>
-In-Reply-To: <423054@nixpkgs.nixlore.dev>
-References: <423054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: 1.22.1 -> 1.22.2
+Date: Mon, 07 Jul 2025 06:27:04 +0000
+Message-ID: <422930.c3043626955@nixpkgs.nixlore.dev>
+In-Reply-To: <422930@nixpkgs.nixlore.dev>
+References: <422930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423054#issuecomment-3043626410
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422930#issuecomment-3043626955
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 423054`
-Commit: `910c4cc34c141fb10a184d2bccffe247da3c6e74`
+Command: `nixpkgs-review pr 422930`
+Commit: `81ff0b61e606db91b55589747ac8365a5c650c7c`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- home-assistant-component-tests.enphase_envoy
-- python312Packages.pyenphase
-- python312Packages.pyenphase.dist
-- python313Packages.pyenphase
-- python313Packages.pyenphase.dist
+- conky

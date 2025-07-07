@@ -1,94 +1,53 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.hydra-joblib-plugin: init at 1.3.2
-Date: Mon, 07 Jul 2025 19:38:53 +0000
-Message-ID: <423298.patch.496ba8feedc7@nixpkgs.nixlore.dev>
-In-Reply-To: <423298@nixpkgs.nixlore.dev>
-References: <423298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pylibfdt: Use the correct Python for tests
+Date: Mon, 07 Jul 2025 19:44:47 +0000
+Message-ID: <423299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423298/commits/496ba8feedc70526cecb27edb26bd7847086e6f8
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423299
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hydra-joblib-launcher/default.nix         | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/hydra-joblib-launcher/default.nix
+By default, Meson will find the version of Python that it itself is using, i.e. the default one in Nixpkgs.
+However, when building libfdt for other Python package sets, we need to make sure we match the version of the Python used for tests – otherwise the interpreter will not find the compiled module.
 
-diff --git a/pkgs/development/python-modules/hydra-joblib-launcher/default.nix b/pkgs/development/python-modules/hydra-joblib-launcher/default.nix
-new file mode 100644
-index 000000000000..a110ecec96f0
---- /dev/null
-+++ b/pkgs/development/python-modules/hydra-joblib-launcher/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  hydra-core,
-+  joblib,
-+
-+  # test
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hydra-joblib-launcher";
-+  pyproject = true;
-+
-+  inherit (hydra-core) version src;
-+
-+  sourceRoot = "${src.name}/plugins/hydra_joblib_launcher";
-+
-+  # get rid of deprecated "read_version" dependency, no longer in Nixpkgs:
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace-fail ', "read-version"' ""
-+    substituteInPlace setup.py  \
-+      --replace-fail 'from read_version import read_version' ""  \
-+      --replace-fail 'version=read_version("hydra_plugins/hydra_joblib_launcher", "__init__.py"),' 'version="${version}",'
-+  '';
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    hydra-core
-+    joblib
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  # tries to write to source directory otherwise:
-+  pytestFlagsArray = [ "-p no:cacheprovider" ];
-+
-+  meta = {
-+    inherit (hydra-core.meta) changelog license;
-+    description = "Hydra launcher supporting parallel execution based on Joblib.Parallel";
-+    homepage = "https://hydra.cc/docs/plugins/joblib_launcher";
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 263a5fcd1ab3..ac756bbc1fc2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6713,6 +6713,8 @@ self: super: with self; {
- 
-   hydra-core = callPackage ../development/python-modules/hydra-core { };
- 
-+  hydra-joblib-launcher = callPackage ../development/python-modules/hydra-joblib-launcher { };
-+
-   hydrawiser = callPackage ../development/python-modules/hydrawiser { };
- 
-   hydrogram = callPackage ../development/python-modules/hydrogram { };
+Tweak meson.build to always use the Python interpreter that was passed to the expression, rather than the default one.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+Ping maintainer: @dezgeg.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423299
+base-commit: bf53259e08cf01521692a93c0c497c5ed9f4a9ed

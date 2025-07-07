@@ -1,30 +1,19 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
-Date: Mon, 07 Jul 2025 00:57:49 +0000
-Message-ID: <421115.rc2188774003@nixpkgs.nixlore.dev>
-In-Reply-To: <421115.rc2188197217@nixpkgs.nixlore.dev>
-References: <421115@nixpkgs.nixlore.dev> <421115.rc2188197217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcx: 2025.05.09 -> 2025.06.30
+Date: Mon, 07 Jul 2025 06:32:29 +0000
+Message-ID: <421146.r2992351399@nixpkgs.nixlore.dev>
+In-Reply-To: <421146@nixpkgs.nixlore.dev>
+References: <421146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#discussion_r2188774003
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421146#pullrequestreview-2992351399
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -95,6 +95,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    #      > /nix/store/[...]-gcc-15.1.0/include/c++/15.1.0/cstddef:81:21: error: redefinition of 'struct std::__byte_operand<unsigned char>'
-> +    #      >    81 |   template<> struct __byte_operand<unsigned char> { using __type = byte; };
-> +    #      >       |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> +    #      > /nix/store/[...]-gcc-15.1.0/include/c++/15.1.0/cstddef:78:21: note: previous definition of 'struct std::__byte_operand<unsigned char>'
-> +    #      >    78 |   template<> struct __byte_operand<bool> { using __type = byte; };
-> +    #
-> +    ++ [
-> +      "cf_cv_type_of_bool=bool"
+Approved.
 
-Okay, I get how it got broken on gcc-14. Added missing `stdbool.h`.
+Runs on my system.
 
-Now whole PR builds (https://builds.sr.ht/~kaction/job/1525391) with gcc-14.
-And with [gcc-15](https://builds.sr.ht/~kaction/job/1525427)
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

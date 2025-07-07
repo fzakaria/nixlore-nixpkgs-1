@@ -1,49 +1,55 @@
 From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tuxedo-rs: use versionCheckHook
-Date: Mon, 07 Jul 2025 16:54:36 +0000
-Message-ID: <423259.patch.a7e887317355@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tuxedo-rs: use finalAttrs pattern
+Date: Mon, 07 Jul 2025 16:54:37 +0000
+Message-ID: <423259.patch.b87fa77b80b4@nixpkgs.nixlore.dev>
 In-Reply-To: <423259@nixpkgs.nixlore.dev>
 References: <423259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423259/commits/a7e8873173553c07b5c1d569872d3572e3874c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423259/commits/b87fa77b80b46619546d26cc39412a14b9fabbcf
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tu/tuxedo-rs/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/by-name/tu/tuxedo-rs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/tu/tuxedo-rs/package.nix b/pkgs/by-name/tu/tuxedo-rs/package.nix
-index 1d3d8be7b08a..33d151e363c6 100644
+index 33d151e363c6..66253c812726 100644
 --- a/pkgs/by-name/tu/tuxedo-rs/package.nix
 +++ b/pkgs/by-name/tu/tuxedo-rs/package.nix
-@@ -2,8 +2,7 @@
-   lib,
-   fetchFromGitHub,
+@@ -4,7 +4,7 @@
    rustPlatform,
--  testers,
--  tuxedo-rs,
-+  versionCheckHook,
+   versionCheckHook,
  }:
- rustPlatform.buildRustPackage rec {
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
    pname = "tuxedo-rs";
-@@ -24,11 +23,11 @@ rustPlatform.buildRustPackage rec {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-EkTLL7thZ/bBpY7TwfEsPOjJxzQ3vpxDi+sYPNAK6og=";
+   version = "0.3.1";
  
--  passthru.tests.version = testers.testVersion {
--    package = tuxedo-rs;
--    command = "${meta.mainProgram} --version";
--    version = version;
--  };
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  versionCheckProgramArg = "--version";
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "AaronErhardt";
+     repo = "tuxedo-rs";
+-    rev = "tailor-v${version}";
++    rev = "tailor-v${finalAttrs.version}";
+     hash = "sha256-+NzwUs8TZsA0us9hI1UmEKdiOo9IqTRmTOHs4xmC7MY=";
+   };
+ 
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+-  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
++  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
+   versionCheckProgramArg = "--version";
  
    postInstall = ''
-     install -Dm444 tailord/com.tux.Tailor.conf -t $out/share/dbus-1/system.d
+@@ -51,4 +51,4 @@ rustPlatform.buildRustPackage rec {
+     platforms = platforms.linux;
+     mainProgram = "tailor";
+   };
+-}
++})

@@ -1,17 +1,15 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui{,-beta}: Re-enable Wayland support
-Date: Mon, 07 Jul 2025 16:05:42 +0000
-Message-ID: <422792.c3045739459@nixpkgs.nixlore.dev>
-In-Reply-To: <422792@nixpkgs.nixlore.dev>
-References: <422792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.80.113 -> 1.80.115
+Date: Mon, 07 Jul 2025 16:05:56 +0000
+Message-ID: <422895.c3045740111@nixpkgs.nixlore.dev>
+In-Reply-To: <422895@nixpkgs.nixlore.dev>
+References: <422895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422792#issuecomment-3045739459
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422895#issuecomment-3045740111
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Setting `NIXOS_OZONE_WL` seems to break clipboard for me. When running through Xwayland on Hyprland, it works fine. With and without this PR clipboard doesn't work for me as soon as I set `NIXOS_OZONE_WL`.
-
-NIXOS_OZONE_WL environment variable's sole purpose is to be a predicate for enabling Wayland specific Ozone flags (or their equivalent env vars like you had in your global config) in packages. Without this PR, that env var shouldn't be material to how 1password is launched; so makes me wonder if there are some other global configs left around, predicated of this env var's value in your setup.
+I tested this out locally on x86_64-linux and x86_64-darwin. Did some browsing, changed some settings, ran some benchmarks and conformance suites. LGTM.

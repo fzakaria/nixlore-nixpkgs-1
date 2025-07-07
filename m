@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rsync: fix `checkPhase` on sandboxed Darwin
-Date: Mon, 07 Jul 2025 02:54:08 +0000
-Message-ID: <422649.closed.1751856848@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 02:54:09 +0000
+Message-ID: <422649.reopened.1751856849@nixpkgs.nixlore.dev>
 In-Reply-To: <422649@nixpkgs.nixlore.dev>
 References: <422649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

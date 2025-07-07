@@ -1,24 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: populate `arch` and `platform` for more node packages
-Date: Mon, 07 Jul 2025 16:25:48 +0000
-Message-ID: <422938.rc2190557635@nixpkgs.nixlore.dev>
-In-Reply-To: <422938.rc2189992505@nixpkgs.nixlore.dev>
-References: <422938@nixpkgs.nixlore.dev> <422938.rc2189992505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: do not resolve Flake
+Date: Mon, 07 Jul 2025 16:27:41 +0000
+Message-ID: <422971.c3045829918@nixpkgs.nixlore.dev>
+In-Reply-To: <422971@nixpkgs.nixlore.dev>
+References: <422971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422938#discussion_r2190557635
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422971#issuecomment-3045829918
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -70,30 +70,6 @@ let
->        "freebsd"
->      else
->        throw "unsupported os ${platform.uname.system}";
-> -  destCPU =
+> I'm not sure if this is making a bad idea worse but what about `.resolvedUrl` from `nix flake metadata --json`?
 
-unfortunately, no. destOS/destCPU are fed into nodejs's [`configure.py`](https://github.com/nodejs/node/blob/9c025a9287073ca616060b49c10ff6ca56c2358f/configure.py#L47-L50), as `--dest-os`/`--dest-cpu` respectively. later, [it maps these](https://github.com/nodejs/node/blob/9c025a9287073ca616060b49c10ff6ca56c2358f/unofficial.gni#L92-L103) to `NODE_PLATFORM`/`NODE_ARCH`.
+I am not sure how much people actually care about having `nixos-rebuild repl` and `nixos-rebuild switch` to have the same behavior (that AFAIK is the only reason we resolve Flake). `nixos-rebuild` used to call `nix flake metadata --json` (see https://github.com/NixOS/nixpkgs/pull/153515), but since this was problematic it was removed and nobody seemed to care.
 
-cpu maps 1:1 to arch. but os is slightly more specific than platform. i.e. mac/ios both share the same platform of `darwin`, while being different "os"s.
+So IMO, I prefer for us to restore the previous behavior for now. This is by far the part of the `nixos-rebuild` that generated most bug reports. If there is a clear necessity for restoring the resolve Flake functionality we can restore later.

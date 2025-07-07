@@ -1,46 +1,66 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaml2json: cleanup, add versionCheckHook, nix-update-script
-Date: Mon, 07 Jul 2025 23:52:34 +0000
-Message-ID: <423344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaml2json: cleanup, add versionCheckHook, nix-update-script
+Date: Mon, 07 Jul 2025 23:52:35 +0000
+Message-ID: <423344.patch.a8ad2b129efd@nixpkgs.nixlore.dev>
+In-Reply-To: <423344@nixpkgs.nixlore.dev>
+References: <423344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423344/commits/a8ad2b129efde5e4d41bb1eb6296fafccac9bafc
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ pkgs/by-name/ya/yaml2json/package.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423344
-base-commit: e6e45d9aa62a96dbfd5def815ecf16308c246f24
+diff --git a/pkgs/by-name/ya/yaml2json/package.nix b/pkgs/by-name/ya/yaml2json/package.nix
+index 1e843d0da18a..fcd2943e52e7 100644
+--- a/pkgs/by-name/ya/yaml2json/package.nix
++++ b/pkgs/by-name/ya/yaml2json/package.nix
+@@ -2,16 +2,18 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "yaml2json";
+   version = "1.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "bronze1man";
+     repo = "yaml2json";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-mIjtR1VsSeUhEgeSKDG0qT0kj+NCqVwn31m300cMDeU=";
+   };
+ 
+@@ -24,11 +26,18 @@ buildGoModule rec {
+     "-w"
+   ];
+ 
+-  meta = with lib; {
++  nativeCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     homepage = "https://github.com/bronze1man/yaml2json";
++    changelog = "https://github.com/bronze1man/yaml2json/releases/tag/v${finalAttrs.version}";
+     description = "Convert yaml to json";
+     mainProgram = "yaml2json";
+-    license = with licenses; [ mit ];
++    license = with lib.licenses; [ mit ];
+     maintainers = [ ];
+   };
+-}
++})

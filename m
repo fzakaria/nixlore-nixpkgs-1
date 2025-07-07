@@ -1,64 +1,49 @@
-From: "Marc Jakobi" <marc.jakobi@tiko.energy>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lux-cli: use finalAttrs pattern
-Date: Mon, 07 Jul 2025 16:52:08 +0000
-Message-ID: <423258.patch.626f52e72b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <423258@nixpkgs.nixlore.dev>
-References: <423258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] meshcentral: 1.1.45 -> 1.1.46
+Date: Mon, 07 Jul 2025 16:54:23 +0000
+Message-ID: <423241.c3045921532@nixpkgs.nixlore.dev>
+In-Reply-To: <423241@nixpkgs.nixlore.dev>
+References: <423241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423258/commits/626f52e72b7d917a5b7667fdb4b98eff8178e5dd
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423241#issuecomment-3045921532
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lux-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-index 7103d7c452ea..cdfdd3caee6f 100644
---- a/pkgs/by-name/lu/lux-cli/package.nix
-+++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -14,7 +14,7 @@
-   rustPlatform,
-   versionCheckHook,
- }:
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lux-cli";
- 
-   version = "0.7.4";
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "nvim-neorocks";
-     repo = "lux";
--    tag = "v0.7.4";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-m8GSs2gBw+WzDOBciOQHi7n4923XCd7z1TbfTnfJzUA=";
-   };
- 
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
--  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
-@@ -78,7 +78,7 @@ rustPlatform.buildRustPackage rec {
-       with first-class support for Nix and Neovim.
-     '';
-     homepage = "https://nvim-neorocks.github.io/";
--    changelog = "https://github.com/nvim-neorocks/lux/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/nvim-neorocks/lux/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [
-       mrcjkb
-@@ -86,4 +86,4 @@ rustPlatform.buildRustPackage rec {
-     platforms = lib.platforms.all;
-     mainProgram = "lx";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423241 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16122280997
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- meshcentral
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- meshcentral
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- meshcentral
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- meshcentral

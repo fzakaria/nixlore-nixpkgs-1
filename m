@@ -1,15 +1,17 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sideswap: 1.8.0 -> 1.8.1
-Date: Mon, 07 Jul 2025 18:13:18 +0000
-Message-ID: <421333.c3046116297@nixpkgs.nixlore.dev>
-In-Reply-To: <421333@nixpkgs.nixlore.dev>
-References: <421333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nominatim-ui: rewrite packaging to add missing files and add custom config support
+Date: Mon, 07 Jul 2025 18:29:28 +0000
+Message-ID: <421464.r2994921887@nixpkgs.nixlore.dev>
+In-Reply-To: <421464@nixpkgs.nixlore.dev>
+References: <421464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421333#issuecomment-3046116297
-X-GitHub-Login: starius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421464#pullrequestreview-2994921887
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emaryn I removed "mesa" and "libglvnd" dependencies.
+Approved.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "chris-kruining" <chris-kruining@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/LANraragi: Add `openFirewall` option
-Date: Mon, 07 Jul 2025 05:36:17 +0000
-Message-ID: <421882.c3043533728@nixpkgs.nixlore.dev>
-In-Reply-To: <421882@nixpkgs.nixlore.dev>
-References: <421882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: 0.16.0 -> 0.18.0
+Date: Mon, 07 Jul 2025 05:37:45 +0000
+Message-ID: <421799.merged.1751866665@nixpkgs.nixlore.dev>
+In-Reply-To: <421799@nixpkgs.nixlore.dev>
+References: <421799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421882#issuecomment-3043533728
-X-GitHub-Login: chris-kruining
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421799
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also module changes are prefixed with `nixos/STUFF`
-
-as in the branch name? or the title of the PR?
+Merged into master as 68615430f6210cb83620a1210f031161332c3b3c.

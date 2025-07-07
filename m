@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papi: 7.1.0 -> 7.2.0
-Date: Mon, 07 Jul 2025 06:10:15 +0000
-Message-ID: <423111.patch.1271b970f83c@nixpkgs.nixlore.dev>
-In-Reply-To: <423111@nixpkgs.nixlore.dev>
-References: <423111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadps4: 0.9.0 -> 0.10.0
+Date: Mon, 07 Jul 2025 06:11:10 +0000
+Message-ID: <423093.c3043594249@nixpkgs.nixlore.dev>
+In-Reply-To: <423093@nixpkgs.nixlore.dev>
+References: <423093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423111/commits/1271b970f83c5a0a43e4aea969ec7ffe6210ae71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423093#issuecomment-3043594249
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/papi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/papi/package.nix b/pkgs/by-name/pa/papi/package.nix
-index 4ced6c351e74..3e07a1c5aeee 100644
---- a/pkgs/by-name/pa/papi/package.nix
-+++ b/pkgs/by-name/pa/papi/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "7.1.0";
-+  version = "7.2.0";
-   pname = "papi";
- 
-   src = fetchurl {
-     url = "http://icl.utk.edu/projects/papi/downloads/papi-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-WBivttuj7OV/UeZYl9tQYvjjRk5u0pS2VOvzTDmRvE8=";
-+    sha256 = "sha256-qb/4nM85kV1yngiuCgxqcc4Ou+mEEemi6zyDyNsK85w=";
-   };
- 
-   setSourceRoot = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423093`
+Commit: `65635b5c6424db9c545a847f7afc291ba3e9eb70`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shadps4

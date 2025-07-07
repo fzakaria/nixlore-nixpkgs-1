@@ -1,25 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "lavafroth" <lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/LANraragi: Add `openFirewall` option
-Date: Mon, 07 Jul 2025 07:15:14 +0000
-Message-ID: <421882.rc2189170717@nixpkgs.nixlore.dev>
-In-Reply-To: <421882.patch.f7e134def959@nixpkgs.nixlore.dev>
-References: <421882@nixpkgs.nixlore.dev> <421882.patch.f7e134def959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seagoat: 1.0.9 -> 1.0.10
+Date: Mon, 07 Jul 2025 07:31:51 +0000
+Message-ID: <422037.r2992548892@nixpkgs.nixlore.dev>
+In-Reply-To: <422037@nixpkgs.nixlore.dev>
+References: <422037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421882#discussion_r2189170717
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422037#pullrequestreview-2992548892
+X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/lanraragi.nix b/nixos/modules/services/web-apps/lanraragi.nix
-> @@ -22,6 +22,10 @@ in
->          description = "Port for LANraragi's web interface.";
->        };
->  
-> +      openFirewall = lib.mkEnableOption // {
+Approved.
 
-```suggestion
-      openFirewall = lib.mkEnableOption "" // {
-```
-oops, found a mistake
+Reviewed-by: lavafroth <lavafroth@users.noreply.github.com>

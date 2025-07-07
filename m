@@ -1,26 +1,18 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: Add commit conventions for reverts
-Date: Mon, 07 Jul 2025 03:09:10 +0000
-Message-ID: <422793.rc2188878034@nixpkgs.nixlore.dev>
-In-Reply-To: <422793.rc2188530690@nixpkgs.nixlore.dev>
-References: <422793@nixpkgs.nixlore.dev> <422793.rc2188530690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: remove usage of emulator for shell completions
+Date: Mon, 07 Jul 2025 03:10:37 +0000
+Message-ID: <422712.c3043351639@nixpkgs.nixlore.dev>
+In-Reply-To: <422712@nixpkgs.nixlore.dev>
+References: <422712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422793#discussion_r2188878034
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422712#issuecomment-3043351639
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -524,6 +524,12 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
->    - [Commit conventions](./nixos/README.md#commit-conventions) for changes to `nixos`.
->    - [Commit conventions](./doc/README.md#commit-conventions) for changes to `doc`, the Nixpkgs manual.
->  
-> +- When reverting a commit, use the generated summary line `Revert "..."` and `Reapply "..."`.
-> +  For repeated reverts and reapply commits, the summary line it may be simplified if it gets too complex.
-> +  Include an explanation for why the revert is needed in the commit message body.
-> +  If there are any additional fixes, put the fixes in separate commits.
-> +  The revert commit should only revert the original change.
+https://github.com/NixOS/nixpkgs/pull/406310#issuecomment-2881242822
 
-The idea to treat a revert as a cherry-pick but backwards seems tempting though
+@winterqt just found your comment, I can wait till your helper function which automates this.
+~I would appreciate if you can post a link to it now, so I can test it out.~ think I found it https://github.com/winterqt/nixpkgs/commit/60e51ca15cd3c162c6b646887387bdce1c364460

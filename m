@@ -1,11 +1,11 @@
-From: "GameDungeon" <GameDungeon@users.noreply.github.com>
+From: "plzfgme" <plzfgme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Godot: Allow for building games with other dotnet versions
-Date: Mon, 07 Jul 2025 16:38:43 +0000
-Message-ID: <423252@nixpkgs.nixlore.dev>
+Subject: eudic: cannot play the pronunciation audio of words
+Date: Mon, 07 Jul 2025 16:39:20 +0000
+Message-ID: <423253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423252
-X-GitHub-Login: GameDungeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423253
+X-GitHub-Login: plzfgme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,37 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-I work on a godot game that uses dotnet 9 with godot instead of 8. On a general linux system this works if you have dotnet-9 installed, but does not work on Nix. In the past I overrided the dotnet input to 9 and everything worked. Now with the rewrite of the godot derivation that no-longer works, and I generally don't know how to get godot to build a dotnet 9 project.
+eudic cannot play the pronunciation audio of words, because it cannot locate the bundled GStreamer plugins.
 
-Adding dotnet-9 to nativeBuildInputs does not solve the issue.
+I fixed this by overriding the derivation with the following:
 
-> System.IO.FileNotFoundException: Could not load file or assembly 'System.Runtime, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. The system cannot find the file specified.
+```nix
+      (eudic.overrideAttrs
+        (oldAttrs: {
+          installPhase = ''
+            runHook preInstall
+
+            mkdir -p $out
+            cp -r usr/* $out/
+
+            makeWrapper $out/share/eusoft-eudic/eudic $out/bin/eudic \
+              --inherit-argv0 \
+              --set GST_PLUGIN_PATH $out/share/eusoft-eudic/gstreamer-1.0 \
+              --set GST_PLUGIN_SYSTEM_PATH $out/share/eusoft-eudic/gstreamer-1.0
+
+            runHook postInstall
+          '';
+        }))
+```
 
 ### Steps to reproduce
 
-1. Try and run a dotnet-9 godot game
+- install and run eudic
+- go to any word and click the button to play the audio
 
 ### Expected behaviour
 
-The editor opens and everything works
+The audio is played
 
 ### Screenshots
 
@@ -47,15 +65,15 @@ _No response_
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.12.35, NixOS, 25.11 (Xantusia), 25.11.20250704.5c724ed`
+ - host os: `Linux 6.15.0, NixOS, 25.11 (Xantusia), 25.11.20250603.c2a0396`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/cd7fkv2r1nflz758r8bsnqfvkq7f72wj-source`
+ - version: `nix-env (Nix) 2.28.3`
+ - nixpkgs: `/nix/store/1zw47fx5h4x65n914j4b9iz0j3v17aw0-source`
 
 ### Notify maintainers
 
-@shiryel @corngood 
+@jackyliu16 
 
 ---
 
@@ -76,4 +94,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/423252
+GitHub: https://github.com/NixOS/nixpkgs/issues/423253

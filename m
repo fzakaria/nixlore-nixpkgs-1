@@ -1,19 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v4l-utils: fix build for musl
-Date: Mon, 07 Jul 2025 11:09:56 +0000
-Message-ID: <422973.r2993332036@nixpkgs.nixlore.dev>
-In-Reply-To: <422973@nixpkgs.nixlore.dev>
-References: <422973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.2.17 -> 1.2.18
+Date: Mon, 07 Jul 2025 11:20:31 +0000
+Message-ID: <422643.r2993362275@nixpkgs.nixlore.dev>
+In-Reply-To: <422643@nixpkgs.nixlore.dev>
+References: <422643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422973#pullrequestreview-2993332036
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422643#pullrequestreview-2993362275
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I have read the code and I have looked up the context and all this looks good!
+built and tested on `x86_64-linux`
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

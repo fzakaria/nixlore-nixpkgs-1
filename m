@@ -1,57 +1,137 @@
-From: "ilsubyeega" <ilsubyeega@users.noreply.github.com>
+From: "ilsubyeega" <git@fmt.kr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] figma-agent: 0.3.2 -> 0.3.2-unstable-2024-11-16
-Date: Mon, 07 Jul 2025 08:37:10 +0000
-Message-ID: <423149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] figma-agent: 0.3.2 -> 0.3.2-unstable-2024-11-16
+Date: Mon, 07 Jul 2025 08:37:11 +0000
+Message-ID: <423149.patch.c76fa2a81530@nixpkgs.nixlore.dev>
+In-Reply-To: <423149@nixpkgs.nixlore.dev>
+References: <423149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423149/commits/c76fa2a8153034b61d6efc81a66faf62cb7c1f0c
 X-GitHub-Login: ilsubyeega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/neetly/figma-agent-linux/compare/0.3.2...main
-
-Currently `figma-agent` is broken and does not build. While there is no ACKs from author, PR-ing this for now: https://github.com/neetly/figma-agent-linux/issues/190
-
-## Things done
-- Updated git into main branch instead of version tag.
-- Removed cargo dependency patch since it is updated now.
-- Disabled `doCheck`. There is no tests on `figma-agent` but bindgen seems to throw errors on doctest.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-> seems some feature does not work(font preview throws 404), probably upstream issue.
-
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
-Mentioning previous maintainer: @ercao
-
 ---
+ .../fi/figma-agent/0001-update-time.patch     | 59 -------------------
+ pkgs/by-name/fi/figma-agent/package.nix       | 22 +++----
+ 2 files changed, 12 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/by-name/fi/figma-agent/0001-update-time.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423149
-base-commit: 496d7958c8563279c443a3f1bf7bd2918622b8e3
+diff --git a/pkgs/by-name/fi/figma-agent/0001-update-time.patch b/pkgs/by-name/fi/figma-agent/0001-update-time.patch
+deleted file mode 100644
+index b136a02d49eb..000000000000
+--- a/pkgs/by-name/fi/figma-agent/0001-update-time.patch
++++ /dev/null
+@@ -1,59 +0,0 @@
+-From aaa07b6430c555a8c41f458ccf0eca2213e82317 Mon Sep 17 00:00:00 2001
+-From: wxt <3264117476@qq.com>
+-Date: Sat, 28 Sep 2024 11:06:40 +0800
+-Subject: [PATCH] update time
+-
+----
+- Cargo.lock | 16 ++++++++++++----
+- 1 file changed, 12 insertions(+), 4 deletions(-)
+-
+-diff --git a/Cargo.lock b/Cargo.lock
+-index 282fe41..8b308d5 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -952,6 +952,12 @@ dependencies = [
+-  "minimal-lexical",
+- ]
+- 
+-+[[package]]
+-+name = "num-conv"
+-+version = "0.1.0"
+-+source = "registry+https://github.com/rust-lang/crates.io-index"
+-+checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
+-+
+- [[package]]
+- name = "object"
+- version = "0.32.2"
+-@@ -1313,12 +1319,13 @@ dependencies = [
+- 
+- [[package]]
+- name = "time"
+--version = "0.3.31"
+-+version = "0.3.36"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "f657ba42c3f86e7680e53c8cd3af8abbe56b5491790b46e22e19c0d57463583e"
+-+checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
+- dependencies = [
+-  "deranged",
+-  "itoa",
+-+ "num-conv",
+-  "powerfmt",
+-  "serde",
+-  "time-core",
+-@@ -1333,10 +1340,11 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+- 
+- [[package]]
+- name = "time-macros"
+--version = "0.2.16"
+-+version = "0.2.18"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "26197e33420244aeb70c3e8c78376ca46571bc4e701e4791c2cd9f57dcb3a43f"
+-+checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+- dependencies = [
+-+ "num-conv",
+-  "time-core",
+- ]
+- 
+--- 
+-2.46.0
+-
+diff --git a/pkgs/by-name/fi/figma-agent/package.nix b/pkgs/by-name/fi/figma-agent/package.nix
+index a342a7e56348..065558ad4cbb 100644
+--- a/pkgs/by-name/fi/figma-agent/package.nix
++++ b/pkgs/by-name/fi/figma-agent/package.nix
+@@ -6,23 +6,19 @@
+   fontconfig,
+   freetype,
+ }:
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "figma-agent";
+-  version = "0.3.2";
++  version = "0.3.2-unstable-2024-11-16";
+ 
+   src = fetchFromGitHub {
+     owner = "neetly";
+     repo = "figma-agent-linux";
+-    tag = version;
+-    sha256 = "sha256-iXLQOc8gomOik+HIIoviw19II5MD6FM0W5DT3aqtIcM=";
++    rev = "6709a1b7ffcbfb227472d8f017bfbbda77ddca7d";
++    sha256 = "sha256-Cq+ivyrj6wt7DEUM730BG44sMkpOMt4qxb+J3itVar4=";
+   };
+ 
+-  cargoPatches = [
+-    ./0001-update-time.patch
+-  ];
+-
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-4OAce76XCLlngC7BrX8eiQlHo+Mi2Tfrb9t1Rc/gSFA=";
++  cargoHash = "sha256-QdEs1zaQ2CQT50nIhKxtp7zpJfa64xQgOy3sTOUGmxk=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -34,11 +30,17 @@ rustPlatform.buildRustPackage rec {
+     freetype
+   ];
+ 
++  checkFlags = [
++    # All tests fail due to unavailable bindings
++    "--skip=figma-agent-freetype-sys"
++  ];
++
+   meta = {
++    description = "Figma Agent for Linux with a focus on performance";
+     homepage = "https://github.com/neetly/figma-agent-linux";
+-    description = "Figma Agent for Linux (a.k.a. Font Helper)";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ ercao ];
+     mainProgram = "figma-agent";
++    platforms = lib.platforms.linux;
+   };
+ }

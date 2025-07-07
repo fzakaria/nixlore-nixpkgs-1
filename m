@@ -1,52 +1,109 @@
-From: "Swarsel" <Swarsel@users.noreply.github.com>
+From: =?utf-8?q?Leon_Schwarz=C3=A4ugl?= <leon.schwarzaeugl@imba.oeaw.ac.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swayfx-unwrapped: 0.5 -> 0.5.3; scenefx: 0.2.1 -> 0.4.1
-Date: Mon, 07 Jul 2025 19:08:47 +0000
-Message-ID: <423292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swayfx-unwrapped: 0.5 -> 0.5.3; scenefx: 0.2.1 -> 0.4.1
+Date: Mon, 07 Jul 2025 19:08:48 +0000
+Message-ID: <423292.patch.21f99d521b51@nixpkgs.nixlore.dev>
+In-Reply-To: <423292@nixpkgs.nixlore.dev>
+References: <423292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423292/commits/21f99d521b515beb090958530b1cf1230ca90bb6
 X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-swayfx changelog: https://github.com/WillPower3309/swayfx/releases
-swayfx diff: https://github.com/WillPower3309/swayfx/compare/0.5...0.5.3
-
-scenefx changelog: https://github.com/wlrfx/scenefx/releases
-scenefx diff: https://github.com/wlrfx/scenefx/compare/0.2.1...0.4.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/sc/scenefx/package.nix          | 12 ++++++++----
+ pkgs/by-name/sw/swayfx-unwrapped/package.nix |  8 ++++----
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423292
-base-commit: e69f17b2fda2842ad65707ce3d3c65d62218dcd4
+diff --git a/pkgs/by-name/sc/scenefx/package.nix b/pkgs/by-name/sc/scenefx/package.nix
+index 68cfb21b6591..dcca05672071 100644
+--- a/pkgs/by-name/sc/scenefx/package.nix
++++ b/pkgs/by-name/sc/scenefx/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   meson,
+   ninja,
+-  wlroots_0_18,
++  wlroots_0_19,
+   scdoc,
+   pkg-config,
+   wayland,
+@@ -14,6 +14,8 @@
+   wayland-protocols,
+   libGL,
+   libgbm,
++  libxcb,
++  xcbutilwm,
+   validatePkgConfig,
+   testers,
+   wayland-scanner,
+@@ -21,13 +23,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "scenefx";
+-  version = "0.2.1";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wlrfx";
+     repo = "scenefx";
+     tag = finalAttrs.version;
+-    hash = "sha256-BLIADMQwPJUtl6hFBhh5/xyYwLFDnNQz0RtgWO/Ua8s=";
++    hash = "sha256-XD5EcquaHBg5spsN06fPHAjVCb1vOMM7oxmjZZ/PxIE=";
+   };
+ 
+   strictDeps = true;
+@@ -48,10 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
+     libGL
+     libxkbcommon
+     libgbm
++    libxcb
++    xcbutilwm
+     pixman
+     wayland
+     wayland-protocols
+-    wlroots_0_18
++    wlroots_0_19
+   ];
+ 
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+index fecda4c05bb8..9f08cd286321 100644
+--- a/pkgs/by-name/sw/swayfx-unwrapped/package.nix
++++ b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+@@ -25,7 +25,7 @@
+   scenefx,
+   wayland-scanner,
+   xcbutilwm,
+-  wlroots_0_18,
++  wlroots_0_19,
+   testers,
+   nixosTests,
+   # Used by the NixOS module:
+@@ -44,13 +44,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ;
+ 
+   pname = "swayfx-unwrapped";
+-  version = "0.5";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "WillPower3309";
+     repo = "swayfx";
+     tag = finalAttrs.version;
+-    hash = "sha256-gdab7zkjp/S7YVCP1t/OfOdUXZRwNvNSuRFGWEJScF8=";
++    hash = "sha256-TZNN5pQhH/10DfntCfGHL1kuAceLMYbxwa4RFq7OmrQ=";
+   };
+ 
+   patches =
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+     scenefx
+     wayland
+     wayland-protocols
+-    (wlroots_0_18.override { inherit (finalAttrs) enableXWayland; })
++    (wlroots_0_19.override { inherit (finalAttrs) enableXWayland; })
+   ] ++ lib.optionals finalAttrs.enableXWayland [ xcbutilwm ];
+ 
+   mesonFlags =

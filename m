@@ -1,35 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oboete: 0.1.9 -> 0.1.10
-Date: Mon, 07 Jul 2025 09:54:05 +0000
-Message-ID: <423157.c3044247691@nixpkgs.nixlore.dev>
-In-Reply-To: <423157@nixpkgs.nixlore.dev>
-References: <423157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uriparser: build from source repository, not from release tarball
+Date: Mon, 07 Jul 2025 09:54:36 +0000
+Message-ID: <423126.rc2189548482@nixpkgs.nixlore.dev>
+In-Reply-To: <423126.patch.f20b56066639@nixpkgs.nixlore.dev>
+References: <423126@nixpkgs.nixlore.dev> <423126.patch.f20b56066639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423157#issuecomment-3044247691
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423126#discussion_r2189548482
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ur/uriparser/package.nix b/pkgs/by-name/ur/uriparser/package.nix
+> @@ -1,32 +1,32 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [ cmake ];
+>  
+>    cmakeFlags = [
+>      "-DURIPARSER_BUILD_DOCS=OFF"
+> -  ] ++ lib.optional (!doCheck) "-DURIPARSER_BUILD_TESTS=OFF";
+> +  ] ++ lib.optionals (!finalAttrs.finalPackage.doCheck) [ "-DURIPARSER_BUILD_TESTS=OFF" ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 423157`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16113459403
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- oboete
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- oboete
+```suggestion
+  (lib.cmakeBool "URIPARSER_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+];
+```

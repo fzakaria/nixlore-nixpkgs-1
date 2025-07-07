@@ -1,29 +1,16 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sqlite-vec: init at 0.1.6
-Date: Mon, 07 Jul 2025 20:56:39 +0000
-Message-ID: <420393.rc2190998901@nixpkgs.nixlore.dev>
-In-Reply-To: <420393.rc2190928323@nixpkgs.nixlore.dev>
-References: <420393@nixpkgs.nixlore.dev> <420393.rc2190928323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail-enterprise: 0.12.4 -> 0.12.5
+Date: Mon, 07 Jul 2025 21:40:45 +0000
+Message-ID: <420056.c3046595629@nixpkgs.nixlore.dev>
+In-Reply-To: <420056@nixpkgs.nixlore.dev>
+References: <420056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420393#discussion_r2190998901
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420056#issuecomment-3046595629
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlite-vec/default.nix b/pkgs/development/python-modules/sqlite-vec/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +      url = "https://github.com/asg017/sqlite-vec/commit/608972c9dcbfc7f4583e99fd8de6e5e16da11081.patch";
-> +      hash = "sha256-8dfw7zs7z2FYh8DoAxurMYCDMOheg8Zl1XGcPw1A1BM=";
-> +      stripLen = 1;
-> +    })
-> +  ];
-> +
-> +  postPatch = ''
-> +    # This is the actual `sourceRoot` post-`fetchpatch`
-
-> Move all the comments :)
-
-Our comments crossed in the mail. ;) Please take a look now.
+This commit fixes the OSS build: https://github.com/stalwartlabs/stalwart/commit/861471fde4285b35c6ccc4720730e630ff84563c
+We could apply a patch with it to allow the update

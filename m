@@ -1,15 +1,23 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "Kabbone" <Kabbone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hopper: Fix libxml2 ABI breakage
-Date: Mon, 07 Jul 2025 07:31:45 +0000
-Message-ID: <420602.c3043800253@nixpkgs.nixlore.dev>
-In-Reply-To: <420602@nixpkgs.nixlore.dev>
-References: <420602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mautrix-whatsapp: upgrade default config
+Date: Mon, 07 Jul 2025 10:43:01 +0000
+Message-ID: <420722.rc2189667045@nixpkgs.nixlore.dev>
+In-Reply-To: <420722.rc2187768511@nixpkgs.nixlore.dev>
+References: <420722@nixpkgs.nixlore.dev> <420722.rc2187768511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420602#issuecomment-3043800253
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420722#discussion_r2189667045
+X-GitHub-Login: Kabbone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Enteee I see that you have removed Hopper from your personal configuration at some point. Would you still like to review this or is it fine for you if I post the PR in the "needs review" thread for someone else to take a look at?
+> diff --git a/nixos/modules/services/matrix/mautrix-whatsapp.nix b/nixos/modules/services/matrix/mautrix-whatsapp.nix
+> @@ -179,13 +221,13 @@ in
+>  
+>          umask 0177
+>          # 1. Overwrite registration tokens in config
+> -        # 2. If environment variable MAUTRIX_WHATSAPP_BRIDGE_LOGIN_SHARED_SECRET
+> +        # 2. If environment variable MAUTRIX_SIGNAL_BRIDGE_LOGIN_SHARED_SECRET
+
+missed, thx!

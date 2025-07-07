@@ -1,19 +1,15 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [25.05] ollama: 0.7.0 -> 0.9.5
-Date: Mon, 07 Jul 2025 23:45:47 +0000
-Message-ID: <423288.r2995571216@nixpkgs.nixlore.dev>
-In-Reply-To: <423288@nixpkgs.nixlore.dev>
-References: <423288@nixpkgs.nixlore.dev>
+Subject: Re: nixos/chrony: incorrect incompatibility assertion
+Date: Mon, 07 Jul 2025 23:46:39 +0000
+Message-ID: <423330.c3046850292@nixpkgs.nixlore.dev>
+In-Reply-To: <423330@nixpkgs.nixlore.dev>
+References: <423330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423288#pullrequestreview-2995571216
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423330#issuecomment-3046850292
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to merge after Linux CI passes
-
-Reviewed-by: abysssol <abysssol@users.noreply.github.com>
+Sorry, adding the assertion was an error. I incorrectly assumed mlock was needed for graphene-hardened to work since it was explicitly enabled in the test. This worked before somehow since the test was in fact passing previously on Hydra and only the version bump seems to have broken it? Not sure what went wrong there.

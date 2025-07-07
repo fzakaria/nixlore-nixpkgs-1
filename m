@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pecan: 1.6.0 -> 1.7.0
-Date: Mon, 07 Jul 2025 18:20:47 +0000
-Message-ID: <423280.patch.25a606201fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <423280@nixpkgs.nixlore.dev>
-References: <423280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colima: add lima-additional-guestagents to dependencies
+Date: Mon, 07 Jul 2025 18:22:40 +0000
+Message-ID: <423273.c3046139731@nixpkgs.nixlore.dev>
+In-Reply-To: <423273@nixpkgs.nixlore.dev>
+References: <423273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423280/commits/25a606201fe886f2b6d9fcd479be95311e35b504
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423273#issuecomment-3046139731
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pecan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
-index 243cd6c6da3a..8d4dd2318286 100644
---- a/pkgs/development/python-modules/pecan/default.nix
-+++ b/pkgs/development/python-modules/pecan/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "pecan";
--  version = "1.6.0";
-+  version = "1.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-X9RGlYPu0t7Te00QpHDhGl3j88lj3IeYTncuJcVv7T4=";
-+    hash = "sha256-feFb9KJgDcWEvtDyVDHf7WvyCnpbyTWkjSzlAGMzmBU=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423273`
+Commit: `e34d79f9d12642f53a1c2811e20b2848f6de8025`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- colima
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- colima
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- colima
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- colima

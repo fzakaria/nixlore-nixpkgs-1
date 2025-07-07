@@ -1,85 +1,45 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "dengelt" <dengelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hqplayerd: 5.5.0-13 -> 5.13.2-39
-Date: Mon, 07 Jul 2025 21:19:10 +0000
-Message-ID: <423315.patch.29f345eadcee@nixpkgs.nixlore.dev>
-In-Reply-To: <423315@nixpkgs.nixlore.dev>
-References: <423315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gthumb: build with libjxl
+Date: Mon, 07 Jul 2025 21:19:49 +0000
+Message-ID: <423316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423315/commits/29f345eadcee3d74da17334f665b7ea45442e3a6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423316
+X-GitHub-Login: dengelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hq/hqplayerd/package.nix | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+Build gthumb with libjxl support, so it can properly open JXL images
 
-diff --git a/pkgs/by-name/hq/hqplayerd/package.nix b/pkgs/by-name/hq/hqplayerd/package.nix
-index cd5d540f6114..17db1a3c8ac1 100644
---- a/pkgs/by-name/hq/hqplayerd/package.nix
-+++ b/pkgs/by-name/hq/hqplayerd/package.nix
-@@ -7,36 +7,34 @@
-   cairo,
-   fetchurl,
-   flac,
--  gcc12,
-+  gcc14,
-   gssdp,
-   gupnp,
-   gupnp-av,
-   lame,
-   libgmpris,
-   libusb-compat-0_1,
--  llvmPackages_14,
-+  llvmPackages_19,
-   mpg123,
-   rpmextract,
-   wavpack,
- 
-   callPackage,
--  rygel ? null,
--}@inputs:
-+}:
- let
--  # FIXME: Replace with gnome.rygel once hqplayerd releases a new version.
--  rygel-hqplayerd = inputs.rygel or (callPackage ./rygel.nix { });
-+  rygel-hqplayerd = callPackage ./rygel.nix { };
- in
- stdenv.mkDerivation rec {
-   pname = "hqplayerd";
--  version = "5.5.0-13";
-+  version = "5.13.2-39";
- 
-   src = fetchurl {
--    url = "https://www.signalyst.eu/bins/${pname}/fc37/${pname}-${version}.fc37.x86_64.rpm";
--    hash = "sha256-yfdgsQu2w56apq5lyD0JcEkM9/EtlfdZQ9I5x1BBOcU=";
-+    url = "https://www.signalyst.eu/bins/hqplayerd/fc37/hqplayerd-${version}.fc37.x86_64.rpm";
-+    hash = "sha256-4wB32xFYpGcBdLqSZFkNXoS7IerPS8f6KIpn13ulqUY=";
-   };
- 
-   unpackPhase = ''
--    ${rpmextract}/bin/rpmextract $src
-+    rpmextract $src
-   '';
- 
-   nativeBuildInputs = [
-@@ -49,7 +47,7 @@ stdenv.mkDerivation rec {
-     alsa-lib
-     cairo
-     flac
--    gcc12.cc.lib
-+    gcc14.cc.lib
-     rygel-hqplayerd
-     gssdp
-     gupnp
-@@ -57,7 +55,7 @@ stdenv.mkDerivation rec {
-     lame
-     libgmpris
-     libusb-compat-0_1
--    llvmPackages_14.openmp
-+    llvmPackages_19.openmp
-     mpg123
-     wavpack
-   ];
+I noticed gthumb couldn't properly display JXL images, and saw that it was not built with libjxl. Regarding the unchecked testing checkbox, I did not find any automated tests relating to gthumb, so I only tested manually. I'm very new to NixOS, maybe I missed them.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423316
+base-commit: 90d1463182d77a8379658da8dcfe4da75a7545c9

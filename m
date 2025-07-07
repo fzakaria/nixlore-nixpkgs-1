@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sm64ex: Executable not added into PATH.
-Date: Mon, 07 Jul 2025 04:36:38 +0000
-Message-ID: <422727.closed.1751862998@nixpkgs.nixlore.dev>
-In-Reply-To: <422727@nixpkgs.nixlore.dev>
-References: <422727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-modules/fastcov: Init at v1.16
+Date: Mon, 07 Jul 2025 04:45:11 +0000
+Message-ID: <423044.c3043461319@nixpkgs.nixlore.dev>
+In-Reply-To: <423044@nixpkgs.nixlore.dev>
+References: <423044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422727
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423044#issuecomment-3043461319
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+To make that issue close automatically, edit the PR body as "fixes NNNNNN"

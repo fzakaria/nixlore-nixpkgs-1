@@ -1,15 +1,15 @@
-From: "felifluid" <felifluid@users.noreply.github.com>
+From: "ArchercatNEO" <ArchercatNEO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-boot: sometimes "OSError: [Errno 5] Input/output error" on `nixos-rebuild switch/boot` / `swtich-to-configuration`
-Date: Mon, 07 Jul 2025 16:30:00 +0000
-Message-ID: <418157.c3045841620@nixpkgs.nixlore.dev>
-In-Reply-To: <418157@nixpkgs.nixlore.dev>
-References: <418157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {python313Packages.pyliblo,raysession}: drop
+Date: Mon, 07 Jul 2025 17:47:12 +0000
+Message-ID: <418499.c3046051711@nixpkgs.nixlore.dev>
+In-Reply-To: <418499@nixpkgs.nixlore.dev>
+References: <418499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418157#issuecomment-3045841620
-X-GitHub-Login: felifluid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418499#issuecomment-3046051711
+X-GitHub-Login: ArchercatNEO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Facing the same issue. Just started when modifying my nixos config. But even rolling it back doesn't seem to fix it. `dmesg` also shows the same errors and my `/boot` isn't out of space either.
+Superseded by #418925

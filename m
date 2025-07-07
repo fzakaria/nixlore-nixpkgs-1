@@ -1,17 +1,17 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: added support for plugin alias handling
-Date: Mon, 07 Jul 2025 13:50:30 +0000
-Message-ID: <417247.c3045276843@nixpkgs.nixlore.dev>
-In-Reply-To: <417247@nixpkgs.nixlore.dev>
-References: <417247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.optuna-dashboard: init at 0.18.0
+Date: Mon, 07 Jul 2025 18:56:19 +0000
+Message-ID: <417487.r2994982550@nixpkgs.nixlore.dev>
+In-Reply-To: <417487@nixpkgs.nixlore.dev>
+References: <417487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417247#issuecomment-3045276843
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417487#pullrequestreview-2994982550
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have squashed the commits to one.
+Approved.
 
-Thank you :)
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>

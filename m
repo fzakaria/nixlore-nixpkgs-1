@@ -1,46 +1,92 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] graalvm-oracle: 23.0.2 -> 24
-Date: Mon, 07 Jul 2025 03:25:13 +0000
-Message-ID: <423088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] graalvmPackages.graalvm-oracle: 23.0.2 -> 24
+Date: Mon, 07 Jul 2025 03:25:14 +0000
+Message-ID: <423088.patch.2ae4f14d255c@nixpkgs.nixlore.dev>
+In-Reply-To: <423088@nixpkgs.nixlore.dev>
+References: <423088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423088/commits/2ae4f14d255cc31f0fdba07926c89e4eea55345b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../development/compilers/graalvm/default.nix |  5 +++--
+ .../graalvm/graalvm-oracle/default.nix        |  2 +-
+ .../graalvm/graalvm-oracle/hashes.nix         | 20 +++++++++----------
+ 3 files changed, 14 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423088
-base-commit: 3cdf44d1c4ada594a942eb72cad5166193f1d5bb
+diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
+index 543ffceee8dc..fc404d46d164 100644
+--- a/pkgs/development/compilers/graalvm/default.nix
++++ b/pkgs/development/compilers/graalvm/default.nix
+@@ -23,11 +23,12 @@ lib.makeScope pkgs.newScope (
+ 
+     truffleruby = self.callPackage ./community-edition/truffleruby { };
+ 
+-    graalvm-oracle_23 = self.callPackage ./graalvm-oracle { version = "23"; };
++    graalvm-oracle_24 = self.callPackage ./graalvm-oracle { version = "24"; };
+     graalvm-oracle_17 = self.callPackage ./graalvm-oracle { version = "17"; };
+-    graalvm-oracle = self.graalvm-oracle_23;
++    graalvm-oracle = self.graalvm-oracle_24;
+   }
+   // lib.optionalAttrs config.allowAliases {
+     graalvm-oracle_22 = throw "GraalVM 22 is EOL, use a newer version instead";
++    graalvm-oracle_23 = throw "GraalVM 23 is EOL, use a newer version instead";
+   }
+ )
+diff --git a/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix b/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix
+index 2f362857a3c9..d700c8cb78e5 100644
+--- a/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix
++++ b/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix
+@@ -4,7 +4,7 @@
+   fetchurl,
+   graalvmPackages,
+   useMusl ? false,
+-  version ? "23",
++  version ? "24",
+ }:
+ 
+ graalvmPackages.buildGraalvm {
+diff --git a/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix b/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix
+index ea5de7396f10..d74cf3fd6a88 100644
+--- a/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix
++++ b/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix
+@@ -1,25 +1,25 @@
+ # To update, get the latest URLs from Archive Downloads, eg.
+-# https://www.oracle.com/java/technologies/javase/graalvm-jdk23-archive-downloads.html
++# https://www.oracle.com/java/technologies/javase/graalvm-jdk24-archive-downloads.html
+ # Then run this script:
+ # $ rg -No "(https://.+)\"" -r '$1' pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix | \
+ #   parallel -k 'echo {}; nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $(curl -s {}.sha256)'
+ {
+-  "23" = {
++  "24" = {
+     "aarch64-linux" = {
+-      hash = "sha256-VlB664/l7NWFQrPE3vEJvCXkEzKEJ0ck/HNU5pGGTwU=";
+-      url = "https://download.oracle.com/graalvm/23/archive/graalvm-jdk-23.0.2_linux-aarch64_bin.tar.gz";
++      hash = "sha256-YV3zrZOA7hzFiIb7y+ifDar0oZM4JWeuYKbDoCjcg0o=";
++      url = "https://download.oracle.com/graalvm/24/archive/graalvm-jdk-24_linux-aarch64_bin.tar.gz";
+     };
+     "x86_64-linux" = {
+-      hash = "sha256-2wmx/hi4PzOK+bMpFEN3SzFw2euhdTjOLuOcXm1gHfw=";
+-      url = "https://download.oracle.com/graalvm/23/archive/graalvm-jdk-23.0.2_linux-x64_bin.tar.gz";
++      hash = "sha256-rldxp7TvhAQeDZAI91SEn6sUqldGgeATDrJ2BvPfsBI=";
++      url = "https://download.oracle.com/graalvm/24/archive/graalvm-jdk-24_linux-x64_bin.tar.gz";
+     };
+     "x86_64-darwin" = {
+-      hash = "sha256-tFmfv9OUMEqE6UNb98ZzBp1P4MVl0tRNcPD29YBM6jU=";
+-      url = "https://download.oracle.com/graalvm/23/archive/graalvm-jdk-23.0.2_macos-x64_bin.tar.gz";
++      hash = "sha256-TIIOuVVPNzRN2WC+nv7vmHZc5B4flYpteJrjjiXrbRk=";
++      url = "https://download.oracle.com/graalvm/24/archive/graalvm-jdk-24_macos-x64_bin.tar.gz";
+     };
+     "aarch64-darwin" = {
+-      hash = "sha256-DmRLktA9Ob30hC43i4sicT+qpO2ujv/w2pkp0eBN0Ms=";
+-      url = "https://download.oracle.com/graalvm/23/archive/graalvm-jdk-23.0.2_macos-aarch64_bin.tar.gz";
++      hash = "sha256-rP4hiPk9RNwP6cDe5nZe2MXMeJzj8dZiXGjohqasg6s=";
++      url = "https://download.oracle.com/graalvm/24/archive/graalvm-jdk-24_macos-aarch64_bin.tar.gz";
+     };
+   };
+   "17" = {

@@ -1,19 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: remove dependencies on build time only dependencies
-Date: Mon, 07 Jul 2025 21:25:41 +0000
-Message-ID: <423266.c3046565915@nixpkgs.nixlore.dev>
-In-Reply-To: <423266@nixpkgs.nixlore.dev>
-References: <423266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victorialogs: 1.24.0 -> 1.25.0
+Date: Mon, 07 Jul 2025 21:28:09 +0000
+Message-ID: <423260.c3046570705@nixpkgs.nixlore.dev>
+In-Reply-To: <423260@nixpkgs.nixlore.dev>
+References: <423260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423266#issuecomment-3046565915
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423260#issuecomment-3046570705
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [salsa.debian.org/php-team/php/-/blob/debian/main/8.4/debian/patches/0033-In-phpize-also-copy-config.guess-config.sub-ltmain.s.patch?ref_type=tags](https://salsa.debian.org/php-team/php/-/blob/debian/main/8.4/debian/patches/0033-In-phpize-also-copy-config.guess-config.sub-ltmain.s.patch?ref_type=tags)
+So, i guess the version is now okay as far as i can tell. 
+Tested locally against a setup with journald-upload proxied via vlagent (to allow basic authentication) [i am considering upstreaming those changes also, but basically a copy how vmagent works].
 
-This link gives me 404.
+Be aware of https://github.com/VictoriaMetrics/VictoriaLogs/issues/409 which results in `victoria-logs -version` not showing a version and journal having a version dummy.
 
-Also, could you use commits instead of branches so that in the future, we can see which version this was based on?
+edit:
+The `-version` issue is solved by the latest push, its now showing a proper version

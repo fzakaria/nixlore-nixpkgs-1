@@ -1,39 +1,35 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mox: add updateScript
-Date: Mon, 07 Jul 2025 09:40:21 +0000
-Message-ID: <423158.patch.46697bcabc53@nixpkgs.nixlore.dev>
-In-Reply-To: <423158@nixpkgs.nixlore.dev>
-References: <423158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apko: 0.29.1 -> 0.29.2
+Date: Mon, 07 Jul 2025 09:43:07 +0000
+Message-ID: <423155.c3044210604@nixpkgs.nixlore.dev>
+In-Reply-To: <423155@nixpkgs.nixlore.dev>
+References: <423155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423158/commits/46697bcabc53e6582e746b08e1de8c5711b6982e
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423155#issuecomment-3044210604
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mox/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mox/package.nix b/pkgs/by-name/mo/mox/package.nix
-index a223f42d2634..bf9d26a53fdb 100644
---- a/pkgs/by-name/mo/mox/package.nix
-+++ b/pkgs/by-name/mo/mox/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -27,6 +28,8 @@ buildGoModule (finalAttrs: {
-     "-X github.com/mjl-/mox/moxvar.VersionBare=${finalAttrs.version}"
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Modern full-featured open source secure mail server for low-maintenance self-hosted email";
-     mainProgram = "mox";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423155`
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/16113354464
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- apko

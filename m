@@ -1,46 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pphack: add versionCheckHook
-Date: Mon, 07 Jul 2025 22:42:48 +0000
-Message-ID: <423329.patch.aab4b8a85e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <423329@nixpkgs.nixlore.dev>
-References: <423329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastmcp: 2.7.0 -> 2.8.0
+Date: Mon, 07 Jul 2025 22:44:20 +0000
+Message-ID: <423284.rc2191125429@nixpkgs.nixlore.dev>
+In-Reply-To: <423284.patch.ce6537ec0737@nixpkgs.nixlore.dev>
+References: <423284@nixpkgs.nixlore.dev> <423284.patch.ce6537ec0737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423329/commits/aab4b8a85e3d2a776ed661e9a66e5ddbe8462b81
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423284#discussion_r2191125429
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pp/pphack/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/development/python-modules/fastmcp/default.nix b/pkgs/development/python-modules/fastmcp/default.nix
+> @@ -69,6 +69,11 @@ buildPythonPackage rec {
+>    disabledTests = [
+>      # AssertionError: assert 'INFO' == 'DEBUG'
+>      "test_temporary_settings"
+> +    # Permission denied: '/homeless-shelter'
+> +    "test_oauth_literal_sets_up_oauth_shttp"
+> +    "test_oauth_literal_pass_direct_to_transport"
+> +    "test_oauth_literal_sets_up_oauth_sse"
+> +    "test_oauth_literal_pass_direct_to_transport_sse"
 
-diff --git a/pkgs/by-name/pp/pphack/package.nix b/pkgs/by-name/pp/pphack/package.nix
-index 82ea5c824af4..94a54d7ab23c 100644
---- a/pkgs/by-name/pp/pphack/package.nix
-+++ b/pkgs/by-name/pp/pphack/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -17,11 +18,15 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-smJp3GDo1KOrEjEJnxtyrlHmb/L70QqhDWjCZ4U1qJs=";
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   ldflags = [
-     "-s"
-     "-w"
-   ];
- 
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Client-Side Prototype Pollution Scanner";
-     homepage = "https://github.com/edoardottt/pphack";
+Here, the software tries to write (or read) in the `$HOME` directory.
+However, in the nix sandbox, by default, `$HOME` is set to `/homeless-shelter`, a non-writable folder`.
+
+To circumvent this, you can add `writableTmpDirAsHomeHook` to `nativeCheckInputs`.
+This hook will export the `$HOME` variable to some temporary writable directory.

@@ -1,51 +1,56 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mox: clean up & add updateScript and NGI team
-Date: Mon, 07 Jul 2025 09:40:18 +0000
-Message-ID: <423158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mox: use finalAttrs
+Date: Mon, 07 Jul 2025 09:40:19 +0000
+Message-ID: <423158.patch.f7a90b20d085@nixpkgs.nixlore.dev>
+In-Reply-To: <423158@nixpkgs.nixlore.dev>
+References: <423158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423158/commits/f7a90b20d08537073d71a1c9b77d3691c78e4158
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes 0 rebuilds.
-
-Related-to:
-- https://github.com/ngi-nix/ngipkgs/issues/1047
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/mo/mox/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423158
-base-commit: 83ac589bfaeb50201384274cb21cd91f5cd3ec8e
+diff --git a/pkgs/by-name/mo/mox/package.nix b/pkgs/by-name/mo/mox/package.nix
+index 8997a9604b75..69fdf396f202 100644
+--- a/pkgs/by-name/mo/mox/package.nix
++++ b/pkgs/by-name/mo/mox/package.nix
+@@ -4,14 +4,14 @@
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "mox";
+   version = "0.0.15";
+ 
+   src = fetchFromGitHub {
+     owner = "mjl-";
+     repo = "mox";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-apIV+nClXTUbmCssnvgG9UwpTNTHTe6FgLCxp14/s0A=";
+   };
+ 
+@@ -23,8 +23,8 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/mjl-/mox/moxvar.Version=${version}"
+-    "-X github.com/mjl-/mox/moxvar.VersionBare=${version}"
++    "-X github.com/mjl-/mox/moxvar.Version=${finalAttrs.version}"
++    "-X github.com/mjl-/mox/moxvar.VersionBare=${finalAttrs.version}"
+   ];
+ 
+   meta = {
+@@ -37,4 +37,4 @@ buildGoModule rec {
+       kotatsuyaki
+     ];
+   };
+-}
++})

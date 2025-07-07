@@ -1,30 +1,38 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckdb: 1.2.2 -> 1.3.2
-Date: Mon, 07 Jul 2025 14:07:21 +0000
-Message-ID: <409698.rc2190222398@nixpkgs.nixlore.dev>
-In-Reply-To: <409698.rc2145923425@nixpkgs.nixlore.dev>
-References: <409698@nixpkgs.nixlore.dev> <409698.rc2145923425@nixpkgs.nixlore.dev>
+Subject: Re: "SSL certificate problem: unable to get local issuer certificate" on several packages
+Date: Mon, 07 Jul 2025 14:31:11 +0000
+Message-ID: <409848.c3045434921@nixpkgs.nixlore.dev>
+In-Reply-To: <409848@nixpkgs.nixlore.dev>
+References: <409848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409698#discussion_r2190222398
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409848#issuecomment-3045434921
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-> @@ -35,21 +36,24 @@ buildPythonPackage rec {
->        substituteInPlace setup.py \
->          --replace-fail "ParallelCompile()" 'ParallelCompile("NIX_BUILD_CORES")' \
->          --replace-fail "define_macros.extend([('DUCKDB_EXTENSION_AUTOLOAD_DEFAULT', '1'), ('DUCKDB_EXTENSION_AUTOINSTALL_DEFAULT', '1')])" "pass"
-> +
-> +      substituteInPlace pyproject.toml \
-> +        --replace-fail 'setuptools_scm>=6.4,<8.0' 'setuptools_scm'
+Okay, I think I may have got it.
+I think the issue is that your nix-daemon does not inherit the impure `NIX_SSL_CERT_FILE` env var from your user, which is pretty common on linux.
 
-Hello, my I ask a few questions for my own understanding and learning? 
+To make FODs correctly inherit the impure env var, add this to your `/etc/nix/nix.conf`
+```
+experimental-features = some-other-feature1 some-other-feature2 configurable-impure-env
+impure-env = NIX_SSL_CERT_FILE=/absolute/path/to/your/cert/bundle
+```
 
-Was this change necessary due to failures on a specific architecture?
+If you're using NixOS you can configure `nix.settings` in your nixos configuration:
+```nix
+nix.settings = {
+  experimental-features = [
+    "some-other-feature1"
+    "some-other-feature2"
+    "configurable-impure-env"
+  ];
+  impure-env = [ "NIX_SSL_CERT_FILE=/absolute/path/to/your/cert/bundle" ];
+};
+```
 
-When I attempted this update, I only encountered problems with `test/issues/general/test_17757.test`, and there was no need to modify other parts of the derivation. At least on aarch64 linux and macOS.
+Very, very hacky.
 
-Additionally, there is an excluded test, which is linked to an upstream issue that has now been closed, and the test passes. When should we take care of this type of cleanup? (I'm talking about `test/sql/copy/file_size_bytes.test`)
+There are currently discussions in some Nix and Lix development channels about making this automatically work.

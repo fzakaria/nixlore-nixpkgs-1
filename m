@@ -1,19 +1,17 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.2.17 -> 1.2.18
-Date: Mon, 07 Jul 2025 11:20:31 +0000
-Message-ID: <422643.r2993362275@nixpkgs.nixlore.dev>
-In-Reply-To: <422643@nixpkgs.nixlore.dev>
-References: <422643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop mrityunjaygr8
+Date: Mon, 07 Jul 2025 11:21:30 +0000
+Message-ID: <422990.c3044571092@nixpkgs.nixlore.dev>
+In-Reply-To: <422990@nixpkgs.nixlore.dev>
+References: <422990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422643#pullrequestreview-2993362275
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422990#issuecomment-3044571092
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sure, if you like to continue maintaining, please do so! Thanks for your quick response :)
 
-built and tested on `x86_64-linux`
-
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+As @mdaniels5757 mentioned above, please follow the instructions in the maintainers README to get another invite to the nixos org, so that you can be requested for review in the future!

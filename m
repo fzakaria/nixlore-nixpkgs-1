@@ -1,48 +1,86 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eudic: resolve inability to play pronunciation audio
-Date: Mon, 07 Jul 2025 22:12:54 +0000
-Message-ID: <423322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eudic: refactor
+Date: Mon, 07 Jul 2025 22:12:55 +0000
+Message-ID: <423322.patch.7b42cc31402a@nixpkgs.nixlore.dev>
+In-Reply-To: <423322@nixpkgs.nixlore.dev>
+References: <423322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423322/commits/7b42cc31402aac7cf97cd548bcfb34cc10a3d2e6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #423253
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/eu/eudic/package.nix | 27 ++++++++++++---------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423322
-base-commit: 41562f65b43882ebaca4e5a1e000a0d781bdc5ee
+diff --git a/pkgs/by-name/eu/eudic/package.nix b/pkgs/by-name/eu/eudic/package.nix
+index 6ec07789dcb4..7b7d59ad703b 100644
+--- a/pkgs/by-name/eu/eudic/package.nix
++++ b/pkgs/by-name/eu/eudic/package.nix
+@@ -1,9 +1,11 @@
+ {
+-  fetchurl,
++  lib,
+   stdenv,
++  fetchurl,
+   autoPatchelfHook,
++  desktop-file-utils,
++  dpkg,
+   makeWrapper,
+-  lib,
+   libnotify,
+   libX11,
+   libXScrnSaver,
+@@ -29,12 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "13.5.2";
+ 
+   src = fetchurl {
++    name = "eudic.deb";
+     url = "https://www.eudic.net/download/eudic.deb?v=${finalAttrs.version}";
+     hash = "sha256-UPkDRaqWF/oydH6AMo3t3PUT5VU961EPLcFb5XwOXVs=";
+   };
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
++    desktop-file-utils
++    dpkg
+     makeWrapper
+   ];
+ 
+@@ -59,28 +64,20 @@ stdenv.mkDerivation (finalAttrs: {
+     libgbm
+   ];
+ 
+-  unpackPhase = ''
+-    ar x $src
+-    tar xf data.tar.xz
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out
+-    cp -r usr/* $out/
+-
++    rm -r usr/share/icons
++    desktop-file-edit usr/share/applications/eusoft-eudic.desktop \
++      --set-key="Exec" --set-value="eudic %F"
++    mkdir -p $out/bin
++    cp -r usr/share $out/share
+     makeWrapper $out/share/eusoft-eudic/eudic $out/bin/eudic \
+       --inherit-argv0
+ 
+     runHook postInstall
+   '';
+ 
+-  postFixup = ''
+-    substituteInPlace $out/share/applications/eusoft-eudic.desktop \
+-      --replace-fail '/usr/share/eusoft-eudic/AppRun' 'eudic'
+-  '';
+-
+   meta = {
+     description = "Authoritative English Dictionary Software Essential Tools for English Learners";
+     homepage = "https://www.eudic.net/v4/en/app/eudic";

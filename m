@@ -1,15 +1,19 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spaceship-prompt: 4.18.0 -> 4.19.0
-Date: Mon, 07 Jul 2025 11:25:51 +0000
-Message-ID: <419871.c3044585732@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 11:25:58 +0000
+Message-ID: <419871.c3044586084@nixpkgs.nixlore.dev>
 In-Reply-To: <419871@nixpkgs.nixlore.dev>
 References: <419871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419871#issuecomment-3044585732
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419871#issuecomment-3044586084
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+GitHub API error (#371492):
+@nyanloutre merge failed:
+```
+403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
+```

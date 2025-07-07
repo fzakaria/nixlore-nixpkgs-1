@@ -1,36 +1,31 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] librecast: fix license
-Date: Mon, 07 Jul 2025 13:21:17 +0000
-Message-ID: <423201.patch.289764f4eb0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] librecast: add ngi team
+Date: Mon, 07 Jul 2025 13:21:18 +0000
+Message-ID: <423201.patch.8e27aa894075@nixpkgs.nixlore.dev>
 In-Reply-To: <423201@nixpkgs.nixlore.dev>
 References: <423201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423201/commits/289764f4eb0c706a17b8ffacb804f0ad4e5e4fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423201/commits/8e27aa89407589a136c295907cdc0fd7acde93fa
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 829db1ebd752d9f59ed4b5bff4c7e00d469c58b2)
+(cherry picked from commit aef40445c1bc9fc4a4121879f7c70ce55782eb27)
 ---
- pkgs/by-name/li/librecast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/librecast/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/librecast/package.nix b/pkgs/by-name/li/librecast/package.nix
-index 12ef09231727..1c652edb2757 100644
+index 1c652edb2757..09788ebe8f46 100644
 --- a/pkgs/by-name/li/librecast/package.nix
 +++ b/pkgs/by-name/li/librecast/package.nix
-@@ -29,9 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://codeberg.org/librecast/librecast/src/tag/v${finalAttrs.version}/CHANGELOG.md";
-     description = "IPv6 multicast library";
-     homepage = "https://librecast.net/librecast.html";
--    license = [
--      lib.licenses.gpl2
--      lib.licenses.gpl3
-+    license = with lib.licenses; [
-+      gpl2Only
-+      gpl3Only
+@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+       jasonodoom
+       jleightcap
      ];
-     maintainers = with lib.maintainers; [
-       albertchae
++    teams = with lib.teams; [ ngi ];
+     platforms = lib.platforms.gnu;
+   };
+ })

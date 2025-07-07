@@ -1,50 +1,66 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.beziers: fix darwin build
-Date: Mon, 07 Jul 2025 08:45:08 +0000
-Message-ID: <423150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.beziers: modernize
+Date: Mon, 07 Jul 2025 08:45:09 +0000
+Message-ID: <423150.patch.5e40f9bfee56@nixpkgs.nixlore.dev>
+In-Reply-To: <423150@nixpkgs.nixlore.dev>
+References: <423150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423150/commits/5e40f9bfee56f2c7924a005a422a7b4924cb9ecf
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #423083
-
-I have disabled a test that is failing on darwin. Seems like it has something to do with recursion depth, but I'm not sure how to fix it. `ulimit` didn't seem to help or I didn't set it correctly.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../development/python-modules/beziers/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423150
-base-commit: 9f902ee89a02b598f9008c3fce2dc87e271c94ba
+diff --git a/pkgs/development/python-modules/beziers/default.nix b/pkgs/development/python-modules/beziers/default.nix
+index e0fdaaca9c0a..929ba75ae225 100644
+--- a/pkgs/development/python-modules/beziers/default.nix
++++ b/pkgs/development/python-modules/beziers/default.nix
+@@ -5,6 +5,7 @@
+   dotmap,
+   matplotlib,
+   pyclipper,
++  setuptools,
+   unittestCheckHook,
+   gitUpdater,
+ }:
+@@ -12,9 +13,8 @@
+ buildPythonPackage rec {
+   pname = "beziers";
+   version = "0.6.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  # PyPI doesn't have a proper source tarball, fetch from Github instead
+   src = fetchFromGitHub {
+     owner = "simoncozens";
+     repo = "beziers.py";
+@@ -22,7 +22,9 @@ buildPythonPackage rec {
+     hash = "sha256-NjmWsRz/NPPwXPbiSaOeKJMrYmSyNTt5ikONyAljgvM=";
+   };
+ 
+-  propagatedBuildInputs = [ pyclipper ];
++  build-system = [ setuptools ];
++
++  dependencies = [ pyclipper ];
+ 
+   nativeCheckInputs = [
+     dotmap
+@@ -37,10 +39,10 @@ buildPythonPackage rec {
+ 
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python library for manipulating Bezier curves and paths in fonts";
+     homepage = "https://github.com/simoncozens/beziers.py";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ danc86 ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ danc86 ];
+   };
+ }

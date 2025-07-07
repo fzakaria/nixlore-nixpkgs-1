@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umu-launcher-unwrapped: 1.2.6 -> 1.2.7
-Date: Mon, 07 Jul 2025 21:46:20 +0000
-Message-ID: <422875.c3046605526@nixpkgs.nixlore.dev>
-In-Reply-To: <422875@nixpkgs.nixlore.dev>
-References: <422875@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_umu-launcher_1.2.6_=E2=86=92_1.2.7?=
+Date: Mon, 07 Jul 2025 21:46:43 +0000
+Message-ID: <422769.closed.1751924803@nixpkgs.nixlore.dev>
+In-Reply-To: <422769@nixpkgs.nixlore.dev>
+References: <422769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422875#issuecomment-3046605526
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422769
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Closed.

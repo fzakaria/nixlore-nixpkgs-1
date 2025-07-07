@@ -1,19 +1,19 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
-Date: Mon, 07 Jul 2025 00:28:04 +0000
-Message-ID: <422562.c3043177273@nixpkgs.nixlore.dev>
-In-Reply-To: <422562@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: powerpanel
+Date: Mon, 07 Jul 2025 01:02:47 +0000
+Message-ID: <422956.c3043209463@nixpkgs.nixlore.dev>
+In-Reply-To: <422956@nixpkgs.nixlore.dev>
+References: <422956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3043177273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422956#issuecomment-3043209463
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it works with `collada-dom`, and the `osgdb_dae.so` file is correctly generated :)
+> Apologies for not auto labeling this ticket. I wasn't able to find an option for it under the New Issue menu.
 
-@marius851000: I've used your commits, but couldn't figure out how to preserve the authorship information when I edited them slightly. I've added your information to a `Co-authored-by` tag, which I hope is appropriate.
+That is because we removed the package request issue template to discourage new requests.
 
-![works](https://github.com/user-attachments/assets/5e929ac3-dada-43dd-8f78-5b05dd394957)
+I would recommend [packaging this yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and opening a pull request. Feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14) if you need any help.

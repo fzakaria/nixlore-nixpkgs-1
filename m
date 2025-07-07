@@ -1,209 +1,79 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GameDungeon" <GameDungeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coffea: 2025.3.0 -> 0.7.29
-Date: Mon, 07 Jul 2025 16:37:33 +0000
-Message-ID: <423243.c3045868291@nixpkgs.nixlore.dev>
-In-Reply-To: <423243@nixpkgs.nixlore.dev>
-References: <423243@nixpkgs.nixlore.dev>
+Subject: Godot: Allow for building games with other dotnet versions
+Date: Mon, 07 Jul 2025 16:38:43 +0000
+Message-ID: <423252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423243#issuecomment-3045868291
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423252
+X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.11)
 
-Command: `nixpkgs-review pr 423243`
+### Describe the bug
 
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16122124931
+I work on a godot game that uses dotnet 9 with godot instead of 8. On a general linux system this works if you have dotnet-9 installed, but does not work on Nix. In the past I overrided the dotnet input to 9 and everything worked. Now with the rewrite of the godot derivation that no-longer works, and I generally don't know how to get godot to build a dotnet 9 project.
 
----
-### `x86_64-linux`
+Adding dotnet-9 to nativeBuildInputs does not solve the issue.
 
-  :x: 4 packages failed to build:
+> System.IO.FileNotFoundException: Could not load file or assembly 'System.Runtime, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. The system cannot find the file specified.
 
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
+### Steps to reproduce
 
----
+1. Try and run a dotnet-9 godot game
 
-Error logs: `x86_64-linux`
+### Expected behaviour
 
-python312Packages.coffea
-<pre>pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built coffea-0.7.29-py2.py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/coffea-0.7.29...OK
-Repacking wheel as ./coffea-0.7.29-py2.py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for coffea-0.7.29-py2.py3-none-any.whl
-  - awkward<2,>=1.10.3 not satisfied by version 2.8.5
-  - numpy<2,>=1.18.0 not satisfied by version 2.3.0
-  - setuptools<71 not satisfied by version 80.7.1.post0
-  - uproot!=4.2.4,!=4.3.0,!=4.3.1,==4.*,>=4.1.6 not satisfied by version 5.6.2
-  - uproot3-methods not installed
-  - uproot3 not installed</pre>
+The editor opens and everything works
 
----
-### `aarch64-linux`
+### Screenshots
 
-  :x: 4 packages failed to build:
+_No response_
 
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.35, NixOS, 25.11 (Xantusia), 25.11.20250704.5c724ed`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/cd7fkv2r1nflz758r8bsnqfvkq7f72wj-source`
+
+### Notify maintainers
+
+@shiryel @corngood 
 
 ---
 
-Error logs: `aarch64-linux`
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-python312Packages.coffea
-<pre>pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built coffea-0.7.29-py2.py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/coffea-0.7.29...OK
-Repacking wheel as ./coffea-0.7.29-py2.py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for coffea-0.7.29-py2.py3-none-any.whl
-  - awkward<2,>=1.10.3 not satisfied by version 2.8.5
-  - numpy<2,>=1.18.0 not satisfied by version 2.3.0
-  - setuptools<71 not satisfied by version 80.7.1.post0
-  - uproot!=4.2.4,!=4.3.0,!=4.3.1,==4.*,>=4.1.6 not satisfied by version 5.6.2
-  - uproot3-methods not installed
-  - uproot3 not installed</pre>
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-
----
-
-Error logs: `x86_64-darwin`
-
-python312Packages.coffea
-<pre>pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built coffea-0.7.29-py2.py3-none-any.whl
-Finished creating a wheel...
-/nix/build/nix-build-python3.12-coffea-0.7.29.drv-0/source/dist /nix/build/nix-build-python3.12-coffea-0.7.29.drv-0/source
-Unpacking to: unpacked/coffea-0.7.29...OK
-Repacking wheel as ./coffea-0.7.29-py2.py3-none-any.whl...OK
-/nix/build/nix-build-python3.12-coffea-0.7.29.drv-0/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for coffea-0.7.29-py2.py3-none-any.whl
-  - awkward<2,>=1.10.3 not satisfied by version 2.8.5
-  - numpy<2,>=1.18.0 not satisfied by version 2.3.0
-  - setuptools<71 not satisfied by version 80.7.1.post0
-  - uproot!=4.2.4,!=4.3.0,!=4.3.1,==4.*,>=4.1.6 not satisfied by version 5.6.2
-  - uproot3-methods not installed
-  - uproot3 not installed</pre>
-
-python313Packages.coffea
-<pre>pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built coffea-0.7.29-py2.py3-none-any.whl
-Finished creating a wheel...
-/nix/build/nix-build-python3.13-coffea-0.7.29.drv-0/source/dist /nix/build/nix-build-python3.13-coffea-0.7.29.drv-0/source
-Unpacking to: unpacked/coffea-0.7.29...OK
-Repacking wheel as ./coffea-0.7.29-py2.py3-none-any.whl...OK
-/nix/build/nix-build-python3.13-coffea-0.7.29.drv-0/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for coffea-0.7.29-py2.py3-none-any.whl
-  - awkward<2,>=1.10.3 not satisfied by version 2.8.5
-  - numpy<2,>=1.18.0 not satisfied by version 2.3.0
-  - setuptools<71 not satisfied by version 80.7.1.post0
-  - uproot!=4.2.4,!=4.3.0,!=4.3.1,==4.*,>=4.1.6 not satisfied by version 5.6.2
-  - uproot3-methods not installed
-  - uproot3 not installed</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python313Packages.coffea
-- python313Packages.coffea.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python312Packages.coffea
-<pre>pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built coffea-0.7.29-py2.py3-none-any.whl
-Finished creating a wheel...
-/nix/build/nix-build-python3.12-coffea-0.7.29.drv-0/source/dist /nix/build/nix-build-python3.12-coffea-0.7.29.drv-0/source
-Unpacking to: unpacked/coffea-0.7.29...OK
-Repacking wheel as ./coffea-0.7.29-py2.py3-none-any.whl...OK
-/nix/build/nix-build-python3.12-coffea-0.7.29.drv-0/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for coffea-0.7.29-py2.py3-none-any.whl
-  - awkward<2,>=1.10.3 not satisfied by version 2.8.5
-  - numpy<2,>=1.18.0 not satisfied by version 2.3.0
-  - setuptools<71 not satisfied by version 80.7.1.post0
-  - uproot!=4.2.4,!=4.3.0,!=4.3.1,==4.*,>=4.1.6 not satisfied by version 5.6.2
-  - uproot3-methods not installed
-  - uproot3 not installed</pre>
-
-python313Packages.coffea
-<pre>pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built coffea-0.7.29-py2.py3-none-any.whl
-Finished creating a wheel...
-/nix/build/nix-build-python3.13-coffea-0.7.29.drv-0/source/dist /nix/build/nix-build-python3.13-coffea-0.7.29.drv-0/source
-Unpacking to: unpacked/coffea-0.7.29...OK
-Repacking wheel as ./coffea-0.7.29-py2.py3-none-any.whl...OK
-/nix/build/nix-build-python3.13-coffea-0.7.29.drv-0/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for coffea-0.7.29-py2.py3-none-any.whl
-  - awkward<2,>=1.10.3 not satisfied by version 2.8.5
-  - numpy<2,>=1.18.0 not satisfied by version 2.3.0
-  - setuptools<71 not satisfied by version 80.7.1.post0
-  - uproot!=4.2.4,!=4.3.0,!=4.3.1,==4.*,>=4.1.6 not satisfied by version 5.6.2
-  - uproot3-methods not installed
-  - uproot3 not installed</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/423252

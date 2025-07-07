@@ -1,13 +1,13 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Mon, 07 Jul 2025 08:45:28 +0000
-Message-ID: <371092.rc2189390683@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 11:01:36 +0000
+Message-ID: <371092.rc2189727030@nixpkgs.nixlore.dev>
 In-Reply-To: <371092.rc2187029651@nixpkgs.nixlore.dev>
 References: <371092@nixpkgs.nixlore.dev> <371092.rc2187029651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2189390683
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2189727030
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Should I get rid of the variants then? And should I add stuff to lib.systems.examples or not?
+It sounds like we don't have a firm enough answer, so I'd say whatever you prefer.

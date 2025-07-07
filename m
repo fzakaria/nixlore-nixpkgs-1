@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jaq: add ngi team
-Date: Mon, 07 Jul 2025 22:22:09 +0000
-Message-ID: <423308.merged.1751926929@nixpkgs.nixlore.dev>
-In-Reply-To: <423308@nixpkgs.nixlore.dev>
-References: <423308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers/scripts/haskell: unify pkg set update into single commit
+Date: Mon, 07 Jul 2025 22:24:35 +0000
+Message-ID: <423221.rc2191097986@nixpkgs.nixlore.dev>
+In-Reply-To: <423221.rc2191030964@nixpkgs.nixlore.dev>
+References: <423221@nixpkgs.nixlore.dev> <423221.rc2191030964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423308
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423221#discussion_r2191097986
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f346cfaab1aa7324de492ac1e0e7a85c0a5d4cc2.
+> diff --git a/maintainers/scripts/haskell/update-package-set.sh b/maintainers/scripts/haskell/update-package-set.sh
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +# Prefer Stackage version diff in the commit header, fall back to Hackage
+> +if [[ -n "$stackage_diff" ]]; then
+> +  commit_message="haskellPackages: stackage $stackage_diff"
+> +  if [[ -n "$hackage_diff" ]]; then
+> +    commit_message="$commit_message"'
+> +
+> +all-cabal-hashes: '"$hackage_diff"
+
+Was unnecessary, removed.

@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "chris-kruining" <chris-kruining@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/LANraragi: Add `openFirewall` option
-Date: Mon, 07 Jul 2025 14:19:21 +0000
-Message-ID: <421882.c3045392743@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 14:37:57 +0000
+Message-ID: <421882.c3045458651@nixpkgs.nixlore.dev>
 In-Reply-To: <421882@nixpkgs.nixlore.dev>
 References: <421882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421882#issuecomment-3045392743
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421882#issuecomment-3045458651
+X-GitHub-Login: chris-kruining
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And rename the commit (both commits and PRs should be titled according to conventions). The code is good tho
+@acid-bong done, I'll be more precise in the future. Thanks for your patience!

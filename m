@@ -1,15 +1,20 @@
-From: "petertriho" <petertriho@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish-lsp: 1.0.9-1 -> 1.0.9
-Date: Mon, 07 Jul 2025 10:58:33 +0000
-Message-ID: <423166.c3044501249@nixpkgs.nixlore.dev>
-In-Reply-To: <423166@nixpkgs.nixlore.dev>
-References: <423166@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.05]_llvmPackages=5Fgit:_21.0.0?= =?utf-8?q?-unstable-2025-06-29_->_21.0.0-unstable-2025-=E2=80=A6?=
+Date: Mon, 07 Jul 2025 11:03:28 +0000
+Message-ID: <423171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423166#issuecomment-3044501249
-X-GitHub-Login: petertriho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423171
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not an update
+Bot-based backport to `release-25.05`, triggered by a label in #423103.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423171
+base-commit: 551dcb65920d45235e40a3bca1fd241bc1377d26

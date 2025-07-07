@@ -1,47 +1,27 @@
-From: "Tim Dengel" <tim.dengel.debian@gmail.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gthumb: build with libjxl
-Date: Mon, 07 Jul 2025 21:19:50 +0000
-Message-ID: <423316.patch.5ca4c0c09d72@nixpkgs.nixlore.dev>
-In-Reply-To: <423316@nixpkgs.nixlore.dev>
-References: <423316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers/scripts/haskell: unify pkg set update into single commit
+Date: Mon, 07 Jul 2025 21:22:24 +0000
+Message-ID: <423221.rc2191030964@nixpkgs.nixlore.dev>
+In-Reply-To: <423221.patch.b6e8057a4d18@nixpkgs.nixlore.dev>
+References: <423221@nixpkgs.nixlore.dev> <423221.patch.b6e8057a4d18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423316/commits/5ca4c0c09d72a84b0d4eea2192a42008d7c5ccfc
-X-GitHub-Login: dengelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423221#discussion_r2191030964
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build gthumb with libjxl support, so it can properly open JXL images
----
- pkgs/by-name/gt/gthumb/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/maintainers/scripts/haskell/update-package-set.sh b/maintainers/scripts/haskell/update-package-set.sh
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +# Prefer Stackage version diff in the commit header, fall back to Hackage
+> +if [[ -n "$stackage_diff" ]]; then
+> +  commit_message="haskellPackages: stackage $stackage_diff"
+> +  if [[ -n "$hackage_diff" ]]; then
+> +    commit_message="$commit_message"'
+> +
+> +all-cabal-hashes: '"$hackage_diff"
 
-diff --git a/pkgs/by-name/gt/gthumb/package.nix b/pkgs/by-name/gt/gthumb/package.nix
-index 8f8e610c5ba7..7473b14d885e 100644
---- a/pkgs/by-name/gt/gthumb/package.nix
-+++ b/pkgs/by-name/gt/gthumb/package.nix
-@@ -19,6 +19,7 @@
-   gtk3,
-   gsettings-desktop-schemas,
-   libchamplain,
-+  libjxl,
-   librsvg,
-   libwebp,
-   libX11,
-@@ -74,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libchamplain
-     libheif
-     libjpeg
-+    libjxl
-     libraw
-     librsvg
-     libsecret
-@@ -85,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   mesonFlags = [
-     "-Dlibchamplain=true"
-+    "-Dlibjxl=true"
-     (lib.mesonBool "webservices" withWebservices)
-   ];
- 
+Oh, boy. Took me a while to grok this syntax … 😆

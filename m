@@ -1,29 +1,28 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.ruamel-yaml: some improvements
-Date: Mon, 07 Jul 2025 00:04:10 +0000
-Message-ID: <421313.rc2188748357@nixpkgs.nixlore.dev>
-In-Reply-To: <421313@nixpkgs.nixlore.dev>
-References: <421313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 13.0.10 -> 14.0.5
+Date: Mon, 07 Jul 2025 00:41:29 +0000
+Message-ID: <421369.rc2188762708@nixpkgs.nixlore.dev>
+In-Reply-To: <421369.rc2187012465@nixpkgs.nixlore.dev>
+References: <421369@nixpkgs.nixlore.dev> <421369.rc2187012465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421313#discussion_r2188748357
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421369#discussion_r2188762708
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
-> @@ -3,39 +3,37 @@
+> diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
+> @@ -7,25 +7,65 @@
 > [...]
-> +        insecureArgStr = lib.optionalString (!(lib.hasPrefix "https" url)) "--insecure";
->  
-> -    inherit url rev;
-> -    inherit preferLocalBuild;
-> -  }
-> +        outputHashAlgo = if hash != null then null else "sha256";
-> +        outputHashMode = "recursive";
-> +        outputHash = args.hash or args.sha256 or lib.fakeSha256;
+> +      # This means only the root lockfile is checked for consistancy,
+> +      # but that should not be an issue.
+> +      cp package-lock.json $out
+> +    '';
+> +
+> +    dontInstall = true;
+> +
+> +    outputHash = "sha256-hA4MqRbdgpZ1REH3Ui3dGBSidgeM3yMb+ko5Rve0rBg=";
 
-Nit: `lib.fakeSha256` should be replaced with `lib.fakeHash`, and the `outputHashAlgo` should also be specified when `hash = ""`.
-
-We need to decide if we would like to override `hash` or `outputHash`, and reference the corresponding hash variable when deciding on `outputHashAlgo`.
+I updated the commit to use `normalizeHash`.
+Let me know if I am misusing it.

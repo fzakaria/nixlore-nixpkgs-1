@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.watchdog: fix `checkPhase` on sandboxed Darwin
-Date: Mon, 07 Jul 2025 09:27:19 +0000
-Message-ID: <390494.closed.1751880439@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jul 2025 09:27:20 +0000
+Message-ID: <390494.reopened.1751880440@nixpkgs.nixlore.dev>
 In-Reply-To: <390494@nixpkgs.nixlore.dev>
 References: <390494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,16 +1,18 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NixOS test framework: add overriding methods
-Date: Mon, 07 Jul 2025 17:31:10 +0000
-Message-ID: <421480.c3046013364@nixpkgs.nixlore.dev>
-In-Reply-To: <421480@nixpkgs.nixlore.dev>
-References: <421480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
+Date: Mon, 07 Jul 2025 18:03:01 +0000
+Message-ID: <421115.c3046090525@nixpkgs.nixlore.dev>
+In-Reply-To: <421115@nixpkgs.nixlore.dev>
+References: <421115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421480#issuecomment-3046013364
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#issuecomment-3046090525
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`discoverTests` and `callTest`. This is at least the third time they come up after a seemingly innocuous change.
-When the `runTest` migration is complete we'll finally get rid of that, but for now I'll try and find a workaround again.
+Okay, so I applied suggestion about glibc, fixed missing header on ncurses and we discussed pkg-config patch upstreaming. And here is succesful build: [gcc-14](https://builds.sr.ht/~kaction/job/1525751), [gcc-15](https://builds.sr.ht/~kaction/job/1525830)
+@Ma27  Anything else before the PR can be merged?
+
+I'd rather bump bash and fix m4 in different PRs.

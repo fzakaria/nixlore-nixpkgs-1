@@ -1,17 +1,24 @@
-From: "afranchuk" <afranchuk@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreswan: remove afranchuk as maintainer
-Date: Mon, 07 Jul 2025 14:52:46 +0000
-Message-ID: <422191.c3045508734@nixpkgs.nixlore.dev>
-In-Reply-To: <422191@nixpkgs.nixlore.dev>
-References: <422191@nixpkgs.nixlore.dev>
+Subject: Re: elixir: build doesn't include source code for standard library
+Date: Mon, 07 Jul 2025 14:52:58 +0000
+Message-ID: <422529.c3045509379@nixpkgs.nixlore.dev>
+In-Reply-To: <422529@nixpkgs.nixlore.dev>
+References: <422529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422191#issuecomment-3045508734
-X-GitHub-Login: afranchuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422529#issuecomment-3045509379
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you want to remove your entry from `maintainers`? Or do you want to keep the opportunity to maintain smth in Nixpkgs?
+I haven't yet found how to update the path to the source that compile uses, but I did notice that elixir supports a flag for deterministic builds. Our current logic doesn't seem to be properly settings this flag, so the builds aren't currently deterministic. Fixing that yielded a different structure for `:compile`:
 
-I think it best to keep it (at least for this PR). I'd like to run and contribute to NixOS again sometime, circumstances don't make it easy right now :)
+```elixir
+iex(1)> Kernel.module_info(:compile)
+[version: ~c"8.6.1"]
+```
+
+This is nice because it drops all the build environment info, and is probably what we want, but this seems to be problematic for elixir-ls:
+
+https://github.com/elixir-lsp/elixir-ls/issues/1197

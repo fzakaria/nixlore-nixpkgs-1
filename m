@@ -1,26 +1,29 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v4l-utils: fix build for musl
-Date: Mon, 07 Jul 2025 18:45:17 +0000
-Message-ID: <422973.r2994957717@nixpkgs.nixlore.dev>
-In-Reply-To: <422973@nixpkgs.nixlore.dev>
-References: <422973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm.fetchDeps: ensure consistent permissions, add versioning
+Date: Mon, 07 Jul 2025 18:46:37 +0000
+Message-ID: <422975.rc2190810445@nixpkgs.nixlore.dev>
+In-Reply-To: <422975.patch.71e3980f188d@nixpkgs.nixlore.dev>
+References: <422975@nixpkgs.nixlore.dev> <422975.patch.71e3980f188d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422973#pullrequestreview-2994957717
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422975#discussion_r2190810445
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/default.nix b/pkgs/development/tools/pnpm/fetch-deps/default.nix
+> @@ -108,6 +117,23 @@ in
+> [...]
+> +            # To ensure stable derivations, we need to set permissions
+> +            # consistently, namely:
+> +            # * All files with `-exec` suffix have 555.
+> +            # * All other files have 444.
+> +            # * All folders have 555.
+> +            # See https://github.com/NixOS/nixpkgs/pull/350063
+> +            # See https://github.com/NixOS/nixpkgs/issues/422889
+> +            if [[ ${version} -ge 2 ]]; then
 
-Sorry for breaking the musl build.  muls is not really on my radar.
-
-I tested this, after cherry-picking the commit onto https://github.com/NixOS/nixpkgs/tree/e13c3c3628760473f7cf72d87e13e7f3c5a6f7e9 :
-
-* `pkgsMuls.v4l-utils` builds fine.
-* `dvbv5-zap` (from that musl build) is able to tune and record a DVB-S2 channel with my DVB hardware.
-
-While I can't test much more, this looks good and reasonable to me.
-
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+```suggestion
+            if [[ ${toString version} -ge 2 ]]; then
+```

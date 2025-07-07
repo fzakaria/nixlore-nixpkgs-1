@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redis: 8.0.2 -> 8.0.3
-Date: Mon, 07 Jul 2025 21:55:00 +0000
-Message-ID: <423320.patch.4a004775e636@nixpkgs.nixlore.dev>
-In-Reply-To: <423320@nixpkgs.nixlore.dev>
-References: <423320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: remove dependencies on build time only dependencies
+Date: Mon, 07 Jul 2025 22:03:59 +0000
+Message-ID: <423266.rc2191076170@nixpkgs.nixlore.dev>
+In-Reply-To: <423266@nixpkgs.nixlore.dev>
+References: <423266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423320/commits/4a004775e636ea0742846bc47b27fce3b6ef3608
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423266#discussion_r2191076170
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/php/copy-libtool-files-from-packages.diff b/pkgs/development/interpreters/php/copy-libtool-files-from-packages.diff
+> @@ -0,0 +1,45 @@
+> [...]
+> +@@ -5,6 +5,10 @@ dnl comments starting with # and empty newlines from the included files.
+> + m4_include([build/ax_check_compile_flag.m4])
+> + m4_include([build/ax_gcc_func_attribute.m4])
+> + m4_include([build/libtool.m4])
+> ++m4_include([build/ltoptions.m4])
+> ++m4_include([build/ltsugar.m4])
+> ++m4_include([build/ltversion.m4])
+> ++m4_include([build/lt~obsolete.m4])
 
-diff --git a/pkgs/by-name/re/redis/package.nix b/pkgs/by-name/re/redis/package.nix
-index ecaaf7dd772e..fde38883f7f5 100644
---- a/pkgs/by-name/re/redis/package.nix
-+++ b/pkgs/by-name/re/redis/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "redis";
--  version = "8.0.2";
-+  version = "8.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "redis";
-     tag = finalAttrs.version;
--    hash = "sha256-BZJEBp3M7Gw/6/fZjfaMfU777dFmMzAS4bDI06ErkSc=";
-+    hash = "sha256-e6pPsPz0huZyn14XO3uFUmJhBpMxhWLfyD0VBQXsJ1s=";
-   };
- 
-   patches = lib.optional useSystemJemalloc (fetchpatch2 {
+How will these work if you remove them?

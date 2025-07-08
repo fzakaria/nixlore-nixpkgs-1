@@ -1,36 +1,34 @@
-From: "Friedrich Altheide" <friedrich.altheide@w34you.de>
+From: "airRnot1106" <airRnot1106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager: 1.52.0 -> 1.52.1
-Date: Tue, 08 Jul 2025 13:46:32 +0000
-Message-ID: <423484.patch.51b1a4d21002@nixpkgs.nixlore.dev>
-In-Reply-To: <423484@nixpkgs.nixlore.dev>
-References: <423484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] similarity: 0.2.4 -> 0.3.1
+Date: Tue, 08 Jul 2025 13:47:49 +0000
+Message-ID: <423422.c3049044943@nixpkgs.nixlore.dev>
+In-Reply-To: <423422@nixpkgs.nixlore.dev>
+References: <423422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423484/commits/51b1a4d21002b236ec30dc82890605d4b6196ef8
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423422#issuecomment-3049044943
+X-GitHub-Login: airRnot1106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/networkmanager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 2feabeefa54a..a32da370bef2 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -60,11 +60,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "networkmanager";
--  version = "1.52.0";
-+  version = "1.52.1";
- 
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/${finalAttrs.version}/downloads/NetworkManager-${finalAttrs.version}.tar.xz";
--    hash = "sha256-NW8hoV2lHkIY/U0P14zqYeBnsRFqJc3e5K+d8FBi6S0=";
-+    hash = "sha256-ixIsc0k6cvK65SfBJc69h3EWcbkDUtvisXiKupV1rG8=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423422`
+Commit: `882fab6f25564dad4c3e8e8deeb39b18c1cc9472`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- similarity
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- similarity

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioamazondevices: 3.2.3 -> 3.2.8
-Date: Tue, 08 Jul 2025 18:38:38 +0000
-Message-ID: <423416.c3049944095@nixpkgs.nixlore.dev>
-In-Reply-To: <423416@nixpkgs.nixlore.dev>
-References: <423416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.holidays: 0.75 -> 0.76
+Date: Tue, 08 Jul 2025 18:40:09 +0000
+Message-ID: <423418.c3049947814@nixpkgs.nixlore.dev>
+In-Reply-To: <423418@nixpkgs.nixlore.dev>
+References: <423418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423416#issuecomment-3049944095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423418#issuecomment-3049947814
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,45 +16,58 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 423416`
-Commit: `7c0f6efda29b9814f1d5c37644627089a088e649`
+Command: `nixpkgs-review pr 423418`
+Commit: `9529c044c750e75b62ce51c28a2825bac3394fb6`
 
 ---
 ### `x86_64-linux`
 
   :x: 1 package failed to build:
 
-- home-assistant-component-tests.alexa_devices
+- home-assistant-component-tests.workday
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 17 packages built:
 
-- python312Packages.aioamazondevices
-- python312Packages.aioamazondevices.dist
-- python313Packages.aioamazondevices
-- python313Packages.aioamazondevices.dist
+- calcure
+- calcure.dist
+- home-assistant-component-tests.holiday
+- python312Packages.arelle
+- python312Packages.arelle-headless
+- python312Packages.arelle-headless.dist
+- python312Packages.arelle-headless.doc
+- python312Packages.arelle.dist
+- python312Packages.arelle.doc
+- python312Packages.holidays
+- python312Packages.holidays.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist
+- python313Packages.holidays
+- python313Packages.holidays.dist
+- python313Packages.prophet
+- python313Packages.prophet.dist
 
 ---
 
 Error logs: `x86_64-linux`
 
-home-assistant-component-tests.alexa_devices
-<pre>ERROR tests/components/alexa_devices/test_diagnostics.py::test_device_diagnostics - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_init.py::test_device_info - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_notify.py::test_all_entities - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_notify.py::test_notify_send_message[speak] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_notify.py::test_notify_send_message[announce] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_notify.py::test_offline_device - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_sensor.py::test_all_entities - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotConnect] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotRetrieveData] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotAuthenticate] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_sensor.py::test_offline_device - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[temperature-86-FAHRENHEIT-30.0-\xb0C] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[temperature-22.5-CELSIUS-22.5-\xb0C] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[illuminance-800-None-800-lx] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_switch.py::test_all_entities - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_switch.py::test_switch_dnd - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_switch.py::test_offline_device - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_utils.py::test_alexa_api_call_exceptions[CannotConnect-cannot_connect-CannotConnect()] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-ERROR tests/components/alexa_devices/test_utils.py::test_alexa_api_call_exceptions[CannotRetrieveData-cannot_retrieve_data-CannotRetrieveData()] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
-============================== 30 errors in 1.38s ==============================</pre>
+home-assistant-component-tests.workday
+<pre>            years=2025,
+        )
+        subdiv_aliases = country.get_subdivision_aliases()
+>       assert subdiv_aliases["GES"] == [  # codespell:ignore
+            "Alsace",
+            "Champagne-Ardenne",
+            "Lorraine",
+        ]
+E       KeyError: 'GES'
+
+country    = {datetime.date(2025, 1, 1): "New Year's Day", datetime.date(2025, 4, 21): 'Easter Monday', datetime.date(2025, 6, 9): ... 11, 1): "All Saints' Day", datetime.date(2025, 11, 11): 'Armistice Day', datetime.date(2025, 12, 25): 'Christmas Day'}
+subdiv_aliases = {'57': ['Moselle'], '6AE': ['Alsace'], '971': ['GP', 'GUA', 'Guadeloupe'], '972': ['MQ', 'Martinique'], ...}
+
+tests/components/workday/test_init.py:64: KeyError
+--------------------------- snapshot report summary ----------------------------
+2 snapshots passed.
+=========================== short test summary info ============================
+FAILED tests/components/workday/test_config_flow.py::test_form_province_no_alias - AssertionError: assert {'add_holiday...oliday'], ...} == {'add_holiday...ol...
+FAILED tests/components/workday/test_init.py::test_workday_subdiv_aliases - KeyError: 'GES'
+========================= 2 failed, 64 passed in 2.17s =========================</pre>

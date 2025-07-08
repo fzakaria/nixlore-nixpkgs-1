@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "ParsaNobahari" <ParsaNobahari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morph: install shell completions
-Date: Sat, 05 Jul 2025 21:24:33 +0000
-Message-ID: <374034.closed.1751750673@nixpkgs.nixlore.dev>
-In-Reply-To: <374034@nixpkgs.nixlore.dev>
-References: <374034@nixpkgs.nixlore.dev>
+Subject: Re: Package request: 3x-ui
+Date: Tue, 08 Jul 2025 17:19:10 +0000
+Message-ID: <373589.closed.1751995150@nixpkgs.nixlore.dev>
+In-Reply-To: <373589@nixpkgs.nixlore.dev>
+References: <373589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374034
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373589
+X-GitHub-Login: ParsaNobahari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

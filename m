@@ -1,60 +1,86 @@
-From: "emilylange" <git@emilylange.de>
+From: "aleloi" <aleloi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium,chromedriver: 138.0.7204.92 -> 138.0.7204.100
-Date: Tue, 08 Jul 2025 20:40:47 +0000
-Message-ID: <423608.patch.f977af9bcb96@nixpkgs.nixlore.dev>
-In-Reply-To: <423608@nixpkgs.nixlore.dev>
-References: <423608@nixpkgs.nixlore.dev>
+Subject: cudaPackages.nsight_compute: Could not find required target platform directory
+Date: Tue, 08 Jul 2025 20:42:07 +0000
+Message-ID: <423609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423608/commits/f977af9bcb96cdd6c3f75713cad8b1cd36a40974
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423609
+X-GitHub-Login: aleloi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2025/07/stable-channel-update-for-desktop.html
----
- .../networking/browsers/chromium/info.json       | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 7f6ee37d61a7..9efb34dec8fd 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,10 +1,10 @@
- {
-   "chromium": {
--    "version": "138.0.7204.92",
-+    "version": "138.0.7204.100",
-     "chromedriver": {
--      "version": "138.0.7204.93",
--      "hash_darwin": "sha256-Fo5N9rAgHSSnYxrcWMHRezLh8DKi+etZQNjwUKJn7dI=",
--      "hash_darwin_aarch64": "sha256-A46qZtWNli5IuR043RzrEQlNIyeddkyU+5/UJgg5SgU="
-+      "version": "138.0.7204.101",
-+      "hash_darwin": "sha256-ow+R2jcfm5tryB6UfnUNklVfLGc2Tzj2W6Nul6pRglI=",
-+      "hash_darwin_aarch64": "sha256-GGcDoSkH8Z4N8yOL77nNMtz3BY4lNwlD10SPhEBRpJI="
-     },
-     "deps": {
-       "depot_tools": {
-@@ -20,8 +20,8 @@
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "f079b9bc781e3c2adb1496ea1d72812deb0ddb3d",
--        "hash": "sha256-OiDdGapC/sjDZXItnFcCvOtA7TKzeHPK4EsYFMCMQJs=",
-+        "rev": "5f45b4744e3d5ba82c2ca6d942f1e7a516110752",
-+        "hash": "sha256-bI75IXPl6YeauK2oTnUURh1ch1H7KKw/QzKYZ/q6htI=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -246,8 +246,8 @@
-       },
-       "src/third_party/devtools-frontend/src": {
-         "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
--        "rev": "f8dfe8b36e516cef8a5a169e88d16480d8abdc68",
--        "hash": "sha256-7ygnGBAeiLxwbTx5s7LRs9+ZOe06tr8VFcSY5cVHnS4="
-+        "rev": "a6dbe06dafbad00ef4b0ea139ece1a94a5e2e6d8",
-+        "hash": "sha256-XkyJFRxo3ZTBGfKdTwSIo14SLNPQAKQvY4lEX03j6LM="
-       },
-       "src/third_party/dom_distiller_js/dist": {
-         "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",
+- Stable (25.05)
+
+### Describe the bug
+
+Can't start profiling an application. A warning in `ncu-ui` says that it's looking for `${pkgs.cudaPackages.nsight_compute}/bin/target/linux-desktop-glibc_2_11_3-x86/`, but the only folder that exists is `${pkgs.cudaPackages.nsight_compute}/bin/target/linux-desktop-glibc_2_11_3-x64`.
+
+### Steps to reproduce
+
+* `NIXPKGS_ALLOW_UNFREE=1` nix-shell -p cudaPackages.nsight_compute`
+* start `ncu-ui`
+* try to profile an application
+
+### Expected behaviour
+
+profiling works
+
+### Screenshots
+
+https://github.com/user-attachments/assets/073e4c48-68d3-45f4-ae3b-f6f4a3a453eb
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+Just running `ncu` also seems to have problems. It tries to find the stock sections in the wrong place, and there seems to not be any flag to override it:
+```
+==WARNING== Could not deploy stock section files to "/home/alex/Documents/NVIDIA Nsight Compute/2025.1.1/Sections".
+Set the HOME environment variable to a writable directory.
+==WARNING== Using "/nix/store/jy8y8ka4xfhbrci7fcnfvxawbfsjdfqd-nsight_compute-2025.1.1.2/bin/target/linux-desktop-glibc_2_11_3-x64/../../sections" instead.
+==WARNING== See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#faq.
+==WARNING== Failed to add default section search path /nix/store/jy8y8ka4xfhbrci7fcnfvxawbfsjdfqd-nsight_compute-2025.1.1.2/bin/target/linux-desktop-glibc_2_11_3-x64/../../sections.
+==ERROR== Failed to add rules search path /nix/store/jy8y8ka4xfhbrci7fcnfvxawbfsjdfqd-nsight_compute-2025.1.1.2/bin/target/linux-desktop-glibc_2_11_3-x64/../../sections.
+```
+The sections are one additional step up, in ../../../sections
+
+https://github.com/NixOS/nixpkgs/issues/288059 seems related but different
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.33, NixOS, 25.05 (Warbler), 25.05.805252.b43c397f6c21`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/q0b32kq4djk8iz4bs93hkz3ldrnbvfbb-nixos-25.05/nixos`
+
+### Notify maintainers
+
+@ConnorBaker @prusnak @samuela @SomeoneSerge
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/423609

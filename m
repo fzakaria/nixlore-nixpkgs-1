@@ -1,47 +1,117 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clink: init at 2024.12.07-unstable-2026-09-11
-Date: Tue, 08 Jul 2025 01:13:47 +0000
-Message-ID: <423352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clink: init at 2024.12.07-unstable-2026-09-11
+Date: Tue, 08 Jul 2025 01:13:48 +0000
+Message-ID: <423352.patch.f29c1d4e2b3d@nixpkgs.nixlore.dev>
+In-Reply-To: <423352@nixpkgs.nixlore.dev>
+References: <423352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423352/commits/f29c1d4e2b3dedaf1a1ec9a236fa2d4c619ca6c1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When working in a large, complex C/C++ code base, an invaluable navigation tool is [Cscope](http://cscope.sourceforge.net/). However, Cscope is showing its age and has some issues that prevent it from being the perfect assistant. [Clink](https://github.com/Smattr/clink) aims to bring the Cscope experience into the twenty-first century.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] ~~(Package updates) Added a release notes entry if the change is major or breaking~~
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] ~~(Module updates) Added a release notes entry if the change is significant~~
-  - [ ] ~~(Module addition) Added a release notes entry if adding a new NixOS module~~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/cl/clink/package.nix | 92 +++++++++++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clink/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423352
-base-commit: 0a494f9b3145bb2a317e94154708f0c85b119b62
+diff --git a/pkgs/by-name/cl/clink/package.nix b/pkgs/by-name/cl/clink/package.nix
+new file mode 100644
+index 000000000000..aa1b3564a605
+--- /dev/null
++++ b/pkgs/by-name/cl/clink/package.nix
+@@ -0,0 +1,92 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  xxd,
++  libllvm,
++  libclang,
++  sqlite,
++  python3,
++  makeBinaryWrapper,
++  vim,
++  which,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "clink";
++  version = "2024.12.07-unstable-2026-09-11";
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Smattr";
++    repo = "clink";
++    rev = "ad530fffe3f65df8c464f697d205c9c28d996cae";
++    hash = "sha256-QEVDgByQV26ershttx0gDMqkssKKPLcyI6oRAHGBFQ4=";
++    fetchSubmodules = true;
++  };
++
++  postPatch = ''
++    substituteInPlace libclink/CMakeLists.txt libclink/vimcat/libvimcat/CMakeLists.txt \
++      --replace-fail 'COMMAND /usr/bin/env true' 'COMMAND true'
++
++    patchShebangs --build libclink/src libclink/vimcat/libvimcat/src
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    xxd
++    libllvm
++    sqlite
++    python3
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [
++    libclang
++    sqlite
++    # Interpreter for the installed clink-repl and clink-vim scripts
++    python3
++  ];
++
++  # Clink refuses to run unless `which vim` succeeds
++  postInstall = ''
++    wrapProgram $out/bin/clink \
++      --suffix PATH : ${
++        lib.makeBinPath [
++          vim
++          which
++        ]
++      }
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  # Upstream reports the last tag
++  preVersionCheck = ''
++    version=${lib.head (lib.splitString "-" finalAttrs.version)}
++  '';
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    description = "Modern re-implementation of Cscope";
++    longDescription = ''
++      When working in a large, complex C/C++ code base, an invaluable
++      navigation tool is Cscope. However, Cscope is showing its age
++      and has some issues that prevent it from being the perfect
++      assistant. Clink aims to bring the Cscope experience into the
++      twenty-first century.
++    '';
++    homepage = "https://github.com/Smattr/clink";
++    changelog = "https://github.com/Smattr/clink/blob/${finalAttrs.src.rev}/CHANGELOG.rst";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ yiyu ];
++    mainProgram = "clink";
++    platforms = lib.platforms.unix;
++  };
++})

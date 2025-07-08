@@ -1,27 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport to release 25.05] carapace: 1.3.1 -> 1.3.3
-Date: Tue, 08 Jul 2025 15:47:05 +0000
-Message-ID: <422509.c3049464182@nixpkgs.nixlore.dev>
-In-Reply-To: <422509@nixpkgs.nixlore.dev>
-References: <422509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hostname-debian: set main program and use in more places
+Date: Tue, 08 Jul 2025 16:05:34 +0000
+Message-ID: <422282.c3049518037@nixpkgs.nixlore.dev>
+In-Reply-To: <422282@nixpkgs.nixlore.dev>
+References: <422282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422509#issuecomment-3049464182
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422282#issuecomment-3049518037
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422509`
-Commit: `de267e32d45a46971c074e012aa1fe43976bd946`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- carapace
+Yes, please limit it to whatever platforms wlroots supports.

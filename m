@@ -1,15 +1,49 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-saturn: 0-unstable-2025-06-22 -> 0-unstable-2025-07-01
-Date: Tue, 08 Jul 2025 12:43:41 +0000
-Message-ID: <423458.merged.1751978621@nixpkgs.nixlore.dev>
-In-Reply-To: <423458@nixpkgs.nixlore.dev>
-References: <423458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.1-alpha.13 -> 0.0.1-alpha.14
+Date: Tue, 08 Jul 2025 12:44:00 +0000
+Message-ID: <423462.c3048801988@nixpkgs.nixlore.dev>
+In-Reply-To: <423462@nixpkgs.nixlore.dev>
+References: <423462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423458
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423462#issuecomment-3048801988
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8778985a58e3c9ae709349a3e3ea70ba9902b014.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423462`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16143008225
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ty
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ty

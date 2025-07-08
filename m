@@ -1,18 +1,16 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.aiosignal: 1.3.2 -> 1.4.0
-Date: Tue, 08 Jul 2025 19:22:39 +0000
-Message-ID: <423580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.aiomisc: 17.7.7 -> 17.7.8
+Date: Tue, 08 Jul 2025 19:22:47 +0000
+Message-ID: <423581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423581
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiosignal/compare/v1.3.2...v1.4.0
-
-Changelog: https://github.com/aio-libs/aiosignal/blob/v1.4.0/CHANGES.rst
+Changelog: https://github.com/aiokitchen/aiomisc/blob/master/CHANGELOG.md
 
 ## Things done
 
@@ -46,5 +44,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/423580
-base-commit: 9566ad0520bb12d437d2df19c8b6954a467cca66
+GitHub: https://github.com/NixOS/nixpkgs/pull/423581
+base-commit: 1662129284d9d4da310e44b6a9cc905f23421f64

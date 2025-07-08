@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imgproxy: 3.28.0 -> 3.29.1
-Date: Tue, 08 Jul 2025 14:03:27 +0000
-Message-ID: <423491.patch.446f4c3fd1a5@nixpkgs.nixlore.dev>
-In-Reply-To: <423491@nixpkgs.nixlore.dev>
-References: <423491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcs: 5.28.1 -> 5.36.1
+Date: Tue, 08 Jul 2025 14:04:01 +0000
+Message-ID: <423463.c3049104072@nixpkgs.nixlore.dev>
+In-Reply-To: <423463@nixpkgs.nixlore.dev>
+References: <423463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423491/commits/446f4c3fd1a58d8200e6ed50443ef43f2fa45e51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423463#issuecomment-3049104072
+X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imgproxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Just updating the version string is not how you update a package. Because you didn't update the hashes, it was trying to build using the old cached sources.
+> 
+> I already have an open PR, I'll try to get it merged soon: #411185
+> 
+> I think you should close this PR and review mine so we can get it merged faster.
 
-diff --git a/pkgs/by-name/im/imgproxy/package.nix b/pkgs/by-name/im/imgproxy/package.nix
-index 599a1c41b572..eccc69f3b1ec 100644
---- a/pkgs/by-name/im/imgproxy/package.nix
-+++ b/pkgs/by-name/im/imgproxy/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "imgproxy";
--  version = "3.28.0";
-+  version = "3.29.1";
- 
-   src = fetchFromGitHub {
-     owner = "imgproxy";
-     repo = "imgproxy";
--    hash = "sha256-aI+rWXt+tioHFGBJk/RkYeo7JaV+10jurx7YKX448Yk=";
-+    hash = "sha256-GYRlEY9b55mj6RzyTB0Fn1rv3P5y+6cywgdxyIlyOnA=";
-     rev = "v${version}";
-   };
- 
--  vendorHash = "sha256-L18vxiFXBlKeipMm1N/c+F+zHDQYN5CHjYwa4xi9I3s=";
-+  vendorHash = "sha256-x4Q/w/PglVjhu5efRFdT4J7yvIlMkulrmb/2gQWOID4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+noted, i was somewhat confused why the update didn't update the hashes.

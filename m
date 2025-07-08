@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{pyhdfe,linearmodels}: init at {0.2.0,6.1}
-Date: Tue, 08 Jul 2025 03:19:01 +0000
-Message-ID: <421758.rc2191391827@nixpkgs.nixlore.dev>
-In-Reply-To: <421758.patch.35688eeb4312@nixpkgs.nixlore.dev>
-References: <421758@nixpkgs.nixlore.dev> <421758.patch.35688eeb4312@nixpkgs.nixlore.dev>
+Subject: Re: `lib.systems.equals` is inefficient
+Date: Tue, 08 Jul 2025 08:35:02 +0000
+Message-ID: <421579.c3047908244@nixpkgs.nixlore.dev>
+In-Reply-To: <421579@nixpkgs.nixlore.dev>
+References: <421579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421758#discussion_r2191391827
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421579#issuecomment-3047908244
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyhdfe/default.nix b/pkgs/development/python-modules/pyhdfe/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    tag = "v${version}";
-> +    hash = "sha256-UXVQHf4Nmq/zQZtPaLba4TShhpgPUBwPM+zCEa8qaKs=";
-> +  };
-> +
-> +  dependencies = [
-> +    numpy
-> +    scipy
-> +    setuptools
+> Though it’s worth noting that `lib.systems.equals` is often the wrong thing. I don’t know if `canExecute` is cheaper or more expensive.
 
-How is this needed? I didn't find it in the source code
+Yeah either `canExecute` or, I suspect, in some cases `equals` could probably also be replaced with `xxxPlatform.config != yyyPlatform.config`. Avoiding `.equals` as much as possible should be the best way to work around its inefficiencies.

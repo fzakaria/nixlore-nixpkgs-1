@@ -1,31 +1,19 @@
-From: "Soham S Gumaste" <sgumas2@uic.edu>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] typo remnant from testing
-Date: Tue, 08 Jul 2025 22:30:00 +0000
-Message-ID: <423642.patch.0969c56af92a@nixpkgs.nixlore.dev>
-In-Reply-To: <423642@nixpkgs.nixlore.dev>
-References: <423642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naja: 0.1.16 -> 0.1.24
+Date: Tue, 08 Jul 2025 22:30:03 +0000
+Message-ID: <423638.r2999244821@nixpkgs.nixlore.dev>
+In-Reply-To: <423638@nixpkgs.nixlore.dev>
+References: <423638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423642/commits/0969c56af92ac90ac2f68753de00553e1bb4ed94
-X-GitHub-Login: SohamG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423638#pullrequestreview-2999244821
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 73e2233800cc..ff9334c9bd46 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -151,7 +151,7 @@
-   withQrencode ? true,
-   withRemote ? !stdenv.hostPlatform.isMusl,
-   withResolved ? true,
--  withRun0 ? true,
-+  withRun0 ? false,
-   withShellCompletions ? true,
-   withSysusers ? true,
-   withSysupdate ? true,
+Diff LGTM.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

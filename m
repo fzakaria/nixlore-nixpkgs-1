@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: 139.0.2 -> 140.0
-Date: Tue, 08 Jul 2025 17:54:03 +0000
-Message-ID: <423525.c3049822495@nixpkgs.nixlore.dev>
-In-Reply-To: <423525@nixpkgs.nixlore.dev>
-References: <423525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .mergify.yml: drop
+Date: Tue, 08 Jul 2025 17:54:21 +0000
+Message-ID: <423506.merged.1751997261@nixpkgs.nixlore.dev>
+In-Reply-To: <423506@nixpkgs.nixlore.dev>
+References: <423506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423525#issuecomment-3049822495
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423506
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closure size is back.  It runs fine to me so far, too.
+Merged into master as 93137f38f5a402ace820c4f428ce38c2c3a0c66f.

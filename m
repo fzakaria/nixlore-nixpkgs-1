@@ -1,47 +1,122 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] liberaforms: init at 4.1.2
-Date: Tue, 08 Jul 2025 16:13:47 +0000
-Message-ID: <423522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.flask-session2: init at 1.3.1
+Date: Tue, 08 Jul 2025 16:13:48 +0000
+Message-ID: <423522.patch.43ba96232d06@nixpkgs.nixlore.dev>
+In-Reply-To: <423522@nixpkgs.nixlore.dev>
+References: <423522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423522/commits/43ba96232d0670971913dcd74a362ef0b122f8d6
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Closes: https://github.com/ngi-nix/projects/issues/1379
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
+ .../python-modules/flask-session2/default.nix | 82 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-session2/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423522
-base-commit: c37890b1b65700ec2fb3857babfb248b28fb8dc6
+diff --git a/pkgs/development/python-modules/flask-session2/default.nix b/pkgs/development/python-modules/flask-session2/default.nix
+new file mode 100644
+index 000000000000..7a3457e97a47
+--- /dev/null
++++ b/pkgs/development/python-modules/flask-session2/default.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
++  cachelib,
++  flask,
++  pytz,
++
++  # tests
++  elasticsearch,
++  flask-sqlalchemy,
++  peewee,
++  pymemcache,
++  pymongo,
++  pytestCheckHook,
++  redis,
++  redisTestHook,
++}:
++
++buildPythonPackage rec {
++  pname = "flask-session2";
++  version = "1.3.1";
++  pyproject = true;
++
++  __darwinAllowLocalNetworking = true;
++
++  src = fetchFromGitHub {
++    owner = "christopherpickering";
++    repo = "flask-session2";
++    tag = "v${version}";
++    hash = "sha256-kxUuEirUG/jZlygKyQy2Sm7hmB331K2q8vBmcIbp7/s=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    cachelib
++    flask
++    pytz
++  ];
++
++  pythonRelaxDeps = [
++    "cachelib"
++    "flask"
++    "pytz"
++  ];
++
++  nativeCheckInputs = [
++    elasticsearch
++    flask-sqlalchemy
++    peewee
++    pymemcache
++    pymongo
++    pytestCheckHook
++    redis
++    redisTestHook
++  ];
++
++  disabledTests = [
++    "test_elasticsearch_session"
++    "test_flasksqlalchemy_session"
++    "test_flasksqlalchemy_session_with_signer"
++    "test_memcached_session"
++    "test_mongodb_session"
++    "test_session_use_signer"
++  ];
++
++  pythonImportsCheck = [ "flask_session" ];
++
++  meta = {
++    description = "Flask extension that adds support for server-side sessions";
++    homepage = "https://github.com/christopherpickering/flask-session2";
++    changelog = "https://github.com/christopherpickering/flask-session2/releases/tag/${version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad4c7649a292..8f5e38d309f4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5252,6 +5252,8 @@ self: super: with self; {
+ 
+   flask-session-captcha = callPackage ../development/python-modules/flask-session-captcha { };
+ 
++  flask-session2 = callPackage ../development/python-modules/flask-session2 { };
++
+   flask-simpleldap = callPackage ../development/python-modules/flask-simpleldap { };
+ 
+   flask-sock = callPackage ../development/python-modules/flask-sock { };

@@ -1,48 +1,69 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <jadel@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buck2: fix shell completion
-Date: Tue, 08 Jul 2025 19:53:34 +0000
-Message-ID: <423592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buck2: fix shell completion
+Date: Tue, 08 Jul 2025 19:53:35 +0000
+Message-ID: <423592.patch.3392aed1ad92@nixpkgs.nixlore.dev>
+In-Reply-To: <423592@nixpkgs.nixlore.dev>
+References: <423592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423592/commits/3392aed1ad92c9a25619f568e804e6ad4b2c8de9
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was caused by not running the hooks because of custom phase definitions.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This was caused by not running the hooks because of custom phase
+definitions.
 ---
+ pkgs/by-name/bu/buck2/package.nix | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423592
-base-commit: 5e727768c3590e6e05642954d36de4768c19f2b5
+diff --git a/pkgs/by-name/bu/buck2/package.nix b/pkgs/by-name/bu/buck2/package.nix
+index d4890b3460e4..38e5a37c2d70 100644
+--- a/pkgs/by-name/bu/buck2/package.nix
++++ b/pkgs/by-name/bu/buck2/package.nix
+@@ -108,13 +108,28 @@ stdenv.mkDerivation {
+   dontConfigure = true;
+   dontStrip = true;
+ 
+-  unpackPhase = "unzstd ${buck2-src} -o ./buck2 && unzstd ${rust-project-src} -o ./rust-project";
+-  buildPhase = "chmod +x ./buck2 && chmod +x ./rust-project";
+-  checkPhase = "./buck2 --version && ./rust-project --version";
++  unpackPhase = ''
++    runHook preUnpack
++    unzstd ${buck2-src} -o ./buck2
++    unzstd ${rust-project-src} -o ./rust-project
++    runHook postUnpack
++  '';
++  buildPhase = ''
++    runHook preBuild
++    chmod +x ./buck2 && chmod +x ./rust-project
++    runHook postBuild
++  '';
++  checkPhase = ''
++    runHook preCheck
++    ./buck2 --version && ./rust-project --version
++    runHook postCheck
++  '';
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     install -D buck2 $out/bin/buck2
+     install -D rust-project $out/bin/rust-project
++    runHook postInstall
+   '';
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd buck2 \
+@@ -149,7 +164,11 @@ stdenv.mkDerivation {
+       mit
+     ];
+     mainProgram = "buck2";
+-    maintainers = with lib.maintainers; [ thoughtpolice ];
++    maintainers = with lib.maintainers; [
++      thoughtpolice
++      lf-
++      _9999years
++    ];
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"

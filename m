@@ -1,28 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: Update Cmake setup hook docs about NIXPKGS_CMAKE_PREFIX_PATH
-Date: Fri, 04 Jul 2025 17:06:46 +0000
-Message-ID: <392395.rc2185800023@nixpkgs.nixlore.dev>
-In-Reply-To: <392395.patch.82f3d9b239f3@nixpkgs.nixlore.dev>
-References: <392395@nixpkgs.nixlore.dev> <392395.patch.82f3d9b239f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] ExpressVPN 3.52.0.2 -> 5.0.1.11498
+Date: Tue, 08 Jul 2025 07:59:58 +0000
+Message-ID: <392292.rc2191773872@nixpkgs.nixlore.dev>
+In-Reply-To: <392292.r2996444617@nixpkgs.nixlore.dev>
+References: <392292@nixpkgs.nixlore.dev> <392292.r2996444617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392395#discussion_r2185800023
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392292#discussion_r2191773872
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/cmake.section.md b/doc/hooks/cmake.section.md
-> @@ -5,7 +5,7 @@ Overrides the default configure phase to run the CMake command.
->  By default, we use the Make generator of CMake.
->  But when Ninja is also available as a `nativeBuildInput`, this setup hook will detect that and use the ninja generator.
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -471,7 +471,7 @@ In addition to numerous new and upgraded packages, this release includes the fol
 >  
-> -Dependencies are added automatically to `CMAKE_PREFIX_PATH` so that packages are correctly detected by CMake.
-> +Nix patches CMake to make CMake accept an environment variable `NIXPKGS_CMAKE_PREFIX_PATH` which is similar to `CMAKE_PREFIX_PATH`. Dependencies are added automatically to `NIXPKGS_CMAKE_PREFIX_PATH` so that packages are correctly detected by CMake.
+>  - [EVCC](https://evcc.io) is an EV charge controller with PV integration. It supports a multitude of chargers, meters, vehicle APIs and more and ties that together with a well-tested backend and a lightweight web frontend. Available as [services.evcc](#opt-services.evcc.enable).
+>  
+> -- [expressvpn](https://www.expressvpn.com), the CLI client for ExpressVPN. Available as [services.expressvpn](#opt-services.expressvpn.enable).
+> +- [expressvpn](https://www.expressvpn.com), the CLI client for ExpressVPN. Available as [services.expressvpn]. (Renamed to [services.expressvpn-service](#opt-services.expressvpn-service.enable) in ExpressVPN version 4 gui client).
 
-We have a "one sentence per line" rule:
-
-```suggestion
-Nix patches CMake to make CMake accept an environment variable `NIXPKGS_CMAKE_PREFIX_PATH` which is similar to `CMAKE_PREFIX_PATH`.
-Dependencies are added automatically to `NIXPKGS_CMAKE_PREFIX_PATH` so that packages are correctly detected by CMake.
-```
+Would like to ask why the rename to `services.expressvpn-service`? This in itself didn't add more meaning to the option name and but made it more verbose. This includes many places in the PR.

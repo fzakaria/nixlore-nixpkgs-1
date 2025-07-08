@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Neyts Zupan" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] paretosecurity: 0.2.34 -> 0.2.36
-Date: Tue, 08 Jul 2025 10:18:21 +0000
-Message-ID: <423448.patch.c39b0ffd1f04@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] paretosecurity: 0.2.36 -> 0.2.37
+Date: Tue, 08 Jul 2025 10:18:22 +0000
+Message-ID: <423448.patch.cea727f962b4@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/c39b0ffd1f043da6c290a6e934364475fe3ff1da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/cea727f962b44b537842a2b63d7222219a33c8f2
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 84840db24727392631299bf1df2a9e6243626ab9)
+(cherry picked from commit 53c316d5e795a062e1e0aa60c87c6d27727551ba)
 ---
- pkgs/by-name/pa/paretosecurity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pa/paretosecurity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
-index c6e774528f2d..b7633bd34361 100644
+index b7633bd34361..a6ea89ff66f7 100644
 --- a/pkgs/by-name/pa/paretosecurity/package.nix
 +++ b/pkgs/by-name/pa/paretosecurity/package.nix
-@@ -17,13 +17,13 @@ buildGoModule (finalAttrs: {
+@@ -17,16 +17,16 @@ buildGoModule (finalAttrs: {
      webkitgtk_4_1
    ];
    pname = "paretosecurity";
--  version = "0.2.34";
-+  version = "0.2.36";
+-  version = "0.2.36";
++  version = "0.2.37";
  
    src = fetchFromGitHub {
      owner = "ParetoSecurity";
      repo = "agent";
      rev = finalAttrs.version;
--    hash = "sha256-tTFdgLpu7RRWx2B2VMROqs1HgG0qMbfUOS5KNLQFHQw=";
-+    hash = "sha256-PAH5aswkN8MxK+sZNucXgw50Fc2CkhBLM7+wwxkgAvs=";
+-    hash = "sha256-PAH5aswkN8MxK+sZNucXgw50Fc2CkhBLM7+wwxkgAvs=";
++    hash = "sha256-kwGZmj7YJtciFGNVYGKOE8yqGUxMlDBwivBNXmSAfQk=";
    };
  
-   vendorHash = "sha256-RAKYaNi+MXUfNnEJmZF5g9jFBDOPIVBOZWtqZp2FwWY=";
+-  vendorHash = "sha256-RAKYaNi+MXUfNnEJmZF5g9jFBDOPIVBOZWtqZp2FwWY=";
++  vendorHash = "sha256-nN2FS0XEZyyk83xXyoaQktZcGzPRtxND1qmskvqxEII=";
+   proxyVendor = true;
+ 
+   # Skip building the Windows installer

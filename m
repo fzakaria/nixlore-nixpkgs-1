@@ -1,15 +1,60 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pop-gtk-theme: fix cross-compilation
-Date: Tue, 08 Jul 2025 18:37:38 +0000
-Message-ID: <423455.c3049941908@nixpkgs.nixlore.dev>
-In-Reply-To: <423455@nixpkgs.nixlore.dev>
-References: <423455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aioamazondevices: 3.2.3 -> 3.2.8
+Date: Tue, 08 Jul 2025 18:38:38 +0000
+Message-ID: <423416.c3049944095@nixpkgs.nixlore.dev>
+In-Reply-To: <423416@nixpkgs.nixlore.dev>
+References: <423416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423455#issuecomment-3049941908
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423416#issuecomment-3049944095
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uninsane I do a lot, fixing cross stuff is my duty in downstream distro. And you are right in terminology
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423416`
+Commit: `7c0f6efda29b9814f1d5c37644627089a088e649`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.alexa_devices
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.aioamazondevices
+- python312Packages.aioamazondevices.dist
+- python313Packages.aioamazondevices
+- python313Packages.aioamazondevices.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+home-assistant-component-tests.alexa_devices
+<pre>ERROR tests/components/alexa_devices/test_diagnostics.py::test_device_diagnostics - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_init.py::test_device_info - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_notify.py::test_all_entities - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_notify.py::test_notify_send_message[speak] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_notify.py::test_notify_send_message[announce] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_notify.py::test_offline_device - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_sensor.py::test_all_entities - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotConnect] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotRetrieveData] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_sensor.py::test_coordinator_data_update_fails[CannotAuthenticate] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_sensor.py::test_offline_device - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[temperature-86-FAHRENHEIT-30.0-\xb0C] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[temperature-22.5-CELSIUS-22.5-\xb0C] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_sensor.py::test_unit_of_measurement[illuminance-800-None-800-lx] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_switch.py::test_all_entities - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_switch.py::test_switch_dnd - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_switch.py::test_offline_device - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_utils.py::test_alexa_api_call_exceptions[CannotConnect-cannot_connect-CannotConnect()] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+ERROR tests/components/alexa_devices/test_utils.py::test_alexa_api_call_exceptions[CannotRetrieveData-cannot_retrieve_data-CannotRetrieveData()] - TypeError: AmazonDevice.__init__() missing 1 required positional argument: ...
+============================== 30 errors in 1.38s ==============================</pre>

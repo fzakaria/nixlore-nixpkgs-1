@@ -1,27 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchhg: use `lib.extendMkDerivation` and support `<pkg>.overrideAttrs`
-Date: Tue, 08 Jul 2025 19:48:13 +0000
-Message-ID: <423539.rc2193324200@nixpkgs.nixlore.dev>
-In-Reply-To: <423539.rc2193314622@nixpkgs.nixlore.dev>
-References: <423539@nixpkgs.nixlore.dev> <423539.rc2193314622@nixpkgs.nixlore.dev>
+Subject: Re: Doc: Address huge size of nixpkgs repo & `.git/` & how to offset that
+Date: Tue, 08 Jul 2025 20:00:50 +0000
+Message-ID: <423262.c3050150375@nixpkgs.nixlore.dev>
+In-Reply-To: <423262@nixpkgs.nixlore.dev>
+References: <423262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423539#discussion_r2193324200
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423262#issuecomment-3050150375
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
-> @@ -3,39 +3,48 @@
-> [...]
-> -    subrepoClause = lib.optionalString fetchSubrepos "S";
-> +      outputHashAlgo = if finalAttrs.hash != null && finalAttrs.hash != "" then null else "sha256";
-> +      outputHashMode = "recursive";
-> +      outputHash =
-> +        lib.throwIf (finalAttrs.hash != null && sha256 != null) "Only one of sha256 or hash can be set"
-> +          (
-> +            if finalAttrs.hash != null then
-> +              hash
-
-That will get you an infinite recursion error if I'm not mistaken
+Yeah, it also screws up rebasing.

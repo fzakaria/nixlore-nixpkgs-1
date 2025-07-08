@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [25.05] redis: 7.2.9 -> 7.2.10
-Date: Tue, 08 Jul 2025 14:29:29 +0000
-Message-ID: <423450.closed.1751984969@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jul 2025 14:29:34 +0000
+Message-ID: <423450.reopened.1751984974@nixpkgs.nixlore.dev>
 In-Reply-To: <423450@nixpkgs.nixlore.dev>
 References: <423450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

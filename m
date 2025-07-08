@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.flask-session2: init at 1.3.1
-Date: Tue, 08 Jul 2025 16:13:48 +0000
-Message-ID: <423522.patch.43ba96232d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.password-strength: init at 0.0.3
+Date: Tue, 08 Jul 2025 16:13:49 +0000
+Message-ID: <423522.patch.5837c0002df0@nixpkgs.nixlore.dev>
 In-Reply-To: <423522@nixpkgs.nixlore.dev>
 References: <423522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423522/commits/43ba96232d0670971913dcd74a362ef0b122f8d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423522/commits/5837c0002df0b53f1edc424d5894813803fbfd35
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,109 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../python-modules/flask-session2/default.nix | 82 +++++++++++++++++++
+ .../password-strength/default.nix             | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-session2/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/password-strength/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-session2/default.nix b/pkgs/development/python-modules/flask-session2/default.nix
+diff --git a/pkgs/development/python-modules/password-strength/default.nix b/pkgs/development/python-modules/password-strength/default.nix
 new file mode 100644
-index 000000000000..7a3457e97a47
+index 000000000000..edaa40cdbbf5
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-session2/default.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/development/python-modules/password-strength/default.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  # build-system
-+  poetry-core,
-+
-+  # dependencies
-+  cachelib,
-+  flask,
-+  pytz,
-+
-+  # tests
-+  elasticsearch,
-+  flask-sqlalchemy,
-+  peewee,
-+  pymemcache,
-+  pymongo,
-+  pytestCheckHook,
-+  redis,
-+  redisTestHook,
++  setuptools,
++  six,
++  nose2,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flask-session2";
-+  version = "1.3.1";
++  pname = "password-strength";
++  version = "0.0.3";
 +  pyproject = true;
 +
-+  __darwinAllowLocalNetworking = true;
-+
 +  src = fetchFromGitHub {
-+    owner = "christopherpickering";
-+    repo = "flask-session2";
++    owner = "kolypto";
++    repo = "py-password-strength";
 +    tag = "v${version}";
-+    hash = "sha256-kxUuEirUG/jZlygKyQy2Sm7hmB331K2q8vBmcIbp7/s=";
++    hash = "sha256-8zjyo0jC4PxFJxM0VZ/u29heqqO5UbkOKAVxtNkcb7U=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    cachelib
-+    flask
-+    pytz
++    six
 +  ];
 +
-+  pythonRelaxDeps = [
-+    "cachelib"
-+    "flask"
-+    "pytz"
-+  ];
++  # tests use nose
++  doCheck = false;
 +
-+  nativeCheckInputs = [
-+    elasticsearch
-+    flask-sqlalchemy
-+    peewee
-+    pymemcache
-+    pymongo
-+    pytestCheckHook
-+    redis
-+    redisTestHook
-+  ];
-+
-+  disabledTests = [
-+    "test_elasticsearch_session"
-+    "test_flasksqlalchemy_session"
-+    "test_flasksqlalchemy_session_with_signer"
-+    "test_memcached_session"
-+    "test_mongodb_session"
-+    "test_session_use_signer"
-+  ];
-+
-+  pythonImportsCheck = [ "flask_session" ];
++  pythonImportsCheck = [ "password_strength" ];
 +
 +  meta = {
-+    description = "Flask extension that adds support for server-side sessions";
-+    homepage = "https://github.com/christopherpickering/flask-session2";
-+    changelog = "https://github.com/christopherpickering/flask-session2/releases/tag/${version}";
-+    license = lib.licenses.bsd3;
++    description = "Password strength and validation checker";
++    homepage = "https://github.com/kolypto/py-password-strength";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ ethancedwards8 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad4c7649a292..8f5e38d309f4 100644
+index 8f5e38d309f4..2bbaa7d35aa3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5252,6 +5252,8 @@ self: super: with self; {
+@@ -11200,6 +11200,8 @@ self: super: with self; {
  
-   flask-session-captcha = callPackage ../development/python-modules/flask-session-captcha { };
+   password-entropy = callPackage ../development/python-modules/password-entropy { };
  
-+  flask-session2 = callPackage ../development/python-modules/flask-session2 { };
++  password-strength = callPackage ../development/python-modules/password-strength { };
 +
-   flask-simpleldap = callPackage ../development/python-modules/flask-simpleldap { };
+   paste = callPackage ../development/python-modules/paste { };
  
-   flask-sock = callPackage ../development/python-modules/flask-sock { };
+   pastedeploy = callPackage ../development/python-modules/pastedeploy { };

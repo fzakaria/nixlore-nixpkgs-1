@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual: 3.6.0 -> 3.7.0
-Date: Tue, 08 Jul 2025 21:55:16 +0000
-Message-ID: <423421.merged.1752011716@nixpkgs.nixlore.dev>
-In-Reply-To: <423421@nixpkgs.nixlore.dev>
-References: <423421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-unwrapped: 140.0.2 -> 140.0.4
+Date: Tue, 08 Jul 2025 21:55:36 +0000
+Message-ID: <423530.merged.1752011736@nixpkgs.nixlore.dev>
+In-Reply-To: <423530@nixpkgs.nixlore.dev>
+References: <423530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423421
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423530
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbc93f6f0e1ea2aced523db1f7eaa9f2ebc01f10.
+Merged into master as e369950a7e76b52ec3173ef8c5111b18b4da199e.

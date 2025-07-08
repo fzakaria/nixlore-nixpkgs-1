@@ -1,67 +1,254 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "Jasi" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] check-meta: fix 'hasNoMaintainers'
-Date: Tue, 08 Jul 2025 10:17:13 +0000
-Message-ID: <423448.patch.791683326c59@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] gaphor: move to pkgs/by-name
+Date: Tue, 08 Jul 2025 10:17:14 +0000
+Message-ID: <423448.patch.2bcbe10dd029@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/791683326c5909826ab546983900c3996e833a74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/2bcbe10dd029f40af735632b70d224c1f1fb977a
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-broken in 650eb613e64c49b538b0edece0742ae658971d1f
-
-Previously, if any of `meta.teams` or `meta.maintainers`
-was undefined, `hasNoMaintainers` would return false,
-suggesting e.g. bash had a maintainer - it does not.
-
-The old logic before meta.teams was:
-```nix
-  hasNoMaintainers = attrs: attrs ? meta.maintainers && (length attrs.meta.maintainers) == 0;
-```
-This meant a package that did not define `meta.maintainers` would
-appear maintained by this check, while a package with `meta.maintainers = []` would be listed as unmaintained.
-
-This might have been a bug.
-If it was not, that logic could be restored by prepending an extra check to the condition:
-```nix
-  (attrs ? meta.maintainers || attrs ? meta.teams) && (attrs.meta.maintainers or [] == []) && (attrs.meta.teams or [] == [])
-```
-
-I believe this makes little sense though. if no maintainer is listed, a package should be considered unmaintained.
-If really desired, this can still be bypassed by setting `meta.maintainers = null;` or something.
-
-(cherry picked from commit 1ae214f8b09003652df63f2a0431e0e77d67a90a)
+(cherry picked from commit 90b3f4931d1b279185ede78b1fca81a707267b86)
 ---
- pkgs/stdenv/generic/check-meta.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/by-name/ga/gaphor/package.nix |  94 ++++++++++++++++++++++++
+ pkgs/tools/misc/gaphor/default.nix | 112 -----------------------------
+ pkgs/top-level/all-packages.nix    |   2 -
+ 3 files changed, 94 insertions(+), 114 deletions(-)
+ create mode 100644 pkgs/by-name/ga/gaphor/package.nix
+ delete mode 100644 pkgs/tools/misc/gaphor/default.nix
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 739fe39394cb..d13a4264028f 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -110,9 +110,19 @@ let
-   hasUnfreeLicense = attrs: hasLicense attrs && isUnfree attrs.meta.license;
+diff --git a/pkgs/by-name/ga/gaphor/package.nix b/pkgs/by-name/ga/gaphor/package.nix
+new file mode 100644
+index 000000000000..cc09eb63fa2f
+--- /dev/null
++++ b/pkgs/by-name/ga/gaphor/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  fetchPypi,
++  copyDesktopItems,
++  gobject-introspection,
++  wrapGAppsHook4,
++  gtksourceview5,
++  libadwaita,
++  pango,
++  gtk4,
++  librsvg,
++  makeDesktopItem,
++  python3Packages,
++  nix-update-script,
++}:
++python3Packages.buildPythonApplication rec {
++  pname = "gaphor";
++  version = "3.0.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-I5n0XeZLQw4qje6gwh2aMu5Zo5tuXgESHhkR0xegaYM=";
++  };
++
++  pythonRelaxDeps = [
++    "defusedxml"
++    "gaphas"
++    "pydot"
++  ];
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    gobject-introspection
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtksourceview5
++    pango
++    libadwaita
++  ];
++
++  build-system = [ python3Packages.poetry-core ];
++
++  dependencies = with python3Packages; [
++    babel
++    better-exceptions
++    defusedxml
++    dulwich
++    gaphas
++    generic
++    jedi
++    pillow
++    pycairo
++    pydot
++    pygobject3
++    tinycss2
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = "gaphor";
++      icon = "gaphor";
++      comment = meta.description;
++      desktopName = "Gaphor";
++    })
++  ];
++
++  # Disable automatic wrapGAppsHook4 to prevent double wrapping
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}" \
++      --prefix XDG_DATA_DIRS : "${gtk4}/share/gsettings-schemas/${gtk4.name}/" \
++      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
++    )
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Simple modeling tool written in Python";
++    homepage = "https://github.com/gaphor/gaphor";
++    changelog = "https://github.com/gaphor/gaphor/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.gnome-circle ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
+deleted file mode 100644
+index 725fa2a1305b..000000000000
+--- a/pkgs/tools/misc/gaphor/default.nix
++++ /dev/null
+@@ -1,112 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchPypi,
+-  copyDesktopItems,
+-  gobject-introspection,
+-  poetry-core,
+-  wrapGAppsHook4,
+-  gtksourceview5,
+-  libadwaita,
+-  pango,
+-  gaphas,
+-  generic,
+-  jedi,
+-  pycairo,
+-  pillow,
+-  dulwich,
+-  pydot,
+-  defusedxml,
+-  better-exceptions,
+-  babel,
+-  pygobject3,
+-  tinycss2,
+-  gtk4,
+-  librsvg,
+-  makeDesktopItem,
+-  python,
+-  nix-update-script,
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "gaphor";
+-  version = "3.0.0";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-I5n0XeZLQw4qje6gwh2aMu5Zo5tuXgESHhkR0xegaYM=";
+-  };
+-
+-  pythonRelaxDeps = [
+-    "defusedxml"
+-    "gaphas"
+-  ];
+-
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    gobject-introspection
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    gtksourceview5
+-    pango
+-    libadwaita
+-  ];
+-
+-  build-system = [ poetry-core ];
+-
+-  dependencies = [
+-    babel
+-    better-exceptions
+-    defusedxml
+-    dulwich
+-    gaphas
+-    generic
+-    jedi
+-    pillow
+-    pycairo
+-    pydot
+-    pygobject3
+-    tinycss2
+-  ];
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = pname;
+-      exec = "gaphor";
+-      icon = "gaphor";
+-      comment = meta.description;
+-      desktopName = "Gaphor";
+-    })
+-  ];
+-
+-  # Disable automatic wrapGAppsHook4 to prevent double wrapping
+-  dontWrapGApps = true;
+-
+-  postInstall = ''
+-    install -Dm644 $out/${python.sitePackages}/gaphor/ui/icons/hicolor/scalable/apps/org.gaphor.Gaphor.svg $out/share/pixmaps/gaphor.svg
+-  '';
+-
+-  preFixup = ''
+-    makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}" \
+-      --prefix XDG_DATA_DIRS : "${gtk4}/share/gsettings-schemas/${gtk4.name}/" \
+-      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+-    )
+-  '';
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = {
+-    description = "Simple modeling tool written in Python";
+-    homepage = "https://github.com/gaphor/gaphor";
+-    changelog = "https://github.com/gaphor/gaphor/releases/tag/${version}";
+-    license = lib.licenses.asl20;
+-    teams = [ lib.teams.gnome-circle ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 601fbc2a40d9..6a6218da6741 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3045,8 +3045,6 @@ with pkgs;
  
-   hasNoMaintainers =
-+    # To get usable output, we want to avoid flagging "internal" derivations.
-+    # Because we do not have a way to reliably decide between internal or
-+    # external derivation, some heuristics are required to decide.
-+    #
-+    # If `outputHash` is defined, the derivation is a FOD, such as the output of a fetcher.
-+    # If `description` is not defined, the derivation is probably not a package.
-+    # Simply checking whether `meta` is defined is insufficient,
-+    # as some fetchers and trivial builders do define meta.
-     attrs:
--    (attrs ? meta.maintainers && (length attrs.meta.maintainers) == 0)
--    && (attrs ? meta.teams && (length attrs.meta.teams) == 0);
-+    (!attrs ? outputHash)
-+    && (attrs ? meta.description)
-+    && (attrs.meta.maintainers or [ ] == [ ])
-+    && (attrs.meta.teams or [ ] == [ ]);
+   gandi-cli = python3Packages.callPackage ../tools/networking/gandi-cli { };
  
-   isMarkedBroken = attrs: attrs.meta.broken or false;
- 
+-  gaphor = python3Packages.callPackage ../tools/misc/gaphor { };
+-
+   inherit (callPackages ../tools/filesystems/garage { })
+     garage
+     garage_0_8

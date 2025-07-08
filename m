@@ -1,15 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-gtk: 5.1.3 -> 5.1.4
-Date: Tue, 08 Jul 2025 11:37:00 +0000
-Message-ID: <420366.closed.1751974620@nixpkgs.nixlore.dev>
-In-Reply-To: <420366@nixpkgs.nixlore.dev>
-References: <420366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balsa: 2.6.4 -> 2.6.5, modernize
+Date: Tue, 08 Jul 2025 11:47:27 +0000
+Message-ID: <420401.merged.1751975247@nixpkgs.nixlore.dev>
+In-Reply-To: <420401@nixpkgs.nixlore.dev>
+References: <420401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420366
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420401
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8f855123cd4db58d74cde6ad28842df2c822ffe5.

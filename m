@@ -1,17 +1,38 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "dstathis" <dstathis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: add arch64-linux support
-Date: Tue, 08 Jul 2025 17:26:02 +0000
-Message-ID: <422060.c3049744515@nixpkgs.nixlore.dev>
-In-Reply-To: <422060@nixpkgs.nixlore.dev>
-References: <422060@nixpkgs.nixlore.dev>
+Subject: Re: dqlite: build fail with "conflicting types for 'float_t'; have 'double'"
+Date: Tue, 08 Jul 2025 18:53:15 +0000
+Message-ID: <422385.c3049980409@nixpkgs.nixlore.dev>
+In-Reply-To: <422385@nixpkgs.nixlore.dev>
+References: <422385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422060#issuecomment-3049744515
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422385#issuecomment-3049980409
+X-GitHub-Login: dstathis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you interested in maintaining the aarch64-linux build for bisq2 (which is a package I also maintain)?
+I tried this
 
-To be honest, I'm spread pretty thin -- I feel like I didn't (yet) do a good enough job testing Sparrow. I am broadly interested in Java-based Bitcoin apps (I'm a maintainer of bitcoinj and several other Java-based Bitcoin libraries and very interested in making them work better on Nix)
+```
+  nixpkgs.overlays = [ 
+    (final: prev:
+      {
+        dqlite = prev.dqlite.overrideAttrs (old: {
+          patches = (old.patches or []) ++ [
+            (prev.fetchpatch {
+              url = "https://github.com/canonical/dqlite/commit/be453628ce782167f6652c055e600908e2641da7.patch?full_index=1";
+              hash = "sha256-5DvZ1TW6QmE/heh/RjV395gSgwKM5XnqxqznfYQPC/Y=";
+            })  
+          ];
+        });
+      }   
+    )   
+  ];
+```
+
+but lxd failed to start with
+
+`Error: Failed to start dqlite server: raft_start(): io: LZ4 not available`
+
+I don't know if I did the patch right, but if I did, then it looks like the patch is somehow breaking dqlite.

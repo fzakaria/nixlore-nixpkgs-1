@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beeref: init at 0.3.3
-Date: Tue, 08 Jul 2025 21:50:11 +0000
-Message-ID: <421560.rc2193498904@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jul 2025 21:55:54 +0000
+Message-ID: <421560.rc2193505040@nixpkgs.nixlore.dev>
 In-Reply-To: <421560.rc2193442450@nixpkgs.nixlore.dev>
 References: <421560@nixpkgs.nixlore.dev> <421560.rc2193442450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421560#discussion_r2193498904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421560#discussion_r2193505040
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  pythonImportsCheck = [ "beeref" ];
 > +
 
-:')
+Then, write this in the comment...
+Does the app run correctly though?

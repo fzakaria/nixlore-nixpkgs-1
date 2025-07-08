@@ -1,19 +1,34 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How do we deal with AI-generated issues?
-Date: Mon, 07 Jul 2025 14:41:33 +0000
-Message-ID: <410741.c3045471038@nixpkgs.nixlore.dev>
-In-Reply-To: <410741@nixpkgs.nixlore.dev>
-References: <410741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmw-tes3mp: add missing stl includes
+Date: Tue, 08 Jul 2025 11:45:48 +0000
+Message-ID: <410968.r2997264254@nixpkgs.nixlore.dev>
+In-Reply-To: <410968@nixpkgs.nixlore.dev>
+References: <410968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410741#issuecomment-3045471038
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410968#pullrequestreview-2997264254
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do believe that it's possible to use LLMs to produce good code, and I also believe that LLMs can help onboard those who wants to learn and help those who experience a great language barrier. Being met with slop or low-effort responses however instantly drains my motivation to continue the review.
+Approved.
 
-The chief reason I review PRs and keep coming back to it is because I enjoy the exchange/display of domain knowledge in each PR, I enjoy the opportunity to teach those who are willing to learn, and I do so out of respect for the time and toil the PR author has invested into their PR. Vibecoding and slop is the exact opposite of this.
+Tested launching server, browsing servers. Each server I've tried connecting to results in the game freezing, but I think that's more an issue with my OpenMW setup than the package.
 
-Nixpkgs has a shortage of reviewers, not contributors. I don't think its too much to ask for contributors to be respectful of the time and work the reviewers spend on their PRs. If their contribution and followup is low-effort then they should expect the same in response.
+## `nixpkgs-review` result for [#410968](https://github.com/NixOS/nixpkgs/pull/410968)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410968`
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/16141811874
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openmw-tes3mp
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

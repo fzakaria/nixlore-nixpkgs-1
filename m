@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certmitm: init at 0-unstable-2025-05-14
-Date: Tue, 08 Jul 2025 18:37:30 +0000
-Message-ID: <423474.c3049941576@nixpkgs.nixlore.dev>
-In-Reply-To: <423474@nixpkgs.nixlore.dev>
-References: <423474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pop-gtk-theme: fix cross-compilation
+Date: Tue, 08 Jul 2025 18:37:38 +0000
+Message-ID: <423455.c3049941908@nixpkgs.nixlore.dev>
+In-Reply-To: <423455@nixpkgs.nixlore.dev>
+References: <423455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423474#issuecomment-3049941576
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423455#issuecomment-3049941908
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 423474`
-Commit: `6a34c8cfcb6a6f83400f376134cbbbae5ca0ad0d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- certmitm
+@uninsane I do a lot, fixing cross stuff is my duty in downstream distro. And you are right in terminology

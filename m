@@ -1,98 +1,29 @@
-From: "ozwaldorf" <self@ossian.dev>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lutgen-studio: init at 0.1.1
-Date: Tue, 08 Jul 2025 15:02:32 +0000
-Message-ID: <423502.patch.10dd5549d802@nixpkgs.nixlore.dev>
-In-Reply-To: <423502@nixpkgs.nixlore.dev>
-References: <423502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victorialogs: 1.24.0 -> 1.25.0
+Date: Tue, 08 Jul 2025 15:02:57 +0000
+Message-ID: <423260.rc2192770002@nixpkgs.nixlore.dev>
+In-Reply-To: <423260.rc2191578215@nixpkgs.nixlore.dev>
+References: <423260@nixpkgs.nixlore.dev> <423260.rc2191578215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423502/commits/10dd5549d8022c4de0fd3e0519257a09bb5b988f
-X-GitHub-Login: ozwaldorf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423260#discussion_r2192770002
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lutgen-studio/package.nix | 73 +++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/lu/lutgen-studio/package.nix
+> diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
+> @@ -28,31 +28,12 @@ buildGoModule (finalAttrs: {
+> [...]
+> -      --replace-fail "time.NewTimer(30 " "time.NewTimer(120 " \
+> -      --replace-fail "time.NewTimer(time.Second * 10)" "time.NewTimer(time.Second * 120)" \
+> -  '';
+> -
+>    ldflags = [
+>      "-s"
+>      "-w"
+>      "-X github.com/VictoriaMetrics/VictoriaMetrics/lib/buildinfo.Version=${finalAttrs.version}"
 
-diff --git a/pkgs/by-name/lu/lutgen-studio/package.nix b/pkgs/by-name/lu/lutgen-studio/package.nix
-new file mode 100644
-index 000000000000..28de6dea56b1
---- /dev/null
-+++ b/pkgs/by-name/lu/lutgen-studio/package.nix
-@@ -0,0 +1,73 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  makeWrapper,
-+
-+  fontconfig,
-+  libGL,
-+  libxkbcommon,
-+  openssl,
-+  wayland,
-+  xorg,
-+  zenity,
-+
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "lutgen-studio";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ozwaldorf";
-+    repo = "lutgen-rs";
-+    tag = "${pname}-v${version}";
-+    hash = "sha256-Gv64Z4OiC/GrDOuKWiPwDEqjCpwzD4k+f46EQwKWbI0=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-8A8eviGtwVd9Ve04vKa5JH6x7M1qS7slS9QwP+hisVc=";
-+
-+  cargoBuildFlags = [
-+    "--bin"
-+    "${pname}"
-+  ];
-+  cargoTestFlags = [
-+    "-p"
-+    "${pname}"
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # Include dynamically loaded libraries
-+  LD_LIBRARY_PATH = "${lib.makeLibraryPath ([
-+    fontconfig
-+    libGL
-+    libxkbcommon
-+    openssl
-+    wayland
-+    xorg.libXcursor
-+    xorg.libXrandr
-+    xorg.libXi
-+    xorg.libX11
-+  ])}";
-+
-+  postInstall = ''
-+    wrapProgram "$out/bin/${pname}" \
-+      --set LD_LIBRARY_PATH "${LD_LIBRARY_PATH}" \
-+      --set PATH "${zenity}/bin"
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=^${pname}-v([0-9.]+)$" ];
-+  };
-+
-+  meta = with lib; {
-+    description = "Offical GUI for Lutgen, the best way to apply popular colorschemes to any image or wallpaper";
-+    homepage = "https://github.com/ozwaldorf/lutgen-rs";
-+    maintainers = with maintainers; [ ozwaldorf ];
-+    mainProgram = "${pname}";
-+    license = licenses.mit;
-+  };
-+}
+> Tho if you strongly ask for that
+
+I don't. If it's reported wrong, a fix/workaround is fine

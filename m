@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fetchhg: use `lib.extendMkDerivation` and support `<pkg>.overrideAttrs`
-Date: Tue, 08 Jul 2025 19:41:52 +0000
-Message-ID: <423539.rc2193314622@nixpkgs.nixlore.dev>
-In-Reply-To: <423539.patch.34a5b1eb2312@nixpkgs.nixlore.dev>
-References: <423539@nixpkgs.nixlore.dev> <423539.patch.34a5b1eb2312@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jul 2025 19:48:13 +0000
+Message-ID: <423539.rc2193324200@nixpkgs.nixlore.dev>
+In-Reply-To: <423539.rc2193314622@nixpkgs.nixlore.dev>
+References: <423539@nixpkgs.nixlore.dev> <423539.rc2193314622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423539#discussion_r2193314622
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423539#discussion_r2193324200
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            if finalAttrs.hash != null then
 > +              hash
 
-So here's the problem:
-
-```suggestion
-              finalAttrs.hash
-```
+That will get you an infinite recursion error if I'm not mistaken

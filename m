@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nominatim-ui: rewrite packaging to add missing files and add custom config support
-Date: Tue, 08 Jul 2025 06:22:49 +0000
-Message-ID: <421464.merged.1751955769@nixpkgs.nixlore.dev>
-In-Reply-To: <421464@nixpkgs.nixlore.dev>
-References: <421464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: pin tornado to 6.4.2, fix header issue with tornado
+Date: Tue, 08 Jul 2025 07:24:06 +0000
+Message-ID: <421396.c3047690128@nixpkgs.nixlore.dev>
+In-Reply-To: <421396@nixpkgs.nixlore.dev>
+References: <421396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421464
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421396#issuecomment-3047690128
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c75b6849ff41869d33b115410fb0dbdb804110e.
+@abbradar and @WhittlesJr if there are no objections I'd merge this tomorrow, ok?

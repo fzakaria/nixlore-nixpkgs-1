@@ -1,88 +1,53 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] positron-bin: add aarch64-linux platform
-Date: Tue, 08 Jul 2025 10:18:17 +0000
-Message-ID: <423448.patch.2de398524074@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] positron-bin:2025.05.0-75 -> 2025.06.0-146
+Date: Tue, 08 Jul 2025 10:18:18 +0000
+Message-ID: <423448.patch.d4165c4175d8@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/2de3985240743a8558404718672ec49e6b5d3af5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/d4165c4175d80f9bfe738d74d4c8f6ef6238a033
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b506721d1213b9dfd0409bf44e4a799252eec6c3)
+(cherry picked from commit cb0b6d57a584b0f6cafed12d6e7cb199ae9a7a22)
 ---
- pkgs/by-name/po/positron-bin/package.nix | 10 +++++++++-
- pkgs/by-name/po/positron-bin/update.sh   | 23 +++++++++++------------
- 2 files changed, 20 insertions(+), 13 deletions(-)
+ pkgs/by-name/po/positron-bin/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
-index dded8d345ea4..ac8ca6889b2d 100644
+index ac8ca6889b2d..b165b93dac47 100644
 --- a/pkgs/by-name/po/positron-bin/package.nix
 +++ b/pkgs/by-name/po/positron-bin/package.nix
-@@ -33,6 +33,11 @@ stdenv.mkDerivation {
+@@ -22,7 +22,7 @@
+ }:
+ let
+   pname = "positron-bin";
+-  version = "2025.05.0-75";
++  version = "2025.06.0-146";
+ in
+ stdenv.mkDerivation {
+   inherit version pname;
+@@ -31,17 +31,17 @@ stdenv.mkDerivation {
+     if stdenv.hostPlatform.isDarwin then
+       fetchurl {
          url = "https://cdn.posit.co/positron/dailies/mac/universal/Positron-${version}.dmg";
-         hash = "sha256-dmRYKysQJYrNWyGvH9DsNIC0tIHYNix7QWagVtuGx1g=";
+-        hash = "sha256-dmRYKysQJYrNWyGvH9DsNIC0tIHYNix7QWagVtuGx1g=";
++        hash = "sha256-V9ADtOskxEbGZryXD/6aiUDeTvqPzoY372f/Vo5195s=";
        }
-+    else if stdenv.hostPlatform.system == "aarch64-linux" then
-+      fetchurl {
-+        url = "https://cdn.posit.co/positron/dailies/deb/arm64/Positron-${version}-arm64.deb";
-+        hash = "sha256-RPSQONl6Oj9UgFD2EIqGcbiCtuNJug1I+xaKiWeOyls=";
-+      }
+     else if stdenv.hostPlatform.system == "aarch64-linux" then
+       fetchurl {
+         url = "https://cdn.posit.co/positron/dailies/deb/arm64/Positron-${version}-arm64.deb";
+-        hash = "sha256-RPSQONl6Oj9UgFD2EIqGcbiCtuNJug1I+xaKiWeOyls=";
++        hash = "sha256-FiCTF5Bmfp4id9HXuB4luSGT9A7OoquaRW/QIh0A3ZY=";
+       }
      else
        fetchurl {
          url = "https://cdn.posit.co/positron/dailies/deb/x86_64/Positron-${version}-x64.deb";
-@@ -133,6 +138,9 @@ stdenv.mkDerivation {
-       detroyejr
-     ];
-     mainProgram = "positron";
--    platforms = [ "x86_64-linux" ] ++ platforms.darwin;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ] ++ platforms.darwin;
-   };
- }
-diff --git a/pkgs/by-name/po/positron-bin/update.sh b/pkgs/by-name/po/positron-bin/update.sh
-index 3e3966a356e9..76c16930fc01 100755
---- a/pkgs/by-name/po/positron-bin/update.sh
-+++ b/pkgs/by-name/po/positron-bin/update.sh
-@@ -27,7 +27,7 @@ new_hash=$(nix store prefetch-file --json --hash-type sha256 \
+-        hash = "sha256-dmJrDE3g44aoCsVBvSDDFLt38uIqxzaXPBhcmu/U5Oo=";
++        hash = "sha256-FnNoLV9uqgUeumYpHtRJuHrFA6mL65KI4jru7Ebq0/o=";
+       };
  
- sed -i "s|$current_hash|$new_hash|g" $positron_nix
- 
--# Update Linux hash.
-+# Update Linux x86_64 hash.
- current_hash=$(nix store prefetch-file --json --hash-type sha256 \
-     "https://cdn.posit.co/positron/dailies/deb/x86_64/Positron-${current_version}-x64.deb" \
-     | jq -r .hash)
-@@ -38,17 +38,16 @@ new_hash=$(nix store prefetch-file --json --hash-type sha256 \
- 
- sed -i "s|$current_hash|$new_hash|g" $positron_nix
- 
--# Update version
--sed -i "s|$current_version|$new_version|g" $positron_nix
-+# Update Linux aarch64 hash.
-+current_hash=$(nix store prefetch-file --json --hash-type sha256 \
-+    "https://cdn.posit.co/positron/dailies/deb/arm64/Positron-${current_version}-arm64.deb" \
-+    | jq -r .hash)
- 
--# Attempt to build.
--export NIXPKGS_ALLOW_UNFREE=1
-+new_hash=$(nix store prefetch-file --json --hash-type sha256 \
-+    "https://cdn.posit.co/positron/dailies/deb/arm64/Positron-${new_version}-arm64.deb" \
-+    | jq -r .hash)
- 
--if ! nix-build -A positron-bin "$nixpkgs"; then
--  echo "The updated positron-bin failed to build."
--  exit 1
--fi
-+sed -i "s|$current_hash|$new_hash|g" $positron_nix
- 
--# Commit changes
--git add "$positron_nix"
--git commit -m "positron-bin: ${current_version} -> ${new_version}"
-+# Update version
-+sed -i "s|$current_version|$new_version|g" $positron_nix
+   buildInputs =

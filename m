@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.80.113 -> 1.80.115
-Date: Tue, 08 Jul 2025 23:53:27 +0000
-Message-ID: <423542.merged.1752018807@nixpkgs.nixlore.dev>
-In-Reply-To: <423542@nixpkgs.nixlore.dev>
-References: <423542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckduckgo-search: 8.0.4 -> 8.1.1
+Date: Tue, 08 Jul 2025 23:55:19 +0000
+Message-ID: <423546.c3050609508@nixpkgs.nixlore.dev>
+In-Reply-To: <423546@nixpkgs.nixlore.dev>
+References: <423546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423542
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423546#issuecomment-3050609508
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 3afbfdfa2a79e7e557684dc51fc2a38a66c67197.
+@drupol, cleaned up the PR, split it with #423657, and removed no longer relevant auto triggered code owner request. Let me know if I can do more

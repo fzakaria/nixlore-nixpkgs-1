@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amneziawg-go: 0.2.12 -> 0.2.13
-Date: Tue, 08 Jul 2025 17:54:28 +0000
-Message-ID: <423549.patch.9e02e4b202b5@nixpkgs.nixlore.dev>
-In-Reply-To: <423549@nixpkgs.nixlore.dev>
-References: <423549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-ai: 0.0.14 -> 0.0.15
+Date: Tue, 08 Jul 2025 17:57:01 +0000
+Message-ID: <423441.c3049829485@nixpkgs.nixlore.dev>
+In-Reply-To: <423441@nixpkgs.nixlore.dev>
+References: <423441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423549/commits/9e02e4b202b501ac2f0579d3cdc70d5e2bb86fc4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423441#issuecomment-3049829485
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amneziawg-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/am/amneziawg-go/package.nix b/pkgs/by-name/am/amneziawg-go/package.nix
-index 57d3994b7b53..b9f3a84cd4c9 100644
---- a/pkgs/by-name/am/amneziawg-go/package.nix
-+++ b/pkgs/by-name/am/amneziawg-go/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "amneziawg-go";
--  version = "0.2.12";
-+  version = "0.2.13";
- 
-   src = fetchFromGitHub {
-     owner = "amnezia-vpn";
-     repo = "amneziawg-go";
-     tag = "v${version}";
--    hash = "sha256-Xw2maGmNnx0+GO3OWS1Gu77oB9wh2dv+WobypQotUMA=";
-+    hash = "sha256-vXSPUGBMP37kXJ4Zn5TDLAzG8N+yO/IIj9nSKrZ+sFA=";
-   };
- 
-   postPatch = ''
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     rm -f format_test.go
-   '';
- 
--  vendorHash = "sha256-zXd9PK3fpOx/YjCNs2auZWhbLUk2fO6tyLV5FxAH0us=";
-+  vendorHash = "sha256-9OtIb3UQXpAA0OzPhDIdb9lXZQHHiYCcmjHAU+vCtpk=";
- 
-   subPackages = [ "." ];
- 
+@NixOS/nixpkgs-merge-bot merge

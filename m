@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Minimal: remove dependency on pkg-config + add withMinimal flag
-Date: Tue, 08 Jul 2025 11:02:44 +0000
-Message-ID: <417581.c3048429177@nixpkgs.nixlore.dev>
-In-Reply-To: <417581@nixpkgs.nixlore.dev>
-References: <417581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dtschema: 2024.02 -> 2025.06.1, nix-update-script, add myself to maintainer
+Date: Tue, 08 Jul 2025 12:09:05 +0000
+Message-ID: <417747.rc2192334625@nixpkgs.nixlore.dev>
+In-Reply-To: <417747.patch.8c699dcfb2fe@nixpkgs.nixlore.dev>
+References: <417747@nixpkgs.nixlore.dev> <417747.patch.8c699dcfb2fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417581#issuecomment-3048429177
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417747#discussion_r2192334625
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking at ffmpeg which has several flavors, I think it makes sense to follow the naming there and call it withMinimalDeps
+> diff --git a/pkgs/development/python-modules/dtschema/default.nix b/pkgs/development/python-modules/dtschema/default.nix
+> @@ -52,7 +55,10 @@ buildPythonPackage rec {
+> [...]
+>      ];
+> -    maintainers = with maintainers; [ sorki ];
+> +    maintainers = with maintainers; [
+> +      sorki
+> +      dramforever
+> +    ];
+>  
+>      broken = (
 
-Sounds good to me.
+This is still broken by default then?

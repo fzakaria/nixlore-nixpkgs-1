@@ -1,15 +1,15 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder-gtk: 5.7.3 -> 5.7.6
-Date: Tue, 08 Jul 2025 22:49:45 +0000
-Message-ID: <423629.c3050488073@nixpkgs.nixlore.dev>
-In-Reply-To: <423629@nixpkgs.nixlore.dev>
-References: <423629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.5.7 -> 5.6.1
+Date: Tue, 08 Jul 2025 22:49:49 +0000
+Message-ID: <423639.merged.1752014989@nixpkgs.nixlore.dev>
+In-Reply-To: <423639@nixpkgs.nixlore.dev>
+References: <423639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423629#issuecomment-3050488073
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423639
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7870075261ee7fb99603d8f34fef2bff4ad8bfca.

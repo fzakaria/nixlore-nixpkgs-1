@@ -1,23 +1,20 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailwindcss-language-server: 0.14.23 -> 0.14.24, use LTS versions of nodejs
-Date: Tue, 08 Jul 2025 15:22:35 +0000
-Message-ID: <422322.c3049389118@nixpkgs.nixlore.dev>
-In-Reply-To: <422322@nixpkgs.nixlore.dev>
-References: <422322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hostname-debian: set main program and use in more places
+Date: Tue, 08 Jul 2025 15:45:06 +0000
+Message-ID: <422282.c3049458453@nixpkgs.nixlore.dev>
+In-Reply-To: <422282@nixpkgs.nixlore.dev>
+References: <422282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422322#issuecomment-3049389118
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422282#issuecomment-3049458453
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How can I make my tailwindcss-language server to use `nodejs_22`?
+Interestingly, this "broke" (now refuses to evaluate) `wl-copy` on darwin:
+```
+ error: Package ‘hostname-debian-3.25’ in /home/gaetan/nix/nixpkgs/pkgs/by-name/ho/hostname-debian/package.nix:30 is not available on the requested hostPlatform
+```
 
-You may want to override the inputs
-
-pkgs.tailwindcss-language-server.override {
-  nodejs = pkgs.nodejs_22;
-}
-
-And, I am run into the same issue (this is also why i notice this). IIRC, I can build this PR, I guess nodejs was already point to 22?
+Obviously, it was probably not expected for `wl-copy` to build at all on darwin.

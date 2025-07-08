@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.easytier: handleTest -> runTest
-Date: Tue, 08 Jul 2025 18:03:48 +0000
-Message-ID: <423524.r2998632225@nixpkgs.nixlore.dev>
-In-Reply-To: <423524@nixpkgs.nixlore.dev>
-References: <423524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.google-oslogin: handleTest -> runTest
+Date: Tue, 08 Jul 2025 18:05:06 +0000
+Message-ID: <423526.r2998635605@nixpkgs.nixlore.dev>
+In-Reply-To: <423526@nixpkgs.nixlore.dev>
+References: <423526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423524#pullrequestreview-2998632225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423526#pullrequestreview-2998635605
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

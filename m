@@ -1,39 +1,28 @@
-From: "Sin Ser'Hao" <shobu_serhao@proton.me>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpaperd: added support for avif
-Date: Tue, 08 Jul 2025 16:48:14 +0000
-Message-ID: <423535.patch.e3f28c15645d@nixpkgs.nixlore.dev>
-In-Reply-To: <423535@nixpkgs.nixlore.dev>
-References: <423535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 257.6 -> 257.7
+Date: Tue, 08 Jul 2025 16:48:37 +0000
+Message-ID: <423479.c3049644757@nixpkgs.nixlore.dev>
+In-Reply-To: <423479@nixpkgs.nixlore.dev>
+References: <423479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423535/commits/e3f28c15645dac84bc818774cfa0a287976e35c4
-X-GitHub-Login: shobu13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423479#issuecomment-3049644757
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added dav1d build requirement and avif cargo feature flag to enable support of .AVIF image files.
+These tests are pre-existing failures:
 
-references:
-https://github.com/danyspin97/wpaperd?tab=readme-ov-file#image-formats-support
-https://github.com/image-rs/image/blob/main/README.md#supported-image-formats
----
- pkgs/by-name/wp/wpaperd/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+- `installer-systemd-stage-1.bcachefsEncrypted`
+- `systemd-journal-gateway`
+- `installer-systemd-stage-1.bcachefsSimple`
+- `systemd-initrd-vconsole`
 
-diff --git a/pkgs/by-name/wp/wpaperd/package.nix b/pkgs/by-name/wp/wpaperd/package.nix
-index f2cf041a677b..4688e6101ab7 100644
---- a/pkgs/by-name/wp/wpaperd/package.nix
-+++ b/pkgs/by-name/wp/wpaperd/package.nix
-@@ -29,6 +29,11 @@ rustPlatform.buildRustPackage rec {
-     wayland
-     libGL
-     libxkbcommon
-+    dav1d
-+  ];
-+
-+  buildFeatures = [
-+    "avif"
-   ];
- 
-   meta = with lib; {
+These tests, however, are new failures:
+
+- `installer-systemd-stage-1.clevisBcachefsFallback`
+- `installer-systemd-stage-1.clevisZfsFallback`
+- `installer-systemd-stage-1.clevisZfsParentDatasetFallback`
+
+Although they're all clevis tests, I don't think that's the problem. The error in all of them is `test_driver.errors.MachineError: OCR failed with exit code 1`. So somehow it broke OCR.

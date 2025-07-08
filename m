@@ -1,53 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] positron-bin: 2025.06.0-146 -> 2025.07.0-112
-Date: Tue, 08 Jul 2025 10:18:19 +0000
-Message-ID: <423448.patch.60b76b14abbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] positron-bin: 2025.07.0-112 -> 2025.07.0-204
+Date: Tue, 08 Jul 2025 10:18:20 +0000
+Message-ID: <423448.patch.b2becbdee528@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/60b76b14abbd85043b2acaf6e53b4ba733145156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/b2becbdee528f9c1ccdd93ec02e3ab0a2381569c
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 014965c6280dae2c3867d5ab15e4e976b271f9eb)
+(cherry picked from commit 6c48b9cbe5bfc05501397caa0a36f934f82c77e1)
 ---
- pkgs/by-name/po/positron-bin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/po/positron-bin/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
-index b165b93dac47..11817b657faf 100644
+index 11817b657faf..42fa5e7100e9 100644
 --- a/pkgs/by-name/po/positron-bin/package.nix
 +++ b/pkgs/by-name/po/positron-bin/package.nix
 @@ -22,7 +22,7 @@
  }:
  let
    pname = "positron-bin";
--  version = "2025.06.0-146";
-+  version = "2025.07.0-112";
+-  version = "2025.07.0-112";
++  version = "2025.07.0-204";
  in
  stdenv.mkDerivation {
    inherit version pname;
-@@ -31,17 +31,17 @@ stdenv.mkDerivation {
+@@ -30,18 +30,18 @@ stdenv.mkDerivation {
+   src =
      if stdenv.hostPlatform.isDarwin then
        fetchurl {
-         url = "https://cdn.posit.co/positron/dailies/mac/universal/Positron-${version}.dmg";
--        hash = "sha256-V9ADtOskxEbGZryXD/6aiUDeTvqPzoY372f/Vo5195s=";
-+        hash = "sha256-vprBr+0XBndCiFTauiOa3gjOlxj/w2ZhQlXNJdly7oU=";
+-        url = "https://cdn.posit.co/positron/dailies/mac/universal/Positron-${version}.dmg";
+-        hash = "sha256-vprBr+0XBndCiFTauiOa3gjOlxj/w2ZhQlXNJdly7oU=";
++        url = "https://cdn.posit.co/positron/releases/mac/universal/Positron-${version}-universal.dmg";
++        hash = "sha256-f1EQw6fKH4pgVG7+YcLPv6FawJ2TN507hYLD0pn+PlM=";
        }
      else if stdenv.hostPlatform.system == "aarch64-linux" then
        fetchurl {
-         url = "https://cdn.posit.co/positron/dailies/deb/arm64/Positron-${version}-arm64.deb";
--        hash = "sha256-FiCTF5Bmfp4id9HXuB4luSGT9A7OoquaRW/QIh0A3ZY=";
-+        hash = "sha256-TYFBW3sRpgsdVC66WB9SYNsmAxGCq/3gQSexOVtvGZs=";
+-        url = "https://cdn.posit.co/positron/dailies/deb/arm64/Positron-${version}-arm64.deb";
+-        hash = "sha256-TYFBW3sRpgsdVC66WB9SYNsmAxGCq/3gQSexOVtvGZs=";
++        url = "https://cdn.posit.co/positron/releases/deb/arm64/Positron-${version}-arm64.deb";
++        hash = "sha256-SxjQPZ2wUmSIYOxBB6AS6Ue7ajXzMkY32nHdkZkNhBA=";
        }
      else
        fetchurl {
-         url = "https://cdn.posit.co/positron/dailies/deb/x86_64/Positron-${version}-x64.deb";
--        hash = "sha256-FnNoLV9uqgUeumYpHtRJuHrFA6mL65KI4jru7Ebq0/o=";
-+        hash = "sha256-yueD2PEBXiG8FPghRWvBS6TPtyZ1Q8utKOS8QDMNlk8=";
+-        url = "https://cdn.posit.co/positron/dailies/deb/x86_64/Positron-${version}-x64.deb";
+-        hash = "sha256-yueD2PEBXiG8FPghRWvBS6TPtyZ1Q8utKOS8QDMNlk8=";
++        url = "https://cdn.posit.co/positron/releases/deb/x86_64/Positron-${version}-x64.deb";
++        hash = "sha256-f27LC4+SXnkyePw/fw8r9JYsOQKVoIiFkAet/QtwbNg=";
        };
  
    buildInputs =

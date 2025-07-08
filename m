@@ -1,15 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dj-database-url: 3.0.0 -> 3.0.1
-Date: Tue, 08 Jul 2025 23:40:55 +0000
-Message-ID: <423650.merged.1752018055@nixpkgs.nixlore.dev>
-In-Reply-To: <423650@nixpkgs.nixlore.dev>
-References: <423650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcode: 0.7.4 -> 0.7.7
+Date: Tue, 08 Jul 2025 23:43:54 +0000
+Message-ID: <423653.c3050596073@nixpkgs.nixlore.dev>
+In-Reply-To: <423653@nixpkgs.nixlore.dev>
+References: <423653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423650
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423653#issuecomment-3050596073
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3776c3902d3cdf68aec4b1de990ac07332fb8d0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423653`
+Commit: `ef9a79a35c84ddd09252e7f9f6f47770a80b0244`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim

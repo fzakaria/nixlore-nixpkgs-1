@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] spotify: 1.2.48.405.gf2c48e6f -> 1.2.59.514.g834e17d4
-Date: Tue, 08 Jul 2025 05:24:46 +0000
-Message-ID: <423309.closed.1751952286@nixpkgs.nixlore.dev>
-In-Reply-To: <423309@nixpkgs.nixlore.dev>
-References: <423309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: update GitHub owner
+Date: Tue, 08 Jul 2025 05:27:49 +0000
+Message-ID: <423377.c3047407534@nixpkgs.nixlore.dev>
+In-Reply-To: <423377@nixpkgs.nixlore.dev>
+References: <423377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423309
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423377#issuecomment-3047407534
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+>Why no CI builds?
+
+From the same hash of src?

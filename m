@@ -1,15 +1,49 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: 1.23.1 -> 1.24.0
-Date: Tue, 08 Jul 2025 11:12:35 +0000
-Message-ID: <423023.merged.1751973155@nixpkgs.nixlore.dev>
-In-Reply-To: <423023@nixpkgs.nixlore.dev>
-References: <423023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbtpl: init at 1.1.0
+Date: Tue, 08 Jul 2025 11:13:48 +0000
+Message-ID: <422607.c3048475481@nixpkgs.nixlore.dev>
+In-Reply-To: <422607@nixpkgs.nixlore.dev>
+References: <422607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423023
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422607#issuecomment-3048475481
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 134c7414ea589382f3f9916bb839e0f9ef03a72e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 422607`
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16141520303
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dbtpl
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dbtpl
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dbtpl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dbtpl

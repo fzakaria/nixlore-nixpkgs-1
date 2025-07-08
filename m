@@ -1,117 +1,48 @@
-From: "Jon Hermansen" <jon@jh86.org>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.4_*.phc-intel: remove support
-Date: Tue, 08 Jul 2025 05:30:10 +0000
-Message-ID: <423399.patch.e72b387bf652@nixpkgs.nixlore.dev>
-In-Reply-To: <423399@nixpkgs.nixlore.dev>
-References: <423399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] s2n-tls: 1.5.21 -> 1.5.22
+Date: Tue, 08 Jul 2025 05:32:08 +0000
+Message-ID: <423400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423399/commits/e72b387bf652f1eb87872e936805a735a8340ae3
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423400
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-phc-intel flavor is unused because 4.x support is deprecated
+Changes: https://github.com/aws/s2n-tls/releases/tag/v1.5.22
 
-Removed all references of 'phc-intel' from the codebase and
-add removal notice
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/os-specific/linux/phc-intel/default.nix | 62 --------------------
- pkgs/top-level/linux-kernels.nix             |  7 +--
- 2 files changed, 1 insertion(+), 68 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/phc-intel/default.nix
 
-diff --git a/pkgs/os-specific/linux/phc-intel/default.nix b/pkgs/os-specific/linux/phc-intel/default.nix
-deleted file mode 100644
-index 9da1adfda75d..000000000000
---- a/pkgs/os-specific/linux/phc-intel/default.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  kernel,
--  which,
--}:
--
--# Don't bother with older versions, though some might even work:
--assert lib.versionAtLeast kernel.version "4.10";
--
--let
--  release = "0.4.0";
--  revbump = "rev25"; # don't forget to change forum download id...
--in
--stdenv.mkDerivation rec {
--  name = "linux-phc-intel-${version}-${kernel.version}";
--  version = "${release}-${revbump}";
--
--  src = fetchurl {
--    sha256 = "1w91hpphd8i0br7g5qra26jdydqar45zqwq6jq8yyz6l0vb10zlz";
--    url = "http://www.linux-phc.org/forum/download/file.php?id=194";
--    name = "phc-intel-pack-${revbump}.tar.bz2";
--  };
--
--  nativeBuildInputs = [ which ] ++ kernel.moduleBuildDependencies;
--
--  hardeningDisable = [ "pic" ];
--
--  makeFlags = with kernel; [
--    "DESTDIR=$(out)"
--    "KERNELSRC=${dev}/lib/modules/${modDirVersion}/build"
--  ];
--
--  configurePhase = ''
--    make $makeFlags brave
--  '';
--
--  enableParallelBuilding = false;
--
--  installPhase = ''
--    install -m 755   -d $out/lib/modules/${kernel.modDirVersion}/extra/
--    install -m 644 *.ko $out/lib/modules/${kernel.modDirVersion}/extra/
--  '';
--
--  meta = with lib; {
--    description = "Undervolting kernel driver for Intel processors";
--    longDescription = ''
--      PHC is a Linux kernel patch to undervolt processors. This can divide the
--      power consumption of the CPU by two or more, increasing battery life
--      while noticably reducing fan noise. This driver works only on supported
--      Intel architectures.
--    '';
--    homepage = "https://github.com/danielw86dev/phc-intel-dkms";
--    license = licenses.gpl2Plus;
--    platforms = [
--      "x86_64-linux"
--      "i686-linux"
--    ];
--    broken = lib.versionAtLeast kernel.version "4.18";
--  };
--}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index d9949207ece9..398a0031f13d 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -587,12 +587,6 @@ in
- 
-         perf = callPackage ../os-specific/linux/kernel/perf { };
- 
--        phc-intel =
--          if lib.versionAtLeast kernel.version "4.10" then
--            callPackage ../os-specific/linux/phc-intel { }
--          else
--            null;
--
-         prl-tools = callPackage ../os-specific/linux/prl-tools { };
- 
-         isgx = callPackage ../os-specific/linux/isgx { };
-@@ -721,6 +715,7 @@ in
-         system76-power = lib.warnOnInstantiate "kernelPackages.system76-power is now pkgs.system76-power" pkgs.system76-power; # Added 2024-10-16
-         system76-scheduler = lib.warnOnInstantiate "kernelPackages.system76-scheduler is now pkgs.system76-scheduler" pkgs.system76-scheduler; # Added 2024-10-16
-         tuxedo-keyboard = self.tuxedo-drivers; # Added 2024-09-28
-+        phc-intel = throw "phc-intel drivers are no longer supported by any kernel >=4.17"; # added 2025-07-18
-       }
-     );
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423400
+base-commit: 32cf08bdc45995281231f739c1ba85f49b7f1088

@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.reflex: disable flaky test
-Date: Tue, 08 Jul 2025 09:35:53 +0000
-Message-ID: <423001.c3048120084@nixpkgs.nixlore.dev>
-In-Reply-To: <423001@nixpkgs.nixlore.dev>
-References: <423001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] andcli: 2.1.3 -> 2.2.0
+Date: Tue, 08 Jul 2025 09:36:03 +0000
+Message-ID: <422966.merged.1751967363@nixpkgs.nixlore.dev>
+In-Reply-To: <422966@nixpkgs.nixlore.dev>
+References: <422966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423001#issuecomment-3048120084
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422966
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's quite strange, and annoying, that this test is failing only in nixpkgs-review and not in a normal `nix-build`.
-Are you sure, the failure doesn't occur when you are trying to build too many packages at one on the same system.
-
-There should be no difference between `nixpkgs-review --build-args "--max-jobs 1"` and `nix-build -A python3Packages.reflex`.
+Merged into release-25.05 as d2db82895aeea6d9931a26595c5519199a6d8f63.

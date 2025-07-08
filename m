@@ -1,79 +1,49 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] redis: 7.2.9 -> 7.2.10
-Date: Tue, 08 Jul 2025 15:21:22 +0000
-Message-ID: <423450.c3049385161@nixpkgs.nixlore.dev>
-In-Reply-To: <423450@nixpkgs.nixlore.dev>
-References: <423450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] shiru: init at v6.1.4
+Date: Tue, 08 Jul 2025 15:21:50 +0000
+Message-ID: <423509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423450#issuecomment-3049385161
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423509
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+the client
+https://github.com/RockinChaos/Shiru
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 423450`
-
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/16146743067
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- discourse
-- discourseAllPlugins
-- redis
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- discourse
-- discourseAllPlugins
-- redis
-
----
-
-Error logs: `aarch64-linux`
-
-redis
-<pre>    while executing
-"{*}$r type $k"
-    (procedure "createComplexDataset" line 49)
-    invoked from within
-"createComplexDataset $r $ops"
-    (procedure "bg_complex_data" line 5)
-    invoked from within
-"bg_complex_data [lindex $argv 0] [lindex $argv 1] [lindex $argv 2] [lindex $argv 3] [lindex $argv 4]"
-    (file "tests/helpers/bg_complex_data.tcl" line 13)
-I/O error reading reply
-    while executing
-"{*}$r type $k"
-    (procedure "createComplexDataset" line 49)
-    invoked from within
-"createComplexDataset $r $ops"
-    (procedure "bg_complex_data" line 5)
-    invoked from within
-"bg_complex_data [lindex $argv 0] [lindex $argv 1] [lindex $argv 2] [lindex $argv 3] [lindex $argv 4]"
-    (file "tests/helpers/bg_complex_data.tcl" line 13)
-Killing still running Redis server 22070</pre>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- redis
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- redis
+GitHub: https://github.com/NixOS/nixpkgs/pull/423509
+base-commit: b8911e480aad2f91425e9466d29980d100ce38b1

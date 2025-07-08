@@ -1,19 +1,19 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onefetch: 2.24.0 -> 2.25.0
-Date: Tue, 08 Jul 2025 15:30:35 +0000
-Message-ID: <422825.r2998168052@nixpkgs.nixlore.dev>
-In-Reply-To: <422825@nixpkgs.nixlore.dev>
-References: <422825@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.postgrest (darwin)
+Date: Tue, 08 Jul 2025 15:43:28 +0000
+Message-ID: <422911.c3049453925@nixpkgs.nixlore.dev>
+In-Reply-To: <422911@nixpkgs.nixlore.dev>
+References: <422911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422825#pullrequestreview-2998168052
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422911#issuecomment-3049453925
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Thus, I will try to build PostgREST with GHC 9.10 and see whether that fixes it, too.
 
-tested on `x86-64_linux` LGTM
+Unfortuantely, the PostgREST build is *not* fixed with 9.10.
 
-Reviewed-by: kloenk <kloenk@users.noreply.github.com>
+Edit: Ah, the latest comments in the GHC issue were fairly recent, a few weeks ago. They say this could be fixed in GHC 9.10.3, which is not released, yet.

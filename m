@@ -1,53 +1,65 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jack-link: init at 0.2.4
-Date: Tue, 08 Jul 2025 20:40:05 +0000
-Message-ID: <423607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jack-link: init at 0.2.4
+Date: Tue, 08 Jul 2025 20:40:06 +0000
+Message-ID: <423607.patch.9efc113722a4@nixpkgs.nixlore.dev>
+In-Reply-To: <423607@nixpkgs.nixlore.dev>
+References: <423607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423607/commits/9efc113722a4b59a21a64a096d598708e0f3bac3
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on the work of @PowerUser64:
-https://github.com/NixOS/nixpkgs/pull/241830
-
-This PR adds [jack_link](https://github.com/rncbc/jack_link), an application to bridge [JACK transport](https://jackaudio.org/api/transport-design.html) to [Ableton Link](https://www.ableton.com/en/link/).
-
-@PowerUser64: I've kept you as the (single) maintainer. Let me know if you'd like me to adopt the package instead.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ja/jack-link/package.nix | 40 +++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ja/jack-link/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423607
-base-commit: dc991ca8f30acbee7bc9a1bffa15c84443ca4f7b
+diff --git a/pkgs/by-name/ja/jack-link/package.nix b/pkgs/by-name/ja/jack-link/package.nix
+new file mode 100644
+index 000000000000..7a5bae52f8a4
+--- /dev/null
++++ b/pkgs/by-name/ja/jack-link/package.nix
+@@ -0,0 +1,40 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  pkg-config,
++  libjack2,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "jack-link";
++  version = "0.2.4";
++
++  src = fetchFromGitHub {
++    owner = "rncbc";
++    repo = "jack_link";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bIB3lxKKaI8DLtmnkRTTHXDopCZ3FAv15cAYcyJcBYA=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libjack2
++  ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = {
++    homepage = "https://github.com/rncbc/jack_link";
++    description = "jack_link bridges JACK transport with Ableton Link";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "jack_link";
++    maintainers = with lib.maintainers; [ magnetophon ];
++    platforms = lib.platforms.linux;
++  };
++})

@@ -1,29 +1,24 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/firewalld: init
-Date: Tue, 08 Jul 2025 04:13:01 +0000
-Message-ID: <398587.rc2191434504@nixpkgs.nixlore.dev>
-In-Reply-To: <398587.rc2191428277@nixpkgs.nixlore.dev>
-References: <398587@nixpkgs.nixlore.dev> <398587.rc2191428277@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jul 2025 04:15:39 +0000
+Message-ID: <398587.rc2191436733@nixpkgs.nixlore.dev>
+In-Reply-To: <398587.rc2191428940@nixpkgs.nixlore.dev>
+References: <398587@nixpkgs.nixlore.dev> <398587.rc2191428940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2191434504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2191436733
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/firewall.nix b/nixos/tests/firewall.nix
-> @@ -37,26 +39,29 @@
-> [...]
-> +                  to = 10005;
-> +                }
-> +              ];
-> +            };
->            };
->          };
-> -        networking.nftables.enable = nftables;
-> +        services.firewalld.enable = backend == "firewalld";
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -12,6 +12,10 @@
+>  
+>  - The NetworkManager module does not ship with a default set of VPN plugins anymore. All required VPN plugins must now be explicitly configured in [`networking.networkmanager.plugins`](#opt-networking.networkmanager.plugins).
+>  
+> +- FirewallD support has been added. It can be configured both as a standalone service (through `services.firewalld`), and as a backend to the existing `networking.firewall` options.
+> +
+> +- `networking.firewall` now has a `backend` option for choosing which backend to use.
 
-No, because we select backend based on what's enabled.  This will create an infinite recursion.
-
-https://github.com/NixOS/nixpkgs/pull/398587/files#diff-9556b03f8bbc511b6349d6b68a4ee55aa2be8416c3ad3c4c08a5e94dcc594b23R89-R95
+I'm not sure if there's a better way to phrase this.

@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: 1.23.1 -> 1.24.0
-Date: Tue, 08 Jul 2025 11:12:08 +0000
-Message-ID: <423438.closed.1751973128@nixpkgs.nixlore.dev>
-In-Reply-To: <423438@nixpkgs.nixlore.dev>
-References: <423438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wyoming-openwakeword: fix build-system typo
+Date: Tue, 08 Jul 2025 11:18:39 +0000
+Message-ID: <423454.merged.1751973519@nixpkgs.nixlore.dev>
+In-Reply-To: <423454@nixpkgs.nixlore.dev>
+References: <423454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423438
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423454
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c4f9d7906dcff64b875c0811b91d8a501c7880fc.

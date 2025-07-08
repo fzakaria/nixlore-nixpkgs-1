@@ -1,63 +1,50 @@
-From: "Defelo" <mail@defelo.de>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] alertmanager-ntfy: 0-unstable-2025-06-27 -> 1.0.0
-Date: Tue, 08 Jul 2025 10:16:55 +0000
-Message-ID: <423448.patch.ef687ce71693@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] air-formatter: 0.5.0 -> 0.7.0
+Date: Tue, 08 Jul 2025 10:16:56 +0000
+Message-ID: <423448.patch.afd37224b774@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/ef687ce71693db5dbb5190cc0ec185768f94dc1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/afd37224b77424edce038a902cb6738b8c4902cf
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/alexbakker/alertmanager-ntfy/compare/dc4ef93f7db7f046a775ef3e4a2a462b2afcec6c...v1.0.0
-(cherry picked from commit 6d2547a3e5f6df299116a8d7e777067c265504f3)
----
- pkgs/by-name/al/alertmanager-ntfy/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Diff: https://github.com/posit-dev/air/compare/refs/tags/0.6.0...refs/tags/0.7.0
 
-diff --git a/pkgs/by-name/al/alertmanager-ntfy/package.nix b/pkgs/by-name/al/alertmanager-ntfy/package.nix
-index 07d19fe9d2f6..32144dba93e1 100644
---- a/pkgs/by-name/al/alertmanager-ntfy/package.nix
-+++ b/pkgs/by-name/al/alertmanager-ntfy/package.nix
-@@ -6,18 +6,18 @@
-   nix-update-script,
+Changelog: https://github.com/posit-dev/air/blob/0.7.0/CHANGELOG.md
+(cherry picked from commit 871b5f6e4173711ce7666e51e0f82738ef111825)
+---
+ pkgs/by-name/ai/air-formatter/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ai/air-formatter/package.nix b/pkgs/by-name/ai/air-formatter/package.nix
+index 46b179790936..c448290cca87 100644
+--- a/pkgs/by-name/ai/air-formatter/package.nix
++++ b/pkgs/by-name/ai/air-formatter/package.nix
+@@ -7,20 +7,20 @@
  }:
- 
--buildGoModule {
-+buildGoModule (finalAttrs: {
-   pname = "alertmanager-ntfy";
--  version = "0-unstable-2025-06-27";
-+  version = "1.0.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "air-formatter";
+-  version = "0.5.0";
++  version = "0.7.0";
  
    src = fetchFromGitHub {
-     owner = "alexbakker";
-     repo = "alertmanager-ntfy";
--    rev = "dc4ef93f7db7f046a775ef3e4a2a462b2afcec6c";
--    hash = "sha256-J+T3Mt+40vhL3DVBKKH86l45AKSlkT7h+TrfhsWwMac=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-tyRBfcPL0tzsZgWwgjSW9eMcXZAotkx88tjDr2gw4s4=";
+     owner = "posit-dev";
+     repo = "air";
+     tag = finalAttrs.version;
+-    hash = "sha256-0eka87HKanB4Q8SfV04u01O92MJorJ9lBT8HqijADUs=";
++    hash = "sha256-jFOhTol5e3TcU217HgcCKutydTePmc5/viilgiJqpqE=";
    };
  
--  vendorHash = "sha256-e1JAoDNm2+xB/bZcEGr5l4+va8GIg1R8pdj3d+/Y+UY=";
-+  vendorHash = "sha256-CpVGLM6ZtfYODhP6gzWGcnpEuDvKRiMWzoPNm2qtML4=";
+   # Remove duplicate entries from cargo lock
+   cargoPatches = [ ./cargo-lock.patch ];
  
-   doInstallCheck = true;
-   installCheckPhase = ''
-@@ -30,7 +30,7 @@ buildGoModule {
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-R+al7LWHDvVubfdQVVue1wmgl5do5m06JD5akj1NB9Q=";
++  cargoHash = "sha256-3v/pgm6BjPvQToSmZ2PrUWTrgffjifB3Xmp1liWCUck=";
  
-   passthru = {
-     tests = { inherit (nixosTests.prometheus) alertmanager-ntfy; };
--    updateScript = nix-update-script { extraArgs = [ "--version=branch=master" ]; };
-+    updateScript = nix-update-script { };
-   };
+   useNextest = true;
  
-   meta = {
-@@ -40,4 +40,4 @@ buildGoModule {
-     maintainers = with lib.maintainers; [ defelo ];
-     mainProgram = "alertmanager-ntfy";
-   };
--}
-+})

@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shadow: depend xauth on if a graphical desktop is enabled
-Date: Sun, 06 Jul 2025 12:09:12 +0000
-Message-ID: <380154.r2991216207@nixpkgs.nixlore.dev>
-In-Reply-To: <380154@nixpkgs.nixlore.dev>
-References: <380154@nixpkgs.nixlore.dev>
+Subject: Re: KDE: Multiple issues on latest unstable
+Date: Tue, 08 Jul 2025 08:03:07 +0000
+Message-ID: <380479.reopened.1751961787@nixpkgs.nixlore.dev>
+In-Reply-To: <380479@nixpkgs.nixlore.dev>
+References: <380479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380154#pullrequestreview-2991216207
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380479
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-From the distant perspective of not using X it looks OK to me. Didn't test anything, though.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Reopened.

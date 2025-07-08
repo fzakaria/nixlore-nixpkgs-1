@@ -1,17 +1,23 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.catppuccin: 2.3.4 -> 2.4.1
-Date: Tue, 08 Jul 2025 15:35:21 +0000
-Message-ID: <423494.r2998183777@nixpkgs.nixlore.dev>
-In-Reply-To: <423494@nixpkgs.nixlore.dev>
-References: <423494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shiru: init at v6.1.4
+Date: Tue, 08 Jul 2025 15:36:16 +0000
+Message-ID: <423509.rc2192854072@nixpkgs.nixlore.dev>
+In-Reply-To: <423509.patch.a0131886d458@nixpkgs.nixlore.dev>
+References: <423509@nixpkgs.nixlore.dev> <423509.patch.a0131886d458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423494#pullrequestreview-2998183777
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423509#discussion_r2192854072
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/shiru/package.nix b/pkgs/applications/video/shiru/package.nix
+> @@ -0,0 +1,62 @@
+> +{ lib
+> +, fetchurl
+> +, appimageTools
+> +, nix-update-script
+> +}:
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Once again, `nixfmt-rfc-style` only. If your editor doesn't have it set, run `nix fmt` or `nix-shell --run treefmt` in the root of your Nixpkgs clone

@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 8.0.2 -> 8.0.3
-Date: Tue, 08 Jul 2025 10:05:06 +0000
-Message-ID: <423320.c3048219779@nixpkgs.nixlore.dev>
-In-Reply-To: <423320@nixpkgs.nixlore.dev>
-References: <423320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.4_*.phc-intel: remove support
+Date: Tue, 08 Jul 2025 10:06:08 +0000
+Message-ID: <423399.c3048222762@nixpkgs.nixlore.dev>
+In-Reply-To: <423399@nixpkgs.nixlore.dev>
+References: <423399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423320#issuecomment-3048219779
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423399#issuecomment-3048222762
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ll cherry-pick it manually then.
+Sorry for being nitpicky, but can you please squash the commits?

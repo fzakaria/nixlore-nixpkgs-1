@@ -1,17 +1,19 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.svgdigitizer: init at 0.12.6
-Date: Tue, 08 Jul 2025 17:28:10 +0000
-Message-ID: <423464.r2998521027@nixpkgs.nixlore.dev>
-In-Reply-To: <423464@nixpkgs.nixlore.dev>
-References: <423464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .mergify.yml: drop
+Date: Tue, 08 Jul 2025 17:28:41 +0000
+Message-ID: <423506.r2998528119@nixpkgs.nixlore.dev>
+In-Reply-To: <423506@nixpkgs.nixlore.dev>
+References: <423506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423464#pullrequestreview-2998521027
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423506#pullrequestreview-2998528119
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Looks good, apart from the suggestion to run tests. Also upstream released 0.12.6 last week but it depends on `pybtex==0.25` (#421011, looks annoying 😞).
+github's merge queues are the way to go. I switched to it everywhere.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>

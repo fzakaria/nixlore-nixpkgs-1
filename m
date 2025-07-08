@@ -1,55 +1,49 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ubootOrangePi5Max: init
-Date: Tue, 08 Jul 2025 12:51:30 +0000
-Message-ID: <423469.patch.ae291a176133@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] arm-trusted-firmware: 2.12.1 -> 2.13.0
+Date: Tue, 08 Jul 2025 12:51:31 +0000
+Message-ID: <423469.patch.9118da1e21e0@nixpkgs.nixlore.dev>
 In-Reply-To: <423469@nixpkgs.nixlore.dev>
 References: <423469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423469/commits/ae291a176133208a674ca25c67d624d7188a51d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423469/commits/9118da1e21e09bb8970fd75f8e8cdeeb9271fb17
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/uboot/default.nix     | 13 +++++++++++++
- pkgs/top-level/all-packages.nix |  1 +
- 2 files changed, 14 insertions(+)
+ pkgs/misc/arm-trusted-firmware/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index e5d9b16eb354..8142ede3407d 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -474,6 +474,19 @@ in
-     ];
-   };
+diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+index 743e429c0051..c4618ba9403e 100644
+--- a/pkgs/misc/arm-trusted-firmware/default.nix
++++ b/pkgs/misc/arm-trusted-firmware/default.nix
+@@ -39,13 +39,13 @@ let
+       rec {
  
-+  ubootOrangePi5Max = buildUBoot {
-+    defconfig = "orangepi-5-max-rk3588_defconfig";
-+    extraMeta.platforms = [ "aarch64-linux" ];
-+    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
-+    ROCKCHIP_TPL = rkbin.TPL_RK3588;
-+    filesToInstall = [
-+      "u-boot.itb"
-+      "idbloader.img"
-+      "u-boot-rockchip.bin"
-+      "u-boot-rockchip-spi.bin"
-+    ];
-+  };
+         pname = "arm-trusted-firmware${lib.optionalString (platform != null) "-${platform}"}";
+-        version = "2.12.1";
++        version = "2.13.0";
+ 
+         src = fetchFromGitHub {
+           owner = "ARM-software";
+           repo = "arm-trusted-firmware";
+-          tag = "lts-v${version}";
+-          hash = "sha256-yPWygW1swSwL3DrHPNIlTeTeV7XG4C9ALFA/+OTiz+4=";
++          tag = "v${version}";
++          hash = "sha256-rxm5RCjT/MyMCTxiEC8jQeFMrCggrb2DRbs/qDPXb20=";
+         };
+ 
+         patches = lib.optionals deleteHDCPBlobBeforeBuild [
+@@ -96,6 +96,9 @@ let
+         hardeningDisable = [ "all" ];
+         dontStrip = true;
+ 
++        # breaks secondary CPU bringup on at least RK3588, maybe others
++        env.NIX_CFLAGS_COMPILE = "-fomit-frame-pointer";
 +
-   ubootOrangePi5Plus = buildUBoot {
-     defconfig = "orangepi-5-plus-rk3588_defconfig";
-     extraMeta.platforms = [ "aarch64-linux" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f995ab32c465..bcc1e9f2dcb4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11348,6 +11348,7 @@ with pkgs;
-     ubootOrangePi3
-     ubootOrangePi3B
-     ubootOrangePi5
-+    ubootOrangePi5Max
-     ubootOrangePi5Plus
-     ubootOrangePiPc
-     ubootOrangePiZeroPlus2H5
+         meta =
+           with lib;
+           {

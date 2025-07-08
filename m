@@ -1,262 +1,49 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.easytier: handleTest -> runTest
-Date: Tue, 08 Jul 2025 16:25:11 +0000
-Message-ID: <423524.patch.67256809ea80@nixpkgs.nixlore.dev>
-In-Reply-To: <423524@nixpkgs.nixlore.dev>
-References: <423524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird: 139.0.2 -> 140.0
+Date: Tue, 08 Jul 2025 16:26:04 +0000
+Message-ID: <423525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423524/commits/67256809ea80464f3b0e3f0dc7a60b41709d73aa
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423525
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |   2 +-
- nixos/tests/easytier.nix  | 210 +++++++++++++++++++-------------------
- 2 files changed, 105 insertions(+), 107 deletions(-)
+https://www.thunderbird.net/en-US/thunderbird/140.0/releasenotes/
+no-buildconfig.patch was applied already (patchPhase said so)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 4fd1c64693ac..6a8f71d17c15 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -445,7 +445,7 @@ in
-   fscrypt = runTest ./fscrypt.nix;
-   fastnetmon-advanced = runTest ./fastnetmon-advanced.nix;
-   lauti = runTest ./lauti.nix;
--  easytier = handleTest ./easytier.nix { };
-+  easytier = runTest ./easytier.nix;
-   ejabberd = runTest ./xmpp/ejabberd.nix;
-   elk = handleTestOn [ "x86_64-linux" ] ./elk.nix { };
-   emacs-daemon = runTest ./emacs-daemon.nix;
-diff --git a/nixos/tests/easytier.nix b/nixos/tests/easytier.nix
-index e5366fb5ce98..23ce88464959 100644
---- a/nixos/tests/easytier.nix
-+++ b/nixos/tests/easytier.nix
-@@ -1,121 +1,119 @@
--import ./make-test-python.nix (
--  { lib, ... }:
--  {
--    name = "easytier";
--    meta.maintainers = with lib.maintainers; [ ltrump ];
-+{ lib, ... }:
-+{
-+  name = "easytier";
-+  meta.maintainers = with lib.maintainers; [ ltrump ];
- 
--    nodes =
--      let
--        genPeer =
--          hostConfig: settings:
--          lib.mkMerge [
--            {
--              services.easytier = {
--                enable = true;
--                instances.default = {
--                  settings = {
--                    network_name = "easytier_test";
--                    network_secret = "easytier_test_secret";
--                  } // settings;
--                };
-+  nodes =
-+    let
-+      genPeer =
-+        hostConfig: settings:
-+        lib.mkMerge [
-+          {
-+            services.easytier = {
-+              enable = true;
-+              instances.default = {
-+                settings = {
-+                  network_name = "easytier_test";
-+                  network_secret = "easytier_test_secret";
-+                } // settings;
-               };
-+            };
- 
--              networking.useDHCP = false;
--              networking.firewall.allowedTCPPorts = [
--                11010
--                11011
--              ];
--              networking.firewall.allowedUDPPorts = [
--                11010
--                11011
--              ];
--            }
--            hostConfig
--          ];
--      in
--      {
--        relay =
--          genPeer
--            {
--              virtualisation.vlans = [
--                1
--                2
--              ];
-+            networking.useDHCP = false;
-+            networking.firewall.allowedTCPPorts = [
-+              11010
-+              11011
-+            ];
-+            networking.firewall.allowedUDPPorts = [
-+              11010
-+              11011
-+            ];
-+          }
-+          hostConfig
-+        ];
-+    in
-+    {
-+      relay =
-+        genPeer
-+          {
-+            virtualisation.vlans = [
-+              1
-+              2
-+            ];
- 
--              networking.interfaces.eth1.ipv4.addresses = [
--                {
--                  address = "192.168.1.11";
--                  prefixLength = 24;
--                }
--              ];
-+            networking.interfaces.eth1.ipv4.addresses = [
-+              {
-+                address = "192.168.1.11";
-+                prefixLength = 24;
-+              }
-+            ];
- 
--              networking.interfaces.eth2.ipv4.addresses = [
--                {
--                  address = "192.168.2.11";
--                  prefixLength = 24;
--                }
--              ];
--            }
--            {
--              ipv4 = "10.144.144.1";
--              listeners = [
--                "tcp://0.0.0.0:11010"
--                "wss://0.0.0.0:11011"
--              ];
--            };
-+            networking.interfaces.eth2.ipv4.addresses = [
-+              {
-+                address = "192.168.2.11";
-+                prefixLength = 24;
-+              }
-+            ];
-+          }
-+          {
-+            ipv4 = "10.144.144.1";
-+            listeners = [
-+              "tcp://0.0.0.0:11010"
-+              "wss://0.0.0.0:11011"
-+            ];
-+          };
- 
--        peer1 =
--          genPeer
--            {
--              virtualisation.vlans = [ 1 ];
--            }
--            {
--              ipv4 = "10.144.144.2";
--              peers = [ "tcp://192.168.1.11:11010" ];
--            };
-+      peer1 =
-+        genPeer
-+          {
-+            virtualisation.vlans = [ 1 ];
-+          }
-+          {
-+            ipv4 = "10.144.144.2";
-+            peers = [ "tcp://192.168.1.11:11010" ];
-+          };
- 
--        peer2 =
--          genPeer
--            {
--              virtualisation.vlans = [ 2 ];
--            }
--            {
--              ipv4 = "10.144.144.3";
--              peers = [ "wss://192.168.2.11:11011" ];
--            };
--      };
-+      peer2 =
-+        genPeer
-+          {
-+            virtualisation.vlans = [ 2 ];
-+          }
-+          {
-+            ipv4 = "10.144.144.3";
-+            peers = [ "wss://192.168.2.11:11011" ];
-+          };
-+    };
- 
--    testScript = ''
--      start_all()
-+  testScript = ''
-+    start_all()
- 
--      relay.wait_for_unit("easytier-default.service")
--      peer1.wait_for_unit("easytier-default.service")
--      peer2.wait_for_unit("easytier-default.service")
-+    relay.wait_for_unit("easytier-default.service")
-+    peer1.wait_for_unit("easytier-default.service")
-+    peer2.wait_for_unit("easytier-default.service")
- 
--      # relay is accessible by the other hosts
--      peer1.succeed("ping -c5 192.168.1.11")
--      peer2.succeed("ping -c5 192.168.2.11")
-+    # relay is accessible by the other hosts
-+    peer1.succeed("ping -c5 192.168.1.11")
-+    peer2.succeed("ping -c5 192.168.2.11")
- 
--      # The other hosts are in separate vlans
--      peer1.fail("ping -c5 192.168.2.11")
--      peer2.fail("ping -c5 192.168.1.11")
-+    # The other hosts are in separate vlans
-+    peer1.fail("ping -c5 192.168.2.11")
-+    peer2.fail("ping -c5 192.168.1.11")
- 
--      # Each host can ping themselves through EasyTier
--      relay.succeed("ping -c5 10.144.144.1")
--      peer1.succeed("ping -c5 10.144.144.2")
--      peer2.succeed("ping -c5 10.144.144.3")
-+    # Each host can ping themselves through EasyTier
-+    relay.succeed("ping -c5 10.144.144.1")
-+    peer1.succeed("ping -c5 10.144.144.2")
-+    peer2.succeed("ping -c5 10.144.144.3")
- 
--      # Relay is accessible by the other hosts through EasyTier
--      peer1.succeed("ping -c5 10.144.144.1")
--      peer2.succeed("ping -c5 10.144.144.1")
-+    # Relay is accessible by the other hosts through EasyTier
-+    peer1.succeed("ping -c5 10.144.144.1")
-+    peer2.succeed("ping -c5 10.144.144.1")
- 
--      # Relay can access the other hosts through EasyTier
--      relay.succeed("ping -c5 10.144.144.2")
--      relay.succeed("ping -c5 10.144.144.3")
-+    # Relay can access the other hosts through EasyTier
-+    relay.succeed("ping -c5 10.144.144.2")
-+    relay.succeed("ping -c5 10.144.144.3")
- 
--      # The other hosts in separate vlans can access each other through EasyTier
--      peer1.succeed("ping -c5 10.144.144.3")
--      peer2.succeed("ping -c5 10.144.144.2")
--    '';
--  }
--)
-+    # The other hosts in separate vlans can access each other through EasyTier
-+    peer1.succeed("ping -c5 10.144.144.3")
-+    peer2.succeed("ping -c5 10.144.144.2")
-+  '';
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423525
+base-commit: 4a0129eb7df9ed01143f723a7616aaad3a3037e2

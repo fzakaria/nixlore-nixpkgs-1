@@ -1,56 +1,91 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] electron-chromedriver_37: init at 37.1.0
-Date: Tue, 08 Jul 2025 10:18:27 +0000
-Message-ID: <423448.patch.be0b92fb4dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] workflows/labels: manage "needs: reviewer" label
+Date: Tue, 08 Jul 2025 10:18:28 +0000
+Message-ID: <423448.patch.1e97b82fea19@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/be0b92fb4dd1143f9eec209769a8ecb04adecdd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/1e97b82fea1999b0a8e9f9d87a8bba7e797e4af0
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v37.0.0
-- Changelog: https://github.com/electron/electron/releases/tag/v37.1.0
+This label allows finding pull requests which have no reviewer
+requested, yet.
 
-(cherry picked from commit a36c45a4c396c56f17eb1b0509cfec30e672d8cd)
+(cherry picked from commit 7900a1618fafca40373dec053a0823988ed2d937)
 ---
- .../development/tools/electron/chromedriver/info.json | 11 +++++++++++
- pkgs/top-level/all-packages.nix                       |  1 +
- 2 files changed, 12 insertions(+)
+ .github/workflows/labels.yml | 31 +++++++++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 5373b55ee742..e6536e6699fd 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -42,5 +42,16 @@
-             "x86_64-linux": "859c853712a4addb77d4fb1019e27063ef8825004bb93219e991cf5b4103ccb8"
-         },
-         "version": "36.6.0"
-+    },
-+    "37": {
-+        "hashes": {
-+            "aarch64-darwin": "f17ed19aa221a0105f688e86de3b2ef2328fcd367cc0c3a1a4ef8470c82f4776",
-+            "aarch64-linux": "b41893387748f0ab996979d16e38852c9c9a27a647f1931b8cc227b6bea079af",
-+            "armv7l-linux": "abb11bb11e40f029061551bdc183b57515ee095de2019ec946bc63018454163d",
-+            "headers": "0wizghk8sbggxjcxyxga20021by5b6a4vdr92nkmaadpishs1ylh",
-+            "x86_64-darwin": "e45df1088579f802258bce0f17ebb5791140ac7b568a6e17047cace76ab9f045",
-+            "x86_64-linux": "aed73451a604782e1be5826a6455e63264ddace4e2d4552a5a400fa16398ab96"
-+        },
-+        "version": "37.1.0"
-     }
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87562ae2747a..d45940916142 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6963,6 +6963,7 @@ with pkgs;
-     electron-chromedriver_34
-     electron-chromedriver_35
-     electron-chromedriver_36
-+    electron-chromedriver_37
-     ;
+diff --git a/.github/workflows/labels.yml b/.github/workflows/labels.yml
+index a226193233fb..c6ffd31ee1a2 100644
+--- a/.github/workflows/labels.yml
++++ b/.github/workflows/labels.yml
+@@ -133,11 +133,13 @@ jobs:
+                 pull_number
+               })).data
  
-   electron_33 = electron_33-bin;
+-              const approvals = new Set(
+-                (await github.paginate(github.rest.pulls.listReviews, {
++              const reviews = await github.paginate(github.rest.pulls.listReviews, {
+                   ...context.repo,
+                   pull_number
+-                }))
++                })
++
++              const approvals = new Set(
++                reviews
+                 .filter(review => review.state == 'APPROVED')
+                 .map(review => review.user?.id)
+               )
+@@ -169,13 +171,13 @@ jobs:
+                   [ 'NONE', 'FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR' ].includes(pull_request.author_association),
+               }
+ 
+-              const run_id = (await github.rest.actions.listWorkflowRuns({
++              const { id: run_id, conclusion } = (await github.rest.actions.listWorkflowRuns({
+                 ...context.repo,
+                 workflow_id: 'pr.yml',
+                 event: 'pull_request_target',
+                 exclude_pull_requests: true,
+                 head_sha: pull_request.head.sha
+-              })).data.workflow_runs[0]?.id ??
++              })).data.workflow_runs[0] ??
+                 // TODO: Remove this after 2025-09-17, at which point all eval.yml artifacts will have expired.
+                 (await github.rest.actions.listWorkflowRuns({
+                   ...context.repo,
+@@ -185,13 +187,30 @@ jobs:
+                   status: 'success',
+                   exclude_pull_requests: true,
+                   head_sha: pull_request.head.sha
+-                })).data.workflow_runs[0]?.id
++                })).data.workflow_runs[0] ?? {}
+ 
+               // Newer PRs might not have run Eval to completion, yet.
+               // Older PRs might not have an eval.yml workflow, yet.
+               // In either case we continue without fetching an artifact on a best-effort basis.
+               log('Last eval run', run_id ?? '<n/a>')
+ 
++              if (conclusion === 'success') {
++                Object.assign(prLabels, {
++                  // We only set this label if the latest eval run was successful, because if it was not, it
++                  // *could* have requested reviewers. We will let the PR author fix CI first, before "escalating"
++                  // this PR to "needs: reviewer".
++                  // Since the first Eval run on a PR always sets rebuild labels, the same PR will be "recently
++                  // updated" for the next scheduled run. Thus, this label will still be set within a few minutes
++                  // after a PR is created, if required.
++                  // Note that a "requested reviewer" disappears once they have given a review, so we check
++                  // existing reviews, too.
++                  '9.needs: reviewer':
++                    !pull_request.draft &&
++                    pull_request.requested_reviewers.length == 0 &&
++                    reviews.length == 0,
++                })
++              }
++
+               const artifact = run_id && (await github.rest.actions.listWorkflowRunArtifacts({
+                 ...context.repo,
+                 run_id,

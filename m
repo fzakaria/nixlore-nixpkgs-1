@@ -1,17 +1,15 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: render/ui problems with Librewolf
-Date: Mon, 07 Jul 2025 20:11:34 +0000
-Message-ID: <408400.c3046394587@nixpkgs.nixlore.dev>
-In-Reply-To: <408400@nixpkgs.nixlore.dev>
-References: <408400@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgs/phosh,phoc:_0.44.1_=E2=86=92_0.48.0_&_pkgs?= =?utf-8?q?/phrog:_init?=
+Date: Tue, 08 Jul 2025 07:49:45 +0000
+Message-ID: <408420.c3047764606@nixpkgs.nixlore.dev>
+In-Reply-To: <408420@nixpkgs.nixlore.dev>
+References: <408420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408400#issuecomment-3046394587
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408420#issuecomment-3047764606
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> EDIT: it seems this was caused by an old version of the NoScript-Addon (13.0.6 => 13.0.8)
-
-Sorry, I was confused by your last response. But if others were having the same problem, maybe it's good to let them chime in too.
+I'm bumping to 0.48.0 but libadwaita has something that causes compilation to fail

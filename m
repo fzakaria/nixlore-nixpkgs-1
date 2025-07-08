@@ -1,15 +1,17 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lean4
-Date: Tue, 08 Jul 2025 12:22:43 +0000
-Message-ID: <423461.c3048718783@nixpkgs.nixlore.dev>
-In-Reply-To: <423461@nixpkgs.nixlore.dev>
-References: <423461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 1.0.43 -> 1.0.44
+Date: Tue, 08 Jul 2025 12:33:35 +0000
+Message-ID: <423456.r2997449464@nixpkgs.nixlore.dev>
+In-Reply-To: <423456@nixpkgs.nixlore.dev>
+References: <423456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423461#issuecomment-3048718783
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423456#pullrequestreview-2997449464
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build broke without any modification to the lean package itself.  This could be due to a change in the underlying C++ compiler used.
+Approved.
+
+Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>

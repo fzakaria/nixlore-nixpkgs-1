@@ -1,48 +1,75 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] attic-client: 0-unstable-2025-07-01 -> 0-unstable-2025-07-08, use nix 2.28, fix updateScript
-Date: Tue, 08 Jul 2025 13:46:20 +0000
-Message-ID: <423483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] attic-client: remove `with lib;`
+Date: Tue, 08 Jul 2025 13:46:21 +0000
+Message-ID: <423483.patch.d8f99c1c29af@nixpkgs.nixlore.dev>
+In-Reply-To: <423483@nixpkgs.nixlore.dev>
+References: <423483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423483/commits/d8f99c1c29af06aa3e50263838e46fe03b7c4b02
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zhaofengli/attic/compare/896ad88fa57ad5dbcd267c0ac51f1b71ccfcb4dd...07147da79388468ff85c2a650500d11ca0edd12e
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/at/attic-client/package.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423483
-base-commit: 2a2130494ad647f953593c4e84ea4df839fbd68c
+diff --git a/pkgs/by-name/at/attic-client/package.nix b/pkgs/by-name/at/attic-client/package.nix
+index 5ba0bab1690c..3546ef4750d9 100644
+--- a/pkgs/by-name/at/attic-client/package.nix
++++ b/pkgs/by-name/at/attic-client/package.nix
+@@ -10,11 +10,13 @@
+   installShellFiles,
+   crates ? [ "attic-client" ],
+ }:
++
+ let
+   # Only the attic-client crate builds against the Nix C++ libs
+   # This derivation is also used to build the server
+   needNixInclude = lib.elem "attic-client" crates;
+ in
++
+ rustPlatform.buildRustPackage {
+   pname = "attic";
+   version = "0-unstable-2025-07-01";
+@@ -31,9 +33,7 @@ rustPlatform.buildRustPackage {
+     installShellFiles
+   ];
+ 
+-  buildInputs = lib.optional needNixInclude nixVersions.nix_2_24 ++ [
+-    boost
+-  ];
++  buildInputs = lib.optional needNixInclude nixVersions.nix_2_24 ++ [ boost ];
+ 
+   cargoBuildFlags = lib.concatMapStrings (c: "-p ${c} ") crates;
+   cargoHash = "sha256-AbpWnYfBMrR6oOfy2LkQvIPYsClCWE89bJav+iHTtLM=";
+@@ -61,22 +61,20 @@ rustPlatform.buildRustPackage {
+   '';
+ 
+   passthru = {
+-    tests = {
+-      inherit (nixosTests) atticd;
+-    };
++    tests = { inherit (nixosTests) atticd; };
+ 
+     updateScript = ./update.sh;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Multi-tenant Nix Binary Cache";
+     homepage = "https://github.com/zhaofengli/attic";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
+       zhaofengli
+       aciceri
+     ];
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "attic";
+   };
+ }

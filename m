@@ -1,48 +1,58 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] f3d: 3.1.0 -> 3.2.0
-Date: Tue, 08 Jul 2025 18:13:39 +0000
-Message-ID: <423550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] f3d: 3.1.0 -> 3.2.0 https://github.com/f3d-app/f3d/compare/v3.1.0..v3.2.0
+Date: Tue, 08 Jul 2025 18:13:40 +0000
+Message-ID: <423550.patch.552976763171@nixpkgs.nixlore.dev>
+In-Reply-To: <423550@nixpkgs.nixlore.dev>
+References: <423550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423550/commits/552976763171431c4c79242ce05d8bb7b2c522dc
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/f3d-app/f3d/compare/v3.1.0..v3.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/f3/f3d/package.nix | 20 ++------------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423550
-base-commit: fe33ee713c8075e7806bc4f507b5116c7d5947ae
+diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
+index 61e76ec1d8c8..99828cc959e9 100644
+--- a/pkgs/by-name/f3/f3d/package.nix
++++ b/pkgs/by-name/f3/f3d/package.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "f3d";
+-  version = "3.1.0";
++  version = "3.2.0";
+ 
+   outputs = [ "out" ] ++ lib.optionals withManual [ "man" ];
+ 
+@@ -33,25 +33,9 @@ stdenv.mkDerivation rec {
+     owner = "f3d-app";
+     repo = "f3d";
+     tag = "v${version}";
+-    hash = "sha256-QJQlZXUZyWhpYteHoIsGOj1jdf3Lpy/BMXopeto4IRo=";
++    hash = "sha256-p1Cqam3sYDXJCU1A2sC/fV1ohxS3FGiVrxeGooNXVBQ=";
+   };
+ 
+-  patches = [
+-    # https://github.com/f3d-app/f3d/pull/2155
+-    (fetchpatch {
+-      name = "add-missing-include.patch";
+-      url = "https://github.com/f3d-app/f3d/commit/3814f3356d888ce59bbe6eda0293c2de73b0c89a.patch";
+-      hash = "sha256-TeV8byIxX6PBEW06/sS7kHaSS99S88WiyzjHZ/Zh5x4=";
+-    })
+-
+-    # https://github.com/f3d-app/f3d/pull/2286
+-    (fetchpatch {
+-      name = "fix_assimp_6_0_configuration.patch";
+-      url = "https://github.com/f3d-app/f3d/commit/9bed68ef2b5425c9600c81a7245f13ed2d4079b8.patch";
+-      hash = "sha256-u4VQiTTgFSYxdJ3wvQUfSTt2fcsXBO3p15f/cNRRCHo=";
+-    })
+-  ];
+-
+   nativeBuildInputs =
+     [
+       cmake

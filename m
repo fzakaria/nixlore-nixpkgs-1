@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.subarulink: 0.7.13 -> 0.7.14
-Date: Tue, 08 Jul 2025 19:47:51 +0000
-Message-ID: <423560.merged.1752004071@nixpkgs.nixlore.dev>
-In-Reply-To: <423560@nixpkgs.nixlore.dev>
-References: <423560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simplotask: 1.17.1 -> 1.17.2
+Date: Tue, 08 Jul 2025 19:48:58 +0000
+Message-ID: <423568.r2998927961@nixpkgs.nixlore.dev>
+In-Reply-To: <423568@nixpkgs.nixlore.dev>
+References: <423568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423560
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423568#pullrequestreview-2998927961
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e262b2fabe36e0bc551935f0a3100dc98a13264.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

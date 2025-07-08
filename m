@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubectl-gadget: 0.41.0 -> 0.42.0
-Date: Tue, 08 Jul 2025 01:22:29 +0000
-Message-ID: <423214.merged.1751937749@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jul 2025 01:22:30 +0000
+Message-ID: <423214.c3047041925@nixpkgs.nixlore.dev>
 In-Reply-To: <423214@nixpkgs.nixlore.dev>
 References: <423214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423214#issuecomment-3047041925
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd106490cd12120e9194601c098272d5105ed7d8.
+Merge completed (#306934)

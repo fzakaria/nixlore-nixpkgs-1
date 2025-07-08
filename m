@@ -1,140 +1,56 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "isker" <isker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/network-interfaces: wakeOnLan: error: cannot coerce a list to a string: [ "magic" ]
-Date: Tue, 08 Jul 2025 05:38:52 +0000
-Message-ID: <423402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "emacs: disable native compilation on Darwin"
+Date: Tue, 08 Jul 2025 05:41:13 +0000
+Message-ID: <423403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423402
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423403
+X-GitHub-Login: isker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This reverts commit 9fc2bfda831466bbc62182f2095f5773eb51342d.
 
-- Unstable (25.11)
+As described in
+https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-3043599654, native compilation once again works on macOS after libarchive was updated to 3.8.0.
 
-### Describe the bug
+I have set this flag on an m3 macbook (ARM) and emacs seems to work just fine.
 
-build is failing
+Closes #395169.
 
-### Steps to reproduce
+## Things done
 
-- use `networking.interfaces."enp6s0".wakeOnLan.enable = true;`
-- build
-
-### Expected behaviour
-
-no error
-
-### Screenshots
-
-### Relevant log output
-
-```console
-error:
-       … while evaluating the attribute 'optionalValue.value'
-         at /nix/store/4966i5ggd17nvq2dn6kmkyqbzbb3dlj5-source/lib/modules.nix:1150:5:
-         1149|
-         1150|     optionalValue = if isDefined then { value = mergedValue; } else { };
-             |     ^
-         1151|   };
-
-       … while evaluating a branch condition
-         at /nix/store/4966i5ggd17nvq2dn6kmkyqbzbb3dlj5-source/lib/modules.nix:1150:21:
-         1149|
-         1150|     optionalValue = if isDefined then { value = mergedValue; } else { };
-             |                     ^
-         1151|   };
-
-       … while evaluating definitions from `/nix/store/m7h2sxjgpqq5yb6x3ygdir04lmv3hvwz-source/modules/transposition.nix':
-
-       … while evaluating definitions from `/nix/store/g4x2rs428j9gihc7pqjxh7ymfgh03hpp-source/flake.nix, via option perSystem':
-
-       … while evaluating the option `system.build.toplevel':
-
-       … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/activation/top-level.nix':
-
-       … while evaluating the option `system.systemBuilderArgs':
-
-       … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/activation/activatable-system.nix':
-
-       … while evaluating the option `system.activationScripts.etc.text':
-
-       … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/etc/etc-activation.nix':
-
-       … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/etc/etc.nix':
-
-       … while evaluating the option `environment.etc."systemd/network/40-enp6s0.link".source':
-
-       … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/boot/networkd.nix':
-
-       … while evaluating the option `systemd.network.units."40-enp6s0.link".text':
-
-       … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/boot/networkd.nix':
-
-       … while evaluating the option `systemd.network.links."40-enp6s0".linkConfig':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: cannot coerce a list to a string: [ "magic" ]
-┏━ 1 Errors:
- ⋮
-┃        … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/etc/etc…
-┃
-┃        … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/etc/etc…
-┃
-┃        … while evaluating the option `environment.etc."systemd/network/40-enp6s0.link".source':
-┃
-┃        … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/boot/ne…
-┃
-┃        … while evaluating the option `systemd.network.units."40-enp6s0.link".text':
-┃
-┃        … while evaluating definitions from `/nix/store/i5zbq5by44gz4w1v0kwdcv2d8vacqhd1-source/nixos/modules/system/boot/ne…
-┃
-┃        … while evaluating the option `systemd.network.links."40-enp6s0".linkConfig':
-┃
-┃        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-┃
-┃        error: cannot coerce a list to a string: [ "magic" ]
-┣━━━
-┗━ ∑ ⚠ Exited with 1 errors reported by nix at 01:32:42 after 27s
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.35, NixOS, 25.11 (Xantusia), 25.11.20250704.5c724ed`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.29.1`
- - nixpkgs: `/nix/store/3bfycldr65kjr08cs1ms58q2m888dksi-cd7fkv2r1nflz758r8bsnqfvkq7f72wj-source`
-
-### Notify maintainers
-
-@mweinelt maybe
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - (only emacs-30 😬)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/423402
+GitHub: https://github.com/NixOS/nixpkgs/pull/423403
+base-commit: 27278798fe68d7f81131dd7ab62b8ea2b795cd56

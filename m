@@ -1,12 +1,12 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] electron_37-bin: init at 37.1.0
-Date: Tue, 08 Jul 2025 10:18:26 +0000
-Message-ID: <423448.patch.3e5aafc0fe39@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] electron-chromedriver_37: init at 37.1.0
+Date: Tue, 08 Jul 2025 10:18:27 +0000
+Message-ID: <423448.patch.be0b92fb4dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/3e5aafc0fe399e7df635a76015d33578bb47c266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/be0b92fb4dd1143f9eec209769a8ecb04adecdd0
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,42 +15,42 @@ Content-Transfer-Encoding: 8bit
 - Changelog: https://github.com/electron/electron/releases/tag/v37.0.0
 - Changelog: https://github.com/electron/electron/releases/tag/v37.1.0
 
-(cherry picked from commit dae2283583ee83f2dd1aa1d6b3154c459aee7457)
+(cherry picked from commit a36c45a4c396c56f17eb1b0509cfec30e672d8cd)
 ---
- pkgs/development/tools/electron/binary/info.json | 11 +++++++++++
- pkgs/top-level/all-packages.nix                  |  1 +
+ .../development/tools/electron/chromedriver/info.json | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                       |  1 +
  2 files changed, 12 insertions(+)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 12bfb8450616..65989393576a 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index 5373b55ee742..e6536e6699fd 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
 @@ -42,5 +42,16 @@
-             "x86_64-linux": "6a0decb3e382f32d4ab3db90aabd082ef9ee1154fe205808f887e228fdb2d355"
+             "x86_64-linux": "859c853712a4addb77d4fb1019e27063ef8825004bb93219e991cf5b4103ccb8"
          },
          "version": "36.6.0"
 +    },
 +    "37": {
 +        "hashes": {
-+            "aarch64-darwin": "31c57a288b262d17751e6bb6f3862bfaaa7eb2f0a5dfb17965013538d2ceeeb1",
-+            "aarch64-linux": "0aca9ed706f48e1b13c14d9379473c617d906bae8a4ee3a7cc1699ad8feea79b",
-+            "armv7l-linux": "88d33b77debc1d7c189350b9ba411bced78328dca86d4d7e805c4322502fc254",
++            "aarch64-darwin": "f17ed19aa221a0105f688e86de3b2ef2328fcd367cc0c3a1a4ef8470c82f4776",
++            "aarch64-linux": "b41893387748f0ab996979d16e38852c9c9a27a647f1931b8cc227b6bea079af",
++            "armv7l-linux": "abb11bb11e40f029061551bdc183b57515ee095de2019ec946bc63018454163d",
 +            "headers": "0wizghk8sbggxjcxyxga20021by5b6a4vdr92nkmaadpishs1ylh",
-+            "x86_64-darwin": "78e3c798b65d1e740e92bc2acac56b43aadf803be9fc3de799fd40407548dd83",
-+            "x86_64-linux": "c03c227b2ac340e4a4093b7157e3290581bccf798bc3e0a40b280b0083453299"
++            "x86_64-darwin": "e45df1088579f802258bce0f17ebb5791140ac7b568a6e17047cace76ab9f045",
++            "x86_64-linux": "aed73451a604782e1be5826a6455e63264ddace4e2d4552a5a400fa16398ab96"
 +        },
 +        "version": "37.1.0"
      }
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d3b659af5a4..87562ae2747a 100644
+index 87562ae2747a..d45940916142 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6955,6 +6955,7 @@ with pkgs;
-     electron_34-bin
-     electron_35-bin
-     electron_36-bin
-+    electron_37-bin
+@@ -6963,6 +6963,7 @@ with pkgs;
+     electron-chromedriver_34
+     electron-chromedriver_35
+     electron-chromedriver_36
++    electron-chromedriver_37
      ;
  
-   inherit (callPackages ../development/tools/electron/chromedriver { })
+   electron_33 = electron_33-bin;

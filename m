@@ -1,15 +1,23 @@
 From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roon-server: 2.52 -> 2.53
-Date: Tue, 08 Jul 2025 18:53:28 +0000
-Message-ID: <423523.merged.1752000808@nixpkgs.nixlore.dev>
-In-Reply-To: <423523@nixpkgs.nixlore.dev>
-References: <423523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hqplayerd: 5.5.0-13 -> 5.13.2-39
+Date: Tue, 08 Jul 2025 18:54:07 +0000
+Message-ID: <423315.rc2193231781@nixpkgs.nixlore.dev>
+In-Reply-To: <423315.patch.29f345eadcee@nixpkgs.nixlore.dev>
+References: <423315@nixpkgs.nixlore.dev> <423315.patch.29f345eadcee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423315#discussion_r2193231781
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9e4bf106eb7a0adebb2e3edf6f6b95e0c5d767f.
+> diff --git a/pkgs/by-name/hq/hqplayerd/package.nix b/pkgs/by-name/hq/hqplayerd/package.nix
+> @@ -7,36 +7,34 @@
+>    cairo,
+>    fetchurl,
+>    flac,
+> -  gcc12,
+> +  gcc,
+
+IMO it's better to always used a pinned gcc variant so bumps to gcc don't break this package.

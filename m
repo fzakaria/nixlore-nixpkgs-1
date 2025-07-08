@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redwax-tool: 0.9.9 -> 1.0.0
-Date: Tue, 08 Jul 2025 00:59:14 +0000
-Message-ID: <423351.patch.bceb6f25dfbe@nixpkgs.nixlore.dev>
-In-Reply-To: <423351@nixpkgs.nixlore.dev>
-References: <423351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-github-copilot: init at 0.3.1
+Date: Tue, 08 Jul 2025 01:02:22 +0000
+Message-ID: <423311.rc2191269240@nixpkgs.nixlore.dev>
+In-Reply-To: <423311.patch.9522316d4f3d@nixpkgs.nixlore.dev>
+References: <423311@nixpkgs.nixlore.dev> <423311.patch.9522316d4f3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423351/commits/bceb6f25dfbe461461c1866d0242810dc12c1882
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423311#discussion_r2191269240
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redwax-tool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/llm-github-copilot/default.nix b/pkgs/development/python-modules/llm-github-copilot/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  pythonImportsCheck = [ "llm_github_copilot" ];
+> +
+> +  passthru.tests = llm.mkPluginTest llm-github-copilot;
+> +
+> +  meta = {
+> +    description = "LLM plugin providing access to GitHub Copilot";
+> +    homepage = "https://github.com/jmdaly/llm-github-copilot";
+> +    license = "unknown";
 
-diff --git a/pkgs/by-name/re/redwax-tool/package.nix b/pkgs/by-name/re/redwax-tool/package.nix
-index bb9a8886df71..7c8ceea3c008 100644
---- a/pkgs/by-name/re/redwax-tool/package.nix
-+++ b/pkgs/by-name/re/redwax-tool/package.nix
-@@ -18,11 +18,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "redwax-tool";
--  version = "0.9.9";
-+  version = "1.0.0";
- 
-   src = fetchurl {
-     url = "https://archive.redwax.eu/dist/rt/redwax-tool-${version}/redwax-tool-${version}.tar.gz";
--    hash = "sha256-gA9YWR3v66lSn4KkwG49l7V4/HUTrBXXl1uDCLr1tu8=";
-+    hash = "sha256-KIVr0FnCmZUuxenXCvAlLxQVQJ5XndAidVaiGevENoM=";
-   };
- 
-   nativeBuildInputs = [
+> [pyproject.toml](https://github.com/jmdaly/llm-github-copilot/blob/4b09ecc63b901f349a75c48f0c110ee0fa2de65f/pyproject.toml#L7)
+> license = { text = "Apache-2.0" }
+
+```suggestion
+    license = lib.licenses.asl20;
+```

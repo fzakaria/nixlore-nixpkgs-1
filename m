@@ -1,61 +1,41 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] mastodon: refactor passthru on source
-Date: Tue, 08 Jul 2025 10:18:14 +0000
-Message-ID: <423448.patch.10ccebb6034b@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] mastodon: 4.3.8 -> 4.3.9
+Date: Tue, 08 Jul 2025 10:18:15 +0000
+Message-ID: <423448.patch.bddc449244ba@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/10ccebb6034b3c84ffaff4585365b0527b47b021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/bddc449244ba4e5351e042920245ac04d0be4abd
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any attribute concatenation onto the result of mkDerivation will break
-*some* overrideability.
-
-This case is rather obscure. You'd have to do something like this to get
-an eval failure:
-
-```
-(mastodon.override { srcOverride = mastodon.src.overrideAttrs { }; })
-```
-
-This is not what I'am actually doing: I am calling `overrideAttrs` on
-every `callPackage` call for an experiment - and this break with it.
-
-(cherry picked from commit 85cecf033416b2efc8426c46c05bb2d182336c75)
+Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.3.9
+(cherry picked from commit 605cfcce80bf61ff47815aa8a8d3e275c0655312)
 ---
- pkgs/servers/mastodon/source.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/servers/mastodon/source.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 4dcc524f01b3..63f408e1f81e 100644
+index 63f408e1f81e..de1b5f020c45 100644
 --- a/pkgs/servers/mastodon/source.nix
 +++ b/pkgs/servers/mastodon/source.nix
-@@ -7,17 +7,18 @@
+@@ -5,14 +5,14 @@
+   patches ? [ ],
+ }:
  let
-   version = "4.3.8";
+-  version = "4.3.8";
++  version = "4.3.9";
  in
--(applyPatches {
-+applyPatches {
+ applyPatches {
    src = fetchFromGitHub {
      owner = "mastodon";
      repo = "mastodon";
      rev = "v${version}";
-     hash = "sha256-08AApylDOz8oExZ0cRaZTgNAuP+1wiLkx0SDhkO2fMM=";
-+
-+    passthru = {
-+      inherit version;
-+      yarnHash = "sha256-IC4d/skIHEzJPuKlq4rMAqV+ydqquA6toq4WWCfuDxo=";
-+      yarnMissingHashes = null;
-+    };
-   };
-   patches = patches ++ [ ];
--})
--// {
--  inherit version;
--  yarnHash = "sha256-IC4d/skIHEzJPuKlq4rMAqV+ydqquA6toq4WWCfuDxo=";
--  yarnMissingHashes = null;
- }
+-    hash = "sha256-08AApylDOz8oExZ0cRaZTgNAuP+1wiLkx0SDhkO2fMM=";
++    hash = "sha256-A2WxVwaarT866s97uwfStBVtv7T5czF7ymRswtZ2K4M=";
+ 
+     passthru = {
+       inherit version;

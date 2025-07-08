@@ -1,17 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] git: 2.50.0 -> 2.50.1
-Date: Tue, 08 Jul 2025 19:01:31 +0000
-Message-ID: <423553.r2998802631@nixpkgs.nixlore.dev>
-In-Reply-To: <423553@nixpkgs.nixlore.dev>
-References: <423553@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: codex
+Date: Tue, 08 Jul 2025 19:02:26 +0000
+Message-ID: <423354.c3050004853@nixpkgs.nixlore.dev>
+In-Reply-To: <423354@nixpkgs.nixlore.dev>
+References: <423354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423553#pullrequestreview-2998802631
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423354#issuecomment-3050004853
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: me-and <me-and@users.noreply.github.com>
+This issue should be resolved by #423191. You can verify the fix in the [corresponding Hydra build](https://hydra.nixos.org/build/302140931). Please reopen this issue if the problem persists.

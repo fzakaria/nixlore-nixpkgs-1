@@ -1,24 +1,20 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "vitto4" <vitto4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Tue, 08 Jul 2025 06:11:17 +0000
-Message-ID: <402198.rc2191567783@nixpkgs.nixlore.dev>
-In-Reply-To: <402198.rc2190330914@nixpkgs.nixlore.dev>
-References: <402198@nixpkgs.nixlore.dev> <402198.rc2190330914@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zeronsd: acl permissions, missing mask
+Date: Tue, 08 Jul 2025 16:04:56 +0000
+Message-ID: <402359.c3049515982@nixpkgs.nixlore.dev>
+In-Reply-To: <402359@nixpkgs.nixlore.dev>
+References: <402359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2191567783
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402359#issuecomment-3049515982
+X-GitHub-Login: vitto4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/cc.nix b/pkgs/development/compilers/zig/cc.nix
-> @@ -12,7 +12,8 @@ let
->  in
->  runCommand "zig-cc-${zig.version}"
->    {
-> -    pname = "zig-cc";
-> +    # Use clang so that meta.mainProgram is set right.
-> +    pname = "${targetPrefix}clang";
+> If I execute the rebuild-switch the error is fixed, but If I do another reboot the error come back!
 
-Fixed, I missed an `inherit (zig) meta`.
+Using the latest version of the package (as of commit [`1c1c9b3`](https://github.com/NixOS/nixpkgs/commit/1c1c9b3f5ec0421eaa0f22746295466ee6a8d48f)), I still get this exact behaviour :c
+
+The service fails with `Permission denied (os error 13)` unless I first manually add the `tmpfiles.rules` to my own config (even though it's already included in the package ?) and then rebuild-switch.
+After a reboot, it breaks again until next rebuild-switch.

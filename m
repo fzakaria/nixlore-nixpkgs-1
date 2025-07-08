@@ -1,15 +1,15 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-ui-server: init at 2.43.2
-Date: Tue, 08 Jul 2025 17:45:12 +0000
-Message-ID: <411164.c3049799550@nixpkgs.nixlore.dev>
-In-Reply-To: <411164@nixpkgs.nixlore.dev>
-References: <411164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcs: 5.28.1 -> 5.36.1, add updateScript
+Date: Tue, 08 Jul 2025 19:20:50 +0000
+Message-ID: <411185.merged.1752002450@nixpkgs.nixlore.dev>
+In-Reply-To: <411185@nixpkgs.nixlore.dev>
+References: <411185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411164#issuecomment-3049799550
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411185
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping: what else do I need to do here? Thanks!
+Merged into master as e8b9f68f5c5d6b1668ae8e6961470a0e14fb94cb.

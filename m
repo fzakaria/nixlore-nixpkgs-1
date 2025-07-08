@@ -1,37 +1,20 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.blosc2: mark broken on darwin platform
-Date: Tue, 08 Jul 2025 22:40:37 +0000
-Message-ID: <423645.patch.a4c0ecb106ad@nixpkgs.nixlore.dev>
-In-Reply-To: <423645@nixpkgs.nixlore.dev>
-References: <423645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-25.05] git: 2.49.0 -> 2.50.0 + add self as maintainer
+Date: Tue, 08 Jul 2025 22:41:16 +0000
+Message-ID: <423646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423645/commits/a4c0ecb106ad85445b7ae5f54ab84107bfc36a78
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423646
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/blosc2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `staging-25.05`, triggered by a label in #417515.
 
-diff --git a/pkgs/development/python-modules/blosc2/default.nix b/pkgs/development/python-modules/blosc2/default.nix
-index c615fd320fbb..63c643311f75 100644
---- a/pkgs/development/python-modules/blosc2/default.nix
-+++ b/pkgs/development/python-modules/blosc2/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pythonOlder,
- 
-   # build-system
-   cmake,
-@@ -82,5 +83,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/Blosc/python-blosc2/releases/tag/${src.tag}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ris ];
-+    broken = stdenv.hostPlatform.isDarwin && pythonOlder "3.13";
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423646
+base-commit: 61c9e44ec9da361061d53e6633bae8b8d8c4f766

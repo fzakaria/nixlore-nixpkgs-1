@@ -1,27 +1,30 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gemini-cli-nightly: init at 0.1.9-unstable-2025-07-08
-Date: Tue, 08 Jul 2025 15:10:17 +0000
-Message-ID: <423498.rc2192792475@nixpkgs.nixlore.dev>
-In-Reply-To: <423498.patch.8b5ecc954604@nixpkgs.nixlore.dev>
-References: <423498@nixpkgs.nixlore.dev> <423498.patch.8b5ecc954604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .mergify.yml: drop
+Date: Tue, 08 Jul 2025 15:10:44 +0000
+Message-ID: <423506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423498#discussion_r2192792475
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423506
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gemini-cli-nightly/package.nix b/pkgs/by-name/ge/gemini-cli-nightly/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  prefetch-npm-deps,
-> +  gitUpdater,
-> +  ...
-> +}:
-> +
-> +buildNpmPackage (finalAttrs: {
-> +  pname = "gemini-cli";
-> +  version = "0.1.9-nightly.250708.137ffec3";
+The mergify configuration is outdated because job names have changed significantly. Also the mergify experiment failed and we're on our way towards GitHub merge queues, slowly but steadily.
 
-The convention is to use `-unstable-YYYY-MM-DD` suffix: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+Thus, we don't need that anymore.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423506
+base-commit: 4f921d005ee6c119940a140b3faf5c0f2ad7a94c

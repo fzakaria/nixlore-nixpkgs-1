@@ -1,24 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] fctix5 packages and module update
-Date: Tue, 08 Jul 2025 12:27:26 +0000
-Message-ID: <417815.rc2192380163@nixpkgs.nixlore.dev>
-In-Reply-To: <417815.patch.43d364787c56@nixpkgs.nixlore.dev>
-References: <417815@nixpkgs.nixlore.dev> <417815.patch.43d364787c56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dtschema: 2024.02 -> 2025.06.1, nix-update-script, add myself to maintainer
+Date: Tue, 08 Jul 2025 13:12:42 +0000
+Message-ID: <417747.rc2192493919@nixpkgs.nixlore.dev>
+In-Reply-To: <417747.rc2192334625@nixpkgs.nixlore.dev>
+References: <417747@nixpkgs.nixlore.dev> <417747.rc2192334625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417815#discussion_r2192380163
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417747#discussion_r2192493919
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -89,6 +89,10 @@
+> diff --git a/pkgs/development/python-modules/dtschema/default.nix b/pkgs/development/python-modules/dtschema/default.nix
+> @@ -52,7 +55,10 @@ buildPythonPackage rec {
+> [...]
+>      ];
+> -    maintainers = with maintainers; [ sorki ];
+> +    maintainers = with maintainers; [
+> +      sorki
+> +      dramforever
+> +    ];
 >  
->  - `renovate` was updated to v41. See the upstream release notes for [v40](https://github.com/renovatebot/renovate/releases/tag/40.0.0) and [v41](https://github.com/renovatebot/renovate/releases/tag/41.0.0) for breaking changes.
->  
-> +- `i18n.inputMethod.fcitx5.plasma6Support` is deprecated because qt6 is the only one used for fcitx5-configtool now.
-> +
-> +- `renovate` was updated to v40. See the [upstream release notes](https://github.com/renovatebot/renovate/releases/tag/40.0.0) for breaking changes.
+>      broken = (
 
-Resolving coflict wrongly?
+pkgs.dt-schema is pinned to 4.17 and that's how it works. python3Packages.dtschema is still broken by default, yes.

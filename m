@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.triton-bin: 3.1.0 -> 3.3.1
-Date: Tue, 08 Jul 2025 22:00:32 +0000
-Message-ID: <423470.merged.1752012032@nixpkgs.nixlore.dev>
-In-Reply-To: <423470@nixpkgs.nixlore.dev>
-References: <423470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] git: 2.50.0 -> 2.50.1
+Date: Tue, 08 Jul 2025 22:21:51 +0000
+Message-ID: <423553.r2999231291@nixpkgs.nixlore.dev>
+In-Reply-To: <423553@nixpkgs.nixlore.dev>
+References: <423553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423470
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423553#pullrequestreview-2999231291
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4116f1fc26bdd58e0c2e73edcee956e0ab45680.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

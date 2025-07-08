@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] [Backport release-25.05] GNOME 48.2
-Date: Tue, 08 Jul 2025 20:10:07 +0000
-Message-ID: <418058.merged.1752005407@nixpkgs.nixlore.dev>
-In-Reply-To: <418058@nixpkgs.nixlore.dev>
-References: <418058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verso: init at 0-unstable-2025-06-15
+Date: Tue, 08 Jul 2025 21:09:11 +0000
+Message-ID: <418476.c3050307317@nixpkgs.nixlore.dev>
+In-Reply-To: <418476@nixpkgs.nixlore.dev>
+References: <418476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418058
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418476#issuecomment-3050307317
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 4fab31d6f176511dd18445d696f32f9366a4f90d.
+@mweinelt you're a servo maintainer, hoping you might have some insights here. Thank you!

@@ -1,75 +1,48 @@
-From: "Thomas Zahner" <thomas.zahner@protonmail.ch>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcp-cutter: drop
-Date: Tue, 08 Jul 2025 14:42:29 +0000
-Message-ID: <423499.patch.fe3931fb6a64@nixpkgs.nixlore.dev>
-In-Reply-To: <423499@nixpkgs.nixlore.dev>
-References: <423499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reaction: 2.1.0 -> 2.1.1
+Date: Tue, 08 Jul 2025 14:47:27 +0000
+Message-ID: <423500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423499/commits/fe3931fb6a643dffebdbabc95a2f7a042542aa59
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423500
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove tcp-cutter package because it no longer compiles and the source url died 2 years ago
+Very simple update, bugfix release.
 
-(cherry picked from commit fab7c89af495178c8eeb2715b7cc653efba31f99)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- pkgs/by-name/tc/tcp-cutter/package.nix | 28 --------------------------
- pkgs/top-level/aliases.nix             |  3 ++-
- 2 files changed, 2 insertions(+), 29 deletions(-)
- delete mode 100644 pkgs/by-name/tc/tcp-cutter/package.nix
 
-diff --git a/pkgs/by-name/tc/tcp-cutter/package.nix b/pkgs/by-name/tc/tcp-cutter/package.nix
-deleted file mode 100644
-index 9ca1a2dd1399..000000000000
---- a/pkgs/by-name/tc/tcp-cutter/package.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "tcp-cutter";
--  version = "1.04";
--
--  src = fetchurl {
--    url = "http://www.digitage.co.uk/digitage/files/cutter/${pname}-${version}.tgz";
--    sha256 = "100iy31a3njif6vh9gfsqrm14hac05rrflla275gd4rkxdlnqcqv";
--  };
--
--  installPhase = ''
--    install -D -m 0755 cutter $out/bin/tcp-cutter
--  '';
--
--  meta = with lib; {
--    description = "TCP/IP Connection cutting on Linux Firewalls and Routers";
--    homepage = "http://www.digitage.co.uk/digitage/software/linux-security/cutter";
--    license = licenses.gpl2Only;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.offline ];
--    mainProgram = "tcp-cutter";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2939defadd6f..5cf8d8aa080d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1850,11 +1850,12 @@ mapAliases {
-   tcludp = tclPackages.tcludp; # Added 2024-10-02
-   tclvfs = tclPackages.tclvfs; # Added 2024-10-02
-   tclx = tclPackages.tclx; # Added 2024-10-02
-+  tcp-cutter = throw "tcp-cutter has been removed because it fails to compile and the source url is dead"; # Added 2025-05-25
-   tdesktop = telegram-desktop; # Added 2023-04-07
-   tdom = tclPackages.tdom; # Added 2024-10-02
-   teamspeak_client = teamspeak3; # Added 2024-11-07
-   teamspeak5_client = teamspeak6-client; # Added 2025-01-29
--  teck-programmer = throw "teck-programmer was removed because it was broken and unmaintained"; # added 2024-08-23
-+  teck-programmer = throw "teck-programmer was removed because it was broken and unmaintained"; # Added 2024-08-23
-   telepathy-gabble = throw "'telepathy-gabble' has been removed as it was unmaintained, unused, broken and used outdated libraries"; # Added 2025-04-20
-   telepathy-logger = throw "'telepathy-logger' has been removed as it was unmaintained, unused and broken"; # Added 2025-04-20
-   teleport_13 = throw "teleport 13 has been removed as it is EOL. Please upgrade to Teleport 14 or later"; # Added 2024-05-26
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423500
+base-commit: f8e3d1afbb3c784541aa1eab10db8deffb937e16

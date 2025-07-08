@@ -1,26 +1,20 @@
-From: "Weathercold" <Weathercold@users.noreply.github.com>
+From: "kwaa" <kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] airi: init at 0.7.0
-Date: Tue, 08 Jul 2025 00:30:56 +0000
-Message-ID: <420632.rc2191244638@nixpkgs.nixlore.dev>
-In-Reply-To: <420632.rc2187970342@nixpkgs.nixlore.dev>
-References: <420632@nixpkgs.nixlore.dev> <420632.rc2187970342@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jul 2025 01:32:17 +0000
+Message-ID: <420632.rc2191297988@nixpkgs.nixlore.dev>
+In-Reply-To: <420632@nixpkgs.nixlore.dev>
+References: <420632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420632#discussion_r2191244638
-X-GitHub-Login: Weathercold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420632#discussion_r2191297988
+X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ai/airi-tamagotchi/package.nix b/pkgs/by-name/ai/airi-tamagotchi/package.nix
-> @@ -0,0 +1,171 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  autoPatchelfHook,
-> +  cargo-tauri,
-> +  cudaPackages,
 
-@nekomeowww how to build without CUDA?
+```diff
+- pkgs/by-name/ai/airi-tamagotchi/package.nix
++ pkgs/by-name/ai/airi/package.nix
+```

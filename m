@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] valkey: 8.0.3 -> 8.1.3
-Date: Tue, 08 Jul 2025 14:28:55 +0000
-Message-ID: <423448.c3049197082@nixpkgs.nixlore.dev>
-In-Reply-To: <423448@nixpkgs.nixlore.dev>
-References: <423448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] redis: 7.2.9 -> 7.2.10
+Date: Tue, 08 Jul 2025 14:29:29 +0000
+Message-ID: <423450.c3049198925@nixpkgs.nixlore.dev>
+In-Reply-To: <423450@nixpkgs.nixlore.dev>
+References: <423450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448#issuecomment-3049197082
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423450#issuecomment-3049198925
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continue in #423497
+No clue, I'll try rerunning

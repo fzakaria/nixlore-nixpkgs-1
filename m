@@ -1,16 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procps: 4.0.4 -> 4.0.5
-Date: Sat, 28 Jun 2025 17:10:39 +0000
-Message-ID: <372199.c3015802246@nixpkgs.nixlore.dev>
-In-Reply-To: <372199@nixpkgs.nixlore.dev>
-References: <372199@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 - XMIND not starting - cannot load SWT library
+Date: Tue, 08 Jul 2025 21:22:36 +0000
+Message-ID: <372332.closed.1752009756@nixpkgs.nixlore.dev>
+In-Reply-To: <372332@nixpkgs.nixlore.dev>
+References: <372332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372199#issuecomment-3015802246
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372332
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A fix was merged upstream, we should consider updating and fetching the patch:
-https://gitlab.com/procps-ng/procps/-/merge_requests/247
+Closed as not planned.

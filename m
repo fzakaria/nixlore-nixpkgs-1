@@ -1,15 +1,27 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocq-core_9_1: init at 9.1+rc1
-Date: Tue, 08 Jul 2025 09:24:34 +0000
-Message-ID: <423427.c3048078347@nixpkgs.nixlore.dev>
-In-Reply-To: <423427@nixpkgs.nixlore.dev>
-References: <423427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slint-tr-extractor: init at 1.12.1
+Date: Tue, 08 Jul 2025 09:27:57 +0000
+Message-ID: <423433.rc2191972823@nixpkgs.nixlore.dev>
+In-Reply-To: <423433.rc2191951949@nixpkgs.nixlore.dev>
+References: <423433@nixpkgs.nixlore.dev> <423433.rc2191951949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423427#issuecomment-3048078347
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423433#discussion_r2191972823
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -27204,6 +27204,12 @@
+> [...]
+>      name = "William O'Hanley";
+>    };
+> +  woile = {
+> +    email = "santiwilly@gmail.com";
+> +    github = "woile";
+> +    githubId = 2585816;
+> +    name = "Santiago Fraire Willemoes";
+> +  };
+
+done!

@@ -1,58 +1,42 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] mattermost-desktop: 5.11.2 -> 5.12.1
-Date: Tue, 08 Jul 2025 10:16:52 +0000
-Message-ID: <423448.patch.53c42a2dcc06@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] teleport_17: 17.5.1 -> 17.5.3
+Date: Tue, 08 Jul 2025 10:16:53 +0000
+Message-ID: <423448.patch.4819be859c34@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/53c42a2dcc06e8d1ffc3565dde96d7db4be2cbdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/4819be859c34989a537352fc464414daae1e4df9
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86dfe6fb8ed8246ed2aa2f49b2fc775eea939c06)
+Changelog: https://github.com/gravitational/teleport/releases/tag/v17.5.3
+Diff: https://github.com/gravitational/teleport/compare/v17.5.1...v17.5.3
+(cherry picked from commit a0463b2d80171550ba1857f9a301972792cc6972)
 ---
- pkgs/by-name/ma/mattermost-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/te/teleport/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
-index 2ce3996a482d..b3bd0df9b95e 100644
---- a/pkgs/by-name/ma/mattermost-desktop/package.nix
-+++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   buildNpmPackage,
--  electron_34,
-+  electron_35,
-   makeWrapper,
-   testers,
-   mattermost-desktop,
-@@ -10,21 +10,21 @@
+diff --git a/pkgs/by-name/te/teleport/package.nix b/pkgs/by-name/te/teleport/package.nix
+index 58a6caf352dc..dcbe7033f4ef 100644
+--- a/pkgs/by-name/te/teleport/package.nix
++++ b/pkgs/by-name/te/teleport/package.nix
+@@ -21,12 +21,12 @@
+ 
+   withRdpClient ? true,
+ 
+-  version ? "17.5.1",
+-  hash ? "sha256-+9Oit7GAUTNv5Z8ZDOuBBRnVvtdA9N0X97UJbLILX50=",
+-  vendorHash ? "sha256-yeouUrLMfkKSYnS9va59cYWnGCvQatQQrNa1DuHQMug=",
++  version ? "17.5.3",
++  hash ? "sha256-VyuzSk388Dumm65+Gadu/SddVN7uUS3du5RGPm4xI6g=",
++  vendorHash ? "sha256-IHXwCp1MdcEKJhIs9DNf77Vd93Ai2as7ROlh6AJT9+Q=",
+   extPatches ? [ ],
+   cargoHash ? "sha256-qz8gkooQTuBlPWC4lHtvBQpKkd+nEZ0Hl7AVg9JkPqs=",
+-  pnpmHash ? "sha256-TZb1nABTbR+SPgykc/KMRkHW7oLawem6KWmdOFAbLbk=",
++  pnpmHash ? "sha256-YwftGEQTEI8NvFTFLMJHhYkvaIIP9+bskCQCp5xuEtY=",
  }:
- 
  let
--  electron = electron_34;
-+  electron = electron_35;
- in
- 
- buildNpmPackage rec {
-   pname = "mattermost-desktop";
--  version = "5.11.2";
-+  version = "5.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "desktop";
-     tag = "v${version}";
--    hash = "sha256-03874pV7/GqydMdaSlh3N17LsbHppfPdYJ8nGdbvvbk=";
-+    hash = "sha256-Sn6gKkeN+wRgTnFtQ9ewAFvRsRdXVo11ibaxFvSG7dg=";
-   };
- 
--  npmDepsHash = "sha256-v6XEJJ9kozkY7HSLNJtM+86+36G7wt8xIFwCyO7x11Y=";
-+  npmDepsHash = "sha256-U6pmvSfps1VzKFnzJ0yij2r0uLrtnujZv+LVediX1Bo=";
-   npmBuildScript = "build-prod";
-   makeCacheWritable = true;
- 
+   # This repo has a private submodule "e" which fetchgit cannot handle without failing.

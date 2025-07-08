@@ -1,15 +1,20 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victorialogs: 1.24.0 -> 1.25.0
-Date: Tue, 08 Jul 2025 13:52:48 +0000
-Message-ID: <423260.c3049062078@nixpkgs.nixlore.dev>
-In-Reply-To: <423260@nixpkgs.nixlore.dev>
-References: <423260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lesstif: drop
+Date: Tue, 08 Jul 2025 13:57:21 +0000
+Message-ID: <423486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423260#issuecomment-3049062078
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully built and ran tests on x86_64-linux
+Bot-based backport to `release-25.05`, triggered by a label in #415349.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423486
+base-commit: b4d0bda0b825bc08138995966217e60645693942

@@ -1,40 +1,40 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2025-06-30 -> 2025-07-07
-Date: Tue, 08 Jul 2025 19:08:10 +0000
-Message-ID: <423401.r2998825558@nixpkgs.nixlore.dev>
-In-Reply-To: <423401@nixpkgs.nixlore.dev>
-References: <423401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] brave: 1.80.113 -> 1.80.115
+Date: Tue, 08 Jul 2025 19:08:49 +0000
+Message-ID: <423542.r2998827621@nixpkgs.nixlore.dev>
+In-Reply-To: <423542@nixpkgs.nixlore.dev>
+References: <423542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423401#pullrequestreview-2998825558
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423542#pullrequestreview-2998827621
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Builds and works fine with vscodium.
-
----
-
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 423401`
-Commit: `a773dd1bea7be3ae3629017e8d3ad3880e73d8dd`
+Command: `nixpkgs-review pr 423542`
+Commit: `f8e4e73ef8b4208b1d50ab288cf68f09180772a4`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- ra-multiplex
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vimPlugins.YouCompleteMe
-- vscode-extensions.rust-lang.rust-analyzer
-- ycmd
+- brave
 
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+https://github.com/user-attachments/assets/209fb853-9789-4f82-b03a-3d1b34fd3815
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

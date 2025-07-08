@@ -1,30 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.hydra-joblib-plugin: init at 1.3.2
-Date: Tue, 08 Jul 2025 20:49:15 +0000
-Message-ID: <423298.c3050263243@nixpkgs.nixlore.dev>
-In-Reply-To: <423298@nixpkgs.nixlore.dev>
-References: <423298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kryoflux: init at 3.50
+Date: Tue, 08 Jul 2025 21:11:33 +0000
+Message-ID: <423548.rc2193450591@nixpkgs.nixlore.dev>
+In-Reply-To: <423548.patch.4a437e33721b@nixpkgs.nixlore.dev>
+References: <423548@nixpkgs.nixlore.dev> <423548.patch.4a437e33721b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423298#issuecomment-3050263243
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423548#discussion_r2193450591
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/kr/kryoflux/package.nix b/pkgs/by-name/kr/kryoflux/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +let
+> +  archdir =
+> +    if stdenv.hostPlatform.isx86_64 then
+> +      "x86_64"
+> +    else if stdenv.hostPlatform.isAarch64 then
+> +      "arm64"
+> +    else
+> +      throw "unsupported platform";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 423298`
-Commit: `496ba8feedc70526cecb27edb26bd7847086e6f8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.hydra-joblib-launcher
-- python312Packages.hydra-joblib-launcher.dist
-- python313Packages.hydra-joblib-launcher
-- python313Packages.hydra-joblib-launcher.dist
+You can probably do this with `platforms = with lib.platforms; lib.intersectLists linux (x86_64 ++ aarch64)` in `meta` instead.

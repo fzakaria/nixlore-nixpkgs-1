@@ -1,86 +1,389 @@
-From: "aleloi" <aleloi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.nsight_compute: Could not find required target platform directory
-Date: Tue, 08 Jul 2025 20:42:07 +0000
-Message-ID: <423609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-lsp-server: 1.12.2 -> 1.13.0
+Date: Tue, 08 Jul 2025 20:42:33 +0000
+Message-ID: <423602.c3050248617@nixpkgs.nixlore.dev>
+In-Reply-To: <423602@nixpkgs.nixlore.dev>
+References: <423602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423609
-X-GitHub-Login: aleloi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423602#issuecomment-3050248617
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 423602`
 
-Can't start profiling an application. A warning in `ncu-ui` says that it's looking for `${pkgs.cudaPackages.nsight_compute}/bin/target/linux-desktop-glibc_2_11_3-x86/`, but the only folder that exists is `${pkgs.cudaPackages.nsight_compute}/bin/target/linux-desktop-glibc_2_11_3-x64`.
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16153824114
 
-### Steps to reproduce
+---
+### `x86_64-linux`
 
-* `NIXPKGS_ALLOW_UNFREE=1` nix-shell -p cudaPackages.nsight_compute`
-* start `ncu-ui`
-* try to profile an application
+  :x: 40 packages failed to build:
 
-### Expected behaviour
-
-profiling works
-
-### Screenshots
-
-https://github.com/user-attachments/assets/073e4c48-68d3-45f4-ae3b-f6f4a3a453eb
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-Just running `ncu` also seems to have problems. It tries to find the stock sections in the wrong place, and there seems to not be any flag to override it:
-```
-==WARNING== Could not deploy stock section files to "/home/alex/Documents/NVIDIA Nsight Compute/2025.1.1/Sections".
-Set the HOME environment variable to a writable directory.
-==WARNING== Using "/nix/store/jy8y8ka4xfhbrci7fcnfvxawbfsjdfqd-nsight_compute-2025.1.1.2/bin/target/linux-desktop-glibc_2_11_3-x64/../../sections" instead.
-==WARNING== See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#faq.
-==WARNING== Failed to add default section search path /nix/store/jy8y8ka4xfhbrci7fcnfvxawbfsjdfqd-nsight_compute-2025.1.1.2/bin/target/linux-desktop-glibc_2_11_3-x64/../../sections.
-==ERROR== Failed to add rules search path /nix/store/jy8y8ka4xfhbrci7fcnfvxawbfsjdfqd-nsight_compute-2025.1.1.2/bin/target/linux-desktop-glibc_2_11_3-x64/../../sections.
-```
-The sections are one additional step up, in ../../../sections
-
-https://github.com/NixOS/nixpkgs/issues/288059 seems related but different
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.12.33, NixOS, 25.05 (Warbler), 25.05.805252.b43c397f6c21`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.3`
- - channels(root): `"nixos-25.05"`
- - nixpkgs: `/nix/store/q0b32kq4djk8iz4bs93hkz3ldrnbvfbb-nixos-25.05/nixos`
-
-### Notify maintainers
-
-@ConnorBaker @prusnak @samuela @SomeoneSerge
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python312Packages.spyder
+- python312Packages.spyder.dist
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+- spyder (python313Packages.spyder)
+- spyder.dist (python313Packages.spyder.dist)
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
-### I assert that this issue is relevant for Nixpkgs
+python312Packages.python-lsp-server
+<pre>plugins: flaky-3.8.1, cov-nixpkgs-stub-1.0.0
+collecting ...
+collecting 144 items
+collected 204 items / 1 error / 1 deselected / 203 selected
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_python_lsp.py ___________________
+ImportError while importing test module '/build/source/test/test_python_lsp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/89laaz8x9pdydxzz74p0vd8vdj0szqbq-python3-3.12.11/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/test_python_lsp.py:11: in <module>
+    import websockets
+E   ModuleNotFoundError: No module named 'websockets'
+----------------- generated xml file: /build/source/pytest.xml -----------------
+=========================== short test summary info ============================
+ERROR test/test_python_lsp.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 1 deselected, 1 error in 0.72s ========================</pre>
 
-### Is this issue important to you?
+python313Packages.python-lsp-server
+<pre>plugins: flaky-3.8.1, cov-nixpkgs-stub-1.0.0
+collecting ...
+collecting 99 items
+collected 204 items / 1 error / 1 deselected / 203 selected
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_python_lsp.py ___________________
+ImportError while importing test module '/build/source/test/test_python_lsp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/sd81bvmch7njdpwx3lkjslixcbj5mivz-python3-3.13.4/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/test_python_lsp.py:11: in <module>
+    import websockets
+E   ModuleNotFoundError: No module named 'websockets'
+----------------- generated xml file: /build/source/pytest.xml -----------------
+=========================== short test summary info ============================
+ERROR test/test_python_lsp.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 1 deselected, 1 error in 1.21s ========================</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/423609
+### `aarch64-linux`
+
+  :x: 40 packages failed to build:
+
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python312Packages.spyder
+- python312Packages.spyder.dist
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+- spyder (python313Packages.spyder)
+- spyder.dist (python313Packages.spyder.dist)
+
+---
+
+Error logs: `aarch64-linux`
+
+python312Packages.python-lsp-server
+<pre>testpaths: test
+plugins: flaky-3.8.1, cov-nixpkgs-stub-1.0.0
+collecting ...
+collected 204 items / 1 error / 1 deselected / 203 selected
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_python_lsp.py ___________________
+ImportError while importing test module '/build/source/test/test_python_lsp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/3ib0x9qs9bwg4nfkrk18rk1dx6yng0ga-python3-3.12.11/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/test_python_lsp.py:11: in <module>
+    import websockets
+E   ModuleNotFoundError: No module named 'websockets'
+----------------- generated xml file: /build/source/pytest.xml -----------------
+=========================== short test summary info ============================
+ERROR test/test_python_lsp.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 1 deselected, 1 error in 0.56s ========================</pre>
+
+python313Packages.python-lsp-server
+<pre>testpaths: test
+plugins: flaky-3.8.1, cov-nixpkgs-stub-1.0.0
+collecting ...
+collected 204 items / 1 error / 1 deselected / 203 selected
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_python_lsp.py ___________________
+ImportError while importing test module '/build/source/test/test_python_lsp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/avgafrfq80hx92p98m60wh2khmnmxrzc-python3-3.13.4/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/test_python_lsp.py:11: in <module>
+    import websockets
+E   ModuleNotFoundError: No module named 'websockets'
+----------------- generated xml file: /build/source/pytest.xml -----------------
+=========================== short test summary info ============================
+ERROR test/test_python_lsp.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 1 deselected, 1 error in 0.55s ========================</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 36 packages failed to build:
+
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+
+---
+
+Error logs: `x86_64-darwin`
+
+python312Packages.python-lsp-server
+<pre>collecting 5 items
+collecting 99 items
+collecting 155 items / 1 error
+collected 204 items / 1 error / 1 deselected / 203 selected
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_python_lsp.py ___________________
+ImportError while importing test module '/nix/build/nix-build-python3.12-python-lsp-server-1.13.0.drv-0/source/test/test_python_lsp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/q2y1zwszjmsap7r6nbk4dxbcsm47abfx-python3-3.12.11/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/test_python_lsp.py:11: in <module>
+    import websockets
+E   ModuleNotFoundError: No module named 'websockets'
+- generated xml file: /nix/build/nix-build-python3.12-python-lsp-server-1.13.0.drv-0/source/pytest.xml -
+=========================== short test summary info ============================
+ERROR test/test_python_lsp.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 1 deselected, 1 error in 2.32s ========================</pre>
+
+python313Packages.python-lsp-server
+<pre>collecting 5 items
+collecting 99 items
+collecting 159 items / 1 error
+collected 204 items / 1 error / 1 deselected / 203 selected
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_python_lsp.py ___________________
+ImportError while importing test module '/nix/build/nix-build-python3.13-python-lsp-server-1.13.0.drv-0/source/test/test_python_lsp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/il3s6rjh49l9ccg1nlqm93w67lcnfmqn-python3-3.13.4/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/test_python_lsp.py:11: in <module>
+    import websockets
+E   ModuleNotFoundError: No module named 'websockets'
+- generated xml file: /nix/build/nix-build-python3.13-python-lsp-server-1.13.0.drv-0/source/pytest.xml -
+=========================== short test summary info ============================
+ERROR test/test_python_lsp.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 1 deselected, 1 error in 2.16s ========================</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 36 packages failed to build:
+
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python313Packages.pyls-flake8
+- python313Packages.pyls-flake8.dist
+- python313Packages.pyls-isort
+- python313Packages.pyls-isort.dist
+- python313Packages.pyls-memestra
+- python313Packages.pyls-memestra.dist
+- python313Packages.pyls-spyder
+- python313Packages.pyls-spyder.dist
+- python313Packages.pylsp-mypy
+- python313Packages.pylsp-mypy.dist
+- python313Packages.pylsp-rope
+- python313Packages.pylsp-rope.dist
+- python313Packages.python-lsp-black
+- python313Packages.python-lsp-black.dist
+- python313Packages.python-lsp-ruff
+- python313Packages.python-lsp-ruff.dist
+- python313Packages.python-lsp-server
+- python313Packages.python-lsp-server.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python312Packages.python-lsp-server
+<pre>plugins: flaky-3.8.1, cov-nixpkgs-stub-1.0.0
+collecting ...
+collecting 204 items / 1 error
+collected 204 items / 1 error / 1 deselected / 203 selected
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_python_lsp.py ___________________
+ImportError while importing test module '/nix/build/nix-build-python3.12-python-lsp-server-1.13.0.drv-0/source/test/test_python_lsp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/q54d9qqlb27g2nf9ja4zsa89gl7b3yvm-python3-3.12.11/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/test_python_lsp.py:11: in <module>
+    import websockets
+E   ModuleNotFoundError: No module named 'websockets'
+- generated xml file: /nix/build/nix-build-python3.12-python-lsp-server-1.13.0.drv-0/source/pytest.xml -
+=========================== short test summary info ============================
+ERROR test/test_python_lsp.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 1 deselected, 1 error in 0.57s ========================</pre>
+
+python313Packages.python-lsp-server
+<pre>plugins: flaky-3.8.1, cov-nixpkgs-stub-1.0.0
+collecting ...
+collecting 204 items / 1 error
+collected 204 items / 1 error / 1 deselected / 203 selected
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting test/test_python_lsp.py ___________________
+ImportError while importing test module '/nix/build/nix-build-python3.13-python-lsp-server-1.13.0.drv-0/source/test/test_python_lsp.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/j1spz18w5a10r9nj4wpkyh0cx730rs4z-python3-3.13.4/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+test/test_python_lsp.py:11: in <module>
+    import websockets
+E   ModuleNotFoundError: No module named 'websockets'
+- generated xml file: /nix/build/nix-build-python3.13-python-lsp-server-1.13.0.drv-0/source/pytest.xml -
+=========================== short test summary info ============================
+ERROR test/test_python_lsp.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+======================== 1 deselected, 1 error in 0.59s ========================</pre>

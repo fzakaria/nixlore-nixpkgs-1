@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kikit: clean up & add updateScript and NGI team
-Date: Tue, 08 Jul 2025 11:19:50 +0000
-Message-ID: <423141.c3048493631@nixpkgs.nixlore.dev>
-In-Reply-To: <423141@nixpkgs.nixlore.dev>
-References: <423141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-06-26 -> 1.21.1-unstable-2025-07-04
+Date: Tue, 08 Jul 2025 12:01:36 +0000
+Message-ID: <423135.c3048640690@nixpkgs.nixlore.dev>
+In-Reply-To: <423135@nixpkgs.nixlore.dev>
+References: <423135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423141#issuecomment-3048493631
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423135#issuecomment-3048640690
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@NixOS/nixpkgs-merge-bot merge

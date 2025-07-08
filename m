@@ -1,51 +1,17 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "PRESFIL" <PRESFIL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .mergify.yml: drop
-Date: Tue, 08 Jul 2025 15:10:45 +0000
-Message-ID: <423506.patch.08e67c744fb1@nixpkgs.nixlore.dev>
-In-Reply-To: <423506@nixpkgs.nixlore.dev>
-References: <423506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtorrent: Add option to build with Lua support
+Date: Tue, 08 Jul 2025 15:11:24 +0000
+Message-ID: <423209.c3049350252@nixpkgs.nixlore.dev>
+In-Reply-To: <423209@nixpkgs.nixlore.dev>
+References: <423209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423506/commits/08e67c744fb180f30326300daad37e8a57cdbacb
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423209#issuecomment-3049350252
+X-GitHub-Login: PRESFIL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mergify configuration is outdated because job names have changed
-significantly. Also the mergify experiment failed and we're on our way
-towards GitHub merge queues, slowly but steadily.
+Lua support was merged into https://github.com/rakshasa/rtorrent/pull/1380/ (maybe I should have linked to it initially, but there is no description there), and got into `rtorrent` 0.15.2. Technically, `witnLua` already can be added to build with the functionality.
 
-Thus, we don't need that anymore.
----
- .mergify.yml | 21 ---------------------
- 1 file changed, 21 deletions(-)
- delete mode 100644 .mergify.yml
-
-diff --git a/.mergify.yml b/.mergify.yml
-deleted file mode 100644
-index 83791c36780c..000000000000
---- a/.mergify.yml
-+++ /dev/null
-@@ -1,21 +0,0 @@
--queue_rules:
--  # This rule is for https://docs.mergify.com/commands/queue/
--  # and can be triggered with: @mergifyio queue
--  - name: default
--    merge_conditions:
--      # all github action checks in this list are required to merge a pull request
--      - check-success=Attributes
--      - check-success=Check
--      - check-success=Outpaths (aarch64-darwin)
--      - check-success=Outpaths (aarch64-linux)
--      - check-success=Outpaths (x86_64-darwin)
--      - check-success=Outpaths (x86_64-linux)
--      - check-success=Process
--      - check-success=Request
--      - check-success=editorconfig-check
--      - check-success=label-pr
--      - check-success=nix-files-parseable-check
--      - check-success=nixfmt-check
--      - check-success=nixpkgs-vet
--    # queue up to 5 pull requests at a time
--    batch_size: 5
+https://github.com/rakshasa/rtorrent/pull/1520 only makes additions / corrections, but we can wait until it gets merged.

@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 13.0.10 -> 14.0.5
-Date: Tue, 08 Jul 2025 11:56:47 +0000
-Message-ID: <421369.merged.1751975807@nixpkgs.nixlore.dev>
-In-Reply-To: <421369@nixpkgs.nixlore.dev>
-References: <421369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
+Date: Tue, 08 Jul 2025 12:00:22 +0000
+Message-ID: <421200.c3048636181@nixpkgs.nixlore.dev>
+In-Reply-To: <421200@nixpkgs.nixlore.dev>
+References: <421200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421369
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#issuecomment-3048636181
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7fb9a07f5c9003fed7f67854008c1bf74953f6e.
+> ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+
+You need to wrap the program with jre.
+
+Also I think we need stripJavaArchivesHook.
+
+https://nixos.org/manual/nixpkgs/unstable/#sec-language-java

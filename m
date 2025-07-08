@@ -1,112 +1,67 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mir: 2.20.2 -> 2.21.0
-Date: Tue, 08 Jul 2025 09:38:02 +0000
-Message-ID: <423439.patch.a9633d818d0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] miracle-wm: 0.5.2 -> 0.5.2-unstable-2025-07-06
+Date: Tue, 08 Jul 2025 09:38:03 +0000
+Message-ID: <423439.patch.a1c7e72a71b9@nixpkgs.nixlore.dev>
 In-Reply-To: <423439@nixpkgs.nixlore.dev>
 References: <423439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423439/commits/a9633d818d0a08565d078b711d6e661d762400fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423439/commits/a1c7e72a71b96bb70329dc930351704edf1a6070
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix compat with Mir 2.21.0.
 ---
- pkgs/servers/mir/common.nix  | 60 ++++++++++++++++++++----------------
- pkgs/servers/mir/default.nix |  4 +--
- 2 files changed, 36 insertions(+), 28 deletions(-)
+ pkgs/by-name/mi/miracle-wm/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/mir/common.nix b/pkgs/servers/mir/common.nix
-index ccc1150db5b7..a9e66792a87c 100644
---- a/pkgs/servers/mir/common.nix
-+++ b/pkgs/servers/mir/common.nix
-@@ -26,6 +26,7 @@
-   lttng-ust,
-   libgbm,
-   nettle,
-+  pixman,
-   udev,
-   wayland,
-   wayland-scanner,
-@@ -105,32 +106,39 @@ stdenv.mkDerivation (finalAttrs: {
-     wayland-scanner
-   ];
+diff --git a/pkgs/by-name/mi/miracle-wm/package.nix b/pkgs/by-name/mi/miracle-wm/package.nix
+index 7763154211fa..446642a285e9 100644
+--- a/pkgs/by-name/mi/miracle-wm/package.nix
++++ b/pkgs/by-name/mi/miracle-wm/package.nix
+@@ -2,7 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  gitUpdater,
++  unstableGitUpdater,
+   nixosTests,
+   boost,
+   cmake,
+@@ -30,13 +30,13 @@
  
--  buildInputs = [
--    boost
--    egl-wayland
--    freetype
--    glib
--    glm
--    libdrm
--    libepoxy
--    libevdev
--    libglvnd
--    libinput
--    libuuid
--    libxcb
--    libxkbcommon
--    libxmlxx
--    yaml-cpp
--    lttng-ust
--    libgbm
--    nettle
--    udev
--    wayland
--    xorg.libX11
--    xorg.libXcursor
--    xorg.xorgproto
--    xwayland
--  ] ++ lib.optionals (lib.strings.versionAtLeast version "2.18.0") [ libapparmor ];
-+  buildInputs =
-+    [
-+      boost
-+      egl-wayland
-+      freetype
-+      glib
-+      glm
-+      libdrm
-+      libepoxy
-+      libevdev
-+      libglvnd
-+      libinput
-+      libuuid
-+      libxcb
-+      libxkbcommon
-+      libxmlxx
-+      yaml-cpp
-+      lttng-ust
-+      libgbm
-+      nettle
-+      udev
-+      wayland
-+      xorg.libX11
-+      xorg.libXcursor
-+      xorg.xorgproto
-+      xwayland
-+    ]
-+    ++ lib.optionals (lib.strings.versionAtLeast version "2.18.0") [
-+      libapparmor
-+    ]
-+    ++ lib.optionals (lib.strings.versionAtLeast version "2.21.0") [
-+      pixman
-+    ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "miracle-wm";
+-  version = "0.5.2";
++  version = "0.5.2-unstable-2025-07-06";
  
-   nativeCheckInputs = [
-     dbus
-diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
-index 36064f9aa178..623806cfb378 100644
---- a/pkgs/servers/mir/default.nix
-+++ b/pkgs/servers/mir/default.nix
-@@ -5,8 +5,8 @@ let
- in
- {
-   mir = common {
--    version = "2.20.2";
--    hash = "sha256-kxXPRIvgvpWqos8l/fJyHvfJBNi0jOZfV5inY3SBavM=";
-+    version = "2.21.0";
-+    hash = "sha256-WCVh1163ZmT8tHe60AOxSg7AEDXsSekNb7UpbojyIXU=";
+   src = fetchFromGitHub {
+     owner = "miracle-wm-org";
+     repo = "miracle-wm";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-nmDFmj3DawgjRB0+vlcvPX+kj6lzAu14HySFc2NsJss=";
++    rev = "859c1e4c97db78872ee799ceb0316c612841ee37";
++    hash = "sha256-1AZLxD/VyBt60ZHXVN/OpKNigN9NdEBJ9svOOVI0JCI=";
    };
  
-   mir_2_15 = common {
+   postPatch =
+@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+   checkPhase = ''
+     runHook preCheck
+ 
+-    ./bin/miracle-wm-tests
++    ./tests/miracle-wm-tests
+ 
+     runHook postCheck
+   '';
+@@ -109,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   passthru = {
+-    updateScript = gitUpdater { rev-prefix = "v"; };
++    updateScript = unstableGitUpdater { tagPrefix = "v"; };
+     providedSessions = [ "miracle-wm" ];
+     tests.vm = nixosTests.miracle-wm;
+   };

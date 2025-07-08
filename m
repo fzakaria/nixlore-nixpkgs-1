@@ -1,13 +1,13 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pymatgen: disable test that crashes on Darwin
-Date: Tue, 08 Jul 2025 01:05:29 +0000
-Message-ID: <422968.rc2191271777@nixpkgs.nixlore.dev>
-In-Reply-To: <422968.patch.72ba52b6f6a3@nixpkgs.nixlore.dev>
-References: <422968@nixpkgs.nixlore.dev> <422968.patch.72ba52b6f6a3@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jul 2025 01:50:50 +0000
+Message-ID: <422968.rc2191315129@nixpkgs.nixlore.dev>
+In-Reply-To: <422968.rc2191271777@nixpkgs.nixlore.dev>
+References: <422968@nixpkgs.nixlore.dev> <422968.rc2191271777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422968#discussion_r2191271777
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422968#discussion_r2191315129
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/materialsproject/pymatgen/issues/4452
 > +    "tests/io/abinit/test_abitimer.py"
 
-The tests pass for me on x86_64-darwin both before and after your commit, so does it make sense to only disable the test for aarch64-darwin?
+Are you building with or without the sandbox?
 
-Also, you mentioned some other failing tests in https://github.com/materialsproject/pymatgen/issues/4452#issuecomment-3046845710 , should those also be disabled?
+The extra failing tests are already listed in the derivation and they all fail in the same function. What it appears is happening is they're trying to set an icon that may be nil.
+
+Since this test uses the same mechanism as the rest of the failing ones, which are not architecture-specific, I'd rather keep them all in the same category. (It's also possible that the existing `test_timer_10_2_7` exclusion may be blocking the same `test_timer` but on x86_64 which uses an older SDK.).

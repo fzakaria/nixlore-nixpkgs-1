@@ -1,54 +1,210 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.musescore: handleTest -> runTest
-Date: Tue, 08 Jul 2025 16:38:06 +0000
-Message-ID: <423531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.musescore: handleTest -> runTest
+Date: Tue, 08 Jul 2025 16:38:07 +0000
+Message-ID: <423531.patch.7e1baf828c54@nixpkgs.nixlore.dev>
+In-Reply-To: <423531@nixpkgs.nixlore.dev>
+References: <423531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423531/commits/7e1baf828c54d7cb9140001c89fdcf77a45532ff
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes 0 rebuilds.
-
-Run the following commands on 7b09056b (master) and 7e1baf82 (this PR) and compare outputs, note that the derivations are the same.
-
-`nix eval --read-only .#nixosTests.musescore`
-
-Related to #386873.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/musescore.nix | 153 +++++++++++++++++++-------------------
+ 2 files changed, 76 insertions(+), 79 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423531
-base-commit: 4a0129eb7df9ed01143f723a7616aaad3a3037e2
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4fd1c64693ac..a6a80ca399ac 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -901,7 +901,7 @@ in
+   mumble = runTest ./mumble.nix;
+   # Fails on aarch64-linux at the PDF creation step - need to debug this on an
+   # aarch64 machine..
+-  musescore = handleTestOn [ "x86_64-linux" ] ./musescore.nix { };
++  musescore = runTestOn [ "x86_64-linux" ] ./musescore.nix;
+   music-assistant = runTest ./music-assistant.nix;
+   munin = runTest ./munin.nix;
+   mutableUsers = runTest ./mutable-users.nix;
+diff --git a/nixos/tests/musescore.nix b/nixos/tests/musescore.nix
+index f34f4514dc65..832fac93e7cb 100644
+--- a/nixos/tests/musescore.nix
++++ b/nixos/tests/musescore.nix
+@@ -1,98 +1,95 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-
+-  let
+-    # Make sure we don't have to go through the startup tutorial
+-    customMuseScoreConfig = pkgs.writeText "MuseScore4.ini" ''
+-      [application]
+-      hasCompletedFirstLaunchSetup=true
+-
+-      [project]
+-      preferredScoreCreationMode=1
+-    '';
+-  in
+-  {
+-    name = "musescore";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ turion ];
++{ lib, hostPkgs, ... }:
++
++let
++  # Make sure we don't have to go through the startup tutorial
++  customMuseScoreConfig = hostPkgs.writeText "MuseScore4.ini" ''
++    [application]
++    hasCompletedFirstLaunchSetup=true
++
++    [project]
++    preferredScoreCreationMode=1
++  '';
++in
++{
++  name = "musescore";
++  meta = with lib.maintainers; {
++    maintainers = [ turion ];
++  };
++
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      imports = [
++        ./common/x11.nix
++      ];
++
++      services.xserver.enable = true;
++      environment.systemPackages = with pkgs; [
++        musescore
++        pdfgrep
++      ];
+     };
+ 
+-    nodes.machine =
+-      { ... }:
+-
+-      {
+-        imports = [
+-          ./common/x11.nix
+-        ];
++  enableOCR = true;
+ 
+-        services.xserver.enable = true;
+-        environment.systemPackages = with pkgs; [
+-          musescore
+-          pdfgrep
+-        ];
+-      };
++  testScript =
++    { ... }:
++    ''
++      start_all()
++      machine.wait_for_x()
+ 
+-    enableOCR = true;
++      # Inject custom settings
++      machine.succeed("mkdir -p /root/.config/MuseScore/")
++      machine.succeed(
++          "cp ${customMuseScoreConfig} /root/.config/MuseScore/MuseScore4.ini"
++      )
+ 
+-    testScript =
+-      { ... }:
+-      ''
+-        start_all()
+-        machine.wait_for_x()
++      # Start MuseScore window
++      machine.execute("env XDG_RUNTIME_DIR=$PWD DISPLAY=:0.0 mscore >&2 &")
+ 
+-        # Inject custom settings
+-        machine.succeed("mkdir -p /root/.config/MuseScore/")
+-        machine.succeed(
+-            "cp ${customMuseScoreConfig} /root/.config/MuseScore/MuseScore4.ini"
+-        )
++      # Wait until MuseScore has launched
++      machine.wait_for_window("MuseScore Studio")
+ 
+-        # Start MuseScore window
+-        machine.execute("env XDG_RUNTIME_DIR=$PWD DISPLAY=:0.0 mscore >&2 &")
++      machine.screenshot("MuseScore0")
+ 
+-        # Wait until MuseScore has launched
+-        machine.wait_for_window("MuseScore Studio")
++      # Create a new score
++      machine.send_key("ctrl-n")
+ 
+-        machine.screenshot("MuseScore0")
++      # Wait until the creation wizard appears
++      machine.wait_for_window("New score")
+ 
+-        # Create a new score
+-        machine.send_key("ctrl-n")
++      machine.screenshot("MuseScore1")
+ 
+-        # Wait until the creation wizard appears
+-        machine.wait_for_window("New score")
++      machine.send_key("tab")
++      machine.send_key("tab")
++      machine.send_key("ret")
+ 
+-        machine.screenshot("MuseScore1")
++      machine.sleep(2)
+ 
+-        machine.send_key("tab")
+-        machine.send_key("tab")
+-        machine.send_key("ret")
++      machine.send_key("tab")
++      # Type the beginning of https://de.wikipedia.org/wiki/Alle_meine_Entchen
++      machine.send_chars("cdef6gg5aaaa7g")
++      machine.sleep(1)
+ 
+-        machine.sleep(2)
++      machine.screenshot("MuseScore2")
+ 
+-        machine.send_key("tab")
+-        # Type the beginning of https://de.wikipedia.org/wiki/Alle_meine_Entchen
+-        machine.send_chars("cdef6gg5aaaa7g")
+-        machine.sleep(1)
++      # Go to the export dialogue and create a PDF
++      machine.send_key("ctrl-p")
+ 
+-        machine.screenshot("MuseScore2")
++      # Wait until the Print dialogue appears.
++      machine.wait_for_window("Print")
+ 
+-        # Go to the export dialogue and create a PDF
+-        machine.send_key("ctrl-p")
++      machine.screenshot("MuseScore4")
++      machine.send_key("alt-p")
++      machine.sleep(1)
+ 
+-        # Wait until the Print dialogue appears.
+-        machine.wait_for_window("Print")
++      machine.screenshot("MuseScore5")
+ 
+-        machine.screenshot("MuseScore4")
+-        machine.send_key("alt-p")
+-        machine.sleep(1)
++      # Wait until PDF is exported
++      machine.wait_for_file('"/root/Untitled score.pdf"')
+ 
+-        machine.screenshot("MuseScore5")
+-
+-        # Wait until PDF is exported
+-        machine.wait_for_file('"/root/Untitled score.pdf"')
+-
+-        ## Check that it contains the title of the score
+-        machine.succeed('pdfgrep "Untitled score" "/root/Untitled score.pdf"')
+-        machine.copy_from_vm("/root/Untitled score.pdf")
+-      '';
+-  }
+-)
++      ## Check that it contains the title of the score
++      machine.succeed('pdfgrep "Untitled score" "/root/Untitled score.pdf"')
++      machine.copy_from_vm("/root/Untitled score.pdf")
++    '';
++}

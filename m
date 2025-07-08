@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkquake: 1.32.3 -> 1.32.3.1
-Date: Tue, 08 Jul 2025 03:05:24 +0000
-Message-ID: <421767.merged.1751943924@nixpkgs.nixlore.dev>
-In-Reply-To: <421767@nixpkgs.nixlore.dev>
-References: <421767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spire: 1.12.3 -> 1.12.4
+Date: Tue, 08 Jul 2025 03:06:04 +0000
+Message-ID: <421718.merged.1751943964@nixpkgs.nixlore.dev>
+In-Reply-To: <421718@nixpkgs.nixlore.dev>
+References: <421718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421718
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89797d2c536c90ef020e30ae8a366d0c5c16aacb.
+Merged into master as e5589f94739f34441722373f7d4be597230bdf8a.

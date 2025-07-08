@@ -1,51 +1,84 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment?= <git@drawbu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ddgs: init at 9.0.2
-Date: Tue, 08 Jul 2025 23:50:39 +0000
-Message-ID: <423657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ddgs: init at 9.0.2
+Date: Tue, 08 Jul 2025 23:50:40 +0000
+Message-ID: <423657.patch.75af7ecc9cf1@nixpkgs.nixlore.dev>
+In-Reply-To: <423657@nixpkgs.nixlore.dev>
+References: <423657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423657/commits/75af7ecc9cf147b30dc296cdabe31545715a601f
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`duckduckgo-search` renamed to `ddgs` on latest release. To avoid conflicts as much as possible, currently releasing `ddgs` package as the up-to-date version, and the `duckduckgo-search` as the legacy.
-
-See `duckduckgo-search` PR:
-- #423546
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/ddgs/default.nix           | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ddgs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423657
-base-commit: dea17a35959849484396d03865383f83e638c6a3
+diff --git a/pkgs/development/python-modules/ddgs/default.nix b/pkgs/development/python-modules/ddgs/default.nix
+new file mode 100644
+index 000000000000..9ca4c278600e
+--- /dev/null
++++ b/pkgs/development/python-modules/ddgs/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  click,
++  primp,
++  lxml,
++  versionCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "ddgs";
++  version = "9.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "deedy5";
++    repo = "ddgs";
++    tag = "v${version}";
++    hash = "sha256-c0kTZV+lM1/vkI51TK6klUmnoaAdt8KSEn/rjeqcBa8=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    click
++    primp
++    lxml
++  ];
++
++  nativeCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++
++  pythonImportsCheck = [ "ddgs" ];
++
++  meta = {
++    description = "D.D.G.S. | Dux Distributed Global Search. A metasearch library that aggregates results from diverse web search services";
++    mainProgram = "ddgs";
++    homepage = "https://github.com/deedy5/ddgs";
++    changelog = "https://github.com/deedy5/ddgs/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drawbu ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9a5fa59e59dc..211ddc85bc24 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3409,6 +3409,8 @@ self: super: with self; {
+ 
+   dctorch = callPackage ../development/python-modules/dctorch { };
+ 
++  ddgs = callPackage ../development/python-modules/ddgs { };
++
+   ddt = callPackage ../development/python-modules/ddt { };
+ 
+   deal = callPackage ../development/python-modules/deal { };

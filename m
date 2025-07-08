@@ -1,38 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] simplotask: 1.17.1 -> 1.17.2
-Date: Tue, 08 Jul 2025 19:07:04 +0000
-Message-ID: <423568.patch.758d0e68012d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] simplotask: modernize
+Date: Tue, 08 Jul 2025 19:07:05 +0000
+Message-ID: <423568.patch.35db36463fad@nixpkgs.nixlore.dev>
 In-Reply-To: <423568@nixpkgs.nixlore.dev>
 References: <423568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423568/commits/758d0e68012d46e63099da91ed3f613fd7719cac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423568/commits/35db36463fad64d60a7bc1d4667badadc39d53b1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/simplotask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/si/simplotask/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/si/simplotask/package.nix b/pkgs/by-name/si/simplotask/package.nix
-index 8fd2638c5d2a..829e00a42fa6 100644
+index 829e00a42fa6..66c0d21ebe0d 100644
 --- a/pkgs/by-name/si/simplotask/package.nix
 +++ b/pkgs/by-name/si/simplotask/package.nix
-@@ -7,13 +7,13 @@
+@@ -5,14 +5,14 @@
+   installShellFiles,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "simplotask";
--  version = "1.17.1";
-+  version = "1.17.2";
+   version = "1.17.2";
  
    src = fetchFromGitHub {
      owner = "umputun";
      repo = "spot";
-     rev = "v${version}";
--    hash = "sha256-6SWWf1ZprCZPXLvUtIln1+TrOztn7WWkN8o/fQXau5I=";
-+    hash = "sha256-7EavT4IHEAe3nq6tkhX7qHpDzy7UTdBMZ7x/bquv4Z8=";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-7EavT4IHEAe3nq6tkhX7qHpDzy7UTdBMZ7x/bquv4Z8=";
    };
  
-   vendorHash = null;
+@@ -22,7 +22,7 @@ buildGoModule rec {
+ 
+   ldflags = [
+     "-s -w"
+-    "-X main.revision=v${version}"
++    "-X main.revision=v${finalAttrs.version}"
+   ];
+ 
+   doCheck = false;
+@@ -32,11 +32,11 @@ buildGoModule rec {
+     installManPage *.1
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tool for effortless deployment and configuration management";
+     homepage = "https://spot.umputun.dev/";
+-    maintainers = with maintainers; [ sikmir ];
+-    license = licenses.mit;
++    maintainers = with lib.maintainers; [ sikmir ];
++    license = lib.licenses.mit;
+     mainProgram = "spot";
+   };
+-}
++})

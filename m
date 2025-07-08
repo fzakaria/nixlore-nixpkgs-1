@@ -1,27 +1,15 @@
-From: "jack-avery" <jack-avery@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rcon: init at 2.4.9
-Date: Tue, 08 Jul 2025 04:35:40 +0000
-Message-ID: <423385.rc2191454857@nixpkgs.nixlore.dev>
-In-Reply-To: <423385.rc2191448013@nixpkgs.nixlore.dev>
-References: <423385@nixpkgs.nixlore.dev> <423385.rc2191448013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.smtml: 0.7.0 -> 0.8.0
+Date: Tue, 08 Jul 2025 04:35:58 +0000
+Message-ID: <423357.c3047325610@nixpkgs.nixlore.dev>
+In-Reply-To: <423357@nixpkgs.nixlore.dev>
+References: <423357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423385#discussion_r2191454857
-X-GitHub-Login: jack-avery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423357#issuecomment-3047325610
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rcon/default.nix b/pkgs/development/python-modules/rcon/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    extension = "tar.gz";
-> +    hash = "sha256-1BqDEdwTNS2jUWP0ajzBPrIPXN4Sl7dbVudkXvdtCkg=";
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +  nativeBuildInputs = [ setuptools-scm ];
-
-Wasn't sure if this would work, thanks for clarifying. Fixed!
+spam? the library did recently update. https://github.com/formalsec/smtml/releases/tag/v0.8.0

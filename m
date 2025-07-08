@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces-systemd: fix WoL policy handling
-Date: Tue, 08 Jul 2025 10:36:03 +0000
-Message-ID: <423429.c3048340547@nixpkgs.nixlore.dev>
-In-Reply-To: <423429@nixpkgs.nixlore.dev>
-References: <423429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/testing: Add test attribute to please discoverTests
+Date: Tue, 08 Jul 2025 10:39:02 +0000
+Message-ID: <423272.c3048349171@nixpkgs.nixlore.dev>
+In-Reply-To: <423272@nixpkgs.nixlore.dev>
+References: <423272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423429#issuecomment-3048340547
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423272#issuecomment-3048349171
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What a surprising interface decision. Thank you.
+> @trofi can you [run your script](https://github.com/NixOS/nixpkgs/pull/421480#issuecomment-3045930770) on this branch again and see whether there are any other regressions from that PR?
+
+No regressions.

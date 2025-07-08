@@ -1,15 +1,30 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelflasher: 8.0.3.1 -> 8.1.1.0
-Date: Tue, 08 Jul 2025 19:50:25 +0000
-Message-ID: <422615.c3050126294@nixpkgs.nixlore.dev>
-In-Reply-To: <422615@nixpkgs.nixlore.dev>
-References: <422615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add commandLineArgs
+Date: Tue, 08 Jul 2025 20:14:24 +0000
+Message-ID: <422964.c3050184696@nixpkgs.nixlore.dev>
+In-Reply-To: <422964@nixpkgs.nixlore.dev>
+References: <422964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422615#issuecomment-3050126294
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422964#issuecomment-3050184696
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422964`
+Commit: `0025e0ec6e81ca9920f09df37d8f15dcd86619f5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb

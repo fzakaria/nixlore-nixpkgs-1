@@ -1,29 +1,21 @@
 From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex: Add support for library forwarding
-Date: Tue, 08 Jul 2025 10:58:43 +0000
-Message-ID: <413255.rc2192174180@nixpkgs.nixlore.dev>
-In-Reply-To: <413255.rc2191645731@nixpkgs.nixlore.dev>
-References: <413255@nixpkgs.nixlore.dev> <413255.rc2191645731@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jul 2025 11:10:37 +0000
+Message-ID: <413255.c3048464380@nixpkgs.nixlore.dev>
+In-Reply-To: <413255@nixpkgs.nixlore.dev>
+References: <413255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255#discussion_r2192174180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255#issuecomment-3048464380
 X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -49,6 +120,38 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      --replace-fail "FEX_CONFIG_OPT(ThunkGuestLibs, THUNKGUESTLIBS);" "auto ThunkGuestLibs = []() { return \"$out/share/fex-emu/GuestThunks/\"; };" \
-> +      --replace-fail "FEX_CONFIG_OPT(ThunkGuestLibs32, THUNKGUESTLIBS32);" "auto ThunkGuestLibs32 = []() { return \"$out/share/fex-emu/GuestThunks_32/\"; };"
-> +    substituteInPlace Source/Tools/LinuxEmulation/LinuxSyscalls/FileManagement.h \
-> +      --replace-fail "FEX_CONFIG_OPT(ThunkGuestLibs, THUNKGUESTLIBS);" "fextl::string ThunkGuestLibs() { return \"$out/share/fex-emu/GuestThunks/\"; }" \
-> +      --replace-fail "FEX_CONFIG_OPT(ThunkGuestLibs32, THUNKGUESTLIBS32);" "fextl::string ThunkGuestLibs32() { return \"$out/share/fex-emu/GuestThunks_32/\"; }"
-> +    substituteInPlace Source/Tools/LinuxEmulation/Thunks.cpp \
-> +      --replace-fail "FEX_CONFIG_OPT(ThunkHostLibsPath, THUNKHOSTLIBS);" "fextl::string ThunkHostLibsPath() { return \"$out/lib/fex-emu/HostThunks/\"; }" \
-> +      --replace-fail "FEX_CONFIG_OPT(ThunkHostLibsPath32, THUNKHOSTLIBS32);" "fextl::string ThunkHostLibsPath32() { return \"$out/lib/fex-emu/HostThunks/\"; }"
+> Currently testing on non-NixOS (postmarketOS), with a flake that generates a dev shell, I want it to just use Mesa from nixpkgs:
 
-Oof yes, thanks for catching this!
+Awesome, thanks for testing!
 
-EDIT: Fixed!
+> So, it seems like FHS wrapping might not be necessary, if you make sure the HostThunks have matching host libraries in RPATH (e.g. libvulkan-host.so → /nix/store/<the aarch64 one here>-vulkan-loader-1.4.…/lib) these host libraries do get loaded! But also ThunksDB.json must point to full x86 paths in the nix store, or the @PREFIX_LIB@ runtime expansion must be changed to accept nix paths.
+
+Yeah we're basically stumbling upon all the same reasons out of which nixGL was developed. Sadly we can't use the store paths without adding false dependencies in FEX to each library that it supports forwarding for. I like andre4ik3's idea of using a module on NixOS to transparently add an FHS env, but non-NixOS users will probably be stuck with nixGL and manually juggling `LD_LIBRARY_PATH`s :(

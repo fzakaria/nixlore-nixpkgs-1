@@ -1,29 +1,29 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python312Packages.svgpathtools: init at 1.7.1
-Date: Tue, 08 Jul 2025 12:42:03 +0000
-Message-ID: <423464.patch.9b7323641ebf@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python312Packages.svgdigitizer: init at 0.12.6
+Date: Tue, 08 Jul 2025 12:42:04 +0000
+Message-ID: <423464.patch.bc40ea87d49c@nixpkgs.nixlore.dev>
 In-Reply-To: <423464@nixpkgs.nixlore.dev>
 References: <423464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423464/commits/9b7323641ebf266b26cce717ffd9b3ea63548eb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423464/commits/bc40ea87d49c8df046b91e44b6f199d12bfc079e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/svgpathtools/default.nix   | 54 +++++++++++++++++++
+ .../python-modules/svgdigitizer/default.nix   | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/svgpathtools/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/svgdigitizer/default.nix
 
-diff --git a/pkgs/development/python-modules/svgpathtools/default.nix b/pkgs/development/python-modules/svgpathtools/default.nix
+diff --git a/pkgs/development/python-modules/svgdigitizer/default.nix b/pkgs/development/python-modules/svgdigitizer/default.nix
 new file mode 100644
-index 000000000000..abd043fed018
+index 000000000000..e94e7e0e7a96
 --- /dev/null
-+++ b/pkgs/development/python-modules/svgpathtools/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/svgdigitizer/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,8 +33,19 @@ index 000000000000..abd043fed018
 +  setuptools,
 +
 +  # dependencies
-+  numpy,
++  astropy,
++  click,
++  frictionless,
++  matplotlib,
++  mergedeep,
++  pandas,
++  pillow,
++  pybtex,
++  pymupdf,
++  pyyaml,
 +  scipy,
++  svg-path,
++  svgpathtools,
 +  svgwrite,
 +
 +  # tests
@@ -42,15 +53,15 @@ index 000000000000..abd043fed018
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "svgpathtools";
-+  version = "1.7.1";
++  pname = "svgdigitizer";
++  version = "0.12.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "mathandy";
-+    repo = "svgpathtools";
-+    tag = "v${version}";
-+    hash = "sha256-SzYssDJ+uGb5zXZ16XaMCvIPF8BKJ4VVI/gUghz1IyA=";
++    owner = "echemdb";
++    repo = "svgdigitizer";
++    tag = version;
++    hash = "sha256-aodPjms92+/6bbheIs/8w+M4T+mfw5PWf1dsxFuojwA=";
 +  };
 +
 +  build-system = [
@@ -58,36 +69,52 @@ index 000000000000..abd043fed018
 +  ];
 +
 +  dependencies = [
-+    numpy
++    astropy
++    click
++    frictionless
++    matplotlib
++    mergedeep
++    pandas
++    pillow
++    pybtex
++    pymupdf
++    pyyaml
 +    scipy
++    svg-path
++    svgpathtools
 +    svgwrite
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
++  pytestFlags = [
++    "--doctest-modules"
++    "svgdigitizer"
++  ];
 +
 +  pythonImportsCheck = [
-+    "svgpathtools"
++    "svgdigitizer"
 +  ];
 +
 +  meta = {
-+    description = "A collection of tools for manipulating and analyzing SVG Path objects and Bezier curves";
-+    homepage = "https://github.com/mathandy/svgpathtools";
-+    license = lib.licenses.mit;
++    description = "(x,y) Data Points from SVG files";
++    homepage = "https://github.com/echemdb/svgdigitizer";
++    changelog = "https://github.com/echemdb/svgdigitizer/blob/${src.rev}/ChangeLog";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9a5fa59e59dc..bbd73abf9545 100644
+index bbd73abf9545..53831ece72e4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17358,6 +17358,8 @@ self: super: with self; {
+@@ -17354,6 +17354,8 @@ self: super: with self; {
+ 
+   svg2tikz = callPackage ../development/python-modules/svg2tikz { };
+ 
++  svgdigitizer = callPackage ../development/python-modules/svgdigitizer { };
++
+   svgelements = callPackage ../development/python-modules/svgelements { };
  
    svglib = callPackage ../development/python-modules/svglib { };
- 
-+  svgpathtools = callPackage ../development/python-modules/svgpathtools { };
-+
-   svgutils = callPackage ../development/python-modules/svgutils { };
- 
-   svgwrite = callPackage ../development/python-modules/svgwrite { };

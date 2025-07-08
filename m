@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ubootAmx335xEVM: mark broken
-Date: Tue, 08 Jul 2025 12:51:26 +0000
-Message-ID: <423469.patch.4be64d9d058b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ubootSheevaplug: mark broken
+Date: Tue, 08 Jul 2025 12:51:27 +0000
+Message-ID: <423469.patch.ae9f1765fc73@nixpkgs.nixlore.dev>
 In-Reply-To: <423469@nixpkgs.nixlore.dev>
 References: <423469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423469/commits/4be64d9d058bd2ecf73ac64002c094c1a7dcd97b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423469/commits/ae9f1765fc73be7966522c4f9fa1086d60bd59da
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 90ad35aae031..7d671ecf84dd 100644
+index 7d671ecf84dd..5066211e1255 100644
 --- a/pkgs/misc/uboot/default.nix
 +++ b/pkgs/misc/uboot/default.nix
-@@ -222,7 +222,10 @@ in
+@@ -784,7 +784,10 @@ in
  
-   ubootAmx335xEVM = buildUBoot {
-     defconfig = "am335x_evm_defconfig";
--    extraMeta.platforms = [ "armv7l-linux" ];
+   ubootSheevaplug = buildUBoot {
+     defconfig = "sheevaplug_defconfig";
+-    extraMeta.platforms = [ "armv5tel-linux" ];
 +    extraMeta = {
-+      platforms = [ "armv7l-linux" ];
-+      broken = true; # too big, exceeds memory size
++      platforms = [ "armv5tel-linux" ];
++      broken = true; # too big, exceeds partition size
 +    };
-     filesToInstall = [
-       "MLO"
-       "u-boot.img"
+     filesToInstall = [ "u-boot.kwb" ];
+   };
+ 

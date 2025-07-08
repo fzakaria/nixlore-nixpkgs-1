@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.textual: 3.6.0 -> 3.7.0
-Date: Tue, 08 Jul 2025 21:55:07 +0000
-Message-ID: <423421.r2999192240@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jul 2025 21:55:16 +0000
+Message-ID: <423421.merged.1752011716@nixpkgs.nixlore.dev>
 In-Reply-To: <423421@nixpkgs.nixlore.dev>
 References: <423421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423421#pullrequestreview-2999192240
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423421
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as cbc93f6f0e1ea2aced523db1f7eaa9f2ebc01f10.

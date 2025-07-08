@@ -1,39 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s2n-tls: 1.5.21 -> 1.5.22
-Date: Tue, 08 Jul 2025 05:32:09 +0000
-Message-ID: <423400.patch.e088f75a2224@nixpkgs.nixlore.dev>
-In-Reply-To: <423400@nixpkgs.nixlore.dev>
-References: <423400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: 2.23.2 -> 2.23.3
+Date: Tue, 08 Jul 2025 05:33:30 +0000
+Message-ID: <423380.c3047417589@nixpkgs.nixlore.dev>
+In-Reply-To: <423380@nixpkgs.nixlore.dev>
+References: <423380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423400/commits/e088f75a2224a8d80b5ae2c698f0ab48a7373636
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423380#issuecomment-3047417589
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/aws/s2n-tls/releases/tag/v1.5.22
----
- pkgs/by-name/s2/s2n-tls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/s2/s2n-tls/package.nix b/pkgs/by-name/s2/s2n-tls/package.nix
-index 4612aacba818..0831a68d855e 100644
---- a/pkgs/by-name/s2/s2n-tls/package.nix
-+++ b/pkgs/by-name/s2/s2n-tls/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s2n-tls";
--  version = "1.5.21";
-+  version = "1.5.22";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "s2n-tls";
-     rev = "v${version}";
--    hash = "sha256-Rgm6Y75V6lN00lklTL1cXtzfw5ROYXQQLcmLbawl40o=";
-+    hash = "sha256-NIHtyoGjhAIiq9AsoKs3RtmMHePA4HIecPJTfkIin2Q=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423380`
+Commit: `fef56ae55dcf5b5cd256f9192040a1934702ace3`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- telepresence2

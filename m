@@ -1,23 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxedo-rs: use finalAttrs pattern and versionCheckHook
-Date: Tue, 08 Jul 2025 01:52:08 +0000
-Message-ID: <423259.rc2191316365@nixpkgs.nixlore.dev>
-In-Reply-To: <423259.patch.b87fa77b80b4@nixpkgs.nixlore.dev>
-References: <423259@nixpkgs.nixlore.dev> <423259.patch.b87fa77b80b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clink: init at 2024.12.07-unstable-2026-09-11
+Date: Tue, 08 Jul 2025 01:53:11 +0000
+Message-ID: <423352.r2995739468@nixpkgs.nixlore.dev>
+In-Reply-To: <423352@nixpkgs.nixlore.dev>
+References: <423352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423259#discussion_r2191316365
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423352#pullrequestreview-2995739468
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuxedo-rs/package.nix b/pkgs/by-name/tu/tuxedo-rs/package.nix
-> @@ -26,8 +26,8 @@ rustPlatform.buildRustPackage rec {
->  
->    passthru.tests.version = testers.testVersion {
->      package = tuxedo-rs;
+Approved.
 
-```suggestion
-    package = finalAttrs.finalPackage;
-```
+lgtm
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>

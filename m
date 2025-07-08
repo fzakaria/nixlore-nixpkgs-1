@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-25.05] qt6: 6.9.0 -> 6.9.1
-Date: Fri, 04 Jul 2025 14:17:35 +0000
-Message-ID: <415929.c3036454510@nixpkgs.nixlore.dev>
-In-Reply-To: <415929@nixpkgs.nixlore.dev>
-References: <415929@nixpkgs.nixlore.dev>
+Subject: Re: clickhouse: fails to launch on aarch64-darwin
+Date: Tue, 08 Jul 2025 00:09:22 +0000
+Message-ID: <415690.c3046915428@nixpkgs.nixlore.dev>
+In-Reply-To: <415690@nixpkgs.nixlore.dev>
+References: <415690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415929#issuecomment-3036454510
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415690#issuecomment-3046915428
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, qtwebengine apparently regressed on aarch64-darwin, though I don't expect that's considered important:
-https://hydra.nixos.org/build/301703731
+Should be fixed by https://github.com/NixOS/nixpkgs/pull/422978

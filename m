@@ -1,31 +1,27 @@
-From: "BouleJaune" <amthierry81@live.fr>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/grafana-to-ntfy: added nullOr type to ntfyBAuthPass
-Date: Tue, 08 Jul 2025 20:03:34 +0000
-Message-ID: <423598.patch.c22664d51be2@nixpkgs.nixlore.dev>
-In-Reply-To: <423598@nixpkgs.nixlore.dev>
-References: <423598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simplotask: 1.17.1 -> 1.17.2
+Date: Tue, 08 Jul 2025 20:05:24 +0000
+Message-ID: <423568.c3050161166@nixpkgs.nixlore.dev>
+In-Reply-To: <423568@nixpkgs.nixlore.dev>
+References: <423568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423598/commits/c22664d51be2918dff5f5dee95f6d1bf8824d511
-X-GitHub-Login: BouleJaune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423568#issuecomment-3050161166
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/grafana-to-ntfy.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/monitoring/grafana-to-ntfy.nix b/nixos/modules/services/monitoring/grafana-to-ntfy.nix
-index 66e338d7b2c6..63c540ffeeb5 100644
---- a/nixos/modules/services/monitoring/grafana-to-ntfy.nix
-+++ b/nixos/modules/services/monitoring/grafana-to-ntfy.nix
-@@ -33,7 +33,7 @@ in
-         };
- 
-         ntfyBAuthPass = lib.mkOption {
--          type = lib.types.path;
-+          type = lib.types.nullOr lib.types.path;
-           description = ''
-             The path to the password for the specified ntfy-sh user.
-             Setting this option is required when using a ntfy-sh instance with access control enabled.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423568`
+Commit: `35db36463fad64d60a7bc1d4667badadc39d53b1`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- simplotask

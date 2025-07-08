@@ -1,29 +1,19 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] teleport_17: 17.5.3 -> 17.5.4; teleport_16: 16.5.11 -> 16.5.13
-Date: Tue, 08 Jul 2025 19:21:25 +0000
-Message-ID: <423289.rc2193281974@nixpkgs.nixlore.dev>
-In-Reply-To: <423289.rc2192584330@nixpkgs.nixlore.dev>
-References: <423289@nixpkgs.nixlore.dev> <423289.rc2192584330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: 3.1.0 -> 3.2.0
+Date: Tue, 08 Jul 2025 19:21:49 +0000
+Message-ID: <423550.r2998861877@nixpkgs.nixlore.dev>
+In-Reply-To: <423550@nixpkgs.nixlore.dev>
+References: <423550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423289#discussion_r2193281974
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423550#pullrequestreview-2998861877
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teleport_16/package.nix b/pkgs/by-name/te/teleport_16/package.nix
-> @@ -2,9 +2,9 @@
-> [...]
-> -  version = "16.5.11";
-> -  hash = "sha256-uLis1oRTr5J2bKaJtnVAIQ0ixYT8BYLo4jQPcdFp82s=";
-> -  vendorHash = "sha256-OcVHckqxpTVz6Gaemt3+9WxBQc5D5QBxb3IMGOMq4LI=";
-> -  pnpmHash = "sha256-JQca2eFxcKJDHIaheJBg93ivZU95UWMRgbcK7QE4R10=";
-> +  version = "16.5.13";
-> +  hash = "sha256-X9Ujgvp+2dFCoku0tjGW4W05X8QrnExFE+H1kMhf91A=";
-> +  vendorHash = "sha256-0+7xbIONnZs7dPpfpHPmep+k4XxQE8TS/eKz4F5a3V0=";
-> +  pnpmHash = "sha256-waBzmNs20wbuoBDObVFnJjEYs3NJ/bzQksVz7ltMD7M=";
+Approved.
 
-Thanks. Was gone without laptop, so didn't have the capabilities to check.
+Viewer loads image files and appears to work on x86-NixOS.
 
-But: Why?
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

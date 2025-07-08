@@ -1,15 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: add missing env variables for build scripts
-Date: Tue, 08 Jul 2025 07:14:02 +0000
-Message-ID: <401965.c3047653501@nixpkgs.nixlore.dev>
-In-Reply-To: <401965@nixpkgs.nixlore.dev>
-References: <401965@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: spamassassin
+Date: Tue, 08 Jul 2025 19:44:42 +0000
+Message-ID: <401737.c3050112689@nixpkgs.nixlore.dev>
+In-Reply-To: <401737@nixpkgs.nixlore.dev>
+References: <401737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401965#issuecomment-3047653501
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401737#issuecomment-3050112689
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @sternenseemann.
+`nix-build -A spamassassin --check` fails consistently on my machine..

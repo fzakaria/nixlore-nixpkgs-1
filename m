@@ -1,73 +1,55 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] uboot: 2025.01 -> 2025.07
-Date: Tue, 08 Jul 2025 12:51:29 +0000
-Message-ID: <423469.patch.76f5cd8f8197@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ubootOrangePi5Max: init
+Date: Tue, 08 Jul 2025 12:51:30 +0000
+Message-ID: <423469.patch.ae291a176133@nixpkgs.nixlore.dev>
 In-Reply-To: <423469@nixpkgs.nixlore.dev>
 References: <423469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423469/commits/76f5cd8f8197c34c3ef7532a3cc67664c18a76c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423469/commits/ae291a176133208a674ca25c67d624d7188a51d6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...configs-rpi-allow-for-bigger-kernels.patch | 19 -------------------
- pkgs/misc/uboot/default.nix                   |  8 +++-----
- 2 files changed, 3 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch
+ pkgs/misc/uboot/default.nix     | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix |  1 +
+ 2 files changed, 14 insertions(+)
 
-diff --git a/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch b/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch
-deleted file mode 100644
-index 65497a6d4f06..000000000000
---- a/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
--diff --git a/board/raspberrypi/rpi/rpi.env b/board/raspberrypi/rpi/rpi.env
--index 30228285ed..0327ef74fa 100644
----- a/board/raspberrypi/rpi/rpi.env
--+++ b/board/raspberrypi/rpi/rpi.env
--@@ -69,9 +69,9 @@ fdt_high=ffffffff
-- initrd_high=ffffffff
-- #endif
-- kernel_addr_r=0x00080000
---scriptaddr=0x02400000
---pxefile_addr_r=0x02500000
---fdt_addr_r=0x02600000
---ramdisk_addr_r=0x02700000
--+scriptaddr=0x05500000
--+pxefile_addr_r=0x05600000
--+fdt_addr_r=0x05700000
--+ramdisk_addr_r=0x05800000
-- 
-- boot_targets=mmc usb pxe dhcp
--
 diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 693e7424a4c2..e5d9b16eb354 100644
+index e5d9b16eb354..8142ede3407d 100644
 --- a/pkgs/misc/uboot/default.nix
 +++ b/pkgs/misc/uboot/default.nix
-@@ -32,10 +32,10 @@
- }@pkgs:
- 
- let
--  defaultVersion = "2025.01";
-+  defaultVersion = "2025.07";
-   defaultSrc = fetchurl {
-     url = "https://ftp.denx.de/pub/u-boot/u-boot-${defaultVersion}.tar.bz2";
--    hash = "sha256-ze99UHyT8bvZ8BXqm8IfoHQmhIFAVQGUWrxvhU1baG8=";
-+    hash = "sha256-D5M/bFpCaJW/MG6T5qxTxghw5LVM2lbZUhG+yZ5jvsc=";
+@@ -474,6 +474,19 @@ in
+     ];
    };
  
-   # Dependencies for the tools need to be included as either native or cross,
-@@ -71,9 +71,7 @@ let
- 
-         src = if src == null then defaultSrc else src;
- 
--        patches = [
--          ./0001-configs-rpi-allow-for-bigger-kernels.patch
--        ] ++ extraPatches;
-+        patches = extraPatches;
- 
-         postPatch = ''
-           ${lib.concatMapStrings (script: ''
++  ubootOrangePi5Max = buildUBoot {
++    defconfig = "orangepi-5-max-rk3588_defconfig";
++    extraMeta.platforms = [ "aarch64-linux" ];
++    BL31 = "${armTrustedFirmwareRK3588}/bl31.elf";
++    ROCKCHIP_TPL = rkbin.TPL_RK3588;
++    filesToInstall = [
++      "u-boot.itb"
++      "idbloader.img"
++      "u-boot-rockchip.bin"
++      "u-boot-rockchip-spi.bin"
++    ];
++  };
++
+   ubootOrangePi5Plus = buildUBoot {
+     defconfig = "orangepi-5-plus-rk3588_defconfig";
+     extraMeta.platforms = [ "aarch64-linux" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f995ab32c465..bcc1e9f2dcb4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11348,6 +11348,7 @@ with pkgs;
+     ubootOrangePi3
+     ubootOrangePi3B
+     ubootOrangePi5
++    ubootOrangePi5Max
+     ubootOrangePi5Plus
+     ubootOrangePiPc
+     ubootOrangePiZeroPlus2H5

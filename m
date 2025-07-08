@@ -1,57 +1,39 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] positron-bin: 2025.07.0-112 -> 2025.07.0-204
-Date: Tue, 08 Jul 2025 10:18:20 +0000
-Message-ID: <423448.patch.b2becbdee528@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] paretosecurity: 0.2.34 -> 0.2.36
+Date: Tue, 08 Jul 2025 10:18:21 +0000
+Message-ID: <423448.patch.c39b0ffd1f04@nixpkgs.nixlore.dev>
 In-Reply-To: <423448@nixpkgs.nixlore.dev>
 References: <423448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/b2becbdee528f9c1ccdd93ec02e3ab0a2381569c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423448/commits/c39b0ffd1f043da6c290a6e934364475fe3ff1da
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c48b9cbe5bfc05501397caa0a36f934f82c77e1)
+(cherry picked from commit 84840db24727392631299bf1df2a9e6243626ab9)
 ---
- pkgs/by-name/po/positron-bin/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/pa/paretosecurity/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
-index 11817b657faf..42fa5e7100e9 100644
---- a/pkgs/by-name/po/positron-bin/package.nix
-+++ b/pkgs/by-name/po/positron-bin/package.nix
-@@ -22,7 +22,7 @@
- }:
- let
-   pname = "positron-bin";
--  version = "2025.07.0-112";
-+  version = "2025.07.0-204";
- in
- stdenv.mkDerivation {
-   inherit version pname;
-@@ -30,18 +30,18 @@ stdenv.mkDerivation {
-   src =
-     if stdenv.hostPlatform.isDarwin then
-       fetchurl {
--        url = "https://cdn.posit.co/positron/dailies/mac/universal/Positron-${version}.dmg";
--        hash = "sha256-vprBr+0XBndCiFTauiOa3gjOlxj/w2ZhQlXNJdly7oU=";
-+        url = "https://cdn.posit.co/positron/releases/mac/universal/Positron-${version}-universal.dmg";
-+        hash = "sha256-f1EQw6fKH4pgVG7+YcLPv6FawJ2TN507hYLD0pn+PlM=";
-       }
-     else if stdenv.hostPlatform.system == "aarch64-linux" then
-       fetchurl {
--        url = "https://cdn.posit.co/positron/dailies/deb/arm64/Positron-${version}-arm64.deb";
--        hash = "sha256-TYFBW3sRpgsdVC66WB9SYNsmAxGCq/3gQSexOVtvGZs=";
-+        url = "https://cdn.posit.co/positron/releases/deb/arm64/Positron-${version}-arm64.deb";
-+        hash = "sha256-SxjQPZ2wUmSIYOxBB6AS6Ue7ajXzMkY32nHdkZkNhBA=";
-       }
-     else
-       fetchurl {
--        url = "https://cdn.posit.co/positron/dailies/deb/x86_64/Positron-${version}-x64.deb";
--        hash = "sha256-yueD2PEBXiG8FPghRWvBS6TPtyZ1Q8utKOS8QDMNlk8=";
-+        url = "https://cdn.posit.co/positron/releases/deb/x86_64/Positron-${version}-x64.deb";
-+        hash = "sha256-f27LC4+SXnkyePw/fw8r9JYsOQKVoIiFkAet/QtwbNg=";
-       };
+diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
+index c6e774528f2d..b7633bd34361 100644
+--- a/pkgs/by-name/pa/paretosecurity/package.nix
++++ b/pkgs/by-name/pa/paretosecurity/package.nix
+@@ -17,13 +17,13 @@ buildGoModule (finalAttrs: {
+     webkitgtk_4_1
+   ];
+   pname = "paretosecurity";
+-  version = "0.2.34";
++  version = "0.2.36";
  
-   buildInputs =
+   src = fetchFromGitHub {
+     owner = "ParetoSecurity";
+     repo = "agent";
+     rev = finalAttrs.version;
+-    hash = "sha256-tTFdgLpu7RRWx2B2VMROqs1HgG0qMbfUOS5KNLQFHQw=";
++    hash = "sha256-PAH5aswkN8MxK+sZNucXgw50Fc2CkhBLM7+wwxkgAvs=";
+   };
+ 
+   vendorHash = "sha256-RAKYaNi+MXUfNnEJmZF5g9jFBDOPIVBOZWtqZp2FwWY=";

@@ -1,27 +1,23 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kryoflux: init at 3.50
-Date: Tue, 08 Jul 2025 21:11:33 +0000
-Message-ID: <423548.rc2193450591@nixpkgs.nixlore.dev>
-In-Reply-To: <423548.patch.4a437e33721b@nixpkgs.nixlore.dev>
-References: <423548@nixpkgs.nixlore.dev> <423548.patch.4a437e33721b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "emacs: disable native compilation on Darwin"
+Date: Tue, 08 Jul 2025 21:14:08 +0000
+Message-ID: <423403.r2999120282@nixpkgs.nixlore.dev>
+In-Reply-To: <423403@nixpkgs.nixlore.dev>
+References: <423403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423548#discussion_r2193450591
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423403#pullrequestreview-2999120282
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/kryoflux/package.nix b/pkgs/by-name/kr/kryoflux/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +let
-> +  archdir =
-> +    if stdenv.hostPlatform.isx86_64 then
-> +      "x86_64"
-> +    else if stdenv.hostPlatform.isAarch64 then
-> +      "arm64"
-> +    else
-> +      throw "unsupported platform";
+Approved.
 
-You can probably do this with `platforms = with lib.platforms; lib.intersectLists linux (x86_64 ++ aarch64)` in `meta` instead.
+Thanks, I can verify that this works on an aarch64-darwin system.
+
+---
+
+I do not think this is fixed by the libarchive 3.8.0 bump though.  That bump is unlikely to solve the duplicated RPATH issue.
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

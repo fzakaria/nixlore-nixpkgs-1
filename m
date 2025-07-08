@@ -1,36 +1,20 @@
-From: "bandithedoge" <bandithedoge@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nugget-doom: fix tag name in update script
-Date: Tue, 08 Jul 2025 19:58:16 +0000
-Message-ID: <423595.patch.9cf396a3dcfa@nixpkgs.nixlore.dev>
-In-Reply-To: <423595@nixpkgs.nixlore.dev>
-References: <423595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] linux-firmware: 20250627 -> 20250708
+Date: Tue, 08 Jul 2025 19:59:15 +0000
+Message-ID: <423596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423595/commits/9cf396a3dcfacdde4d595546a782c76c5651e4f1
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423596
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nugget-doom/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.05`, triggered by a label in #423557.
 
-diff --git a/pkgs/by-name/nu/nugget-doom/package.nix b/pkgs/by-name/nu/nugget-doom/package.nix
-index b4fcc45a49b9..66301e825c5d 100644
---- a/pkgs/by-name/nu/nugget-doom/package.nix
-+++ b/pkgs/by-name/nu/nugget-doom/package.nix
-@@ -43,7 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
-     yyjson
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "nugget-doom-(.*)"
-+    ];
-+  };
- 
-   meta = {
-     description = "Doom source port forked from Woof! with additional features";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423596
+base-commit: edeaebc98fa26eac9c760d3b768398616d161cef

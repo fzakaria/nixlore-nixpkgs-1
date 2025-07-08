@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odin: raylib patch
-Date: Tue, 08 Jul 2025 04:43:34 +0000
-Message-ID: <411850.c3047335738@nixpkgs.nixlore.dev>
-In-Reply-To: <411850@nixpkgs.nixlore.dev>
-References: <411850@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.torch-bin: future-1.0.0 not supported for Python 3.13
+Date: Tue, 08 Jul 2025 22:00:34 +0000
+Message-ID: <411725.closed.1752012034@nixpkgs.nixlore.dev>
+In-Reply-To: <411725@nixpkgs.nixlore.dev>
+References: <411725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411850#issuecomment-3047335738
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411725
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be closed.
+Closed.

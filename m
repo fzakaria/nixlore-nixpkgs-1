@@ -1,46 +1,27 @@
-From: "Ian Kerins" <git@isk.haus>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "emacs: disable native compilation on Darwin"
-Date: Tue, 08 Jul 2025 05:41:14 +0000
-Message-ID: <423403.patch.baa87a0cea5b@nixpkgs.nixlore.dev>
-In-Reply-To: <423403@nixpkgs.nixlore.dev>
-References: <423403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-github-copilot: init at 0.3.1
+Date: Tue, 08 Jul 2025 05:42:37 +0000
+Message-ID: <423311.rc2191529456@nixpkgs.nixlore.dev>
+In-Reply-To: <423311.rc2191269240@nixpkgs.nixlore.dev>
+References: <423311@nixpkgs.nixlore.dev> <423311.rc2191269240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423403/commits/baa87a0cea5b015f801072a77afb714523a31fd2
-X-GitHub-Login: isker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423311#discussion_r2191529456
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9fc2bfda831466bbc62182f2095f5773eb51342d.
+> diff --git a/pkgs/development/python-modules/llm-github-copilot/default.nix b/pkgs/development/python-modules/llm-github-copilot/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  pythonImportsCheck = [ "llm_github_copilot" ];
+> +
+> +  passthru.tests = llm.mkPluginTest llm-github-copilot;
+> +
+> +  meta = {
+> +    description = "LLM plugin providing access to GitHub Copilot";
+> +    homepage = "https://github.com/jmdaly/llm-github-copilot";
+> +    license = "unknown";
 
-As described in
-https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-3043599654,
-native compilation once again works on macOS after libarchive was
-updated to 3.8.0.
-
-I have set this flag on an m3 macbook (ARM) and emacs seems to work just
-fine.
-
-Closes #395169.
----
- pkgs/applications/editors/emacs/make-emacs.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index abb61a2a228c..ac981809ca16 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -67,11 +67,7 @@
-   zlib,
- 
-   # Boolean flags
--
--  # FIXME: Native compilation breaks build and runtime on macOS 15.4;
--  # see <https://github.com/NixOS/nixpkgs/issues/395169>.
--  withNativeCompilation ?
--    stdenv.buildPlatform.canExecute stdenv.hostPlatform && !stdenv.hostPlatform.isDarwin,
-+  withNativeCompilation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-   noGui ? false,
-   srcRepo ? true,
-   withAcl ? false,
+Thank you, @Iamanaws, I was wondering about a missing LICENSE file, but did not think to check pyproject.toml 🙏

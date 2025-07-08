@@ -1,25 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] git: 2.50.0 -> 2.50.1
-Date: Tue, 08 Jul 2025 18:25:58 +0000
-Message-ID: <423553.rc2193187021@nixpkgs.nixlore.dev>
-In-Reply-To: <423553.patch.6c00ea29367c@nixpkgs.nixlore.dev>
-References: <423553@nixpkgs.nixlore.dev> <423553.patch.6c00ea29367c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: 3.1.0 -> 3.2.0
+Date: Tue, 08 Jul 2025 18:26:20 +0000
+Message-ID: <423550.c3049907503@nixpkgs.nixlore.dev>
+In-Reply-To: <423550@nixpkgs.nixlore.dev>
+References: <423550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423553#discussion_r2193187021
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423550#issuecomment-3049907503
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-> @@ -303,6 +303,7 @@ stdenv.mkDerivation (finalAttrs: {
->        mkdir -p $out/share/git
->        cp -a contrib $out/share/git/
->        mkdir -p $out/share/bash-completion/completions
-> +      rm -f $out/share/bash-completion/completions/git
+## `nixpkgs-review` result
 
-```suggestion
-      rm $out/share/bash-completion/completions/git
-```
-Don't we want to notice if the file vanishes?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423550`
+Commit: `552976763171431c4c79242ce05d8bb7b2c522dc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- exhibit
+- f3d
+- f3d.man
+- f3d_egl
+- f3d_egl.man
+- python312Packages.f3d
+- python312Packages.f3d.man
+- python312Packages.f3d_egl
+- python312Packages.f3d_egl.man
+- python313Packages.f3d
+- python313Packages.f3d.man
+- python313Packages.f3d_egl
+- python313Packages.f3d_egl.man

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnunet: add ngi team
-Date: Tue, 08 Jul 2025 02:26:35 +0000
-Message-ID: <423127.c3047147236@nixpkgs.nixlore.dev>
-In-Reply-To: <423127@nixpkgs.nixlore.dev>
-References: <423127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kaidan: clean up & add updateScript and NGI team
+Date: Tue, 08 Jul 2025 02:45:20 +0000
+Message-ID: <423136.merged.1751942720@nixpkgs.nixlore.dev>
+In-Reply-To: <423136@nixpkgs.nixlore.dev>
+References: <423136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423127#issuecomment-3047147236
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423136
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #423366
+Merged into master as fc777ed21c46ebef4aa553a32b8c449a20a2e2b5.

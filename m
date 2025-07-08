@@ -1,97 +1,32 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] fetchhg: format with nixfmt-rfc-style
-Date: Tue, 08 Jul 2025 17:23:18 +0000
-Message-ID: <423539.patch.34a5b1eb2312@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] .git-blame-ignore-revs: add fetchhg formatting after refactoring with lib.extendMkDerivation
+Date: Tue, 08 Jul 2025 17:23:19 +0000
+Message-ID: <423539.patch.3d7b28826986@nixpkgs.nixlore.dev>
 In-Reply-To: <423539@nixpkgs.nixlore.dev>
 References: <423539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423539/commits/34a5b1eb23129f8fb62c677e3760903f6d43228f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423539/commits/3d7b288269865abb87deb717f38beaf5b1a43829
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchhg/default.nix | 64 +++++++++++++-------------
- 1 file changed, 31 insertions(+), 33 deletions(-)
+ .git-blame-ignore-revs | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
-index f22e32aca44a..1e5e76ec4ca0 100644
---- a/pkgs/build-support/fetchhg/default.nix
-+++ b/pkgs/build-support/fetchhg/default.nix
-@@ -9,43 +9,41 @@ lib.extendMkDerivation {
+diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
+index 5d3c35edb4d4..9156c6563ec7 100644
+--- a/.git-blame-ignore-revs
++++ b/.git-blame-ignore-revs
+@@ -193,6 +193,9 @@ cffc27daf06c77c0d76bc35d24b929cb9d68c3c9
+ # nixos/kanidm: inherit lib, nixfmt
+ 8f18393d380079904d072007fb19dc64baef0a3a
  
-   extendDrvArgs =
-     finalAttrs:
--{
--  name ? null,
--  url,
--  rev ? null,
--  sha256 ? null,
--  hash ? null,
--  fetchSubrepos ? false,
--  preferLocalBuild ? true,
--}:
--  # TODO: statically check if mercurial as the https support if the url starts with https.
--  {
--    name = "hg-archive" + (lib.optionalString (name != null) "-${name}");
--    builder = ./builder.sh;
--    nativeBuildInputs = [ mercurial ];
-+    {
-+      name ? null,
-+      url,
-+      rev ? null,
-+      sha256 ? null,
-+      hash ? null,
-+      fetchSubrepos ? false,
-+      preferLocalBuild ? true,
-+    }:
-+    # TODO: statically check if mercurial as the https support if the url starts with https.
-+    {
-+      name = "hg-archive" + (lib.optionalString (name != null) "-${name}");
-+      builder = ./builder.sh;
-+      nativeBuildInputs = [ mercurial ];
++# fetchhg: format after refactoring with lib.extendMkDerivation and make overridable (#423539)
++34a5b1eb23129f8fb62c677e3760903f6d43228f
++
+ # fetchurl: nixfmt-rfc-style
+ ce21e97a1f20dee15da85c084f9d1148d84f853b
  
--    impureEnvVars = lib.fetchers.proxyImpureEnvVars;
-+      impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
--    subrepoClause = lib.optionalString fetchSubrepos "S";
-+      subrepoClause = lib.optionalString fetchSubrepos "S";
- 
--    outputHashAlgo = if finalAttrs.hash != null && finalAttrs.hash != "" then null else "sha256";
--    outputHashMode = "recursive";
--    outputHash =
--      lib.throwIf
--        (finalAttrs.hash != null && sha256 != null)
--        "Only one of sha256 or hash can be set"
--        (
--          if finalAttrs.hash != null then
--            finalAttrs.hash
--          else if sha256 != null then
--            sha256
--          else
--            ""
--        );
-+      outputHashAlgo = if finalAttrs.hash != null && finalAttrs.hash != "" then null else "sha256";
-+      outputHashMode = "recursive";
-+      outputHash =
-+        lib.throwIf (finalAttrs.hash != null && sha256 != null) "Only one of sha256 or hash can be set"
-+          (
-+            if finalAttrs.hash != null then
-+              finalAttrs.hash
-+            else if sha256 != null then
-+              sha256
-+            else
-+              ""
-+          );
- 
--    inherit url rev hash;
--    inherit preferLocalBuild;
--  };
-+      inherit url rev hash;
-+      inherit preferLocalBuild;
-+    };
- 
-   # No ellipsis
-   inheritFunctionArgs = false;

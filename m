@@ -1,48 +1,81 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] materialx: 1.38.10 -> 1.39.3, openimageio_2: unpin and drop, robin-map: 1.3.0 -> 1.4.0
-Date: Tue, 08 Jul 2025 19:35:10 +0000
-Message-ID: <423590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] materialx: 1.38.10 -> 1.39.3
+Date: Tue, 08 Jul 2025 19:35:11 +0000
+Message-ID: <423590.patch.dd6fc34a7043@nixpkgs.nixlore.dev>
+In-Reply-To: <423590@nixpkgs.nixlore.dev>
+References: <423590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423590/commits/dd6fc34a7043f12cf2414c9bd4e8acf80844b274
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #394711
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ .../python-modules/materialx/default.nix       | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423590
-base-commit: d181a43950edc8cb4e24f08abb6fda7e6a5f17c7
+diff --git a/pkgs/development/python-modules/materialx/default.nix b/pkgs/development/python-modules/materialx/default.nix
+index ac858b468fdd..4e47efbb27ce 100644
+--- a/pkgs/development/python-modules/materialx/default.nix
++++ b/pkgs/development/python-modules/materialx/default.nix
+@@ -8,7 +8,7 @@
+   libX11,
+   libXt,
+   libGL,
+-  openimageio_2,
++  openimageio,
+   imath,
+   python,
+   apple-sdk_14,
+@@ -16,16 +16,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "materialx";
+-  version = "1.38.10";
++  version = "1.39.3";
+ 
+-  # nixpkgs-update: no auto update
+-  # Updates are disabled due to API breakage in 1.39+ that breaks almost all
+-  # consumers.
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "MaterialX";
+     rev = "v${version}";
+-    hash = "sha256-/kMHmW2dptZNtjuhE5s+jvPRIdtY+FRiVtMU+tiBgQo=";
++    hash = "sha256-ceVYD/dyb3SEEENoJZxjn94DGmUj6IYSNLjsJvmPM84=";
+   };
+ 
+   format = "other";
+@@ -36,7 +33,7 @@ buildPythonPackage rec {
+   ];
+ 
+   buildInputs = [
+-    openimageio_2
++    openimageio
+     imath
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+@@ -50,6 +47,7 @@ buildPythonPackage rec {
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "MATERIALX_BUILD_OIIO" true)
++    (lib.cmakeBool "MATERIALX_BUILD_SHARED_LIBS" true)
+     (lib.cmakeBool "MATERIALX_BUILD_PYTHON" true)
+     (lib.cmakeBool "MATERIALX_BUILD_GEN_MSL" (
+       stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin
+@@ -66,12 +64,6 @@ buildPythonPackage rec {
+     ln -s $out/python $target_dir
+   '';
+ 
+-  # Update to 1.39 has major API changes and downstream software
+-  # needs to adapt, first. So, do not include in mass updates. For reference, see
+-  # https://github.com/NixOS/nixpkgs/pull/326466#issuecomment-2293029160
+-  # and https://github.com/NixOS/nixpkgs/issues/380230
+-  passthru.skipBulkUpdate = true;
+-
+   meta = {
+     changelog = "https://github.com/AcademySoftwareFoundation/MaterialX/blob/${src.rev}/CHANGELOG.md";
+     description = "Open standard for representing rich material and look-development content in computer graphics";

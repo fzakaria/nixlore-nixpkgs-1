@@ -1,52 +1,48 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beancount-ing-diba: Do not propagate build inputs
-Date: Tue, 08 Jul 2025 08:29:34 +0000
-Message-ID: <423410.c3047891135@nixpkgs.nixlore.dev>
-In-Reply-To: <423410@nixpkgs.nixlore.dev>
-References: <423410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/network-interfaces-systemd: fix WoL policy handling
+Date: Tue, 08 Jul 2025 08:34:01 +0000
+Message-ID: <423429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423410#issuecomment-3047891135
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423429
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I currently try to check... but the python fails for me:
-```
-Traceback (most recent call last):
-  File "/nix/store/86frgdi5azch4r1kwiyzijnaqgd3m557-python3.12-beancount-2.3.6/lib/python3.12/site-packages/beancount/ingest/identify.py", line 63, in find_imports
-    matched = importer.identify(file)
-              ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/3iyd1qpj451lgrwm0zbf7r0bbcs9rnj1-beancount-ing-diba-1.1.0/lib/python3.12/site-packages/beancount_ing/ec.py", line 67, in identify
-    with open(filepath, encoding=self.file_encoding) as fd:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: expected str, bytes or os.PathLike object, not _FileMemo
+Fixes https://github.com/NixOS/nixpkgs/issues/423402 https://github.com/NixOS/nixpkgs/issues/415213
 
-During handling of the above exception, another exception occurred:
+## Things done
 
-Traceback (most recent call last):
-  File "/nix/store/86frgdi5azch4r1kwiyzijnaqgd3m557-python3.12-beancount-2.3.6/bin/.bean-extract-wrapped", line 9, in <module>
-    sys.exit(extract_main())
-             ^^^^^^^^^^^^^^
-  File "/nix/store/86frgdi5azch4r1kwiyzijnaqgd3m557-python3.12-beancount-2.3.6/lib/python3.12/site-packages/beancount/ingest/scripts_utils.py", line 36, in extract_main
-    return trampoline_to_ingest(extract)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/86frgdi5azch4r1kwiyzijnaqgd3m557-python3.12-beancount-2.3.6/lib/python3.12/site-packages/beancount/ingest/scripts_utils.py", line 198, in trampoline_to_ingest
-    return run_import_script_and_ingest(parser)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/86frgdi5azch4r1kwiyzijnaqgd3m557-python3.12-beancount-2.3.6/lib/python3.12/site-packages/beancount/ingest/scripts_utils.py", line 246, in run_import_script_and_ingest
-    return ingest(importers_list)
-           ^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/86frgdi5azch4r1kwiyzijnaqgd3m557-python3.12-beancount-2.3.6/lib/python3.12/site-packages/beancount/ingest/scripts_utils.py", line 140, in ingest
-    args.command(args, parser, importers_list, abs_downloads, hooks=hooks)
-  File "/nix/store/86frgdi5azch4r1kwiyzijnaqgd3m557-python3.12-beancount-2.3.6/lib/python3.12/site-packages/beancount/ingest/extract.py", line 243, in run
-    extract(importers_list, files_or_directories, sys.stdout,
-  File "/nix/store/86frgdi5azch4r1kwiyzijnaqgd3m557-python3.12-beancount-2.3.6/lib/python3.12/site-packages/beancount/ingest/extract.py", line 177, in extract
-    for filename, importers in identify.find_imports(importer_config,
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/86frgdi5azch4r1kwiyzijnaqgd3m557-python3.12-beancount-2.3.6/lib/python3.12/site-packages/beancount/ingest/identify.py", line 68, in find_imports
-    importer.name(), exc)
-    ^^^^^^^^^^^^^^^
-TypeError: 'str' object is not callable
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423429
+base-commit: 76c4ca93f42236f3e386416e92f70a02072bdca7

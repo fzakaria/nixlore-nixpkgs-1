@@ -1,23 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {envision-unwrapped, envision}: add txkyel as maintainer
-Date: Thu, 26 Jun 2025 12:08:12 +0000
-Message-ID: <374602.rc2168911995@nixpkgs.nixlore.dev>
-In-Reply-To: <374602.rc1949291957@nixpkgs.nixlore.dev>
-References: <374602@nixpkgs.nixlore.dev> <374602.rc1949291957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP sparkle: init at 2.6.4
+Date: Wed, 09 Jul 2025 13:45:56 +0000
+Message-ID: <374790.c3052738434@nixpkgs.nixlore.dev>
+In-Reply-To: <374790@nixpkgs.nixlore.dev>
+References: <374790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374602#discussion_r2168911995
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374790#issuecomment-3052738434
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -23652,6 +23652,12 @@
->      githubId = 1215104;
->      keys = [ { fingerprint = "B1FD 4E2A 84B2 2379 F4BF  2EF5 FE33 A228 2371 E831"; } ];
->    };
-> +  txkyel = {
-> +    email = "56144092+txkyel@users.noreply.github.com";
-
-Whoops, sorry, I forgot this was my own PR.
+#406840 added a different `sparkle`, so this needs a new name.

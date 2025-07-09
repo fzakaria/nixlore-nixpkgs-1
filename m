@@ -1,59 +1,28 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/17]_clickhouse:_25.3.5.42_=E2=86=92_25.7.4.11?=
-Date: Wed, 09 Jul 2025 19:51:48 +0000
-Message-ID: <423835.rc2195855441@nixpkgs.nixlore.dev>
-In-Reply-To: <423835.rc2195709021@nixpkgs.nixlore.dev>
-References: <423835@nixpkgs.nixlore.dev> <423835.rc2195709021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbake: 1.2.4 -> 1.3.1; install completions
+Date: Wed, 09 Jul 2025 19:52:45 +0000
+Message-ID: <423878.c3053818117@nixpkgs.nixlore.dev>
+In-Reply-To: <423878@nixpkgs.nixlore.dev>
+References: <423878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423835#discussion_r2195855441
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423878#issuecomment-3053818117
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +    + lib.optionalString rustSupport ''
-> +      cargoSetupPostPatchHook() { true; }
-> +    '';
-> +
-> +  cmakeFlags =
-> +    [
-> +      "-DENABLE_TESTS=OFF"
-> +      "-DENABLE_DELTA_KERNEL_RS=0"
+## `nixpkgs-review` result
 
-```
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-FAILED: contrib/delta-kernel-rs-cmake/CMakeFiles/_cargo-build_delta_kernel_ffi /build/source/build/contrib/delta-kernel-rs-cmake/CMakeFiles/_cargo-build_delta_kernel_ffi
-cd /build/source/contrib/delta-kernel-rs/ffi && /nix/store/dx4bdrs7mq3jfviqhszrc7l35ps9kg64-cmake-3.31.7/bin/cmake -E env "CFLAGS= --gcc-toolchain=/build/source/cmake/linux/../../contrib/sysroot/linux-x86_64 -fdiagnostics-color=always  -pipe -mssse3 -msse4.1 -msse4.2 -mpclmul -mpopcnt -fasynchronous-unwind-tables -ffile-prefix-map=/build/source=. -falign-functions=32 -mbranches-within-32B-boundaries -ffp-contract=off  -fdiagnostics-absolute-paths -w -ffunction-sections -fdata-sections -O2 -g -DNDEBUG -O3 -g  -flto=thin -fwhole-program-vtables -fno-pie --sysroot /build/source/cmake/linux/../../contrib/sysroot/linux-x86_64/x86_64-linux-gnu/libc" "CXXFLAGS= --gcc-toolchain=/build/source/cmake/linux/../../contrib/sysroot/linux-x86_64 -fdiagnostics-color=always -fsized-deallocation  -pipe -mssse3 -msse4.1 -msse4.2 -mpclmul -mpopcnt -fasynchronous-unwind-tables -ffile-prefix-map=/build/source=. -falign-functions=32 -mbranches-within-32B-boundaries -ffp-contract=off  -fdiagnostics-absolute-paths -fstrict-vtable-pointers -w -ffunction-sections -fdata-sections -O2 -g -DNDEBUG -O3 -g  -flto=thin -fwhole-program-vtables -fno-pie -isystem /build/source/contrib/llvm-project/libcxx/include -nostdinc++ --sysroot /build/source/cmake/linux/../../contrib/sysroot/linux-x86_64/x86_64-linux-gnu/libc" "RUSTFLAGS=-C target_feature=+ssse3 -C target_feature=+sse4.1 -C target_feature=+sse4.2 -C target_feature=+pclmulqdq -C target_feature=+popcnt -C link-arg=-fuse-ld=lld" "RUSTDOCFLAGS=-C target_feature=+ssse3 -C target_feature=+sse4.1 -C target_feature=+sse4.2 -C target_feature=+pclmulqdq -C target_feature=+popcnt -C link-arg=-fuse-ld=lld" CARGO_TARGET_DIR=/build/source/build/contrib/delta-kernel-rs/include OPENSSL_LIBS=ssl:crypto OPENSSL_STATIC=1 OPENSSL_LIB_DIR=/build/source/build/contrib/openssl-cmake/ OPENSSL_INCLUDE_DIR=/build/source/build/contrib/delta-kernel-rs/linux_x86_64 CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=/nix/store/3awwcrqv9lpcq553zs2zb7y0mr5niswd-clang-wrapper-19.1.7/bin/clang CC_x86_64_unknown_linux_gnu=/nix/store/3awwcrqv9lpcq553zs2zb7y0mr5niswd-clang-wrapper-19.1.7/bin/clang CXX_x86_64_unknown_linux_gnu=/nix/store/3awwcrqv9lpcq553zs2zb7y0mr5niswd-clang-wrapper-19.1.7/bin/clang++ AR_x86_64_unknown_linux_gnu=/nix/store/3awwcrqv9lpcq553zs2zb7y0mr5niswd-clang-wrapper-19.1.7/bin/ar CORROSION_BUILD_DIR=/build/source/build/contrib/delta-kernel-rs-cmake CARGO_BUILD_RUSTC=/nix/store/qy5qx741g17vb0y2qqwivabx58chyb1n-rustc-wrapper-1.87.0/bin/rustc /nix/store/a9fmda08s2q579c59bb62n7c0ibfrqyp-cargo-1.87.0/bin/cargo rustc --lib --target=x86_64-unknown-linux-gnu --no-default-features "--features=default-engine, delta_kernel/cloud" --package delta_kernel_ffi --crate-type=staticlib --manifest-path /build/source/contrib/delta-kernel-rs/ffi/Cargo.toml --target-dir /build/source/build/./cargo/build/ffi_bc9f5 --profile=release-thinlto --config=/build/source/build/contrib/corrosion-cmake/config.toml --offline --locked -- -Cdefault-linker-libraries=no
-[10227/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_execute.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10228/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_equivalence.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10229/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_depth.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10230/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_calc_components.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10231/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_expr_info.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10232/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_fixed_width.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10233/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_holder.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10234/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_extparam.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10235/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_fuzzy.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10236/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_is_equal.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-[10237/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_haig.cpp.o
-Warning: supplying the --target x86_64-linux-gnu != x86_64-unknown-linux-gnu argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead.
-ninja: build stopped: subcommand failed.
-error: builder for '/nix/store/lfb73ns2acxy2k4zakrwi4pxnz47c4h3-clickhouse-stable-25.5.6.14-stable.drv' failed with exit code 1;
-       last 25 log lines:
-       > FAILED: contrib/delta-kernel-rs-cmake/CMakeFiles/_cargo-build_delta_kernel_ffi /build/source/build/contrib/delta-kernel-rs-cmake/CMakeFiles/_cargo-build_delta_kernel_ffi
-       > cd /build/source/contrib/delta-kernel-rs/ffi && /nix/store/dx4bdrs7mq3jfviqhszrc7l35ps9kg64-cmake-3.31.7/bin/cmake -E env "CFLAGS= --gcc-toolchain=/build/source/cmake/linux/../../contrib/sysroot/linux-x86_64 -fdiagnostics-color=always  -pipe -mssse3 -msse4.1 -msse4.2 -mpclmul -mpopcnt -fasynchronous-unwind-tables -ffile-prefix-map=/build/source=. -falign-functions=32 -mbranches-within-32B-boundaries -ffp-contract=off  -fdiagnostics-absolute-paths -w -ffunction-sections -fdata-sections -O2 -g -DNDEBUG -O3 -g  -flto=thin -fwhole-program-vtables -fno-pie --sysroot /build/source/cmake/linux/../../contrib/sysroot/linux-x86_64/x86_64-linux-gnu/libc" "CXXFLAGS= --gcc-toolchain=/build/source/cmake/linux/../../contrib/sysroot/linux-x86_64 -fdiagnostics-color=always -fsized-deallocation  -pipe -mssse3 -msse4.1 -msse4.2 -mpclmul -mpopcnt -fasynchronous-unwind-tables -ffile-prefix-map=/build/source=. -falign-functions=32 -mbranches-within-32B-boundaries -ffp-contract=off  -fdiagnostics-absolute-paths -fstrict-vtable-pointers -w -ffunction-sections -fdata-sections -O2 -g -DNDEBUG -O3 -g  -flto=thin -fwhole-program-vtables -fno-pie -isystem /build/source/contrib/llvm-project/libcxx/include -nostdinc++ --sysroot /build/source/cmake/linux/../../contrib/sysroot/linux-x86_64/x86_64-linux-gnu/libc" "RUSTFLAGS=-C target_feature=+ssse3 -C target_feature=+sse4.1 -C target_feature=+sse4.2 -C target_feature=+pclmulqdq -C target_feature=+popcnt -C link-arg=-fuse-ld=lld" "RUSTDOCFLAGS=-C target_feature=+ssse3 -C target_feature=+sse4.1 -C target_feature=+sse4.2 -C target_feature=+pclmulqdq -C target_feature=+popcnt -C link-arg=-fuse-ld=lld" CARGO_TARGET_DIR=/build/source/build/contrib/delta-kernel-rs/include OPENSSL_LIBS=ssl:crypto OPENSSL_STATIC=1 OPENSSL_LIB_DIR=/build/source/build/contrib/openssl-cmake/ OPENSSL_INCLUDE_DIR=/build/source/build/contrib/delta-kernel-rs/linux_x86_64 CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=/nix/store/3awwcrqv9lpcq553zs2zb7y0mr5niswd-clang-wrapper-19.1.7/bin/clang CC_x86_64_unknown_linux_gnu=/nix/store/3awwcrqv9lpcq553zs2zb7y0mr5niswd-clang-wrapper-19.1.7/bin/clang CXX_x86_64_unknown_linux_gnu=/nix/store/3awwcrqv9lpcq553zs2zb7y0mr5niswd-clang-wrapper-19.1.7/bin/clang++ AR_x86_64_unknown_linux_gnu=/nix/store/3awwcrqv9lpcq553zs2zb7y0mr5niswd-clang-wrapper-19.1.7/bin/ar CORROSION_BUILD_DIR=/build/source/build/contrib/delta-kernel-rs-cmake CARGO_BUILD_RUSTC=/nix/store/qy5qx741g17vb0y2qqwivabx58chyb1n-rustc-wrapper-1.87.0/bin/rustc /nix/store/a9fmda08s2q579c59bb62n7c0ibfrqyp-cargo-1.87.0/bin/cargo rustc --lib --target=x86_64-unknown-linux-gnu --no-default-features "--features=default-engine, delta_kernel/cloud" --package delta_kernel_ffi --crate-type=staticlib --manifest-path /build/source/contrib/delta-kernel-rs/ffi/Cargo.toml --target-dir /build/source/build/./cargo/build/ffi_bc9f5 --profile=release-thinlto --config=/build/source/build/contrib/corrosion-cmake/config.toml --offline --locked -- -Cdefault-linker-libraries=no
-       > [10227/14458] Building CXX object contrib/vectorscan-cmake/CMakeFiles/_vectorscan.dir/__/vectorscan/src/nfagraph/ng_execute.cpp.o
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423878`
+Commit: `7a493ea2439480a0ad53792fc2c444e20d2adc79`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mbake
+- mbake.dist

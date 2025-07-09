@@ -1,32 +1,35 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x32edit,m32edit: 4.3 -> 4.4
-Date: Wed, 09 Jul 2025 03:56:26 +0000
-Message-ID: <423648.r2999870365@nixpkgs.nixlore.dev>
-In-Reply-To: <423648@nixpkgs.nixlore.dev>
-References: <423648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] materia-kde-theme: update to 20220823-unstable-2023-07-15
+Date: Wed, 09 Jul 2025 03:59:35 +0000
+Message-ID: <423691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423648#pullrequestreview-2999870365
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423691
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The latest available release tag is `20220823`, but there was one more commit added on 2023-07-15. The project doesn't get updated anymore, but with some fiddling around with *qt5ct* or *qt6ct*, it can be made to work.
 
-## `nixpkgs-review` result
+Since the last commit was two years ago, I think it's worth setting the version to something funny like `20220823-unstable-2023-07-15` for the sake of sneaking in that one last commit.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 423648`
-Commit: `1bb9a0aa641229047dc657c67bd4dc45199943e3`
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- m32edit
-- x32edit
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423691
+base-commit: a983ad3c77a2de9988f62079f9f59d9066db7708

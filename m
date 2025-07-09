@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymatgen: disable test that crashes on Darwin
-Date: Wed, 09 Jul 2025 01:22:26 +0000
-Message-ID: <422968.c3050735493@nixpkgs.nixlore.dev>
-In-Reply-To: <422968@nixpkgs.nixlore.dev>
-References: <422968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scion: clean up & add updateScript and NGI team
+Date: Wed, 09 Jul 2025 01:32:58 +0000
+Message-ID: <422630.c3050749350@nixpkgs.nixlore.dev>
+In-Reply-To: <422630@nixpkgs.nixlore.dev>
+References: <422630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422968#issuecomment-3050735493
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422630#issuecomment-3050749350
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that attrset has been removed in the latest master it seems, so you don't have to worry about it not working because it no longer exists.
+Thanks!

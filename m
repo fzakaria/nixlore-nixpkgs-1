@@ -1,29 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminal-toys: init at 0.5.0
-Date: Sat, 05 Jul 2025 03:01:49 +0000
-Message-ID: <391139.rc2186465831@nixpkgs.nixlore.dev>
-In-Reply-To: <391139.rc2186449304@nixpkgs.nixlore.dev>
-References: <391139@nixpkgs.nixlore.dev> <391139.rc2186449304@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kwin-system76-scheduler-integration
+Date: Wed, 09 Jul 2025 19:24:12 +0000
+Message-ID: <391411.c3053755105@nixpkgs.nixlore.dev>
+In-Reply-To: <391411@nixpkgs.nixlore.dev>
+References: <391411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391139#discussion_r2186465831
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391411#issuecomment-3053755105
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/terminal-toys/package.nix b/pkgs/by-name/te/terminal-toys/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  cargoHash = "sha256-hjWPWNwZxJkuoFuEUuf7SOSJ4CEtqwCOV5ZM7CGtvfY=";
-> +
-> +  meta = {
-> +    description = "Screensavers for your terminal";
-> +    homepage = "https://github.com/Seebass22/terminal-toys";
-> +    changelog = "https://github.com/Seebass22/terminal-toys/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.all;
-
-> Sorry, I'm new to Nixpkgs. Is there a reason for removing platforms?
-
-In general the package builders handle that, in this case `buildRustPackage`
+makes more sense as a flake/home-manager module

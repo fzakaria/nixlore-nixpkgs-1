@@ -1,50 +1,68 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] WIP python3Packages.scikit-learn: fixes
-Date: Wed, 09 Jul 2025 20:53:40 +0000
-Message-ID: <423890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.scikit-learn: build from GitHub
+Date: Wed, 09 Jul 2025 20:53:41 +0000
+Message-ID: <423890.patch.c25f79bb89f5@nixpkgs.nixlore.dev>
+In-Reply-To: <423890@nixpkgs.nixlore.dev>
+References: <423890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423890/commits/c25f79bb89f567390854943ccd60bbac26da2340
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Built from Github
-2. Re-enabled tests on Darwin (and aarch64)
-3. Added sarahec as maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/scikit-learn/default.nix   | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423890
-base-commit: b9f6f02d161095c1766660dd0ff202b45fd0d215
+diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
+index b264eabd5ec1..68be3fbf2e65 100644
+--- a/pkgs/development/python-modules/scikit-learn/default.nix
++++ b/pkgs/development/python-modules/scikit-learn/default.nix
+@@ -2,7 +2,7 @@
+   stdenv,
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+ 
+   # build-system
+   cython,
+@@ -29,12 +29,11 @@ buildPythonPackage rec {
+   version = "1.6.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+-  src = fetchPypi {
+-    pname = "scikit_learn";
+-    inherit version;
+-    hash = "sha256-tPwlJeyixppZJg9YPFanVXxszfjer9um4GD5TBxZc44=";
++  src = fetchFromGitHub {
++    owner = "scikit-learn";
++    repo = "scikit-learn";
++    tag = version;
++    hash = "sha256-jZaeev69C3whBUMnGJ91jkJt3Zsh37kdKEYe27kwJp4=";
+   };
+ 
+   postPatch = ''
+@@ -115,7 +114,7 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "sklearn" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Set of python modules for machine learning and data mining";
+     changelog =
+       let
+@@ -125,7 +124,7 @@ buildPythonPackage rec {
+       in
+       "https://scikit-learn.org/stable/whats_new/v${major}.${minor}.html#version-${dashVer}";
+     homepage = "https://scikit-learn.org";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ davhau ];
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ davhau ];
+   };
+ }

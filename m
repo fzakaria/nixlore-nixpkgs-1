@@ -1,32 +1,28 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gpytorch: mark as broken due to segfaults
+Subject: =?utf-8?q?[PATCH_00/17]_clickhouse:_25.3.5.42_=E2=86=92_25.7.4.11?=
 Date: Wed, 09 Jul 2025 16:41:52 +0000
-Message-ID: <423834@nixpkgs.nixlore.dev>
+Message-ID: <423835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423834
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423835
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests segfault in `sklearn`.
-
-See https://github.com/NixOS/nixpkgs/issues/423831
-
-Marked as broken on Darwin.
+Init `clickhouse-stable` at `25.5.6.14`, enable `nix-update-script`
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
+- [X] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
@@ -38,7 +34,7 @@ Marked as broken on Darwin.
 - [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
@@ -48,5 +44,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/423834
-base-commit: 339734afeac3b1389135750a79909968ac704d5d
+GitHub: https://github.com/NixOS/nixpkgs/pull/423835
+base-commit: bdb6b6078ef8451b06a9aebdad90ebbd25f165f7

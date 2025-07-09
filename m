@@ -1,53 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuitime: init at 1.0.1
-Date: Wed, 09 Jul 2025 01:15:35 +0000
-Message-ID: <423674.patch.60a7b7a7d446@nixpkgs.nixlore.dev>
-In-Reply-To: <423674@nixpkgs.nixlore.dev>
-References: <423674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2025-06-26 -> 0-unstable-2025-07-08
+Date: Wed, 09 Jul 2025 01:17:49 +0000
+Message-ID: <423627.r2999488431@nixpkgs.nixlore.dev>
+In-Reply-To: <423627@nixpkgs.nixlore.dev>
+References: <423627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423674/commits/60a7b7a7d446370e2a2f7fc253171c840cdec81b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423627#pullrequestreview-2999488431
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuitime/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/tu/tuitime/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/tu/tuitime/package.nix b/pkgs/by-name/tu/tuitime/package.nix
-new file mode 100644
-index 000000000000..61ec17ab0ca9
---- /dev/null
-+++ b/pkgs/by-name/tu/tuitime/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tuime";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "nthnd";
-+    repo = "tuime";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9CGktRXx7IZ0yv/U78SWSifJ6YBIiV8cf5Dq60PPCcQ=";
-+  };
-+
-+  cargoHash = "sha256-3jqZ4x2ifvlFI7OcUye+pJ7wdPGcEo1z2PzcWR4xrkU=";
-+
-+  meta = {
-+    description = "Tui clock written in rust";
-+    homepage = "https://github.com/nthnd/tuime";
-+    changelog = "https://github.com/nthnd/tuime/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    mainProgram = "tuime";
-+  };
-+})
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423627`
+Commit: `0efb5c91562e6503e27df4c926ba7507e7b521e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

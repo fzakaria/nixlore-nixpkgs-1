@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] similarity: 0.2.4 -> 0.3.1
-Date: Wed, 09 Jul 2025 08:42:24 +0000
-Message-ID: <423422.merged.1752050544@nixpkgs.nixlore.dev>
-In-Reply-To: <423422@nixpkgs.nixlore.dev>
-References: <423422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: fix cross-compilation issues
+Date: Wed, 09 Jul 2025 08:45:46 +0000
+Message-ID: <423545.rc2194434358@nixpkgs.nixlore.dev>
+In-Reply-To: <423545.patch.f085ad6d3a74@nixpkgs.nixlore.dev>
+References: <423545@nixpkgs.nixlore.dev> <423545.patch.f085ad6d3a74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423422
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545#discussion_r2194434358
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b08909b62599b3dadb0e9c4c0c729f21c520d33.
+> diff --git a/pkgs/by-name/br/brltty/package.nix b/pkgs/by-name/br/brltty/package.nix
+> @@ -82,18 +84,29 @@ stdenv.mkDerivation rec {
+> [...]
+> -      --replace install-api-key ""
+> -  '';
+> +      # Skip impure operations
+> +      substituteInPlace Programs/Makefile.in    \
+> +        --replace-fail install-apisoc-directory ""   \
+> +        --replace-fail install-api-key ""
+> +    ''
+> +    + lib.optionalString (stdenv.system != buildPackages.stdenv.system) ''
+
+```suggestion
+    + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+```

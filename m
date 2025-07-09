@@ -1,54 +1,34 @@
 From: "goyalyashpal" <yashpalgoyal1304@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] feat: Use finalAttrs idiom instead of rec
-Date: Wed, 09 Jul 2025 06:42:56 +0000
-Message-ID: <423710.patch.3d1348838096@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] feat: Set npm log level
+Date: Wed, 09 Jul 2025 06:42:57 +0000
+Message-ID: <423710.patch.0b4d461056d5@nixpkgs.nixlore.dev>
 In-Reply-To: <423710@nixpkgs.nixlore.dev>
 References: <423710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423710/commits/3d1348838096326aba506a768c94e7474f188c1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423710/commits/0b4d461056d59da9412353eb015d2998f22a962e
 X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/theia/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/th/theia/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/th/theia/package.nix b/pkgs/by-name/th/theia/package.nix
-index 788b911a452b..a6df210fc667 100644
+index a6df210fc667..a479df222c3e 100644
 --- a/pkgs/by-name/th/theia/package.nix
 +++ b/pkgs/by-name/th/theia/package.nix
-@@ -22,14 +22,14 @@ let
-   nodejs = nodejs_22;
- in
+@@ -37,7 +37,10 @@ buildNpmPackage (finalAttrs: {
+   makeCacheWritable = true;
  
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "theia";
-   version = "1.63.2";
+   env = {
+-    DEBUG = "electron-rebuild";
++    # https://docs.npmjs.com/cli/v9/using-npm/config#loglevel
++    npm_config_loglevel = "verbose";
++
++    # DEBUG = "electron-rebuild";
+     # ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
  
-   src = fetchFromGitHub {
-     owner = "eclipse-theia";
-     repo = "theia";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-XMI+QsxXdrNSU+zJe+lOfYGkTimYiUJszYVE/sKfVHk=";
-   };
- 
-@@ -72,7 +72,7 @@ buildNpmPackage rec {
-       EclipseSource, TypeFox and Red Hat.
-     '';
-     homepage = "https://github.com/eclipse-theia/theia";
--    changelog = "https://github.com/eclipse-theia/theia/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/eclipse-theia/theia/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = with lib.licenses; [
-       mit
-       gpl2Only
-@@ -88,4 +88,4 @@ buildNpmPackage rec {
-     mainProgram = "theia";
-     platforms = [ "x86_64-linux" ];
-   };
--}
-+})
+     ## gyp FetchError: web request failed: getaddrinfo EAI_AGAIN

@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draupnir: 2.4.1 -> 2.5.0
-Date: Wed, 09 Jul 2025 12:44:38 +0000
-Message-ID: <423503.merged.1752065078@nixpkgs.nixlore.dev>
-In-Reply-To: <423503@nixpkgs.nixlore.dev>
-References: <423503@nixpkgs.nixlore.dev>
+Subject: Re: nixos/network-interfaces: wakeOnLan: error: cannot coerce a list to a string: [ "magic" ]
+Date: Wed, 09 Jul 2025 12:45:21 +0000
+Message-ID: <423402.c3052538328@nixpkgs.nixlore.dev>
+In-Reply-To: <423402@nixpkgs.nixlore.dev>
+References: <423402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423402#issuecomment-3052538328
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f8592ac988f78bfe05d06a7a554a46527ac3b42.
+Please just migrate to networkd in full, if you can. We are just doing the bare minimum to maintain the networkd wrapper, as you can see.

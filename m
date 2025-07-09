@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcsh: 6.24.15 -> 6.24.16
-Date: Wed, 09 Jul 2025 14:59:39 +0000
-Message-ID: <423778.c3052988119@nixpkgs.nixlore.dev>
-In-Reply-To: <423778@nixpkgs.nixlore.dev>
-References: <423778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuitime: init at 1.0.1
+Date: Wed, 09 Jul 2025 15:02:19 +0000
+Message-ID: <423674.c3052997420@nixpkgs.nixlore.dev>
+In-Reply-To: <423674@nixpkgs.nixlore.dev>
+References: <423674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423778#issuecomment-3052988119
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423674#issuecomment-3052997420
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+IMO if you are happy with clock-rs it's best not to overload nixpkgs. The PR can be closed and the code reused by someone else. It doesn't seem hard to package either.
+
+If you prefer tuitime, I would say it's ok (it has more stars than clock-rs which is maybe not a great metric but still) since you've set yourself as maintainer and you are a trustworthy maintainer ;)

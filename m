@@ -1,22 +1,19 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mastodon: 4.3.8 -> 4.4.0
-Date: Tue, 08 Jul 2025 20:18:14 +0000
-Message-ID: <414502.rc2193369130@nixpkgs.nixlore.dev>
-In-Reply-To: <414502.rc2193204362@nixpkgs.nixlore.dev>
-References: <414502@nixpkgs.nixlore.dev> <414502.rc2193204362@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 00:00:02 +0000
+Message-ID: <414502.r2999394083@nixpkgs.nixlore.dev>
+In-Reply-To: <414502@nixpkgs.nixlore.dev>
+References: <414502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414502#discussion_r2193369130
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414502#pullrequestreview-2999394083
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -490,19 +492,6 @@ in
->          type = lib.types.str;
->        };
->  
-> -      otpSecretFile = lib.mkOption {
+Approved.
 
-Oh yes that was my plan to squash everything before merging.
+Otherwise, LGTM, successfully deployed to c3d2.social
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

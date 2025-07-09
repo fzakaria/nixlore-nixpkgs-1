@@ -1,28 +1,15 @@
-From: "sxmair" <sxmair@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
-Date: Wed, 09 Jul 2025 09:59:56 +0000
-Message-ID: <421200.c3051968939@nixpkgs.nixlore.dev>
-In-Reply-To: <421200@nixpkgs.nixlore.dev>
-References: <421200@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/nextcloud-notify=5Fpush:_delay_restart_an?= =?utf-8?q?d_add_same_dependences_f=E2=80=A6?=
+Date: Wed, 09 Jul 2025 13:48:38 +0000
+Message-ID: <421552.c3052750687@nixpkgs.nixlore.dev>
+In-Reply-To: <421552@nixpkgs.nixlore.dev>
+References: <421552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#issuecomment-3051968939
-X-GitHub-Login: sxmair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421552#issuecomment-3052750687
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates made from previous comments:
-
-What was the issue?
-- The jib-cli package was building fine but not runnable due to improper wrapping.
-
-Changes made to fix the issues:
-- Changed from `makeWrapper` to custom wrapper (`$out/bin/jib`) that:
-  - Uses `${jre}/bin/java`  to run the CLI JAR.
-  - Sets the classpath correctly.
-  - Passes through all CLI arguments.
-
-- Verified that after this change:
-  - `./result/bin/jib --version` reports `0.13.0`.
-  - `./result/bin/jib --help` and `build` commands work as expected (not hanging anymore).
+@Ma27 would be nice if you can take another look that I didn't miss something

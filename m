@@ -1,10 +1,12 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.datadog: 0.51.0 -> 0.52.0
-Date: Wed, 09 Jul 2025 17:25:01 +0000
-Message-ID: <423845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.datadog: 0.51.0 -> 0.52.0
+Date: Wed, 09 Jul 2025 17:25:02 +0000
+Message-ID: <423845.patch.75ae028029f3@nixpkgs.nixlore.dev>
+In-Reply-To: <423845@nixpkgs.nixlore.dev>
+References: <423845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423845/commits/75ae028029f36bc280369c6c6ad5411560693900
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/DataDog/datadogpy/releases/tag/v0.52.0
 diff: https://github.com/DataDog/datadogpy/compare/v0.51.0...v0.52.0
-
-Supersedes #423756 by disabling a broken test (`OSError: AF_UNIX path too long` due to the `build-dir` relocation in the Darwin builder).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../development/python-modules/datadog/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423845
-base-commit: d41e390a08ebe9d03ef28a5c9c9bea57ee68d2d1
+diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
+index b00cb9405d3a..b2a6b3d967fd 100644
+--- a/pkgs/development/python-modules/datadog/default.nix
++++ b/pkgs/development/python-modules/datadog/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenvNoCC,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonAtLeast,
+@@ -22,14 +23,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "datadog";
+-  version = "0.51.0";
++  version = "0.52.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "DataDog";
+     repo = "datadogpy";
+     tag = "v${version}";
+-    hash = "sha256-DIuKawqOzth8XYF+M3fYm2kMeo3UbfS34/Qa4Y9V1h8=";
++    hash = "sha256-CmSUbqctElk9sCyQAL+SKqJBpT1vlpmp6mEX6HWN8Po=";
+   };
+ 
+   build-system = [ hatchling ];
+@@ -65,10 +66,17 @@ buildPythonPackage rec {
+       "test_timed"
+       "test_timed_in_ms"
+       "test_timed_start_stop_calls"
++
++      # OSError: AF_UNIX path too long
++      "test_socket_connection"
+     ]
+     ++ lib.optionals (pythonAtLeast "3.13") [
+       # https://github.com/DataDog/datadogpy/issues/880
+       "test_timed_coroutine"
++    ]
++    ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
++      # PermissionError: [Errno 1] Operation not permitted
++      "test_dedicated_uds_telemetry_dest"
+     ];
+ 
+   pythonImportsCheck = [ "datadog" ];
+@@ -76,7 +84,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Datadog Python library";
+     homepage = "https://github.com/DataDog/datadogpy";
+-    changelog = "https://github.com/DataDog/datadogpy/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/DataDog/datadogpy/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.sarahec ];
+   };

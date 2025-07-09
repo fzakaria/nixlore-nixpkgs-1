@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-biome: 0.7.1 -> 0.9.0
-Date: Wed, 09 Jul 2025 19:29:11 +0000
-Message-ID: <423872.patch.8821ebf13b4b@nixpkgs.nixlore.dev>
-In-Reply-To: <423872@nixpkgs.nixlore.dev>
-References: <423872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.11.9 -> 0.13.2
+Date: Wed, 09 Jul 2025 19:29:18 +0000
+Message-ID: <423662.c3053765961@nixpkgs.nixlore.dev>
+In-Reply-To: <423662@nixpkgs.nixlore.dev>
+References: <423662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423872/commits/8821ebf13b4b6eed9dd10c7c697858007514ba8b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423662#issuecomment-3053765961
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-index 4f1087505d52..d23ada9911e8 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "Biome (JS/TS) wrapper plugin.";
--  hash = "sha256-+zY+myazFAUxeNuWFigkvF4zpKBs+jzVYQT09jRWFKI=";
-+  hash = "sha256-QQ4FrQL64JJ/JJNWt6i5+2yqM15TXICcKGTqUDEWVVA=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "biome";
-@@ -16,6 +16,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-biome";
-   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
--  url = "https://plugins.dprint.dev/biome-0.7.1.wasm";
--  version = "0.7.1";
-+  url = "https://plugins.dprint.dev/biome-0.9.0.wasm";
-+  version = "0.9.0";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423662`
+Commit: `7e6431796fe0d83ed401a6c87c84485cf6d8be4a`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- television
+
+---
+
+Error logs: `x86_64-linux`
+
+television
+<pre>---- tv_ctrl_c stdout ----
+
+thread 'tv_ctrl_c' panicked at tests/common/mod.rs:125:60:
+called `Result::unwrap()` on an `Err` value: Unable to spawn /build/source/./target/debug/tv because it does not exist
+
+failures:
+    test_channel_diff
+    test_channel_dirs
+    test_channel_env
+    test_channel_files
+    test_channel_git_branch
+    test_channel_git_log
+    test_channel_git_reflog
+    test_channel_text
+    tv_ctrl_c
+
+test result: FAILED. 0 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test channels`</pre>

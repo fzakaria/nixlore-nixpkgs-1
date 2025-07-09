@@ -1,27 +1,15 @@
 From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brltty: fix cross-compilation issues
-Date: Wed, 09 Jul 2025 10:21:50 +0000
-Message-ID: <423545.rc2194648631@nixpkgs.nixlore.dev>
-In-Reply-To: <423545.rc2194445277@nixpkgs.nixlore.dev>
-References: <423545@nixpkgs.nixlore.dev> <423545.rc2194445277@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 10:22:08 +0000
+Message-ID: <423545.c3052077491@nixpkgs.nixlore.dev>
+In-Reply-To: <423545@nixpkgs.nixlore.dev>
+References: <423545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545#discussion_r2194648631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545#issuecomment-3052077491
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brltty/package.nix b/pkgs/by-name/br/brltty/package.nix
-> @@ -82,18 +84,29 @@ stdenv.mkDerivation rec {
-> [...]
-> -      --replace install-writable-directory "" \
-> -      --replace install-apisoc-directory ""   \
-> -      --replace install-api-key ""
-> -  '';
-> +      # Skip impure operations
-> +      substituteInPlace Programs/Makefile.in    \
-> +        --replace-fail install-apisoc-directory ""   \
-> +        --replace-fail install-api-key ""
-
-Looks like removed (replace-fail failed)
+@LordGrimmauld suggestions applied

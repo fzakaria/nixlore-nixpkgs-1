@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pytraccar: 2.1.1 -> 3.0.0
-Date: Wed, 09 Jul 2025 21:12:21 +0000
-Message-ID: <423893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pytraccar: 2.1.1 -> 3.0.0
+Date: Wed, 09 Jul 2025 21:12:22 +0000
+Message-ID: <423893.patch.8232ecf4022f@nixpkgs.nixlore.dev>
+In-Reply-To: <423893@nixpkgs.nixlore.dev>
+References: <423893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423893/commits/8232ecf4022fb55986d1d51fae879296329cc299
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,67 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ludeeus/pytraccar/compare/refs/tags/2.1.1...refs/tags/3.0.0
 
 Changelog: https://github.com/ludeeus/pytraccar/releases/tag/3.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/pytraccar/default.nix      | 27 ++++++++-----------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423893
-base-commit: f26208cd487fe74a09317ab3c4db5d561a0fbd9b
+diff --git a/pkgs/development/python-modules/pytraccar/default.nix b/pkgs/development/python-modules/pytraccar/default.nix
+index effdc94a8ec7..82555fdbbbf6 100644
+--- a/pkgs/development/python-modules/pytraccar/default.nix
++++ b/pkgs/development/python-modules/pytraccar/default.nix
+@@ -11,44 +11,39 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytraccar";
+-  version = "2.1.1";
++  version = "3.0.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.13";
+ 
+   src = fetchFromGitHub {
+     owner = "ludeeus";
+     repo = "pytraccar";
+     tag = version;
+-    hash = "sha256-WTRqYw66iD4bbb1aWJfBI67+DtE1FE4oiuUKpfVqypE=";
++    hash = "sha256-DtxZCvLuvQpbu/1lIXz2BVbACt5Q1N2txVMyqwd4d9A=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  postPatch = ''
++    # Upstream doesn't set version in the repo
++    substituteInPlace pyproject.toml \
++      --replace 'version = "0"' 'version = "${version}"'
++  '';
+ 
+-  propagatedBuildInputs = [ aiohttp ];
++  build-system = [ poetry-core ];
+ 
+-  # https://github.com/ludeeus/pytraccar/issues/31
+-  doCheck = lib.versionOlder aiohttp.version "3.9.0";
++  dependencies = [ aiohttp ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-asyncio
+   ];
+ 
+-  pytestFlagsArray = [ "--asyncio-mode=auto" ];
+-
+-  postPatch = ''
+-    # Upstream doesn't set version in the repo
+-    substituteInPlace pyproject.toml \
+-      --replace 'version = "0"' 'version = "${version}"'
+-  '';
+-
+   pythonImportsCheck = [ "pytraccar" ];
+ 
+   meta = with lib; {
+     description = "Python library to handle device information from Traccar";
+     homepage = "https://github.com/ludeeus/pytraccar";
+-    changelog = "https://github.com/ludeeus/pytraccar/releases/tag/${version}";
++    changelog = "https://github.com/ludeeus/pytraccar/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

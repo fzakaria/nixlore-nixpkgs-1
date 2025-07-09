@@ -1,12 +1,12 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.2.5 -> 26.3.1
-Date: Wed, 09 Jul 2025 18:27:19 +0000
-Message-ID: <423822.r3002654361@nixpkgs.nixlore.dev>
-In-Reply-To: <423822@nixpkgs.nixlore.dev>
-References: <423822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iruby: migrate to by-name
+Date: Wed, 09 Jul 2025 18:29:31 +0000
+Message-ID: <423857.r3002660134@nixpkgs.nixlore.dev>
+In-Reply-To: <423857@nixpkgs.nixlore.dev>
+References: <423857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423822#pullrequestreview-3002654361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423857#pullrequestreview-3002660134
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

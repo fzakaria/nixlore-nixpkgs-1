@@ -1,33 +1,32 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] emacs.pkgs.magit-gitlab: fix build
-Date: Wed, 09 Jul 2025 14:29:44 +0000
-Message-ID: <423799.patch.b24a525074f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] emacs.pkgs.gnosis: fix build
+Date: Wed, 09 Jul 2025 14:29:45 +0000
+Message-ID: <423799.patch.615f8ae610a6@nixpkgs.nixlore.dev>
 In-Reply-To: <423799@nixpkgs.nixlore.dev>
 References: <423799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423799/commits/b24a525074f7ec7d2f53f6a4b29f4c33706bef09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423799/commits/615f8ae610a6a34f9316a7fda010748b51600eed
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nix-community.org/build/6410212
+https://hydra.nix-community.org/build/6390123
 ---
- .../editors/emacs/elisp-packages/melpa-packages.nix            | 3 +++
- 1 file changed, 3 insertions(+)
+ .../editors/emacs/elisp-packages/melpa-packages.nix             | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 906b11b77eaf..a07d5dfd9546 100644
+index a07d5dfd9546..f54c3dff8fd2 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -1454,6 +1454,9 @@ let
-             self.flycheck
-           ];
+@@ -1280,6 +1280,8 @@ let
+           # TODO report to upstream
+           global-tags = addPackageRequires super.global-tags [ self.s ];
  
-+          # https://gitlab.com/arvidnl/magit-gitlab/-/issues/8
-+          magit-gitlab = addPackageRequires super.magit-gitlab [ self.glab ];
++          gnosis = mkHome super.gnosis;
 +
-           # missing optional dependencies
-           magnatune = addPackageRequires super.magnatune [ self.helm ];
+           go = ignoreCompilationError super.go; # elisp error
  
+           graphene = ignoreCompilationError super.graphene; # elisp error

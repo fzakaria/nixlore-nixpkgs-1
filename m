@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jbang: 0.126.3 -> 0.127.18
-Date: Wed, 09 Jul 2025 01:37:54 +0000
-Message-ID: <423676.patch.dbcdbb1f7e18@nixpkgs.nixlore.dev>
-In-Reply-To: <423676@nixpkgs.nixlore.dev>
-References: <423676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuitime: init at 1.0.1
+Date: Wed, 09 Jul 2025 01:42:18 +0000
+Message-ID: <423674.rc2193736700@nixpkgs.nixlore.dev>
+In-Reply-To: <423674.patch.60a7b7a7d446@nixpkgs.nixlore.dev>
+References: <423674@nixpkgs.nixlore.dev> <423674.patch.60a7b7a7d446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423676/commits/dbcdbb1f7e186e0ccd6be333750899c595a3e1fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423674#discussion_r2193736700
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jb/jbang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tu/tuitime/package.nix b/pkgs/by-name/tu/tuitime/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "nthnd";
+> +    repo = "tuime";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-9CGktRXx7IZ0yv/U78SWSifJ6YBIiV8cf5Dq60PPCcQ=";
+> +  };
+> +
+> +  fetchCargoVendor = true;
 
-diff --git a/pkgs/by-name/jb/jbang/package.nix b/pkgs/by-name/jb/jbang/package.nix
-index f1ab2876cea3..e9e6de43f2c1 100644
---- a/pkgs/by-name/jb/jbang/package.nix
-+++ b/pkgs/by-name/jb/jbang/package.nix
-@@ -9,12 +9,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.126.3";
-+  version = "0.127.18";
-   pname = "jbang";
- 
-   src = fetchzip {
-     url = "https://github.com/jbangdev/jbang/releases/download/v${version}/${pname}-${version}.tar";
--    sha256 = "sha256-8DjSUlYp7RLiYia8Ns3rhqS1cynazlQqiZ8m9jphPtM=";
-+    sha256 = "sha256-JH/IsQ2l2N6BG5svvGSdk4khMBAyM5tLL4l1uAY4nCY=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+not necessary unless you plan to backport to 24.11
+```suggestion
+```

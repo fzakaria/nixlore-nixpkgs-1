@@ -1,35 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd/initrd: mounts too much
-Date: Wed, 09 Jul 2025 14:18:02 +0000
-Message-ID: <423790.c3052852016@nixpkgs.nixlore.dev>
-In-Reply-To: <423790@nixpkgs.nixlore.dev>
-References: <423790@nixpkgs.nixlore.dev>
+Subject: Re: musescore: hang on start screen
+Date: Wed, 09 Jul 2025 14:18:17 +0000
+Message-ID: <423577.c3052852792@nixpkgs.nixlore.dev>
+In-Reply-To: <423577@nixpkgs.nixlore.dev>
+References: <423577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423790#issuecomment-3052852016
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423577#issuecomment-3052852792
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/var` is present in the initrd `fstab` because
-
-```nix
-    # Check whenever fileSystem is needed for boot.  NOTE: Make sure
-    # pathsNeededForBoot is closed under the parent relationship, i.e. if /a/b/c
-    # is in the list, put /a and /a/b in as well.
-    pathsNeededForBoot = [
-      "/"
-      "/nix"
-      "/nix/store"
-      "/var"
-      "/var/log"
-      "/var/lib"
-      "/var/lib/nixos"
-      "/etc"
-      "/usr"
-    ];
-    fsNeededForBoot = fs: fs.neededForBoot || elem fs.mountPoint pathsNeededForBoot;
-```
-
-`/var/log` doesn’t seem like it should be load‐bearing, but `/var/lib/nixos` is required for `update-users-groups.pl` and `userborn` with immutable `/etc`, so maybe it is kind of important to have there. I don’t understand our boot ordering well enough to say with confidence.
+It could very well be that the configuration / cache files in `~/.{cache,config,local/share}/MuseScore` are not compatible with the new release. Try to delete them if you won't mind loosing your configs.

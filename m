@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kicad-testing: 9.0-2025-02-21 -> 9.0-2026-01-05
-Date: Sun, 29 Jun 2025 11:58:12 +0000
-Message-ID: <285247.c3016630385@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 17:41:39 +0000
+Message-ID: <285247.c3053488645@nixpkgs.nixlore.dev>
 In-Reply-To: <285247@nixpkgs.nixlore.dev>
 References: <285247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285247#issuecomment-3016630385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285247#issuecomment-3053488645
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -50,7 +50,7 @@ kicad-testing-small
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/b728hjz8i9pdyf78z8z0zmah9imr5z41-kicad-testing-9.0-2025-06-29 \
+nix-store -r /nix/store/dzg8bv89qld1pbgwnpdz1dmmqkdxiwj6-kicad-testing-9.0-2025-07-09 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -62,16 +62,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A kicad-testing https://github.com/r-ryantm/nixpkgs/archive/aec284a59392fa4b764a34af91275911e5def229.tar.gz
+nix-build -A kicad-testing https://github.com/r-ryantm/nixpkgs/archive/5ad8c16966c0e68d49f7c1c376e553e1fb17cdcd.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/aec284a59392fa4b764a34af91275911e5def229#kicad-testing
+nix build github:r-ryantm/nixpkgs/5ad8c16966c0e68d49f7c1c376e553e1fb17cdcd#kicad-testing
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/b728hjz8i9pdyf78z8z0zmah9imr5z41-kicad-testing-9.0-2025-06-29
-ls -la /nix/store/b728hjz8i9pdyf78z8z0zmah9imr5z41-kicad-testing-9.0-2025-06-29/bin
+ls -la /nix/store/dzg8bv89qld1pbgwnpdz1dmmqkdxiwj6-kicad-testing-9.0-2025-07-09
+ls -la /nix/store/dzg8bv89qld1pbgwnpdz1dmmqkdxiwj6-kicad-testing-9.0-2025-07-09/bin
 ```
 ---
 

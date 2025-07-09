@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ilsubyeega" <ilsubyeega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mox: clean up & add updateScript and NGI team
-Date: Wed, 09 Jul 2025 08:28:05 +0000
-Message-ID: <423158.merged.1752049685@nixpkgs.nixlore.dev>
-In-Reply-To: <423158@nixpkgs.nixlore.dev>
-References: <423158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] figma-agent: 0.3.2 -> 0.3.2-unstable-2024-11-16
+Date: Wed, 09 Jul 2025 08:47:50 +0000
+Message-ID: <423149.c3051739700@nixpkgs.nixlore.dev>
+In-Reply-To: <423149@nixpkgs.nixlore.dev>
+References: <423149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423158
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423149#issuecomment-3051739700
+X-GitHub-Login: ilsubyeega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e22e31a7193abe95bcd22c30627f5a52a62618c7.
+cc @ercao for initial author

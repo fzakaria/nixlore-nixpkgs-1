@@ -1,27 +1,22 @@
-From: "novahahn" <novahahn@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] extract_otp_secrets: init at 2.11.0 + dependencies
-Date: Wed, 09 Jul 2025 19:04:02 +0000
-Message-ID: <423777.rc2195776964@nixpkgs.nixlore.dev>
-In-Reply-To: <423777.rc2195539317@nixpkgs.nixlore.dev>
-References: <423777@nixpkgs.nixlore.dev> <423777.rc2195539317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
+Date: Wed, 09 Jul 2025 19:04:49 +0000
+Message-ID: <423867.c3053705811@nixpkgs.nixlore.dev>
+In-Reply-To: <423867@nixpkgs.nixlore.dev>
+References: <423867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423777#discussion_r2195776964
-X-GitHub-Login: novahahn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#issuecomment-3053705811
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/extract_otp_secrets/package.nix b/pkgs/by-name/ex/extract_otp_secrets/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +    pyzbar
-> +    qrcode
-> +    qreader_1
-> +  ];
-> +
-> +  pythonRemoveDeps = [
-> +    "opencv-contrib-python"
-> +  ];
+Testing instructions (let me know if there's a better way):
+- Run `nix-build -A dawarich.tests.dawarich.driverInteractive`
+- Start the tests with `./result/bin/nixos-test-driver`
+- In the Python console, run `start_all()` to init the VM
+- Then forward the port with `machine.forward_port(guest_port=3000, host_port=3000)`
+- Finally, open port by running `machine.shell_interactive()` and then `nixos-firewall-tool open tcp 3000`
 
-Otherwise I get an error that opencv-contrib-python is not installed during pythonRuntimeDepsCheck although opencv is present and build with contrib (by default). I'll try relaxing the dependency to just opencv instead.
+You can then access Dawarich at `http://localhost:3000`

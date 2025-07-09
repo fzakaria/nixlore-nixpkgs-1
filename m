@@ -1,161 +1,50 @@
-From: "Vincent Breitmoser" <look@my.amazin.horse>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] optolith: init at 1.5.2
-Date: Wed, 09 Jul 2025 14:03:07 +0000
-Message-ID: <423788.patch.8c4fb4cd2ec1@nixpkgs.nixlore.dev>
-In-Reply-To: <423788@nixpkgs.nixlore.dev>
-References: <423788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crystal2nix: 0.3.0 -> 0.3.1
+Date: Wed, 09 Jul 2025 14:03:32 +0000
+Message-ID: <423789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423788/commits/8c4fb4cd2ec16d5b7b7a306c543f91ba9dd128ee
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423789
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/optolith/package.nix | 136 +++++++++++++++++++++++++++
- 1 file changed, 136 insertions(+)
- create mode 100644 pkgs/by-name/op/optolith/package.nix
+The main thing here is to add support for shards that contain dots so we now quote them to be sure.
 
-diff --git a/pkgs/by-name/op/optolith/package.nix b/pkgs/by-name/op/optolith/package.nix
-new file mode 100644
-index 000000000000..96e537029727
---- /dev/null
-+++ b/pkgs/by-name/op/optolith/package.nix
-@@ -0,0 +1,136 @@
-+{
-+  stdenv,
-+  fetchurl,
-+  requireFile,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  makeDesktopItem,
-+  lib,
-+
-+  libGL,
-+  udev,
-+  alsa-lib,
-+  at-spi2-atk,
-+  cairo,
-+  cups,
-+  dbus,
-+  expat,
-+  gdk-pixbuf,
-+  glib,
-+  gtk3,
-+  libdrm,
-+  libgbm,
-+  libxkbcommon,
-+  nspr,
-+  nss,
-+  pango,
-+  xorg,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "optolith";
-+  version = "1.5.2";
-+
-+  src = requireFile rec {
-+    name = "989002-Optolith_1.5.2.tar.gz";
-+    hash = "sha256-CoGEsPxi8nZFJYdH51AgQVSrIFtlL6J6HYo8Lzp59Fg=";
-+
-+    message = ''
-+      In order to install Optolith, you need to comply with the license agreement and download
-+      the binaries, ${name}, from:
-+
-+      ${meta.downloadPage}
-+
-+      Once you have downloaded the file, please use the following command and re-run the
-+      installation:
-+
-+      nix-prefetch-url file://\$PWD/${name}
-+    '';
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    at-spi2-atk
-+    cairo
-+    cups.lib
-+    dbus.lib
-+    expat
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    libdrm
-+    libgbm
-+    libxkbcommon
-+    nspr
-+    nss
-+    pango
-+    xorg.libX11
-+    xorg.libXcomposite
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXrandr
-+    xorg.libxcb
-+  ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+  preferLocalBuild = true;
-+
-+  installPhase =
-+    let
-+      desktopicon = fetchurl {
-+        name = "optolith.png";
-+        url = "https://raw.githubusercontent.com/elyukai/optolith-client/refs/tags/v${version}/app/icon.png";
-+        hash = "sha256-E18paIyCzdlEuU7ykolahb0pCq7JGD9/OpBWoUyazoA=";
-+      };
-+    in
-+    ''
-+      mkdir -p $out/opt/optolith
-+      cp -r . $out/opt/optolith
-+      install -Dm644 ${desktopicon} $out/share/pixmaps/optolith.png
-+    '';
-+
-+  postFixup =
-+    let
-+      runtimeInputs = [
-+        libGL
-+        # leads to the following error if omitted:
-+        # Zygote could not fork: process_type gpu-process numfds 3 child_pid -1
-+        udev
-+      ];
-+    in
-+    ''
-+      makeWrapper $out/opt/optolith/Optolith $out/bin/optolith \
-+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeInputs}:$out/opt/optolith \
-+    '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "optolith";
-+      icon = "optolith";
-+      desktopName = "Optolith";
-+      exec = meta.mainProgram;
-+      comment = meta.description;
-+      terminal = false;
-+      categories = [ "Game" ];
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Character generator for The Dark Eye 5th Edition";
-+    homepage = "https://github.com/elyukai/optolith-client";
-+    downloadPage = "https://www.ulisses-ebooks.de/product/220253";
-+    mainProgram = "optolith";
-+    # the program itself is MPLv2, but the bundled content yaml files are proprietary
-+    license = lib.licenses.unfree;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ valodim ];
-+  };
-+}
+This means any `shards.nix` generated with this version *will* be different from earlier versions as we quote all the shard names even if they might not need to be.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423789
+base-commit: 5de825150d4e40b059bfaef46968083134ef89c8

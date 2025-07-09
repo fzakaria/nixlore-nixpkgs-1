@@ -1,37 +1,48 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-car: init at 2.16.0
-Date: Wed, 09 Jul 2025 11:20:59 +0000
-Message-ID: <423507.r3001137263@nixpkgs.nixlore.dev>
-In-Reply-To: <423507@nixpkgs.nixlore.dev>
-References: <423507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karmor: 1.4.3 -> 1.4.4
+Date: Wed, 09 Jul 2025 11:22:44 +0000
+Message-ID: <423440.c3052264283@nixpkgs.nixlore.dev>
+In-Reply-To: <423440@nixpkgs.nixlore.dev>
+References: <423440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423507#pullrequestreview-3001137263
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423440#issuecomment-3052264283
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull Request Overview
+## `nixpkgs-review` result
 
-Adds the `go-car` package at version 2.14.3 to Nixpkgs so it can be used by other packages (e.g., for issue #859).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Introduces `pkgs/by-name/go/go-car/package.nix` defining a `buildGoModule` derivation
-- Fetches source from GitHub, sets up `modRoot`, `subPackages`, vendored dependencies, and metadata
+Command: `nixpkgs-review pr 423440`
+Commit: `65f9a28658d7e28f7aff0ab90d42605bb1445ed7`
 
-Comments suppressed due to low confidence (3)
-**pkgs/by-name/go/go-car/package.nix:35**
-* The homepage URL points to the `cmd` subdirectory. Consider using the repository root URL (`https://github.com/ipld/go-car`) for a more general project page.
-```
-    homepage = "https://github.com/ipld/go-car/cmd";
-```
-**pkgs/by-name/go/go-car/package.nix:34**
-* [nitpick] The description could be improved to "A content-addressable archive utility" by adding a hyphen for correct grammar and clarity.
-```
-    description = "A content addressable archive utility";
-```
-**pkgs/by-name/go/go-car/package.nix:25**
-* [nitpick] Review whether `libpcap` is actually required by go-car; if not, removing it will slim down the derivation and avoid unnecessary dependencies.
-```
-    libpcap
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- karmor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- karmor
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- karmor
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- karmor

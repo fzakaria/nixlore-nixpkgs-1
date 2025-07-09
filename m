@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shogihome: 1.23.2 -> 1.24.0
-Date: Wed, 09 Jul 2025 09:31:58 +0000
-Message-ID: <423730.c3051881050@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 09:32:07 +0000
+Message-ID: <423730.merged.1752053527@nixpkgs.nixlore.dev>
 In-Reply-To: <423730@nixpkgs.nixlore.dev>
 References: <423730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423730#issuecomment-3051881050
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423730
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0da1672056770e8d48651fd1900e5ce470fb5654.

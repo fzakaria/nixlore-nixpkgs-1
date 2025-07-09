@@ -1,20 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] yarn2nix: regenerate lockfile
-Date: Wed, 09 Jul 2025 16:06:22 +0000
-Message-ID: <423823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yarn2nix: regenerate lockfile
+Date: Wed, 09 Jul 2025 16:06:23 +0000
+Message-ID: <423823.patch.032ee781f353@nixpkgs.nixlore.dev>
+In-Reply-To: <423823@nixpkgs.nixlore.dev>
+References: <423823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423823/commits/032ee781f3534996b8263812d4e1d4b5f38d1452
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #423003.
+Fixes some vulnerabilities in dependencies.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 96d3d9133baae4e985cfa76dd722d0654d15c4d5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/423823
-base-commit: 5d9db0ec5e7ead13d47eed5e845856c54078b03a
+ .../tools/yarn2nix-moretea/yarn.nix           | 2158 +++++++++-----
+ .../tools/yarn2nix-moretea/yarn2nix/yarn.lock | 2564 +++++++++++------
+ 2 files changed, 3044 insertions(+), 1678 deletions(-)
+
+[nixlore: this patch is 397054 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn.nix b/pkgs/development/tools/yarn2nix-moretea/yarn.nix
+diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.lock b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/032ee781f3534996b8263812d4e1d4b5f38d1452.patch

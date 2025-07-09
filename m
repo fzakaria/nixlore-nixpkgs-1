@@ -1,15 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] somo: init at 1.1.0
-Date: Wed, 09 Jul 2025 16:08:32 +0000
-Message-ID: <423741.c3053225049@nixpkgs.nixlore.dev>
-In-Reply-To: <423741@nixpkgs.nixlore.dev>
-References: <423741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Run0
+Date: Wed, 09 Jul 2025 16:10:50 +0000
+Message-ID: <423642.rc2195426480@nixpkgs.nixlore.dev>
+In-Reply-To: <423642.rc2193887258@nixpkgs.nixlore.dev>
+References: <423642@nixpkgs.nixlore.dev> <423642.rc2193887258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423741#issuecomment-3053225049
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423642#discussion_r2195426480
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing and merging :pray:
+> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    security.wrappers.run0 = {
+> +        owner = "root";
+> +        group = "root";
+> +        permissions = "a+x";
+> +        setuid = false;
+> +        setgid = false;
+> +        source = "${run0-wrapper}/bin/run0";
+> +    };
+
+Yes, thats why setuid and setgid is set to false. Making it a wrapper puts it in the first location in PATH on nixos

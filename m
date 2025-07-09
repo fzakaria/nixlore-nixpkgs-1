@@ -1,15 +1,19 @@
-From: "Aras14HD" <Aras14HD@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: hang on start screen
-Date: Wed, 09 Jul 2025 14:11:23 +0000
-Message-ID: <423577.c3052830623@nixpkgs.nixlore.dev>
-In-Reply-To: <423577@nixpkgs.nixlore.dev>
-References: <423577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.victoriametrics: handleTest -> runTest
+Date: Wed, 09 Jul 2025 14:16:07 +0000
+Message-ID: <423692.r3001760100@nixpkgs.nixlore.dev>
+In-Reply-To: <423692@nixpkgs.nixlore.dev>
+References: <423692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423577#issuecomment-3052830623
-X-GitHub-Login: Aras14HD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423692#pullrequestreview-3001760100
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I tried launching it (nixpkgs binary) through distrobox (arch) and it got further, but then crashed. It is something about my environment rather than upstream. Am currently building the package from source on my system.
+Approved.
+
+Verified as suggested on x86_64-linux.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>

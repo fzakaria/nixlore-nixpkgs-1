@@ -1,52 +1,48 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchhg: fix hash assertion; make overridable when sha256 set
-Date: Wed, 09 Jul 2025 19:40:26 +0000
-Message-ID: <423877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchhg: fix hash assertion; make overridable when sha256 set
+Date: Wed, 09 Jul 2025 19:40:27 +0000
+Message-ID: <423877.patch.49ec48c3dbd4@nixpkgs.nixlore.dev>
+In-Reply-To: <423877@nixpkgs.nixlore.dev>
+References: <423877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423877/commits/49ec48c3dbd4b8fca343918d87684e8a25d9c1c4
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #423539
-
-Cc:
-@Pandapip1
-@philiptaron
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Fix commit ef2f8315bf53 ("fetchhg: make argument hash overridable")
 ---
+ pkgs/build-support/fetchhg/default.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423877
-base-commit: 195e1a6236b0af1d84ec406ff0e6281d7630c8c5
+diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
+index 1e5e76ec4ca0..45319bad3f68 100644
+--- a/pkgs/build-support/fetchhg/default.nix
++++ b/pkgs/build-support/fetchhg/default.nix
+@@ -30,16 +30,14 @@ lib.extendMkDerivation {
+ 
+       outputHashAlgo = if finalAttrs.hash != null && finalAttrs.hash != "" then null else "sha256";
+       outputHashMode = "recursive";
+-      outputHash =
+-        lib.throwIf (finalAttrs.hash != null && sha256 != null) "Only one of sha256 or hash can be set"
+-          (
+-            if finalAttrs.hash != null then
+-              finalAttrs.hash
+-            else if sha256 != null then
+-              sha256
+-            else
+-              ""
+-          );
++      outputHash = lib.throwIf (hash != null && sha256 != null) "Only one of sha256 or hash can be set" (
++        if finalAttrs.hash != null then
++          finalAttrs.hash
++        else if sha256 != null then
++          sha256
++        else
++          ""
++      );
+ 
+       inherit url rev hash;
+       inherit preferLocalBuild;

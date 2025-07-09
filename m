@@ -1,27 +1,15 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 138.0.3351.65 -> 138.0.3351.77
-Date: Wed, 09 Jul 2025 12:59:16 +0000
-Message-ID: <423772.c3052585669@nixpkgs.nixlore.dev>
-In-Reply-To: <423772@nixpkgs.nixlore.dev>
-References: <423772@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/jdk_headless
+Date: Wed, 09 Jul 2025 13:01:22 +0000
+Message-ID: <423763.c3052591828@nixpkgs.nixlore.dev>
+In-Reply-To: <423763@nixpkgs.nixlore.dev>
+References: <423763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423772#issuecomment-3052585669
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423763#issuecomment-3052591828
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 423772`
-Commit: `95e733230ef8372844ecdce872b39bed57cf5a0e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- microsoft-edge
+Hi! This is the wrong issue temple, as no module would be involved here! Additionally, `pkgs.jdk_headless` actually already exists for this very purpose :)

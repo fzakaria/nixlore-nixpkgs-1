@@ -1,27 +1,36 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "humemm" <humemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Run0
-Date: Wed, 09 Jul 2025 02:36:00 +0000
-Message-ID: <423642.rc2193884747@nixpkgs.nixlore.dev>
-In-Reply-To: <423642.patch.a8fc3bbe4d47@nixpkgs.nixlore.dev>
-References: <423642@nixpkgs.nixlore.dev> <423642.patch.a8fc3bbe4d47@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] turborepo-remote-cache: init at 2.7.0
+Date: Wed, 09 Jul 2025 02:36:09 +0000
+Message-ID: <423686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423642#discussion_r2193884747
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423686
+X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +    pamCfg = lib.mkOption {
-> +      type = options.security.pam.services.type;
-> +      default = {};
-> +      description = ''
-> +        Extra settings to add to systemd-run0 pam service.
-> +      '';
-> +    };
+## Things done
 
-This option is unnecessary. There is nothing stopping users from configuring `security.pam.services.run0` manually.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`?
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [ ] NixOS test(s)
+  - [x] package tests
+  - [ ] lib/tests or pkgs/test
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+- [x] Tested basic functionality of all binary files (e.g. `./result/bin/turborepo-remote-cache --help` and a basic cache round-trip)
+- [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [ ] (Module updates) Added a release notes entry if significant
+- [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423686
+base-commit: c4ac82ba328b0b570c6a8e4725af89655f91517a

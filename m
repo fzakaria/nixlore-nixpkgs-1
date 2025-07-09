@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edir: 2.30 -> 2.31
-Date: Wed, 09 Jul 2025 15:10:02 +0000
-Message-ID: <423808.patch.7e4604cae419@nixpkgs.nixlore.dev>
-In-Reply-To: <423808@nixpkgs.nixlore.dev>
-References: <423808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuitime: init at 1.0.1
+Date: Wed, 09 Jul 2025 15:10:31 +0000
+Message-ID: <423674.c3053023412@nixpkgs.nixlore.dev>
+In-Reply-To: <423674@nixpkgs.nixlore.dev>
+References: <423674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423808/commits/7e4604cae41915d628937b3bff9bcb64116f75df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423674#issuecomment-3053023412
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edir/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> IMO if you are happy with clock-rs it's best not to overload nixpkgs. The PR can be closed and the code reused by someone else. It doesn't seem hard to package either.
+> 
+> If you prefer tuitime, I would say it's ok (it has more stars than clock-rs which is maybe not a great metric but still) since you've set yourself as maintainer and you are a trustworthy maintainer ;)
 
-diff --git a/pkgs/by-name/ed/edir/package.nix b/pkgs/by-name/ed/edir/package.nix
-index 406f6a677e6a..6a1c5ca70faf 100644
---- a/pkgs/by-name/ed/edir/package.nix
-+++ b/pkgs/by-name/ed/edir/package.nix
-@@ -6,12 +6,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "edir";
--  version = "2.30";
-+  version = "2.31";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-kqFJhPIdinqPBKfNY3lHeMXpzrcnSkFODGBiqGt/whM=";
-+    hash = "sha256-HcM++zmw+pW1ugmd/Dtz30V2Ew66t840cXPjAIRUlbo=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+I think you're right! `clock-rs` will do the job for sure.

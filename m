@@ -1,44 +1,55 @@
 From: "goyalyashpal" <yashpalgoyal1304@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] feat: Add nativeBuildInputs
-Date: Wed, 09 Jul 2025 06:42:59 +0000
-Message-ID: <423710.patch.2309aee05f53@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] fix: Use hard coded npm_config_tarball
+Date: Wed, 09 Jul 2025 06:43:00 +0000
+Message-ID: <423710.patch.16c05c0506eb@nixpkgs.nixlore.dev>
 In-Reply-To: <423710@nixpkgs.nixlore.dev>
 References: <423710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423710/commits/2309aee05f53434889e4b367017f77192bc0465b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423710/commits/16c05c0506ebe783775c9ecaf194b07f19b4cc0c
 X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/theia/package.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/by-name/th/theia/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/th/theia/package.nix b/pkgs/by-name/th/theia/package.nix
-index 523197246ee0..ee3ed1669381 100644
+index ee3ed1669381..fa3907100e56 100644
 --- a/pkgs/by-name/th/theia/package.nix
 +++ b/pkgs/by-name/th/theia/package.nix
-@@ -50,6 +50,21 @@ buildNpmPackage (finalAttrs: {
+@@ -2,6 +2,7 @@
+   ## Helpers to Nix packaging
+   lib,
+   fetchFromGitHub,
++  fetchurl,
+ 
+   ## Nix packaging tooling
+   buildNpmPackage,
+@@ -20,6 +21,14 @@
+ 
+ let
+   nodejs = nodejs_22;
++
++  nodeHeaders = fetchurl {
++    # url = "https://www.electronjs.org/headers/v30.1.2/node-v30.1.2-headers.tar.gz";
++    # hash = "sha256-YtDOBBC6rn60rWDRXKBFa1U+p5VUyeYZpijiPBACYdw=";
++    # TODO: Programatise the version used:  ~~~v          ~~~v
++    url = "https://nodejs.org/download/release/v22.16.0/node-v22.16.0-headers.tar.gz";
++    hash = "sha256-pg5aVD+rXlEFUllIxZbUl0xhfzlgbO9265TDvx35oGw=";
++  };
+ in
+ 
+ buildNpmPackage (finalAttrs: {
+@@ -45,7 +54,8 @@ buildNpmPackage (finalAttrs: {
+ 
+     ## gyp FetchError: web request failed: getaddrinfo EAI_AGAIN
+     ## Fix: specify node headers for step `gyp verb get node dir`
+-    npm_config_nodedir = "${nodejs}";
++    npm_config_tarball = "${nodeHeaders}";
++    # npm_config_nodedir = "${nodejs}";
+   };
  
    npmBuildScript = "build:electron";
- 
-+  nativeBuildInputs = [
-+    ## Needed for Executing package.json scripts
-+    # nodejs
-+    # (python3.withPackages (ps: [ ps.distutils ]))
-+
-+    # finalAttrs.node-gyp
-+    node-gyp
-+
-+    ## Needed for Compiling the native modules
-+    pkg-config
-+    libsecret
-+    libxkbfile
-+    libX11
-+  ];
-+
-   # [Long] Description summarised manually from following 3 pages:
-   # https://eclipsesource.com/blogs/2018/06/20/welcome-at-eclipse-theia/
-   # https://eclipsesource.com/blogs/2024/07/12/vs-code-vs-theia-ide/

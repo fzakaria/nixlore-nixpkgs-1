@@ -1,17 +1,15 @@
-From: "josephst" <josephst@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/recyclarr: add settings configuration option
-Date: Mon, 07 Jul 2025 14:31:03 +0000
-Message-ID: <393301.r2991582674@nixpkgs.nixlore.dev>
-In-Reply-To: <393301@nixpkgs.nixlore.dev>
-References: <393301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fix hypergiant overrides
+Date: Wed, 09 Jul 2025 06:24:54 +0000
+Message-ID: <393168.c3051290143@nixpkgs.nixlore.dev>
+In-Reply-To: <393168@nixpkgs.nixlore.dev>
+References: <393168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393301#pullrequestreview-2991582674
-X-GitHub-Login: josephst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393168#issuecomment-3051290143
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks good, just a few suggestions to changes. It's confusing that there's both `settingsPath` and `configPath` but Recyclarr uses the same terminology upstream as well, and I think it's best to keep this configuration similar to upstream.
+@wolfgangwalther @r14c Hey, following up. Thanks again for contributing! If you think it's ready, all that's missing is collapsing the commits and having them follow nixpkgs convention. You can find the examples for chicken in previous PRs / commits to files in `...compilers/chicken/5`

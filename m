@@ -1,21 +1,36 @@
-From: "kernelwernel" <kernelwernel@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmaware: init at 2.4.1
-Date: Tue, 08 Jul 2025 17:25:42 +0000
-Message-ID: <390431.c3049743718@nixpkgs.nixlore.dev>
-In-Reply-To: <390431@nixpkgs.nixlore.dev>
-References: <390431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.watchdog: fix `checkPhase` on sandboxed Darwin
+Date: Wed, 09 Jul 2025 07:10:35 +0000
+Message-ID: <390494.c3051438189@nixpkgs.nixlore.dev>
+In-Reply-To: <390494@nixpkgs.nixlore.dev>
+References: <390494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390431#issuecomment-3049743718
-X-GitHub-Login: kernelwernel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390494#issuecomment-3051438189
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Works for me. I am happy to build on my x86 machine and provide error messages since waiting for queued CI builds on that platform can take quite a while.
+## `nixpkgs-review` result
 
-I've had a few MacOS guys use the release and I've never encountered the error you got, not sure why. It also doesn't help that having CI/CDs for MacOS is a massive hassle.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-But anyways, I'm 99% the issue is fixed [here](https://github.com/kernelwernel/VMAware/tree/f1d0e38db68319b238140d1b7657b1ed804812fb).
+Command: `nixpkgs-review pr 390494 --checkout commit --package python3Packages.watchdog`
+Commit: `1b3eb4714d20c30b13e20e406e156fd19b2cd3f6`
 
-I was also thinking of releasing a 2.4.2 which is pretty much ready at this point. Would you prefer having the upstream 2.4.1 or wait for the 2.4.2? If it's the latter, I can release it within 24 hours. While I would usually treat this as a new release candidate in my personal release process by waiting for around a week, the fix was pretty simple and I'm sure beyond a reasonable doubt that it should work as intended.
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.watchdog
+- python3Packages.watchdog.dist (python3Packages.watchdog.dist.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.watchdog
+- python3Packages.watchdog.dist (python3Packages.watchdog.dist.dist)

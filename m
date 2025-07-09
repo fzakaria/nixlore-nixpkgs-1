@@ -1,32 +1,67 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-codeautolink: 0.17.4 -> 0.17.5
-Date: Wed, 09 Jul 2025 19:03:21 +0000
-Message-ID: <423862.c3053702353@nixpkgs.nixlore.dev>
-In-Reply-To: <423862@nixpkgs.nixlore.dev>
-References: <423862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lasuite-docs: 3.3.0 -> 3.4.1
+Date: Wed, 09 Jul 2025 19:03:32 +0000
+Message-ID: <423860.c3053702746@nixpkgs.nixlore.dev>
+In-Reply-To: <423860@nixpkgs.nixlore.dev>
+References: <423860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423862#issuecomment-3053702353
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423860#issuecomment-3053702746
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 423862`
-Commit: `593b7dffc9abd5a8ada00dd25b7548fa2f556084`
+Command: `nixpkgs-review pr 423860`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16177275470
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux` (sandbox = true)
 
-  :white_check_mark: 6 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- python312Packages.sphinx-codeautolink
-- python312Packages.sphinx-codeautolink.dist
-- python312Packages.sphinx-codeautolink.doc
-- python313Packages.sphinx-codeautolink
-- python313Packages.sphinx-codeautolink.dist
-- python313Packages.sphinx-codeautolink.doc
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- lasuite-docs
+- lasuite-docs-collaboration-server
+- lasuite-docs-frontend
+- lasuite-docs.dist
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- lasuite-docs
+- lasuite-docs-collaboration-server
+- lasuite-docs-frontend
+- lasuite-docs.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- lasuite-docs-collaboration-server
+- lasuite-docs-frontend
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- lasuite-docs-collaboration-server
+- lasuite-docs-frontend

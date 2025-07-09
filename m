@@ -1,19 +1,22 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "charlesfsl" <charlesfsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiomisc: 17.7.7 -> 17.7.8
-Date: Wed, 09 Jul 2025 15:22:56 +0000
-Message-ID: <423581.r3002002890@nixpkgs.nixlore.dev>
-In-Reply-To: <423581@nixpkgs.nixlore.dev>
-References: <423581@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs should do something to stop line endings being converted to CRLF
+Date: Wed, 09 Jul 2025 15:23:29 +0000
+Message-ID: <423762.c3053066609@nixpkgs.nixlore.dev>
+In-Reply-To: <423762@nixpkgs.nixlore.dev>
+References: <423762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423581#pullrequestreview-3002002890
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423762#issuecomment-3053066609
+X-GitHub-Login: charlesfsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Perhaps the fix for a new CVE in Git related to how it handles line endings would address this issue?
 
-The one failing build is already failing on Hydra (https://hydra.nixos.org/build/302155171).
+ - https://dgl.cx/2025/07/git-clone-submodule-cve-2025-48384
+ - https://www.cvedetails.com/cve/CVE-2025-48384/
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+It's fixed in git v2.49.1 and v2.50.1.
+
+I came here checking to see if work was underway to update Git in Nixpkgs.

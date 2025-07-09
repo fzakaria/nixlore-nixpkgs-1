@@ -1,72 +1,95 @@
 From: "ern775" <eren.demir2479090@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] hp-omen-wmi: init at rebase-16.5
-Date: Wed, 09 Jul 2025 10:39:58 +0000
-Message-ID: <423745.patch.b38295d8f415@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixos/omenrgb: init
+Date: Wed, 09 Jul 2025 10:39:59 +0000
+Message-ID: <423745.patch.6777671a8a95@nixpkgs.nixlore.dev>
 In-Reply-To: <423745@nixpkgs.nixlore.dev>
 References: <423745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423745/commits/b38295d8f415da452607d07c81a4068c9ad33ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423745/commits/6777671a8a95d7eec407fb91361a96fa01f1b086
 X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/hp-omen-wmi/default.nix | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/os-specific/linux/hp-omen-wmi/default.nix
+ nixos/modules/hardware/omenrgb.nix | 39 ++++++++++++++++++++++++++++++
+ nixos/modules/module-list.nix      |  1 +
+ pkgs/top-level/linux-kernels.nix   |  6 +++++
+ 3 files changed, 46 insertions(+)
+ create mode 100644 nixos/modules/hardware/omenrgb.nix
 
-diff --git a/pkgs/os-specific/linux/hp-omen-wmi/default.nix b/pkgs/os-specific/linux/hp-omen-wmi/default.nix
+diff --git a/nixos/modules/hardware/omenrgb.nix b/nixos/modules/hardware/omenrgb.nix
 new file mode 100644
-index 000000000000..50a202dd1b46
+index 000000000000..94244d4ce1a8
 --- /dev/null
-+++ b/pkgs/os-specific/linux/hp-omen-wmi/default.nix
-@@ -0,0 +1,47 @@
++++ b/nixos/modules/hardware/omenrgb.nix
+@@ -0,0 +1,39 @@
 +{
-+  stdenv,
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  kernel,
-+  kernelModuleMakeFlags,
++  pkgs,
++  ...
 +}:
-+stdenv.mkDerivation rec {
-+  pname = "hp-omen-wmi";
-+  version = "rebase-6.15";
-+
-+  src = fetchFromGitHub {
-+    owner = "ranisalt";
-+    repo = "hp-omen-linux-module";
-+    rev = "${version}";
-+    hash = "sha256-IOXHzcCB0n1InMjeIu3XYEJ4bhbHS3NIlS8/+4XIwkQ=";
++with lib;
++let
++  cfg = config.hardware.omenrgb;
++in
++{
++  options.hardware.omenrgb = {
++    enable = mkEnableOption "Keyboard backlight rgb controller for HP Omen Laptops";
++    package = mkPackageOption pkgs "omenrgb" { };
 +  };
 +
-+  setSourceRoot = ''
-+    export sourceRoot=$(pwd)/source/src
-+  '';
++  config = mkIf cfg.enable {
++    boot = {
++      extraModulePackages = with config.boot.kernelPackages; [ hp-omen-wmi ];
++      kernelModules = [ "hp-wmi" ];
++    };
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
++    services.udev.packages = [ cfg.package ];
 +
-+  makeFlags = kernelModuleMakeFlags ++ [
-+    "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "-C"
-+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "M=$(sourceRoot)"
-+  ];
++    environment = {
++      systemPackages = [
++        cfg.package
++        pkgs.gtk3
++      ];
 +
-+  enableParallelBuilding = true;
++      variables = {
++        GSETTINGS_SCHEMA_DIR = "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}/glib-2.0/schemas";
++      };
 +
-+  buildFlags = [ "modules" ];
-+
-+  installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
-+
-+  installTargets = [ "modules_install" ];
-+
-+  meta = with lib; {
-+    description = "Linux kernel module for HP Omen Keyboards";
-+    homepage = "https://github.com/ranisalt/hp-omen-linux-module";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ ern775 ];
-+    platforms = platforms.linux;
++    };
 +  };
++
++  meta.maintainers = pkgs.omenrgb.meta.maintainers;
 +}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d0831c02e6d7..8860618c60e8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -92,6 +92,7 @@
+   ./hardware/new-lg4ff.nix
+   ./hardware/nfc-nci.nix
+   ./hardware/nitrokey.nix
++  ./hardware/omenrgb.nix
+   ./hardware/onlykey/default.nix
+   ./hardware/openrazer.nix
+   ./hardware/opentabletdriver.nix
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index d9949207ece9..7729e20c83fe 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -506,6 +506,12 @@ in
+ 
+         openrazer = callPackage ../os-specific/linux/openrazer/driver.nix { };
+ 
++        hp-omen-wmi =
++          if lib.versionAtLeast kernel.version "6.15" then
++            callPackage ../os-specific/linux/hp-omen-wmi { }
++          else
++            null;
++
+         ply = callPackage ../os-specific/linux/ply { };
+ 
+         r8125 = callPackage ../os-specific/linux/r8125 { };

@@ -1,19 +1,52 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.types-html5lib: 1.1.11.20250516 -> 1.1.11.20250708
-Date: Wed, 09 Jul 2025 15:34:43 +0000
-Message-ID: <423562.r3002044573@nixpkgs.nixlore.dev>
-In-Reply-To: <423562@nixpkgs.nixlore.dev>
-References: <423562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] somo: init at 1.1.0
+Date: Wed, 09 Jul 2025 15:38:15 +0000
+Message-ID: <423741.c3053119521@nixpkgs.nixlore.dev>
+In-Reply-To: <423741@nixpkgs.nixlore.dev>
+References: <423741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423562#pullrequestreview-3002044573
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423741#issuecomment-3053119521
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Adding `bindgenHook` appears fixed.
 
-The failing packages were already failing on Hydra.
+---
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423741`
+Commit: `f9d3b2ad751eccf995ea8621adc6c46fd3d40d16`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- somo

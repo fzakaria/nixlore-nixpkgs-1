@@ -1,21 +1,17 @@
 From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: add option enabledApps
-Date: Wed, 09 Jul 2025 15:56:29 +0000
-Message-ID: <413422.c3053179660@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 15:58:36 +0000
+Message-ID: <413422.c3053187440@nixpkgs.nixlore.dev>
 In-Reply-To: <413422@nixpkgs.nixlore.dev>
 References: <413422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413422#issuecomment-3053179660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413422#issuecomment-3053187440
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would considder the apps that are enabled should not be count to the state but config. and this makes it definde in the nix way possible to it's boundarys ...
+> What about https://github.com/nextcloud/server/blob/3da74810b53947cf57b8e12fcca75f325fbe62a4/core/shipped.json#L57? AFAICT ...
 
-if we stricktly follow your suggestion we must also remove the `extraAppsEnable` option.
-
-for the maintinance burden ... I think the bash code is now quite clean ... if desired i also would rewrite it into python if type savety is your concern.
-
-as for maintinance burden If the other nextcloud maintainers dont object i could also be added to that list to carry _the burden_
+@provokateurin adding the default value makes the explizite nature incomplete ... but what we can do is extend the option description so to link to the default enabled apps ...

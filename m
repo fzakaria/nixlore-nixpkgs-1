@@ -1,34 +1,52 @@
 From: "goyalyashpal" <yashpalgoyal1304@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] maintainers: add goyalyashpal
-Date: Wed, 09 Jul 2025 06:42:47 +0000
-Message-ID: <423710.patch.f0c97074afe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] theia: init at 1.63.2
+Date: Wed, 09 Jul 2025 06:42:48 +0000
+Message-ID: <423710.patch.51996db0d8a7@nixpkgs.nixlore.dev>
 In-Reply-To: <423710@nixpkgs.nixlore.dev>
 References: <423710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423710/commits/f0c97074afe471f30d7997f34f373cb6afe1eb51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423710/commits/51996db0d8a74ca60cbebbe1f042d1006f1209d1
 X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/th/theia/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/th/theia/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 50bcabe4a891..a363f0b9799d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9420,6 +9420,11 @@
-     githubId = 6375438;
-     keys = [ { fingerprint = "5214 2D39 A7CE F8FA 872B  CA7F DE62 E1E2 A614 5556"; } ];
-   };
-+  goyalyashpal = {
-+    name = "goyalyashpal";
-+    github = "goyalyashpal";
-+    githubId = 19423063;
+diff --git a/pkgs/by-name/th/theia/package.nix b/pkgs/by-name/th/theia/package.nix
+new file mode 100644
+index 000000000000..e5113a5650df
+--- /dev/null
++++ b/pkgs/by-name/th/theia/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "theia";
++  version = "1.63.2";
++
++  src = fetchFromGitHub {
++    owner = "eclipse-theia";
++    repo = "theia";
++    rev = "v${version}";
++    hash = "sha256-XMI+QsxXdrNSU+zJe+lOfYGkTimYiUJszYVE/sKfVHk=";
 +  };
-   gp2112 = {
-     email = "me@guip.dev";
-     github = "gp2112";
++
++  meta = {
++    description = "Eclipse Theia is a cloud & desktop IDE framework implemented in TypeScript";
++    homepage = "https://github.com/eclipse-theia/theia";
++    changelog = "https://github.com/eclipse-theia/theia/blob/${src.rev}/CHANGELOG.md";
++    license = with lib.licenses; [ mit gpl2Only epl20 ];
++    maintainers = with lib.maintainers; [ ];
++    mainProgram = "theia";
++    platforms = lib.platforms.all;
++  };
++}

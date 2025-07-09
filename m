@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1418 -> 3.0.1419
-Date: Wed, 09 Jul 2025 21:02:08 +0000
-Message-ID: <423888.c3054002263@nixpkgs.nixlore.dev>
-In-Reply-To: <423888@nixpkgs.nixlore.dev>
-References: <423888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/by-name/{i,j,k,l}*: migrate to format = "pyproject"
+Date: Wed, 09 Jul 2025 21:05:07 +0000
+Message-ID: <423826.c3054015252@nixpkgs.nixlore.dev>
+In-Reply-To: <423826@nixpkgs.nixlore.dev>
+References: <423826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423888#issuecomment-3054002263
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423826#issuecomment-3054015252
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,20 +16,301 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 423888`
-Commit: `6056474d05024431b12fa6a6f70558598ae4301d`
+Command: `nixpkgs-review pr 423826`
+Commit: `85a0954aa8c56734216d5401e44340ce22bb5c2e`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 79 packages built:
 
-- open-webui
-- open-webui.dist
+- freeipa
+- heroic
+- heroic-unwrapped
+- i3a
+- i3a.dist
+- i3minator
+- i3minator.dist
+- ibus-theme-tools
+- ibus-theme-tools.dist
+- imdshift
+- imdshift.dist
+- imgp
+- imgp.dist
+- inkcut
+- inkcut.dist
+- inkscape-extensions.inkcut
+- inql
+- inql.dist
+- invoice2data
+- invoice2data.dist
+- iotop
+- iotop.dist
+- ipgrep
+- ipgrep.dist
+- isolyzer
+- isolyzer.dist
+- isrcsubmit
+- isrcsubmit.dist
+- jelly
+- jelly.dist
+- jiten
+- jiten.dist
+- jnitrace
+- jnitrace.dist
+- joystickwake
+- joystickwake.dist
+- kanjidraw
+- kanjidraw.dist
+- kas
+- kas.dist
+- kazam
+- kazam.dist
+- kb
+- kb.dist
+- kernel-hardening-checker
+- kernel-hardening-checker.dist
+- keymapviz
+- keymapviz.dist
+- khard
+- khard.dist
+- konsave
+- konsave.dist
+- krakenx
+- krakenx.dist
+- labelImg
+- labelImg.dist
+- lbdb
+- legendary-heroic
+- legendary-heroic.dist
+- legit
+- legit.dist
+- lerpn
+- lerpn.dist
+- lesscpy
+- lesscpy.dist
+- lesspass-cli
+- lesspass-cli.dist
+- lieer
+- lieer.dist
+- lil-pwny
+- lil-pwny.dist
+- lndmanage
+- lndmanage.dist
+- log4shell-detector
+- log4shell-detector.dist
+- loxodo
+- loxodo.dist
+- lxd-image-server
+- lxd-image-server.dist
 
-  :white_check_mark: 4 packages built:
+---
+### `aarch64-linux`
 
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+  :white_check_mark: 77 packages built:
+
+- freeipa
+- i3a
+- i3a.dist
+- i3minator
+- i3minator.dist
+- ibus-theme-tools
+- ibus-theme-tools.dist
+- imdshift
+- imdshift.dist
+- imgp
+- imgp.dist
+- inkcut
+- inkcut.dist
+- inkscape-extensions.inkcut
+- inql
+- inql.dist
+- invoice2data
+- invoice2data.dist
+- iotop
+- iotop.dist
+- ipgrep
+- ipgrep.dist
+- isolyzer
+- isolyzer.dist
+- isrcsubmit
+- isrcsubmit.dist
+- jelly
+- jelly.dist
+- jiten
+- jiten.dist
+- jnitrace
+- jnitrace.dist
+- joystickwake
+- joystickwake.dist
+- kanjidraw
+- kanjidraw.dist
+- kas
+- kas.dist
+- kazam
+- kazam.dist
+- kb
+- kb.dist
+- kernel-hardening-checker
+- kernel-hardening-checker.dist
+- keymapviz
+- keymapviz.dist
+- khard
+- khard.dist
+- konsave
+- konsave.dist
+- krakenx
+- krakenx.dist
+- labelImg
+- labelImg.dist
+- lbdb
+- legendary-heroic
+- legendary-heroic.dist
+- legit
+- legit.dist
+- lerpn
+- lerpn.dist
+- lesscpy
+- lesscpy.dist
+- lesspass-cli
+- lesspass-cli.dist
+- lieer
+- lieer.dist
+- lil-pwny
+- lil-pwny.dist
+- lndmanage
+- lndmanage.dist
+- log4shell-detector
+- log4shell-detector.dist
+- loxodo
+- loxodo.dist
+- lxd-image-server
+- lxd-image-server.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 58 packages built:
+
+- i3a
+- i3a.dist
+- ibus-theme-tools
+- ibus-theme-tools.dist
+- imdshift
+- imdshift.dist
+- imgp
+- imgp.dist
+- inkcut
+- inkcut.dist
+- inkscape-extensions.inkcut
+- inql
+- inql.dist
+- invoice2data
+- invoice2data.dist
+- ipgrep
+- ipgrep.dist
+- isolyzer
+- isolyzer.dist
+- isrcsubmit
+- isrcsubmit.dist
+- jelly
+- jelly.dist
+- jiten
+- jiten.dist
+- jnitrace
+- jnitrace.dist
+- kanjidraw
+- kanjidraw.dist
+- kas
+- kas.dist
+- kb
+- kb.dist
+- kernel-hardening-checker
+- kernel-hardening-checker.dist
+- keymapviz
+- keymapviz.dist
+- khard
+- khard.dist
+- lbdb
+- legendary-heroic
+- legendary-heroic.dist
+- legit
+- legit.dist
+- lerpn
+- lerpn.dist
+- lesscpy
+- lesscpy.dist
+- lesspass-cli
+- lesspass-cli.dist
+- lieer
+- lieer.dist
+- lil-pwny
+- lil-pwny.dist
+- lndmanage
+- lndmanage.dist
+- log4shell-detector
+- log4shell-detector.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 58 packages built:
+
+- i3a
+- i3a.dist
+- ibus-theme-tools
+- ibus-theme-tools.dist
+- imdshift
+- imdshift.dist
+- imgp
+- imgp.dist
+- inkcut
+- inkcut.dist
+- inkscape-extensions.inkcut
+- inql
+- inql.dist
+- invoice2data
+- invoice2data.dist
+- ipgrep
+- ipgrep.dist
+- isolyzer
+- isolyzer.dist
+- isrcsubmit
+- isrcsubmit.dist
+- jelly
+- jelly.dist
+- jiten
+- jiten.dist
+- jnitrace
+- jnitrace.dist
+- kanjidraw
+- kanjidraw.dist
+- kas
+- kas.dist
+- kb
+- kb.dist
+- kernel-hardening-checker
+- kernel-hardening-checker.dist
+- keymapviz
+- keymapviz.dist
+- khard
+- khard.dist
+- lbdb
+- legendary-heroic
+- legendary-heroic.dist
+- legit
+- legit.dist
+- lerpn
+- lerpn.dist
+- lesscpy
+- lesscpy.dist
+- lesspass-cli
+- lesspass-cli.dist
+- lieer
+- lieer.dist
+- lil-pwny
+- lil-pwny.dist
+- lndmanage
+- lndmanage.dist
+- log4shell-detector
+- log4shell-detector.dist

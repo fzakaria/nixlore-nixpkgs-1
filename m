@@ -1,22 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.amqp-client: init at 2.3.0
-Date: Wed, 09 Jul 2025 07:43:10 +0000
-Message-ID: <415510.rc2194306140@nixpkgs.nixlore.dev>
-In-Reply-To: <415510.rc2138173763@nixpkgs.nixlore.dev>
-References: <415510@nixpkgs.nixlore.dev> <415510.rc2138173763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s6-rc-man-pages: 0.5.5.0.1 -> 0.5.4.1.2
+Date: Wed, 09 Jul 2025 14:21:30 +0000
+Message-ID: <415336.closed.1752070890@nixpkgs.nixlore.dev>
+In-Reply-To: <415336@nixpkgs.nixlore.dev>
+References: <415336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415510#discussion_r2194306140
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415336
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/amqp-client/default.nix b/pkgs/development/ocaml-modules/amqp-client/default.nix
-> @@ -0,0 +1,25 @@
-> +{
-> +  buildDunePackage,
-> +  callPackage,
-> +  amqp-client-base ? callPackage ./base.nix { },
-
-Done.
+Closed without merging.

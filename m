@@ -1,33 +1,57 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] emacs.pkgs.git-commit-insert-issue: fix build
-Date: Wed, 09 Jul 2025 14:29:47 +0000
-Message-ID: <423799.patch.cc6c57cb45cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] emacs.pkgs.casual: fix build
+Date: Wed, 09 Jul 2025 14:29:48 +0000
+Message-ID: <423799.patch.a26c807e9b52@nixpkgs.nixlore.dev>
 In-Reply-To: <423799@nixpkgs.nixlore.dev>
 References: <423799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423799/commits/cc6c57cb45cdc1a61ff52e3bc18dc5804bbe0fbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423799/commits/a26c807e9b528b5bdc33d88a2cdbf7db003c328d
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nix-community.org/build/6410023
+https://hydra.nix-community.org/build/6419231
 ---
- .../editors/emacs/elisp-packages/melpa-packages.nix            | 3 +++
- 1 file changed, 3 insertions(+)
+ .../elisp-packages/recipes-archive-melpa.json      | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 760f60ff1f92..43567db9e5fc 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -1274,6 +1274,9 @@ let
- 
-           gh-notify = buildWithGit super.gh-notify;
- 
-+          # https://gitlab.com/emacs-stuff/git-commit-insert-issue/-/issues/24
-+          git-commit-insert-issue = addPackageRequires super.git-commit-insert-issue [ self.glab ];
-+
-           # https://github.com/nlamirault/emacs-gitlab/issues/68
-           gitlab = addPackageRequires super.gitlab [ self.f ];
- 
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+index e85b31a74d3c..6efcc4f3966f 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
++++ b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+@@ -11567,26 +11567,26 @@
+   "repo": "kickingvegas/casual",
+   "unstable": {
+    "version": [
+-    20250707,
+-    2046
++    20250709,
++    1922
+    ],
+    "deps": [
+     "transient"
+    ],
+-   "commit": "c7866a70b3e0689d58990b6903abaca2891e195c",
+-   "sha256": "1jf12j92h88a624lg9vg82xf3djij3xkac9ycj5vavkypb6jnih2"
++   "commit": "a587b65b5e04003410610c1d264cf5f7d6bdf32a",
++   "sha256": "0vdgm2c3rbda1zhjmwd52kp3srd1wgqrzzl3iaz7rp2g271bwih0"
+   },
+   "stable": {
+    "version": [
+     2,
+     7,
+-    0
++    1
+    ],
+    "deps": [
+     "transient"
+    ],
+-   "commit": "c7866a70b3e0689d58990b6903abaca2891e195c",
+-   "sha256": "1jf12j92h88a624lg9vg82xf3djij3xkac9ycj5vavkypb6jnih2"
++   "commit": "a587b65b5e04003410610c1d264cf5f7d6bdf32a",
++   "sha256": "0vdgm2c3rbda1zhjmwd52kp3srd1wgqrzzl3iaz7rp2g271bwih0"
+   }
+  },
+  {

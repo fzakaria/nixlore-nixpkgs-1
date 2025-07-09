@@ -1,17 +1,16 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs should do something to stop line endings being converted to CRLF
-Date: Wed, 09 Jul 2025 14:36:28 +0000
-Message-ID: <423762.c3052913335@nixpkgs.nixlore.dev>
-In-Reply-To: <423762@nixpkgs.nixlore.dev>
-References: <423762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] somo: init at 1.1.0
+Date: Wed, 09 Jul 2025 14:36:29 +0000
+Message-ID: <423741.c3052913390@nixpkgs.nixlore.dev>
+In-Reply-To: <423741@nixpkgs.nixlore.dev>
+References: <423741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423762#issuecomment-3052913335
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423741#issuecomment-3052913390
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just checking one file would be good enough
-
-Edit: Just to spell it out, I'm thinking we do one `builtins.readFile` and check it against a string, and if it doesn't match error out. That's it.
+Thank you for sharing the build result. I checked the Darwin build with `sandbox=relax`.
+I'm not sure how to handle Darwin builds, but I think it's better to pass the build even with the sandbox enabled. I'll try to update this PR more. :pray:

@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 2.10.2 -> 2.11.0
-Date: Wed, 09 Jul 2025 07:26:52 +0000
-Message-ID: <423715.patch.8968c9c5a3e6@nixpkgs.nixlore.dev>
-In-Reply-To: <423715@nixpkgs.nixlore.dev>
-References: <423715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnunet: 0.24.2 -> 0.24.3
+Date: Wed, 09 Jul 2025 07:33:42 +0000
+Message-ID: <423714.c3051503097@nixpkgs.nixlore.dev>
+In-Reply-To: <423714@nixpkgs.nixlore.dev>
+References: <423714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423715/commits/8968c9c5a3e6d0796a0adf549acd64926b0f73d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423714#issuecomment-3051503097
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goreleaser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/goreleaser/package.nix b/pkgs/by-name/go/goreleaser/package.nix
-index c77eaa932acc..18632603888a 100644
---- a/pkgs/by-name/go/goreleaser/package.nix
-+++ b/pkgs/by-name/go/goreleaser/package.nix
-@@ -10,16 +10,16 @@
- }:
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "2.10.2";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = "goreleaser";
-     rev = "v${version}";
--    hash = "sha256-MryN6Qm/cedL/aIpf8Pxb4nPdH4iw9aW0mhEv5jBvUo=";
-+    hash = "sha256-YneVW3oyDGhyliQefpqEsS9VLDGm+/chSxCyDifNrtk=";
-   };
- 
--  vendorHash = "sha256-s23FmEbtITW/PD64f8qecClC7SDp08VhC4bRpbgVrb0=";
-+  vendorHash = "sha256-+6Icafqyig0xm5qZARn1a7Yu7UGi6ejJmzyvOIHsfH0=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423714`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16163060466
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- gnunet
+- gnunet-gtk
+- taler-challenger
+- taler-exchange
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-twister
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- gnunet
+- gnunet-gtk
+- taler-challenger
+- taler-exchange
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-twister
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gnunet
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gnunet

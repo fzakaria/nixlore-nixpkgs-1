@@ -1,52 +1,82 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "ern775" <eren.demir2479090@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] omenrgb: init at rebase-16.5
-Date: Wed, 09 Jul 2025 10:39:56 +0000
-Message-ID: <423745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] omenrgb: init at master
+Date: Wed, 09 Jul 2025 10:39:57 +0000
+Message-ID: <423745.patch.c0bc5911611c@nixpkgs.nixlore.dev>
+In-Reply-To: <423745@nixpkgs.nixlore.dev>
+References: <423745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423745/commits/c0bc5911611ca5eb2624a77ad15b6d7afebb18cc
 X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a new kernel module [hp-omen-wmi](https://github.com/ranisalt/hp-omen-linux-module/tree/rebase-6.15) that allows for user control of omen laptop's keyboard backlights
-
-Added a new package [omenrgb](https://github.com/lemogne/omenrgb) that is a gui for controlling the hp-omen-wmi module
-
-Added a new hardware.omenrgb option to set some other options necessary for both the module and the package to function
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/om/omenrgb/package.nix | 57 +++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/om/omenrgb/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423745
-base-commit: bd64cb6cbff9cbd1b1df3417cb74ac9438c1af89
+diff --git a/pkgs/by-name/om/omenrgb/package.nix b/pkgs/by-name/om/omenrgb/package.nix
+new file mode 100644
+index 000000000000..3e5f70053dc3
+--- /dev/null
++++ b/pkgs/by-name/om/omenrgb/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gcc,
++  wxGTK32,
++  coreutils,
++}:
++
++stdenv.mkDerivation {
++  pname = "omenrgb";
++  version = "master";
++
++  src = fetchFromGitHub {
++    owner = "lemogne";
++    repo = "omenrgb";
++    rev = "5b68bc0a299df8926a03cded868766cc95ba644f";
++    hash = "sha256-lIr0Er4kt4UKeqg8smroBZ7ToOywP8C80+eIgGs3tWg=";
++  };
++
++  postPatch = ''
++    substituteInPlace ./backlight.rules \
++      --replace-fail '/bin/chmod' '${coreutils}/bin/chmod'
++  '';
++
++  buildInputs = [
++    gcc
++    wxGTK32
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++    bash ./build.sh
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp omenrgb $out/bin/omenrgb
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    mkdir -p $out/etc/udev/rules.d
++    cp backlight.rules $out/etc/udev/rules.d/81-backlight.rules
++  '';
++
++  meta = with lib; {
++    description = "GUI for controlling RGB lighting on OMEN laptops for Linux";
++    homepage = "https://github.com/lemogne/omenrgb";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ ern775 ];
++    mainProgram = "omenrgb";
++    platforms = platforms.all;
++  };
++}

@@ -1,53 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oterm: 0.12.1 -> 0.14.1
-Date: Wed, 09 Jul 2025 11:58:31 +0000
-Message-ID: <423285.c3052378581@nixpkgs.nixlore.dev>
-In-Reply-To: <423285@nixpkgs.nixlore.dev>
-References: <423285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.svgdigitizer: init at 0.12.6
+Date: Wed, 09 Jul 2025 11:58:42 +0000
+Message-ID: <423464.rc2194835623@nixpkgs.nixlore.dev>
+In-Reply-To: <423464.rc2194740917@nixpkgs.nixlore.dev>
+References: <423464@nixpkgs.nixlore.dev> <423464.rc2194740917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423285#issuecomment-3052378581
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423464#discussion_r2194835623
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/svgpathtools/default.nix b/pkgs/development/python-modules/svgpathtools/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  pname = "svgpathtools";
+> +  version = "1.7.1";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mathandy";
+> +    repo = "svgpathtools";
+> +    rev = "v${version}";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 423285`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16168587569
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- oterm
-- oterm.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- oterm
-- oterm.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- oterm
-- oterm.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- oterm
-- oterm.dist
+Thanks!

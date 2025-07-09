@@ -1,17 +1,17 @@
-From: "charlesfsl" <charlesfsl@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs should do something to stop line endings being converted to CRLF
-Date: Wed, 09 Jul 2025 15:27:01 +0000
-Message-ID: <423762.c3053080160@nixpkgs.nixlore.dev>
-In-Reply-To: <423762@nixpkgs.nixlore.dev>
-References: <423762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad: 1.10.2 -> 1.10.3
+Date: Wed, 09 Jul 2025 15:30:42 +0000
+Message-ID: <423681.r3002031363@nixpkgs.nixlore.dev>
+In-Reply-To: <423681@nixpkgs.nixlore.dev>
+References: <423681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423762#issuecomment-3053080160
-X-GitHub-Login: charlesfsl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423681#pullrequestreview-3002031363
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it's in progress:
- - https://github.com/NixOS/nixpkgs/pull/423647
- - https://github.com/NixOS/nixpkgs/pull/423553
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

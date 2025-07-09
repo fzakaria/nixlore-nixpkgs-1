@@ -1,40 +1,404 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gpytorch: mark as broken due to underlying sklearn crashes
+Subject: [PATCH 01/17] clickhouse: Split existing package into lts.nix and generic.nix
 Date: Wed, 09 Jul 2025 16:41:53 +0000
-Message-ID: <423834.patch.5b56f1daaa0b@nixpkgs.nixlore.dev>
-In-Reply-To: <423834@nixpkgs.nixlore.dev>
-References: <423834@nixpkgs.nixlore.dev>
+Message-ID: <423835.patch.d5228f9ede8b@nixpkgs.nixlore.dev>
+In-Reply-To: <423835@nixpkgs.nixlore.dev>
+References: <423835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423834/commits/5b56f1daaa0b55124fbe0880c8f433551fe61bfd
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423835/commits/d5228f9ede8b996fdb991e646c84c630ef3aa4fe
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/423831
 ---
- pkgs/development/python-modules/gpytorch/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/cl/clickhouse/generic.nix | 175 +++++++++++++++++++++++++
+ pkgs/by-name/cl/clickhouse/lts.nix     |   5 +
+ pkgs/by-name/cl/clickhouse/package.nix | 169 ------------------------
+ pkgs/top-level/all-packages.nix        |   2 +
+ 4 files changed, 182 insertions(+), 169 deletions(-)
+ create mode 100644 pkgs/by-name/cl/clickhouse/generic.nix
+ create mode 100644 pkgs/by-name/cl/clickhouse/lts.nix
+ delete mode 100644 pkgs/by-name/cl/clickhouse/package.nix
 
-diff --git a/pkgs/development/python-modules/gpytorch/default.nix b/pkgs/development/python-modules/gpytorch/default.nix
-index 08db11be0e4f..10eb6d95dc86 100644
---- a/pkgs/development/python-modules/gpytorch/default.nix
-+++ b/pkgs/development/python-modules/gpytorch/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   jaxtyping,
-@@ -56,6 +57,9 @@ buildPythonPackage rec {
-     "test_t_matmul_matrix"
-   ];
- 
-+  # Testing is broken on Darwin due to a `scikit-learn` issue, see https://github.com/NixOS/nixpkgs/issues/423831
-+  doCheck = !stdenv.hostPlatform.isDarwin;
+diff --git a/pkgs/by-name/cl/clickhouse/generic.nix b/pkgs/by-name/cl/clickhouse/generic.nix
+new file mode 100644
+index 000000000000..e64ddb29e05d
+--- /dev/null
++++ b/pkgs/by-name/cl/clickhouse/generic.nix
+@@ -0,0 +1,175 @@
++{
++  lts ? false,
++  version,
++  hash,
++}:
 +
-   meta = with lib; {
-     description = "Highly efficient and modular implementation of Gaussian Processes, with GPU acceleration";
-     homepage = "https://gpytorch.ai";
++{
++  lib,
++  stdenv,
++  llvmPackages_19,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  python3,
++  perl,
++  nasm,
++  yasm,
++  nixosTests,
++  darwin,
++  findutils,
++  libiconv,
++  rustSupport ? true,
++  rustc,
++  cargo,
++  rustPlatform,
++}:
++
++llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
++  pname = "clickhouse" + lib.optionalString lts "-lts";
++  inherit version;
++
++  src = fetchFromGitHub rec {
++    owner = "ClickHouse";
++    repo = "ClickHouse";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    name = "clickhouse-${tag}.tar.gz";
++    inherit hash;
++    postFetch = ''
++      # delete files that make the source too big
++      rm -rf $out/contrib/llvm-project/llvm/test
++      rm -rf $out/contrib/llvm-project/clang/test
++      rm -rf $out/contrib/croaring/benchmarks
++
++      # fix case insensitivity on macos https://github.com/NixOS/nixpkgs/issues/39308
++      rm -rf $out/contrib/sysroot/linux-*
++      rm -rf $out/contrib/liburing/man
++
++      # compress to not exceed the 2GB output limit
++      # try to make a deterministic tarball
++      tar -I 'gzip -n' \
++        --sort=name \
++        --mtime=1970-01-01 \
++        --owner=0 --group=0 \
++        --numeric-owner --mode=go=rX,u+rw,a-s \
++        --transform='s@^@source/@S' \
++        -cf temp  -C "$out" .
++      rm -r "$out"
++      mv temp "$out"
++    '';
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [
++    cmake
++    ninja
++    python3
++    perl
++    llvmPackages_19.lld
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isx86_64 [
++    nasm
++    yasm
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    llvmPackages_19.bintools
++    findutils
++    darwin.bootstrap_cmds
++  ]
++  ++ lib.optionals rustSupport [
++    rustc
++    cargo
++    rustPlatform.cargoSetupHook
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++
++  dontCargoSetupPostUnpack = true;
++
++  postPatch = ''
++    patchShebangs src/
++    patchShebangs utils/
++
++    sed -i 's|/usr/bin/env perl|"${lib.getExe perl}"|' contrib/openssl-cmake/CMakeLists.txt
++
++    substituteInPlace src/Storages/System/StorageSystemLicenses.sh \
++      --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
++    substituteInPlace utils/check-style/check-ungrouped-includes.sh \
++      --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
++    substituteInPlace utils/list-licenses/list-licenses.sh \
++      --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    sed -i 's|gfind|find|' cmake/tools.cmake
++    sed -i 's|ggrep|grep|' cmake/tools.cmake
++
++    # Make sure Darwin invokes lld.ld64 not lld.
++    substituteInPlace cmake/tools.cmake \
++      --replace '--ld-path=''${LLD_PATH}' '-fuse-ld=lld'
++  ''
++  + lib.optionalString rustSupport ''
++    cargoSetupPostPatchHook() { true; }
++  '';
++
++  cmakeFlags = [
++    "-DENABLE_TESTS=OFF"
++    "-DENABLE_DELTA_KERNEL_RS=0"
++    "-DCOMPILER_CACHE=disabled"
++  ]
++  ++ lib.optional (
++    stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64
++  ) "-DNO_ARMV81_OR_HIGHER=1";
++
++  env = {
++    CARGO_HOME = "$PWD/../.cargo/";
++    NIX_CFLAGS_COMPILE =
++      # undefined reference to '__sync_val_compare_and_swap_16'
++      lib.optionalString stdenv.hostPlatform.isx86_64 " -mcx16"
++      +
++        # Silence ``-Wimplicit-const-int-float-conversion` error in MemoryTracker.cpp and
++        # ``-Wno-unneeded-internal-declaration` TreeOptimizer.cpp.
++        lib.optionalString stdenv.hostPlatform.isDarwin
++          " -Wno-implicit-const-int-float-conversion -Wno-unneeded-internal-declaration";
++  };
++
++  # https://github.com/ClickHouse/ClickHouse/issues/49988
++  hardeningDisable = [ "fortify" ];
++
++  postInstall = ''
++    rm -rf $out/share/clickhouse-test
++
++    sed -i -e '\!<log>/var/log/clickhouse-server/clickhouse-server\.log</log>!d' \
++      $out/etc/clickhouse-server/config.xml
++    substituteInPlace $out/etc/clickhouse-server/config.xml \
++      --replace-fail "<errorlog>/var/log/clickhouse-server/clickhouse-server.err.log</errorlog>" "<console>1</console>"
++    substituteInPlace $out/etc/clickhouse-server/config.xml \
++      --replace-fail "<level>trace</level>" "<level>warning</level>"
++  '';
++
++  # Basic smoke test
++  doCheck = true;
++  checkPhase = ''
++    $NIX_BUILD_TOP/$sourceRoot/build/programs/clickhouse local --query 'SELECT 1' | grep 1
++  '';
++
++  # Builds in 7+h with 2 cores, and ~20m with a big-parallel builder.
++  requiredSystemFeatures = [ "big-parallel" ];
++
++  passthru.tests.clickhouse = nixosTests.clickhouse;
++
++  meta = with lib; {
++    homepage = "https://clickhouse.com";
++    description = "Column-oriented database management system";
++    license = licenses.asl20;
++    maintainers = with maintainers; [
++      orivej
++      mbalatsko
++      thevar1able
++    ];
++
++    # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
++    platforms = lib.filter (x: (lib.systems.elaborate x).is64bit) (platforms.linux ++ platforms.darwin);
++    broken = stdenv.buildPlatform != stdenv.hostPlatform;
++  };
++})
+diff --git a/pkgs/by-name/cl/clickhouse/lts.nix b/pkgs/by-name/cl/clickhouse/lts.nix
+new file mode 100644
+index 000000000000..f9b1d901b6fa
+--- /dev/null
++++ b/pkgs/by-name/cl/clickhouse/lts.nix
+@@ -0,0 +1,5 @@
++import ./generic.nix {
++  version = "25.3.5.42-lts";
++  hash = "sha256-LvGl9XJK6Emt7HnV/Orp7qEmJSr3TBJZtApL6GrWIMg=";
++  lts = true;
++}
+diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
+deleted file mode 100644
+index e19aa2b51b95..000000000000
+--- a/pkgs/by-name/cl/clickhouse/package.nix
++++ /dev/null
+@@ -1,169 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  llvmPackages_19,
+-  fetchFromGitHub,
+-  cmake,
+-  ninja,
+-  python3,
+-  perl,
+-  nasm,
+-  yasm,
+-  nixosTests,
+-  darwin,
+-  findutils,
+-  libiconv,
+-  rustSupport ? true,
+-  rustc,
+-  cargo,
+-  rustPlatform,
+-}:
+-
+-llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
+-  pname = "clickhouse";
+-  version = "25.3.5.42";
+-
+-  src = fetchFromGitHub rec {
+-    owner = "ClickHouse";
+-    repo = "ClickHouse";
+-    tag = "v${finalAttrs.version}-lts";
+-    fetchSubmodules = true;
+-    name = "clickhouse-${tag}.tar.gz";
+-    hash = "sha256-LvGl9XJK6Emt7HnV/Orp7qEmJSr3TBJZtApL6GrWIMg=";
+-    postFetch = ''
+-      # delete files that make the source too big
+-      rm -rf $out/contrib/llvm-project/llvm/test
+-      rm -rf $out/contrib/llvm-project/clang/test
+-      rm -rf $out/contrib/croaring/benchmarks
+-
+-      # fix case insensitivity on macos https://github.com/NixOS/nixpkgs/issues/39308
+-      rm -rf $out/contrib/sysroot/linux-*
+-      rm -rf $out/contrib/liburing/man
+-
+-      # compress to not exceed the 2GB output limit
+-      # try to make a deterministic tarball
+-      tar -I 'gzip -n' \
+-        --sort=name \
+-        --mtime=1970-01-01 \
+-        --owner=0 --group=0 \
+-        --numeric-owner --mode=go=rX,u+rw,a-s \
+-        --transform='s@^@source/@S' \
+-        -cf temp  -C "$out" .
+-      rm -r "$out"
+-      mv temp "$out"
+-    '';
+-  };
+-
+-  strictDeps = true;
+-  nativeBuildInputs = [
+-    cmake
+-    ninja
+-    python3
+-    perl
+-    llvmPackages_19.lld
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+-    nasm
+-    yasm
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    llvmPackages_19.bintools
+-    findutils
+-    darwin.bootstrap_cmds
+-  ]
+-  ++ lib.optionals rustSupport [
+-    rustc
+-    cargo
+-    rustPlatform.cargoSetupHook
+-  ];
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+-
+-  dontCargoSetupPostUnpack = true;
+-
+-  postPatch = ''
+-    patchShebangs src/
+-    patchShebangs utils/
+-
+-    sed -i 's|/usr/bin/env perl|"${lib.getExe perl}"|' contrib/openssl-cmake/CMakeLists.txt
+-
+-    substituteInPlace src/Storages/System/StorageSystemLicenses.sh \
+-      --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
+-    substituteInPlace utils/check-style/check-ungrouped-includes.sh \
+-      --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
+-    substituteInPlace utils/list-licenses/list-licenses.sh \
+-      --replace-fail '$(git rev-parse --show-toplevel)' "$NIX_BUILD_TOP/$sourceRoot"
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    sed -i 's|gfind|find|' cmake/tools.cmake
+-    sed -i 's|ggrep|grep|' cmake/tools.cmake
+-
+-    # Make sure Darwin invokes lld.ld64 not lld.
+-    substituteInPlace cmake/tools.cmake \
+-      --replace '--ld-path=''${LLD_PATH}' '-fuse-ld=lld'
+-  ''
+-  + lib.optionalString rustSupport ''
+-    cargoSetupPostPatchHook() { true; }
+-  '';
+-
+-  cmakeFlags = [
+-    "-DENABLE_TESTS=OFF"
+-    "-DENABLE_DELTA_KERNEL_RS=0"
+-    "-DCOMPILER_CACHE=disabled"
+-  ]
+-  ++ lib.optional (
+-    stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64
+-  ) "-DNO_ARMV81_OR_HIGHER=1";
+-
+-  env = {
+-    CARGO_HOME = "$PWD/../.cargo/";
+-    NIX_CFLAGS_COMPILE =
+-      # undefined reference to '__sync_val_compare_and_swap_16'
+-      lib.optionalString stdenv.hostPlatform.isx86_64 " -mcx16"
+-      +
+-        # Silence ``-Wimplicit-const-int-float-conversion` error in MemoryTracker.cpp and
+-        # ``-Wno-unneeded-internal-declaration` TreeOptimizer.cpp.
+-        lib.optionalString stdenv.hostPlatform.isDarwin
+-          " -Wno-implicit-const-int-float-conversion -Wno-unneeded-internal-declaration";
+-  };
+-
+-  # https://github.com/ClickHouse/ClickHouse/issues/49988
+-  hardeningDisable = [ "fortify" ];
+-
+-  postInstall = ''
+-    rm -rf $out/share/clickhouse-test
+-
+-    sed -i -e '\!<log>/var/log/clickhouse-server/clickhouse-server\.log</log>!d' \
+-      $out/etc/clickhouse-server/config.xml
+-    substituteInPlace $out/etc/clickhouse-server/config.xml \
+-      --replace-fail "<errorlog>/var/log/clickhouse-server/clickhouse-server.err.log</errorlog>" "<console>1</console>"
+-    substituteInPlace $out/etc/clickhouse-server/config.xml \
+-      --replace-fail "<level>trace</level>" "<level>warning</level>"
+-  '';
+-
+-  # Basic smoke test
+-  doCheck = true;
+-  checkPhase = ''
+-    $NIX_BUILD_TOP/$sourceRoot/build/programs/clickhouse local --query 'SELECT 1' | grep 1
+-  '';
+-
+-  # Builds in 7+h with 2 cores, and ~20m with a big-parallel builder.
+-  requiredSystemFeatures = [ "big-parallel" ];
+-
+-  passthru.tests.clickhouse = nixosTests.clickhouse;
+-
+-  meta = with lib; {
+-    homepage = "https://clickhouse.com";
+-    description = "Column-oriented database management system";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
+-      orivej
+-      mbalatsko
+-      thevar1able
+-    ];
+-
+-    # not supposed to work on 32-bit https://github.com/ClickHouse/ClickHouse/pull/23959#issuecomment-835343685
+-    platforms = lib.filter (x: (lib.systems.elaborate x).is64bit) (platforms.linux ++ platforms.darwin);
+-    broken = stdenv.buildPlatform != stdenv.hostPlatform;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 82f13ae44c9a..3558734ca83d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2637,6 +2637,8 @@ with pkgs;
+ 
+   ckb-next = libsForQt5.callPackage ../tools/misc/ckb-next { };
+ 
++  clickhouse-lts = callPackage ../by-name/cl/clickhouse/lts.nix { };
++
+   cmdpack = callPackages ../tools/misc/cmdpack { };
+ 
+   cocoapods = callPackage ../development/tools/cocoapods { };

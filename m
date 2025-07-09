@@ -1,15 +1,17 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunacy: 11.4 -> 11.6
-Date: Tue, 08 Jul 2025 19:29:06 +0000
-Message-ID: <420395.c3050076141@nixpkgs.nixlore.dev>
-In-Reply-To: <420395@nixpkgs.nixlore.dev>
-References: <420395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_25: init at 1.25rc2
+Date: Wed, 09 Jul 2025 06:19:17 +0000
+Message-ID: <420392.r3000167352@nixpkgs.nixlore.dev>
+In-Reply-To: <420392@nixpkgs.nixlore.dev>
+References: <420392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420395#issuecomment-3050076141
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420392#pullrequestreview-3000167352
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

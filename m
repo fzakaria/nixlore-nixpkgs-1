@@ -1,27 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naev: 0.12.5 -> 0.12.6
-Date: Wed, 09 Jul 2025 20:05:33 +0000
-Message-ID: <423883.c3053851754@nixpkgs.nixlore.dev>
-In-Reply-To: <423883@nixpkgs.nixlore.dev>
-References: <423883@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/17]_clickhouse:_25.3.5.42_=E2=86=92_25.7.4.11?=
+Date: Wed, 09 Jul 2025 20:06:08 +0000
+Message-ID: <423835.rc2195880180@nixpkgs.nixlore.dev>
+In-Reply-To: <423835.rc2195719480@nixpkgs.nixlore.dev>
+References: <423835@nixpkgs.nixlore.dev> <423835.rc2195719480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423883#issuecomment-3053851754
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423835#discussion_r2195880180
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2673,6 +2673,8 @@ with pkgs;
+>  
+>    ckb-next = libsForQt5.callPackage ../tools/misc/ckb-next { };
+>  
+> +  clickhouse-stable = callPackage ../by-name/cl/clickhouse/stable.nix { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 423883`
-Commit: `89445e7a4b0ad86017de4380585c5254ca65d2a0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- naev
+This is perfect, thank you!

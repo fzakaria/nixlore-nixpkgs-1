@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update smtml and owi, remove unneeded deps for owi
-Date: Wed, 09 Jul 2025 07:47:55 +0000
-Message-ID: <423496.c3051550569@nixpkgs.nixlore.dev>
-In-Reply-To: <423496@nixpkgs.nixlore.dev>
-References: <423496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchhg: use `lib.extendMkDerivation` and support `<pkg>.overrideAttrs`
+Date: Wed, 09 Jul 2025 07:57:39 +0000
+Message-ID: <423539.merged.1752047859@nixpkgs.nixlore.dev>
+In-Reply-To: <423539@nixpkgs.nixlore.dev>
+References: <423539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423496#issuecomment-3051550569
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423539
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no need to worry about commit message formats: this is trivial to fix when merging the PR.
-
-Also, if both updates are inter-dependent, they should go in a single commit
+Merged into master as 07f4a23c3c4f7ab2a572d8f5e5972d2d2107cc75.

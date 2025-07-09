@@ -1,49 +1,63 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matter-compiler: migrate to by-name
-Date: Wed, 09 Jul 2025 14:56:41 +0000
-Message-ID: <423802.c3052978230@nixpkgs.nixlore.dev>
-In-Reply-To: <423802@nixpkgs.nixlore.dev>
-References: <423802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dirigera: 1.2.3 -> 1.2.4
+Date: Wed, 09 Jul 2025 14:56:48 +0000
+Message-ID: <423584.c3052978546@nixpkgs.nixlore.dev>
+In-Reply-To: <423584@nixpkgs.nixlore.dev>
+References: <423584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423802#issuecomment-3052978230
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423584#issuecomment-3052978546
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#423584](https://github.com/NixOS/nixpkgs/pull/423584)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 423802`
+Command: `nixpkgs-review pr 423584 `
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16172652776
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16172453481
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- matter-compiler
+- home-assistant-custom-components.dirigera_platform
+- python312Packages.dirigera
+- python312Packages.dirigera.dist
+- python313Packages.dirigera
+- python313Packages.dirigera.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 5 packages built:
 
-- matter-compiler
+- home-assistant-custom-components.dirigera_platform
+- python312Packages.dirigera
+- python312Packages.dirigera.dist
+- python313Packages.dirigera
+- python313Packages.dirigera.dist
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- matter-compiler
+- python312Packages.dirigera
+- python312Packages.dirigera.dist
+- python313Packages.dirigera
+- python313Packages.dirigera.dist
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- matter-compiler
+- python312Packages.dirigera
+- python312Packages.dirigera.dist
+- python313Packages.dirigera
+- python313Packages.dirigera.dist

@@ -1,27 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdbook-alerts: 0.7.0 -> 0.8.0
-Date: Wed, 09 Jul 2025 11:31:51 +0000
-Message-ID: <423718.c3052291196@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 11:31:52 +0000
+Message-ID: <423718.r3001170545@nixpkgs.nixlore.dev>
 In-Reply-To: <423718@nixpkgs.nixlore.dev>
 References: <423718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423718#issuecomment-3052291196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423718#pullrequestreview-3001170545
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 423718`
-Commit: `8219113d2ed68693aeae62659a456faa172870bd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mdbook-alerts
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

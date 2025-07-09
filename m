@@ -1,39 +1,54 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.laspy: 2.5.3 -> 2.6.1
-Date: Wed, 09 Jul 2025 00:55:38 +0000
-Message-ID: <423671.patch.9d672390889a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.laspy: Add fast lazrs backend
+Date: Wed, 09 Jul 2025 00:55:39 +0000
+Message-ID: <423671.patch.08160185c29d@nixpkgs.nixlore.dev>
 In-Reply-To: <423671@nixpkgs.nixlore.dev>
 References: <423671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423671/commits/9d672390889aff93743682a5cf5596c571cf1204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423671/commits/08160185c29d6e9864541be26655ea40a223cd4f
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Requires laspy >= 2.6.0 due to this fix:
+https://github.com/laspy/laspy/commit/036c37e9e16e912c296147d20ecd6c638d7bac78
+
+Older versions error:
+
+    laspy.errors.LaspyException: Could not initialize a laz backend: LasZipAppender.__new__() missing 1 required positional argument: 'point_count'
 ---
- pkgs/development/python-modules/laspy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/laspy/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/laspy/default.nix b/pkgs/development/python-modules/laspy/default.nix
-index 9e68b13137f5..44f1978bcc6e 100644
+index 44f1978bcc6e..07211a842228 100644
 --- a/pkgs/development/python-modules/laspy/default.nix
 +++ b/pkgs/development/python-modules/laspy/default.nix
-@@ -11,14 +11,14 @@
+@@ -4,6 +4,7 @@
+   fetchPypi,
+   numpy,
+   laszip,
++  lazrs,
+   setuptools,
+   pytestCheckHook,
+   pythonOlder,
+@@ -26,13 +27,17 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     numpy
+     laszip
++    lazrs # much faster laz reading, see https://laspy.readthedocs.io/en/latest/installation.html#laz-support
+   ];
  
- buildPythonPackage rec {
-   pname = "laspy";
--  version = "2.5.4";
-+  version = "2.6.1";
-   format = "pyproject";
+   nativeCheckInputs = [ pytestCheckHook ];
  
-   disabled = pythonOlder "3.7";
+   pythonImportsCheck = [
+     "laspy"
++    # `laspy` supports multiple backends and detects them dynamically.
++    # We check their importability to make sure they are all working.
+     "laszip"
++    "lazrs"
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7r2/M3mvvAsk5+SBL6xWe/+IDR6FH3AXXSI3Wq7N9+E=";
-+    hash = "sha256-zpy5oYUosqK5hVg99ApN6mjN2nmV5H5LALbUjfDojao=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+   meta = with lib; {

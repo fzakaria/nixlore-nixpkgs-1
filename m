@@ -1,19 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.svgdigitizer: init at 0.12.6
-Date: Wed, 09 Jul 2025 15:03:32 +0000
-Message-ID: <423464.c3053001091@nixpkgs.nixlore.dev>
-In-Reply-To: <423464@nixpkgs.nixlore.dev>
-References: <423464@nixpkgs.nixlore.dev>
+Subject: Re: Doc: Address huge size of nixpkgs repo & `.git/` & how to offset that
+Date: Wed, 09 Jul 2025 15:03:59 +0000
+Message-ID: <423262.c3053002428@nixpkgs.nixlore.dev>
+In-Reply-To: <423262@nixpkgs.nixlore.dev>
+References: <423262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423464#issuecomment-3053001091
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423262#issuecomment-3053002428
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened upstream issue:
+> various git frontends like `lazygit` spend long time just to show the details
 
-- https://github.com/echemdb/svgdigitizer/issues/252
+`lazygit` can be made fast with nixpkgs, see https://github.com/jesseduffield/lazygit/issues/4591.
 
-Will give them a day or 2 to respond and then will merge.
+TLDR:
+- `git.log.order = default`
+- Remove `--graph` from `branchLogCmd` and `allBranchesLogCmds`
+- Keep local branches up2date with their remotes. ("big yellow numbers hurt!")
+
+This works very well on a full clone, no problems.

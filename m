@@ -1,15 +1,15 @@
-From: "Red-M" <Red-M@users.noreply.github.com>
+From: "hyphenrf" <hyphenrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/0]_linuxPackages.it87:_unstable-2024-06-09_?= =?utf-8?q?=E2=86=92_unstable-2025-27-03?=
-Date: Tue, 01 Jul 2025 16:26:25 +0000
-Message-ID: <399927.c3024731602@nixpkgs.nixlore.dev>
-In-Reply-To: <399927@nixpkgs.nixlore.dev>
-References: <399927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resynthesizer: Switch to Scheme UI plugin
+Date: Wed, 09 Jul 2025 19:05:24 +0000
+Message-ID: <399870.c3053707674@nixpkgs.nixlore.dev>
+In-Reply-To: <399870@nixpkgs.nixlore.dev>
+References: <399870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399927#issuecomment-3024731602
-X-GitHub-Login: Red-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399870#issuecomment-3053707674
+X-GitHub-Login: hyphenrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lucus16 @roelvandijk Could you take a look when you get a chance?
+[bootchk/resynthesizer](/bootchk/resynthesizer) has been updated to 3.0 recently. should that be used instead? besides returning to the original repo and just changing the version, the new release builds with meson/ninja. see [NEWS](https://github.com/bootchk/resynthesizer/blob/resynthesizer3/NEWS) file.

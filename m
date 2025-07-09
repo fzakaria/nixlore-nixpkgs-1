@@ -1,15 +1,15 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `security.acme` requires too strict assertions.
-Date: Tue, 08 Jul 2025 15:46:18 +0000
-Message-ID: <370825.c3049462045@nixpkgs.nixlore.dev>
-In-Reply-To: <370825@nixpkgs.nixlore.dev>
-References: <370825@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Omnissa Horizon Client
+Date: Wed, 09 Jul 2025 12:03:26 +0000
+Message-ID: <370931.c3052394407@nixpkgs.nixlore.dev>
+In-Reply-To: <370931@nixpkgs.nixlore.dev>
+References: <370931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370825#issuecomment-3049462045
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370931#issuecomment-3052394407
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One hitch that I've run into is that the existing environmentFile options are per-provider, and the email is a value for the whole binary, so there's currently no way to pass an environment variable to the module.
+There is a PR in the works: [401532](https://github.com/NixOS/nixpkgs/pull/401532). It has been tested by 3 people, but please try it out if you can.

@@ -1,42 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-motd: 1.1.0 -> 2.0.0
-Date: Wed, 09 Jul 2025 21:57:12 +0000
-Message-ID: <423901.patch.ba7f57ea95f0@nixpkgs.nixlore.dev>
-In-Reply-To: <423901@nixpkgs.nixlore.dev>
-References: <423901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.tencentcloud-sdk-python: 3.0.1418 -> 3.0.1419
+Date: Wed, 09 Jul 2025 21:58:43 +0000
+Message-ID: <423888.c3054211163@nixpkgs.nixlore.dev>
+In-Reply-To: <423888@nixpkgs.nixlore.dev>
+References: <423888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423901/commits/ba7f57ea95f0b74c9abb7adf0515e4e19b998381
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423888#issuecomment-3054211163
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-motd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rust-motd/package.nix b/pkgs/by-name/ru/rust-motd/package.nix
-index bdeaa5c139c4..1735d8899488 100644
---- a/pkgs/by-name/ru/rust-motd/package.nix
-+++ b/pkgs/by-name/ru/rust-motd/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-motd";
--  version = "1.1.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "rust-motd";
-     repo = "rust-motd";
-     rev = "v${version}";
--    hash = "sha256-pgmAf9izrIun6+EayxSNy9glTUFd0x/uy5r/aijVi4U=";
-+    hash = "sha256-NgNMTsm9C+0Lt6r1zYA486oSQpGIMxLsPozdDw7lILs=";
-   };
- 
--  cargoHash = "sha256-TO2YCUmD+K4X7ArAPGCDhTH2W2UG8Ezr+yZjaQJTL0A=";
-+  cargoHash = "sha256-pm/N00H840WzuP/BcvyqgZ/9zbNsHKm/UZ0O88giasY=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423888 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16180783922
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

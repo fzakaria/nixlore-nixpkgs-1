@@ -1,54 +1,48 @@
-From: "ern775" <eren.demir2479090@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Minor fixes
-Date: Wed, 09 Jul 2025 10:40:04 +0000
-Message-ID: <423745.patch.4b5146dd8a0f@nixpkgs.nixlore.dev>
-In-Reply-To: <423745@nixpkgs.nixlore.dev>
-References: <423745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] somo: init at 1.1.0
+Date: Wed, 09 Jul 2025 10:41:10 +0000
+Message-ID: <423741.c3052138859@nixpkgs.nixlore.dev>
+In-Reply-To: <423741@nixpkgs.nixlore.dev>
+References: <423741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423745/commits/4b5146dd8a0fb08879931aba98ae4c08089fb095
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423741#issuecomment-3052138859
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: yorenapu <reamflomjaisknuk@outlook.com>
----
- pkgs/by-name/om/omenrgb/package.nix            | 8 ++++----
- pkgs/os-specific/linux/hp-omen-wmi/default.nix | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/om/omenrgb/package.nix b/pkgs/by-name/om/omenrgb/package.nix
-index a2975a8f7dc6..c2075a91e002 100644
---- a/pkgs/by-name/om/omenrgb/package.nix
-+++ b/pkgs/by-name/om/omenrgb/package.nix
-@@ -51,12 +51,12 @@ stdenv.mkDerivation {
-     cp backlight.rules $out/etc/udev/rules.d/81-backlight.rules
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "GUI for controlling RGB lighting on OMEN laptops for Linux";
-     homepage = "https://github.com/lemogne/omenrgb";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ ern775 ];
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ern775 ];
-     mainProgram = "omenrgb";
--    platforms = platforms.all;
-+    platforms = lib.platforms.all;
-   };
- }
-diff --git a/pkgs/os-specific/linux/hp-omen-wmi/default.nix b/pkgs/os-specific/linux/hp-omen-wmi/default.nix
-index 50a202dd1b46..6bdd44d1eaaf 100644
---- a/pkgs/os-specific/linux/hp-omen-wmi/default.nix
-+++ b/pkgs/os-specific/linux/hp-omen-wmi/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "ranisalt";
-     repo = "hp-omen-linux-module";
--    rev = "${version}";
-+    tag = "${version}";
-     hash = "sha256-IOXHzcCB0n1InMjeIu3XYEJ4bhbHS3NIlS8/+4XIwkQ=";
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423741`
+Commit: `68d908ef46401199959ae3955bdd7a6dc8bb17d5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- somo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- somo

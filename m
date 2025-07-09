@@ -1,50 +1,49 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mbake: 1.2.4 -> 1.3.1; install completions
-Date: Wed, 09 Jul 2025 19:46:54 +0000
-Message-ID: <423878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mbake: 1.2.4 -> 1.3.1 https://github.com/EbodShojaei/bake/releases/tag/v1.2.4.post2 https://github.com/EbodShojaei/bake/releases/tag/v1.3.0 https://github.com/EbodShojaei/bake/releases/tag/v1.3.1
+Date: Wed, 09 Jul 2025 19:46:55 +0000
+Message-ID: <423878.patch.c1e3dac45e04@nixpkgs.nixlore.dev>
+In-Reply-To: <423878@nixpkgs.nixlore.dev>
+References: <423878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423878/commits/c1e3dac45e0426974049c023648150e941e0ca81
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/EbodShojaei/bake/releases/tag/v1.2.4.post2
-https://github.com/EbodShojaei/bake/releases/tag/v1.3.0
-https://github.com/EbodShojaei/bake/releases/tag/v1.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+tmp
 ---
+ pkgs/by-name/mb/mbake/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423878
-base-commit: 0b0ee9d1b1606c25ecc52e8b5459061bea5d70f4
+diff --git a/pkgs/by-name/mb/mbake/package.nix b/pkgs/by-name/mb/mbake/package.nix
+index 365eb242bbd7..b74b91d03f3b 100644
+--- a/pkgs/by-name/mb/mbake/package.nix
++++ b/pkgs/by-name/mb/mbake/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "mbake";
+-  version = "1.2.4";
++  version = "1.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "EbodShojaei";
+     repo = "bake";
+     tag = "v${version}";
+-    hash = "sha256-RzM3HC3lYq93mngpqNCohcPMISWQ4+Lwa1V88S0O0To=";
++    hash = "sha256-gQsie4/iUIe4g6ZH8bL33xW6CNxSg/sh429P4Xv0GjQ=";
+   };
+ 
+   build-system = [
+@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
+   ];
+   versionCheckProgramArg = "--version";
+ 
+-  pythonImportsCheck = [ "bake" ];
++  pythonImportsCheck = [ "mbake" ];
+ 
+   meta = {
+     description = "Makefile formatter and linter";

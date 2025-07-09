@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python312Packages.llama-index-core: 0.12.44 -> 0.12.46
-Date: Wed, 09 Jul 2025 19:24:46 +0000
-Message-ID: <422665.c3053756314@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 19:29:16 +0000
+Message-ID: <422665.c3053765889@nixpkgs.nixlore.dev>
 In-Reply-To: <422665@nixpkgs.nixlore.dev>
 References: <422665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665#issuecomment-3053756314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422665#issuecomment-3053765889
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,14 +20,24 @@ Command: `nixpkgs-review pr 422665`
 Commit: `e8eed44e5bb023d2e17c8ec7d29e4c6833822dcf`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 138 packages built:
+  :x: 6 packages failed to build:
+
+- private-gpt
+- private-gpt.dist
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-huggingface.dist
+- python313Packages.private-gpt
+- python313Packages.private-gpt.dist
+
+  :white_check_mark: 143 packages built:
 
 - aider-chat-full
 - aider-chat-full.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
+- newelle
 - python312Packages.llama-cloud
 - python312Packages.llama-cloud-services
 - python312Packages.llama-cloud-services.dist
@@ -91,11 +101,15 @@ Commit: `e8eed44e5bb023d2e17c8ec7d29e4c6833822dcf`
 - python312Packages.llama-index-vector-stores-chroma.dist
 - python312Packages.llama-index-vector-stores-google
 - python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
 - python312Packages.llama-parse
 - python312Packages.llama-parse.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
 - python313Packages.llama-cloud
 - python313Packages.llama-cloud-services
 - python313Packages.llama-cloud-services.dist
@@ -111,8 +125,6 @@ Commit: `e8eed44e5bb023d2e17c8ec7d29e4c6833822dcf`
 - python313Packages.llama-index-embeddings-gemini.dist
 - python313Packages.llama-index-embeddings-google
 - python313Packages.llama-index-embeddings-google.dist
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-huggingface.dist
 - python313Packages.llama-index-embeddings-ollama
 - python313Packages.llama-index-embeddings-ollama.dist
 - python313Packages.llama-index-embeddings-openai
@@ -157,6 +169,8 @@ Commit: `e8eed44e5bb023d2e17c8ec7d29e4c6833822dcf`
 - python313Packages.llama-index-vector-stores-chroma.dist
 - python313Packages.llama-index-vector-stores-google
 - python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
 - python313Packages.llama-index-vector-stores-qdrant
 - python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist

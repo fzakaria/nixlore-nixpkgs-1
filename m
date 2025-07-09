@@ -1,15 +1,26 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conda-build: init at 25.5.0
-Date: Wed, 09 Jul 2025 01:45:09 +0000
-Message-ID: <423544.r2999557628@nixpkgs.nixlore.dev>
-In-Reply-To: <423544@nixpkgs.nixlore.dev>
-References: <423544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] liberaforms: init at 4.1.2
+Date: Wed, 09 Jul 2025 01:45:52 +0000
+Message-ID: <423522.rc2193754396@nixpkgs.nixlore.dev>
+In-Reply-To: <423522.patch.e4bd3e784974@nixpkgs.nixlore.dev>
+References: <423522@nixpkgs.nixlore.dev> <423522.patch.e4bd3e784974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423544#pullrequestreview-2999557628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423522#discussion_r2193754396
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/li/liberaforms/package.nix b/pkgs/by-name/li/liberaforms/package.nix
+> @@ -0,0 +1,200 @@
+> +{
+> +  lib,
+> +  python3Packages,
+> +  fetchFromGitea,
+> +  fetchFromGitHub,
+> +  callPackage,
+> +
+> +  #
+
+?

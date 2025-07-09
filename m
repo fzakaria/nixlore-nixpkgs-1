@@ -1,17 +1,27 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: Fix libGL.so.1 access for 3d acceleration
-Date: Wed, 09 Jul 2025 09:06:20 +0000
-Message-ID: <409005.c3051799138@nixpkgs.nixlore.dev>
-In-Reply-To: <409005@nixpkgs.nixlore.dev>
-References: <409005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] defold: init at 1.10.1
+Date: Wed, 09 Jul 2025 10:34:23 +0000
+Message-ID: <408992.c3052121054@nixpkgs.nixlore.dev>
+In-Reply-To: <408992@nixpkgs.nixlore.dev>
+References: <408992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409005#issuecomment-3051799138
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408992#issuecomment-3052121054
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know whether hard-coding the libGL path or adding the libGL path to LD_LIBRARY_PATH is better. But applying [this](https://github.com/NixOS/nixpkgs/issues/382233#issuecomment-2888150127), I successfully solved the problem of the Windows 7 guest being unable to open Aero.
+## `nixpkgs-review` result
 
-Exactly. I had linked to this very same comment in this PR here (see [above](https://github.com/NixOS/nixpkgs/pull/409005#discussion_r2097527416)) and explained why I decided for one and not the other approach (spoiler: consistency).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 408992`
+Commit: `382820ed2be8c598671b653db10eed992d0e0285`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- defold

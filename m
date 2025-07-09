@@ -1,110 +1,27 @@
-From: "humemm" <75555696+humemm@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] turborepo-remote-cache: init at 2.7.0
-Date: Wed, 09 Jul 2025 02:36:11 +0000
-Message-ID: <423686.patch.86ddd02500ba@nixpkgs.nixlore.dev>
-In-Reply-To: <423686@nixpkgs.nixlore.dev>
-References: <423686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Run0
+Date: Wed, 09 Jul 2025 02:39:01 +0000
+Message-ID: <423642.rc2193887258@nixpkgs.nixlore.dev>
+In-Reply-To: <423642.patch.a8fc3bbe4d47@nixpkgs.nixlore.dev>
+References: <423642@nixpkgs.nixlore.dev> <423642.patch.a8fc3bbe4d47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423686/commits/86ddd02500ba6ee4f6b453c75426d266093ef6c2
-X-GitHub-Login: humemm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423642#discussion_r2193887258
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tu/turborepo-remote-cache/package.nix     | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/tu/turborepo-remote-cache/package.nix
+> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    security.wrappers.run0 = {
+> +        owner = "root";
+> +        group = "root";
+> +        permissions = "a+x";
+> +        setuid = false;
+> +        setgid = false;
+> +        source = "${run0-wrapper}/bin/run0";
+> +    };
 
-diff --git a/pkgs/by-name/tu/turborepo-remote-cache/package.nix b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-new file mode 100644
-index 000000000000..6a71337649e7
---- /dev/null
-+++ b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-@@ -0,0 +1,85 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  nodejs-slim_24,
-+  pnpm_10,
-+  pnpmConfigHook,
-+  jq,
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  makeWrapper,
-+  nix-update-script,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "turborepo-remote-cache";
-+  version = "2.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ducktors";
-+    repo = "turborepo-remote-cache";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ySMZZ9rhVNkoJzz9g1ZxfnL67xGjN2WbirINJMKQqN4=";
-+  };
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    pnpm = pnpm_10;
-+    fetcherVersion = 3;
-+    hash = "sha256-i8kXC9bRit9S1TPV9uixCkkn3KahRu/hhBeDyHm6MBc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs-slim_24
-+    pnpmConfigHook
-+    pnpm_10
-+    jq
-+    makeWrapper
-+  ];
-+
-+  postPatch = ''
-+    # Replace build script to skip linting
-+    jq '.scripts.build = "tsc -p ./tsconfig.json"' package.json > package.json.tmp
-+    mv package.json.tmp package.json
-+
-+    # Remove prepare script since we don't need git hooks
-+    jq 'del(.scripts.prepare)' package.json > package.json.tmp
-+    mv package.json.tmp package.json
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    pnpm build
-+    pnpm prune --prod
-+    # Clean up broken symlinks left behind by `pnpm prune`
-+    # https://github.com/pnpm/pnpm/issues/3645
-+    find node_modules -xtype l -delete
-+     # Remove non-deterministic files
-+    rm node_modules/.modules.yaml
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    appdir="$out/lib/turborepo-remote-cache"
-+    mkdir -p "$appdir" "$out/bin"
-+
-+    cp -r dist node_modules "$appdir"/
-+
-+    makeWrapper ${nodejs-slim_24}/bin/node "$out/bin/turborepo-remote-cache" \
-+      --add-flags "$appdir/dist/index.js" \
-+      --set NODE_PATH "$appdir/node_modules"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/ducktors/turborepo-remote-cache";
-+    description = "This project is an open-source implementation of the Turborepo custom remote cache server.";
-+    license = lib.licenses.mit;
-+    mainProgram = "turborepo-remote-cache";
-+    maintainers = with lib.maintainers; [ humemm ];
-+  };
-+})
+This is completely unnecessary. The whole point of `run0` is that it doesn't need to be wrapped or given `setuid` permissions like `sudo` or `pkexec`.

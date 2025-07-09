@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brltty: fix cross-compilation issues
-Date: Wed, 09 Jul 2025 10:37:28 +0000
-Message-ID: <423545.c3052129055@nixpkgs.nixlore.dev>
-In-Reply-To: <423545@nixpkgs.nixlore.dev>
-References: <423545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [25.05] ollama: 0.7.0 -> 0.9.5
+Date: Wed, 09 Jul 2025 10:42:15 +0000
+Message-ID: <423288.merged.1752057735@nixpkgs.nixlore.dev>
+In-Reply-To: <423288@nixpkgs.nixlore.dev>
+References: <423288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545#issuecomment-3052129055
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423288
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Splitting outputs only really makes sense if there are reverse dependencies that need one output but not another. Only `orca` depends on `brltty`, which means the benefit of such a split is small. I won't stop you from pursuing that, but it will only help reduce the system size of systems that have orca installed, and not by much.
+Merged into release-25.05 as 65616270cda662d76b44e663a86ebef47063613c.

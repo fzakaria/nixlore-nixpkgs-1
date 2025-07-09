@@ -1,27 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/modules: add nominatim module and test
-Date: Wed, 09 Jul 2025 14:08:13 +0000
-Message-ID: <420050.rc2195136086@nixpkgs.nixlore.dev>
-In-Reply-To: <420050.rc2194920392@nixpkgs.nixlore.dev>
-References: <420050@nixpkgs.nixlore.dev> <420050.rc2194920392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
+Date: Wed, 09 Jul 2025 14:14:10 +0000
+Message-ID: <420043.rc2195149906@nixpkgs.nixlore.dev>
+In-Reply-To: <420043.rc2178711072@nixpkgs.nixlore.dev>
+References: <420043@nixpkgs.nixlore.dev> <420043.rc2178711072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420050#discussion_r2195136086
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2195149906
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nominatim.nix b/nixos/tests/nominatim.nix
-> @@ -0,0 +1,189 @@
+> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
+> @@ -170,6 +170,38 @@ in
 > [...]
-> +
-> +
-> +    # Test api host
-> +    # Set DB password to allow connection for api host
-> +    nominatim.succeed("""
-> +      sudo -u postgres \
-> +        psql --command "ALTER ROLE \\"nominatim-api\\" WITH PASSWORD 'password';"
-> +    """)
+> +        ];
+> +        config = { };
+> +      };
+> +      syslog = {
+> +        path = lib.getExe' pkgs.audit "audisp-syslog";
+> +        args = [ "LOG_INFO" ];
+> +      };
+> +    };
 
-Good point.
+if there isn't a better way to do this, then this should be fine. Yes its not really introspectable, but without a solution its not actionable either

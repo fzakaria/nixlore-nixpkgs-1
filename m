@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unnethack: 5.3.2 -> 6.0.14
-Date: Mon, 07 Jul 2025 18:07:21 +0000
-Message-ID: <415119.c3046102059@nixpkgs.nixlore.dev>
-In-Reply-To: <415119@nixpkgs.nixlore.dev>
-References: <415119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.kcas: 0.6.1 -> 0.7.0
+Date: Wed, 09 Jul 2025 06:16:48 +0000
+Message-ID: <415137.merged.1752041808@nixpkgs.nixlore.dev>
+In-Reply-To: <415137@nixpkgs.nixlore.dev>
+References: <415137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415119#issuecomment-3046102059
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415137
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #423277
+Merged into master as 1dcba47ef55717529748876b9eef5b8a9a341c50.

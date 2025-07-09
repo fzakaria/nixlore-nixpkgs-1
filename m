@@ -1,71 +1,52 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
-Date: Wed, 09 Jul 2025 18:59:26 +0000
-Message-ID: <423867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ruby-modules/gem-config: patch h3 gem to use h3 from nixpkgs
+Date: Wed, 09 Jul 2025 18:59:27 +0000
+Message-ID: <423867.patch.3fd55724a0fc@nixpkgs.nixlore.dev>
+In-Reply-To: <423867@nixpkgs.nixlore.dev>
+References: <423867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867/commits/3fd55724a0fcd5c93d5b703392c9315e34c09c49
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New package/module: Dawarich
-- homepage URL: https://dawarich.app/
-- source URL: https://github.com/Freika/dawarich
-- license: AGPL 3.0
-- platforms: linux
-- description: Self-hostable alternative to Google Location History (Google Maps Timeline)
-
-Closes #345622
-
-~~At least partially working, since the home page loads and I can login.~~ Fully working
-
-I've taken a lot of inspiration from mastodon's package and module, since it is essentially the same stack. There are still some mentions to mastodon in the code that need cleanup.
-
-TODO list:
-- [x] Add updater script
-- [x] Add option for SECRET_KEY_BASE
-- [x] ~~Fix listening on unix socket (if that's even supported)~~ it's not
-- [x] Handle SMTP
-- [x] Better testing
-- [x] Add utility to enter rails console (it's used multiple times in upstream's documentation, so it might be useful)
-- [x] Solve other TODOs in the code
-
-Blockers:
-- #454194
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../ruby-modules/gem-config/default.nix          | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423867
-base-commit: c4e9941492b78762670b390c2ed7c5f59b18397c
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index bebf5ede6bec..d7675aa68318 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -91,6 +91,7 @@
+   fribidi,
+   harfbuzz,
+   bison,
++  h3_3,
+   flex,
+   pango,
+   python3,
+@@ -639,6 +640,21 @@ in
+     '';
+   };
+ 
++  h3 = attrs: {
++    # This gem attempts to build h3 using cmake, but fails because that is not in the path
++    # Use h3 from nixpkgs instead, and reduce closure size by deleting the h3 source code
++    dontBuild = false; # allow applying patches
++    postPatch = ''
++      substituteInPlace ext/h3/Makefile \
++        --replace-fail 'cd src; cmake . -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_SHARED_LIBS=true -DBUILD_FILTERS=OFF -DBUILD_BENCHMARKS=OFF -DENABLE_LINTING=OFF; make' ':'
++      substituteInPlace lib/h3/bindings/base.rb \
++        --replace-fail '__dir__ + "/../../../ext/h3/src/lib"' '"${h3_3}/lib"'
++    '';
++    postInstall = ''
++      rm -rf $out/${ruby.gemPath}/gems/h3-${attrs.version}/ext/h3/src
++    '';
++  };
++
+   hiredis-client = attrs: {
+     buildInputs = [
+       openssl

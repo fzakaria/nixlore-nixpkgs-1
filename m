@@ -1,15 +1,17 @@
-From: "Bricklou" <Bricklou@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] microsoft-edge: 138.0.3351.65 -> 138.0.3351.77
-Date: Wed, 09 Jul 2025 13:02:30 +0000
-Message-ID: <423772.c3052595255@nixpkgs.nixlore.dev>
-In-Reply-To: <423772@nixpkgs.nixlore.dev>
-References: <423772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprgraphics: 0.1.3 -> 0.1.4
+Date: Wed, 09 Jul 2025 13:04:06 +0000
+Message-ID: <423761.r3001487823@nixpkgs.nixlore.dev>
+In-Reply-To: <423761@nixpkgs.nixlore.dev>
+References: <423761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423772#issuecomment-3052595255
-X-GitHub-Login: Bricklou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423761#pullrequestreview-3001487823
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah wait, i didn't do the `-x` flag when cherry-picking.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

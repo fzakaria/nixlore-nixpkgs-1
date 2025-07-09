@@ -1,22 +1,38 @@
 From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oku: avoid optimizations
-Date: Wed, 09 Jul 2025 08:15:10 +0000
-Message-ID: <423716.rc2194370502@nixpkgs.nixlore.dev>
-In-Reply-To: <423716.rc2194355867@nixpkgs.nixlore.dev>
-References: <423716@nixpkgs.nixlore.dev> <423716.rc2194355867@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 08:17:20 +0000
+Message-ID: <423716.c3051638387@nixpkgs.nixlore.dev>
+In-Reply-To: <423716@nixpkgs.nixlore.dev>
+References: <423716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423716#discussion_r2194370502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423716#issuecomment-3051638387
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ok/oku/package.nix b/pkgs/by-name/ok/oku/package.nix
-> @@ -25,6 +25,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      hash = "sha256-utbey8DFXUWU6u2H2unNjCHE3/bwhPdrxAOApC+unGA=";
->    };
->  
-> +  # Avoiding "Illegal instruction (core dumped)" for binary caches
+21d215e7628af61fa8f27797add38c38fc1cf6d8 is the previous rev of comment adjustment.
 
-Thanks! Applied your suggestion in https://github.com/NixOS/nixpkgs/pull/423716/commits/234af4161bc52dc9328eb4208bec13fc4790d693
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423716`
+Commit: `21d215e7628af61fa8f27797add38c38fc1cf6d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oku
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oku

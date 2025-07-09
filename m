@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lug-helper: 3.11 -> 4.0
-Date: Wed, 09 Jul 2025 18:38:05 +0000
-Message-ID: <423757.merged.1752086285@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 18:38:06 +0000
+Message-ID: <423757.c3053627523@nixpkgs.nixlore.dev>
 In-Reply-To: <423757@nixpkgs.nixlore.dev>
 References: <423757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423757#issuecomment-3053627523
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cba42000601863c10e674ab94e483fdb12525af.
+Merge completed (#306934)

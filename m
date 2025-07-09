@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-alerts: 0.7.0 -> 0.8.0
-Date: Wed, 09 Jul 2025 11:32:00 +0000
-Message-ID: <423718.merged.1752060720@nixpkgs.nixlore.dev>
-In-Reply-To: <423718@nixpkgs.nixlore.dev>
-References: <423718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectra: 1.1.0 -> 1.2.0
+Date: Wed, 09 Jul 2025 11:35:50 +0000
+Message-ID: <423751.c3052302143@nixpkgs.nixlore.dev>
+In-Reply-To: <423751@nixpkgs.nixlore.dev>
+References: <423751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423718
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423751#issuecomment-3052302143
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19889405014917c6488f94092990fa33072ae139.
+@NixOS/nixpkgs-merge-bot merge

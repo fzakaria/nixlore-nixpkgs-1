@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bundlewrap: 4.22.0 -> 4.23.1
-Date: Wed, 09 Jul 2025 12:38:08 +0000
-Message-ID: <420642.merged.1752064688@nixpkgs.nixlore.dev>
-In-Reply-To: <420642@nixpkgs.nixlore.dev>
-References: <420642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypercore: 11.9.1 -> 11.10.0
+Date: Wed, 09 Jul 2025 14:52:16 +0000
+Message-ID: <420594.merged.1752072736@nixpkgs.nixlore.dev>
+In-Reply-To: <420594@nixpkgs.nixlore.dev>
+References: <420594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420642
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420594
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 579d5891de1bec4bae28e2a6c591219a9ed12f25.
+Merged into master as 618d0e50757d442cf16c6a0c81a40d06713f1aa7.

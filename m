@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix-tlspol: 1.8.11 -> 1.8.12
-Date: Wed, 09 Jul 2025 12:44:35 +0000
-Message-ID: <423721.r3001410021@nixpkgs.nixlore.dev>
-In-Reply-To: <423721@nixpkgs.nixlore.dev>
-References: <423721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microsoft-edge: 138.0.3351.65 -> 138.0.3351.77
+Date: Wed, 09 Jul 2025 12:44:40 +0000
+Message-ID: <423727.c3052535755@nixpkgs.nixlore.dev>
+In-Reply-To: <423727@nixpkgs.nixlore.dev>
+References: <423727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423721#pullrequestreview-3001410021
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423727#issuecomment-3052535755
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+ah damn, next time try to use rebase instead of merge for getting to the newest state..

@@ -1,73 +1,85 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/sheep-net: init
-Date: Wed, 09 Jul 2025 10:36:43 +0000
-Message-ID: <423744.patch.9783bde2f4bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] sheep_net: init
+Date: Wed, 09 Jul 2025 10:36:44 +0000
+Message-ID: <423744.patch.c58a266a1eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <423744@nixpkgs.nixlore.dev>
 References: <423744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423744/commits/9783bde2f4bfa5bcf65423925520118c38e08300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423744/commits/c58a266a1eafa8711e33729ccea15c40fa6b7ba0
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: bloxx12 <charlie@charlieroot.dev>
+Co-authored-by: Alyssa Ross <hi@alyssa.is>
 ---
- nixos/modules/hardware/sheep-net.nix | 35 ++++++++++++++++++++++++++++
- nixos/modules/module-list.nix        |  1 +
- 2 files changed, 36 insertions(+)
- create mode 100644 nixos/modules/hardware/sheep-net.nix
+ nixos/modules/hardware/sheep-net.nix         |  1 -
+ pkgs/os-specific/linux/sheep-net/default.nix | 31 ++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix             |  2 ++
+ 3 files changed, 33 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/sheep-net/default.nix
 
 diff --git a/nixos/modules/hardware/sheep-net.nix b/nixos/modules/hardware/sheep-net.nix
-new file mode 100644
-index 000000000000..3df6f5840efa
---- /dev/null
+index 3df6f5840efa..47c64b6a4dbf 100644
+--- a/nixos/modules/hardware/sheep-net.nix
 +++ b/nixos/modules/hardware/sheep-net.nix
-@@ -0,0 +1,35 @@
+@@ -1,7 +1,6 @@
+ {
+   config,
+   lib,
+-  pkgs,
+   ...
+ }:
+ 
+diff --git a/pkgs/os-specific/linux/sheep-net/default.nix b/pkgs/os-specific/linux/sheep-net/default.nix
+new file mode 100644
+index 000000000000..115e73b1eb35
+--- /dev/null
++++ b/pkgs/os-specific/linux/sheep-net/default.nix
+@@ -0,0 +1,31 @@
 +{
-+  config,
++  kernel,
++  kernelModuleMakeFlags,
++  stdenv,
++  basiliskii,
 +  lib,
-+  pkgs,
-+  ...
 +}:
++stdenv.mkDerivation (finalAttrs: {
++  name = "sheep_net";
++  version = basiliskii.version;
++  src = basiliskii.src;
++  sourceRoot = "${finalAttrs.src.name}/BasiliskII/src/Unix/Linux/NetDriver";
 +
-+let
-+  cfg = config.hardware.sheep_net;
-+in
-+{
-+  options.hardware.sheep_net = {
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Enables sheep_net udev rules, ensures 'sheep_net' group exists, and adds
-+        sheep-net to boot.kernelModules and boot.extraModulePackages
-+      '';
-+    };
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++  makeFlags = kernelModuleMakeFlags ++ [
++    "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/lib/modules/${kernel.modDirVersion}/drivers/net
++    install -Dm444 sheep_net.ko $out/lib/modules/${kernel.modDirVersion}/drivers/net/sheep_net.ko
++    runHook postInstall
++  '';
++
++  meta = {
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ matthewcroughan ];
++    platforms = lib.platforms.linux;
 +  };
-+  config = lib.mkIf cfg.enable {
-+    services.udev.extraRules = ''
-+      KERNEL=="sheep_net", GROUP="sheep_net"
-+    '';
-+    boot.kernelModules = [
-+      "sheep_net"
-+    ];
-+    boot.extraModulePackages = [
-+      config.boot.kernelPackages.sheep-net
-+    ];
-+    users.groups.sheep_net = { };
-+  };
-+  meta.maintainers = with lib.maintainers; [ matthewcroughan ];
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index d0831c02e6d7..250313621698 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -103,6 +103,7 @@
-   ./hardware/sata.nix
-   ./hardware/sensor/hddtemp.nix
-   ./hardware/sensor/iio.nix
-+  ./hardware/sheep-net.nix
-   ./hardware/steam-hardware.nix
-   ./hardware/system-76.nix
-   ./hardware/tuxedo-drivers.nix
++})
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index d9949207ece9..eaede2fc88bb 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -599,6 +599,8 @@ in
+ 
+         rr-zen_workaround = callPackage ../development/tools/analysis/rr/zen_workaround.nix { };
+ 
++        sheep-net = callPackage ../os-specific/linux/sheep-net { };
++
+         shufflecake = callPackage ../os-specific/linux/shufflecake { };
+ 
+         sysdig = callPackage ../os-specific/linux/sysdig { };

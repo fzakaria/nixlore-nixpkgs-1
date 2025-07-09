@@ -1,29 +1,22 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turborepo-remote-cache: init at 2.7.0
-Date: Wed, 09 Jul 2025 03:44:54 +0000
-Message-ID: <423686.rc2193940034@nixpkgs.nixlore.dev>
-In-Reply-To: <423686.patch.86ddd02500ba@nixpkgs.nixlore.dev>
-References: <423686@nixpkgs.nixlore.dev> <423686.patch.86ddd02500ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: 0.10.12 -> 0.10.13
+Date: Wed, 09 Jul 2025 03:45:16 +0000
+Message-ID: <423688.r2999854918@nixpkgs.nixlore.dev>
+In-Reply-To: <423688@nixpkgs.nixlore.dev>
+References: <423688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423686#discussion_r2193940034
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423688#pullrequestreview-2999854918
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/turborepo-remote-cache/package.nix b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  ];
-> +
-> +  pnpmDeps = pnpm_10.fetchDeps {
-> +    inherit pname version src;
-> +    hash = "sha256-NlHQ3eJYFvZTGLzfDJPsBVlpMXOTeWdaTUukQQdLA+0=";
-> +  };
-> +
-> +  buildInputs = [ pnpmDeps ];
+Approved.
 
-```suggestion
-  buildInputs = [ finalAttrs.pnpmDeps ];
-```
+LGTM
+Tested on NixOS. No issues.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: hakan-demirli <hakan-demirli@users.noreply.github.com>

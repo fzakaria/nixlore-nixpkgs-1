@@ -1,82 +1,165 @@
 From: "Xelden" <anpiz@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.slskd-api: init at 0.2.4
-Date: Wed, 09 Jul 2025 08:23:16 +0000
-Message-ID: <423722.patch.f9e2b48f8f2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lazylibrarian: init at 2026.09.19-unstable-2026-11-07
+Date: Wed, 09 Jul 2025 08:23:17 +0000
+Message-ID: <423722.patch.45e594186aae@nixpkgs.nixlore.dev>
 In-Reply-To: <423722@nixpkgs.nixlore.dev>
 References: <423722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423722/commits/f9e2b48f8f2d4f128a625bd8e84414e9f7024f2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423722/commits/45e594186aae4179abf07b031bc4e0e947589dcb
 X-GitHub-Login: Xelden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/slskd-api/default.nix      | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/slskd-api/default.nix
+ pkgs/by-name/la/lazylibrarian/package.nix | 140 ++++++++++++++++++++++
+ 1 file changed, 140 insertions(+)
+ create mode 100644 pkgs/by-name/la/lazylibrarian/package.nix
 
-diff --git a/pkgs/development/python-modules/slskd-api/default.nix b/pkgs/development/python-modules/slskd-api/default.nix
+diff --git a/pkgs/by-name/la/lazylibrarian/package.nix b/pkgs/by-name/la/lazylibrarian/package.nix
 new file mode 100644
-index 000000000000..830a2cddedd3
+index 000000000000..3395bddf594f
 --- /dev/null
-+++ b/pkgs/development/python-modules/slskd-api/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/la/lazylibrarian/package.nix
+@@ -0,0 +1,140 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  requests,
-+  setuptools,
++  stdenvNoCC,
++  fetchFromGitLab,
++  python3,
++  makeWrapper,
++  nix-update-script,
++  calibre,
++  ffmpeg-headless,
++  calibreSupport ? true,
++  ffmpegSupport ? true,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "slskd-api";
-+  version = "0.2.4";
-+  pyproject = true;
++let
++  dependencies =
++    ps: with ps; [
++      apprise
++      apscheduler
++      beautifulsoup4
++      cherrypy
++      cherrypy-cors
++      curl-cffi
++      deluge-client
++      googletrans
++      html5lib
++      httpagentparser
++      httplib2
++      irc
++      iso639-lang
++      langid
++      lxml
++      mako
++      pillow
++      pyopenssl
++      pyparsing
++      pypdf
++      python-magic
++      rapidfuzz
++      requests
++      slskd-api
++      tzdata
++      urllib3
++      webencodings
++      xmltodict
++    ];
 +
-+  src = fetchFromGitHub {
-+    owner = "bigoulours";
-+    repo = "slskd-python-api";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rEfBT13NutwCfrWcxQf67rhtmxlB8Ws6RY8fObidSs8=";
++  pythonEnv = python3.withPackages dependencies;
++
++  runtimePath =
++    lib.optionals calibreSupport [ calibre ] ++ lib.optionals ffmpegSupport [ ffmpeg-headless ];
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "lazylibrarian";
++  version = "2026.09.19-unstable-2026-11-07";
++
++  src = fetchFromGitLab {
++    owner = "LazyLibrarian";
++    repo = "LazyLibrarian";
++    rev = "8b6ba44398f6c74c4dd29b13dc2047b771e27488";
++    hash = "sha256-BMScDw1KHmkc8pT586upBQM6bCPiqmrAc7fwJPhWHyY=";
 +  };
 +
-+  # setuptools-git-versioning needs .git to find the version.
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # "package" is upstream's switch for non-upgradeable distro installs, which
++  # disables self-updating. An empty unbundled.libs turns off the unbundler,
++  # which would otherwise pip install and delete files under the store path.
 +  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'setup_requires = ["setuptools-git-versioning"],' 'version = "${finalAttrs.version}",'
-+    sed -i '/setuptools_git_versioning={/,/},/d' setup.py
++    substituteInPlace lazylibrarian/version.py \
++      --replace-fail 'LAZYLIBRARIAN_VERSION = "master"' 'LAZYLIBRARIAN_VERSION = "package"'
++    echo '[]' > unbundled.libs
 +  '';
 +
-+  build-system = [ setuptools ];
++  dontBuild = true;
 +
-+  dependencies = [ requests ];
++  nativeCheckInputs = [
++    python3.pkgs.pytestCheckHook
++  ]
++  ++ dependencies python3.pkgs
++  ++ (with python3.pkgs; [
++    mock
++    pytest-order
++  ]);
 +
-+  # Tests need a running slskd instance and network access.
-+  doCheck = false;
++  doCheck = true;
 +
-+  pythonImportsCheck = [ "slskd_api" ];
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  enabledTestPaths = [ "unittests" ];
++
++  disabledTestPaths = [
++    "unittests/test_icrawler.py"
++  ];
++
++  disabledTests = [
++    "test_add_author_name_to_db_UnknownPerson"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    # Upstream ships a source tree run as `python LazyLibrarian.py`, which finds
++    # its templates and images next to itself, rather than an installable package.
++    mkdir -p $out/share/lazylibrarian
++    cp -r LazyLibrarian.py lazylibrarian lib data unbundled.libs \
++      example.* example_* $out/share/lazylibrarian/
++
++    # Avoid datadir being on /nix/store by default.
++    makeWrapper ${pythonEnv.interpreter} $out/bin/lazylibrarian \
++      --add-flags "$out/share/lazylibrarian/LazyLibrarian.py" \
++      --add-flags '--datadir="''${XDG_DATA_HOME:-$HOME/.local/share}/lazylibrarian"' \
++      ${lib.optionalString (runtimePath != [ ]) "--prefix PATH : ${lib.makeBinPath runtimePath}"}
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  postInstallCheck = ''
++    HOME=$(mktemp -d) $out/bin/lazylibrarian --help > /dev/null
++  '';
++
++  passthru = {
++    inherit pythonEnv;
++    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  };
 +
 +  meta = {
-+    description = "Python wrapper for the slskd API";
-+    homepage = "https://github.com/bigoulours/slskd-python-api";
-+    license = lib.licenses.agpl3Only;
++    description = "Usenet/BitTorrent ebook, audiobook and magazine downloader";
++    homepage = "https://lazylibrarian.gitlab.io/";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ xelden ];
++    mainProgram = "lazylibrarian";
++    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96460cd2cf5a..985a0f932654 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19463,6 +19463,8 @@ self: super: with self; {
- 
-   slpp = callPackage ../development/python-modules/slpp { };
- 
-+  slskd-api = callPackage ../development/python-modules/slskd-api { };
-+
-   sly = callPackage ../development/python-modules/sly { };
- 
-   smart-meter-texas = callPackage ../development/python-modules/smart-meter-texas { };

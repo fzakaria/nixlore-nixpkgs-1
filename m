@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-25.05] teleport_17: 17.5.3 -> 17.5.4; teleport_16: 16.5.11 -> 16.5.13
-Date: Wed, 09 Jul 2025 17:21:32 +0000
-Message-ID: <423289.rc2195569208@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 17:26:08 +0000
+Message-ID: <423289.rc2195589936@nixpkgs.nixlore.dev>
 In-Reply-To: <423289.rc2192584330@nixpkgs.nixlore.dev>
 References: <423289@nixpkgs.nixlore.dev> <423289.rc2192584330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423289#discussion_r2195569208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423289#discussion_r2195589936
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  vendorHash = "sha256-0+7xbIONnZs7dPpfpHPmep+k4XxQE8TS/eKz4F5a3V0=";
 > +  pnpmHash = "sha256-waBzmNs20wbuoBDObVFnJjEYs3NJ/bzQksVz7ltMD7M=";
 
-See my nixpkgs-review run. Does that mean `pnpm.fetchDeps` is not reproducible?
+Ping @gepird and @Scrumplex who fixed some `pnpm.fetchDeps` [reproducibility](https://github.com/NixOS/nixpkgs/pull/376474) issue earlier this year.
+
+Edit: Ah, found #422975 now, which could hopefully fix it?

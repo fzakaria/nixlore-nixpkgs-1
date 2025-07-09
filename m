@@ -1,24 +1,43 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Run0
-Date: Wed, 09 Jul 2025 17:17:56 +0000
-Message-ID: <423642.c3053414476@nixpkgs.nixlore.dev>
-In-Reply-To: <423642@nixpkgs.nixlore.dev>
-References: <423642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] extract_otp_secrets: init at 2.11.0 + dependencies
+Date: Wed, 09 Jul 2025 17:18:53 +0000
+Message-ID: <423777.rc2195555247@nixpkgs.nixlore.dev>
+In-Reply-To: <423777.patch.5638c458ef84@nixpkgs.nixlore.dev>
+References: <423777@nixpkgs.nixlore.dev> <423777.patch.5638c458ef84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423642#issuecomment-3053414476
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423777#discussion_r2195555247
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I feel like we should take the first step towards replacing `sudo` with `run0` for all NixOS hosts.
+> diff --git a/pkgs/by-name/ex/extract_otp_secrets/package.nix b/pkgs/by-name/ex/extract_otp_secrets/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +      read from images, or read from text files. The secrets can be exported to
+> +      JSON or CSV, or printed as QR codes to console.
+> +    '';
+> +    license = licenses.gpl3;
+> +    homepage = "https://github.com/scito/extract_otp_secrets";
+> +    maintainers = with maintainers; [ nova ];
+> +    mainProgram = pname;
+> +  };
 
-We would need to:
-1. Have `run0` in the default `systemd` derivation and properly configured with the PAM module if `polkit` is enabled (which it should be enabled by default)
-2. Disable `sudo` by default.
-
-Some considerations:
-1. I personally believe it is pointless to have an option to disable `run0`. `systemd-run` is what actually enables privilege escalation and removing it would gut `systemd`.
-1. If we **must** include an option for disabling `run0`'s PAM configuration, option `2b` in your post is the way to go. Upstream clearly doesn't want us shipping systemd without that PAM configuration for `run0`, so if we must go against their wishes, then the least we can do is add an user-friendly message for the user.
-1. I don't like the idea of shipping any `systemd` without `run0`. It feels completely opinionated and unnecessary, since everything that `run0` does can be done by `systemd-run`.
+```suggestion
+  meta = {
+    description = "Extracts OTP secrets from QR codes exported by 2FA apps";
+    longDescription = ''
+      Extracts one time password (OTP) secrets from QR codes exported by
+      two-factor authentication (2FA) apps such as "Google Authenticator". The
+      exported QR codes from authentication apps can be captured by camera,
+      read from images, or read from text files. The secrets can be exported to
+      JSON or CSV, or printed as QR codes to console.
+    '';
+    license = lib.licenses.gpl3Plus;
+    homepage = "https://github.com/scito/extract_otp_secrets";
+    maintainers = with lib.maintainers; [ nova ];
+    mainProgram = pname;
+  };
+```
+`lib.licenses.gplN` (where N is 2 or 3) are deprecated now, specify `gplNOnly` or `gplNPlus`. Judging by [the source](https://github.com/scito/extract_otp_secrets/blob/4d0b5db83f092fbc5267675c4b1a2b038350c3aa/src/extract_otp_secrets.py#L23), it's the latter

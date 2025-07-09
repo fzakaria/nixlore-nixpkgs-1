@@ -1,72 +1,24 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtwebengine: fix build
-Date: Wed, 09 Jul 2025 17:15:40 +0000
-Message-ID: <423843.patch.7f96522ec71d@nixpkgs.nixlore.dev>
-In-Reply-To: <423843@nixpkgs.nixlore.dev>
-References: <423843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Run0
+Date: Wed, 09 Jul 2025 17:17:56 +0000
+Message-ID: <423642.c3053414476@nixpkgs.nixlore.dev>
+In-Reply-To: <423642@nixpkgs.nixlore.dev>
+References: <423642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423843/commits/7f96522ec71de7cfaff72e4f68861265a15c1287
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423642#issuecomment-3053414476
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../qt-6/modules/qtwebengine/default.nix      | 33 ++++++++++++-------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+Personally, I feel like we should take the first step towards replacing `sudo` with `run0` for all NixOS hosts.
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-index 710c53091de1..44ab5d63eb45 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-@@ -7,6 +7,7 @@
-   buildPackages,
-   bison,
-   coreutils,
-+  fetchpatch2,
-   flex,
-   git,
-   gperf,
-@@ -100,20 +101,30 @@ qtModule {
-   # which cannot be set at the same time as -Wformat-security
-   hardeningDisable = [ "format" ];
- 
--  patches = [
--    # Don't assume /usr/share/X11, and also respect the XKB_CONFIG_ROOT
--    # environment variable, since NixOS relies on it working.
--    # See https://github.com/NixOS/nixpkgs/issues/226484 for more context.
--    ./xkb-includes.patch
-+  patches =
-+    [
-+      # Don't assume /usr/share/X11, and also respect the XKB_CONFIG_ROOT
-+      # environment variable, since NixOS relies on it working.
-+      # See https://github.com/NixOS/nixpkgs/issues/226484 for more context.
-+      ./xkb-includes.patch
- 
--    ./link-pulseaudio.patch
-+      ./link-pulseaudio.patch
- 
--    # Override locales install path so they go to QtWebEngine's $out
--    ./locales-path.patch
-+      # Override locales install path so they go to QtWebEngine's $out
-+      ./locales-path.patch
- 
--    # Reproducibility QTBUG-136068
--    ./gn-object-sorted.patch
--  ];
-+      # Reproducibility QTBUG-136068
-+      ./gn-object-sorted.patch
-+    ]
-+    ++ lib.optionals stdenv.cc.isClang [
-+      # https://chromium-review.googlesource.com/c/chromium/src/+/6445471
-+      (fetchpatch2 {
-+        url = "https://github.com/chromium/chromium/commit/f8f21fb4aa01f75acbb12abf5ea8c263c6817141.patch?full_index=1";
-+        stripLen = 1;
-+        extraPrefix = "src/3rdparty/chromium/";
-+        hash = "sha256-wcby9uD8xb4re9+s+rdl1hcpxDcHxuI68vUNAC7Baas=";
-+      })
-+    ];
- 
-   postPatch =
-     ''
+We would need to:
+1. Have `run0` in the default `systemd` derivation and properly configured with the PAM module if `polkit` is enabled (which it should be enabled by default)
+2. Disable `sudo` by default.
+
+Some considerations:
+1. I personally believe it is pointless to have an option to disable `run0`. `systemd-run` is what actually enables privilege escalation and removing it would gut `systemd`.
+1. If we **must** include an option for disabling `run0`'s PAM configuration, option `2b` in your post is the way to go. Upstream clearly doesn't want us shipping systemd without that PAM configuration for `run0`, so if we must go against their wishes, then the least we can do is add an user-friendly message for the user.
+1. I don't like the idea of shipping any `systemd` without `run0`. It feels completely opinionated and unnecessary, since everything that `run0` does can be done by `systemd-run`.

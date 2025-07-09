@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eukleides: unbreak, switch to mirror; texinfo4: drop
-Date: Tue, 08 Jul 2025 14:42:59 +0000
-Message-ID: <415009.c3049246521@nixpkgs.nixlore.dev>
-In-Reply-To: <415009@nixpkgs.nixlore.dev>
-References: <415009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dqlite: fix build
+Date: Wed, 09 Jul 2025 01:26:52 +0000
+Message-ID: <414922.c3050741970@nixpkgs.nixlore.dev>
+In-Reply-To: <414922@nixpkgs.nixlore.dev>
+References: <414922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415009#issuecomment-3049246521
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414922#issuecomment-3050741970
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, did this on the wrong PR. Please ignore.
+Successfully created backport PR for `release-25.05`:
+- #423675

@@ -1,35 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayosd: 0.2.0 -> 0.2.1
-Date: Wed, 09 Jul 2025 20:05:30 +0000
-Message-ID: <423879.c3053851653@nixpkgs.nixlore.dev>
-In-Reply-To: <423879@nixpkgs.nixlore.dev>
-References: <423879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naev: 0.12.5 -> 0.12.6
+Date: Wed, 09 Jul 2025 20:05:33 +0000
+Message-ID: <423883.c3053851754@nixpkgs.nixlore.dev>
+In-Reply-To: <423883@nixpkgs.nixlore.dev>
+References: <423883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423879#issuecomment-3053851653
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423883#issuecomment-3053851754
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 423879`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16179012331
+Command: `nixpkgs-review pr 423883`
+Commit: `89445e7a4b0ad86017de4380585c5254ca65d2a0`
 
 ---
-### `x86_64-linux` (sandbox = true)
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- swayosd
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- swayosd
+- naev

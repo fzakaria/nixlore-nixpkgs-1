@@ -1,56 +1,39 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint: 0.50.0 -> 0.50.1
-Date: Wed, 09 Jul 2025 18:18:15 +0000
-Message-ID: <423854.patch.07f9277ab422@nixpkgs.nixlore.dev>
-In-Reply-To: <423854@nixpkgs.nixlore.dev>
-References: <423854@nixpkgs.nixlore.dev>
+Subject: nixos.listmonk: user report
+Date: Wed, 09 Jul 2025 18:19:45 +0000
+Message-ID: <423855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423854/commits/07f9277ab4228dffd76807f0691c5b64db821727
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423855
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dprint/dprint/compare/0.50.0...0.50.1
-(cherry picked from commit 0c9906634901041ed1ac49c1e721ac969678bfd0)
----
- pkgs/by-name/dp/dprint/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Hi, I just set up listmonk on NixOS and wanted to share a bit of a "user report" of the module. In the end I just ended up doing my own thing and not using the module but I did try to use it at first and it inspired my final result. But I figured it would be useful to share feedback for future improvements or in case someone else is hitting the same problems.
 
-diff --git a/pkgs/by-name/dp/dprint/package.nix b/pkgs/by-name/dp/dprint/package.nix
-index 76da0cdd957b..bc024552800a 100644
---- a/pkgs/by-name/dp/dprint/package.nix
-+++ b/pkgs/by-name/dp/dprint/package.nix
-@@ -11,7 +11,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dprint";
--  version = "0.50.0";
-+  version = "0.50.1";
- 
-   # Prefer repository rather than crate here
-   #   - They have Cargo.lock in the repository
-@@ -20,16 +20,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "dprint";
-     repo = "dprint";
-     tag = finalAttrs.version;
--    hash = "sha256-6AgbKH5f7N/yYqq7KBVHOqYbyuZkjFSaYwZwIXsgd9o=";
-+    hash = "sha256-Lt6CzSzppu5ULhzYN5FTCWtWK3AA4/8jRzXgQkU4Tco=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-OnrsuVK1gEDweldq+P8lDkkrHjklsG8MRpM0wqWsdlM=";
-+  cargoHash = "sha256-1opQaR3vbm/DpDY5oQ1VgA4nf0nCBknxfgOSPZQbtV4=";
- 
-   nativeBuildInputs = lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-     installShellFiles
-   ];
- 
-+  # Avoiding "Undefined symbols" such as "___unw_remove_find_dynamic_unwind_sections" since dprint 0.50.1
-+  # Adding "libunwind" in buildInputs did not resolve it.
-+  env.RUSTFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-C link-args=-Wl,-undefined,dynamic_lookup";
-+
-   cargoBuildFlags = [
-     "--package=dprint"
-     # Required only for dprint package tests; the binary is removed in postInstall.
+I'll probably just immediately close this issue. If there is lots of agreement we can always re-open and use it to track improvements (or just open another more focused issue on specific improvements).
+
+---
+
+The "critical failure" of the module I didn't want to store my SMTP password in the Nix store, and I didn't want to configure everything manually. This is seemingly incompatible with the module. There are two main reasons for this:
+
+1. The only way to configure the SMTP server declaratively is `services.listmonk.database.settings.smtp` which ends up in the Nix store.
+2. For declarative settings you need to use `services.listmonk.database.settings` but this forces the setting of `smtp` via the Nix store (it is an evaluation error if not provided).
+
+So basically if you want to use the declarative settings you are *required* to set `smtp` with it that requires putting the password in the Nix store.
+
+You can work around this by inserting your own SQL script and ordering it after the `ExecStartPre` scripts from the module but this seems too fragile and requires reimplementing ``services.listmonk.database.settings` SQL script and value encoding anyways. So for me it just made sense to ditch the module.
+
+This is basically a consequence of the 0.7.0 update which removed the ability to declaratively define most options in either the config file or environment variables. There is https://github.com/knadh/listmonk/issues/212 but it is closed and doesn't seem to be an upstream priority.
+
+Probably the easiest hook would be to to provide an SQL file to set settings. This would be guaranteed to run after the settings defined by this module. That way you can provide a garbage value like `services.listmonk.database.settings.smtp = [];` (or just make sure all pre-defined values have defaults). But for more flexibility arbitrary scripts could be run. I guess for that approach we would basically promise that `ExecStartPre = lib.mkAfter ...` runs after the DB setup (which is already the case today).
+
+Anther option that could be a little more polished is provide some sort of standard transformation from the environment file (or some other file) to the database. For example the user passes in a file (TSV? JSON?) and the module inserts it into the settings table on start. If the format is picked well the user doesn't have to worry about the encoding, database name, table or any of the other clutter that would need to be dealt with when creating a custom script.
+
+---
+
+cc: @RaitoBezarius @MarcelCoding
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/423855

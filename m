@@ -1,15 +1,17 @@
-From: "ananthb" <ananthb@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
-Date: Wed, 09 Jul 2025 21:39:22 +0000
-Message-ID: <422479.c3054157432@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 21:45:03 +0000
+Message-ID: <422479.r3003206609@nixpkgs.nixlore.dev>
 In-Reply-To: <422479@nixpkgs.nixlore.dev>
 References: <422479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#issuecomment-3054157432
-X-GitHub-Login: ananthb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#pullrequestreview-3003206609
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emaryn done
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

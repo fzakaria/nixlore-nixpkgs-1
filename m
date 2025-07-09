@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 4.3.8 -> 4.4.0
-Date: Wed, 09 Jul 2025 13:57:02 +0000
-Message-ID: <414502.c3052783565@nixpkgs.nixlore.dev>
-In-Reply-To: <414502@nixpkgs.nixlore.dev>
-References: <414502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add 25.05 release note for use of mkDefault in fileSystems
+Date: Wed, 09 Jul 2025 14:23:15 +0000
+Message-ID: <414467.c3052870301@nixpkgs.nixlore.dev>
+In-Reply-To: <414467@nixpkgs.nixlore.dev>
+References: <414467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414502#issuecomment-3052783565
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414467#issuecomment-3052870301
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks ❤️
+@Mic92 Friendly ping - [you requested this](https://github.com/NixOS/nixpkgs/pull/377406#issuecomment-2948513362) a month ago, I hope it's a quick merge?

@@ -1,33 +1,60 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] milkytracker: 1.05.01 -> 1.06
-Date: Wed, 09 Jul 2025 17:12:51 +0000
-Message-ID: <423482.rc2195535670@nixpkgs.nixlore.dev>
-In-Reply-To: <423482.rc2195505582@nixpkgs.nixlore.dev>
-References: <423482@nixpkgs.nixlore.dev> <423482.rc2195505582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] teleport_17: 17.5.3 -> 17.5.4; teleport_16: 16.5.11 -> 16.5.13
+Date: Wed, 09 Jul 2025 17:18:55 +0000
+Message-ID: <423289.c3053417203@nixpkgs.nixlore.dev>
+In-Reply-To: <423289@nixpkgs.nixlore.dev>
+References: <423289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423482#discussion_r2195535670
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423289#issuecomment-3053417203
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/milkytracker/package.nix b/pkgs/by-name/mi/milkytracker/package.nix
-> @@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
->    postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
->      install -Dm644 $src/resources/milkytracker.desktop $out/share/applications/milkytracker.desktop
->      install -Dm644 $src/resources/pictures/carton.png $out/share/pixmaps/milkytracker.png
-> -    install -Dm644 $src/resources/org.milkytracker.MilkyTracker.metainfo.xml $out/share/appdata/org.milkytracker.MilkyTracker.metainfo.xml
-> +    install -Dm644 resources/org.milkytracker.MilkyTracker.metainfo.xml $out/share/appdata/org.milkytracker.MilkyTracker.metainfo.xml
+## `nixpkgs-review` result
 
-> Is this change intentional?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Yes.
+Command: `nixpkgs-review pr 423289`
+Commit: `cfe8744d79862cf40b77ca315bee2644f61a834a`
 
-> If yes, why is it needed
+---
+### `x86_64-linux`
 
-The file gets generated in the build directory now: https://github.com/milkytracker/MilkyTracker/commit/a0fded90ebec15ce0d3b8309499e6e5d9d9a9718
+  :white_check_mark: 4 packages built:
 
-> should the above 2 be changed too?
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
 
-Nope, those are not generated from templates and already exist correctly in the source download.
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client

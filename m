@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes-helmPlugins.helm-diff: 3.12.2 -> 3.12.3
-Date: Wed, 09 Jul 2025 13:32:43 +0000
-Message-ID: <423677.merged.1752067963@nixpkgs.nixlore.dev>
-In-Reply-To: <423677@nixpkgs.nixlore.dev>
-References: <423677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] somo: init at 1.1.0
+Date: Wed, 09 Jul 2025 13:37:45 +0000
+Message-ID: <423741.rc2195062462@nixpkgs.nixlore.dev>
+In-Reply-To: <423741.rc2194999365@nixpkgs.nixlore.dev>
+References: <423741@nixpkgs.nixlore.dev> <423741.rc2194999365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423677
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423741#discussion_r2195062462
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44f1e9175a7bbd314901534a6a151671dfdf2f18.
+> diff --git a/pkgs/by-name/so/somo/package.nix b/pkgs/by-name/so/somo/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "Socket and port monitoring tool";
+> +    homepage = "https://github.com/theopfr/somo";
+> +    changelog = "https://github.com/theopfr/somo/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+
+Thank you for pointing out! I often forgot it :bow:

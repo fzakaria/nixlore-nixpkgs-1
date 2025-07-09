@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "twaldecker" <twaldecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313: cython and pyliblo with liblo throws cython-0.29.37.1 not supported for interpreter python3.13 error
-Date: Mon, 07 Jul 2025 17:10:42 +0000
-Message-ID: <389149.closed.1751908242@nixpkgs.nixlore.dev>
-In-Reply-To: <389149@nixpkgs.nixlore.dev>
-References: <389149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceedling: 1.0.0 -> 1.0.1
+Date: Wed, 09 Jul 2025 08:24:35 +0000
+Message-ID: <389312.c3051659388@nixpkgs.nixlore.dev>
+In-Reply-To: <389312@nixpkgs.nixlore.dev>
+References: <389312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389149
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389312#issuecomment-3051659388
+X-GitHub-Login: twaldecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I had no problems running it on my machine 👍

@@ -1,45 +1,20 @@
-From: "Stefan Boca" <stefan.r.boca@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tombi: 0.4.13 -> 0.4.25
-Date: Wed, 09 Jul 2025 00:58:54 +0000
-Message-ID: <423672.patch.3083ae18a18f@nixpkgs.nixlore.dev>
-In-Reply-To: <423672@nixpkgs.nixlore.dev>
-References: <423672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mozhi: 0-unstable-2025-04-14 -> 0-unstable-2025-06-25
+Date: Wed, 09 Jul 2025 01:00:55 +0000
+Message-ID: <423673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423672/commits/3083ae18a18f00c7ce6fa3d545c0dd9c02ab2854
-X-GitHub-Login: stefanboca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tombi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #423630.
 
-diff --git a/pkgs/by-name/to/tombi/package.nix b/pkgs/by-name/to/tombi/package.nix
-index 4ca2f3657fc2..b0452059e350 100644
---- a/pkgs/by-name/to/tombi/package.nix
-+++ b/pkgs/by-name/to/tombi/package.nix
-@@ -7,19 +7,19 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tombi";
--  version = "0.4.13";
-+  version = "0.4.25";
- 
-   src = fetchFromGitHub {
-     owner = "tombi-toml";
-     repo = "tombi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DYr9RtWV2Fs1YGQ5V00eACLerJSsm34mPYdmVWRKXSQ=";
-+    hash = "sha256-EVr4qybyLtGgNde0uuNoQYv2jugNGJups5HUcs7n4KI=";
-   };
- 
-   # Tests relies on the presence of network
-   doCheck = false;
-   cargoBuildFlags = [ "--package tombi-cli" ];
--  cargoHash = "sha256-JyYA/Bu1gcj7s5hxx9LOcrN28Klhz3Qy1SbGoWEiwnA=";
-+  cargoHash = "sha256-vtaif74fYBCP0AAL1NFXxHJ/casZGwTJsmwZLiWqY64=";
- 
-   postPatch = ''
-     substituteInPlace Cargo.toml \
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423673
+base-commit: 3afbfdfa2a79e7e557684dc51fc2a38a66c67197

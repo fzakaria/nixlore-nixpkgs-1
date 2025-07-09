@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.sddm: handleTest -> runTest
-Date: Wed, 09 Jul 2025 14:26:15 +0000
-Message-ID: <423698.r3001797359@nixpkgs.nixlore.dev>
-In-Reply-To: <423698@nixpkgs.nixlore.dev>
-References: <423698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: move phpPackage default into option
+Date: Wed, 09 Jul 2025 14:27:25 +0000
+Message-ID: <423792.r3001801384@nixpkgs.nixlore.dev>
+In-Reply-To: <423792@nixpkgs.nixlore.dev>
+References: <423792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423698#pullrequestreview-3001797359
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423792#pullrequestreview-3001801384
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Verified as suggested on x86_64-linux.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>

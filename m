@@ -1,15 +1,19 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] sage: unpin python, adapt to scipy 1.16 update
-Date: Wed, 09 Jul 2025 19:59:54 +0000
-Message-ID: <423832.merged.1752091194@nixpkgs.nixlore.dev>
-In-Reply-To: <423832@nixpkgs.nixlore.dev>
-References: <423832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naev: 0.12.5 -> 0.12.6
+Date: Wed, 09 Jul 2025 20:00:50 +0000
+Message-ID: <423883.r3002912604@nixpkgs.nixlore.dev>
+In-Reply-To: <423883@nixpkgs.nixlore.dev>
+References: <423883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423832
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423883#pullrequestreview-3002912604
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 628b32459229fa0fbfe6b5daac95281dff585a97.
+Approved.
+
+LGTM
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>

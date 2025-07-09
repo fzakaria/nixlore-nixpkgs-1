@@ -1,15 +1,16 @@
-From: "Nickolaus" <Nickolaus@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencommit: 3.2.7 -> 3.2.9
-Date: Wed, 09 Jul 2025 07:57:42 +0000
-Message-ID: <423185.c3051580092@nixpkgs.nixlore.dev>
-In-Reply-To: <423185@nixpkgs.nixlore.dev>
-References: <423185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchhg: use `lib.extendMkDerivation` and support `<pkg>.overrideAttrs`
+Date: Wed, 09 Jul 2025 07:58:24 +0000
+Message-ID: <423539.c3051581920@nixpkgs.nixlore.dev>
+In-Reply-To: <423539@nixpkgs.nixlore.dev>
+References: <423539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423185#issuecomment-3051580092
-X-GitHub-Login: Nickolaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423539#issuecomment-3051581920
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matteo-pacini I pushed the button in the github ui, since i thought that would have impact on the pipelines to complete...  i rebased the branch, merge-commit is gone, sry for the trouble
+Successfully created backport PR for `release-25.05`:
+- #423720

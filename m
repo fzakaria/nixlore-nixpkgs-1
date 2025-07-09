@@ -1,17 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.svgdigitizer: init at 0.12.6
-Date: Wed, 09 Jul 2025 12:23:42 +0000
-Message-ID: <423464.c3052465896@nixpkgs.nixlore.dev>
-In-Reply-To: <423464@nixpkgs.nixlore.dev>
-References: <423464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: fix cross-compilation issues
+Date: Wed, 09 Jul 2025 12:39:48 +0000
+Message-ID: <423545.rc2194924862@nixpkgs.nixlore.dev>
+In-Reply-To: <423545.patch.f085ad6d3a74@nixpkgs.nixlore.dev>
+References: <423545@nixpkgs.nixlore.dev> <423545.patch.f085ad6d3a74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423464#issuecomment-3052465896
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545#discussion_r2194924862
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also upstream released 0.12.6 last week but it depends on `pybtex==0.25` (#421011, looks annoying 😞).
+> diff --git a/pkgs/by-name/br/brltty/package.nix b/pkgs/by-name/br/brltty/package.nix
+> @@ -82,18 +84,32 @@ stdenv.mkDerivation rec {
+> [...]
+> +    CC_FOR_BUILD = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc";
+> +  };
+>  
+> -    # Some script needs a working tclsh shebang
+> -    patchShebangs .
+> +  preConfigure =
+> +    ''
+> +      substituteInPlace configure --replace "/sbin/ldconfig -n" "true"
 
-Thanks for the link @zhaofengli ! It turned out to be not that hard :). Now this PR includes the necessary updates and hence supersedes https://github.com/NixOS/nixpkgs/pull/421011 .
+```suggestion
+      substituteInPlace configure --replace-fail "/sbin/ldconfig -n" "true"
+```

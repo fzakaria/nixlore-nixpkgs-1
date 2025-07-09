@@ -1,31 +1,21 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python313Packages.mlx: 0.21.1 -> 0.26.3
-Date: Wed, 09 Jul 2025 16:33:04 +0000
-Message-ID: <410209.c3053300000@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 21:21:50 +0000
+Message-ID: <410209.r3003147879@nixpkgs.nixlore.dev>
 In-Reply-To: <410209@nixpkgs.nixlore.dev>
 References: <410209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410209#issuecomment-3053300000
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410209#pullrequestreview-3003147879
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+LGTM, could build on aarch64-darwin.
 
-Command: `nixpkgs-review pr 410209`
+Thanks you! :tada:
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16174718407
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.mlx
-- python312Packages.mlx.dist
-- python313Packages.mlx
-- python313Packages.mlx.dist
+Reviewed-by: phaer <phaer@users.noreply.github.com>

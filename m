@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Freecad: fix build with vtk 9.5
-Date: Wed, 09 Jul 2025 09:12:37 +0000
-Message-ID: <421276.merged.1752052357@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 09:13:11 +0000
+Message-ID: <421276.c3051821811@nixpkgs.nixlore.dev>
 In-Reply-To: <421276@nixpkgs.nixlore.dev>
 References: <421276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421276
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421276#issuecomment-3051821811
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48d2430d300d9b99eb7bf9dec715afe27fdc7522.
+merge bot only works for trusted PR authors, such as r-ryantm

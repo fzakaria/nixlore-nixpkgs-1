@@ -1,59 +1,50 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pytraccar: 2.1.1 -> 3.0.0
-Date: Wed, 09 Jul 2025 21:26:29 +0000
-Message-ID: <423893.c3054103754@nixpkgs.nixlore.dev>
-In-Reply-To: <423893@nixpkgs.nixlore.dev>
-References: <423893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] theharvester: 4.8.0 -> 4.8.1
+Date: Wed, 09 Jul 2025 21:27:02 +0000
+Message-ID: <423899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423893#issuecomment-3054103754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423899
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/laramies/theharvester/compare/refs/tags/4.8.0...refs/tags/4.8.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/laramies/theHarvester/releases/tag/4.8.1
 
-Command: `nixpkgs-review pr 423893`
-Commit: `8232ecf4022fb55986d1d51fae879296329cc299`
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- home-assistant-component-tests.traccar_server
-
-  :white_check_mark: 3 packages built:
-
-- home-assistant-component-tests.traccar
-- python313Packages.pytraccar
-- python313Packages.pytraccar.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-home-assistant-component-tests.traccar_server
-<pre>    return self._bind(args, kwargs)
-           ~~~~~~~~~~^^^^^^^^^^^^^^
-  File "/nix/store/sd81bvmch7njdpwx3lkjslixcbj5mivz-python3-3.13.4/lib/python3.13/inspect.py", line 3263, in _bind
-    raise TypeError('missing a required argument: {arg!r}'. \
-                    format(arg=param_name)) from None
-TypeError: missing a required argument: 'token'
---------------------------- snapshot report summary ----------------------------
-3 snapshots unused.
-
-Re-run pytest with --snapshot-update to delete unused snapshots.
-=========================== short test summary info ============================
-FAILED tests/components/traccar_server/test_config_flow.py::test_form - AssertionError: assert <FlowResultType.FORM: 'form'> is <FlowResultType.CRE...
-FAILED tests/components/traccar_server/test_config_flow.py::test_form_cannot_connect[TraccarException-cannot_connect] - AssertionError: assert {'base': 'unknown'} == {'base': 'cannot_connect'}
-FAILED tests/components/traccar_server/test_config_flow.py::test_form_cannot_connect[Exception-unknown] - AssertionError: assert <FlowResultType.FORM: 'form'> is <FlowResultType.CRE...
-FAILED tests/components/traccar_server/test_config_flow.py::test_options - assert False
-FAILED tests/components/traccar_server/test_config_flow.py::test_abort_already_configured - assert False
-FAILED tests/components/traccar_server/test_diagnostics.py::test_entry_diagnostics - AssertionError
-FAILED tests/components/traccar_server/test_diagnostics.py::test_device_diagnostics - assert 0 == 1
-FAILED tests/components/traccar_server/test_diagnostics.py::test_device_diagnostics_with_disabled_entity - assert 0 == 1
-============================== 8 failed in 0.42s ===============================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/423899
+base-commit: 422d591b73f1836ca5ce88d0d0480265cf795de1

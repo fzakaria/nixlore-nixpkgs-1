@@ -1,37 +1,23 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nagstamon: add missing dependency and add myself as maintainer
+Subject: =?utf-8?q?Re:_[PATCH_00/17]_clickhouse:_25.3.5.42_=E2=86=92_25.7.4.11?=
 Date: Wed, 09 Jul 2025 18:25:37 +0000
-Message-ID: <423811.c3053599779@nixpkgs.nixlore.dev>
-In-Reply-To: <423811@nixpkgs.nixlore.dev>
-References: <423811@nixpkgs.nixlore.dev>
+Message-ID: <423835.rc2195711005@nixpkgs.nixlore.dev>
+In-Reply-To: <423835.patch.96ded83be658@nixpkgs.nixlore.dev>
+References: <423835@nixpkgs.nixlore.dev> <423835.patch.96ded83be658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423811#issuecomment-3053599779
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423835#discussion_r2195711005
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/clickhouse/base.nix b/nixos/tests/clickhouse/base.nix
+> @@ -1,10 +1,13 @@
+> -{ pkgs, ... }:
+> +{ pkgs, package, ... }:
+>  {
+>    name = "clickhouse";
+>    meta.maintainers = with pkgs.lib.maintainers; [ jpds ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 423811`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16177150422
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- nagstamon
-- nagstamon.dist
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- nagstamon
-- nagstamon.dist
+Could you add me as a maintainer too please.

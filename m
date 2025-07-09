@@ -1,15 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuitime: init at 1.0.1
-Date: Wed, 09 Jul 2025 10:49:45 +0000
-Message-ID: <423674.c3052165003@nixpkgs.nixlore.dev>
-In-Reply-To: <423674@nixpkgs.nixlore.dev>
-References: <423674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.laspy: Add fast lazrs backend
+Date: Wed, 09 Jul 2025 10:51:05 +0000
+Message-ID: <423671.c3052170356@nixpkgs.nixlore.dev>
+In-Reply-To: <423671@nixpkgs.nixlore.dev>
+References: <423671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423674#issuecomment-3052165003
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423671#issuecomment-3052170356
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you are looking for the feature rather than a software, there is already clock-rs packaged in nixpkgs that seems to do the same thing
+> Requested few small changes.
+
+@imincik Done.
+
+> What about adding both laspy and lazrs under geospatial team maintenance ?
+
+Done.

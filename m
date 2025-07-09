@@ -1,17 +1,20 @@
-From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-lint: add maintainer robsliwi
-Date: Wed, 09 Jul 2025 18:15:42 +0000
-Message-ID: <423853.r3002628188@nixpkgs.nixlore.dev>
-In-Reply-To: <423853@nixpkgs.nixlore.dev>
-References: <423853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] dprint: 0.50.0 -> 0.50.1 by adjusting RUSTFLAGS on darwin
+Date: Wed, 09 Jul 2025 18:18:14 +0000
+Message-ID: <423854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423853#pullrequestreview-3002628188
-X-GitHub-Login: HarisDotParis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423854
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #422610.
 
-Reviewed-by: HarisDotParis <HarisDotParis@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423854
+base-commit: e4c377c1b8624a709f77c23330f2c0328fdc7776

@@ -1,15 +1,17 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: add option enabledApps
-Date: Wed, 09 Jul 2025 14:21:17 +0000
-Message-ID: <413422.c3052863528@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 15:41:29 +0000
+Message-ID: <413422.r3002065613@nixpkgs.nixlore.dev>
 In-Reply-To: <413422@nixpkgs.nixlore.dev>
 References: <413422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413422#issuecomment-3052863528
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413422#pullrequestreview-3002065613
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not breaking as it is a new option witch if used ackts like an allow-list, so yes you have to be explizite but thats exactly what this aims for ... to have the app state explizite defined
+I must say that I'm not very comfortable in doing this: first of all, this is clearly managing the state instead of the configuration of Nextcloud (I know that the boundaries are blurry in the case of Nextcloud). And the code for this is yet another bash monstrosity we have to maintain.
+
+On top of that, I don't really understand the use-case for this: the iteration cycle for enabling/disabling single apps in contrast to clicking a button in the admin UI is pretty huge I'd argue.

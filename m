@@ -1,15 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcegit: 2025.23 -> 2025.25
-Date: Wed, 09 Jul 2025 11:14:56 +0000
-Message-ID: <423690.merged.1752059696@nixpkgs.nixlore.dev>
-In-Reply-To: <423690@nixpkgs.nixlore.dev>
-References: <423690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/geospatial: update team description
+Date: Wed, 09 Jul 2025 11:22:38 +0000
+Message-ID: <423724.c3052264034@nixpkgs.nixlore.dev>
+In-Reply-To: <423724@nixpkgs.nixlore.dev>
+References: <423724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423690
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423724#issuecomment-3052264034
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45c69675ca36db29f6326ad30070190f6e1f36fb.
+> What do you mean by "remote sensing"? (anyway fine by me :-))
+
+OTB, Saga, LiDAR software, ...
+
+https://gisgeography.com/best-remote-sensing-software/

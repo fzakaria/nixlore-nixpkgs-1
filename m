@@ -1,32 +1,63 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.plv8: fix meta.changelog
-Date: Wed, 09 Jul 2025 14:53:13 +0000
-Message-ID: <423803.patch.89e61ffdd6ce@nixpkgs.nixlore.dev>
-In-Reply-To: <423803@nixpkgs.nixlore.dev>
-References: <423803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.gassist-text: 0.0.12 -> 0.0.14
+Date: Wed, 09 Jul 2025 14:53:39 +0000
+Message-ID: <423583.c3052968702@nixpkgs.nixlore.dev>
+In-Reply-To: <423583@nixpkgs.nixlore.dev>
+References: <423583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423803/commits/89e61ffdd6cead0c7f0573f1ddb0488a90f78562
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423583#issuecomment-3052968702
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b5ba681ba9510981a2846c189e998d16d53b3137)
----
- pkgs/servers/sql/postgresql/ext/plv8/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result for [#423583](https://github.com/NixOS/nixpkgs/pull/423583)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/plv8/package.nix b/pkgs/servers/sql/postgresql/ext/plv8/package.nix
-index 73e0288c0a77..c023eaf8c163 100644
---- a/pkgs/servers/sql/postgresql/ext/plv8/package.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plv8/package.nix
-@@ -132,7 +132,7 @@ postgresqlBuildExtension (finalAttrs: {
-   meta = {
-     description = "V8 Engine Javascript Procedural Language add-on for PostgreSQL";
-     homepage = "https://plv8.github.io/";
--    changelog = "https://github.com/plv8/plv8/blob/r${finalAttrs.version}/Changes";
-+    changelog = "https://github.com/plv8/plv8/blob/v${finalAttrs.version}/Changes";
-     maintainers = [ ];
-     platforms = postgresql.meta.platforms;
-     license = lib.licenses.postgresql;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423583 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16172467736
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.google_assistant_sdk
+- python312Packages.gassist-text
+- python312Packages.gassist-text.dist
+- python313Packages.gassist-text
+- python313Packages.gassist-text.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.google_assistant_sdk
+- python312Packages.gassist-text
+- python312Packages.gassist-text.dist
+- python313Packages.gassist-text
+- python313Packages.gassist-text.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.gassist-text
+- python312Packages.gassist-text.dist
+- python313Packages.gassist-text
+- python313Packages.gassist-text.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.gassist-text
+- python312Packages.gassist-text.dist
+- python313Packages.gassist-text
+- python313Packages.gassist-text.dist

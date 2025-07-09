@@ -1,17 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: add option enabledApps
-Date: Wed, 09 Jul 2025 15:58:36 +0000
-Message-ID: <413422.c3053187440@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 16:06:26 +0000
+Message-ID: <413422.c3053215747@nixpkgs.nixlore.dev>
 In-Reply-To: <413422@nixpkgs.nixlore.dev>
 References: <413422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413422#issuecomment-3053187440
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413422#issuecomment-3053215747
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What about https://github.com/nextcloud/server/blob/3da74810b53947cf57b8e12fcca75f325fbe62a4/core/shipped.json#L57? AFAICT ...
-
-@provokateurin adding the default value makes the explizite nature incomplete ... but what we can do is extend the option description so to link to the default enabled apps ...
+I must agree with @ma27 here. While it is annoying how Nextcloud mixes state and config, this definitely goes beyond config. We already have a way to add apps and have them enabled automatically. I feel like anything beyond that is not really necessary, since you can just use the web interface or occ to manage the rest of the state.

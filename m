@@ -1,31 +1,54 @@
 From: "ern775" <eren.demir2479090@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] fix release-notes
-Date: Wed, 09 Jul 2025 10:40:03 +0000
-Message-ID: <423745.patch.8124fff1e879@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] Minor fixes
+Date: Wed, 09 Jul 2025 10:40:04 +0000
+Message-ID: <423745.patch.4b5146dd8a0f@nixpkgs.nixlore.dev>
 In-Reply-To: <423745@nixpkgs.nixlore.dev>
 References: <423745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423745/commits/8124fff1e879ab19f68fae4bfaef3cff5f896a31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423745/commits/4b5146dd8a0fb08879931aba98ae4c08089fb095
 X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: yorenapu <reamflomjaisknuk@outlook.com>
 ---
- nixos/doc/manual/release-notes/rl-2511.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/om/omenrgb/package.nix            | 8 ++++----
+ pkgs/os-specific/linux/hp-omen-wmi/default.nix | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index b344057abcea..2cdd435c76cf 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -56,7 +56,7 @@
+diff --git a/pkgs/by-name/om/omenrgb/package.nix b/pkgs/by-name/om/omenrgb/package.nix
+index a2975a8f7dc6..c2075a91e002 100644
+--- a/pkgs/by-name/om/omenrgb/package.nix
++++ b/pkgs/by-name/om/omenrgb/package.nix
+@@ -51,12 +51,12 @@ stdenv.mkDerivation {
+     cp backlight.rules $out/etc/udev/rules.d/81-backlight.rules
+   '';
  
- - [Sharkey](https://joinsharkey.org), a Sharkish microblogging platform. Available as [services.sharkey](#opt-services.sharkey.enable).
- 
--- [omenrgb](https://github.com/lemogne/omenrgb), a kernel module for controlling HP Omen laptop keyboard backlights. Available as [hardware.omenrgb](#opt-hardware.omenrgb)
-+- [omenrgb](https://github.com/lemogne/omenrgb), a kernel module for controlling HP Omen laptop keyboard backlights. Available as [hardware.omenrgb](#opt-hardware.omenrgb.enable)
- 
- - [mautrix-discord](https://github.com/mautrix/discord), a Matrix-Discord puppeting/relay bridge. Available as [services.mautrix-discord](#opt-services.mautrix-discord.enable).
+-  meta = with lib; {
++  meta = {
+     description = "GUI for controlling RGB lighting on OMEN laptops for Linux";
+     homepage = "https://github.com/lemogne/omenrgb";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ ern775 ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ern775 ];
+     mainProgram = "omenrgb";
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
+   };
+ }
+diff --git a/pkgs/os-specific/linux/hp-omen-wmi/default.nix b/pkgs/os-specific/linux/hp-omen-wmi/default.nix
+index 50a202dd1b46..6bdd44d1eaaf 100644
+--- a/pkgs/os-specific/linux/hp-omen-wmi/default.nix
++++ b/pkgs/os-specific/linux/hp-omen-wmi/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "ranisalt";
+     repo = "hp-omen-linux-module";
+-    rev = "${version}";
++    tag = "${version}";
+     hash = "sha256-IOXHzcCB0n1InMjeIu3XYEJ4bhbHS3NIlS8/+4XIwkQ=";
+   };
  

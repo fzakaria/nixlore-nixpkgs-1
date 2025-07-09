@@ -1,27 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ao3downloader: init at 2025.6.1
-Date: Wed, 09 Jul 2025 01:06:58 +0000
-Message-ID: <419739.rc2193698262@nixpkgs.nixlore.dev>
-In-Reply-To: <419739.rc2193625672@nixpkgs.nixlore.dev>
-References: <419739@nixpkgs.nixlore.dev> <419739.rc2193625672@nixpkgs.nixlore.dev>
+Subject: Re: Can't create any project in UnityHub
+Date: Wed, 09 Jul 2025 02:58:18 +0000
+Message-ID: <419634.c3050949968@nixpkgs.nixlore.dev>
+In-Reply-To: <419634@nixpkgs.nixlore.dev>
+References: <419634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419739#discussion_r2193698262
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419634#issuecomment-3050949968
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pdfquery/default.nix b/pkgs/development/python-modules/pdfquery/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  pyquery,
-> +  roman,
-> +  six,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pdfquery";
-> +  version = "0.4.3";
-
-I really thought I had tried that and it still failed, but I just tried again and it worked. Must have put it in the wrong list.
+@aabizri how are you symlinking libxml? I can't get it to work with symlink, maybe im doing it wrong

@@ -1,316 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name/{i,j,k,l}*: migrate to format = "pyproject"
-Date: Wed, 09 Jul 2025 21:05:07 +0000
-Message-ID: <423826.c3054015252@nixpkgs.nixlore.dev>
-In-Reply-To: <423826@nixpkgs.nixlore.dev>
-References: <423826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.7.19 -> 0.7.20
+Date: Wed, 09 Jul 2025 21:05:13 +0000
+Message-ID: <423891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423826#issuecomment-3054015252
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423891
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/astral-sh/uv/releases/tag/0.7.20
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Cool new feature for `uv` is `uv add --workspace` for adding path dependencies as workspace members, build-backend has not changed.
 
-Command: `nixpkgs-review pr 423826`
-Commit: `85a0954aa8c56734216d5401e44340ce22bb5c2e`
+## Things done
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 79 packages built:
-
-- freeipa
-- heroic
-- heroic-unwrapped
-- i3a
-- i3a.dist
-- i3minator
-- i3minator.dist
-- ibus-theme-tools
-- ibus-theme-tools.dist
-- imdshift
-- imdshift.dist
-- imgp
-- imgp.dist
-- inkcut
-- inkcut.dist
-- inkscape-extensions.inkcut
-- inql
-- inql.dist
-- invoice2data
-- invoice2data.dist
-- iotop
-- iotop.dist
-- ipgrep
-- ipgrep.dist
-- isolyzer
-- isolyzer.dist
-- isrcsubmit
-- isrcsubmit.dist
-- jelly
-- jelly.dist
-- jiten
-- jiten.dist
-- jnitrace
-- jnitrace.dist
-- joystickwake
-- joystickwake.dist
-- kanjidraw
-- kanjidraw.dist
-- kas
-- kas.dist
-- kazam
-- kazam.dist
-- kb
-- kb.dist
-- kernel-hardening-checker
-- kernel-hardening-checker.dist
-- keymapviz
-- keymapviz.dist
-- khard
-- khard.dist
-- konsave
-- konsave.dist
-- krakenx
-- krakenx.dist
-- labelImg
-- labelImg.dist
-- lbdb
-- legendary-heroic
-- legendary-heroic.dist
-- legit
-- legit.dist
-- lerpn
-- lerpn.dist
-- lesscpy
-- lesscpy.dist
-- lesspass-cli
-- lesspass-cli.dist
-- lieer
-- lieer.dist
-- lil-pwny
-- lil-pwny.dist
-- lndmanage
-- lndmanage.dist
-- log4shell-detector
-- log4shell-detector.dist
-- loxodo
-- loxodo.dist
-- lxd-image-server
-- lxd-image-server.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 77 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- freeipa
-- i3a
-- i3a.dist
-- i3minator
-- i3minator.dist
-- ibus-theme-tools
-- ibus-theme-tools.dist
-- imdshift
-- imdshift.dist
-- imgp
-- imgp.dist
-- inkcut
-- inkcut.dist
-- inkscape-extensions.inkcut
-- inql
-- inql.dist
-- invoice2data
-- invoice2data.dist
-- iotop
-- iotop.dist
-- ipgrep
-- ipgrep.dist
-- isolyzer
-- isolyzer.dist
-- isrcsubmit
-- isrcsubmit.dist
-- jelly
-- jelly.dist
-- jiten
-- jiten.dist
-- jnitrace
-- jnitrace.dist
-- joystickwake
-- joystickwake.dist
-- kanjidraw
-- kanjidraw.dist
-- kas
-- kas.dist
-- kazam
-- kazam.dist
-- kb
-- kb.dist
-- kernel-hardening-checker
-- kernel-hardening-checker.dist
-- keymapviz
-- keymapviz.dist
-- khard
-- khard.dist
-- konsave
-- konsave.dist
-- krakenx
-- krakenx.dist
-- labelImg
-- labelImg.dist
-- lbdb
-- legendary-heroic
-- legendary-heroic.dist
-- legit
-- legit.dist
-- lerpn
-- lerpn.dist
-- lesscpy
-- lesscpy.dist
-- lesspass-cli
-- lesspass-cli.dist
-- lieer
-- lieer.dist
-- lil-pwny
-- lil-pwny.dist
-- lndmanage
-- lndmanage.dist
-- log4shell-detector
-- log4shell-detector.dist
-- loxodo
-- loxodo.dist
-- lxd-image-server
-- lxd-image-server.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 58 packages built:
-
-- i3a
-- i3a.dist
-- ibus-theme-tools
-- ibus-theme-tools.dist
-- imdshift
-- imdshift.dist
-- imgp
-- imgp.dist
-- inkcut
-- inkcut.dist
-- inkscape-extensions.inkcut
-- inql
-- inql.dist
-- invoice2data
-- invoice2data.dist
-- ipgrep
-- ipgrep.dist
-- isolyzer
-- isolyzer.dist
-- isrcsubmit
-- isrcsubmit.dist
-- jelly
-- jelly.dist
-- jiten
-- jiten.dist
-- jnitrace
-- jnitrace.dist
-- kanjidraw
-- kanjidraw.dist
-- kas
-- kas.dist
-- kb
-- kb.dist
-- kernel-hardening-checker
-- kernel-hardening-checker.dist
-- keymapviz
-- keymapviz.dist
-- khard
-- khard.dist
-- lbdb
-- legendary-heroic
-- legendary-heroic.dist
-- legit
-- legit.dist
-- lerpn
-- lerpn.dist
-- lesscpy
-- lesscpy.dist
-- lesspass-cli
-- lesspass-cli.dist
-- lieer
-- lieer.dist
-- lil-pwny
-- lil-pwny.dist
-- lndmanage
-- lndmanage.dist
-- log4shell-detector
-- log4shell-detector.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 58 packages built:
-
-- i3a
-- i3a.dist
-- ibus-theme-tools
-- ibus-theme-tools.dist
-- imdshift
-- imdshift.dist
-- imgp
-- imgp.dist
-- inkcut
-- inkcut.dist
-- inkscape-extensions.inkcut
-- inql
-- inql.dist
-- invoice2data
-- invoice2data.dist
-- ipgrep
-- ipgrep.dist
-- isolyzer
-- isolyzer.dist
-- isrcsubmit
-- isrcsubmit.dist
-- jelly
-- jelly.dist
-- jiten
-- jiten.dist
-- jnitrace
-- jnitrace.dist
-- kanjidraw
-- kanjidraw.dist
-- kas
-- kas.dist
-- kb
-- kb.dist
-- kernel-hardening-checker
-- kernel-hardening-checker.dist
-- keymapviz
-- keymapviz.dist
-- khard
-- khard.dist
-- lbdb
-- legendary-heroic
-- legendary-heroic.dist
-- legit
-- legit.dist
-- lerpn
-- lerpn.dist
-- lesscpy
-- lesscpy.dist
-- lesspass-cli
-- lesspass-cli.dist
-- lieer
-- lieer.dist
-- lil-pwny
-- lil-pwny.dist
-- lndmanage
-- lndmanage.dist
-- log4shell-detector
-- log4shell-detector.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/423891
+base-commit: 48226493bf754716e2b7c4bfabf198afb30b29fd

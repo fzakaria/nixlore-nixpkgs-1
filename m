@@ -1,34 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] opencode: 0.1.194 -> 0.2.33
-Date: Wed, 09 Jul 2025 11:12:03 +0000
-Message-ID: <423443.c3052231454@nixpkgs.nixlore.dev>
-In-Reply-To: <423443@nixpkgs.nixlore.dev>
-References: <423443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.05] python313Packages.pyliblo: switch to pyliblo3 fork
+Date: Wed, 09 Jul 2025 11:17:02 +0000
+Message-ID: <423263.merged.1752059822@nixpkgs.nixlore.dev>
+In-Reply-To: <423263@nixpkgs.nixlore.dev>
+References: <423263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423443#issuecomment-3052231454
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423263
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 423443`
-Commit: `afa0c5dc82ec21b74169e1cf9d8787abcac976da`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+Merged into release-25.05 as 6878f134c01ad639369f93cc56517eb99d051a98.

@@ -1,17 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yosys*: cleanup, update
-Date: Mon, 07 Jul 2025 11:43:06 +0000
-Message-ID: <397611.c3044658746@nixpkgs.nixlore.dev>
-In-Reply-To: <397611@nixpkgs.nixlore.dev>
-References: <397611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] peertube: 7.0.1 -> 7.2.1
+Date: Wed, 09 Jul 2025 17:17:38 +0000
+Message-ID: <397648.rc2195549518@nixpkgs.nixlore.dev>
+In-Reply-To: <397648.rc2129940157@nixpkgs.nixlore.dev>
+References: <397648@nixpkgs.nixlore.dev> <397648.rc2129940157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397611#issuecomment-3044658746
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397648#discussion_r2195549518
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The outdated comment on fix-clang-build.patch should probably be removed, but otherwise LGTM.
+> diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
+> @@ -106,6 +106,42 @@ stdenv.mkDerivation rec {
+>      cd ~/client
+>      yarn config --offline set yarn-offline-mirror $yarnOfflineCacheClient
+>      yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
+> +
+> +    substituteInPlace package.json \
+> +      --replace-fail '"sass-embedded":' '"sass":'
 
-Thanks! Removed/
+i think this can be remove now.

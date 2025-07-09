@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2025-03-01 -> 8.2-unstable-2025-06-22
-Date: Wed, 09 Jul 2025 23:00:04 +0000
-Message-ID: <423782.c3054366837@nixpkgs.nixlore.dev>
-In-Reply-To: <423782@nixpkgs.nixlore.dev>
-References: <423782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx: add linux support, clean up
+Date: Wed, 09 Jul 2025 23:07:54 +0000
+Message-ID: <423575.rc2196160701@nixpkgs.nixlore.dev>
+In-Reply-To: <423575.rc2196089294@nixpkgs.nixlore.dev>
+References: <423575@nixpkgs.nixlore.dev> <423575.rc2196089294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423782#issuecomment-3054366837
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423575#discussion_r2196160701
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
+> @@ -46,13 +43,10 @@ let
+> [...]
+>      };
+>  
+> -    patches = [
+> -      (replaceVars ./darwin-build-fixes.patch {
+> -        sdkVersion = apple-sdk_14.version;
+> -      })
+> -    ];
+> -
+
+Excellent.

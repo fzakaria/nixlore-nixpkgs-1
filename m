@@ -1,54 +1,94 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixosTests.go-camo: handleTest -> runTest, go-camo: link nixos test
-Date: Wed, 09 Jul 2025 04:40:00 +0000
-Message-ID: <423699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.go-camo: handleTest -> runTest
+Date: Wed, 09 Jul 2025 04:40:01 +0000
+Message-ID: <423699.patch.ffbaf47a7284@nixpkgs.nixlore.dev>
+In-Reply-To: <423699@nixpkgs.nixlore.dev>
+References: <423699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423699/commits/ffbaf47a7284c485d44c0a5ff8245eeb9521d39f
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes 0 rebuilds.
-
-Run the following commands on a698ac12 (master) and eafdc22a84a500f9ab4c2b2e1c4ab50f9653d520 (this PR) and compare outputs, note that the derivations are the same.
-```
-nix eval --read-only .#nixosTests.go-camo
-```
-Related to #386873.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/go-camo.nix   | 52 ++++++++++++++++-----------------------
+ 2 files changed, 22 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423699
-base-commit: 5de825150d4e40b059bfaef46968083134ef89c8
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4fd1c64693ac..a6c84fe08ba6 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -605,7 +605,7 @@ in
+   gns3-server = runTest ./gns3-server.nix;
+   gnupg = runTest ./gnupg.nix;
+   goatcounter = runTest ./goatcounter.nix;
+-  go-camo = handleTest ./go-camo.nix { };
++  go-camo = runTest ./go-camo.nix;
+   go-neb = runTest ./go-neb.nix;
+   gobgpd = runTest ./gobgpd.nix;
+   gocd-agent = runTest ./gocd-agent.nix;
+diff --git a/nixos/tests/go-camo.nix b/nixos/tests/go-camo.nix
+index f53d5417ce74..d68bbde537b5 100644
+--- a/nixos/tests/go-camo.nix
++++ b/nixos/tests/go-camo.nix
+@@ -1,36 +1,26 @@
++{ lib, ... }:
++let
++  key_val = "12345678";
++in
+ {
+-  system ? builtins.currentSystem,
+-  config ? { },
+-  pkgs ? import ../.. { inherit system config; },
+-}:
++  name = "go-camo-file-key";
++  meta = {
++    maintainers = [ lib.maintainers.viraptor ];
++  };
+ 
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-
+-{
+-  gocamo_file_key =
+-    let
+-      key_val = "12345678";
+-    in
+-    makeTest {
+-      name = "go-camo-file-key";
+-      meta = {
+-        maintainers = [ pkgs.lib.maintainers.viraptor ];
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.go-camo = {
++        enable = true;
++        keyFile = pkgs.writeText "foo" key_val;
+       };
+-
+-      nodes.machine =
+-        { config, pkgs, ... }:
+-        {
+-          services.go-camo = {
+-            enable = true;
+-            keyFile = pkgs.writeText "foo" key_val;
+-          };
+-        };
+-
+-      # go-camo responds to http requests
+-      testScript = ''
+-        machine.wait_for_unit("go-camo.service")
+-        machine.wait_for_open_port(8080)
+-        machine.succeed("curl http://localhost:8080")
+-      '';
+     };
++
++  # go-camo responds to http requests
++  testScript = ''
++    machine.wait_for_unit("go-camo.service")
++    machine.wait_for_open_port(8080)
++    machine.succeed("curl http://localhost:8080")
++  '';
+ }

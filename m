@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] znc: 1.10.0 -> 1.10.1
-Date: Wed, 09 Jul 2025 16:46:59 +0000
-Message-ID: <423838.patch.1b88d69bfeed@nixpkgs.nixlore.dev>
-In-Reply-To: <423838@nixpkgs.nixlore.dev>
-References: <423838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] extract_otp_secrets: init at 2.11.0 + dependencies
+Date: Wed, 09 Jul 2025 16:47:08 +0000
+Message-ID: <423777.rc2195491308@nixpkgs.nixlore.dev>
+In-Reply-To: <423777.patch.5638c458ef84@nixpkgs.nixlore.dev>
+References: <423777@nixpkgs.nixlore.dev> <423777.patch.5638c458ef84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423838/commits/1b88d69bfeed4f8618766e5a8adc9eff6a0e326f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423777#discussion_r2195491308
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/znc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ex/extract_otp_secrets/package.nix b/pkgs/by-name/ex/extract_otp_secrets/package.nix
+> @@ -0,0 +1,89 @@
+> +{
+> +  pkgs,
 
-diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
-index dff22b594a30..478325dd720c 100644
---- a/pkgs/applications/networking/znc/default.nix
-+++ b/pkgs/applications/networking/znc/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "znc";
--  version = "1.10.0";
-+  version = "1.10.1";
- 
-   src = fetchurl {
-     url = "https://znc.in/releases/archive/znc-${finalAttrs.version}.tar.gz";
--    hash = "sha256-vmWtm2LvVFp+lIby90E07cU7pROtQ6adnYtHZgUzaxk=";
-+    hash = "sha256-Tm52hR2/JgYYWXK1PsXeytaP5TtjpW5N+LizwKbEaAA=";
-   };
- 
-   postPatch = ''
+```suggestion
+
+```
+A rookie mistake: don't use `pkgs` inside `callPackage`, it already has all `pkgs` in its scope

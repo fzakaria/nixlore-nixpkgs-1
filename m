@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] game-music-emu: 0.6.3 -> 0.6.4 | source migration
-Date: Wed, 09 Jul 2025 10:41:22 +0000
-Message-ID: <415836.closed.1752057682@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jul 2025 10:41:23 +0000
+Message-ID: <415836.reopened.1752057683@nixpkgs.nixlore.dev>
 In-Reply-To: <415836@nixpkgs.nixlore.dev>
 References: <415836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

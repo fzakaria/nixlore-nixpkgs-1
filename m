@@ -1,48 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] somo: init at 1.1.0
-Date: Wed, 09 Jul 2025 10:41:10 +0000
-Message-ID: <423741.c3052138859@nixpkgs.nixlore.dev>
-In-Reply-To: <423741@nixpkgs.nixlore.dev>
-References: <423741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] omenrgb: init at rebase-16.5
+Date: Wed, 09 Jul 2025 10:43:04 +0000
+Message-ID: <423745.rc2194688168@nixpkgs.nixlore.dev>
+In-Reply-To: <423745.patch.badfc494a981@nixpkgs.nixlore.dev>
+References: <423745@nixpkgs.nixlore.dev> <423745.patch.badfc494a981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423741#issuecomment-3052138859
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423745#discussion_r2194688168
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/hardware/omenrgb.nix b/nixos/modules/hardware/omenrgb.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    environment = {
+> +      systemPackages = [
+> +        cfg.package
+> +        pkgs.gtk3
+> +      ];
+> +
+> +      variables = {
+> +        GSETTINGS_SCHEMA_DIR = "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}/glib-2.0/schemas";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 423741`
-Commit: `68d908ef46401199959ae3955bdd7a6dc8bb17d5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- somo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- somo
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- somo
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- somo
+Absolutely not, use wrapGAppsHook.

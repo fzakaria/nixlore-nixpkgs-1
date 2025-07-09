@@ -1,49 +1,51 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graylog-6_3: init at 6.3.2
-Date: Wed, 09 Jul 2025 13:28:49 +0000
-Message-ID: <423783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graylog-6_3: init at 6.3.2
+Date: Wed, 09 Jul 2025 13:28:50 +0000
+Message-ID: <423783.patch.0c7d6b3f7b27@nixpkgs.nixlore.dev>
+In-Reply-To: <423783@nixpkgs.nixlore.dev>
+References: <423783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423783/commits/0c7d6b3f7b27d971d7eb31f71c8a8c44e278c268
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Graylog 6.3 with its current version `6.3.1`. Changes since version 6.2 are described in the [changelog](https://go2docs.graylog.org/current/changelogs/changelog.html#Graylog631).
-Additionally, breaking changes are summarized in the [migration guide](https://go2docs.graylog.org/current/upgrading_graylog/upgrade_to_graylog_6.3.htm).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/tools/misc/graylog/6.3.nix | 10 ++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/tools/misc/graylog/6.3.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423783
-base-commit: 0d9bcf4d56844168da8ea9d32b01eed507bb0371
+diff --git a/pkgs/tools/misc/graylog/6.3.nix b/pkgs/tools/misc/graylog/6.3.nix
+new file mode 100644
+index 000000000000..b843370ed607
+--- /dev/null
++++ b/pkgs/tools/misc/graylog/6.3.nix
+@@ -0,0 +1,10 @@
++{ callPackage, lib, ... }:
++let
++  buildGraylog = callPackage ./graylog.nix { };
++in
++buildGraylog {
++  version = "6.3.6";
++  hash = "sha256-rOENQaxjD4OQK4yCdVEeaCwJBzRhdIJ5nKUjNcmhvq8=";
++  maintainers = with lib.maintainers; [ bbenno ];
++  license = lib.licenses.sspl;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2c1dbde6923..aa2f371b369d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3146,8 +3146,10 @@ with pkgs;
+   inherit
+     ({
+       graylog-6_1 = callPackage ../tools/misc/graylog/6.1.nix { };
++      graylog-6_3 = callPackage ../tools/misc/graylog/6.3.nix { };
+     })
+     graylog-6_1
++    graylog-6_3
+     ;
+ 
+   graylogPlugins = recurseIntoAttrs (

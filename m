@@ -1,27 +1,40 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "aabizri" <aabizri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/modules: add nominatim module and test
-Date: Wed, 09 Jul 2025 12:40:23 +0000
-Message-ID: <420050.rc2194926122@nixpkgs.nixlore.dev>
-In-Reply-To: <420050.patch.5cd09e28ae7d@nixpkgs.nixlore.dev>
-References: <420050@nixpkgs.nixlore.dev> <420050.patch.5cd09e28ae7d@nixpkgs.nixlore.dev>
+Subject: Re: Can't create any project in UnityHub
+Date: Wed, 09 Jul 2025 12:47:47 +0000
+Message-ID: <419634.c3052547176@nixpkgs.nixlore.dev>
+In-Reply-To: <419634@nixpkgs.nixlore.dev>
+References: <419634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420050#discussion_r2194926122
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419634#issuecomment-3052547176
+X-GitHub-Login: aabizri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nominatim.nix b/nixos/tests/nominatim.nix
-> @@ -0,0 +1,189 @@
-> [...]
-> +          enableTCPIP = true;
-> +          authentication = lib.mkForce ''
-> +            local all all            trust
-> +            host  all all 0.0.0.0/0  md5
-> +            host  all all ::0/0      md5
-> +          '';
-> +        };
-> +        networking.firewall.allowedTCPPorts = [ 5432 ];
+I'm using a `nix-shell` invocation like this, where I overlay `nixpkgs` with a `unityhub` whose FHS has an extra package I call `libxml2-fake-old-abi`, which is a symlink to the new `libxml2`.
 
-Perhaps it would be better to use `database.port` here (and in passwordFile.text).
+I also neuter the `GConf` dependency as that's not needed in those Unity versions, and that derivation is broken (requires `2to3` which is gone).
+```nix
+{
+  pkgs ? import <nixpkgs> { overlays = [ (final: prev: {
+    gnome2.GConf = final.emptyDirectory;
+
+    unityhub = prev.unityhub.override {
+      extraLibs = (unityhubPkgs: [
+        (unityhubPkgs.runCommand "libxml2-fake-old-abi" {} ''
+          mkdir -p "$out/lib"
+          ln -s "${unityhubPkgs.lib.getLib unityhubPkgs.libxml2}/lib/libxml2.so" "$out/lib/libxml2.so.2"
+        '')]);
+    };
+  })]; },
+}:
+  pkgs.mkShell {
+    # nativeBuildInputs is usually what you want -- tools you need to run
+    nativeBuildInputs = with pkgs.buildPackages; [ unityhub unityhub.fhsEnv ];
+  }
+```
+Then, I run my editor of choice like this:
+```
+LD_LIBRARY_PATH=/usr/lib unityhub-fhs-env ~/Unity/Hub/Editor/6000.1.9f1/Editor/Unity -projectpath .
+```

@@ -1,48 +1,46 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "Bricklou" <Bricklou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ddgs: init at 9.0.2
-Date: Wed, 09 Jul 2025 08:59:07 +0000
-Message-ID: <423657.c3051776653@nixpkgs.nixlore.dev>
-In-Reply-To: <423657@nixpkgs.nixlore.dev>
-References: <423657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] microsoft-edge: 138.0.3351.65 -> 138.0.3351.77
+Date: Wed, 09 Jul 2025 09:01:03 +0000
+Message-ID: <423727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423657#issuecomment-3051776653
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423727
+X-GitHub-Login: Bricklou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package uses pytest for the unittests, but almost all the tests require an internet connection...
+## Things done
 
-The only one that does not require it is the version one. I think it is redundant based on the nixos test.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-```diff
-diff --git i/pkgs/development/python-modules/ddgs/default.nix w/pkgs/development/python-modules/ddgs/default.nix
-index c755c0e45f27..9713f1a468d3 100644
---- i/pkgs/development/python-modules/ddgs/default.nix
-+++ w/pkgs/development/python-modules/ddgs/default.nix
-@@ -7,6 +7,8 @@
-   primp,
-   lxml,
-   versionCheckHook,
-+  pytestCheckHook,
-+  pytest-dependency,
- }:
+---
 
- buildPythonPackage rec {
-@@ -29,7 +31,13 @@ buildPythonPackage rec {
-     lxml
-   ];
+Add a :+1: [reaction] to [pull requests you find important].
 
--  nativeCheckInputs = [ versionCheckHook ];
-+  nativeCheckInputs = [
-+    versionCheckHook
-+    pytestCheckHook
-+    pytest-dependency
-+  ];
-+  enabledTests = [ "test_version_command" ];
-+
-   versionCheckProgramArg = "version";
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-   pythonImportsCheck = [ "ddgs" ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423727
+base-commit: a1f8d1f133cb39f75f87681123e9c9e7d0657c50

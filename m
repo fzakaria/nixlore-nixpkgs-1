@@ -1,19 +1,49 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent-enhanced: 5.1.0.11 -> 5.1.1.10
-Date: Wed, 09 Jul 2025 07:22:22 +0000
-Message-ID: <421038.c3051471741@nixpkgs.nixlore.dev>
-In-Reply-To: <421038@nixpkgs.nixlore.dev>
-References: <421038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypercore: 11.9.1 -> 11.10.0
+Date: Wed, 09 Jul 2025 08:31:28 +0000
+Message-ID: <420594.c3051681712@nixpkgs.nixlore.dev>
+In-Reply-To: <420594@nixpkgs.nixlore.dev>
+References: <420594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421038#issuecomment-3051471741
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420594#issuecomment-3051681712
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@ByteSudoer merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420594`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16163967186
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hypercore
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hypercore
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hypercore
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hypercore

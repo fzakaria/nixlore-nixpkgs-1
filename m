@@ -1,27 +1,15 @@
-From: "ifurther" <ifurther@users.noreply.github.com>
+From: "tboettch" <tboettch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glueviz: init at 1.4.0
-Date: Tue, 08 Jul 2025 19:00:45 +0000
-Message-ID: <412734.rc2193243297@nixpkgs.nixlore.dev>
-In-Reply-To: <412734.rc2187838618@nixpkgs.nixlore.dev>
-References: <412734@nixpkgs.nixlore.dev> <412734.rc2187838618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Expose graphics drivers to coolercontrold
+Date: Wed, 09 Jul 2025 15:31:26 +0000
+Message-ID: <412720.closed.1752075086@nixpkgs.nixlore.dev>
+In-Reply-To: <412720@nixpkgs.nixlore.dev>
+References: <412720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412734#discussion_r2193243297
-X-GitHub-Login: ifurther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412720
+X-GitHub-Login: tboettch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/glue-core/default.nix b/pkgs/development/python-modules/glue-core/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  h5py,
-> +  ipython,
-> +  matplotlib,
-> +  mpl-scatter-density,
-> +  numpy,
-> +  openpyxl,
-> +  pandas,
-> +  pyqt-builder,
-
-OK, I removed it, thank you
+Closed without merging.

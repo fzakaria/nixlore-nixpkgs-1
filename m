@@ -1,30 +1,30 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-community: 0.3.25 -> 0.3.27
-Date: Wed, 09 Jul 2025 16:49:54 +0000
-Message-ID: <423760.c3053340914@nixpkgs.nixlore.dev>
-In-Reply-To: <423760@nixpkgs.nixlore.dev>
-References: <423760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] extract_otp_secrets: init at 2.11.0 + dependencies
+Date: Wed, 09 Jul 2025 16:50:23 +0000
+Message-ID: <423777.rc2195497204@nixpkgs.nixlore.dev>
+In-Reply-To: <423777.patch.5638c458ef84@nixpkgs.nixlore.dev>
+References: <423777@nixpkgs.nixlore.dev> <423777.patch.5638c458ef84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423760#issuecomment-3053340914
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423777#discussion_r2195497204
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ex/extract_otp_secrets/package.nix b/pkgs/by-name/ex/extract_otp_secrets/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +pyPkgs.buildPythonApplication rec {
+> +  pname = "extract_otp_secrets";
+> +  version = "2.10.1";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "scito";
+> +    repo = pname;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 423760`
-Commit: `a7e51a5dbc606fbad24282342dd9392eccf64646`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
+Repo and program names don't always match: a repo can either mark just a target it applies too (like https://github.com/catppuccin/nvim) or is a monorepo, containing lots of stuff (https://github.com/slint-ui/slint)
+```suggestion
+    repo = "extract_otp_secrets";
+```

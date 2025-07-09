@@ -1,47 +1,49 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-id: 1.5.0 -> 1.6.1
-Date: Wed, 09 Jul 2025 08:28:09 +0000
-Message-ID: <423723.patch.bd14032c5d78@nixpkgs.nixlore.dev>
-In-Reply-To: <423723@nixpkgs.nixlore.dev>
-References: <423723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-alerts: 0.7.0 -> 0.8.0
+Date: Wed, 09 Jul 2025 08:29:18 +0000
+Message-ID: <423718.c3051674266@nixpkgs.nixlore.dev>
+In-Reply-To: <423718@nixpkgs.nixlore.dev>
+References: <423718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423723/commits/bd14032c5d78868acb047fe5fad38e7387fd2565
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423718#issuecomment-3051674266
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pocket-id/pocket-id/compare/refs/tags/v1.5.0...refs/tags/v1.6.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pocket-id/pocket-id/releases/tag/v1.6.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423718`
+
+Logs: https://github.com/brianmcgillion/nixpkgs-review-gha/actions/runs/16164161270
+
 ---
- pkgs/by-name/po/pocket-id/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index c0c992aa29b8..acfc9ba6aad9 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pocket-id";
--  version = "1.5.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "pocket-id";
-     repo = "pocket-id";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-U5tZq310A6hnDIG8CeJl58EWLSshbXVaKJGSzLUCMI4=";
-+    hash = "sha256-a2ayPS6gD8w5fLu+4yC0E4Z/zeX7CHUQgWXgAgL0uKs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/backend";
- 
--  vendorHash = "sha256-9zPajwpfjsItAx3WAk4JiVlraTGHmYhLJ6VKRulPFOI=";
-+  vendorHash = "sha256-LutjhewhizxGc/YlNHpK81HrX+wSAAJLWtA+skTjn1w=";
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
+  :white_check_mark: 1 package built:
+
+- mdbook-alerts
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdbook-alerts
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mdbook-alerts
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mdbook-alerts

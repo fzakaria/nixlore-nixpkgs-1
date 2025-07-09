@@ -1,15 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] thunderbird-latest-bin-unwrapped: 139.0.2 -> 140.0
-Date: Wed, 09 Jul 2025 09:39:11 +0000
-Message-ID: <423451.merged.1752053951@nixpkgs.nixlore.dev>
-In-Reply-To: <423451@nixpkgs.nixlore.dev>
-References: <423451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: fix cross-compilation issues
+Date: Wed, 09 Jul 2025 09:40:43 +0000
+Message-ID: <423545.rc2194558688@nixpkgs.nixlore.dev>
+In-Reply-To: <423545.rc2194442962@nixpkgs.nixlore.dev>
+References: <423545@nixpkgs.nixlore.dev> <423545.rc2194442962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423451
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545#discussion_r2194558688
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as b1d92ec42984a83be9fedf111e85c250601105d6.
+> diff --git a/pkgs/by-name/br/brltty/package.nix b/pkgs/by-name/br/brltty/package.nix
+> @@ -82,18 +84,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +      # (this is not mandatory changing, but make further maintaining easier)
+> +      substituteInPlace mk4build \
+> +        --replace-fail "--quiet" ""
+> +      # Respect targetPrefix when invoking ar
+> +      substituteInPlace Programs/Makefile.in \
+> +        --replace-fail "ar " "$AR "
+> +      # Build platform compilers for mk4build and second pass of ./configure
+> +      export CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc
+
+Whole package buildsystem with `CC=$CC_FOR_BUILD` and re-run configure second time is pretty weird

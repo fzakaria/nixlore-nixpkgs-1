@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.10.2 -> 2.11.0
-Date: Wed, 09 Jul 2025 12:43:06 +0000
-Message-ID: <423715.merged.1752064986@nixpkgs.nixlore.dev>
-In-Reply-To: <423715@nixpkgs.nixlore.dev>
-References: <423715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix-tlspol: 1.8.11 -> 1.8.12
+Date: Wed, 09 Jul 2025 12:44:35 +0000
+Message-ID: <423721.r3001410021@nixpkgs.nixlore.dev>
+In-Reply-To: <423721@nixpkgs.nixlore.dev>
+References: <423721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423721#pullrequestreview-3001410021
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d63d70c6466c07612f2891829d794eb7a33aac1.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

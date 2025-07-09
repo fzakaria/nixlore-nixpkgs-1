@@ -1,33 +1,50 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] .git-blame-ignore-revs: add fetchhg formatting after refactoring with lib.extendMkDerivation
-Date: Wed, 09 Jul 2025 07:58:28 +0000
-Message-ID: <423720.patch.6188f19467be@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] fetchhg: fix hash assertion; make overridable when sha256 set
+Date: Wed, 09 Jul 2025 07:58:29 +0000
+Message-ID: <423720.patch.c749d03e7054@nixpkgs.nixlore.dev>
 In-Reply-To: <423720@nixpkgs.nixlore.dev>
 References: <423720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423720/commits/6188f19467beb83d5bb12d3a91444a5659311560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423720/commits/c749d03e70549206a587ebde2b956240013a317b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d7b288269865abb87deb717f38beaf5b1a43829)
----
- .git-blame-ignore-revs | 3 +++
- 1 file changed, 3 insertions(+)
+Fix commit ef2f8315bf53 ("fetchhg: make argument hash overridable")
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index 1e37e6f68ffe..8b313d9785db 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -193,6 +193,9 @@ cffc27daf06c77c0d76bc35d24b929cb9d68c3c9
- # nixos/kanidm: inherit lib, nixfmt
- 8f18393d380079904d072007fb19dc64baef0a3a
+(cherry picked from commit 49ec48c3dbd4b8fca343918d87684e8a25d9c1c4)
+---
+ pkgs/build-support/fetchhg/default.nix | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/fetchhg/default.nix b/pkgs/build-support/fetchhg/default.nix
+index 1e5e76ec4ca0..45319bad3f68 100644
+--- a/pkgs/build-support/fetchhg/default.nix
++++ b/pkgs/build-support/fetchhg/default.nix
+@@ -30,16 +30,14 @@ lib.extendMkDerivation {
  
-+# fetchhg: format after refactoring with lib.extendMkDerivation and make overridable (#423539)
-+34a5b1eb23129f8fb62c677e3760903f6d43228f
-+
- # fetchurl: nixfmt-rfc-style
- ce21e97a1f20dee15da85c084f9d1148d84f853b
+       outputHashAlgo = if finalAttrs.hash != null && finalAttrs.hash != "" then null else "sha256";
+       outputHashMode = "recursive";
+-      outputHash =
+-        lib.throwIf (finalAttrs.hash != null && sha256 != null) "Only one of sha256 or hash can be set"
+-          (
+-            if finalAttrs.hash != null then
+-              finalAttrs.hash
+-            else if sha256 != null then
+-              sha256
+-            else
+-              ""
+-          );
++      outputHash = lib.throwIf (hash != null && sha256 != null) "Only one of sha256 or hash can be set" (
++        if finalAttrs.hash != null then
++          finalAttrs.hash
++        else if sha256 != null then
++          sha256
++        else
++          ""
++      );
  
+       inherit url rev hash;
+       inherit preferLocalBuild;

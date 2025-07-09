@@ -1,15 +1,15 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages: Deprecate shortenPerlShebang
-Date: Wed, 09 Jul 2025 10:26:17 +0000
-Message-ID: <423640.c3052089739@nixpkgs.nixlore.dev>
-In-Reply-To: <423640@nixpkgs.nixlore.dev>
-References: <423640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprutils: 0.7.1 -> 0.8.1
+Date: Wed, 09 Jul 2025 10:26:38 +0000
+Message-ID: <423680.merged.1752056798@nixpkgs.nixlore.dev>
+In-Reply-To: <423680@nixpkgs.nixlore.dev>
+References: <423680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423640#issuecomment-3052089739
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423680
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not been able to complete the rebuild of all Perl packages yet because my laptop ran out of memory. I am going to leave it at this to await feedback first
+Merged into master as 132526a19c8e1958a4b2ef35e779aabca7cb50a6.

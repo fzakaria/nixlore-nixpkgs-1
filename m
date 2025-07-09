@@ -1,72 +1,59 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.scaphandre: handleTest -> runTest
-Date: Wed, 09 Jul 2025 04:19:02 +0000
-Message-ID: <423695.patch.ea3e5b125ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <423695@nixpkgs.nixlore.dev>
-References: <423695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] chromium,chromedriver: 138.0.7204.92 -> 138.0.7204.100
+Date: Wed, 09 Jul 2025 04:19:51 +0000
+Message-ID: <423660.c3051060306@nixpkgs.nixlore.dev>
+In-Reply-To: <423660@nixpkgs.nixlore.dev>
+References: <423660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423695/commits/ea3e5b125ccb0ea511da8becd2cd8843a2e56c5d
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423660#issuecomment-3051060306
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix  |  2 +-
- nixos/tests/scaphandre.nix | 30 +++++++++++++-----------------
- 2 files changed, 14 insertions(+), 18 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1b97ca80a798..4223143e9f9a 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1260,7 +1260,7 @@ in
-   sane = runTest ./sane.nix;
-   sanoid = runTest ./sanoid.nix;
-   saunafs = runTest ./saunafs.nix;
--  scaphandre = handleTest ./scaphandre.nix { };
-+  scaphandre = runTest ./scaphandre.nix;
-   schleuder = runTest ./schleuder.nix;
-   scion-freestanding-deployment = handleTest ./scion/freestanding-deployment { };
-   scrutiny = runTest ./scrutiny.nix;
-diff --git a/nixos/tests/scaphandre.nix b/nixos/tests/scaphandre.nix
-index 9ca191ab794b..bf9854b1c919 100644
---- a/nixos/tests/scaphandre.nix
-+++ b/nixos/tests/scaphandre.nix
-@@ -1,22 +1,18 @@
--import ./make-test-python.nix {
-+{
-   name = "scaphandre";
- 
--  nodes = {
--    scaphandre =
--      { pkgs, ... }:
--      {
--        boot.kernelModules = [ "intel_rapl_common" ];
-+  nodes.scaphandre =
-+    { pkgs, ... }:
-+    {
-+      boot.kernelModules = [ "intel_rapl_common" ];
- 
--        environment.systemPackages = [ pkgs.scaphandre ];
--      };
--  };
-+      environment.systemPackages = [ pkgs.scaphandre ];
-+    };
- 
--  testScript =
--    { nodes, ... }:
--    ''
--      scaphandre.start()
--      scaphandre.wait_until_succeeds(
--          "scaphandre stdout -t 4",
--      )
--    '';
-+  testScript = ''
-+    scaphandre.start()
-+    scaphandre.wait_until_succeeds(
-+        "scaphandre stdout -t 4",
-+    )
-+  '';
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423660 --skip-package sitespeed-io`
+Commit: `5f733bba5afa0bd4a3a811f25a7fe2642c651ae1`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- archivebox
+- archivebox.dist
+
+  :white_check_mark: 23 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- undetected-chromedriver
+- vhs
+- wayback
+
+~~~bash
+# nix-build -A nixosTests.chromium
+/nix/store/2kb0jf9x4sp2n5696w7ynbld8jf8jllh-vm-test-run-chromium-stable
+~~~

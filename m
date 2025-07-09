@@ -1,22 +1,63 @@
-From: "charlesfsl" <charlesfsl@users.noreply.github.com>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs should do something to stop line endings being converted to CRLF
-Date: Wed, 09 Jul 2025 15:23:29 +0000
-Message-ID: <423762.c3053066609@nixpkgs.nixlore.dev>
-In-Reply-To: <423762@nixpkgs.nixlore.dev>
-References: <423762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Nagstamon: add missing dependency and add myself as maintainer
+Date: Wed, 09 Jul 2025 15:25:39 +0000
+Message-ID: <423811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423762#issuecomment-3053066609
-X-GitHub-Login: charlesfsl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423811
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps the fix for a new CVE in Git related to how it handles line endings would address this issue?
+I noticed I had this issue when installing the package:
+```
+❯ nagstamon.py
+[Errno 2] No such file or directory: '/home/videl/.nagstamon/nagstamon.pid'
+qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
+qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
+Traceback (most recent call last):
+  File "/nix/store/3mam50xd1hp1a5gak8dgp672d6qrygz7-nagstamon-3.16.2/bin/.nagstamon.py-wrapped", line 46, in <module>
+    from Nagstamon.QUI import (APP,
+  File "/nix/store/3mam50xd1hp1a5gak8dgp672d6qrygz7-nagstamon-3.16.2/lib/python3.12/site-packages/Nagstamon/QUI/__init__.py", line 53, in <module>
+    from Nagstamon.Servers import (SERVER_TYPES,
+  File "/nix/store/3mam50xd1hp1a5gak8dgp672d6qrygz7-nagstamon-3.16.2/lib/python3.12/site-packages/Nagstamon/Servers/__init__.py", line 41, in <module>
+    from Nagstamon.Servers.ZabbixProblemBased import ZabbixProblemBasedServer
+  File "/nix/store/3mam50xd1hp1a5gak8dgp672d6qrygz7-nagstamon-3.16.2/lib/python3.12/site-packages/Nagstamon/Servers/ZabbixProblemBased.py", line 7, in <module>
+    from pkg_resources import parse_version
+ModuleNotFoundError: No module named 'pkg_resources'
+```
+## Things done
 
- - https://dgl.cx/2025/07/git-clone-submodule-cve-2025-48384
- - https://www.cvedetails.com/cve/CVE-2025-48384/
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-It's fixed in git v2.49.1 and v2.50.1.
+---
 
-I came here checking to see if work was underway to update Git in Nixpkgs.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423811
+base-commit: 58111689111de4a4965adfa0903f93650a69a12e

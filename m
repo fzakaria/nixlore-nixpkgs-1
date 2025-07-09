@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg: 2.4.7 -> 2.4.8; libgcrypt: 2.10.3 -> 2.11.1
-Date: Wed, 09 Jul 2025 15:56:34 +0000
-Message-ID: <423797.r3002113755@nixpkgs.nixlore.dev>
-In-Reply-To: <423797@nixpkgs.nixlore.dev>
-References: <423797@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs should do something to stop line endings being converted to CRLF
+Date: Wed, 09 Jul 2025 15:57:04 +0000
+Message-ID: <423762.c3053181801@nixpkgs.nixlore.dev>
+In-Reply-To: <423762@nixpkgs.nixlore.dev>
+References: <423762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423797#pullrequestreview-3002113755
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423762#issuecomment-3053181801
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Done in #407484 and #321154?
+`.gitattributes` may be a better idea. Thanks for the tip.

@@ -1,15 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nilathedragon" <nilathedragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.05] jetbrains: 2025.1 -> 2025.1.3; plugin additions and updates
-Date: Wed, 09 Jul 2025 16:03:27 +0000
-Message-ID: <423018.merged.1752077007@nixpkgs.nixlore.dev>
-In-Reply-To: <423018@nixpkgs.nixlore.dev>
-References: <423018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp: disable LTO
+Date: Wed, 09 Jul 2025 16:03:38 +0000
+Message-ID: <422814.c3053205269@nixpkgs.nixlore.dev>
+In-Reply-To: <422814@nixpkgs.nixlore.dev>
+References: <422814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423018
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422814#issuecomment-3053205269
+X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5d9db0ec5e7ead13d47eed5e845856c54078b03a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422814 --checkout commit`
+Commit: `87f6213006df821ac218d982d32fcb7cb9cef5e6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- floorp
+- floorp-unwrapped
+- floorp-unwrapped.debug
+- nixpkgs-manual

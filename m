@@ -1,19 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/network-interfaces: wakeOnLan: error: cannot coerce a list to a string: [ "magic" ]
-Date: Wed, 09 Jul 2025 08:38:03 +0000
-Message-ID: <423402.c3051705223@nixpkgs.nixlore.dev>
-In-Reply-To: <423402@nixpkgs.nixlore.dev>
-References: <423402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] similarity: 0.2.4 -> 0.3.1
+Date: Wed, 09 Jul 2025 08:42:24 +0000
+Message-ID: <423422.merged.1752050544@nixpkgs.nixlore.dev>
+In-Reply-To: <423422@nixpkgs.nixlore.dev>
+References: <423422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423402#issuecomment-3051705223
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423422
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my config I had added a `systemd.network.links."40-lan".linkConfig.WakeOnLan = "magic"` setting to match `networking.interfaces.lan.wakeOnLan.enable = true`.
-
-It's good that I can now remove duplicated config, thanks @mweinelt.
-
-However, I am astounded that the error from PR #420912 slipped past testing.
+Merged into master as 0b08909b62599b3dadb0e9c4c0c729f21c520d33.

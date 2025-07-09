@@ -1,19 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-rice: 1.0.2 -> 1.0.3
-Date: Wed, 09 Jul 2025 22:05:42 +0000
-Message-ID: <423621.r3003249237@nixpkgs.nixlore.dev>
-In-Reply-To: <423621@nixpkgs.nixlore.dev>
-References: <423621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx: add linux support, clean up
+Date: Wed, 09 Jul 2025 22:05:51 +0000
+Message-ID: <423575.rc2196083557@nixpkgs.nixlore.dev>
+In-Reply-To: <423575.patch.a24d6f385911@nixpkgs.nixlore.dev>
+References: <423575@nixpkgs.nixlore.dev> <423575.patch.a24d6f385911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423621#pullrequestreview-3003249237
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423575#discussion_r2196083557
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
+> @@ -72,49 +66,69 @@ let
+> [...]
+>  
+> -    buildInputs = [
+> -      apple-sdk_14
+> -      fmt_10
+> -      gguf-tools
+> -      nanobind
+> -      nlohmann_json
+> -      pybind11
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+pybind is no longer required

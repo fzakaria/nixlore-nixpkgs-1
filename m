@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
-Date: Wed, 09 Jul 2025 21:45:03 +0000
-Message-ID: <422479.r3003206609@nixpkgs.nixlore.dev>
-In-Reply-To: <422479@nixpkgs.nixlore.dev>
-References: <422479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] electron{-source,-bin,-chromedriver}: updates
+Date: Wed, 09 Jul 2025 21:54:35 +0000
+Message-ID: <422423.c3054197095@nixpkgs.nixlore.dev>
+In-Reply-To: <422423@nixpkgs.nixlore.dev>
+References: <422423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#pullrequestreview-3003206609
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422423#issuecomment-3054197095
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+New releases are out ... but I did build `electron_37` with success on `x86_64-linux` today.

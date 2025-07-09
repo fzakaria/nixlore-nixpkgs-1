@@ -1,15 +1,15 @@
-From: "zax71" <zax71@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_git_2.49.0_=E2=86=92_2.50.1?=
-Date: Wed, 09 Jul 2025 17:41:25 +0000
-Message-ID: <423846.closed.1752082885@nixpkgs.nixlore.dev>
-In-Reply-To: <423846@nixpkgs.nixlore.dev>
-References: <423846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.victoriametrics: handleTest -> runTest
+Date: Wed, 09 Jul 2025 17:43:52 +0000
+Message-ID: <423692.merged.1752083032@nixpkgs.nixlore.dev>
+In-Reply-To: <423692@nixpkgs.nixlore.dev>
+References: <423692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423846
-X-GitHub-Login: zax71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423692
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6477abe2d38e32a349e21482b078d6ee64874456.

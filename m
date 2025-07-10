@@ -1,15 +1,28 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-weasyprint: init at 2.4.0
-Date: Thu, 10 Jul 2025 17:05:46 +0000
-Message-ID: <424011.r3006566027@nixpkgs.nixlore.dev>
-In-Reply-To: <424011@nixpkgs.nixlore.dev>
-References: <424011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 5.2.9 -> 5.2.10
+Date: Thu, 10 Jul 2025 17:12:12 +0000
+Message-ID: <423985.c3058278568@nixpkgs.nixlore.dev>
+In-Reply-To: <423985@nixpkgs.nixlore.dev>
+References: <423985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424011#pullrequestreview-3006566027
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423985#issuecomment-3058278568
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423985`
+Commit: `8094ca3dde7e436094d06e6fd5f6775beb5b82ad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- krita
+- krita-plugin-gmic

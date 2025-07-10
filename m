@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pyqt6: build QtPdf module, remove unused feature flags
-Date: Thu, 10 Jul 2025 12:12:38 +0000
-Message-ID: <397111.c3057191829@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 13:33:34 +0000
+Message-ID: <397111.c3057481814@nixpkgs.nixlore.dev>
 In-Reply-To: <397111@nixpkgs.nixlore.dev>
 References: <397111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397111#issuecomment-3057191829
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397111#issuecomment-3057481814
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Qt for Python" is the marketing name for PySide, yes. I guess we'll have to keep PyQt6 around for now then, unless upstream wants to reevaluate (again).
+> I guess we'll have to keep PyQt6 around
+
+Yes, for sure.

@@ -1,190 +1,181 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/87] stack: use hpack == 0.38.1 to match upstream
-Date: Thu, 10 Jul 2025 21:34:44 +0000
-Message-ID: <424162.patch.cc708024f66d@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/87] haskell.compiler.*: enable NUMA in rts if supported
+Date: Thu, 10 Jul 2025 21:34:45 +0000
+Message-ID: <424162.patch.59ea7fd277bc@nixpkgs.nixlore.dev>
 In-Reply-To: <424162@nixpkgs.nixlore.dev>
 References: <424162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/cc708024f66debc2d7562388173c8f4777bd2e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/59ea7fd277bcceff7e8cb36fd8aa5dbfb3f47d64
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/223390 for background info.
----
- .../haskell-modules/configuration-common.nix  |   2 +-
- .../configuration-hackage2nix/main.yaml       |   1 -
- .../haskell-modules/hackage-packages.nix      | 133 ------------------
- 3 files changed, 1 insertion(+), 135 deletions(-)
+Linking against libnuma gives users extra RTS options:
+https://downloads.haskell.org/ghc/latest/docs/users_guide/runtime_control.html#rts-flag-numa
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a77cffe2ad65..bd96845634c7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2124,7 +2124,7 @@ with haskellLib;
-     self: super: {
-       # stack needs to be built with the same hpack version that the upstream releases use.
-       # https://github.com/NixOS/nixpkgs/issues/223390
--      hpack = self.hpack_0_38_0;
-+      hpack = self.hpack_0_38_1;
-     }
-   );
+Funnily enough, we've already been supporting this for bindists because
+it was enabled for some of them.
+
+Resolves #414559.
+---
+ pkgs/development/compilers/ghc/8.10.7.nix     | 20 ++++++++++++++++---
+ .../compilers/ghc/common-hadrian.nix          | 19 ++++++++++++++++--
+ .../ghc/common-make-native-bignum.nix         | 19 ++++++++++++++++--
+ 3 files changed, 51 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index c972f29289d3..49f0c6b3ec3a 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -69,6 +69,10 @@ in
+       || (stdenv.hostPlatform != stdenv.targetPlatform)
+     ),
  
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 732ff62231c3..657c958b1d72 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -96,7 +96,6 @@ extra-packages:
-   - hlint == 3.4.1                      # 2022-09-21: preserve for ghc 8.10
-   - hlint == 3.6.*                      # 2025-04-14: needed for hls with ghc-lib-parser 9.6
-   - hnix-store-core < 0.7               # 2023-12-11: required by hnix-store-remote 0.6
--  - hpack == 0.38.0                     # 2025-04-23: preserve for stack == 3.5.1
-   - hspec < 2.8                         # 2022-04-07: Needed for tasty-hspec 1.1.6
-   - hspec-core < 2.8                    # 2022-04-07: Needed for tasty-hspec 1.1.6
-   - hspec-discover < 2.8                # 2022-04-07: Needed for tasty-hspec 1.1.6
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9cf9cbfe6ba0..4a66de49e257 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -343075,139 +343075,6 @@ self: {
-     }
-   ) { };
- 
--  "hpack_0_38_0" = callPackage (
--    {
--      mkDerivation,
--      aeson,
--      base,
--      bifunctors,
--      bytestring,
--      Cabal,
--      containers,
--      crypton,
--      deepseq,
--      directory,
--      filepath,
--      Glob,
--      hspec,
--      hspec-discover,
--      http-client,
--      http-client-tls,
--      http-types,
--      HUnit,
--      infer-license,
--      interpolate,
--      mockery,
--      mtl,
--      pretty,
--      QuickCheck,
--      scientific,
--      template-haskell,
--      temporary,
--      text,
--      transformers,
--      unordered-containers,
--      vector,
--      yaml,
--    }:
--    mkDerivation {
--      pname = "hpack";
--      version = "0.38.0";
--      sha256 = "0iysz3xnxhjj49hjz9gv56awaldamrbidkiw0xd873g5yfyhyljp";
--      revision = "1";
--      editedCabalFile = "02pqfqqijvr2z3ki2rnb9nlavhzm59qbbvhq89bfdvhcicfgmmf4";
--      isLibrary = true;
--      isExecutable = true;
--      libraryHaskellDepends = [
--        aeson
--        base
--        bifunctors
--        bytestring
--        Cabal
--        containers
--        crypton
--        deepseq
--        directory
--        filepath
--        Glob
--        http-client
--        http-client-tls
--        http-types
--        infer-license
--        mtl
--        pretty
--        scientific
--        text
--        transformers
--        unordered-containers
--        vector
--        yaml
--      ];
--      executableHaskellDepends = [
--        aeson
--        base
--        bifunctors
--        bytestring
--        Cabal
--        containers
--        crypton
--        deepseq
--        directory
--        filepath
--        Glob
--        http-client
--        http-client-tls
--        http-types
--        infer-license
--        mtl
--        pretty
--        scientific
--        text
--        transformers
--        unordered-containers
--        vector
--        yaml
--      ];
--      testHaskellDepends = [
--        aeson
--        base
--        bifunctors
--        bytestring
--        Cabal
--        containers
--        crypton
--        deepseq
--        directory
--        filepath
--        Glob
--        hspec
--        http-client
--        http-client-tls
--        http-types
--        HUnit
--        infer-license
--        interpolate
--        mockery
--        mtl
--        pretty
--        QuickCheck
--        scientific
--        template-haskell
--        temporary
--        text
--        transformers
--        unordered-containers
--        vector
--        yaml
--      ];
--      testToolDepends = [ hspec-discover ];
--      description = "A modern format for Haskell packages";
--      license = lib.licenses.mit;
--      hydraPlatforms = lib.platforms.none;
--      mainProgram = "hpack";
--    }
--  ) { };
--
-   "hpack_0_38_1" = callPackage (
++  # Enable NUMA support in RTS
++  enableNuma ? lib.meta.availableOn stdenv.targetPlatform numactl,
++  numactl,
++
+   # What flavour to build. An empty string indicates no
+   # specific flavour and falls back to ghc default values.
+   ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform) (
+@@ -265,7 +269,7 @@ let
+       basePackageSet = if hostPlatform != targetPlatform then targetPackages else pkgsHostTarget;
+     in
      {
-       mkDerivation,
+-      inherit (basePackageSet) gmp ncurses;
++      inherit (basePackageSet) gmp ncurses numactl;
+       # dynamic inherits are not possible in Nix
+       libffi = basePackageSet.${libffi_name};
+     };
+@@ -513,6 +517,11 @@ stdenv.mkDerivation (
+       ++ lib.optionals (disableLargeAddressSpace) [
+         "--disable-large-address-space"
+       ]
++      ++ lib.optionals enableNuma [
++        "--enable-numa"
++        "--with-libnuma-includes=${lib.getDev targetLibs.numactl}/include"
++        "--with-libnuma-libraries=${lib.getLib targetLibs.numactl}/lib"
++      ]
+       ++ lib.optionals enableUnregisterised [
+         "--enable-unregisterised"
+       ];
+@@ -565,8 +574,13 @@ stdenv.mkDerivation (
+ 
+     buildInputs = [ bash ] ++ (libDeps hostPlatform);
+ 
+-    depsTargetTarget = map lib.getDev (libDeps targetPlatform);
+-    depsTargetTargetPropagated = map (lib.getOutput "out") (libDeps targetPlatform);
++    # stage1 GHC doesn't need to link against libnuma, so it's target specific
++    depsTargetTarget = map lib.getDev (
++      libDeps targetPlatform ++ lib.optionals enableNuma [ targetLibs.numactl ]
++    );
++    depsTargetTargetPropagated = map (lib.getOutput "out") (
++      libDeps targetPlatform ++ lib.optionals enableNuma [ targetLibs.numactl ]
++    );
+ 
+     # required, because otherwise all symbols from HSffi.o are stripped, and
+     # that in turn causes GHCi to abort
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index acdb2d5bd884..1240dc3e158a 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -91,6 +91,10 @@
+     && !stdenv.hostPlatform.isStatic,
+   elfutils,
+ 
++  # Enable NUMA support in RTS
++  enableNuma ? lib.meta.availableOn stdenv.targetPlatform numactl,
++  numactl,
++
+   # What flavour to build. Flavour string may contain a flavour and flavour
+   # transformers as accepted by hadrian.
+   ghcFlavour ?
+@@ -479,6 +483,7 @@ let
+       gmp
+       libffi
+       ncurses
++      numactl
+       ;
+   };
+ 
+@@ -664,6 +669,11 @@ stdenv.mkDerivation (
+         "--with-libdw-includes=${lib.getDev targetLibs.elfutils}/include"
+         "--with-libdw-libraries=${lib.getLib targetLibs.elfutils}/lib"
+       ]
++      ++ lib.optionals enableNuma [
++        "--enable-numa"
++        "--with-libnuma-includes=${lib.getDev targetLibs.numactl}/include"
++        "--with-libnuma-libraries=${lib.getLib targetLibs.numactl}/lib"
++      ]
+       ++ lib.optionals targetPlatform.isDarwin [
+         # Darwin uses llvm-ar. GHC will try to use `-L` with `ar` when it is `llvm-ar`
+         # but it doesn’t currently work because Cabal never uses `-L` on Darwin. See:
+@@ -731,8 +741,13 @@ stdenv.mkDerivation (
+ 
+     buildInputs = [ bash ] ++ (libDeps hostPlatform);
+ 
+-    depsTargetTarget = map lib.getDev (libDeps targetPlatform);
+-    depsTargetTargetPropagated = map (lib.getOutput "out") (libDeps targetPlatform);
++    # stage0:ghc (i.e. stage1) doesn't need to link against libnuma, so it's target specific
++    depsTargetTarget = map lib.getDev (
++      libDeps targetPlatform ++ lib.optionals enableNuma [ targetLibs.numactl ]
++    );
++    depsTargetTargetPropagated = map (lib.getOutput "out") (
++      libDeps targetPlatform ++ lib.optionals enableNuma [ targetLibs.numactl ]
++    );
+ 
+     hadrianFlags =
+       [
+diff --git a/pkgs/development/compilers/ghc/common-make-native-bignum.nix b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+index 9c42c41cd1da..924934937e98 100644
+--- a/pkgs/development/compilers/ghc/common-make-native-bignum.nix
++++ b/pkgs/development/compilers/ghc/common-make-native-bignum.nix
+@@ -68,6 +68,10 @@
+       || (stdenv.hostPlatform != stdenv.targetPlatform)
+     ),
+ 
++  # Enable NUMA support in RTS
++  enableNuma ? lib.meta.availableOn stdenv.targetPlatform numactl,
++  numactl,
++
+   # What flavour to build. An empty string indicates no
+   # specific flavour and falls back to ghc default values.
+   ghcFlavour ? lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform) (
+@@ -261,6 +265,7 @@ let
+       gmp
+       libffi
+       ncurses
++      numactl
+       ;
+   };
+ 
+@@ -565,6 +570,11 @@ stdenv.mkDerivation (
+       ++ lib.optionals (disableLargeAddressSpace) [
+         "--disable-large-address-space"
+       ]
++      ++ lib.optionals enableNuma [
++        "--enable-numa"
++        "--with-libnuma-includes=${lib.getDev targetLibs.numactl}/include"
++        "--with-libnuma-libraries=${lib.getLib targetLibs.numactl}/lib"
++      ]
+       ++ lib.optionals enableUnregisterised [
+         "--enable-unregisterised"
+       ];
+@@ -621,8 +631,13 @@ stdenv.mkDerivation (
+ 
+     buildInputs = [ bash ] ++ (libDeps hostPlatform);
+ 
+-    depsTargetTarget = map lib.getDev (libDeps targetPlatform);
+-    depsTargetTargetPropagated = map (lib.getOutput "out") (libDeps targetPlatform);
++    # stage1 GHC doesn't need to link against libnuma, so it's target specific
++    depsTargetTarget = map lib.getDev (
++      libDeps targetPlatform ++ lib.optionals enableNuma [ targetLibs.numactl ]
++    );
++    depsTargetTargetPropagated = map (lib.getOutput "out") (
++      libDeps targetPlatform ++ lib.optionals enableNuma [ targetLibs.numactl ]
++    );
+ 
+     # required, because otherwise all symbols from HSffi.o are stripped, and
+     # that in turn causes GHCi to abort

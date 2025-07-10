@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Depthaiv3 alpha15
-Date: Thu, 10 Jul 2025 12:42:15 +0000
-Message-ID: <402019.rc2197630594@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 12:42:35 +0000
+Message-ID: <402019.rc2197631619@nixpkgs.nixlore.dev>
 In-Reply-To: <402019.patch.b86b6dbe1e73@nixpkgs.nixlore.dev>
 References: <402019@nixpkgs.nixlore.dev> <402019.patch.b86b6dbe1e73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019#discussion_r2197630594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019#discussion_r2197631619
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/de/depthai-core/generic.nix b/pkgs/by-name/de/depthai-core/generic.nix
 > @@ -0,0 +1,315 @@
 > [...]
-> +    };
-> +
-> +    patches = [ ./001-Ws-protocol-add-missing-libs.patch ];
+> +    preConfigure = ''
+> +      echo "Fixing xtensor.pc.in for Nix compatibility..."
+> +      find . -name xtensor.pc.in -exec sed -i 's|${prefixVar}/@CMAKE_INSTALL_LIBDIR@|@CMAKE_INSTALL_FULL_LIBDIR@|g' {} \;
+> +    '';
 > +  });
 > +
-> +  prefixVar = "\${" + "prefix}";
 > +  # Latest commits are not compatible, use older version
-> +  xtensorCompat = xtensor.overrideAttrs (old: {
+> +  xlinkCompat = xlink.overrideAttrs (old: {
 
 Likewise, if there's an existing issue please link to it, else please create one.

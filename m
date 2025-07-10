@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: 10.4.3 -> 10.4.4
-Date: Wed, 09 Jul 2025 23:59:55 +0000
-Message-ID: <423321.merged.1752105595@nixpkgs.nixlore.dev>
-In-Reply-To: <423321@nixpkgs.nixlore.dev>
-References: <423321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.4_*.phc-intel: remove support
+Date: Thu, 10 Jul 2025 00:41:31 +0000
+Message-ID: <423399.c3054627129@nixpkgs.nixlore.dev>
+In-Reply-To: <423399@nixpkgs.nixlore.dev>
+References: <423399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423321
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423399#issuecomment-3054627129
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ce3e0c463e25214b60ba8d391d295b9d811e7b6.
+> Sorry for being nitpicky, but can you please squash the commits?
+
+Fixed

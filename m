@@ -1,17 +1,15 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: 0.12.4 -> 0.12.5
-Date: Thu, 10 Jul 2025 16:03:51 +0000
-Message-ID: <424086.c3058061451@nixpkgs.nixlore.dev>
-In-Reply-To: <424086@nixpkgs.nixlore.dev>
-References: <424086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.optree: 0.14.1 -> 0.16.0
+Date: Thu, 10 Jul 2025 16:04:43 +0000
+Message-ID: <424084.c3058063831@nixpkgs.nixlore.dev>
+In-Reply-To: <424084@nixpkgs.nixlore.dev>
+References: <424084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424086#issuecomment-3058061451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424084#issuecomment-3058063831
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This time it didn't find it because the package name was different, good stuff
-
-https://github.com/NixOS/nixpkgs/pull/420056
+Why is my bot still getting first time contribution labels?! It's got several merged PRs at this point.

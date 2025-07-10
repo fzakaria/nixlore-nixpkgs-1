@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gettext: 0.22.5 -> 0.25
-Date: Mon, 07 Jul 2025 11:35:12 +0000
-Message-ID: <405793.c3044614504@nixpkgs.nixlore.dev>
-In-Reply-To: <405793@nixpkgs.nixlore.dev>
-References: <405793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: 0.59.0 -> 0.61.2
+Date: Thu, 10 Jul 2025 09:36:33 +0000
+Message-ID: <405740.c3056575942@nixpkgs.nixlore.dev>
+In-Reply-To: <405740@nixpkgs.nixlore.dev>
+References: <405740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405793#issuecomment-3044614504
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405740#issuecomment-3056575942
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for memory safety issue causing crashes on musl: https://github.com/NixOS/nixpkgs/pull/423179
+Marked as draft until the release notes are done.

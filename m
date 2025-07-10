@@ -1,31 +1,39 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/87] Add note about leaking into RPATH
-Date: Thu, 10 Jul 2025 21:34:04 +0000
-Message-ID: <424162.patch.4fe25a04939a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/87] haskellPackages.yaml: build executables
+Date: Thu, 10 Jul 2025 21:34:05 +0000
+Message-ID: <424162.patch.a28e5146b95c@nixpkgs.nixlore.dev>
 In-Reply-To: <424162@nixpkgs.nixlore.dev>
 References: <424162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/4fe25a04939a00a83bb75bc3abc7063a5295edf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/a28e5146b95c06b7b21ddbc0444911912659c887
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package doesn't build its executables (json2yaml, yaml2json) by default, see
+https://github.com/snoyberg/yaml/issues/194.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 4c7db9d149e9..fd96aa1a5c4e 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -85,7 +85,7 @@ in
-   enableSharedLibraries ?
-     !stdenv.hostPlatform.isStatic
-     && (ghc.enableShared or false)
--    && !stdenv.hostPlatform.useAndroidPrebuilt,
-+    && !stdenv.hostPlatform.useAndroidPrebuilt, # TODO: figure out why /build leaks into RPATH
-   enableDeadCodeElimination ? (!stdenv.hostPlatform.isDarwin), # TODO: use -dead_strip for darwin
-   # Disabling this for ghcjs prevents this crash: https://gitlab.haskell.org/ghc/ghc/-/issues/23235
-   enableStaticLibraries ?
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 795b769677a2..23de849cfeb3 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -842,6 +842,14 @@ builtins.intersectAttrs super {
+     pkgs.z3
+   ] super.crucible-llvm;
+ 
++  # yaml doesn't build its executables (json2yaml, yaml2json) by default:
++  # https://github.com/snoyberg/yaml/issues/194
++  yaml = lib.pipe super.yaml [
++    (disableCabalFlag "no-exe")
++    enableSeparateBinOutput
++    (addBuildDepend self.optparse-applicative)
++  ];
++
+   # Compile manpages (which are in RST and are compiled with Sphinx).
+   futhark =
+     overrideCabal

@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_flow:_0.238.3_=E2=86=92_0.274.2?=
-Date: Thu, 10 Jul 2025 19:18:34 +0000
-Message-ID: <422195.merged.1752175114@nixpkgs.nixlore.dev>
-In-Reply-To: <422195@nixpkgs.nixlore.dev>
-References: <422195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] php85: init at 8.5.1
+Date: Thu, 10 Jul 2025 19:33:55 +0000
+Message-ID: <422308.c3058735523@nixpkgs.nixlore.dev>
+In-Reply-To: <422308@nixpkgs.nixlore.dev>
+References: <422308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422195
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422308#issuecomment-3058735523
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3ed1c0e1e1f04a9e4ebd6b9ae84b30af5a45a0f.
+Before this gets merged we should review external (pecl) extensions most likely they'll fail.
+xdebug for sure is broken.
+
+I'll try to build all of them tomorrow. I tried to nix-review on this PR but I run out of memory (32gb). I'll reduce number of builder and give it another go.

@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hid: 1.0.7 -> 1.0.8
-Date: Wed, 09 Jul 2025 22:35:44 +0000
-Message-ID: <422154.r3003298843@nixpkgs.nixlore.dev>
-In-Reply-To: <422154@nixpkgs.nixlore.dev>
-References: <422154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: 2025.122.141614 -> 2025.628.4510
+Date: Thu, 10 Jul 2025 00:33:41 +0000
+Message-ID: <422241.merged.1752107621@nixpkgs.nixlore.dev>
+In-Reply-To: <422241@nixpkgs.nixlore.dev>
+References: <422241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422154#pullrequestreview-3003298843
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422241
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as f8945d6abe4c623ab2c1b8cfbc128015772454fc.

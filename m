@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python313Packages.cyclopts: 3.22.1 -> 3.22.2
-Date: Thu, 10 Jul 2025 16:48:12 +0000
-Message-ID: <424100.patch.b2cc5c847ff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] wasmtime: copy nested c-api header files
+Date: Thu, 10 Jul 2025 16:48:13 +0000
+Message-ID: <424100.patch.fc0ef7621938@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/b2cc5c847ff48b1c037df6b3217bd8dc3cb43f4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/fc0ef7621938b5826a7f49d080327a164e5a3d5e
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BrianPugh/cyclopts/compare/refs/tags/v3.22.1...refs/tags/v3.22.2
-
-Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v3.22.2
 ---
- pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wa/wasmtime/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index 94be7cab8e9b..8be86fdf9f85 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
+index 39acfc418078..d7da1ef66a16 100644
+--- a/pkgs/by-name/wa/wasmtime/package.nix
++++ b/pkgs/by-name/wa/wasmtime/package.nix
+@@ -59,14 +59,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       rm -r ''${!outputLib}/lib
  
- buildPythonPackage rec {
-   pname = "cyclopts";
--  version = "3.22.1";
-+  version = "3.22.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "BrianPugh";
-     repo = "cyclopts";
-     tag = "v${version}";
--    hash = "sha256-/1H5PwG/X5XqXGh4lcaxr5ZrHbcHTBHAgG/XMnOCUb0=";
-+    hash = "sha256-PFrXCrcCbomgsBcQ9xOwPCmf96WjqXL8az4eZyjJQ/M=";
-   };
- 
-   build-system = [
+       # copy the build.rs generated c-api headers
+-      install -d -m0755 $dev/include/wasmtime
+       # https://github.com/rust-lang/cargo/issues/9661
+-      install -m0644 \
+-        target/${cargoShortTarget}/release/build/wasmtime-c-api-impl-*/out/include/*.h \
+-        $dev/include
+-      install -m0644 \
+-        target/${cargoShortTarget}/release/build/wasmtime-c-api-impl-*/out/include/wasmtime/*.h \
+-        $dev/include/wasmtime
++      cp -r target/${cargoShortTarget}/release/build/wasmtime-c-api-impl-*/out/include $dev/include
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       install_name_tool -id \

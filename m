@@ -1,31 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cx-freeze: fix build
-Date: Thu, 10 Jul 2025 21:33:28 +0000
-Message-ID: <424161.patch.9c4c3c27af06@nixpkgs.nixlore.dev>
-In-Reply-To: <424161@nixpkgs.nixlore.dev>
-References: <424161@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/87] haskellPackages: stackage LTS 23.24 -> LTS 23.27
+Date: Thu, 10 Jul 2025 21:33:57 +0000
+Message-ID: <424162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424161/commits/9c4c3c27af0676919538236efa7d5e12f5c5618b
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cx-freeze/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### This Merge
 
-diff --git a/pkgs/development/python-modules/cx-freeze/default.nix b/pkgs/development/python-modules/cx-freeze/default.nix
-index 161bd77a5c76..8cf70c8e532c 100644
---- a/pkgs/development/python-modules/cx-freeze/default.nix
-+++ b/pkgs/development/python-modules/cx-freeze/default.nix
-@@ -55,6 +55,8 @@ buildPythonPackage rec {
- 
-   buildInputs = [ ncurses ];
- 
-+  pythonRelaxDeps = [ "setuptools" ];
-+
-   pythonRemoveDeps = [ "patchelf" ];
- 
-   dependencies =
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #413046. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424162
+base-commit: ef90270cb385b7589cfc133c4f6966d77447475a

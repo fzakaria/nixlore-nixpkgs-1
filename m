@@ -1,37 +1,41 @@
-From: "SpiritLooper" <52284127+SpiritLooper@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] webex: 45.2.0.31846 -> 45.6.1.32593
-Date: Thu, 10 Jul 2025 16:47:37 +0000
-Message-ID: <424100.patch.57de9374eaca@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] zwave-js-ui: 10.7.0 -> 10.8.0
+Date: Thu, 10 Jul 2025 16:47:38 +0000
+Message-ID: <424100.patch.c0b8a2bb51b3@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/57de9374eacaad09285b6f81e255652e2ec91179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/c0b8a2bb51b303dc3512eb5d19be311c5e0e0f18
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/webex/package.nix | 6 +++---
+ pkgs/by-name/zw/zwave-js-ui/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/we/webex/package.nix b/pkgs/by-name/we/webex/package.nix
-index 3e0d5e4e3929..4e78bd12d6d5 100644
---- a/pkgs/by-name/we/webex/package.nix
-+++ b/pkgs/by-name/we/webex/package.nix
-@@ -57,11 +57,11 @@
+diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
+index e5be947e8239..5af7505bb0e1 100644
+--- a/pkgs/by-name/zw/zwave-js-ui/package.nix
++++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
+@@ -7,15 +7,15 @@
  
- stdenv.mkDerivation rec {
-   pname = "webex";
--  version = "45.2.0.31846";
-+  version = "45.6.1.32593";
+ buildNpmPackage rec {
+   pname = "zwave-js-ui";
+-  version = "10.7.0";
++  version = "10.8.0";
  
-   src = fetchurl {
--    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20250225153039/Webex_ubuntu.7z";
--    sha256 = "88b6031d3ea885b750a9e44e3f7b98634e3ecdfb5ca1672ea840ea16a97386ab";
-+    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20250617170507/Webex_ubuntu.7z";
-+    sha256 = "a024d8b9c40309a291d2070123935077579ae5aa9b60366e7aaa52fa818122b0";
+   src = fetchFromGitHub {
+     owner = "zwave-js";
+     repo = "zwave-js-ui";
+     tag = "v${version}";
+-    hash = "sha256-8dRotb1MH/MPq/YzWc0W7a08h+Iq8G3S0qSddZ7PG4g=";
++    hash = "sha256-/YXt5yvlYdslxtc6dVGJXsgoMMmIXt8lRoYPn6nNjYY=";
    };
+-  npmDepsHash = "sha256-bqqZ4uc5SaQD7BOjzWScpDov90xdqVPb2g11e0S3A/s=";
++  npmDepsHash = "sha256-qQJ/TCaRvdaKok1ud4MzrM8dtYjlNpESxiN/sJbPexY=";
  
-   nativeBuildInputs = [
+   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
+ 

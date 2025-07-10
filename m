@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] console-setup: 1.237 -> 1.239
-Date: Thu, 10 Jul 2025 11:39:49 +0000
-Message-ID: <421808.merged.1752147589@nixpkgs.nixlore.dev>
-In-Reply-To: <421808@nixpkgs.nixlore.dev>
-References: <421808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: 1.19.1 -> 1.19.2
+Date: Thu, 10 Jul 2025 11:40:06 +0000
+Message-ID: <421810.merged.1752147606@nixpkgs.nixlore.dev>
+In-Reply-To: <421810@nixpkgs.nixlore.dev>
+References: <421810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421810
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fe0ea87ccf892aa1a5c9d37ca637aca9a0c65ab.
+Merged into master as 3ff9c240d690817b473a583cc8787f842a745b86.

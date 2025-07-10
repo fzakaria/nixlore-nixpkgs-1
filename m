@@ -1,17 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Move in-tree kernel modules to separate derivation output
-Date: Thu, 10 Jul 2025 17:04:21 +0000
-Message-ID: <423933.c3058257045@nixpkgs.nixlore.dev>
-In-Reply-To: <423933@nixpkgs.nixlore.dev>
-References: <423933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-weasyprint: init at 2.4.0
+Date: Thu, 10 Jul 2025 17:05:46 +0000
+Message-ID: <424011.r3006566027@nixpkgs.nixlore.dev>
+In-Reply-To: <424011@nixpkgs.nixlore.dev>
+References: <424011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423933#issuecomment-3058257045
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424011#pullrequestreview-3006566027
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I plan to split the outputs of the kernel images as part of my ongoing refactoring.
-
-That would be great! Would be amazing to build as many kernel image types for a given architecture as possible (like the ideas in https://github.com/NixOS/nixpkgs/pull/324419), to allow for the user to pick the one they want later without having to incur a rebuild.
+Changes requested.

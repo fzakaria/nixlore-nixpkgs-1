@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos-rebuild-ng: fix tests in darwin
-Date: Thu, 10 Jul 2025 22:00:42 +0000
-Message-ID: <424131.merged.1752184842@nixpkgs.nixlore.dev>
-In-Reply-To: <424131@nixpkgs.nixlore.dev>
-References: <424131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Don't reappend patchFlags
+Date: Thu, 10 Jul 2025 22:01:05 +0000
+Message-ID: <424103.c3059239342@nixpkgs.nixlore.dev>
+In-Reply-To: <424103@nixpkgs.nixlore.dev>
+References: <424103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424131
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424103#issuecomment-3059239342
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 8394b03931ff7641b948c2848a39f22a2fb416d2.
+Sure thing. I think all committers can click the add label button, though, right?

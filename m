@@ -1,40 +1,40 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] victoriametrics: 1.120.0 -> 1.121.0
-Date: Thu, 10 Jul 2025 16:47:42 +0000
-Message-ID: <424100.patch.0a336af7a25f@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] fastddsgen: 4.0.4 -> 4.1.0
+Date: Thu, 10 Jul 2025 16:47:43 +0000
+Message-ID: <424100.patch.7a5bb94a29e0@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/0a336af7a25f7b0518cff30ab8da516719d48a5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/7a5bb94a29e00467ff94b35cbedbfbeefeeae0e4
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.121.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.120.0...v1.121.0
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
+ pkgs/by-name/fa/fastddsgen/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 8c655015dbae..fbd7b38a5e97 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/fa/fastddsgen/package.nix b/pkgs/by-name/fa/fastddsgen/package.nix
+index 3ac2a2b050ec..c23a1d4843d2 100644
+--- a/pkgs/by-name/fa/fastddsgen/package.nix
++++ b/pkgs/by-name/fa/fastddsgen/package.nix
+@@ -9,7 +9,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.120.0";
-+  version = "1.121.0";
+ let
+   pname = "fastddsgen";
+-  version = "4.0.4";
++  version = "4.1.0";
  
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tU3rRdYpP0uO0SeIuYarHwJu80m/iRVbYtlbON1WeSQ=";
-+    hash = "sha256-hCZU6O3synVayg253Cbsonzad3ZBMx1B/yJwBJzU+X0=";
+   gradle = gradle_7;
+ 
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+     repo = "Fast-DDS-Gen";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-5M1N0f1kVaIC5dkLb5ft0Da8CqzVRQlyr1otQdMvtow=";
++    hash = "sha256-4w6DYz0QhD8L27FE+SzptfoMjhiuJ6OFex2LNAqwmPw=";
    };
  
-   vendorHash = null;
+   nativeBuildInputs = [

@@ -1,35 +1,61 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] maplestory-cursor: init at 1.0.0
-Date: Thu, 10 Jul 2025 00:43:43 +0000
-Message-ID: <423912.rc2196263529@nixpkgs.nixlore.dev>
-In-Reply-To: <423912.r3003495428@nixpkgs.nixlore.dev>
-References: <423912@nixpkgs.nixlore.dev> <423912.r3003495428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stackprinter: init at 0.2.12
+Date: Thu, 10 Jul 2025 00:45:23 +0000
+Message-ID: <423924.c3054655022@nixpkgs.nixlore.dev>
+In-Reply-To: <423924@nixpkgs.nixlore.dev>
+References: <423924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423912#discussion_r2196263529
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423924#issuecomment-3054655022
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maplestory-cursor/package.nix b/pkgs/by-name/ma/maplestory-cursor/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    description = "Maplestory Cursor";
-> +    homepage = "https://github.com/Liam-Weitzel/maplestory-cursor";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [
-> +      liam-w
-> +    ];
-> +    platforms = platforms.linux;
-> +  };
+## `nixpkgs-review` result for [#423924](https://github.com/NixOS/nixpkgs/pull/423924)
 
-```suggestion
-  meta = {
-    description = "Maplestory Cursor";
-    homepage = "https://github.com/Liam-Weitzel/maplestory-cursor";
-    license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [ liam-w ];
-    platforms = lib.platforms.linux;
-  };
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423924`
+
+Logs: https://github.com/ryand56/nixpkgs-review-gha/actions/runs/16183335210
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.stackprinter
+- python312Packages.stackprinter.dist
+- python313Packages.stackprinter
+- python313Packages.stackprinter.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.stackprinter
+- python312Packages.stackprinter.dist
+- python313Packages.stackprinter
+- python313Packages.stackprinter.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.stackprinter
+- python312Packages.stackprinter.dist
+- python313Packages.stackprinter
+- python313Packages.stackprinter.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.stackprinter
+- python312Packages.stackprinter.dist
+- python313Packages.stackprinter
+- python313Packages.stackprinter.dist

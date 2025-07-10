@@ -1,18 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] php85: init at 8.5.1
-Date: Thu, 10 Jul 2025 19:33:55 +0000
-Message-ID: <422308.c3058735523@nixpkgs.nixlore.dev>
-In-Reply-To: <422308@nixpkgs.nixlore.dev>
-References: <422308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/acme: improve scalability - reduce superfluous unit activations
+Date: Thu, 10 Jul 2025 19:51:27 +0000
+Message-ID: <422076.c3058828776@nixpkgs.nixlore.dev>
+In-Reply-To: <422076@nixpkgs.nixlore.dev>
+References: <422076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422308#issuecomment-3058735523
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422076#issuecomment-3058828776
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this gets merged we should review external (pecl) extensions most likely they'll fail.
-xdebug for sure is broken.
-
-I'll try to build all of them tomorrow. I tried to nix-review on this PR but I run out of memory (32gb). I'll reduce number of builder and give it another go.
+I just noted that there's some debugging stuff in there (the ssh backdoor in the test) which I will happily take out. There's also a question to maybe refactor the tests a little bit further to make them more readable (the "renew-triggered" target could be extracted into the general switch function).

@@ -1,62 +1,31 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] conftest: allow for building completions when cross-compiling
-Date: Thu, 10 Jul 2025 09:14:59 +0000
-Message-ID: <423994.patch.7aa90db876d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] conftest: allow local networking in darwin sandbox for testing
+Date: Thu, 10 Jul 2025 09:15:00 +0000
+Message-ID: <423994.patch.3705087b5488@nixpkgs.nixlore.dev>
 In-Reply-To: <423994@nixpkgs.nixlore.dev>
 References: <423994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423994/commits/7aa90db876d9a402d07a8c85107375b55e143166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423994/commits/3705087b5488ad3e650be5336ee0ae802d40aab6
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/conftest/package.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/by-name/co/conftest/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/co/conftest/package.nix b/pkgs/by-name/co/conftest/package.nix
-index aab67c86bce5..5446094dedec 100644
+index 5446094dedec..f7ddb73e8bf8 100644
 --- a/pkgs/by-name/co/conftest/package.nix
 +++ b/pkgs/by-name/co/conftest/package.nix
-@@ -1,10 +1,12 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
-+  buildPackages,
- }:
+@@ -13,6 +13,8 @@ buildGoModule (finalAttrs: {
+   pname = "conftest";
+   version = "0.62.0";
  
- buildGoModule (finalAttrs: {
-@@ -29,12 +31,20 @@ buildGoModule (finalAttrs: {
-     installShellFiles
-   ];
- 
--  postInstall = ''
--    installShellCompletion --cmd conftest \
--      --bash <($out/bin/conftest completion bash) \
--      --fish <($out/bin/conftest completion fish) \
--      --zsh <($out/bin/conftest completion zsh)
--  '';
-+  postInstall =
-+    let
-+      conftest =
-+        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
-+          placeholder "out"
-+        else
-+          buildPackages.conftest;
-+    in
-+    ''
-+      installShellCompletion --cmd conftest \
-+        --bash <(${conftest}/bin/conftest completion bash) \
-+        --fish <(${conftest}/bin/conftest completion fish) \
-+        --zsh <(${conftest}/bin/conftest completion zsh)
-+    '';
- 
-   nativeCheckInputs = [
-     writableTmpDirAsHomeHook
++  __darwinAllowLocalNetworking = true; # required for tests
++
+   src = fetchFromGitHub {
+     owner = "open-policy-agent";
+     repo = "conftest";

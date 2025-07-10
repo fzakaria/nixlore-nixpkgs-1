@@ -1,15 +1,22 @@
-From: "IceDBorn" <IceDBorn@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: init at 1.9.6
-Date: Thu, 10 Jul 2025 09:17:05 +0000
-Message-ID: <402220.c3056497946@nixpkgs.nixlore.dev>
-In-Reply-To: <402220@nixpkgs.nixlore.dev>
-References: <402220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Thu, 10 Jul 2025 21:40:53 +0000
+Message-ID: <402198.rc2198809661@nixpkgs.nixlore.dev>
+In-Reply-To: <402198.rc2190346767@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev> <402198.rc2190346767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402220#issuecomment-3056497946
-X-GitHub-Login: IceDBorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2198809661
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.7.7 is out. Sorry for spamming, if it's inappropriate, inform me.
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -239,6 +239,8 @@ lib.makeOverridable (
+>  
+>          RUST_LIB_SRC = lib.optionalString withRust rustPlatform.rustLibSrc;
+>  
+> +        BINDGEN_EXTRA_CLANG_ARGS = "-Qunused-arguments";
+
+Yes, that works

@@ -1,49 +1,42 @@
-From: "Vincent Fischer" <fischervincent98@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] prism-model-checker: use gcc 13
-Date: Thu, 10 Jul 2025 16:47:19 +0000
-Message-ID: <424100.patch.cc05b7ff15cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] murex: 6.4.2063 -> 7.0.2107
+Date: Thu, 10 Jul 2025 16:47:20 +0000
+Message-ID: <424100.patch.f7a9bed32efd@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/cc05b7ff15ccb0a5b1f34fccfb8b59f70bedb313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/f7a9bed32efd78bf1fafb504e1a41228c2c0e7d2
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails with newer versions.
 ---
- pkgs/by-name/pr/prism-model-checker/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/mu/murex/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prism-model-checker/package.nix b/pkgs/by-name/pr/prism-model-checker/package.nix
-index ffab24608469..80575f375bb2 100644
---- a/pkgs/by-name/pr/prism-model-checker/package.nix
-+++ b/pkgs/by-name/pr/prism-model-checker/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
--  stdenv,
--  gccStdenv,
-+  #  stdenv,
-+  gcc13Stdenv,
-   coreutils,
-   fetchFromGitHub,
-   openjdk,
-@@ -11,8 +11,14 @@
-   makeDesktopItem,
-   makeWrapper,
- }:
-+
- let
--  stdenv' = if stdenv.hostPlatform.isDarwin then gccStdenv else stdenv;
-+  # The current version of prism does not build with gcc > 13
-+  # it should be fixed in the upcoming version of prism.
-+  # at that point revert stdenv' to :
-+  #
-+  # stdenv' = if stdenv.hostPlatform.isDarwin then gccStdenv else stdenv;
-+  stdenv' = gcc13Stdenv;
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "prism-model-checker";
+diff --git a/pkgs/by-name/mu/murex/package.nix b/pkgs/by-name/mu/murex/package.nix
+index 139b0203c991..d05c528f8db6 100644
+--- a/pkgs/by-name/mu/murex/package.nix
++++ b/pkgs/by-name/mu/murex/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "murex";
+-  version = "6.4.2063";
++  version = "7.0.2107";
+ 
+   src = fetchFromGitHub {
+     owner = "lmorg";
+     repo = "murex";
+     rev = "v${version}";
+-    sha256 = "sha256-czo2JCUwzENPuBBTaO4RYo7WRvepacaKElAj9DznFY0=";
++    sha256 = "sha256-k87Xj92TDPlcHNGSbAL1oznCX+0mVd5pHzZ/QiA4s2A=";
+   };
+ 
+-  vendorHash = "sha256-NIhg8D8snCNxpb3i2JG5tLcZteYBCGN4QbOowG/vgJE=";
++  vendorHash = "sha256-p+KIaZLJEWxsOTRKhg0X3qpBdY3VBQUb8+A84A1eOdw=";
+ 
+   subPackages = [ "." ];
+ 

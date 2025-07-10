@@ -1,36 +1,49 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grimblast: 0.1-unstable-2025-06-14 -> 0.1-unstable-2025-07-09
-Date: Thu, 10 Jul 2025 13:24:44 +0000
-Message-ID: <424001.c3057453184@nixpkgs.nixlore.dev>
-In-Reply-To: <424001@nixpkgs.nixlore.dev>
-References: <424001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbvisualizer: 25.1.4 -> 25.1.5
+Date: Thu, 10 Jul 2025 13:25:04 +0000
+Message-ID: <424041.c3057454181@nixpkgs.nixlore.dev>
+In-Reply-To: <424041@nixpkgs.nixlore.dev>
+References: <424041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424001#issuecomment-3057453184
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424041#issuecomment-3057454181
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#424041](https://github.com/NixOS/nixpkgs/pull/424041)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 424001`
-Commit: `26decdb545f3914663e8662a7ecdd2d969c251d2`
+Command: `nixpkgs-review pr 424041 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16196151336
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- grimblast
-- hyprpanel
+- dbvisualizer
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- grimblast
-- hyprpanel
+- dbvisualizer
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dbvisualizer
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dbvisualizer

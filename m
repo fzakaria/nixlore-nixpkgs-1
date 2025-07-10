@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] wechat: 4.0.6.17-29381 -> 4.0.6.19-29383 for darwin
-Date: Thu, 10 Jul 2025 08:05:03 +0000
-Message-ID: <423768.c3056208884@nixpkgs.nixlore.dev>
-In-Reply-To: <423768@nixpkgs.nixlore.dev>
-References: <423768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] serverless: regenerate lockfile
+Date: Thu, 10 Jul 2025 08:05:18 +0000
+Message-ID: <423930.merged.1752134718@nixpkgs.nixlore.dev>
+In-Reply-To: <423930@nixpkgs.nixlore.dev>
+References: <423930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423768#issuecomment-3056208884
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423930
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/pull/423833 has been merged, this should be good now.
+Merged into release-25.05 as 72895e0c8ad6e5ae32797308a31fb53421b1d72e.

@@ -1,79 +1,47 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.password-entropy: init at 1.0
-Date: Thu, 10 Jul 2025 16:47:47 +0000
-Message-ID: <424100.patch.9218533eb2e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] amneziawg-go: 0.2.12 -> 0.2.13
+Date: Thu, 10 Jul 2025 16:47:48 +0000
+Message-ID: <424100.patch.9e02e4b202b5@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/9218533eb2e7626a6f970a97abc6b10126cd15d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/9e02e4b202b501ac2f0579d3cdc70d5e2bb86fc4
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../password-entropy/default.nix              | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/password-entropy/default.nix
+ pkgs/by-name/am/amneziawg-go/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/password-entropy/default.nix b/pkgs/development/python-modules/password-entropy/default.nix
-new file mode 100644
-index 000000000000..2416d0e3d837
---- /dev/null
-+++ b/pkgs/development/python-modules/password-entropy/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  flit-core,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "password-entropy";
-+  version = "1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "alistratov";
-+    repo = "password-entropy-py";
-+    tag = version;
-+    hash = "sha256-w721Y/zRMH3fsU0XtaGSDoj1GKqOW/IOGUfimoq4r2E=";
-+  };
-+
-+  build-system = [
-+    flit-core
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "data_password_entropy"
-+  ];
-+
-+  meta = {
-+    description = "Calculate password strength";
-+    homepage = "https://github.com/alistratov/password-entropy-py";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ ethancedwards8 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9a5fa59e59dc..2b26539dddda 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11194,6 +11194,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/am/amneziawg-go/package.nix b/pkgs/by-name/am/amneziawg-go/package.nix
+index 57d3994b7b53..b9f3a84cd4c9 100644
+--- a/pkgs/by-name/am/amneziawg-go/package.nix
++++ b/pkgs/by-name/am/amneziawg-go/package.nix
+@@ -7,13 +7,13 @@
  
-   passlib = callPackage ../development/python-modules/passlib { };
+ buildGoModule rec {
+   pname = "amneziawg-go";
+-  version = "0.2.12";
++  version = "0.2.13";
  
-+  password-entropy = callPackage ../development/python-modules/password-entropy { };
-+
-   paste = callPackage ../development/python-modules/paste { };
+   src = fetchFromGitHub {
+     owner = "amnezia-vpn";
+     repo = "amneziawg-go";
+     tag = "v${version}";
+-    hash = "sha256-Xw2maGmNnx0+GO3OWS1Gu77oB9wh2dv+WobypQotUMA=";
++    hash = "sha256-vXSPUGBMP37kXJ4Zn5TDLAzG8N+yO/IIj9nSKrZ+sFA=";
+   };
  
-   pastedeploy = callPackage ../development/python-modules/pastedeploy { };
+   postPatch = ''
+@@ -21,7 +21,7 @@ buildGoModule rec {
+     rm -f format_test.go
+   '';
+ 
+-  vendorHash = "sha256-zXd9PK3fpOx/YjCNs2auZWhbLUk2fO6tyLV5FxAH0us=";
++  vendorHash = "sha256-9OtIb3UQXpAA0OzPhDIdb9lXZQHHiYCcmjHAU+vCtpk=";
+ 
+   subPackages = [ "." ];
+ 

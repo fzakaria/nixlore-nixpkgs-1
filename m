@@ -1,66 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "b2ag" <b2ag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 2.4.0 -> 2.4.2
-Date: Thu, 10 Jul 2025 23:20:42 +0000
-Message-ID: <424181.patch.963bf350c0cd@nixpkgs.nixlore.dev>
-In-Reply-To: <424181@nixpkgs.nixlore.dev>
-References: <424181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_opensnitch_1.7.0.0_=E2=86=92_1.7.1?=
+Date: Thu, 10 Jul 2025 23:20:57 +0000
+Message-ID: <424182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424181/commits/963bf350c0cd21173c87032659341c68eb8c4b59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424182
+X-GitHub-Login: b2ag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deno/librusty_v8.nix | 10 +++++-----
- pkgs/by-name/de/deno/package.nix     |  6 +++---
- 2 files changed, 8 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/de/deno/librusty_v8.nix b/pkgs/by-name/de/deno/librusty_v8.nix
-index 3820d6327bf7..d44e299628a3 100644
---- a/pkgs/by-name/de/deno/librusty_v8.nix
-+++ b/pkgs/by-name/de/deno/librusty_v8.nix
-@@ -2,11 +2,11 @@
- { fetchLibrustyV8 }:
- 
- fetchLibrustyV8 {
--  version = "137.1.0";
-+  version = "137.2.1";
-   shas = {
--    x86_64-linux = "sha256-Tiscfy2bzYGR3s0T+SC1IB3xWvTVpVcSEdjq3MCRoRw=";
--    aarch64-linux = "sha256-2GYc+fgZLGUMQCXXSiyYUNKxZM4Mb788by+cWPdA9+4=";
--    x86_64-darwin = "sha256-yOJWfwIdl+uF7z7K6RzTcwnlgkDE8NM+e1tbWshx8+k=";
--    aarch64-darwin = "sha256-QQaC74Itb3D9EaN6PTxrjAGd/F9d6HY6PiLp+8jHK24=";
-+    x86_64-linux = "sha256-1mV+UjvJsIyLFpBGVDrGxr/rqUgKzRRFwgnMyYTb/pM=";
-+    aarch64-linux = "sha256-Rp7chA+GjsozCkMQrDnOoi4VhVJdrFZd1BuLfcRhGjw=";
-+    x86_64-darwin = "sha256-tDMk+F6D/h4osYlzT2qAhqfHYUSDk3nL4RxEKjhBhD0=";
-+    aarch64-darwin = "sha256-1eBUjKFalb/CIPfHYP8SvqIaxRep8vU6u9QFShOMUsQ=";
-   };
- }
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index e0d836a9bb3a..5ece4a05954e 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -29,18 +29,18 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "deno";
--  version = "2.4.0";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = "deno";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true; # required for tests
--    hash = "sha256-YEiqp5KwkzRB/b6HhAtxXJNxHsPMTf3LnNxkP6GgYKw=";
-+    hash = "sha256-7VHw+jjQ/N2b2AIBrGBcnLJ/k3MRkPnKRHD134A7mmw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-WQle7a2OjZ5kNg/eCQo0USPZssMaifiXGhlnKJDEtsQ=";
-+  cargoHash = "sha256-ZEWSnath9v04wU1VyFDAx3LANnVhfE5s93jX4QW3XlI=";
- 
-   patches = [
-     ./tests-replace-hardcoded-paths.patch
+- Unstable (25.11)
+
+### Package name
+
+opensnitch
+
+### Upstream version
+
+1.7.1
+
+### Nixpkgs version
+
+1.7.0.0
+
+### Changelog
+
+https://github.com/evilsocket/opensnitch/compare/v1.7.0.0...v1.7.1
+
+### Additional context
+
+Works for me by updating source and clearing the patches list. Fixes a bug in daemon to UI communication (`Ping exception:  too many values to unpack (expected 3)`).
+
+### Notify maintainers
+
+@onny 
+@LordGrimmauld 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/424182

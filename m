@@ -1,21 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "thattemperature" <thattemperature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacsPackages.holo-layer: init at 0-unstable-2025-06-13
-Date: Thu, 10 Jul 2025 09:25:56 +0000
-Message-ID: <423955.r3004735418@nixpkgs.nixlore.dev>
-In-Reply-To: <423955@nixpkgs.nixlore.dev>
-References: <423955@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 09:26:10 +0000
+Message-ID: <423955.rc2197116578@nixpkgs.nixlore.dev>
+In-Reply-To: <423955.rc2196956140@nixpkgs.nixlore.dev>
+References: <423955@nixpkgs.nixlore.dev> <423955.rc2196956140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423955#pullrequestreview-3004735418
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423955#discussion_r2197116578
+X-GitHub-Login: thattemperature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/holo-layer/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/holo-layer/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  # Python dependency
+> +  python3,
+> +  # Emacs dependencies
+> +  markdown-mode,
+> +  posframe,
+> +  # Updater
+> +  unstableGitUpdater,
+> +  ...
 
-LGTM.
-
-Could you change the commit message of the first commit as I described [here](https://github.com/NixOS/nixpkgs/pull/423955#issuecomment-3056252653)?
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Thanks for your advice. I have changed my code.

@@ -1,15 +1,20 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 7.4.3684.55 -> 7.5.3735.47
-Date: Thu, 10 Jul 2025 02:01:51 +0000
-Message-ID: <423850.merged.1752112911@nixpkgs.nixlore.dev>
-In-Reply-To: <423850@nixpkgs.nixlore.dev>
-References: <423850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] vivaldi: 7.4.3684.55 -> 7.5.3735.47
+Date: Thu, 10 Jul 2025 02:05:15 +0000
+Message-ID: <423936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423850
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423936
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f57d56dfea848ea37efdf3633f454a8b4ef7c51b.
+Bot-based backport to `release-25.05`, triggered by a label in #423850.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423936
+base-commit: f17003d1850f3d789b9a69a24a298efcec0a7e78

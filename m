@@ -1,19 +1,19 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/amdgpu: add kernelModule.patches option
-Date: Thu, 10 Jul 2025 17:54:41 +0000
-Message-ID: <419624.r3006723662@nixpkgs.nixlore.dev>
-In-Reply-To: <419624@nixpkgs.nixlore.dev>
-References: <419624@nixpkgs.nixlore.dev>
+Subject: Re: Ability to change xserver package
+Date: Thu, 10 Jul 2025 17:59:03 +0000
+Message-ID: <419940.c3058408076@nixpkgs.nixlore.dev>
+In-Reply-To: <419940@nixpkgs.nixlore.dev>
+References: <419940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419624#pullrequestreview-3006723662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419940#issuecomment-3058408076
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I want to use Xlibre
 
-This can already be done by patching the kernel source-tree and is a bad precedence: are we adding convenice options for each kernel module somebody needs to patch now?
+Nobody is stopping you from maintaining your own flake for instance.
 
-Given the maintenance cost for no real gain, it's a :-1:  from me.
+This is not about whether people are allowed to use it, but whether this should be part of this distribution (which it shouldn't for the reasons outlined above).

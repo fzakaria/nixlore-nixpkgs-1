@@ -1,17 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yq-go: clean up & 4.45.4 -> 4.46.1
-Date: Thu, 10 Jul 2025 07:54:05 +0000
-Message-ID: <423943.r3004409432@nixpkgs.nixlore.dev>
-In-Reply-To: <423943@nixpkgs.nixlore.dev>
-References: <423943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] zrc: 2.1 -> 2.2
+Date: Thu, 10 Jul 2025 07:54:29 +0000
+Message-ID: <423975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423943#pullrequestreview-3004409432
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #423446.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423975
+base-commit: d0e951f200f08501ae72f94d0ad715feff8a1d93

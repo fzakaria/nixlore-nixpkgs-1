@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioimmich: 0.10.1 -> 0.10.2
-Date: Thu, 10 Jul 2025 12:15:01 +0000
-Message-ID: <424026.c3057200846@nixpkgs.nixlore.dev>
-In-Reply-To: <424026@nixpkgs.nixlore.dev>
-References: <424026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pylitterbot: 2024.2.1 -> 2024.2.2
+Date: Thu, 10 Jul 2025 12:16:00 +0000
+Message-ID: <424027.c3057204343@nixpkgs.nixlore.dev>
+In-Reply-To: <424027@nixpkgs.nixlore.dev>
+References: <424027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424026#issuecomment-3057200846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424027#issuecomment-3057204343
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 424026`
-Commit: `7f2b417917170a604e2b38efc2a4e9cbecfc61c8`
+Command: `nixpkgs-review pr 424027`
+Commit: `3804083ce4b4fa87d90bfff429b0623280a8b268`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 5 packages built:
 
-- home-assistant-component-tests.immich
-- python312Packages.aioimmich
-- python312Packages.aioimmich.dist
-- python313Packages.aioimmich
-- python313Packages.aioimmich.dist
+- home-assistant-component-tests.litterrobot
+- python312Packages.pylitterbot
+- python312Packages.pylitterbot.dist
+- python313Packages.pylitterbot
+- python313Packages.pylitterbot.dist

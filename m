@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: spamassassin
-Date: Wed, 09 Jul 2025 09:58:59 +0000
-Message-ID: <401737.c3051966110@nixpkgs.nixlore.dev>
-In-Reply-To: <401737@nixpkgs.nixlore.dev>
-References: <401737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Depthaiv3 alpha15
+Date: Thu, 10 Jul 2025 11:46:25 +0000
+Message-ID: <402019.c3057109318@nixpkgs.nixlore.dev>
+In-Reply-To: <402019@nixpkgs.nixlore.dev>
+References: <402019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401737#issuecomment-3051966110
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019#issuecomment-3057109318
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. TIL.
+@Pandapip1 could I ask you for in-depth review?

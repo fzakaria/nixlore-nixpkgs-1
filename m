@@ -1,55 +1,46 @@
-From: =?utf-8?q?Arcadio_Rubio_Garc=C3=ADa?= <arcadio@pm.me>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] star: refactor testers.testVersion to versionCheckHook
-Date: Thu, 10 Jul 2025 17:24:57 +0000
-Message-ID: <424110.patch.f5e7bb6a36e7@nixpkgs.nixlore.dev>
-In-Reply-To: <424110@nixpkgs.nixlore.dev>
-References: <424110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: 7.59.0 -> 7.61.0
+Date: Thu, 10 Jul 2025 17:26:10 +0000
+Message-ID: <424111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424110/commits/f5e7bb6a36e79757e99d9e7e2e8a706be713fd4d
-X-GitHub-Login: arcadio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424111
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/star/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/st/star/package.nix b/pkgs/by-name/st/star/package.nix
-index 9d3cb06e5a2c..e5e701b9b496 100644
---- a/pkgs/by-name/st/star/package.nix
-+++ b/pkgs/by-name/st/star/package.nix
-@@ -5,8 +5,7 @@
-   xxd,
-   zlib,
-   llvmPackages,
--  star,
--  testers,
-+  versionCheckHook,
-   nix-update-script,
- }:
- 
-@@ -50,10 +49,10 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  passthru.tests.version = testers.testVersion {
--    package = star;
--    command = "STAR --version";
--  };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/STAR";
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
- 
-   passthru.updateScript = nix-update-script { };
- 
-@@ -63,6 +62,7 @@ stdenv.mkDerivation rec {
-       STAR (Spliced Transcripts Alignment to a Reference) is a fast RNA-seq
-       read mapper, with support for splice-junction and fusion read detection.
-     '';
-+    mainProgram = "STAR";
-     homepage = "https://github.com/alexdobin/STAR";
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424111
+base-commit: b71d7d18209415ba8d73022f1418c2f2befbcb19

@@ -1,27 +1,23 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] switch-to-configuration: bump deps and add more logging
-Date: Thu, 10 Jul 2025 17:10:51 +0000
-Message-ID: <422798.rc2198270856@nixpkgs.nixlore.dev>
-In-Reply-To: <422798.rc2198254349@nixpkgs.nixlore.dev>
-References: <422798@nixpkgs.nixlore.dev> <422798.rc2198254349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.80.113 -> 1.80.115
+Date: Thu, 10 Jul 2025 18:15:30 +0000
+Message-ID: <422895.c3058455175@nixpkgs.nixlore.dev>
+In-Reply-To: <422895@nixpkgs.nixlore.dev>
+References: <422895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422798#discussion_r2198270856
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422895#issuecomment-3058455175
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-> @@ -1866,10 +1895,17 @@ won't take effect until you reboot the system.
-> [...]
->      // messages on the bus.
-> -    while dbus_conn
-> -        .process(Duration::from_millis(250))
-> -        .unwrap_or_default()
-> -    {}
-> +    let mut waited = Duration::from_millis(0);
-> +    let wait_interval = Duration::from_millis(250);
-> +    let max_wait = Duration::from_secs(90);
+> You(whoever of the brave people here) should do something like it is done for zed-editor to get fast updates, maybe even change it to run more than once a day if necessary. [niklaskorz/nixpkgs-upkeep](https://github.com/niklaskorz/nixpkgs-upkeep?rgh-link-date=2025-07-10T07%3A21%3A52Z)
 
-Thanks! Broken out into separate commit.
+No, this does not solve the underlying issue.
+
+Maintainers are responsible to maintain their stuff. Automation can help with that, but in the past there has been an overreliance on such for security critical packages like browsers countless times. Maintainers of those packages specifically need to keep on releases and act in a timely manner. We've seen automation silently break for months, maintainers being unaware, skipping critical releases again and again, missing backports and much more.
+
+Also note that the responsibilities of a package maintainer go beyond just pull requests.
+
+See #415695 for a discussion on this.

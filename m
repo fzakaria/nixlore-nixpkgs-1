@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benjaminkitt" <benjaminkitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] g-ls: 0.30.0 -> 0.31.0
-Date: Thu, 10 Jul 2025 21:18:21 +0000
-Message-ID: <424154.patch.fda9a5f9e341@nixpkgs.nixlore.dev>
-In-Reply-To: <424154@nixpkgs.nixlore.dev>
-References: <424154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] claude-squad: init at 1.0.10
+Date: Thu, 10 Jul 2025 21:21:02 +0000
+Message-ID: <424155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424154/commits/fda9a5f9e34131008ca8e8b9d33f688edec58c07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424155
+X-GitHub-Login: benjaminkitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/g-/g-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/g-/g-ls/package.nix b/pkgs/by-name/g-/g-ls/package.nix
-index bea5ed3e1b43..77a3664dd896 100644
---- a/pkgs/by-name/g-/g-ls/package.nix
-+++ b/pkgs/by-name/g-/g-ls/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "g-ls";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "Equationzhao";
-     repo = "g";
-     tag = "v${version}";
--    hash = "sha256-OaYWorybwUxG452b0vEKwryxmRaNTQ5xDWe9GmEWuGE=";
-+    hash = "sha256-cHB9oW4vF00hvhZ7KNY5TUjIjLjEoiJb/psMSq+kSHU=";
-   };
- 
--  vendorHash = "sha256-E/4iB1apLCOEtijCZymObz0Zjlf0+dQC37ALSbl1tr0=";
-+  vendorHash = "sha256-5ksa0AJ7JbQPzBypDDMUvnXtIeXNEm9zKL5JetHWnrs=";
- 
-   subPackages = [ "." ];
- 
+- Adds the Claude Squad CLI tool to nixpkgs
+- Version 1.0.10 (latest release)
+- Terminal application for managing multiple AI coding agents in isolated workspaces
+
+## Description
+
+Claude Squad is a Go-based CLI tool that allows users to manage multiple AI coding agents (like Claude Code, Codex, Gemini, and Aider) in isolated workspaces using tmux and git worktrees. This enables working on multiple tasks simultaneously with different AI assistants.
+
+### Key features:
+- Background task completion
+- Isolated git workspaces using git worktrees  
+- Terminal UI for managing AI coding sessions
+- Support for multiple AI coding assistants
+- Uses tmux for session isolation
+
+### Dependencies:
+- tmux (for session management)
+- gh (GitHub CLI)
+
+## Test plan
+
+- [x] Built successfully with `nix-build -A claude-squad`
+- [x] Binary works correctly (`cs version` returns expected output)  
+- [x] Help command shows proper usage information
+- [x] Package follows nixpkgs conventions for Go modules
+- [x] Located in appropriate `pkgs/by-name/cl/claude-squad/` directory
+
+🤖 Generated with [Claude Code](https://claude.ai/code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424155
+base-commit: 169bb5236c8575566f08f96053762f28ad41a76b

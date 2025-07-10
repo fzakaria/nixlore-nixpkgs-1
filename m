@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ffmpeg-full: migrate from libmfx to libvpl
-Date: Thu, 10 Jul 2025 13:59:52 +0000
-Message-ID: <424061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ffmpeg-full: migrate from libmfx to libvpl
+Date: Thu, 10 Jul 2025 13:59:53 +0000
+Message-ID: <424061.patch.0596106683b6@nixpkgs.nixlore.dev>
+In-Reply-To: <424061@nixpkgs.nixlore.dev>
+References: <424061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424061/commits/0596106683b60f66622c21b1633b21aa7217ac5a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,42 +25,29 @@ should be sufficient harm reduction.
 
 [1] https://trac.ffmpeg.org/wiki/Hardware/VAAPI
 [2] https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/intel/
-
-cc @midchildan @pjungkamp as intel-media-sdk maintainers
-cc @justinas for jellyfin-ffmpeg
-cc @devusb for sunshine
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424061
-base-commit: 2bc8941d52e3ca07e46ecd4ef56777f9895113e4
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 30f2240d2ca4..33bf1d44a544 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -99,7 +99,7 @@
+   withLcms2 ? withFullDeps, # ICC profile support via lcms2
+   withLzma ? withHeadlessDeps, # xz-utils
+   withMetal ? false, # Unfree and requires manual downloading of files
+-  withMfx ? withFullDeps && (with stdenv.hostPlatform; isLinux && !isAarch), # Hardware acceleration via intel-media-sdk/libmfx
++  withMfx ? false, # Hardware acceleration via intel-media-sdk/libmfx
+   withModplug ? withFullDeps && !stdenv.hostPlatform.isDarwin, # ModPlug support
+   withMp3lame ? withHeadlessDeps, # LAME MP3 encoder
+   withMysofa ? withFullDeps, # HRTF support via SOFAlizer
+@@ -145,7 +145,7 @@
+   withVmaf ? withFullDeps && !stdenv.hostPlatform.isAarch64 && lib.versionAtLeast version "5", # Netflix's VMAF (Video Multi-Method Assessment Fusion)
+   withVoAmrwbenc ? withFullDeps && withVersion3, # AMR-WB encoder
+   withVorbis ? withHeadlessDeps, # Vorbis de/encoding, native encoder exists
+-  withVpl ? false, # Hardware acceleration via intel libvpl
++  withVpl ? withFullDeps && stdenv.hostPlatform.isLinux, # Hardware acceleration via intel libvpl
+   withVpx ? withHeadlessDeps && stdenv.buildPlatform == stdenv.hostPlatform, # VP8 & VP9 de/encoding
+   withVulkan ? withHeadlessDeps && !stdenv.hostPlatform.isDarwin,
+   withVvenc ? withFullDeps && lib.versionAtLeast version "7.1", # H.266/VVC encoding

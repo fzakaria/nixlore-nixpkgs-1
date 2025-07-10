@@ -1,77 +1,65 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] osu-lazer-bin: 2025.607.0 -> 2025.710.0
-Date: Thu, 10 Jul 2025 18:49:44 +0000
-Message-ID: <424127.patch.9a44598bc0d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] osu-lazer-bin: simplify update script
+Date: Thu, 10 Jul 2025 18:49:45 +0000
+Message-ID: <424127.patch.39d0ad977c50@nixpkgs.nixlore.dev>
 In-Reply-To: <424127@nixpkgs.nixlore.dev>
 References: <424127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424127/commits/9a44598bc0d29369e67adad3ffbd2f86c30fdbfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424127/commits/39d0ad977c50ffc95df9f46fcd2c9ec21409e7e2
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/osu-lazer-bin/package.nix | 14 +++++++-------
- pkgs/by-name/os/osu-lazer-bin/update.sh   |  5 +++--
- 2 files changed, 10 insertions(+), 9 deletions(-)
+ pkgs/by-name/os/osu-lazer-bin/update.sh | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index b28f8cf6a87c..0467f43ade52 100644
---- a/pkgs/by-name/os/osu-lazer-bin/package.nix
-+++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -10,23 +10,23 @@
- 
- let
-   pname = "osu-lazer-bin";
--  version = "2025.607.0";
-+  version = "2025.710.0";
- 
-   src =
-     {
-       aarch64-darwin = fetchzip {
--        url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
--        hash = "sha256-rfWP6vF68mE+pnKvJjSgkxzTBj3sWDRlB9NZZkPOYOE=";
-+        url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
-+        hash = "sha256-Wg/HlnVjEV7rSTRTzYxP4w41PDVq+vPRT/+MArpK6+U=";
-         stripRoot = false;
-       };
-       x86_64-darwin = fetchzip {
--        url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
--        hash = "sha256-FpMugHVyhpyzCRp+EH/RSQDsgoUEQrAuIVCaMTucz88=";
-+        url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Intel.zip";
-+        hash = "sha256-aHlcjubkai5B9k49ptjR3RImkbqHpvyfgueMPZNDmmM=";
-         stripRoot = false;
-       };
-       x86_64-linux = fetchurl {
--        url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
--        hash = "sha256-jG3KedllnVNd5TLSkKYae2V8CzN90g5lJhT4EKI+nuk=";
-+        url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
-+        hash = "sha256-Tfm75+jkSAqyNBkN3cVrx3hyw+Ai3lKa6ZIo47x2Rns=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
 diff --git a/pkgs/by-name/os/osu-lazer-bin/update.sh b/pkgs/by-name/os/osu-lazer-bin/update.sh
-index 30a1fb9bfe35..f7143e066169 100755
+index f7143e066169..19508b7825e9 100755
 --- a/pkgs/by-name/os/osu-lazer-bin/update.sh
 +++ b/pkgs/by-name/os/osu-lazer-bin/update.sh
-@@ -5,7 +5,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
+@@ -1,28 +1,23 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./. -i bash -p unzip curl jq common-updater-scripts
+-set -eo pipefail
+-cd "$(dirname "${BASH_SOURCE[0]}")"
+-
+-bin_file="$(realpath ./package.nix)"
++#!nix-shell -I nixpkgs=./. --pure -i bash -p bash cacert curl jq nix unzip common-updater-scripts
++set -euo pipefail
  
- bin_file="$(realpath ./package.nix)"
- 
--new_version="$(curl -s "https://api.github.com/repos/ppy/osu/releases/latest" | jq -r '.name')"
-+new_tag_name="$(curl -s "https://api.github.com/repos/ppy/osu/releases/latest" | jq -r '.name')"
-+new_version="${new_tag_name%-lazer}"
- old_version="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./package.nix)"
+ new_tag_name="$(curl -s "https://api.github.com/repos/ppy/osu/releases/latest" | jq -r '.name')"
+ new_version="${new_tag_name%-lazer}"
+-old_version="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./package.nix)"
++old_version="$(nix eval --raw -f . osu-lazer-bin.version)"
++
  if [[ "$new_version" == "$old_version" ]]; then
      echo "Already up to date."
-@@ -24,7 +25,7 @@ for pair in \
-     'x86_64-linux osu.AppImage'; do
+     exit 0
+ fi
+ 
+-cd ../../../..
+-
+ echo "Updating osu-lazer-bin from $old_version to $new_version..."
+-sed -Ei.bak '/ *version = "/s/".+"/"'"$new_version"'"/' "$bin_file"
+-rm "$bin_file.bak"
+ 
+ for pair in \
+     'aarch64-darwin osu.app.Apple.Silicon.zip' \
+     'x86_64-darwin osu.app.Intel.zip' \
+-    'x86_64-linux osu.AppImage'; do
++    'x86_64-linux osu.AppImage'
++do
      set -- $pair
      echo "Prefetching binary for $1..."
--    prefetch_output=$(nix --extra-experimental-features nix-command store prefetch-file --json --hash-type sha256 "https://github.com/ppy/osu/releases/download/$new_version/$2")
-+    prefetch_output=$(nix --extra-experimental-features nix-command store prefetch-file --json --hash-type sha256 "https://github.com/ppy/osu/releases/download/$new_tag_name/$2")
-     if [[ "$1" == *"darwin"* ]]; then
-         store_path=$(jq -r '.storePath' <<<"$prefetch_output")
-         tmpdir=$(mktemp -d)
+     prefetch_output=$(nix --extra-experimental-features nix-command store prefetch-file --json --hash-type sha256 "https://github.com/ppy/osu/releases/download/$new_tag_name/$2")
+@@ -36,6 +31,5 @@ for pair in \
+         hash=$(jq -r '.hash' <<<"$prefetch_output")
+     fi
+     echo "$1 ($2): hash = $hash"
+-    sed -Ei.bak '/ *'"$1"' = /{N;N; s@("sha256-)[^;"]+@"'"$hash"'@}' "$bin_file"
+-    rm "$bin_file.bak"
++    update-source-version osu-lazer-bin "$new_version" "$hash" --system="$1" --ignore-same-version
+ done

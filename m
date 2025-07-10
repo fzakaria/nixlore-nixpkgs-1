@@ -1,24 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: specify that mebibytes are used when it's ambiguous
-Date: Thu, 10 Jul 2025 23:55:02 +0000
-Message-ID: <424169.rc2199029861@nixpkgs.nixlore.dev>
-In-Reply-To: <424169.patch.7159ab6f4342@nixpkgs.nixlore.dev>
-References: <424169@nixpkgs.nixlore.dev> <424169.patch.7159ab6f4342@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 23:57:40 +0000
+Message-ID: <424169.c3059599980@nixpkgs.nixlore.dev>
+In-Reply-To: <424169@nixpkgs.nixlore.dev>
+References: <424169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424169#discussion_r2199029861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424169#issuecomment-3059599980
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-multi-disk-zfs-image.nix b/nixos/lib/make-multi-disk-zfs-image.nix
-> @@ -30,10 +30,10 @@
->    # The NixOS configuration to be installed onto the disk image.
->    config,
->  
-> -  # size of the FAT boot disk, in megabytes.
-> +  # size of the FAT boot disk in MiB (1024*1024 bytes)
->    bootSize ? 1024,
-
-at this point might be even better to deprecate `bootSize` for `bootSizeMib`
+I find odd to repeat the definition, Mib's definition is easy to find .

@@ -1,19 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] uboot: 2025.01 -> 2025.07
-Date: Thu, 10 Jul 2025 07:16:32 +0000
-Message-ID: <423469.r3004290843@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 07:17:13 +0000
+Message-ID: <423469.merged.1752131833@nixpkgs.nixlore.dev>
 In-Reply-To: <423469@nixpkgs.nixlore.dev>
 References: <423469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423469#pullrequestreview-3004290843
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423469
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've tested `sd_image` on both the rpi4 and the rpi3b+ with this, as well as `sd_image_new_kernel_no_zfs` on the rpi4. LGTM
-
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+Merged into master as cbd6ca5c0f93411e4744b7b23fbb8e383c895e9e.

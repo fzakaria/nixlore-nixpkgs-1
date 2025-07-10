@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gemini-cli-nightly: init at 0.1.9-unstable-2025-07-08
-Date: Thu, 10 Jul 2025 08:01:21 +0000
-Message-ID: <423498.c3056181832@nixpkgs.nixlore.dev>
-In-Reply-To: <423498@nixpkgs.nixlore.dev>
-References: <423498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: builtins.fromJSON (builtins.readFile X) -> lib.importJSON
+Date: Thu, 10 Jul 2025 08:21:59 +0000
+Message-ID: <423270.c3056275738@nixpkgs.nixlore.dev>
+In-Reply-To: <423270@nixpkgs.nixlore.dev>
+References: <423270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423498#issuecomment-3056181832
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423270#issuecomment-3056275738
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see, i forgot a slash after those dirs.
-
-Format your files tho
+Please split the changes to the `ci/` folder - we want to backport *all* changes in there to ease any other backports we do. That's why the label is added automatically...

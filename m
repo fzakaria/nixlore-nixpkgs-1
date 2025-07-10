@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.pecan: 1.6.0 -> 1.7.0
-Date: Thu, 10 Jul 2025 16:47:40 +0000
-Message-ID: <424100.patch.25a606201fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] moon: 1.38.0 -> 1.38.3
+Date: Thu, 10 Jul 2025 16:47:41 +0000
+Message-ID: <424100.patch.5b6935f63a21@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/25a606201fe886f2b6d9fcd479be95311e35b504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/5b6935f63a2149a1d06153c31b3e2255525cd0bb
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pecan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mo/moon/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
-index 243cd6c6da3a..8d4dd2318286 100644
---- a/pkgs/development/python-modules/pecan/default.nix
-+++ b/pkgs/development/python-modules/pecan/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/by-name/mo/moon/package.nix b/pkgs/by-name/mo/moon/package.nix
+index 59736215c51b..18e780198120 100644
+--- a/pkgs/by-name/mo/moon/package.nix
++++ b/pkgs/by-name/mo/moon/package.nix
+@@ -13,16 +13,16 @@
  
- buildPythonPackage rec {
-   pname = "pecan";
--  version = "1.6.0";
-+  version = "1.7.0";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "moon";
+-  version = "1.38.0";
++  version = "1.38.3";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-X9RGlYPu0t7Te00QpHDhGl3j88lj3IeYTncuJcVv7T4=";
-+    hash = "sha256-feFb9KJgDcWEvtDyVDHf7WvyCnpbyTWkjSzlAGMzmBU=";
+   src = fetchFromGitHub {
+     owner = "moonrepo";
+     repo = "moon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-z1wMXbpKtHei2cLehfYFd0hUAl8yooZlqeLA/sozFoo=";
++    hash = "sha256-PDXH+61Awx9sG/xPvvt78xlcHjU1bV3f9FRqx8I262g=";
    };
  
-   build-system = [ setuptools ];
+-  cargoHash = "sha256-m7nQE+6rp1RHVgR5xt41RCIgcWm+2jomYDQQUIpsfIE=";
++  cargoHash = "sha256-yB0sbS3OXFnDQkq/bHYIsCDxnuzXCxvcGKSOxXpiE8U=";
+ 
+   env = {
+     RUSTFLAGS = "-C strip=symbols";

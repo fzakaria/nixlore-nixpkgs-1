@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KyleSanderson" <KyleSanderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kine: 0.13.15 -> 0.13.16
-Date: Thu, 10 Jul 2025 05:02:50 +0000
-Message-ID: <423947.patch.361846819d30@nixpkgs.nixlore.dev>
-In-Reply-To: <423947@nixpkgs.nixlore.dev>
-References: <423947@nixpkgs.nixlore.dev>
+Subject: Re: nixos/containers: unable to set CPULimit or MemoryLimit using systemd.resource-control
+Date: Thu, 10 Jul 2025 05:17:05 +0000
+Message-ID: <423844.c3055595886@nixpkgs.nixlore.dev>
+In-Reply-To: <423844@nixpkgs.nixlore.dev>
+References: <423844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423947/commits/361846819d301cdc3dcdf4e339374bc65d86e544
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423844#issuecomment-3055595886
+X-GitHub-Login: KyleSanderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kine/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Is there upstream documentation about that?
 
-diff --git a/pkgs/by-name/ki/kine/package.nix b/pkgs/by-name/ki/kine/package.nix
-index 905aa75fc9a2..fb315a7a1451 100644
---- a/pkgs/by-name/ki/kine/package.nix
-+++ b/pkgs/by-name/ki/kine/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kine";
--  version = "0.13.15";
-+  version = "0.13.16";
- 
-   src = fetchFromGitHub {
-     owner = "k3s-io";
-     repo = "kine";
-     rev = "v${version}";
--    hash = "sha256-dRyly3WkNziQf9m+IkCB4294WfGZCWBFt0auubb9vms=";
-+    hash = "sha256-CEhUfDq7hj81fXgaQHBGDW0opoqgyWwPkHqEsyoyOJ0=";
-   };
- 
--  vendorHash = "sha256-xsGX7cVfwx5+P3ArWUFnQvJAHgzgV2AwKGOHJZngN40=";
-+  vendorHash = "sha256-iSeWKtkFa79SH8l9pq8MGcb+Qww0SOu9sSsBpb/zCWs=";
- 
-   ldflags = [
-     "-s"
+Absolutely - it's also on the Arch Wiki. https://wiki.archlinux.org/title/Systemd-nspawn#Resource_control
+
+> Also I am not a maintainer of that part of NixOS.
+
+My apologies - as a favour can you confirm I did actually get the correct people for this?

@@ -1,48 +1,162 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpc-qt: migrate to by-name
-Date: Thu, 10 Jul 2025 17:48:36 +0000
-Message-ID: <424114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpc-qt: migrate to by-name
+Date: Thu, 10 Jul 2025 17:48:37 +0000
+Message-ID: <424114.patch.7b6bfb89a3b2@nixpkgs.nixlore.dev>
+In-Reply-To: <424114@nixpkgs.nixlore.dev>
+References: <424114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424114/commits/7b6bfb89a3b2dcddb86a6052f533c2a9a0567607
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate mpc-qt to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/video/mpc-qt/default.nix | 59 ----------------------
+ pkgs/by-name/mp/mpc-qt/package.nix         | 56 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 56 insertions(+), 61 deletions(-)
+ delete mode 100644 pkgs/applications/video/mpc-qt/default.nix
+ create mode 100644 pkgs/by-name/mp/mpc-qt/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424114
-base-commit: a49b7125a9ab703ab816c930bdb3dab524835309
+diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
+deleted file mode 100644
+index 7868257ffda7..000000000000
+--- a/pkgs/applications/video/mpc-qt/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  pkg-config,
+-  qmake,
+-  qttools,
+-  qtbase,
+-  mpv,
+-  wrapQtAppsHook,
+-  gitUpdater,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "mpc-qt";
+-  version = "24.12.1-flatpak";
+-
+-  src = fetchFromGitHub {
+-    owner = "mpc-qt";
+-    repo = "mpc-qt";
+-    rev = "v${version}";
+-    hash = "sha256-gn94kVs3Lbd+ggj4jTacHpmnVO2lH/QDhFk+hJC1N/c=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    qmake
+-    qttools
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    mpv
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace lconvert.pri --replace "qtPrepareTool(LCONVERT, lconvert)" "qtPrepareTool(LCONVERT, lconvert, , , ${qttools}/bin)"
+-  '';
+-
+-  postConfigure = ''
+-    substituteInPlace Makefile --replace ${qtbase}/bin/lrelease ${qttools.dev}/bin/lrelease
+-  '';
+-
+-  qmakeFlags = [
+-    "MPCQT_VERSION=${version}"
+-  ];
+-
+-  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+-
+-  meta = with lib; {
+-    description = "Media Player Classic Qute Theater";
+-    homepage = "https://mpc-qt.github.io";
+-    license = licenses.gpl2;
+-    platforms = platforms.unix;
+-    broken = stdenv.hostPlatform.isDarwin;
+-    maintainers = with maintainers; [ romildo ];
+-    mainProgram = "mpc-qt";
+-  };
+-}
+diff --git a/pkgs/by-name/mp/mpc-qt/package.nix b/pkgs/by-name/mp/mpc-qt/package.nix
+new file mode 100644
+index 000000000000..1d4ebaf8bf68
+--- /dev/null
++++ b/pkgs/by-name/mp/mpc-qt/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  qt6Packages,
++  mpv,
++  gitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mpc-qt";
++  version = "24.12.1-flatpak";
++
++  src = fetchFromGitHub {
++    owner = "mpc-qt";
++    repo = "mpc-qt";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-gn94kVs3Lbd+ggj4jTacHpmnVO2lH/QDhFk+hJC1N/c=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    qt6Packages.qmake
++    qt6Packages.qttools
++    qt6Packages.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    mpv
++  ];
++
++  postPatch = ''
++    substituteInPlace lconvert.pri --replace "qtPrepareTool(LCONVERT, lconvert)" "qtPrepareTool(LCONVERT, lconvert, , , ${qt6Packages.qttools}/bin)"
++  '';
++
++  postConfigure = ''
++    substituteInPlace Makefile --replace ${qt6Packages.qtbase}/bin/lrelease ${qt6Packages.qttools.dev}/bin/lrelease
++  '';
++
++  qmakeFlags = [
++    "MPCQT_VERSION=${finalAttrs.version}"
++  ];
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = {
++    description = "Media Player Classic Qute Theater";
++    homepage = "https://mpc-qt.github.io";
++    license = lib.licenses.gpl2;
++    platforms = lib.platforms.unix;
++    broken = stdenv.hostPlatform.isDarwin;
++    maintainers = with lib.maintainers; [ romildo ];
++    mainProgram = "mpc-qt";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16a3b83a96c0..90836837392c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13190,8 +13190,6 @@ with pkgs;
+   # a somewhat more maintained fork of ympd
+   memento = qt6Packages.callPackage ../applications/video/memento { };
+ 
+-  mpc-qt = qt6Packages.callPackage ../applications/video/mpc-qt { };
+-
+   mplayer = callPackage ../applications/video/mplayer (
+     {
+       libdvdnav = libdvdnav_4_2_1;

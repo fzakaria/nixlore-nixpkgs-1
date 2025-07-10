@@ -1,13 +1,13 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tree-sitter: add wasm feature
-Date: Thu, 10 Jul 2025 12:50:54 +0000
-Message-ID: <394870.rc2197650389@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 13:49:44 +0000
+Message-ID: <394870.rc2197790460@nixpkgs.nixlore.dev>
 In-Reply-To: <394870.rc2197600677@nixpkgs.nixlore.dev>
 References: <394870@nixpkgs.nixlore.dev> <394870.rc2197600677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394870#discussion_r2197650389
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394870#discussion_r2197790460
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,19 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  configurePhase = lib.optionalString wasmSupport "runHook cmakeConfigurePhase && cd ..";
 > +  postBuild = lib.optionalString wasmSupport "cmake --build $cmakeBuildDir";
 
-I agree that it feels weird, but I haven't been able to simplify this any further without breaking the build.
-When I remove the `&& cd ..`, it fails after the Rust build like:
-```
-warning: `tree-sitter-cli` (bin "tree-sitter") generated 1 warning
-    Finished `release` profile [optimized] target(s) in 49.75s
-Error: /build/source/build/build is not a directory
-```
-Without the explicit `runHook cmakeConfigurePhase`, cmake doesn't prepare a build directory, so it fails with
-```
-    Finished `release` profile [optimized] target(s) in 50.71s
-Usage: cmake --build <dir>             [options] [-- [native-options]]
-       cmake --build --preset <preset> [options] [-- [native-options]]
-```
-I also get the same error ^ when not explicitly specifying `postBuild`.
-
-I wouldn't be surprised if there is a cleaner way, I just wasn't able to find it so far.
+Ok fair enough. Maybe it's a matter of setting some sort of `cmakeDirectory` attribute, but I can't remember exactly of some actual fix.

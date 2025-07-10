@@ -1,15 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 1.5.0 -> 1.6.1
-Date: Thu, 10 Jul 2025 00:09:31 +0000
-Message-ID: <423723.r3003443823@nixpkgs.nixlore.dev>
-In-Reply-To: <423723@nixpkgs.nixlore.dev>
-References: <423723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] nixos/postfix-tlspol: fix default settings and config reload
+Date: Thu, 10 Jul 2025 00:09:41 +0000
+Message-ID: <423923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423723#pullrequestreview-3003443823
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423923
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pocket-id/pocket-id/releases/tag/v1.6.2
+Bot-based backport to `release-25.05`, triggered by a label in #423922.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423923
+base-commit: 928fbdafdfa95736f41c39d459ac05f00bc8f545

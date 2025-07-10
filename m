@@ -1,48 +1,93 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.stackprinter: init at 0.2.12
-Date: Thu, 10 Jul 2025 00:33:11 +0000
-Message-ID: <423924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.stackprinter: init at 0.2.12
+Date: Thu, 10 Jul 2025 00:33:12 +0000
+Message-ID: <423924.patch.6ee60ec750bd@nixpkgs.nixlore.dev>
+In-Reply-To: <423924@nixpkgs.nixlore.dev>
+References: <423924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423924/commits/6ee60ec750bd1f331a32d99c463048eaa941dcb3
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [stackprinter](https://github.com/cknd/stackprinter), better tracebacks for Python expressions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/stackprinter/default.nix   | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stackprinter/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423924
-base-commit: 1bd4d0d4a678d48b63eb18f457d74df2fcee6c69
+diff --git a/pkgs/development/python-modules/stackprinter/default.nix b/pkgs/development/python-modules/stackprinter/default.nix
+new file mode 100644
+index 000000000000..189cc0ab2641
+--- /dev/null
++++ b/pkgs/development/python-modules/stackprinter/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  setuptools,
++  numpy,
++
++  pytestCheckHook,
++}:
++buildPythonPackage rec {
++  pname = "stackprinter";
++  version = "0.2.12";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "cknd";
++    repo = "stackprinter";
++    tag = version;
++    hash = "sha256-Offow68i2Nh65sh5ZowlSdV1SKF2RIfwlRv4z1bCu+k=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    numpy
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "stackprinter"
++    "stackprinter.colorschemes"
++    "stackprinter.extraction"
++    "stackprinter.formatting"
++    "stackprinter.frame_formatting"
++    "stackprinter.prettyprinting"
++    "stackprinter.source_inspection"
++    "stackprinter.tracing"
++    "stackprinter.utils"
++  ];
++
++  meta = {
++    description = "Debugging-friendly exceptions for Python";
++    homepage = "https://github.com/cknd/stackprinter";
++    changelog = "https://github.com/cknd/stackprinter/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.ryand56 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 111031fcc16c..ddcd3d922453 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17089,6 +17089,8 @@ self: super: with self; {
+ 
+   stack-data = callPackage ../development/python-modules/stack-data { };
+ 
++  stackprinter = callPackage ../development/python-modules/stackprinter { };
++
+   stamina = callPackage ../development/python-modules/stamina { };
+ 
+   standard-aifc =

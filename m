@@ -1,39 +1,39 @@
 From: =?utf-8?q?Na=C3=AFm_Camille_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] agdaPackages.standard-library: 2.2 -> 2.2-unstable-2025-07-03
-Date: Thu, 10 Jul 2025 23:14:38 +0000
-Message-ID: <424180.patch.67a1389d948d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] agdaPackages._1lab: unstable-2024-08-05 -> unstable-2025-07-01
+Date: Thu, 10 Jul 2025 23:14:39 +0000
+Message-ID: <424180.patch.7bd1a191f0d0@nixpkgs.nixlore.dev>
 In-Reply-To: <424180@nixpkgs.nixlore.dev>
 References: <424180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424180/commits/67a1389d948d6b853e6beeacf3cf7b0798803224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424180/commits/7bd1a191f0d0df7ac55bcbf87cae1cbfc9ec9762
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/agda/standard-library/default.nix | 6 +++---
+ pkgs/development/libraries/agda/1lab/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
-index f05158d56a1c..0d8221a3b65f 100644
---- a/pkgs/development/libraries/agda/standard-library/default.nix
-+++ b/pkgs/development/libraries/agda/standard-library/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/libraries/agda/1lab/default.nix b/pkgs/development/libraries/agda/1lab/default.nix
+index e21e9537f759..7cafc19dbb7a 100644
+--- a/pkgs/development/libraries/agda/1lab/default.nix
++++ b/pkgs/development/libraries/agda/1lab/default.nix
+@@ -6,13 +6,13 @@
  
  mkDerivation rec {
-   pname = "standard-library";
--  version = "2.2";
-+  version = "2.2-unstable-2025-07-03";
+   pname = "1lab";
+-  version = "unstable-2024-08-05";
++  version = "unstable-2025-07-01";
  
    src = fetchFromGitHub {
-     repo = "agda-stdlib";
-     owner = "agda";
--    rev = "v${version}";
--    hash = "sha256-/Fy5EOSbVNXt6Jq0yKSnlNPW4SYfn+eCTAYFnMZrbR0=";
-+    rev = "6f8af9452e7fac27bc3b3ad068793b538f07668e";
-+    hash = "sha256-LD6KasmQ9ZHRNQJ0N4wjyc6JiSkZpmyqQq9B0Wta1n0=";
+     owner = "the1lab";
+     repo = pname;
+-    rev = "7cc9bf7bbe90be5491e0d64da90a36afa29a540b";
+-    hash = "sha256-hOyf6ZzejDAFDRj6liFZsBc9bKdxV5bzTPP4kGXIhW0=";
++    rev = "e9c2ad2b3ba9cefad36e72cb9d732117c68ac862";
++    hash = "sha256-wKh77+xCdfMtnq9jMlpdnEptGO+/WVNlQFa1TDbdUGs=";
    };
  
-   nativeBuildInputs = [ (ghcWithPackages (self: [ self.filemanip ])) ];
+   postPatch = ''

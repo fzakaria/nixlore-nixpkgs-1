@@ -1,41 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] zwave-js-ui: 10.7.0 -> 10.8.0
-Date: Thu, 10 Jul 2025 16:47:38 +0000
-Message-ID: <424100.patch.c0b8a2bb51b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] dpp: 10.1.2 -> 10.1.3
+Date: Thu, 10 Jul 2025 16:47:39 +0000
+Message-ID: <424100.patch.5410c7c7ad1f@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/c0b8a2bb51b303dc3512eb5d19be311c5e0e0f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/5410c7c7ad1f4b9530ce7682674a340b96b4d103
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zw/zwave-js-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dp/dpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
-index e5be947e8239..5af7505bb0e1 100644
---- a/pkgs/by-name/zw/zwave-js-ui/package.nix
-+++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
-@@ -7,15 +7,15 @@
- 
- buildNpmPackage rec {
-   pname = "zwave-js-ui";
--  version = "10.7.0";
-+  version = "10.8.0";
+diff --git a/pkgs/by-name/dp/dpp/package.nix b/pkgs/by-name/dp/dpp/package.nix
+index 888b6e5bbd5e..e0619506e39b 100644
+--- a/pkgs/by-name/dp/dpp/package.nix
++++ b/pkgs/by-name/dp/dpp/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dpp";
+-  version = "10.1.2";
++  version = "10.1.3";
  
    src = fetchFromGitHub {
-     owner = "zwave-js";
-     repo = "zwave-js-ui";
-     tag = "v${version}";
--    hash = "sha256-8dRotb1MH/MPq/YzWc0W7a08h+Iq8G3S0qSddZ7PG4g=";
-+    hash = "sha256-/YXt5yvlYdslxtc6dVGJXsgoMMmIXt8lRoYPn6nNjYY=";
+     owner = "brainboxdotcc";
+     repo = "DPP";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Xdd/ULMddwe0C9KHi0NxxRPotF66ljGH7WItJeexzkk=";
++    hash = "sha256-G2v0xMYj89AK5PklQl7i0/YuVTtpBYSM3EaMJrmYdME=";
    };
--  npmDepsHash = "sha256-bqqZ4uc5SaQD7BOjzWScpDov90xdqVPb2g11e0S3A/s=";
-+  npmDepsHash = "sha256-qQJ/TCaRvdaKok1ud4MzrM8dtYjlNpESxiN/sJbPexY=";
  
-   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
- 
+   nativeBuildInputs = [

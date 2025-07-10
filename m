@@ -1,95 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.specfile: init at 0.36.0
-Date: Thu, 10 Jul 2025 11:16:40 +0000
-Message-ID: <424021.patch.817fe3efa6b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyprojectize: init at 1a6
+Date: Thu, 10 Jul 2025 11:16:41 +0000
+Message-ID: <424021.patch.5d87f9e393d2@nixpkgs.nixlore.dev>
 In-Reply-To: <424021@nixpkgs.nixlore.dev>
 References: <424021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424021/commits/817fe3efa6b24432b6cb1149229c1b1c8d47ee9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424021/commits/5d87f9e393d21055fe6869b1e4b9c969af1612d7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library for parsing and manipulating RPM spec files
+Tool to convert a RPM spec file from %py3_build etc. macros to pyproject
 
-https://github.com/packit/specfile
+https://github.com/hroncok/pyprojectize
 ---
- .../python-modules/specfile/default.nix       | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/specfile/default.nix
+ pkgs/by-name/py/pyprojectize/package.nix | 41 ++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/py/pyprojectize/package.nix
 
-diff --git a/pkgs/development/python-modules/specfile/default.nix b/pkgs/development/python-modules/specfile/default.nix
+diff --git a/pkgs/by-name/py/pyprojectize/package.nix b/pkgs/by-name/py/pyprojectize/package.nix
 new file mode 100644
-index 000000000000..9db42b6e7315
+index 000000000000..018963f2a6fc
 --- /dev/null
-+++ b/pkgs/development/python-modules/specfile/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/py/pyprojectize/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  flexmock,
-+  git,
-+  pytestCheckHook,
-+  rpm,
-+  setuptools-scm,
-+  setuptools,
++  python3,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "specfile";
-+  version = "0.36.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "pyprojectize";
++  version = "1a6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "packit";
-+    repo = "specfile";
++    owner = "hroncok";
++    repo = "pyprojectize";
 +    tag = version;
-+    hash = "sha256-P15ilAK/LaSmDRviftTdj1bzoNqL3B0ESCHb6/avT2A=";
++    hash = "sha256-NW74IoGdghtX2Wlxocosx8zb3Htfqq6zN9iNpICdffs=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
++  build-system = with python3.pkgs; [
++    hatch-vcs
++    hatchling
 +  ];
 +
-+  dependencies = [ rpm ];
-+
-+  nativeCheckInputs = [
-+    git
-+    flexmock
-+    pytestCheckHook
++  dependencies = with python3.pkgs; [
++    packaging
++    specfile
 +  ];
 +
-+  pythonImportsCheck = [ "specfile" ];
++  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
 +
-+  disabledTests = [
-+    # AssertionError
-+    "test_update_tag"
-+    "test_shell_expansions"
-+  ];
++  pythonImportsCheck = [ "pyprojectize" ];
 +
 +  meta = {
-+    description = "Library for parsing and manipulating RPM spec files";
-+    homepage = "https://github.com/packit/specfile";
-+    changelog = "https://github.com/packit/specfile/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
++    description = "Tool to convert a RPM spec file from %py3_build etc. macros to pyproject";
++    homepage = "https://github.com/hroncok/pyprojectize";
++    changelog = "https://github.com/hroncok/pyprojectize/releases/tag/${src.tag}";
++    license = lib.licenses.mit0;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "pyprojectize";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 98a11e205415..cdfbb609ac9b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16705,6 +16705,8 @@ self: super: with self; {
- 
-   speaklater3 = callPackage ../development/python-modules/speaklater3 { };
- 
-+  specfile = callPackage ../development/python-modules/specfile { };
-+
-   spectra = callPackage ../development/python-modules/spectra { };
- 
-   spectral-cube = callPackage ../development/python-modules/spectral-cube { };

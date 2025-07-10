@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix `legacyPackages` performance
-Date: Thu, 10 Jul 2025 09:21:14 +0000
-Message-ID: <423290.c3056514730@nixpkgs.nixlore.dev>
-In-Reply-To: <423290@nixpkgs.nixlore.dev>
-References: <423290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckduckgo-search: 8.0.4 -> 8.1.1
+Date: Thu, 10 Jul 2025 09:43:04 +0000
+Message-ID: <423546.c3056615697@nixpkgs.nixlore.dev>
+In-Reply-To: <423546@nixpkgs.nixlore.dev>
+References: <423546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423290#issuecomment-3056514730
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423546#issuecomment-3056615697
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cpuTime` increases by 0.5% in https://github.com/NixOS/nixpkgs/actions/runs/16125573939#summary-45501864095. This isn't too important, but it's a little weird considering we're reducing eval time.
+> I am wondering how we got different results (?)
+
+Probably just flakyness/overload. I was able to build everything on `x86_64-linux`.

@@ -1,19 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250707 -> 1.0.2.20250710
-Date: Thu, 10 Jul 2025 13:42:34 +0000
-Message-ID: <424023.r3005755839@nixpkgs.nixlore.dev>
-In-Reply-To: <424023@nixpkgs.nixlore.dev>
-References: <424023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-07-09
+Date: Thu, 10 Jul 2025 13:45:41 +0000
+Message-ID: <423869.c3057524072@nixpkgs.nixlore.dev>
+In-Reply-To: <423869@nixpkgs.nixlore.dev>
+References: <423869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424023#pullrequestreview-3005755839
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423869#issuecomment-3057524072
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `vimPlugins.wtf-nvim` and `vimPlugins.vim-markdown-composer` are not passing anymore. They are regressions.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+`wtf-nvim` builds and `vim-markdown-composer` didn't build last update either (and isn't involved in these batch updates)

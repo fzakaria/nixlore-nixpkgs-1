@@ -1,38 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] ossia-score: 3.5.2 -> 3.5.3
-Date: Thu, 10 Jul 2025 16:47:44 +0000
-Message-ID: <424100.patch.ff5e4e189370@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] eudic: refactor
+Date: Thu, 10 Jul 2025 16:47:45 +0000
+Message-ID: <424100.patch.7b42cc31402a@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/ff5e4e18937048e0e46f52baee3b644b398af9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/7b42cc31402aac7cf97cd548bcfb34cc10a3d2e6
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/ossia-score/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/eu/eudic/package.nix | 27 ++++++++++++---------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/os/ossia-score/package.nix b/pkgs/by-name/os/ossia-score/package.nix
-index e733aef67387..2854aadc3760 100644
---- a/pkgs/by-name/os/ossia-score/package.nix
-+++ b/pkgs/by-name/os/ossia-score/package.nix
-@@ -44,13 +44,13 @@
+diff --git a/pkgs/by-name/eu/eudic/package.nix b/pkgs/by-name/eu/eudic/package.nix
+index 6ec07789dcb4..7b7d59ad703b 100644
+--- a/pkgs/by-name/eu/eudic/package.nix
++++ b/pkgs/by-name/eu/eudic/package.nix
+@@ -1,9 +1,11 @@
+ {
+-  fetchurl,
++  lib,
+   stdenv,
++  fetchurl,
+   autoPatchelfHook,
++  desktop-file-utils,
++  dpkg,
+   makeWrapper,
+-  lib,
+   libnotify,
+   libX11,
+   libXScrnSaver,
+@@ -29,12 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "13.5.2";
  
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "ossia-score";
--  version = "3.5.2";
-+  version = "3.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "ossia";
-     repo = "score";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-pm+CB1DMO5iyXzt4XR1OQUyTr37R007a64AHDbecJk0=";
-+    hash = "sha256-khVWoHsxezQjU6O+OX7t1zuzLJpIVTim1rMswD7TaQU=";
-     fetchSubmodules = true;
+   src = fetchurl {
++    name = "eudic.deb";
+     url = "https://www.eudic.net/download/eudic.deb?v=${finalAttrs.version}";
+     hash = "sha256-UPkDRaqWF/oydH6AMo3t3PUT5VU961EPLcFb5XwOXVs=";
    };
  
+   nativeBuildInputs = [
+     autoPatchelfHook
++    desktop-file-utils
++    dpkg
+     makeWrapper
+   ];
+ 
+@@ -59,28 +64,20 @@ stdenv.mkDerivation (finalAttrs: {
+     libgbm
+   ];
+ 
+-  unpackPhase = ''
+-    ar x $src
+-    tar xf data.tar.xz
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out
+-    cp -r usr/* $out/
+-
++    rm -r usr/share/icons
++    desktop-file-edit usr/share/applications/eusoft-eudic.desktop \
++      --set-key="Exec" --set-value="eudic %F"
++    mkdir -p $out/bin
++    cp -r usr/share $out/share
+     makeWrapper $out/share/eusoft-eudic/eudic $out/bin/eudic \
+       --inherit-argv0
+ 
+     runHook postInstall
+   '';
+ 
+-  postFixup = ''
+-    substituteInPlace $out/share/applications/eusoft-eudic.desktop \
+-      --replace-fail '/usr/share/eusoft-eudic/AppRun' 'eudic'
+-  '';
+-
+   meta = {
+     description = "Authoritative English Dictionary Software Essential Tools for English Learners";
+     homepage = "https://www.eudic.net/v4/en/app/eudic";

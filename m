@@ -1,17 +1,15 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bayesian-optimization: 3.0.0 -> 3.0.1
-Date: Thu, 10 Jul 2025 07:26:08 +0000
-Message-ID: <421098.r3004319443@nixpkgs.nixlore.dev>
-In-Reply-To: <421098@nixpkgs.nixlore.dev>
-References: <421098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-06-19 -> 0.4.0-unstable-2025-06-26
+Date: Thu, 10 Jul 2025 08:33:20 +0000
+Message-ID: <421348.merged.1752136400@nixpkgs.nixlore.dev>
+In-Reply-To: <421348@nixpkgs.nixlore.dev>
+References: <421348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421098#pullrequestreview-3004319443
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421348
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: juliendehos <juliendehos@users.noreply.github.com>
+Merged into master as f000d47b3aebc9ce14602402ae28ad9cf95734ae.

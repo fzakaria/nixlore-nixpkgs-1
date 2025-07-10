@@ -1,26 +1,31 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {rundeck, rundeck-cli}: switch to jre
-Date: Thu, 10 Jul 2025 13:28:28 +0000
-Message-ID: <424017.c3057465628@nixpkgs.nixlore.dev>
-In-Reply-To: <424017@nixpkgs.nixlore.dev>
-References: <424017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cup-docker: drop
+Date: Thu, 10 Jul 2025 13:28:32 +0000
+Message-ID: <424038.rc2197739618@nixpkgs.nixlore.dev>
+In-Reply-To: <424038.patch.008c9eea9a5b@nixpkgs.nixlore.dev>
+References: <424038@nixpkgs.nixlore.dev> <424038.patch.008c9eea9a5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424017#issuecomment-3057465628
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424038#discussion_r2197739618
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> diff --git a/pkgs/by-name/cu/cup-docker/package.nix b/pkgs/by-name/cu/cup-docker/package.nix
+> @@ -8,56 +8,66 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+>      hash = "sha256-ciH3t2L2eJhk1+JXTqEJSuHve8OuVod7AuQ3iFWmKRE=";
+>    };
+> -  web = stdenvNoCC.mkDerivation (finalAttrs: {
+> -    pname = "${pname}-web";
+> -    inherit version src;
+> +
+> +  web = stdenvNoCC.mkDerivation{
 
-Yes, that's perfectly true, following the closure of my PR.
-JRE was rejected.
-But I also heard your need to reduce the package size.
-Using JRE isn't a problem for this app.
-And I should also point out that Temurin doesn't add modules.
-Also, I want to point out that I'm working on // integrating Temurin via the sources without the binaries.
-This seems like a good long-term solution to me.
-As it stands, Temurin is the right choice to simplify maintenance of both apps and, above all, avoid any compatibility issues or breakages like the ones you experienced.
+```suggestion
+  web = stdenvNoCC.mkDerivation {
+```
 
-Best Regards
+Also nixfmt

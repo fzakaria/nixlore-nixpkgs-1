@@ -1,50 +1,40 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/87] haskell.packages.ghc{810,90}.hpack_0_38_1: avoid broken test dep
-Date: Thu, 10 Jul 2025 21:35:17 +0000
-Message-ID: <424162.patch.8076d015a856@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/87] haskellPackages.ghc-hie: disable versioned ghc tests
+Date: Thu, 10 Jul 2025 21:35:18 +0000
+Message-ID: <424162.patch.29e26c8b6e2f@nixpkgs.nixlore.dev>
 In-Reply-To: <424162@nixpkgs.nixlore.dev>
 References: <424162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/8076d015a85606deafaa1b93c2f4cfa3d306d1f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/29e26c8b6e2f1d0ea6e78260e15cde1dfb2b0f7b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vcr needs GHC2021 and there is probably no point patching this out. It
-is a little annoying since we probably skip the tests of hpack that need
-vcr anyways (since they access the network), but we'll live.
+ghc-hie has test targets for testing against a list of GHC versions. We
+could in theory enable the test for the currently available GHC (it
+succeeds), but it seems like hspecs pattern matching is not powerful
+enough for this (with tasty you could probably do it).
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 3 +++
- pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix  | 3 +++
- 2 files changed, 6 insertions(+)
+ pkgs/development/haskell-modules/configuration-nix.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index b8748b911eb9..38f53d3e04c9 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -133,6 +133,9 @@ self: super: {
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index addd37b41aef..5c5a46e167f5 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1343,6 +1343,13 @@ builtins.intersectAttrs super {
+     (self.generateOptparseApplicativeCompletions [ "cloudy" ])
+   ];
  
-   hlint = self.hlint_3_4_1;
- 
-+  # test suite depends on vcr since hpack >= 0.38.1 which requires GHC2021
-+  hpack_0_38_1 = dontCheck super.hpack_0_38_1;
++  # We don't have multiple GHC versions to test against in PATH
++  ghc-hie = overrideCabal (drv: {
++    testFlags = drv.testFlags or [ ] ++ [
++      "--skip=/GHC.Iface.Ext.Binary/readHieFile"
++    ];
++  }) super.ghc-hie;
 +
-   mime-string = disableOptimization super.mime-string;
- 
-   # weeder 2.3.* no longer supports GHC 8.10
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index a476886358b1..ab90e94de5ca 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -117,6 +117,9 @@ self: super: {
-       "haskell-language-server has dropped support for ghc 9.0 in version 2.4.0.0, please use a newer ghc version or an older nixpkgs version"
-       (markBroken super.haskell-language-server);
- 
-+  # test suite depends on vcr since hpack >= 0.38.1 which requires GHC2021
-+  hpack_0_38_1 = dontCheck super.hpack_0_38_1;
-+
-   # Needs to use ghc-lib due to incompatible GHC
-   ghc-tags = doDistribute self.ghc-tags_1_5;
- 
+   # Wants running postgresql database accessible over ip, so postgresqlTestHook
+   # won't work (or would need to patch test suite).
+   domaindriven-core = dontCheck super.domaindriven-core;

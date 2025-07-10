@@ -1,48 +1,83 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.symbolic: 12.14.1 -> 12.15.5
-Date: Thu, 10 Jul 2025 23:41:09 +0000
-Message-ID: <424185.patch.6bc48fa3b661@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] glitchtip: apply patch to remove symbolic override
+Date: Thu, 10 Jul 2025 23:41:10 +0000
+Message-ID: <424185.patch.63ccb82009ce@nixpkgs.nixlore.dev>
 In-Reply-To: <424185@nixpkgs.nixlore.dev>
 References: <424185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424185/commits/6bc48fa3b661c4528cee49903e3dd43cf7887ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424185/commits/63ccb82009ced94a7414c55b3c80621dc86fc9b7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c84d231ad016d9209b6260e73ad63ae28f83dbcd)
+(cherry picked from commit 24e22d18cc56c8eb2f79a193378127e8e233c4ec)
 ---
- pkgs/development/python-modules/symbolic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gl/glitchtip/package.nix | 31 ++++++++++-----------------
+ 1 file changed, 11 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/symbolic/default.nix b/pkgs/development/python-modules/symbolic/default.nix
-index 47995f2ac3c4..9f2ae618135a 100644
---- a/pkgs/development/python-modules/symbolic/default.nix
-+++ b/pkgs/development/python-modules/symbolic/default.nix
-@@ -13,21 +13,21 @@
- 
- buildPythonPackage rec {
-   pname = "symbolic";
--  version = "12.14.1";
-+  version = "12.15.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "symbolic";
-     tag = version;
--    hash = "sha256-u3nEYvnt2P+W/0zYctikMgdkalej86eCYhfWj9LW4pU=";
-     # the `py` directory is not included in the tarball, so we fetch the source via git instead
-     forceFetchGit = true;
-+    hash = "sha256-hHAMWXY05chd3sJCMGixytabZ1G0uzZRLg0KmutRJEY=";
+diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
+index 637ede9fb8c3..9b9b45897a71 100644
+--- a/pkgs/by-name/gl/glitchtip/package.nix
++++ b/pkgs/by-name/gl/glitchtip/package.nix
+@@ -2,9 +2,8 @@
+   lib,
+   python313,
+   fetchFromGitLab,
+-  fetchFromGitHub,
++  fetchpatch,
+   fetchPypi,
+-  rustPlatform,
+   callPackage,
+   stdenv,
+   makeWrapper,
+@@ -28,24 +27,6 @@ let
+         # checks are failing with django 5
+         doCheck = false;
+       };
+-      symbolic = prev.symbolic.overridePythonAttrs rec {
+-        version = "10.2.1";
+-        src = fetchFromGitHub {
+-          owner = "getsentry";
+-          repo = "symbolic";
+-          tag = version;
+-          hash = "sha256-3u4MTzaMwryGpFowrAM/MJOmnU8M+Q1/0UtALJib+9A=";
+-          # the `py` directory is not included in the tarball, so we fetch the source via git instead
+-          forceFetchGit = true;
+-        };
+-        cargoDeps = rustPlatform.fetchCargoVendor {
+-          inherit src postPatch;
+-          hash = "sha256-cpIVzgcxKfEA5oov6/OaXqknYsYZUoduLTn2qIXGL5U=";
+-        };
+-        postPatch = ''
+-          ln -s ${./symbolic_Cargo.lock} Cargo.lock
+-        '';
+-      };
+     };
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-X8IjmSQD32bougiUFyuk8OOGIzIQgk/TjVM5bgUey5M=";
-+    hash = "sha256-JGq3VYZwEsp4+MiQftf1k2T/48KSD7SqnbRcwgAcaDE=";
+@@ -58,6 +39,7 @@ let
+       brotli
+       celery
+       celery-batches
++      cxxfilt
+       django
+       django-allauth
+       django-anymail
+@@ -112,6 +94,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-7ulmrFOy14/Y/8LmKrmBzqrMPuwfdWOGMuhhhYI7+f4=";
    };
+ 
++  patches = [
++    # update symbolic
++    (fetchpatch {
++      url = "https://gitlab.com/glitchtip/glitchtip-backend/-/merge_requests/1642.patch";
++      excludes = [ "uv.lock" ];
++      hash = "sha256-6x1W/79DBPVQdAFWAozK2TXUoj/oArEuNMrARIeWtIY=";
++    })
++  ];
++
+   propagatedBuildInputs = pythonPackages;
  
    nativeBuildInputs = [

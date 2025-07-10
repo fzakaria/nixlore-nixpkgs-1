@@ -1,69 +1,37 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "SpiritLooper" <52284127+SpiritLooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.beziers: fix darwin build
-Date: Thu, 10 Jul 2025 16:47:36 +0000
-Message-ID: <424100.patch.e855ed38ea9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] webex: 45.2.0.31846 -> 45.6.1.32593
+Date: Thu, 10 Jul 2025 16:47:37 +0000
+Message-ID: <424100.patch.57de9374eaca@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/e855ed38ea9c0a479f9960ae482f8018389a95da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/57de9374eacaad09285b6f81e255652e2ec91179
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/beziers/default.nix        | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/by-name/we/webex/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/beziers/default.nix b/pkgs/development/python-modules/beziers/default.nix
-index 929ba75ae225..3131f75ab469 100644
---- a/pkgs/development/python-modules/beziers/default.nix
-+++ b/pkgs/development/python-modules/beziers/default.nix
-@@ -1,12 +1,14 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   dotmap,
-   matplotlib,
-   pyclipper,
-+  pytestCheckHook,
-+  pythonImportsCheckHook,
-   setuptools,
--  unittestCheckHook,
-   gitUpdater,
- }:
+diff --git a/pkgs/by-name/we/webex/package.nix b/pkgs/by-name/we/webex/package.nix
+index 3e0d5e4e3929..4e78bd12d6d5 100644
+--- a/pkgs/by-name/we/webex/package.nix
++++ b/pkgs/by-name/we/webex/package.nix
+@@ -57,11 +57,11 @@
  
-@@ -26,17 +28,25 @@ buildPythonPackage rec {
+ stdenv.mkDerivation rec {
+   pname = "webex";
+-  version = "45.2.0.31846";
++  version = "45.6.1.32593";
  
-   dependencies = [ pyclipper ];
+   src = fetchurl {
+-    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20250225153039/Webex_ubuntu.7z";
+-    sha256 = "88b6031d3ea885b750a9e44e3f7b98634e3ecdfb5ca1672ea840ea16a97386ab";
++    url = "https://binaries.webex.com/WebexDesktop-Ubuntu-Gold/20250617170507/Webex_ubuntu.7z";
++    sha256 = "a024d8b9c40309a291d2070123935077579ae5aa9b60366e7aaa52fa818122b0";
+   };
  
-+  preCheck = ''
-+    # silence matplotlib warning
-+    export MPLCONFIGDIR=$(mktemp -d)
-+  '';
-+
-   nativeCheckInputs = [
-     dotmap
-     matplotlib
--    unittestCheckHook
-+    pytestCheckHook
-+    pythonImportsCheckHook
-   ];
--  unittestFlagsArray = [
--    "-s"
--    "test"
--    "-v"
-+
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    # Fails on macOS with Trace/BPT trap: 5 - something to do with recursion depth
-+    "test_cubic_cubic"
-   ];
- 
-+  pythonImportsCheckFlags = [ "beziers" ];
-+
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
- 
-   meta = {
+   nativeBuildInputs = [

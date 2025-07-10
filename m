@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibiman: 0.12.4 -> 0.13.1
-Date: Thu, 10 Jul 2025 19:20:50 +0000
-Message-ID: <423989.c3058686168@nixpkgs.nixlore.dev>
-In-Reply-To: <423989@nixpkgs.nixlore.dev>
-References: <423989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 18.1.1 -> 18.1.2
+Date: Thu, 10 Jul 2025 19:52:32 +0000
+Message-ID: <423875.r3007141637@nixpkgs.nixlore.dev>
+In-Reply-To: <423875@nixpkgs.nixlore.dev>
+References: <423875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423989#issuecomment-3058686168
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423875#pullrequestreview-3007141637
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

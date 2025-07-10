@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.42.120 -> 4.44.65
-Date: Thu, 10 Jul 2025 01:19:09 +0000
-Message-ID: <423840.merged.1752110349@nixpkgs.nixlore.dev>
-In-Reply-To: <423840@nixpkgs.nixlore.dev>
-References: <423840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] codeberg-pages: 6.2.1 -> 6.3
+Date: Thu, 10 Jul 2025 01:19:28 +0000
+Message-ID: <423928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423840
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423928
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a42010b811e0c45dc23ff3eab35c6c1925caa6e8.
+Bot-based backport to `release-25.05`, triggered by a label in #423836.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423928
+base-commit: f17003d1850f3d789b9a69a24a298efcec0a7e78

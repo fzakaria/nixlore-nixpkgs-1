@@ -1,46 +1,207 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "noiioiu" <noiioiu@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] regina-normal: init at 7.4.1
-Date: Thu, 10 Jul 2025 04:29:45 +0000
-Message-ID: <423945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] regina-normal: init at 7.4.1 Co-authored-by: Alex Epelde <alex@epelde.net> Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+Date: Thu, 10 Jul 2025 04:29:46 +0000
+Message-ID: <423945.patch.41d01e430f91@nixpkgs.nixlore.dev>
+In-Reply-To: <423945@nixpkgs.nixlore.dev>
+References: <423945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423945/commits/41d01e430f919ba09707773650b13c4b860dbe27
 X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Regina](https://regina-normal.github.io/) is a software package for low-dimensional topology.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/re/regina-normal/package.nix | 105 ++++++++++++++++++++++
+ pkgs/by-name/re/regina-normal/update.nix  |  55 ++++++++++++
+ pkgs/top-level/python-packages.nix        |   2 +
+ 3 files changed, 162 insertions(+)
+ create mode 100644 pkgs/by-name/re/regina-normal/package.nix
+ create mode 100644 pkgs/by-name/re/regina-normal/update.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423945
-base-commit: 2b7d895a0d41bb9438a4144106003b00f217a4f2
+diff --git a/pkgs/by-name/re/regina-normal/package.nix b/pkgs/by-name/re/regina-normal/package.nix
+new file mode 100644
+index 000000000000..7b952cb4ec76
+--- /dev/null
++++ b/pkgs/by-name/re/regina-normal/package.nix
+@@ -0,0 +1,105 @@
++{
++  lib,
++  callPackage,
++  stdenv,
++  hexdump,
++  locale,
++  fetchurl,
++  python3,
++  cmake,
++  doxygen,
++  gmp,
++  graphviz,
++  libxml2,
++  libxslt,
++  perl,
++  pkg-config,
++  qt6,
++  shared-mime-info,
++  lmdb,
++  databaseLibrary ? lmdb, # can be built with tokyocabinet instead
++  highDim ? false, # whether or not to include triangulations of dimension 9-15
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "regina-normal";
++  version = "7.4.1";
++
++  __structuredAttrs = true;
++
++  # Signed source tarball
++  # This is not identical to the source archive generated by github, so
++  # using fetchFromGitHub here would make signature verification impossible.
++  src = fetchurl {
++    url = "https://github.com/regina-normal/regina/releases/download/regina-${finalAttrs.version}/regina-${finalAttrs.version}.tar.gz";
++    hash = "sha256-dBMQFAmbdwg90dCQBP1ryXJCHHktGIzfQ/D9Ecpssu0=";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    libxslt
++    pkg-config
++    qt6.wrapQtAppsHook
++    shared-mime-info
++  ];
++
++  buildInputs = [
++    databaseLibrary
++    gmp
++    graphviz
++    libxml2
++    perl
++    python3
++    qt6.qtbase
++    qt6.qtsvg
++  ];
++
++  postPatch = ''
++    substituteInPlace python/regina/CMakeLists.txt \
++      --replace-fail '$ENV{DESTDIR}''${Python_SITELIB}' "${placeholder "out"}/${python3.sitePackages}"
++  '';
++
++  cmakeFlags = [
++    "-DREGINA_INSTALL_TYPE=XDG"
++    "-DPython_EXECUTABLE=${python3.interpreter}"
++  ]
++  ++ lib.optionals highDim [ "-DHIGHDIM=1" ];
++
++  doCheck = true;
++
++  nativeCheckInputs = [
++    perl
++    hexdump
++    locale
++  ];
++
++  preCheck = ''
++    patchShebangs --build \
++      ../utils/testsuite/runtest.sh utils/testsuite/{genout,testall} python/{regina-python,testsuite/test*}
++  '';
++  preFixup = ''
++    qtWrapperArgs+=(--set-default REGINA_PYLIBDIR "$out/${python3.sitePackages}")
++  '';
++
++  postFixup = ''
++    # wrapQtAppsHook ignores files that are non-ELF executables
++    wrapProgram $out/bin/regina-python \
++      --set-default REGINA_PYLIBDIR $out/${python3.sitePackages}
++  '';
++
++  passthru.updateScript = [
++    (callPackage ./update.nix { })
++    finalAttrs.version
++  ];
++
++  meta = {
++    description = "Software for low-dimensional topology";
++    mainProgram = "regina-gui";
++    homepage = "https://regina-normal.github.io";
++    changelog = "https://regina-normal.github.io/#new";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ noiioiu ];
++  };
++})
+diff --git a/pkgs/by-name/re/regina-normal/update.nix b/pkgs/by-name/re/regina-normal/update.nix
+new file mode 100644
+index 000000000000..350fa3192b6c
+--- /dev/null
++++ b/pkgs/by-name/re/regina-normal/update.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  writeShellScript,
++  coreutils,
++  findutils,
++  curl,
++  gnupg,
++  gawk,
++  jq,
++  nix,
++  common-updater-scripts,
++
++  url ? "https://api.github.com/repos/regina-normal/regina/releases/latest",
++}:
++
++writeShellScript "update-regina-normal" ''
++  PATH="${
++    lib.makeBinPath [
++      coreutils
++      findutils
++      curl
++      gnupg
++      jq
++      gawk
++      nix
++      common-updater-scripts
++    ]
++  }"
++  set -euo pipefail
++
++  old_version=$1
++  tag_name=$(curl ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -fsSL ${url} | jq -r '.tag_name')
++
++  version=''${tag_name#regina-}
++
++  if [[ "$version" = "$old_version" ]]; then
++      echo "New version same as old version, nothing to do." >&2
++      exit 0
++  fi
++
++  manifest_url=https://github.com/regina-normal/regina/releases/download/regina-$version/SHA256SUMS-signed.txt
++
++  HOME=$(mktemp -d)
++  export GNUPGHOME=$(mktemp -d)
++
++  curl -fsSL -o "$HOME/manifest.txt" -L "$manifest_url"
++  gpg --keyserver hkps://keyring.debian.org:443 --recv-keys 0x70A6BEDF542D38D9 2>/dev/null # Public key for Benjamin Burton <bab@debian.org>
++  gpg --trust-model always --verify "$HOME/manifest.txt"
++
++  hash=$(gpg --decrypt "$HOME/manifest.txt" 2>/dev/null \
++         | awk '$2=="regina-" ENVIRON["version"] ".tar.gz" {print $1}' \
++         | xargs nix-hash --type sha256 --to-sri)
++
++  update-source-version regina-normal "$version" "$hash"
++''
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d541bce8d91e..949d6ff84106 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17023,6 +17023,8 @@ self: super: with self; {
+ 
+   regex = callPackage ../development/python-modules/regex { };
+ 
++  regina = toPythonModule (pkgs.regina-normal.override { python3 = python; });
++
+   regional = callPackage ../development/python-modules/regional { };
+ 
+   regress = callPackage ../development/python-modules/regress { };

@@ -1,49 +1,24 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] peertube: 7.0.1 -> 7.2.1
-Date: Wed, 09 Jul 2025 18:22:43 +0000
-Message-ID: <397648.c3053592108@nixpkgs.nixlore.dev>
-In-Reply-To: <397648@nixpkgs.nixlore.dev>
-References: <397648@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 08:00:13 +0000
+Message-ID: <397648.rc2196916800@nixpkgs.nixlore.dev>
+In-Reply-To: <397648.rc2129940157@nixpkgs.nixlore.dev>
+References: <397648@nixpkgs.nixlore.dev> <397648.rc2129940157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397648#issuecomment-3053592108
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397648#discussion_r2196916800
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
+> @@ -106,6 +106,42 @@ stdenv.mkDerivation rec {
+>      cd ~/client
+>      yarn config --offline set yarn-offline-mirror $yarnOfflineCacheClient
+>      yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
+> +
+> +    substituteInPlace package.json \
+> +      --replace-fail '"sass-embedded":' '"sass":'
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 397648`
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16176834959
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- peertube
-- peertube.cli
-- peertube.runner
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- peertube
-- peertube.cli
-- peertube.runner
+Have you removed it already?

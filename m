@@ -1,63 +1,49 @@
-From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
+From: "Vincent Fischer" <fischervincent98@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] armips: build with Clang instead of GCC 10, run tests
-Date: Thu, 10 Jul 2025 16:47:18 +0000
-Message-ID: <424100.patch.d0c39b61cdb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] prism-model-checker: use gcc 13
+Date: Thu, 10 Jul 2025 16:47:19 +0000
+Message-ID: <424100.patch.cc05b7ff15cc@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/d0c39b61cdb9c651750070f9d643f66d322d24af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/cc05b7ff15ccb0a5b1f34fccfb8b59f70bedb313
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Build fails with newer versions.
 ---
- pkgs/by-name/ar/armips/package.nix | 13 +++++++++++++
- pkgs/top-level/all-packages.nix    |  2 +-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ pkgs/by-name/pr/prism-model-checker/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ar/armips/package.nix b/pkgs/by-name/ar/armips/package.nix
-index c8386845b35a..047ee07e522d 100644
---- a/pkgs/by-name/ar/armips/package.nix
-+++ b/pkgs/by-name/ar/armips/package.nix
-@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-L+Uxww/WtvDJn1xZqoqA6Pkzq/98sy1qTxZbv6eEjbA=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail c++11 c++17
-+  '';
+diff --git a/pkgs/by-name/pr/prism-model-checker/package.nix b/pkgs/by-name/pr/prism-model-checker/package.nix
+index ffab24608469..80575f375bb2 100644
+--- a/pkgs/by-name/pr/prism-model-checker/package.nix
++++ b/pkgs/by-name/pr/prism-model-checker/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+-  stdenv,
+-  gccStdenv,
++  #  stdenv,
++  gcc13Stdenv,
+   coreutils,
+   fetchFromGitHub,
+   openjdk,
+@@ -11,8 +11,14 @@
+   makeDesktopItem,
+   makeWrapper,
+ }:
 +
-   nativeBuildInputs = [ cmake ];
- 
-   installPhase = ''
-@@ -27,6 +32,14 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ./armipstests ..
-+    runHook postCheck
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/Kingcom/armips";
-     description = "Assembler for various ARM and MIPS platforms";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23561a2170e6..af69f7dc74dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4937,7 +4937,7 @@ with pkgs;
-   };
- 
-   armips = callPackage ../by-name/ar/armips/package.nix {
--    stdenv = gcc10Stdenv;
-+    stdenv = clangStdenv;
-   };
- 
-   ballerina = callPackage ../development/compilers/ballerina {
+ let
+-  stdenv' = if stdenv.hostPlatform.isDarwin then gccStdenv else stdenv;
++  # The current version of prism does not build with gcc > 13
++  # it should be fixed in the upcoming version of prism.
++  # at that point revert stdenv' to :
++  #
++  # stdenv' = if stdenv.hostPlatform.isDarwin then gccStdenv else stdenv;
++  stdenv' = gcc13Stdenv;
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "prism-model-checker";

@@ -1,15 +1,16 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: improve scalability - reduce superfluous unit activations
-Date: Thu, 10 Jul 2025 19:51:27 +0000
-Message-ID: <422076.c3058828776@nixpkgs.nixlore.dev>
-In-Reply-To: <422076@nixpkgs.nixlore.dev>
-References: <422076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] electron{-source,-bin,-chromedriver}: updates
+Date: Thu, 10 Jul 2025 21:12:21 +0000
+Message-ID: <422423.c3059099649@nixpkgs.nixlore.dev>
+In-Reply-To: <422423@nixpkgs.nixlore.dev>
+References: <422423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422076#issuecomment-3058828776
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422423#issuecomment-3059099649
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noted that there's some debugging stuff in there (the ssh backdoor in the test) which I will happily take out. There's also a question to maybe refactor the tests a little bit further to make them more readable (the "renew-triggered" target could be extracted into the general switch function).
+Built on `electron_35` on `x86_64-linux` :white_check_mark: 
+`electron_36` next.

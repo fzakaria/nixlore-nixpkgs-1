@@ -1,19 +1,17 @@
-From: "svenbla" <svenbla@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woomer: 0.1.0 -> 0.2.0
-Date: Thu, 10 Jul 2025 09:47:10 +0000
-Message-ID: <423167.r3004813856@nixpkgs.nixlore.dev>
-In-Reply-To: <423167@nixpkgs.nixlore.dev>
-References: <423167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix `legacyPackages` performance
+Date: Thu, 10 Jul 2025 10:11:52 +0000
+Message-ID: <423290.c3056734803@nixpkgs.nixlore.dev>
+In-Reply-To: <423290@nixpkgs.nixlore.dev>
+References: <423290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423167#pullrequestreview-3004813856
-X-GitHub-Login: svenbla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423290#issuecomment-3056734803
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The eval performance comparison uses the stable CLI, not flakes, so those times won't improve; they're already good in this regard.
 
-builds, cant test.
-
-Reviewed-by: svenbla <svenbla@users.noreply.github.com>
+Also that p value seems way too low, probably because it's measuring the [wrong thing](https://github.com/NixOS/nixpkgs/pull/395113#discussion_r2197204116).

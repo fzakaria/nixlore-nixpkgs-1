@@ -1,19 +1,27 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] emacs: bump elisp packages
-Date: Thu, 10 Jul 2025 15:43:55 +0000
-Message-ID: <423799.r3006316347@nixpkgs.nixlore.dev>
-In-Reply-To: <423799@nixpkgs.nixlore.dev>
-References: <423799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yq-go: clean up & 4.45.4 -> 4.46.1
+Date: Thu, 10 Jul 2025 15:44:29 +0000
+Message-ID: <423943.rc2198106088@nixpkgs.nixlore.dev>
+In-Reply-To: <423943.rc2198070084@nixpkgs.nixlore.dev>
+References: <423943@nixpkgs.nixlore.dev> <423943.rc2198070084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423799#pullrequestreview-3006316347
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423943#discussion_r2198106088
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/yq/yq-go/package.nix b/pkgs/by-name/yq/yq-go/package.nix
+> @@ -30,17 +30,20 @@ buildGoModule (finalAttrs: {
+> [...]
+> -  passthru.tests = {
+> -    simple = runCommand "${finalAttrs.pname}-test" { } ''
+> -      echo "test: 1" | ${yq-go}/bin/yq eval -j > $out
+> -      [ "$(cat $out | tr -d $'\n ')" = '{"test":1}' ]
+> -    '';
+> +  passthru = {
+> +    tests = {
+> +      simple = runCommand "${finalAttrs.pname}-test" { } ''
 
-I've pulled this into my sizable Emacs environment, and nothing is broken for me. I like the updates!
-
-Reviewed-by: jwiegley <jwiegley@users.noreply.github.com>
+Indeed, we usually do not reuse `pname`.

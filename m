@@ -1,61 +1,20 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coiled: 1.106.0 -> 1.110.0
-Date: Thu, 10 Jul 2025 14:54:56 +0000
-Message-ID: <424057.c3057811424@nixpkgs.nixlore.dev>
-In-Reply-To: <424057@nixpkgs.nixlore.dev>
-References: <424057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] musescore: 4.5.2 -> 4.5.2-unstable-2025-07-03
+Date: Thu, 10 Jul 2025 14:56:33 +0000
+Message-ID: <424070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424057#issuecomment-3057811424
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424070
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #422159.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 424057`
-
-Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/16198284217
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 4 packages failed to build:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.coiled
-- python312Packages.coiled.dist
-- python313Packages.coiled
-- python313Packages.coiled.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/424070
+base-commit: d3889fb701e99819df752f611e1c11adb29ea293

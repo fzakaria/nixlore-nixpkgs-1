@@ -1,12 +1,12 @@
 From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cup-docker{,-noserver}: init at 3.4.0
-Date: Thu, 10 Jul 2025 13:08:11 +0000
-Message-ID: <412710.rc2197688541@nixpkgs.nixlore.dev>
-In-Reply-To: <412710.rc2196295817@nixpkgs.nixlore.dev>
-References: <412710@nixpkgs.nixlore.dev> <412710.rc2196295817@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 13:08:41 +0000
+Message-ID: <412710.rc2197689630@nixpkgs.nixlore.dev>
+In-Reply-To: <412710.rc2196302440@nixpkgs.nixlore.dev>
+References: <412710@nixpkgs.nixlore.dev> <412710.rc2196302440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412710#discussion_r2197688541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412710#discussion_r2197689630
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cu/cup-docker/package.nix b/pkgs/by-name/cu/cup-docker/package.nix
 > @@ -0,0 +1,98 @@
 > [...]
-> +      bun
-> +      nodejs-slim_latest
-> +    ];
-> +    configurePhase = ''
-> +      runHook preConfigure
-> +      bun install --no-progress --frozen-lockfile
-> +      substituteInPlace node_modules/.bin/{vite,tsc} \
-> +        --replace-fail "/usr/bin/env node" "${nodejs-slim_latest}/bin/node"
+> +
+> +  passthru = {
+> +    inherit web;
+> +    updateScript = nix-update-script {
+> +      extraArgs = [
+> +        "--subpackage"
+> +        "web"
+> +      ];
 
-Bun building is a bit broken in nixpkgs
+I have tested this and it works

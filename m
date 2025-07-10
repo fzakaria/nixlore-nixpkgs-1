@@ -1,37 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] papi: 7.1.0 -> 7.2.0
-Date: Thu, 10 Jul 2025 16:47:34 +0000
-Message-ID: <424100.patch.1271b970f83c@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.beziers: modernize
+Date: Thu, 10 Jul 2025 16:47:35 +0000
+Message-ID: <424100.patch.5e40f9bfee56@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/1271b970f83c5a0a43e4aea969ec7ffe6210ae71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/5e40f9bfee56f2c7924a005a422a7b4924cb9ecf
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/papi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/beziers/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/pa/papi/package.nix b/pkgs/by-name/pa/papi/package.nix
-index 4ced6c351e74..3e07a1c5aeee 100644
---- a/pkgs/by-name/pa/papi/package.nix
-+++ b/pkgs/by-name/pa/papi/package.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/beziers/default.nix b/pkgs/development/python-modules/beziers/default.nix
+index e0fdaaca9c0a..929ba75ae225 100644
+--- a/pkgs/development/python-modules/beziers/default.nix
++++ b/pkgs/development/python-modules/beziers/default.nix
+@@ -5,6 +5,7 @@
+   dotmap,
+   matplotlib,
+   pyclipper,
++  setuptools,
+   unittestCheckHook,
+   gitUpdater,
  }:
+@@ -12,9 +13,8 @@
+ buildPythonPackage rec {
+   pname = "beziers";
+   version = "0.6.0";
+-  format = "setuptools";
++  pyproject = true;
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "7.1.0";
-+  version = "7.2.0";
-   pname = "papi";
- 
-   src = fetchurl {
-     url = "http://icl.utk.edu/projects/papi/downloads/papi-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-WBivttuj7OV/UeZYl9tQYvjjRk5u0pS2VOvzTDmRvE8=";
-+    sha256 = "sha256-qb/4nM85kV1yngiuCgxqcc4Ou+mEEemi6zyDyNsK85w=";
+-  # PyPI doesn't have a proper source tarball, fetch from Github instead
+   src = fetchFromGitHub {
+     owner = "simoncozens";
+     repo = "beziers.py";
+@@ -22,7 +22,9 @@ buildPythonPackage rec {
+     hash = "sha256-NjmWsRz/NPPwXPbiSaOeKJMrYmSyNTt5ikONyAljgvM=";
    };
  
-   setSourceRoot = ''
+-  propagatedBuildInputs = [ pyclipper ];
++  build-system = [ setuptools ];
++
++  dependencies = [ pyclipper ];
+ 
+   nativeCheckInputs = [
+     dotmap
+@@ -37,10 +39,10 @@ buildPythonPackage rec {
+ 
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python library for manipulating Bezier curves and paths in fonts";
+     homepage = "https://github.com/simoncozens/beziers.py";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ danc86 ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ danc86 ];
+   };
+ }

@@ -1,19 +1,34 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.holo-layer: init at 0-unstable-2025-06-13
-Date: Thu, 10 Jul 2025 08:15:46 +0000
-Message-ID: <423955.c3056252653@nixpkgs.nixlore.dev>
-In-Reply-To: <423955@nixpkgs.nixlore.dev>
-References: <423955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dufs: re-enable darwin tests again
+Date: Thu, 10 Jul 2025 08:17:23 +0000
+Message-ID: <423884.c3056258686@nixpkgs.nixlore.dev>
+In-Reply-To: <423884@nixpkgs.nixlore.dev>
+References: <423884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423955#issuecomment-3056252653
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423884#issuecomment-3056258686
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please keep this PR in a mergeable state: containing only two commits:
-1. maintainers: add thattemperature   ([doc](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer))
-2. emacs.pkgs.holo-layer: init at 0-unstable-2025-06-13
+## `nixpkgs-review` result
 
-More doc can be found [here](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests).  Pay attention to step 7.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423884`
+Commit: `d861064ff95ddac79dc162163a1e0940f45b9759`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dufs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dufs

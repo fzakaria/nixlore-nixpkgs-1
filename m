@@ -1,86 +1,72 @@
 From: "Benjamin Kitt" <benjamin.kitt@lob.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] build(claude-squad): Add completions and install check
-Date: Thu, 10 Jul 2025 21:21:05 +0000
-Message-ID: <424155.patch.aa73f0b54ae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Updates claude-squad to version 1.0.10
+Date: Thu, 10 Jul 2025 21:21:06 +0000
+Message-ID: <424155.patch.58e5cb37746e@nixpkgs.nixlore.dev>
 In-Reply-To: <424155@nixpkgs.nixlore.dev>
 References: <424155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424155/commits/aa73f0b54ae69271d73a6c85f7519418a5c86091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424155/commits/58e5cb37746ec8ee45d5420a1d780d31dcef411d
 X-GitHub-Login: benjaminkitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Improves the packaging for claude-squad by:
-
-- Adding shell completions for bash, fish, and zsh.
-- Enabling an installation check to verify the binary after build.
-- Correcting the supported platforms to unix-only.
+Disables the check phase for the build. The tests require a writable filesystem for git worktrees, which is incompatible with the sandboxed build environment.
 ---
- pkgs/by-name/cl/claude-squad/package.nix | 36 +++++++++++++-----------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ pkgs/by-name/cl/claude-squad/package.nix | 26 +++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/cl/claude-squad/package.nix b/pkgs/by-name/cl/claude-squad/package.nix
-index 93bae13526c3..4a87b85e26de 100644
+index 4a87b85e26de..1908163872b7 100644
 --- a/pkgs/by-name/cl/claude-squad/package.nix
 +++ b/pkgs/by-name/cl/claude-squad/package.nix
-@@ -1,10 +1,5 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--  tmux,
--  gh,
--}:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles, tmux, gh
-+, versionCheckHook, }:
+@@ -1,20 +1,33 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles, tmux, gh
+-, versionCheckHook, }:
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  tmux,
++  gh,
++  versionCheckHook,
++}:
  
  buildGoModule (finalAttrs: {
    pname = "claude-squad";
-@@ -19,27 +14,36 @@ buildGoModule (finalAttrs: {
+-  version = "1.0.8";
++  version = "1.0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "smtg-ai";
+     repo = "claude-squad";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mzW9Z+QN4EQ3JLFD3uTDT2/c+ZGLzMqngl3o5TVBZN0=";
++    hash = "sha256-oXjVMcobJ4sLh7m9Zc2EAKAL90FZ/3NkA5byfDXJnSk=";
+   };
  
    vendorHash = "sha256-BduH6Vu+p5iFe1N5svZRsb9QuFlhf7usBjMsOtRn2nQ=";
  
--  ldflags = [
--    "-s"
--    "-w"
--    "-X main.version=${finalAttrs.version}"
--  ];
-+  ldflags = [ "-w" "-X main.version=${finalAttrs.version}" ];
+-  ldflags = [ "-w" "-X main.version=${finalAttrs.version}" ];
++  # Disable tests that require writable filesystem for git worktrees
++  doCheck = false;
++
++  ldflags = [
++    "-w"
++    "-X main.version=${finalAttrs.version}"
++  ];
  
    nativeBuildInputs = [
--    tmux
--    gh
-+    installShellFiles
-+    # Prerequisites for claude-squad
-+    tmux # terminal multiplexer for isolated agent sessions
-+    gh # GitHub CLI for git workspace interactions
-   ];
+     installShellFiles
+@@ -38,8 +51,7 @@ buildGoModule (finalAttrs: {
+   versionCheckProgramArg = "version";
  
-   postInstall = ''
-     mv $out/bin/claude-squad $out/bin/cs
-+
-+    installShellCompletion --cmd cs \
-+      --bash <($out/bin/cs completion bash) \
-+      --fish <($out/bin/cs completion fish) \
-+      --zsh <($out/bin/cs completion zsh)
-   '';
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/cs";
-+  versionCheckProgramArg = "version";
-+
    meta = {
--    description = "Terminal application for managing multiple AI coding agents in isolated workspaces";
-+    description =
-+      "Terminal application for managing multiple AI coding agents in isolated workspaces";
+-    description =
+-      "Terminal application for managing multiple AI coding agents in isolated workspaces";
++    description = "Terminal application for managing multiple AI coding agents in isolated workspaces";
      homepage = "https://github.com/smtg-ai/claude-squad";
      license = lib.licenses.agpl3Only;
      maintainers = with lib.maintainers; [ benjaminkitt ];
-     mainProgram = "cs";
--    platforms = lib.platforms.unix ++ lib.platforms.darwin;
-+    platforms = lib.platforms.unix;
-   };
- })

@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] kine: 0.13.15 -> 0.13.16
-Date: Thu, 10 Jul 2025 16:48:14 +0000
-Message-ID: <424100.patch.361846819d30@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] wxsqlite3: 4.10.8 -> 4.10.9
+Date: Thu, 10 Jul 2025 16:48:15 +0000
+Message-ID: <424100.patch.2b9734bbb4b3@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/361846819d301cdc3dcdf4e339374bc65d86e544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/2b9734bbb4b3d00bfc793f6f100fafeedfac072d
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kine/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wx/wxsqlite3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kine/package.nix b/pkgs/by-name/ki/kine/package.nix
-index 905aa75fc9a2..fb315a7a1451 100644
---- a/pkgs/by-name/ki/kine/package.nix
-+++ b/pkgs/by-name/ki/kine/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/wx/wxsqlite3/package.nix b/pkgs/by-name/wx/wxsqlite3/package.nix
+index d802043daf7a..e2718ae3759a 100644
+--- a/pkgs/by-name/wx/wxsqlite3/package.nix
++++ b/pkgs/by-name/wx/wxsqlite3/package.nix
+@@ -9,13 +9,13 @@
  
- buildGoModule rec {
-   pname = "kine";
--  version = "0.13.15";
-+  version = "0.13.16";
+ stdenv.mkDerivation rec {
+   pname = "wxsqlite3";
+-  version = "4.10.8";
++  version = "4.10.9";
  
    src = fetchFromGitHub {
-     owner = "k3s-io";
-     repo = "kine";
+     owner = "utelle";
+     repo = "wxsqlite3";
      rev = "v${version}";
--    hash = "sha256-dRyly3WkNziQf9m+IkCB4294WfGZCWBFt0auubb9vms=";
-+    hash = "sha256-CEhUfDq7hj81fXgaQHBGDW0opoqgyWwPkHqEsyoyOJ0=";
+-    hash = "sha256-Gd3RuSQgN9D9nAsQqlFjDPTC1OldoVc3E6TXr0VwTCI=";
++    hash = "sha256-vxRbCImGEb9Y5lpiGgkMsOpgjcwMlDLs2LNmS3liy4A=";
    };
  
--  vendorHash = "sha256-xsGX7cVfwx5+P3ArWUFnQvJAHgzgV2AwKGOHJZngN40=";
-+  vendorHash = "sha256-iSeWKtkFa79SH8l9pq8MGcb+Qww0SOu9sSsBpb/zCWs=";
- 
-   ldflags = [
-     "-s"
+   nativeBuildInputs = [

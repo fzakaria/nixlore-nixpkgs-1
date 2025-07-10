@@ -1,38 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-codereview: 1.15.0 -> 1.16.0
-Date: Thu, 10 Jul 2025 13:12:02 +0000
-Message-ID: <424052.patch.4bd715690f65@nixpkgs.nixlore.dev>
-In-Reply-To: <424052@nixpkgs.nixlore.dev>
-References: <424052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.conda: 25.1.0 -> 25.5.1
+Date: Thu, 10 Jul 2025 13:13:04 +0000
+Message-ID: <423885.c3057406964@nixpkgs.nixlore.dev>
+In-Reply-To: <423885@nixpkgs.nixlore.dev>
+References: <423885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424052/commits/4bd715690f656f97b61660a1c41085e1f6889dcc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423885#issuecomment-3057406964
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-codereview/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#423885](https://github.com/NixOS/nixpkgs/pull/423885)
 
-diff --git a/pkgs/by-name/gi/git-codereview/package.nix b/pkgs/by-name/gi/git-codereview/package.nix
-index 8adeea2c21d0..0505d2e2540c 100644
---- a/pkgs/by-name/gi/git-codereview/package.nix
-+++ b/pkgs/by-name/gi/git-codereview/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "git-codereview";
--  version = "1.15.0";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "review";
-     rev = "v${version}";
--    hash = "sha256-CMe7xnR/cCjphuSI0/I0zqHehkRFX6DhLFpQNKwFErU=";
-+    hash = "sha256-xokVMjCtpIugdO9JIoKPMg0neajsULn3okMXW82nCQg=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423885 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16195918733
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.conda
+- python312Packages.conda-libmamba-solver
+- python312Packages.conda-libmamba-solver.dist
+- python312Packages.conda.dist
+- python313Packages.conda
+- python313Packages.conda-libmamba-solver
+- python313Packages.conda-libmamba-solver.dist
+- python313Packages.conda.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.conda
+- python312Packages.conda-libmamba-solver
+- python312Packages.conda-libmamba-solver.dist
+- python312Packages.conda.dist
+- python313Packages.conda
+- python313Packages.conda-libmamba-solver
+- python313Packages.conda-libmamba-solver.dist
+- python313Packages.conda.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.conda
+- python312Packages.conda-libmamba-solver
+- python312Packages.conda-libmamba-solver.dist
+- python312Packages.conda.dist
+- python313Packages.conda
+- python313Packages.conda-libmamba-solver
+- python313Packages.conda-libmamba-solver.dist
+- python313Packages.conda.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.conda
+- python312Packages.conda-libmamba-solver
+- python312Packages.conda-libmamba-solver.dist
+- python312Packages.conda.dist
+- python313Packages.conda
+- python313Packages.conda-libmamba-solver
+- python313Packages.conda-libmamba-solver.dist
+- python313Packages.conda.dist

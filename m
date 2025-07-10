@@ -1,33 +1,80 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nagstamon: add missing dependency and add myself as maintainer
-Date: Thu, 10 Jul 2025 10:04:11 +0000
-Message-ID: <423811.c3056705019@nixpkgs.nixlore.dev>
-In-Reply-To: <423811@nixpkgs.nixlore.dev>
-References: <423811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.11.18 -> 0.11.19
+Date: Thu, 10 Jul 2025 10:05:22 +0000
+Message-ID: <423990.c3056709294@nixpkgs.nixlore.dev>
+In-Reply-To: <423990@nixpkgs.nixlore.dev>
+References: <423990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423811#issuecomment-3056705019
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423990#issuecomment-3056709294
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @acid-bong,
+## `nixpkgs-review` result
 
-> ```
-> ~/s/nixpkgs on  HEAD (395ff47)
-> $ result/bin/nagstamon.py
-> [Errno 2] No such file or directory: '/home/acid/.nagstamon/nagstamon.pid'
-> qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-> qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-> 
-> (python3.13:230319): GLib-GIO-ERROR **: 21:02:34.426: No GSettings schemas are installed on the system
-> zsh: trace trap (core dumped)  result/bin/nagstamon.py
-> ```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I still have the pipewire logs after my change but since it's not really troublesome, and alert sounds are still working, I didn't dig any further.
-It's your other error about Gnome schemas that is really causing you problems! I remember I also had the same issue but I don't remember how I fixed it.
+Command: `nixpkgs-review pr 423990`
+Commit: `c3bd3e291f7cbb6d31085cebe2ea0ceb0c0fddab`
 
-I think it was some links to create for gnome.
+---
+### `x86_64-linux`
 
-Something I found that could help you a bit: https://discourse.nixos.org/t/gnome-control-center-wont-start-gpaste-settings-schema-not-installed/7479/2
+  :white_check_mark: 54 packages built:
+
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.brax
+- python312Packages.brax.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.evosax
+- python312Packages.evosax.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.flowjax
+- python312Packages.flowjax.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.minari
+- python312Packages.minari.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.orbax-checkpoint
+- python312Packages.orbax-checkpoint.dist
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- python312Packages.waymax
+- python312Packages.waymax.dist
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-checkpoint.dist

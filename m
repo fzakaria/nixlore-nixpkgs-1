@@ -1,67 +1,42 @@
-From: =?utf-8?q?Na=C3=AFm_Camille_Favier?= <n@monade.li>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] discord: add commandLineArgs
-Date: Thu, 10 Jul 2025 16:47:49 +0000
-Message-ID: <424100.patch.0025e0ec6e81@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] yanic: 1.7.2 -> 1.8.3
+Date: Thu, 10 Jul 2025 16:47:50 +0000
+Message-ID: <424100.patch.7bdd4afc0565@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/0025e0ec6e81ca9920f09df37d8f15dcd86619f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/7bdd4afc0565a9ac98eb022c61e78d27036e2c00
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an option to append arbitrary command-line arguments to the wrapper.
-
-This allows fixing an issue with DPI scaling in Electron apps by passing
-`--force-device-scale-factor=<scale>`, like for Chrome and VSCode.
 ---
- .../networking/instant-messengers/discord/darwin.nix          | 4 +++-
- .../networking/instant-messengers/discord/linux.nix           | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/ya/yanic/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-index 46ef6977cc75..179d0651a839 100644
---- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-@@ -19,6 +19,7 @@
-   vencord,
-   withMoonlight ? false,
-   moonlight,
-+  commandLineArgs ? "",
- }:
+diff --git a/pkgs/by-name/ya/yanic/package.nix b/pkgs/by-name/ya/yanic/package.nix
+index b3897650a14b..24cfcb6ffdd6 100644
+--- a/pkgs/by-name/ya/yanic/package.nix
++++ b/pkgs/by-name/ya/yanic/package.nix
+@@ -7,16 +7,16 @@
  
- assert lib.assertMsg (
-@@ -64,7 +65,8 @@ stdenv.mkDerivation {
-     # wrap executable to $out/bin
-     mkdir -p $out/bin
-     makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}" \
--      --run ${lib.getExe disableBreakingUpdates}
-+      --run ${lib.getExe disableBreakingUpdates} \
-+      --add-flags ${lib.escapeShellArg commandLineArgs}
+ buildGoModule rec {
+   pname = "yanic";
+-  version = "1.7.2";
++  version = "1.8.3";
  
-     runHook postInstall
-   '';
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index be1542797e95..dcc952198f5d 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -70,6 +70,7 @@
-   # The intended use-case for this is when SKIP_HOST_UPDATE is enabled via other means,
-   # for example if a settings.json is linked declaratively (e.g., with home-manager).
-   disableUpdates ? true,
-+  commandLineArgs ? "",
- }:
- assert lib.assertMsg (
-   !(withMoonlight && withVencord)
-@@ -184,7 +185,8 @@ stdenv.mkDerivation rec {
-         ${lib.strings.optionalString enableAutoscroll "--add-flags \"--enable-blink-features=MiddleClickAutoscroll\""} \
-         --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
-         --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/${binaryName} \
--        ${lib.strings.optionalString disableUpdates "--run ${lib.getExe disableBreakingUpdates}"}
-+        ${lib.strings.optionalString disableUpdates "--run ${lib.getExe disableBreakingUpdates}"} \
-+        --add-flags ${lib.escapeShellArg commandLineArgs}
+   src = fetchFromGitHub {
+     owner = "FreifunkBremen";
+     repo = "yanic";
+     rev = "v${version}";
+-    hash = "sha256-tKFveknZitkVFaLTZzT01SJZq1IPQfXQa7UJewjXjwU=";
++    hash = "sha256-6jGuqqUr9DJyPYAVBBHc5qtfJIbvjGndT2Y+RSLMzhY=";
+   };
  
-     ln -s $out/opt/${binaryName}/${binaryName} $out/bin/
-     # Without || true the install would fail on case-insensitive filesystems
+-  vendorHash = "sha256-UYrQwOyWlKxDH5hHKAZCxQbO+eA6JsPuG0SbkWMF/HQ=";
++  vendorHash = "sha256-TcmkPBHxpmTgXNW8gPkzMpjPGCQu/HrZqAu9jDpPEjo=";
+ 
+   ldflags = [
+     "-X github.com/FreifunkBremen/yanic/cmd.VERSION=${version}"

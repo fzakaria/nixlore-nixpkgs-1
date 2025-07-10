@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] deepin.qt6integration: add patch for missing getpid error
-Date: Thu, 10 Jul 2025 11:21:44 +0000
-Message-ID: <424020.merged.1752146504@nixpkgs.nixlore.dev>
-In-Reply-To: <424020@nixpkgs.nixlore.dev>
-References: <424020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytensor: 2.31.6 -> 2.31.7
+Date: Thu, 10 Jul 2025 11:23:11 +0000
+Message-ID: <423605.merged.1752146591@nixpkgs.nixlore.dev>
+In-Reply-To: <423605@nixpkgs.nixlore.dev>
+References: <423605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424020
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423605
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 5bb4db29f92ff7c608fbee4e3028a80f5d09027a.
+Merged into master as 3ad386fee2cd6cdcf072a5af7b060a2447b1d78f.

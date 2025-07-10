@@ -1,18 +1,19 @@
-From: "erkingoksuu" <erkingoksuu@users.noreply.github.com>
+From: "erkingoksuu" <erkingoksuu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Port mcpelauncher to macOS with Qt5 support
-Date: Thu, 10 Jul 2025 18:39:20 +0000
-Message-ID: <424123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] feat: Port mcpelauncher to macOS with Qt5 support
+Date: Thu, 10 Jul 2025 18:39:21 +0000
+Message-ID: <424123.patch.7410b8dadfc8@nixpkgs.nixlore.dev>
+In-Reply-To: <424123@nixpkgs.nixlore.dev>
+References: <424123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424123/commits/7410b8dadfc8320b32ab860cfe8ac4443c4a3aae
 X-GitHub-Login: erkingoksuu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This commit adds complete macOS (Apple Silicon/M4) support for mcpelauncher by creating Qt5-based variants of both client and UI packages.
+This commit adds complete macOS (Apple Silicon/M4) support for mcpelauncher
+by creating Qt5-based variants of both client and UI packages.
 
 - Qt6 WebEngine has compilation issues on macOS
 - Qt5 has better stability and compatibility on macOS
@@ -66,7 +67,8 @@ This commit adds complete macOS (Apple Silicon/M4) support for mcpelauncher by c
 ✅ Successful compilation on macOS
 ✅ Binary launches without fatal errors
 ✅ GUI initialization successful
-✅ Version list loading works (1798 entries loaded) ✅ QML engine starts properly
+✅ Version list loading works (1798 entries loaded)
+✅ QML engine starts properly
 ⚠️ Minor deprecation warnings (expected with Qt5)
 
 - Uses clangStdenv for better macOS compatibility
@@ -77,44 +79,341 @@ This commit adds complete macOS (Apple Silicon/M4) support for mcpelauncher by c
 - Qt wrapper args properly configured
 - Framework paths correctly set for dylib resolution
 
-This implementation provides a fully functional Minecraft Bedrock Edition launcher on macOS using Qt5, with all WebEngine dependencies removed and proper native macOS integration through Cocoa frameworks.
+This implementation provides a fully functional Minecraft Bedrock Edition
+launcher on macOS using Qt5, with all WebEngine dependencies removed and
+proper native macOS integration through Cocoa frameworks.
 
 Fixes: Linux-only package, Qt6 WebEngine build issues on macOS
 Adds: Complete macOS Apple Silicon support, Qt5 stability.
 
 Note: Much of this commit message and some of the code were prepared using LLMs.
 
-In addition, since I received help from the original "mcpelauncher-client" and "mcpelauncher-ui-qt" packages, I added the maintainers (@Aleksanaa, @Morxemplum, @phanirithvij) of these packages along with myself to the maintainers section.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+In addition, since I received help from the original "mcpelauncher-client" and "mcpelauncher-ui-qt" packages, I added the maintainers of these packages along with myself to the maintainers section.
 ---
+ maintainers/maintainer-list.nix               |   6 +
+ .../dont_download_glfw_client.patch           |  25 ++++
+ .../mc/mcpelauncher-client-qt5/package.nix    | 137 ++++++++++++++++++
+ .../dont_download_glfw_ui.patch               |  24 +++
+ .../mc/mcpelauncher-ui-qt5/package.nix        |  89 ++++++++++++
+ 5 files changed, 281 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcpelauncher-client-qt5/dont_download_glfw_client.patch
+ create mode 100644 pkgs/by-name/mc/mcpelauncher-client-qt5/package.nix
+ create mode 100644 pkgs/by-name/mc/mcpelauncher-ui-qt5/dont_download_glfw_ui.patch
+ create mode 100644 pkgs/by-name/mc/mcpelauncher-ui-qt5/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424123
-base-commit: 6d97fbb83e8bf4602bd6a5215c70966b950aa5e3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dcc8cc3ee524..da5b1bb4317b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7725,6 +7725,12 @@
+     github = "ErinvanderVeen";
+     githubId = 10973664;
+   };
++  erkin = {
++    name = "Erkin Göksu";
++    email = "erkingoksuu@gmail.com";
++    github = "erkingoksuu";
++    githubId = 92168507;
++  };
+   ern775 = {
+     email = "eren.demir2479090@gmail.com";
+     github = "ern775";
+diff --git a/pkgs/by-name/mc/mcpelauncher-client-qt5/dont_download_glfw_client.patch b/pkgs/by-name/mc/mcpelauncher-client-qt5/dont_download_glfw_client.patch
+new file mode 100644
+index 000000000000..45ecd910364f
+--- /dev/null
++++ b/pkgs/by-name/mc/mcpelauncher-client-qt5/dont_download_glfw_client.patch
+@@ -0,0 +1,25 @@
++diff --git a/ext/glfw.cmake b/ext/glfw.cmake
++index 5487f32..feeb89f 100644
++--- a/ext/glfw.cmake
+++++ b/ext/glfw.cmake
++@@ -1,18 +1,2 @@
++-include(FetchContent)
++-
++-set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
++-set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
++-set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
++-set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
++-
++-FetchContent_Declare(
++-        glfw3_ext
++-        URL "https://github.com/minecraft-linux/glfw/archive/fce9121962bc0a21c39e2d6f8e08bad30c566c72.zip"
++-)
++-
++-FetchContent_GetProperties(glfw3_ext)
++-if(NOT glfw3_ext_POPULATED)
++-  FetchContent_Populate(glfw3_ext)
++-  add_subdirectory(${glfw3_ext_SOURCE_DIR} ${glfw3_ext_BINARY_DIR})
++-endif()
+++find_package(glfw3 REQUIRED)
++ add_library(glfw3 ALIAS glfw)
++\ No newline at end of file
+diff --git a/pkgs/by-name/mc/mcpelauncher-client-qt5/package.nix b/pkgs/by-name/mc/mcpelauncher-client-qt5/package.nix
+new file mode 100644
+index 000000000000..d717340335e5
+--- /dev/null
++++ b/pkgs/by-name/mc/mcpelauncher-client-qt5/package.nix
+@@ -0,0 +1,137 @@
++{
++  lib,
++  clangStdenv,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  openssl,
++  zlib,
++  libpng,
++  libglvnd,
++  xorg,
++  libevdev,
++  curl,
++  pulseaudio,
++  qt5,
++  glfw,
++  withQtWebview ? false,
++  withQtErrorWindow ? !stdenv.hostPlatform.isDarwin,
++  fetchzip,
++  zenity,
++  xdg-utils,
++  sdl3,
++  darwin,
++}:
++
++clangStdenv.mkDerivation (finalAttrs: {
++  pname = "mcpelauncher-client-qt5";
++  version = "1.4.1";
++
++  src = fetchFromGitHub {
++    owner = "minecraft-linux";
++    repo = "mcpelauncher-manifest";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-w/FmpQp/IA+FjR1sGmgjMxTPhTgVicEpnmLhLGuwniI=";
++  };
++
++  patches = [ ./dont_download_glfw_client.patch ];
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
++    substituteInPlace mcpelauncher-client/src/jni/main_activity.cpp \
++      --replace-fail /usr/bin/xdg-open ${xdg-utils}/bin/xdg-open \
++      --replace-fail /usr/bin/zenity ${lib.getExe zenity}
++
++    substituteInPlace file-picker/src/file_picker_zenity.cpp \
++      --replace-fail 'EXECUTABLE_NAME = "zenity"' 'EXECUTABLE_NAME = "${lib.getExe zenity}"'
++  '';
++
++  hardeningDisable = [ "fortify" ];
++
++  nativeBuildInputs =
++    [
++      cmake
++      pkg-config
++    ]
++    ++ lib.optionals (withQtWebview || withQtErrorWindow) [
++      qt5.wrapQtAppsHook
++    ];
++
++  buildInputs =
++    [
++      openssl
++      zlib
++      libpng
++      curl
++      glfw
++      sdl3
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      libglvnd
++      xorg.libX11
++      xorg.libXi
++      xorg.libXtst
++      libevdev
++      pulseaudio
++    ]
++    ++ lib.optionals (withQtWebview || withQtErrorWindow) [
++      qt5.qtbase
++      qt5.qttools
++    ]
++    ++ lib.optionals ((withQtWebview || withQtErrorWindow) && stdenv.hostPlatform.isLinux) [
++      qt5.qtwayland
++    ]
++    ++ lib.optionals (withQtWebview && stdenv.hostPlatform.isLinux) [
++      qt5.qtwebengine
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      darwin.apple_sdk.frameworks.AppKit
++      darwin.apple_sdk.frameworks.Foundation
++    ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON_EXT" (
++      toString (fetchzip {
++        url = "https://github.com/nlohmann/json/releases/download/v3.7.3/include.zip";
++        hash = "sha256-h8czZ4f5vZqvHkDVQawrQdUeQnWxewu4OONisqlrmmM=";
++        stripRoot = false;
++      })
++    ))
++    (lib.cmakeBool "USE_OWN_CURL" false)
++    (lib.cmakeBool "ENABLE_DEV_PATHS" false)
++    (lib.cmakeFeature "GAMEWINDOW_SYSTEM" "GLFW")
++    (lib.cmakeBool "USE_SDL3_AUDIO" false)
++    (lib.cmakeBool "BUILD_WEBVIEW" withQtWebview)
++    (lib.cmakeBool "XAL_WEBVIEW_USE_CLI" (!withQtWebview))
++    (lib.cmakeBool "XAL_WEBVIEW_USE_QT" withQtWebview)
++    (lib.cmakeBool "ENABLE_QT_ERROR_UI" withQtErrorWindow)
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.cmakeFeature "OPENSSL_ROOT_DIR" "${openssl}")
++    (lib.cmakeFeature "CMAKE_PREFIX_PATH" "${qt5.qtbase}")
++    (lib.cmakeFeature "CMAKE_FRAMEWORK_PATH" "${darwin.apple_sdk.frameworks.AppKit}/Library/Frameworks:${darwin.apple_sdk.frameworks.Foundation}/Library/Frameworks")
++  ];
++
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    NIX_LDFLAGS = "-framework AppKit -framework Foundation";
++  };
++
++  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export LDFLAGS="$LDFLAGS -framework AppKit -framework Foundation"
++  '';
++
++  meta = {
++    description = "Unofficial Minecraft Bedrock Edition launcher with CLI (Qt5)";
++    homepage = "https://minecraft-linux.github.io";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      aleksana
++      morxemplum
++      phanirithvij
++      erkin
++    ];
++    mainProgram = "mcpelauncher-client";
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/by-name/mc/mcpelauncher-ui-qt5/dont_download_glfw_ui.patch b/pkgs/by-name/mc/mcpelauncher-ui-qt5/dont_download_glfw_ui.patch
+new file mode 100644
+index 000000000000..3d28d9b46149
+--- /dev/null
++++ b/pkgs/by-name/mc/mcpelauncher-ui-qt5/dont_download_glfw_ui.patch
+@@ -0,0 +1,24 @@
++diff -urB mcpelauncher-ui/mcpelauncher-ui-qt/ext/glfw.cmake mcpelauncher-ui-b/mcpelauncher-ui-qt/ext/glfw.cmake
++--- mcpelauncher-ui/mcpelauncher-ui-qt/ext/glfw.cmake	2024-11-28 21:12:36.794926431 -0700
+++++ mcpelauncher-ui-b/mcpelauncher-ui-qt/ext/glfw.cmake	2024-12-03 15:04:28.466197081 -0700
++@@ -1,19 +1,2 @@
++-include(FetchContent)
++-
++-set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
++-set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
++-set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
++-set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
++-set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
++-
++-FetchContent_Declare(
++-        glfw3_ext
++-        URL "https://github.com/glfw/glfw/archive/master.zip"
++-)
++-
++-FetchContent_GetProperties(glfw3_ext)
++-if(NOT glfw3_ext_POPULATED)
++-  FetchContent_Populate(glfw3_ext)
++-  add_subdirectory(${glfw3_ext_SOURCE_DIR} ${glfw3_ext_BINARY_DIR})
++-endif()
+++find_package(glfw3 REQUIRED)
++ add_library(glfw3 ALIAS glfw)
+diff --git a/pkgs/by-name/mc/mcpelauncher-ui-qt5/package.nix b/pkgs/by-name/mc/mcpelauncher-ui-qt5/package.nix
+new file mode 100644
+index 000000000000..b574bc077c7d
+--- /dev/null
++++ b/pkgs/by-name/mc/mcpelauncher-ui-qt5/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  stdenv,
++  mcpelauncher-client-qt5,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  zlib,
++  libzip,
++  curl,
++  protobuf,
++  qt5,
++  glfw,
++  darwin,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mcpelauncher-ui-qt5";
++  inherit (mcpelauncher-client-qt5) version;
++
++  src = fetchFromGitHub {
++    owner = "minecraft-linux";
++    repo = "mcpelauncher-ui-manifest";
++    tag = "v${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-+cWbuw5DtUASP+GPYygsjq5B4LyM1bfROwmtLQLx/Fw=";
++  };
++
++  patches = [
++    ./dont_download_glfw_ui.patch
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    zlib
++    libzip
++    curl
++    protobuf
++    qt5.qtbase
++    qt5.qtsvg
++    qt5.qtquickcontrols
++    qt5.qtquickcontrols2
++    qt5.qtdeclarative
++    qt5.qtgraphicaleffects
++    glfw
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    qt5.qtwebengine
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.apple_sdk.frameworks.AppKit
++    darwin.apple_sdk.frameworks.Foundation
++  ];
++
++  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.cmakeFeature "CMAKE_PREFIX_PATH" "${qt5.qtbase}")
++    (lib.cmakeFeature "CMAKE_FRAMEWORK_PATH" "${darwin.apple_sdk.frameworks.AppKit}/Library/Frameworks:${darwin.apple_sdk.frameworks.Foundation}/Library/Frameworks")
++    (lib.cmakeBool "BUILD_WEBVIEW" false)
++    (lib.cmakeBool "ENABLE_WEBVIEW" false)
++    (lib.cmakeBool "USE_WEBENGINE" false)
++    (lib.cmakeBool "Qt5WebEngineWidgets_FOUND" false)
++  ];
++
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    NIX_LDFLAGS = "-framework AppKit -framework Foundation";
++  };
++
++  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export LDFLAGS="$LDFLAGS -framework AppKit -framework Foundation"
++  '';
++
++  # the program refuses to start when QT_STYLE_OVERRIDE is set
++  # https://github.com/minecraft-linux/mcpelauncher-ui-qt/issues/25
++  preFixup = ''
++    qtWrapperArgs+=(
++      --prefix PATH : ${lib.makeBinPath [ mcpelauncher-client-qt5 ]}
++      --unset QT_STYLE_OVERRIDE
++    )
++  '';
++
++  meta = mcpelauncher-client-qt5.meta // {
++    description = "Unofficial Minecraft Bedrock Edition launcher with GUI (Qt5)";
++    mainProgram = "mcpelauncher-ui-qt";
++    platforms = lib.platforms.unix;
++  };
++})

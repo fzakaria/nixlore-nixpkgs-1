@@ -1,85 +1,48 @@
-From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
+From: "elliotberman" <elliotberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tsfresh: 0.20.3 -> 0.21.0
-Date: Thu, 10 Jul 2025 16:53:34 +0000
-Message-ID: <424102.patch.50918a7b0c32@nixpkgs.nixlore.dev>
-In-Reply-To: <424102@nixpkgs.nixlore.dev>
-References: <424102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: Don't reappend patchFlags
+Date: Thu, 10 Jul 2025 17:04:19 +0000
+Message-ID: <424103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424102/commits/50918a7b0c3236ec897f793cc9778e9ad4a26de6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424103
+X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/blue-yonder/tsfresh/blob/refs/tags/v0.21.0/CHANGES.rst
+Presently, each patch in the for loop for patchPhase re-appends the patchFlags. This can be harmless "patch -p1 -p1" is effectively the same as "patch -p1". Other flags to patch, such as "-d" perform action each time it is present in the argument list. The flagsArray doesn't contain any patch-specific arguments and can be declared outside the loop.
 
-* disable tests on Python verions where pandas-daatareader doesn't work
-* add dependency on pywavelets that fixes incompatibility with the
-  current version of scipy
+## Things done
 
-(cherry picked from commit 7835da5393b3c0adecb66ce20f8bbbf68b975ab1)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
 ---
- .../python-modules/tsfresh/default.nix            | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tsfresh/default.nix b/pkgs/development/python-modules/tsfresh/default.nix
-index 3b8b7d75c447..923ee425a873 100644
---- a/pkgs/development/python-modules/tsfresh/default.nix
-+++ b/pkgs/development/python-modules/tsfresh/default.nix
-@@ -24,11 +24,13 @@
-   ipython,
-   notebook,
-   pandas-datareader,
-+  setuptools,
-+  pywavelets,
- }:
- 
- buildPythonPackage rec {
-   pname = "tsfresh";
--  version = "0.20.3";
-+  version = "0.21.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -36,8 +38,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "blue-yonder";
-     repo = "tsfresh";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-Lw70PDiRVPiTzpnbfKSo7jjfBitCePSy15QL0z7+bMg=";
-+    tag = "v${version}";
-+    hash = "sha256-XwNCI1J/Z6w7nq59s9rSN4eVGgrMDQjPpGFy9SxrTn0=";
-   };
- 
-   patches = [
-@@ -47,6 +49,7 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
-+    setuptools
-     requests
-     numpy
-     pandas
-@@ -59,8 +62,12 @@ buildPythonPackage rec {
-     distributed
-     stumpy
-     cloudpickle
-+    pywavelets
-   ] ++ dask.optional-dependencies.dataframe;
- 
-+  # python-datareader is disabled on Python 3.12+ and is require only for checks.
-+  doCheck = !pandas-datareader.disabled;
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-xdist
-@@ -98,7 +105,7 @@ buildPythonPackage rec {
-     description = "Automatic extraction of relevant features from time series";
-     mainProgram = "run_tsfresh";
-     homepage = "https://github.com/blue-yonder/tsfresh";
--    changelog = "https://github.com/blue-yonder/tsfresh/blob/${src.rev}/CHANGES.rst";
-+    changelog = "https://github.com/blue-yonder/tsfresh/blob/${src.tag}/CHANGES.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ mbalatsko ];
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424103
+base-commit: d0dccf86933a1fc3ecc0eadc6c90d1b16ff4f5ef

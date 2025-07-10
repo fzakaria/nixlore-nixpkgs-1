@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix build
-Date: Thu, 10 Jul 2025 11:27:05 +0000
-Message-ID: <423843.closed.1752146825@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 11:27:06 +0000
+Message-ID: <423843.reopened.1752146826@nixpkgs.nixlore.dev>
 In-Reply-To: <423843@nixpkgs.nixlore.dev>
 References: <423843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

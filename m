@@ -1,29 +1,20 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.holo-layer: init at 0-unstable-2025-06-13
-Date: Thu, 10 Jul 2025 07:58:14 +0000
-Message-ID: <423955.rc2196911473@nixpkgs.nixlore.dev>
-In-Reply-To: <423955.r3004416218@nixpkgs.nixlore.dev>
-References: <423955@nixpkgs.nixlore.dev> <423955.r3004416218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] tclPackages.zesty: 0.1 -> 0.2
+Date: Thu, 10 Jul 2025 07:58:48 +0000
+Message-ID: <423977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423955#discussion_r2196911473
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423977
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/holo-layer/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/holo-layer/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +     "*.py"
-> +     "icon_cache"
-> +     "plugin"
-> +     "resources"
-> +     "swaymsg-treefetch")
-> +  '';
-> +
-> +  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+Bot-based backport to `release-25.05`, triggered by a label in #423388.
 
-```suggestion
-  passthru.updateScript = unstableGitUpdater { };
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/423977
+base-commit: d0e951f200f08501ae72f94d0ad715feff8a1d93

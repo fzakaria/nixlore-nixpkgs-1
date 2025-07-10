@@ -1,13 +1,13 @@
-From: "woile" <woile@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slint-tr-extractor: init at 1.12.1
-Date: Thu, 10 Jul 2025 05:53:31 +0000
-Message-ID: <423433.rc2196654724@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 06:10:25 +0000
+Message-ID: <423433.rc2196679832@nixpkgs.nixlore.dev>
 In-Reply-To: <423433.rc2196407775@nixpkgs.nixlore.dev>
 References: <423433@nixpkgs.nixlore.dev> <423433.rc2196407775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423433#discussion_r2196654724
-X-GitHub-Login: woile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423433#discussion_r2196679832
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeInstallCheckInputs = [ versionCheckHook ];
 
-updated! 🎉
+No need to comment, we still get notified when you push

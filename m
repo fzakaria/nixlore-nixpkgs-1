@@ -1,15 +1,15 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ibus-engines.table
-Date: Wed, 09 Jul 2025 08:03:42 +0000
-Message-ID: <408662.c3051597400@nixpkgs.nixlore.dev>
-In-Reply-To: <408662@nixpkgs.nixlore.dev>
-References: <408662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jhentai: 8.0.7 -> 8.0.7+293
+Date: Thu, 10 Jul 2025 00:47:04 +0000
+Message-ID: <408604.closed.1752108424@nixpkgs.nixlore.dev>
+In-Reply-To: <408604@nixpkgs.nixlore.dev>
+References: <408604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408662#issuecomment-3051597400
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408604
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for taking such a long time to get to this. Anyway, is this the same problem as #423184? That one is apparently solved by #416216, but that PR hasn't made it to a cached channel yet, and it's impossible to test on my 16 GB laptop because of the incredible number of rebuilds it triggers. I guess we'll just have to keep waiting.
+Closed without merging.

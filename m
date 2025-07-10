@@ -1,17 +1,17 @@
-From: "weirdrock" <weirdrock@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rimsort: init at 1.0.30
-Date: Thu, 10 Jul 2025 20:01:03 +0000
-Message-ID: <418507.c3058861143@nixpkgs.nixlore.dev>
-In-Reply-To: <418507@nixpkgs.nixlore.dev>
-References: <418507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ldapdomaindump: 0.9.4 -> 0.10.0-unstable-2025-04-06
+Date: Thu, 10 Jul 2025 22:54:59 +0000
+Message-ID: <418520.c3059421382@nixpkgs.nixlore.dev>
+In-Reply-To: <418520@nixpkgs.nixlore.dev>
+References: <418520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507#issuecomment-3058861143
-X-GitHub-Login: weirdrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418520#issuecomment-3059421382
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also can we use `makeBinaryWrapper` instead of `makeWrapper`?
+@fabaff 
 
-Done
+Tagging you since this is need for impacket to build with Python 3.13.

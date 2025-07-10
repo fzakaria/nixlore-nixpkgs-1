@@ -1,17 +1,19 @@
-From: "keegandahm" <keegandahm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ability to change xserver package
-Date: Thu, 10 Jul 2025 17:32:38 +0000
-Message-ID: <419940.c3058333361@nixpkgs.nixlore.dev>
-In-Reply-To: <419940@nixpkgs.nixlore.dev>
-References: <419940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/amdgpu: add kernelModule.patches option
+Date: Thu, 10 Jul 2025 17:54:41 +0000
+Message-ID: <419624.r3006723662@nixpkgs.nixlore.dev>
+In-Reply-To: <419624@nixpkgs.nixlore.dev>
+References: <419624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419940#issuecomment-3058333361
-X-GitHub-Login: keegandahm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419624#pullrequestreview-3006723662
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to use Xlibre. Others might not, but I personally do. I've tried several wayland compositors, but I just simply prefer my current setup, and FDO explicitly trying to kill Xorg is a problem.
+Changes requested.
 
-Whatever someone else's reasons are for not wanting Xlibre are exactly that: someone else's preference, for *their* computer. My preference is Xorg, and I want to use Xlibre, and that doesn't require much more than making the Xorg package configurable.
+This can already be done by patching the kernel source-tree and is a bad precedence: are we adding convenice options for each kernel module somebody needs to patch now?
+
+Given the maintenance cost for no real gain, it's a :-1:  from me.

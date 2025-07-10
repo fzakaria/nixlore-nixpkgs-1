@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dokieli: 0-unstable-2025-07-06 -> 0-unstable-2025-07-10
-Date: Thu, 10 Jul 2025 12:48:11 +0000
-Message-ID: <424039.patch.2313d2aafa06@nixpkgs.nixlore.dev>
-In-Reply-To: <424039@nixpkgs.nixlore.dev>
-References: <424039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mmengine: explicitly add distutils dep instead of patching
+Date: Thu, 10 Jul 2025 12:51:04 +0000
+Message-ID: <424002.c3057326489@nixpkgs.nixlore.dev>
+In-Reply-To: <424002@nixpkgs.nixlore.dev>
+References: <424002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424039/commits/2313d2aafa060354784683c51fbdda981ad6a98d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424002#issuecomment-3057326489
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dokieli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
-index 7a16484d9a5a..6ebde44bde5c 100644
---- a/pkgs/by-name/do/dokieli/package.nix
-+++ b/pkgs/by-name/do/dokieli/package.nix
-@@ -13,13 +13,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dokieli";
--  version = "0-unstable-2025-07-06";
-+  version = "0-unstable-2025-07-10";
- 
-   src = fetchFromGitHub {
-     owner = "dokieli";
-     repo = "dokieli";
--    rev = "825d3aa5d754b512f8cbde2cc504b1d00788022c";
--    hash = "sha256-ZjsRG+qIzRb+8FM7a4qSkahxQeq1ayXSgD/oo7jdi6w=";
-+    rev = "fbd73c78f4690452e86a2758825cc5f5209b5322";
-+    hash = "sha256-LpUK8Uv8Qt3DMu5n7MHqbUIABlYSNzkw61BijlPRr7s=";
-   };
- 
-   missingHashes = ./missing-hashes.json;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424002`
+Commit: `56c34758244e6b759df9b604b35ce1c985ca3c8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist

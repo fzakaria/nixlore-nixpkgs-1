@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.holo-layer: init at 0-unstable-2025-06-13
-Date: Thu, 10 Jul 2025 08:07:24 +0000
-Message-ID: <423955.r3004416218@nixpkgs.nixlore.dev>
-In-Reply-To: <423955@nixpkgs.nixlore.dev>
-References: <423955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dulwich: re-enable darwin tests
+Date: Thu, 10 Jul 2025 08:07:47 +0000
+Message-ID: <423572.merged.1752134867@nixpkgs.nixlore.dev>
+In-Reply-To: <423572@nixpkgs.nixlore.dev>
+References: <423572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423955#pullrequestreview-3004416218
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423572
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for your contribution!  It looks really great for a first-time contributor.  I left some suggestions below.
+Merged into master as fbdf0b99ff76a37e8c8185525495f676a881c572.

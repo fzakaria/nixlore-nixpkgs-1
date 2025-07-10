@@ -1,21 +1,20 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kmetronome: Migrate to by-name
-Date: Thu, 10 Jul 2025 16:29:33 +0000
-Message-ID: <424093.c3058143900@nixpkgs.nixlore.dev>
-In-Reply-To: <424093@nixpkgs.nixlore.dev>
-References: <424093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] discord: add commandLineArgs
+Date: Thu, 10 Jul 2025 16:30:43 +0000
+Message-ID: <424096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424093#issuecomment-3058143900
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #422964.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 424093`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16200615108
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424096
+base-commit: 10e687235226880ed5e9f33f1ffa71fe60f2638a

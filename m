@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grimblast: 0.1-unstable-2025-06-14 -> 0.1-unstable-2025-07-09
-Date: Thu, 10 Jul 2025 09:27:35 +0000
-Message-ID: <424001.patch.26decdb545f3@nixpkgs.nixlore.dev>
-In-Reply-To: <424001@nixpkgs.nixlore.dev>
-References: <424001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] conftest: 0.59.0 -> 0.62.0
+Date: Thu, 10 Jul 2025 09:27:42 +0000
+Message-ID: <423994.c3056544026@nixpkgs.nixlore.dev>
+In-Reply-To: <423994@nixpkgs.nixlore.dev>
+References: <423994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424001/commits/26decdb545f3914663e8662a7ecdd2d969c251d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423994#issuecomment-3056544026
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grimblast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
-index 108aa2a2633a..038aaa0db47d 100644
---- a/pkgs/by-name/gr/grimblast/package.nix
-+++ b/pkgs/by-name/gr/grimblast/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "grimblast";
--  version = "0.1-unstable-2025-06-14";
-+  version = "0.1-unstable-2025-07-09";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "contrib";
--    rev = "9d4963e7394485ba4735779519c59275901de6ab";
--    hash = "sha256-nlmU6lpm8zGe6EnexauHr9Y/4AknE4j+ATcyjIsO1jw=";
-+    rev = "34d0c01910552b873a07c96921ef70e32bf369a2";
-+    hash = "sha256-dyzDJvt8IVgHJVmpnw1mueHHSLYnChW1XMkwz9WUBZ8=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423994`
+
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/16191097408
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- conftest
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- conftest
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- conftest
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- conftest

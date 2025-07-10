@@ -1,31 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cup-docker: drop
-Date: Thu, 10 Jul 2025 13:28:32 +0000
-Message-ID: <424038.rc2197739618@nixpkgs.nixlore.dev>
-In-Reply-To: <424038.patch.008c9eea9a5b@nixpkgs.nixlore.dev>
-References: <424038@nixpkgs.nixlore.dev> <424038.patch.008c9eea9a5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-07-09
+Date: Thu, 10 Jul 2025 13:28:47 +0000
+Message-ID: <423869.c3057466678@nixpkgs.nixlore.dev>
+In-Reply-To: <423869@nixpkgs.nixlore.dev>
+References: <423869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424038#discussion_r2197739618
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423869#issuecomment-3057466678
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cup-docker/package.nix b/pkgs/by-name/cu/cup-docker/package.nix
-> @@ -8,56 +8,66 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
->      hash = "sha256-ciH3t2L2eJhk1+JXTqEJSuHve8OuVod7AuQ3iFWmKRE=";
->    };
-> -  web = stdenvNoCC.mkDerivation (finalAttrs: {
-> -    pname = "${pname}-web";
-> -    inherit version src;
-> +
-> +  web = stdenvNoCC.mkDerivation{
-
-```suggestion
-  web = stdenvNoCC.mkDerivation {
-```
-
-Also nixfmt
+Sorry, `nom` output seems to have been messed up and showed 2 packages as `built` when they were failing...

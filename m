@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud30Packages.apps.recognize: 9.0.0->9.0.3, 8.2.0->8.2.1
-Date: Thu, 10 Jul 2025 08:26:31 +0000
-Message-ID: <423511.merged.1752135991@nixpkgs.nixlore.dev>
-In-Reply-To: <423511@nixpkgs.nixlore.dev>
-References: <423511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix `legacyPackages` performance
+Date: Thu, 10 Jul 2025 09:21:14 +0000
+Message-ID: <423290.c3056514730@nixpkgs.nixlore.dev>
+In-Reply-To: <423290@nixpkgs.nixlore.dev>
+References: <423290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423511
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423290#issuecomment-3056514730
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33ea1421250ad9d088bf1675a540423efbaddede.
+`cpuTime` increases by 0.5% in https://github.com/NixOS/nixpkgs/actions/runs/16125573939#summary-45501864095. This isn't too important, but it's a little weird considering we're reducing eval time.

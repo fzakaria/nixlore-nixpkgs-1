@@ -1,17 +1,27 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gccNGPackages: init
-Date: Thu, 10 Jul 2025 20:34:15 +0000
-Message-ID: <414299.rc2198671551@nixpkgs.nixlore.dev>
-In-Reply-To: <414299.rc2190971848@nixpkgs.nixlore.dev>
-References: <414299@nixpkgs.nixlore.dev> <414299.rc2190971848@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 20:38:11 +0000
+Message-ID: <414299.rc2198679414@nixpkgs.nixlore.dev>
+In-Reply-To: <414299.rc2191029934@nixpkgs.nixlore.dev>
+References: <414299@nixpkgs.nixlore.dev> <414299.rc2191029934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2198671551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2198679414
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/ng/15/gcc/find-prefixed-progs.patch b/pkgs/development/compilers/gcc/ng/15/gcc/find-prefixed-progs.patch
+> diff --git a/pkgs/development/compilers/gcc/ng/common/default.nix b/pkgs/development/compilers/gcc/ng/common/default.nix
+> @@ -0,0 +1,236 @@
+> [...]
+> +          targetGccPackages.libgcc
+> +        ];
+> +        extraBuildCommands =
+> +          ''
+> +            echo "-B${targetGccPackages.libgcc}/lib" >> $out/nix-support/cc-cflags
+> +            echo "-B${targetGccPackages.libssp}/lib" >> $out/nix-support/cc-cflags
+> +            echo "-B${targetGccPackages.libatomic}/lib" >> $out/nix-support/cc-cflags
+> +          ''
 
-I'm not sure what exactly you're meaning here. Like 3 separate patches from that branch?
+Done

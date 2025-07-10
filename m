@@ -1,40 +1,90 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.publicsuffixlist: 1.0.2.20250707 -> 1.0.2.20250710
-Date: Thu, 10 Jul 2025 11:29:32 +0000
-Message-ID: <424023.patch.7e109c31ecb8@nixpkgs.nixlore.dev>
-In-Reply-To: <424023@nixpkgs.nixlore.dev>
-References: <424023@nixpkgs.nixlore.dev>
+Subject: Re: heroic: winetricks GUI does not open
+Date: Thu, 10 Jul 2025 11:31:30 +0000
+Message-ID: <423767.c3057063110@nixpkgs.nixlore.dev>
+In-Reply-To: <423767@nixpkgs.nixlore.dev>
+References: <423767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424023/commits/7e109c31ecb834accf80793e4bf07200a33c168e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423767#issuecomment-3057063110
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20250710-gha/CHANGES.md
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Here's the log with umu disabled. Also on Plasma, and KDialog comes up:
+```
+Executing cd /home/keenan/.config/heroic/tools
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 3aa18e279fd5..06cd9c78696e 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20250707";
-+  version = "1.0.2.20250710";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-oA2VDeMEI7GzRiFPNUi7Q/lf5ZGyd0WT5Uaz1rc3Xs8=";
-+    hash = "sha256-3PkvYnym7WGcIh4J8xFCUbZB5C1fmikK0JddnfYqzVU=";
-   };
- 
-   build-system = [ setuptools ];
+Done
+
+Done
+
+Executing cd /home/keenan/.config/heroic/tools
+
+setHighDpiScaleFactorRoundingPolicy must be called before creating the QGuiApplication instance
+
+QThreadStorage: entry 9 destroyed before end of thread 0x1c3bb470
+QThreadStorage: entry 4 destroyed before end of thread 0x1c3bb470
+QThreadStorage: entry 3 destroyed before end of thread 0x1c3bb470
+
+winetricks GUI enabled, using kdialog 25.04.3
+
+Executing cd /home/keenan/.config/heroic/tools
+
+setHighDpiScaleFactorRoundingPolicy must be called before creating the QGuiApplication instance
+
+QThreadStorage: entry 9 destroyed before end of thread 0x1c3bb470
+QThreadStorage: entry 4 destroyed before end of thread 0x1c3bb470
+QThreadStorage: entry 3 destroyed before end of thread 0x1c3bb470
+
+winetricks GUI enabled, using kdialog 25.04.3
+
+------------------------------------------------------
+warning: You are using a 64-bit WINEPREFIX. Note that many verbs only install 32-bit versions of packages. If you encounter problems, please retest in a clean 32-bit WINEPREFIX before reporting a bug.
+------------------------------------------------------
+
+setHighDpiScaleFactorRoundingPolicy must be called before creating the QGuiApplication instance
+
+Executing cd /home/keenan/.config/heroic/tools
+
+setHighDpiScaleFactorRoundingPolicy must be called before creating the QGuiApplication instance
+
+QThreadStorage: entry 9 destroyed before end of thread 0x1c3bb470
+QThreadStorage: entry 4 destroyed before end of thread 0x1c3bb470
+QThreadStorage: entry 3 destroyed before end of thread 0x1c3bb470
+
+winetricks GUI enabled, using kdialog 25.04.3
+
+------------------------------------------------------
+warning: You are using a 64-bit WINEPREFIX. Note that many verbs only install 32-bit versions of packages. If you encounter problems, please retest in a clean 32-bit WINEPREFIX before reporting a bug.
+------------------------------------------------------
+
+setHighDpiScaleFactorRoundingPolicy must be called before creating the QGuiApplication instance
+
+Using winetricks 20250102-next - sha256sum: cad07aa4609655d3197b044549a9bb5498d9fd43a6f9b22c6927e18c4f3f669e with wine-10.0 (Staging) and WINEARCH=win64
+
+Executing cd /home/keenan/.config/heroic/tools
+
+setHighDpiScaleFactorRoundingPolicy must be called before creating the QGuiApplication instance
+
+QThreadStorage: entry 9 destroyed before end of thread 0x1c3bb470
+QThreadStorage: entry 4 destroyed before end of thread 0x1c3bb470
+QThreadStorage: entry 3 destroyed before end of thread 0x1c3bb470
+
+winetricks GUI enabled, using kdialog 25.04.3
+
+------------------------------------------------------
+warning: You are using a 64-bit WINEPREFIX. Note that many verbs only install 32-bit versions of packages. If you encounter problems, please retest in a clean 32-bit WINEPREFIX before reporting a bug.
+------------------------------------------------------
+
+setHighDpiScaleFactorRoundingPolicy must be called before creating the QGuiApplication instance
+
+Using winetricks 20250102-next - sha256sum: cad07aa4609655d3197b044549a9bb5498d9fd43a6f9b22c6927e18c4f3f669e with wine-10.0 (Staging) and WINEARCH=win64
+
+setHighDpiScaleFactorRoundingPolicy must be called before creating the QGuiApplication instance
+
+x:  100   y:  100   w:  600   h:  400
+```
+
+I also tried removing the umu overlay I have, adding zenity to `extraPkgs`/`extraLibraries` for umu-launcher and heroic, and downgraded Proton versions. Not sure why it tries to launch zenity when umu is enabled. Interesting that it's launching for you; I don't think I do anything [too weird](https://github.com/keenanweaver/nix-config/blob/main/modules/apps/heroic/default.nix).

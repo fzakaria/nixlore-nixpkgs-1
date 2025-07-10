@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dulwich: re-enable darwin tests
-Date: Thu, 10 Jul 2025 08:07:47 +0000
-Message-ID: <423572.merged.1752134867@nixpkgs.nixlore.dev>
-In-Reply-To: <423572@nixpkgs.nixlore.dev>
-References: <423572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_31: 1.31.9+k3s1 -> 1.31.10+k3s1
+Date: Thu, 10 Jul 2025 08:09:06 +0000
+Message-ID: <423976.c3056227817@nixpkgs.nixlore.dev>
+In-Reply-To: <423976@nixpkgs.nixlore.dev>
+References: <423976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423572
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423976#issuecomment-3056227817
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbdf0b99ff76a37e8c8185525495f676a881c572.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423976`
+Commit: `9944baef4c1a0f8df71fed56895037ffd7337f38`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k3s_1_31

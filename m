@@ -1,21 +1,45 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/build: be clearer about what is being built
-Date: Thu, 10 Jul 2025 21:32:34 +0000
-Message-ID: <424160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/build: be clearer about what is being built
+Date: Thu, 10 Jul 2025 21:32:35 +0000
+Message-ID: <424160.patch.261bba1fcdd3@nixpkgs.nixlore.dev>
+In-Reply-To: <424160@nixpkgs.nixlore.dev>
+References: <424160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424160/commits/261bba1fcdd31321a7cabd88ed03c1893e67f6c2
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-People could get the false impression from, e.g., `PR / Build / aarch64-linux` that this workflow builds the packages changed in the current PR. If a committer had this misunderstanding, it could pair poorly with the "enable auto-merge" button, once that's enabled (i.e. they could think, wrongly, that the PR will not be merged unless the packages it changes build).
-
-Definitely open to suggestions for the contents of the `desc` fields, especially if they would make them shorter!
-
-Tested on my fork.
-
+Committers could get the false impression from, e.g., `PR / Build / aarch64-linux` that this workflow builds the packages changed in the current PR. Such a misunderstanding could pair poorly with the "enable auto-merge" button, once that's enabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/424160
-base-commit: 727a7c53781ea6d0ba3d199461988265882a6dd5
+ .github/workflows/build.yml | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 29c7c68d631f..2ca140aee4c8 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -28,16 +28,20 @@ jobs:
+           - runner: ubuntu-24.04
+             system: x86_64-linux
+             builds: [shell, manual-nixos, lib-tests]
++            desc: shell, docs, lib
+           - runner: ubuntu-24.04-arm
+             system: aarch64-linux
+             builds: [shell, manual-nixos, manual-nixpkgs, manual-nixpkgs-tests]
++            desc: shell, docs
+           - runner: macos-13
+             system: x86_64-darwin
+             builds: [shell]
++            desc: shell
+           - runner: macos-14
+             system: aarch64-darwin
+             builds: [shell]
+-    name: ${{ matrix.system }}
++            desc: shell
++    name: '${{ matrix.system }}: ${{ matrix.desc }}'
+     runs-on: ${{ matrix.runner }}
+     steps:
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2

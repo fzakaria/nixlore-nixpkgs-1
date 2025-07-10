@@ -1,48 +1,77 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] peertube: switch to finalAttrs pattern
-Date: Thu, 10 Jul 2025 08:02:43 +0000
-Message-ID: <423979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] peertube: switch to finalAttrs pattern
+Date: Thu, 10 Jul 2025 08:02:44 +0000
+Message-ID: <423979.patch.4291def18088@nixpkgs.nixlore.dev>
+In-Reply-To: <423979@nixpkgs.nixlore.dev>
+References: <423979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423979/commits/4291def18088ac9bd6fe7520392ac0cb57749f8d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @immae @Izorkin @stevenroose
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/pe/peertube/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423979
-base-commit: 5bdd6cd2244bc877d14507ebff559a2b4b5c74fd
+diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
+index af3bbedf6832..1a18d6c31ce4 100644
+--- a/pkgs/by-name/pe/peertube/package.nix
++++ b/pkgs/by-name/pe/peertube/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  callPackage,
+   fetchurl,
+   fetchFromGitHub,
+   fetchYarnDeps,
+@@ -46,34 +45,34 @@ let
+     inherit (bcryptAttrs) hash;
+   };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "peertube";
+   version = "7.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Chocobozzz";
+     repo = "PeerTube";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-I53LCCtB8iNGuABgvhRjUfxocasXCv4TV7jXtHVpMnU=";
+   };
+ 
+   yarnOfflineCacheServer = fetchYarnDeps {
+-    yarnLock = "${src}/yarn.lock";
++    yarnLock = "${finalAttrs.src}/yarn.lock";
+     hash = "sha256-PMU6ZMcT+9Z3Y6+085e3hRnvs4Xii5FIkkOPvsltfMY=";
+   };
+ 
+   yarnOfflineCacheClient = fetchYarnDeps {
+-    yarnLock = "${src}/client/yarn.lock";
++    yarnLock = "${finalAttrs.src}/client/yarn.lock";
+     hash = "sha256-AWUnxC/cwtKCa70MKmHeOr6ussMYyQ5awQAnWYzCA1s=";
+   };
+ 
+   yarnOfflineCacheAppsCli = fetchYarnDeps {
+-    yarnLock = "${src}/apps/peertube-cli/yarn.lock";
++    yarnLock = "${finalAttrs.src}/apps/peertube-cli/yarn.lock";
+     hash = "sha256-lcWtZGE/6XGm8KXmzSowCHAb/vGwBoqkwk32Ru3mMYU=";
+   };
+ 
+   yarnOfflineCacheAppsRunner = fetchYarnDeps {
+-    yarnLock = "${src}/apps/peertube-runner/yarn.lock";
++    yarnLock = "${finalAttrs.src}/apps/peertube-runner/yarn.lock";
+     hash = "sha256-t7H0VNLM48sTfctD9V2CFdi/0JRETu5cj/dBy6aNFW8=";
+   };
+ 
+@@ -230,4 +229,4 @@ stdenv.mkDerivation rec {
+       stevenroose
+     ];
+   };
+-}
++})

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.bigip: 1.22.10 -> 1.23.0
-Date: Thu, 10 Jul 2025 12:36:36 +0000
-Message-ID: <422138.merged.1752150996@nixpkgs.nixlore.dev>
-In-Reply-To: <422138@nixpkgs.nixlore.dev>
-References: <422138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.checkly: 1.11.0 -> 1.11.1
+Date: Thu, 10 Jul 2025 12:36:49 +0000
+Message-ID: <422288.merged.1752151009@nixpkgs.nixlore.dev>
+In-Reply-To: <422288@nixpkgs.nixlore.dev>
+References: <422288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422138
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422288
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93542109ae7d8f55487a72adc25f7e90ec8fbe77.
+Merged into master as ad9d7b1e9a9dc02c5981210f37fafbd82d0716be.

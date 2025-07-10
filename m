@@ -1,11 +1,11 @@
-From: "b2ag" <b2ag@users.noreply.github.com>
+From: "TheToddLuci0" <TheToddLuci0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_opensnitch_1.7.0.0_=E2=86=92_1.7.1?=
-Date: Thu, 10 Jul 2025 23:20:57 +0000
-Message-ID: <424182@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python313Packages.fido2_1.2.0_=E2=86=92_2.0.0?=
+Date: Thu, 10 Jul 2025 23:21:01 +0000
+Message-ID: <424183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424182
-X-GitHub-Login: b2ag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424183
+X-GitHub-Login: TheToddLuci0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,28 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-opensnitch
+python313Packages.fido2
 
 ### Upstream version
 
-1.7.1
+2.0.0
 
 ### Nixpkgs version
 
-1.7.0.0
+1.2.0
 
 ### Changelog
 
-https://github.com/evilsocket/opensnitch/compare/v1.7.0.0...v1.7.1
+https://github.com/Yubico/python-fido2/releases/tag/2.0.0
 
 ### Additional context
 
-Works for me by updating source and clearing the patches list. Fixes a bug in daemon to UI communication (`Ping exception:  too many values to unpack (expected 3)`).
+_No response_
 
 ### Notify maintainers
 
-@onny 
-@LordGrimmauld 
+@prusnak 
 
 ---
 
@@ -58,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/424182
+GitHub: https://github.com/NixOS/nixpkgs/issues/424183

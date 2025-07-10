@@ -1,31 +1,43 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/87] haskellPackages.ghc: disable split sections on windows
-Date: Thu, 10 Jul 2025 21:33:58 +0000
-Message-ID: <424162.patch.edba77eb82d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/87] haskellPackages.ghc: fix windres settings reference when cross-compiling for windows
+Date: Thu, 10 Jul 2025 21:33:59 +0000
+Message-ID: <424162.patch.7e90fcc68c53@nixpkgs.nixlore.dev>
 In-Reply-To: <424162@nixpkgs.nixlore.dev>
 References: <424162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/edba77eb82d747a04385a165d44c11ca60401dcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/7e90fcc68c538ded3409d93d21292ee6e4646d49
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes error: `could not execute: /bin/false`
 ---
- pkgs/development/compilers/ghc/common-hadrian.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/common-hadrian.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index f94890b91358..63ef692cee6b 100644
+index 63ef692cee6b..20c5af9494aa 100644
 --- a/pkgs/development/compilers/ghc/common-hadrian.nix
 +++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -110,7 +110,7 @@
-         # While split sections are now enabled by default in ghc 8.8 for windows,
-         # they seem to lead to `too many sections` errors when building base for
-         # profiling.
--        ++ lib.optionals (!stdenv.targetPlatform.isWindows) [ "split_sections" ];
-+        ++ (if stdenv.targetPlatform.isWindows then [ "no_split_sections" ] else [ "split_sections" ]);
-     in
-     baseFlavour + lib.concatMapStrings (t: "+${t}") transformers,
+@@ -403,6 +403,8 @@ let
+           ld = cc.bintools;
+           "ld.gold" = cc.bintools;
  
++          windres = cc.bintools;
++
+           otool = cc.bintools.bintools;
+ 
+           # GHC needs install_name_tool on all darwin platforms. The same one can
+@@ -821,6 +823,10 @@ stdenv.mkDerivation (
+               "${llvmPackages.clang}/bin/${llvmPackages.clang.targetPrefix}clang"
+           }"
+       ''
++      + lib.optionalString stdenv.targetPlatform.isWindows ''
++        ghc-settings-edit "$settingsFile" \
++        "windres command" "${toolPath "windres" installCC}"
++      ''
+       + ''
+ 
+         # Install the bash completion file.

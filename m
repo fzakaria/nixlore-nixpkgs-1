@@ -1,53 +1,84 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-weasyprint: init at 2.4.0
-Date: Thu, 10 Jul 2025 10:33:38 +0000
-Message-ID: <424011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-weasyprint: init at 2.4.0
+Date: Thu, 10 Jul 2025 10:33:39 +0000
+Message-ID: <424011.patch.108ae6a8725d@nixpkgs.nixlore.dev>
+In-Reply-To: <424011@nixpkgs.nixlore.dev>
+References: <424011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424011/commits/108ae6a8725d14164478df8312a0fc08533133c0
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Django-weasyprint is a Django class-based view generating PDF responses using WeasyPrint.
-
-I have been using it for ages (first release was in 2013) and find it an excellent way to ease PDF generation from Django.
-
-Repository: https://github.com/fdemmer/django-weasyprint
-PyPI: https://pypi.org/project/django-weasyprint/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../django-weasyprint/default.nix             | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-weasyprint/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424011
-base-commit: 9606d5d26a2fcb5da0ad4b157bda1acc76839ee8
+diff --git a/pkgs/development/python-modules/django-weasyprint/default.nix b/pkgs/development/python-modules/django-weasyprint/default.nix
+new file mode 100644
+index 000000000000..25722129896d
+--- /dev/null
++++ b/pkgs/development/python-modules/django-weasyprint/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  django,
++  weasyprint,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "django-weasyprint";
++  version = "2.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "fdemmer";
++    repo = "django-weasyprint";
++    tag = "v${version}";
++    hash = "sha256-eSh1p+5MyYb6GIEgSdlFxPzVCenlkwSCTkTzgKjezIg=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    django
++    weasyprint
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "django_weasyprint" ];
++
++  meta = {
++    description = "Django class-based view generating PDF resposes using WeasyPrint";
++    homepage = "https://github.com/fdemmer/django-weasyprint";
++    changelog = "https://github.com/fdemmer/django-weasyprint/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ hoh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3abd303abe7d..820852ade125 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4059,6 +4059,8 @@ self: super: with self; {
+ 
+   django-vite = callPackage ../development/python-modules/django-vite { };
+ 
++  django-weasyprint = callPackage ../development/python-modules/django-weasyprint { };
++
+   django-webpack-loader = callPackage ../development/python-modules/django-webpack-loader { };
+ 
+   django-webpush = callPackage ../development/python-modules/django-webpush { };

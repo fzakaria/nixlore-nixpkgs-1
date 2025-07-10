@@ -1,40 +1,49 @@
-From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
+From: "arcadio" <arcadio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_git:_2.49.0_=E2=86=92_2.49.1_Release_notes:_https:/?= =?utf-8?q?/github.com/git/git/blob/v2.49.1/Documentation/RelNotes/2.49.1.?= =?utf-8?q?txt_Fixes:_CVE-2025-27613,_CVE-2025-27614,_CVE-2025-46334,_CVE-?= =?utf-8?q?2025-46835,_CVE-2025-48384,_CVE-2025-48385,_CVE-2025-48386?=
-Date: Thu, 10 Jul 2025 17:36:42 +0000
-Message-ID: <424112.patch.8219b55be777@nixpkgs.nixlore.dev>
-In-Reply-To: <424112@nixpkgs.nixlore.dev>
-References: <424112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: refactor testers.testVersion to versionCheckHook
+Date: Thu, 10 Jul 2025 17:37:19 +0000
+Message-ID: <424110.c3058344779@nixpkgs.nixlore.dev>
+In-Reply-To: <424110@nixpkgs.nixlore.dev>
+References: <424110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424112/commits/8219b55be7772c55e5e8b2680ccaaa7f666039cf
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424110#issuecomment-3058344779
+X-GitHub-Login: arcadio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#424110](https://github.com/NixOS/nixpkgs/pull/424110)
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 962b8955c2ee..6b977bf34911 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -60,7 +60,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.49.0";
-+  version = "2.49.1";
-   svn = subversionClient.override { perlBindings = perlSupport; };
-   gitwebPerlLibs = with perlPackages; [
-     CGI
-@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-         }.tar.xz"
-       else
-         "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    hash = "sha256-YYGQz1kLfp9sEfkfI7HSZ82Yw6szuFBBbYdY+LWoVig=";
-+    hash = "sha256-MQgx3pZ/HIxej/VfkoB96on4PcPT0qXRbCCb0Box3vE=";
-   };
- 
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424110`
+
+Logs: https://github.com/arcadio/nixpkgs-review-gha/actions/runs/16201808944
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- star
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- star
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- star
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- star

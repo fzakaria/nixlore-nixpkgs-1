@@ -1,15 +1,28 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Don't reappend patchFlags
-Date: Thu, 10 Jul 2025 21:57:15 +0000
-Message-ID: <424103.c3059230022@nixpkgs.nixlore.dev>
-In-Reply-To: <424103@nixpkgs.nixlore.dev>
-References: <424103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 138.0.3351.77 -> 138.0.3351.83
+Date: Thu, 10 Jul 2025 21:58:12 +0000
+Message-ID: <424165.c3059231593@nixpkgs.nixlore.dev>
+In-Reply-To: <424165@nixpkgs.nixlore.dev>
+References: <424165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424103#issuecomment-3059230022
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424165#issuecomment-3059231593
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron could we get a backport for 25.05?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424165`
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16206778521
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microsoft-edge

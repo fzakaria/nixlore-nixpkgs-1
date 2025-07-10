@@ -1,46 +1,102 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "ferres" <justferres@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xformers: support aarch64-darwin
-Date: Thu, 10 Jul 2025 21:50:47 +0000
-Message-ID: <424164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.xformers: support aarch64-darwin
+Date: Thu, 10 Jul 2025 21:50:48 +0000
+Message-ID: <424164.patch.0bbb2099b875@nixpkgs.nixlore.dev>
+In-Reply-To: <424164@nixpkgs.nixlore.dev>
+References: <424164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424164/commits/0bbb2099b875eb21cc7bfb0c56de407be0854dab
 X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/xformers/default.nix       | 42 ++++++++++---------
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 25 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424164
-base-commit: b6ababfa5d22d82e3307b7a366ae602d67d9c022
+diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
+index db01a4abeb48..46e77b3c3acd 100644
+--- a/pkgs/development/python-modules/xformers/default.nix
++++ b/pkgs/development/python-modules/xformers/default.nix
+@@ -26,7 +26,8 @@
+   einops,
+   transformers,
+   timm,
+-#, flash-attn
++  #, flash-attn
++  openmp,
+ }:
+ let
+   inherit (torch) cudaCapabilities cudaPackages cudaSupport;
+@@ -66,23 +67,28 @@ buildPythonPackage {
+ 
+   stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+ 
+-  buildInputs = lib.optionals cudaSupport (
+-    with cudaPackages;
++  buildInputs =
++    lib.optional stdenv.hostPlatform.isDarwin openmp
++    ++ lib.optionals cudaSupport (
++      with cudaPackages;
++      [
++        # flash-attn build
++        cuda_cudart # cuda_runtime_api.h
++        libcusparse # cusparse.h
++        cuda_cccl # nv/target
++        libcublas # cublas_v2.h
++        libcusolver # cusolverDn.h
++        libcurand # curand_kernel.h
++      ]
++    );
++
++  nativeBuildInputs =
+     [
+-      # flash-attn build
+-      cuda_cudart # cuda_runtime_api.h
+-      libcusparse # cusparse.h
+-      cuda_cccl # nv/target
+-      libcublas # cublas_v2.h
+-      libcusolver # cusolverDn.h
+-      libcurand # curand_kernel.h
++      ninja
++      which
+     ]
+-  );
+-
+-  nativeBuildInputs = [
+-    ninja
+-    which
+-  ] ++ lib.optionals cudaSupport (with cudaPackages; [ cuda_nvcc ]);
++    ++ lib.optionals cudaSupport (with cudaPackages; [ cuda_nvcc ])
++    ++ lib.optional stdenv.hostPlatform.isDarwin openmp.dev;
+ 
+   dependencies = [
+     numpy
+@@ -123,9 +129,5 @@ buildPythonPackage {
+     changelog = "https://github.com/facebookresearch/xformers/blob/${version}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ happysalada ];
+-    badPlatforms = [
+-      # fatal error: 'omp.h' file not found
+-      lib.systems.inspect.patterns.isDarwin
+-    ];
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5696d02af7e5..1232ed8ebeb7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19574,7 +19574,9 @@ self: super: with self; {
+ 
+   xen = toPythonModule (pkgs.xen.override { python3Packages = self; });
+ 
+-  xformers = callPackage ../development/python-modules/xformers { };
++  xformers = callPackage ../development/python-modules/xformers {
++    inherit (pkgs.llvmPackages) openmp;
++  };
+ 
+   xgboost = callPackage ../development/python-modules/xgboost { inherit (pkgs) xgboost; };
+ 

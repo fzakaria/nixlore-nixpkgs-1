@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "MiaFoxcat" <MiaFoxcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper-go: init at 0.2.3
-Date: Thu, 10 Jul 2025 07:53:00 +0000
-Message-ID: <422870.merged.1752133980@nixpkgs.nixlore.dev>
-In-Reply-To: <422870@nixpkgs.nixlore.dev>
-References: <422870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/outline: add discord auth
+Date: Thu, 10 Jul 2025 09:28:06 +0000
+Message-ID: <422943.rc2197120934@nixpkgs.nixlore.dev>
+In-Reply-To: <422943.rc2188462998@nixpkgs.nixlore.dev>
+References: <422943@nixpkgs.nixlore.dev> <422943.rc2188462998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422870
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422943#discussion_r2197120934
+X-GitHub-Login: MiaFoxcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9f375032c4e7cd5d91127d4b25fc6aecb8fefbe.
+> diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
+> @@ -287,6 +287,43 @@ in
+> [...]
+> +        To configure Discord auth, you'll need to create an application at
+> +        https://discord.com/developers/applications/
+> +
+> +        See https://docs.getoutline.com/s/hosting/doc/discord-g4JdWFFub6
+> +        for details on setting up your Discord app.
+> +      '';
+> +      default = null;
+> +      type = lib.types.nullOr (
+
+I'm unsure about changing this here, it is more semantically correct I guess, but it's different from the rest of the file. I feel like it's something more fit for another PR.

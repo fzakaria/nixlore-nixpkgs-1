@@ -1,31 +1,15 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible-doctor: 2.0.4 -> 7.0.8
-Date: Thu, 10 Jul 2025 10:02:29 +0000
-Message-ID: <422258.c3056699464@nixpkgs.nixlore.dev>
-In-Reply-To: <422258@nixpkgs.nixlore.dev>
-References: <422258@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_anki_25.02.5_=E2=86=92_25.07?=
+Date: Thu, 10 Jul 2025 10:02:43 +0000
+Message-ID: <422471.c3056700254@nixpkgs.nixlore.dev>
+In-Reply-To: <422471@nixpkgs.nixlore.dev>
+References: <422471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422258#issuecomment-3056699464
-X-GitHub-Login: tboerger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422471#issuecomment-3056700254
+X-GitHub-Login: s9gf4ult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422258`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- ansible-doctor
-- ansible-doctor.dist
-- python312Packages.dynaconf
-- python312Packages.dynaconf.dist
-- python313Packages.dynaconf
-- python313Packages.dynaconf.dist
+@Guanran928  Actually they have -bin version inside of the `anki-linux.tar.zst` there is `launcher.amd64` which looks like a statically linked ELF. I guess we could patch the `anki-bin` derivation for that.

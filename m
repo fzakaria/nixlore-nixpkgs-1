@@ -1,21 +1,17 @@
-From: "KyleSanderson" <KyleSanderson@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/containers: unable to set CPULimit or MemoryLimit using systemd.resource-control
-Date: Thu, 10 Jul 2025 05:17:05 +0000
-Message-ID: <423844.c3055595886@nixpkgs.nixlore.dev>
-In-Reply-To: <423844@nixpkgs.nixlore.dev>
-References: <423844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.59.0 -> 1.61.0
+Date: Thu, 10 Jul 2025 05:19:00 +0000
+Message-ID: <423786.r3003961410@nixpkgs.nixlore.dev>
+In-Reply-To: <423786@nixpkgs.nixlore.dev>
+References: <423786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423844#issuecomment-3055595886
-X-GitHub-Login: KyleSanderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423786#pullrequestreview-3003961410
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there upstream documentation about that?
+Approved.
 
-Absolutely - it's also on the Arch Wiki. https://wiki.archlinux.org/title/Systemd-nspawn#Resource_control
-
-> Also I am not a maintainer of that part of NixOS.
-
-My apologies - as a favour can you confirm I did actually get the correct people for this?
+Reviewed-by: daspk04 <daspk04@users.noreply.github.com>

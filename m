@@ -1,27 +1,17 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_31: 1.31.9+k3s1 -> 1.31.10+k3s1
-Date: Thu, 10 Jul 2025 08:09:06 +0000
-Message-ID: <423976.c3056227817@nixpkgs.nixlore.dev>
-In-Reply-To: <423976@nixpkgs.nixlore.dev>
-References: <423976@nixpkgs.nixlore.dev>
+Subject: Re: rPackages.httpgd: Marked as broken
+Date: Thu, 10 Jul 2025 08:09:08 +0000
+Message-ID: <423967.c3056227963@nixpkgs.nixlore.dev>
+In-Reply-To: <423967@nixpkgs.nixlore.dev>
+References: <423967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423976#issuecomment-3056227817
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423967#issuecomment-3056227963
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Btw for future reference, you're better off pinging @b-rodrigues ,@jbedo , or @Kupac 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 423976`
-Commit: `9944baef4c1a0f8df71fed56895037ffd7337f38`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- k3s_1_31
+(Or you can also join the NixOS R matrix channel which is pretty active)

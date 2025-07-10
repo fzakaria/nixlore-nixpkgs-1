@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: copy nested c-api header files
-Date: Thu, 10 Jul 2025 15:52:27 +0000
-Message-ID: <423902.merged.1752162747@nixpkgs.nixlore.dev>
-In-Reply-To: <423902@nixpkgs.nixlore.dev>
-References: <423902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: fix build on darwin
+Date: Thu, 10 Jul 2025 15:53:29 +0000
+Message-ID: <424034.c3058030240@nixpkgs.nixlore.dev>
+In-Reply-To: <424034@nixpkgs.nixlore.dev>
+References: <424034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423902
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424034#issuecomment-3058030240
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09852d6533a4850bc20ae5195f85e344b7060b34.
+I haven't finish building this on aarch64-darwin, but since it fixes the configure issue and has compiled 23k files without errors I think it should be good.

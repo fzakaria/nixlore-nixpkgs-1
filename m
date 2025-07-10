@@ -1,17 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] duckduckgo-search: 8.0.4 -> 8.1.1
-Date: Thu, 10 Jul 2025 09:43:13 +0000
-Message-ID: <423546.r3004800272@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 09:43:20 +0000
+Message-ID: <423546.merged.1752140600@nixpkgs.nixlore.dev>
 In-Reply-To: <423546@nixpkgs.nixlore.dev>
 References: <423546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423546#pullrequestreview-3004800272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423546
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 0404e655b5d42258c7fc20b2fd29a962b4ca9fbd.

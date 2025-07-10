@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.4_*.phc-intel: remove support
-Date: Thu, 10 Jul 2025 05:21:03 +0000
-Message-ID: <423399.merged.1752124863@nixpkgs.nixlore.dev>
-In-Reply-To: <423399@nixpkgs.nixlore.dev>
-References: <423399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slint-tr-extractor: init at 1.12.1
+Date: Thu, 10 Jul 2025 05:53:31 +0000
+Message-ID: <423433.rc2196654724@nixpkgs.nixlore.dev>
+In-Reply-To: <423433.rc2196407775@nixpkgs.nixlore.dev>
+References: <423433@nixpkgs.nixlore.dev> <423433.rc2196407775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423399
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423433#discussion_r2196654724
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40de82b434526744da778ed53c742c1282d9e75e.
+> diff --git a/pkgs/by-name/sl/slint-tr-extractor/package.nix b/pkgs/by-name/sl/slint-tr-extractor/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchCrate {
+> +    inherit (finalAttrs) pname version;
+> +    hash = "sha256-JZXysmL96jJqVngwMzSpfFKChBFutXOEvvu1tSFdwxI";
+> +  };
+> +  cargoHash = "sha256-98LCSjRVrBmS25dc4gDTNWO1mDKjlPq6XPnjFPMho3U=";
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+
+updated! 🎉

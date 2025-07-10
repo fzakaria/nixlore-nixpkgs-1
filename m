@@ -1,19 +1,28 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Don't reappend patchFlags
-Date: Thu, 10 Jul 2025 17:21:30 +0000
-Message-ID: <424103.r3006627507@nixpkgs.nixlore.dev>
-In-Reply-To: <424103@nixpkgs.nixlore.dev>
-References: <424103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arsenal: 1.1.0 -> 1.2.7
+Date: Thu, 10 Jul 2025 17:22:46 +0000
+Message-ID: <424108.c3058309033@nixpkgs.nixlore.dev>
+In-Reply-To: <424108@nixpkgs.nixlore.dev>
+References: <424108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424103#pullrequestreview-3006627507
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424108#issuecomment-3058309033
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thank you for submitting this patch! Surprised this didn't cause more breakages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Command: `nixpkgs-review pr 424108`
+Commit: `ce17acbab3d51cde3d5bd184efa604c5e5730dab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- arsenal
+- arsenal.dist

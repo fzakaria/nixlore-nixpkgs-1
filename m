@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "botnk" <botnk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.sddm: handleTest -> runTest
-Date: Thu, 10 Jul 2025 02:08:16 +0000
-Message-ID: <423698.c3055016891@nixpkgs.nixlore.dev>
-In-Reply-To: <423698@nixpkgs.nixlore.dev>
-References: <423698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.193.3 -> 0.194.3
+Date: Thu, 10 Jul 2025 02:11:19 +0000
+Message-ID: <423935.c3055022780@nixpkgs.nixlore.dev>
+In-Reply-To: <423935@nixpkgs.nixlore.dev>
+References: <423935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423698#issuecomment-3055016891
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423935#issuecomment-3055022780
+X-GitHub-Login: botnk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+
+nix-build failed. Push commits to this branch and mark as "ready for review"
+once the build issues have been resolved.
+
+[Complete build log](https://github.com/niklaskorz/nixpkgs-upkeep/actions/runs/16184180239)

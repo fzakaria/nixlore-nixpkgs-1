@@ -1,41 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250707 -> 1.0.2.20250710
-Date: Thu, 10 Jul 2025 11:39:45 +0000
-Message-ID: <424023.c3057089923@nixpkgs.nixlore.dev>
-In-Reply-To: <424023@nixpkgs.nixlore.dev>
-References: <424023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Move in-tree kernel modules to separate derivation output
+Date: Thu, 10 Jul 2025 11:42:48 +0000
+Message-ID: <423933.c3057099357@nixpkgs.nixlore.dev>
+In-Reply-To: <423933@nixpkgs.nixlore.dev>
+References: <423933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424023#issuecomment-3057089923
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423933#issuecomment-3057099357
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This seems like a sensible enough direction. Even better would be if we could if we could have one output per module, or even one derivation per module. But that might not be easy to achieve.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 424023`
-Commit: `7e109c31ecb834accf80793e4bf07200a33c168e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- python313Packages.checkdmarc
-- python313Packages.checkdmarc.dist
-- python313Packages.publicsuffixlist
-- python313Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+I plan to split the outputs of the kernel images as part of my ongoing refactoring, but that shouldn’t conflict with this (semantically – diff‐wise, it probably will).

@@ -1,19 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] vimPlugins: update on 2025-07-09
-Date: Thu, 10 Jul 2025 13:57:07 +0000
-Message-ID: <423869.r3005828835@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 13:57:13 +0000
+Message-ID: <423869.merged.1752155833@nixpkgs.nixlore.dev>
 In-Reply-To: <423869@nixpkgs.nixlore.dev>
 References: <423869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423869#pullrequestreview-3005828835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423869
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 2bc8941d52e3ca07e46ecd4ef56777f9895113e4.

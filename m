@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] zrc: 2.1 -> 2.2
-Date: Thu, 10 Jul 2025 07:54:29 +0000
-Message-ID: <423975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zrc: 2.1 -> 2.2
+Date: Thu, 10 Jul 2025 07:54:30 +0000
+Message-ID: <423975.patch.9a763cb6a7da@nixpkgs.nixlore.dev>
+In-Reply-To: <423975@nixpkgs.nixlore.dev>
+References: <423975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423975/commits/9a763cb6a7da82a3331be5d83a56bff53ab46d40
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #423446.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e8cda3e23328c5d1346cb5d05c1d367e79bd4394)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/423975
-base-commit: d0e951f200f08501ae72f94d0ad715feff8a1d93
+ pkgs/by-name/zr/zrc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zr/zrc/package.nix b/pkgs/by-name/zr/zrc/package.nix
+index d28906026580..4afacca1e383 100644
+--- a/pkgs/by-name/zr/zrc/package.nix
++++ b/pkgs/by-name/zr/zrc/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zrc";
+-  version = "2.1";
++  version = "2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Edd12321";
+     repo = "zrc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-prUbuXyhIJczCvjqwm9pp2n75LY10+6SzYaOHd+S748=";
++    hash = "sha256-iqGK6myl5kybTWtL6mQPAWNWluOPUxiNCJFf3e8CfHA=";
+   };
+ 
+   nativeBuildInputs = [

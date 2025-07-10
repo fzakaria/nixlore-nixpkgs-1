@@ -1,15 +1,21 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strictdoc: 0.0.58 -> 0.9.3
-Date: Thu, 10 Jul 2025 12:48:45 +0000
-Message-ID: <422366.merged.1752151725@nixpkgs.nixlore.dev>
-In-Reply-To: <422366@nixpkgs.nixlore.dev>
-References: <422366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] hostname-debian: set main program and use in more places
+Date: Thu, 10 Jul 2025 14:08:02 +0000
+Message-ID: <422282.c3057619306@nixpkgs.nixlore.dev>
+In-Reply-To: <422282@nixpkgs.nixlore.dev>
+References: <422282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422366
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422282#issuecomment-3057619306
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a345b883df37d12ce1e27ad658dcc9fa42b3677.
+> > Obviously, it was probably not expected for `wl-copy` to build at all on darwin.
+>
+> Yes, please limit it to whatever platforms wlroots supports.
+
+It seems like darwin support was intentionally added in [`11fc036` (#224878)](https://github.com/NixOS/nixpkgs/pull/224878/commits/11fc036357c11d5a09d1a8e93c6a62c604febab1).
+
+Maybe @wegank has some insight for when/why wl-clipboard would be needed on darwin?

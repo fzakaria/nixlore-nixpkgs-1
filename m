@@ -1,59 +1,57 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] zlint: exclude packages
-Date: Thu, 10 Jul 2025 16:48:16 +0000
-Message-ID: <424100.patch.fcc4b9c07c1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] emacs.pkgs.casual: fix build
+Date: Thu, 10 Jul 2025 16:48:17 +0000
+Message-ID: <424100.patch.a26c807e9b52@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/fcc4b9c07c1cb68447a38a85722115b12535909a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/a26c807e9b528b5bdc33d88a2cdbf7db003c328d
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://hydra.nix-community.org/build/6419231
 ---
- pkgs/by-name/zl/zlint/package.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ .../elisp-packages/recipes-archive-melpa.json      | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/zl/zlint/package.nix b/pkgs/by-name/zl/zlint/package.nix
-index 1368ef17f563..ab29929b8cf1 100644
---- a/pkgs/by-name/zl/zlint/package.nix
-+++ b/pkgs/by-name/zl/zlint/package.nix
-@@ -3,7 +3,6 @@
-   buildGoModule,
-   fetchFromGitHub,
-   testers,
--  zlint,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -21,13 +20,11 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-AdJxcJ/qjY6lzoK4PGNjR+7lYAypgCOk6Nt5sqP+ayA=";
- 
--  postPatch = ''
--    # Remove a package which is not declared in go.mod.
--    rm -rf v3/cmd/genTestCerts
--    rm -rf v3/cmd/gen_test_crl
--  '';
--
--  excludedPackages = [ "lints" ];
-+  excludedPackages = [
-+    "cmd/genTestCerts"
-+    "cmd/gen_test_crl"
-+    "lints"
-+  ];
- 
-   ldflags = [
-     "-s"
-@@ -36,8 +33,7 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   passthru.tests.version = testers.testVersion {
--    package = zlint;
--    command = "zlint -version";
-+    package = finalAttrs.finalPackage;
-   };
- 
-   meta = {
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+index e85b31a74d3c..6efcc4f3966f 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
++++ b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+@@ -11567,26 +11567,26 @@
+   "repo": "kickingvegas/casual",
+   "unstable": {
+    "version": [
+-    20250707,
+-    2046
++    20250709,
++    1922
+    ],
+    "deps": [
+     "transient"
+    ],
+-   "commit": "c7866a70b3e0689d58990b6903abaca2891e195c",
+-   "sha256": "1jf12j92h88a624lg9vg82xf3djij3xkac9ycj5vavkypb6jnih2"
++   "commit": "a587b65b5e04003410610c1d264cf5f7d6bdf32a",
++   "sha256": "0vdgm2c3rbda1zhjmwd52kp3srd1wgqrzzl3iaz7rp2g271bwih0"
+   },
+   "stable": {
+    "version": [
+     2,
+     7,
+-    0
++    1
+    ],
+    "deps": [
+     "transient"
+    ],
+-   "commit": "c7866a70b3e0689d58990b6903abaca2891e195c",
+-   "sha256": "1jf12j92h88a624lg9vg82xf3djij3xkac9ycj5vavkypb6jnih2"
++   "commit": "a587b65b5e04003410610c1d264cf5f7d6bdf32a",
++   "sha256": "0vdgm2c3rbda1zhjmwd52kp3srd1wgqrzzl3iaz7rp2g271bwih0"
+   }
+  },
+  {

@@ -1,59 +1,15 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlint: exclude packages
-Date: Thu, 10 Jul 2025 08:04:58 +0000
-Message-ID: <423980.patch.fcc4b9c07c1c@nixpkgs.nixlore.dev>
-In-Reply-To: <423980@nixpkgs.nixlore.dev>
-References: <423980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] shadps4: 0.9.0 -> 0.10.0
+Date: Thu, 10 Jul 2025 08:05:02 +0000
+Message-ID: <423929.merged.1752134702@nixpkgs.nixlore.dev>
+In-Reply-To: <423929@nixpkgs.nixlore.dev>
+References: <423929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423980/commits/fcc4b9c07c1cb68447a38a85722115b12535909a
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423929
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zl/zlint/package.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/zl/zlint/package.nix b/pkgs/by-name/zl/zlint/package.nix
-index 1368ef17f563..ab29929b8cf1 100644
---- a/pkgs/by-name/zl/zlint/package.nix
-+++ b/pkgs/by-name/zl/zlint/package.nix
-@@ -3,7 +3,6 @@
-   buildGoModule,
-   fetchFromGitHub,
-   testers,
--  zlint,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -21,13 +20,11 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-AdJxcJ/qjY6lzoK4PGNjR+7lYAypgCOk6Nt5sqP+ayA=";
- 
--  postPatch = ''
--    # Remove a package which is not declared in go.mod.
--    rm -rf v3/cmd/genTestCerts
--    rm -rf v3/cmd/gen_test_crl
--  '';
--
--  excludedPackages = [ "lints" ];
-+  excludedPackages = [
-+    "cmd/genTestCerts"
-+    "cmd/gen_test_crl"
-+    "lints"
-+  ];
- 
-   ldflags = [
-     "-s"
-@@ -36,8 +33,7 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   passthru.tests.version = testers.testVersion {
--    package = zlint;
--    command = "zlint -version";
-+    package = finalAttrs.finalPackage;
-   };
- 
-   meta = {
+Merged into release-25.05 as 18f600e19c97b0ef03d4e3803d64b543c7a94f41.

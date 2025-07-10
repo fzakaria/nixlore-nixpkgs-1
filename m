@@ -1,32 +1,79 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] eudic: resolve inability to play pronunciation audio
-Date: Thu, 10 Jul 2025 16:47:46 +0000
-Message-ID: <424100.patch.419e511fc82f@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.password-entropy: init at 1.0
+Date: Thu, 10 Jul 2025 16:47:47 +0000
+Message-ID: <424100.patch.9218533eb2e7@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/419e511fc82fc7b09340b55563c75a2263e622ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/9218533eb2e7626a6f970a97abc6b10126cd15d6
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/eu/eudic/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../password-entropy/default.nix              | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/password-entropy/default.nix
 
-diff --git a/pkgs/by-name/eu/eudic/package.nix b/pkgs/by-name/eu/eudic/package.nix
-index 7b7d59ad703b..e943552d3129 100644
---- a/pkgs/by-name/eu/eudic/package.nix
-+++ b/pkgs/by-name/eu/eudic/package.nix
-@@ -73,7 +73,8 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/bin
-     cp -r usr/share $out/share
-     makeWrapper $out/share/eusoft-eudic/eudic $out/bin/eudic \
--      --inherit-argv0
-+      --inherit-argv0 \
-+      --set GST_PLUGIN_PATH $out/share/eusoft-eudic/gstreamer-1.0
+diff --git a/pkgs/development/python-modules/password-entropy/default.nix b/pkgs/development/python-modules/password-entropy/default.nix
+new file mode 100644
+index 000000000000..2416d0e3d837
+--- /dev/null
++++ b/pkgs/development/python-modules/password-entropy/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  flit-core,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "password-entropy";
++  version = "1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "alistratov";
++    repo = "password-entropy-py";
++    tag = version;
++    hash = "sha256-w721Y/zRMH3fsU0XtaGSDoj1GKqOW/IOGUfimoq4r2E=";
++  };
++
++  build-system = [
++    flit-core
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "data_password_entropy"
++  ];
++
++  meta = {
++    description = "Calculate password strength";
++    homepage = "https://github.com/alistratov/password-entropy-py";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9a5fa59e59dc..2b26539dddda 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11194,6 +11194,8 @@ self: super: with self; {
  
-     runHook postInstall
-   '';
+   passlib = callPackage ../development/python-modules/passlib { };
+ 
++  password-entropy = callPackage ../development/python-modules/password-entropy { };
++
+   paste = callPackage ../development/python-modules/paste { };
+ 
+   pastedeploy = callPackage ../development/python-modules/pastedeploy { };

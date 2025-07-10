@@ -1,170 +1,50 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: try fix darwin build WIP
-Date: Thu, 10 Jul 2025 12:21:29 +0000
-Message-ID: <424033.patch.e2b39c15a506@nixpkgs.nixlore.dev>
-In-Reply-To: <424033@nixpkgs.nixlore.dev>
-References: <424033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt6.qtwebengine: fix build on darwin
+Date: Thu, 10 Jul 2025 12:22:48 +0000
+Message-ID: <424034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424033/commits/e2b39c15a5067255cc3758066e7fcea73588b962
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424034
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/ca/calibre/package.nix | 140 ++++++++++++++--------------
- 1 file changed, 71 insertions(+), 69 deletions(-)
+This fixes 6.9.1.
 
-diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index ad0c9a0e6e59..37a297b21c21 100644
---- a/pkgs/by-name/ca/calibre/package.nix
-+++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -76,75 +76,77 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapGAppsHook3
-   ];
- 
--  buildInputs = [
--    ffmpeg
--    fontconfig
--    hunspell
--    hyphen
--    icu
--    imagemagick
--    libjpeg
--    libmtp
--    libpng
--    libstemmer
--    libuchardet
--    libusb1
--    piper-tts
--    podofo_0_10
--    poppler-utils
--    qt6.qtbase
--    qt6.qtwayland
--    sqlite
--    (python3Packages.python.withPackages (
--      ps:
--      with ps;
--      [
--        (apsw.overrideAttrs (_oldAttrs: {
--          setupPyBuildFlags = [ "--enable=load_extension" ];
--        }))
--        beautifulsoup4
--        css-parser
--        cssselect
--        fonttools
--        python-dateutil
--        dnspython
--        faust-cchardet
--        feedparser
--        html2text
--        html5-parser
--        lxml
--        markdown
--        mechanize
--        msgpack
--        netifaces
--        pillow
--        pychm
--        pykakasi
--        pyqt-builder
--        pyqt6
--        python
--        regex
--        sip
--        setuptools
--        zeroconf
--        jeepney
--        pycryptodome
--        xxhash
--        # the following are distributed with calibre, but we use upstream instead
--        odfpy
--      ]
--      ++
--        lib.optionals (lib.lists.any (p: p == stdenv.hostPlatform.system) pyqt6-webengine.meta.platforms)
--          [
--            # much of calibre's functionality is usable without a web
--            # browser, so we enable building on platforms which qtwebengine
--            # does not support by simply omitting qtwebengine.
--            pyqt6-webengine
--          ]
--      ++ lib.optional unrarSupport unrardll
--    ))
--    xdg-utils
--  ] ++ lib.optional speechSupport speechd-minimal;
-+  buildInputs =
-+    [
-+      ffmpeg
-+      fontconfig
-+      hunspell
-+      hyphen
-+      icu
-+      imagemagick
-+      libjpeg
-+      libmtp
-+      libpng
-+      libstemmer
-+      libuchardet
-+      libusb1
-+      piper-tts
-+      podofo_0_10
-+      poppler-utils
-+      qt6.qtbase
-+      sqlite
-+      (python3Packages.python.withPackages (
-+        ps:
-+        with ps;
-+        [
-+          (apsw.overrideAttrs (_oldAttrs: {
-+            setupPyBuildFlags = [ "--enable=load_extension" ];
-+          }))
-+          beautifulsoup4
-+          css-parser
-+          cssselect
-+          fonttools
-+          python-dateutil
-+          dnspython
-+          faust-cchardet
-+          feedparser
-+          html2text
-+          html5-parser
-+          lxml
-+          markdown
-+          mechanize
-+          msgpack
-+          netifaces
-+          pillow
-+          pychm
-+          pykakasi
-+          pyqt-builder
-+          pyqt6
-+          python
-+          regex
-+          sip
-+          setuptools
-+          zeroconf
-+          jeepney
-+          pycryptodome
-+          xxhash
-+          # the following are distributed with calibre, but we use upstream instead
-+          odfpy
-+        ]
-+        ++
-+          lib.optionals (lib.lists.any (p: p == stdenv.hostPlatform.system) pyqt6-webengine.meta.platforms)
-+            [
-+              # much of calibre's functionality is usable without a web
-+              # browser, so we enable building on platforms which qtwebengine
-+              # does not support by simply omitting qtwebengine.
-+              pyqt6-webengine
-+            ]
-+        ++ lib.optional unrarSupport unrardll
-+      ))
-+      xdg-utils
-+    ]
-+    ++ lib.optional speechSupport speechd-minimal
-+    ++ lib.optional stdenv.hostPlatform.isLinux qt6.qtwayland;
- 
-   installPhase = ''
-     runHook preInstall
+Related hydra job: https://hydra.nixos.org/build/301963806/nixlog/8
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424034
+base-commit: 10c6f557f3afb18ff6ac6ca18b88b1ca42011ccc

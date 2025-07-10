@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.05] wechat: 4.0.6.17-29381 -> 4.0.6.19-29383 for darwin
-Date: Thu, 10 Jul 2025 08:02:46 +0000
-Message-ID: <423768.closed.1752134566@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 08:02:49 +0000
+Message-ID: <423768.reopened.1752134569@nixpkgs.nixlore.dev>
 In-Reply-To: <423768@nixpkgs.nixlore.dev>
 References: <423768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

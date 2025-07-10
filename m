@@ -1,44 +1,53 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/87] haskellPackages.gpu-vulkan-middle: drop obsolete override
-Date: Thu, 10 Jul 2025 21:34:24 +0000
-Message-ID: <424162.patch.4b59ccb4263a@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/87] haskellPackages.persistent-test: drop obsolete overrides
+Date: Thu, 10 Jul 2025 21:34:25 +0000
+Message-ID: <424162.patch.fb745cd5c470@nixpkgs.nixlore.dev>
 In-Reply-To: <424162@nixpkgs.nixlore.dev>
 References: <424162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/4b59ccb4263a3d0be7312938b682f3239b339e9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162/commits/fb745cd5c470015d6646839d0660ef37b441db43
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream Hackage and Stackage LTS have corrected the faulty bounds.
 ---
- .../haskell-modules/configuration-common.nix      | 15 ---------------
- 1 file changed, 15 deletions(-)
+ .../haskell-modules/configuration-common.nix           | 10 ----------
+ .../configuration-hackage2nix/main.yaml                |  1 -
+ 2 files changed, 11 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 51093e745d91..20d3d3cc0d40 100644
+index 20d3d3cc0d40..68cdd5f12fc2 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1377,21 +1377,6 @@ with haskellLib;
-   VulkanMemoryAllocator = addExtraLibrary pkgs.vulkan-headers super.VulkanMemoryAllocator;
-   vulkan-utils = addExtraLibrary pkgs.vulkan-headers super.vulkan-utils;
+@@ -1660,16 +1660,6 @@ with haskellLib;
+       # https://github.com/NixOS/nixpkgs/issues/198495
+       (dontCheckIf (pkgs.postgresqlTestHook.meta.broken) super.persistent-postgresql);
  
--  # Support for vulkan-headers 1.4.313.0
--  # https://github.com/YoshikuniJujo/gpu-vulkan-middle/issues/10
--  gpu-vulkan-middle = overrideCabal (drv: {
--    version =
--      let
--        fixed = "0.1.0.76";
--      in
--      lib.warnIf (lib.versionAtLeast drv.version fixed)
--        "haskellPackages.gpu-vulkan-middle: default version ${drv.version} >= ${fixed}, consider dropping override"
--        fixed;
--    sha256 = "sha256-VQAVo/84qPBFkQSmY3pT4WXOK9zrFMpK7WN9/UdED6E=";
--    revision = null;
--    editedCabalFile = null;
--  }) super.gpu-vulkan-middle;
+-  # Downgrade persistent-test to a version that's compatible with
+-  # persistent < 2.16 (which Stackage prescribed).  Unfortunately, the
+-  # bad version of persistent-test slipped into Stackage LTS because
+-  # PVP allows it and LTS doesn't continuously run test suites (contrary
+-  # to nightly).
+-  # See also https://github.com/yesodweb/persistent/pull/1584#issuecomment-2939756529
+-  #          https://github.com/commercialhaskell/stackage/issues/7768
+-  persistent-test_2_13_1_4 = dontDistribute super.persistent-test;
+-  persistent-test = doDistribute self.persistent-test_2_13_1_3;
 -
-   # Generate cli completions for dhall.
-   dhall = self.generateOptparseApplicativeCompletions [ "dhall" ] super.dhall;
-   # 2025-01-27: allow aeson >= 2.2, 9.8 versions of text and bytestring
+   # Needs matching lsp-types
+   # Allow lens >= 5.3
+   lsp_2_4_0_0 = doDistribute (
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 11b6d196b68c..15bf59c518c3 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -109,7 +109,6 @@ extra-packages:
+   - ormolu == 0.5.2.0                   # 2023-08-08: preserve for ghc 9.0
+   - ormolu == 0.7.2.0                   # 2023-11-13: for ghc-lib-parser 9.6 compat
+   - ormolu == 0.7.7.0                   # 2025-01-27: for ghc 9.10 compat
+-  - persistent-test < 2.13.1.4          # 2025-06-04: incompatible with persistent < 2.16, see conf*-common.nix
+   - postgresql-binary < 0.14            # 2025-01-19: Needed for building postgrest
+   - primitive-unlifted == 0.1.3.1       # 2024-03-16: preserve for ghc 9.2
+   - retrie < 1.2.0.0                    # 2022-12-30: preserve for ghc < 9.2

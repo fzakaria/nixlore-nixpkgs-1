@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] emacs: bump elisp packages
-Date: Thu, 10 Jul 2025 16:16:05 +0000
-Message-ID: <423799.merged.1752164165@nixpkgs.nixlore.dev>
-In-Reply-To: <423799@nixpkgs.nixlore.dev>
-References: <423799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envoy: 1.34.0 -> 1.34.2
+Date: Thu, 10 Jul 2025 16:18:26 +0000
+Message-ID: <423998.merged.1752164306@nixpkgs.nixlore.dev>
+In-Reply-To: <423998@nixpkgs.nixlore.dev>
+References: <423998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423799
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423998
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f8bad97d59b5effc73687a4634860b4d370cc3a.
+Merged into master as b6a128b0c7a48f9e3f1ce6eb18eb85dae70ddb3c.

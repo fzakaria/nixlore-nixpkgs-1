@@ -1,20 +1,27 @@
 From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stalwart-mail: Fix spam-filter missing from `/etc`
-Date: Thu, 10 Jul 2025 21:52:17 +0000
-Message-ID: <422909.c3059217975@nixpkgs.nixlore.dev>
-In-Reply-To: <422909@nixpkgs.nixlore.dev>
-References: <422909@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 21:56:26 +0000
+Message-ID: <422909.rc2198831423@nixpkgs.nixlore.dev>
+In-Reply-To: <422909.rc2188736050@nixpkgs.nixlore.dev>
+References: <422909@nixpkgs.nixlore.dev> <422909.rc2188736050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422909#issuecomment-3059217975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422909#discussion_r2198831423
 X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @diogotcorreia I've rebased and incoroporated your suggestions.
+> diff --git a/pkgs/by-name/st/stalwart-mail/spam-filter.nix b/pkgs/by-name/st/stalwart-mail/spam-filter.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "stalwartlabs";
+> +    repo = "spam-filter";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-NhD/qUiGhgESwR2IOzAHfDATRlgWMcCktlktvVfDONk=";
+> +  };
+> +
+> +  # TODO Potentially retrieve / pre-fetch / store `https://` resources inside the file
 
-* webmail was already upgrade merged https://github.com/NixOS/nixpkgs/pull/420360  (I'm not sure if the webmail version on nixpkgs master is compatible with the previous stalwart-mail release that wasn't bumped yet)
-* stalwart itself will receive a new release "this week" https://github.com/stalwartlabs/stalwart/issues/1760#issuecomment-3049858207 so I've dropped the upgrade commits again
-* I've dropped `spam-filter.auto-update = lib.mkDefault false;` again as you've pointed out is already a default and if you just enable this option through the config users would see this warning https://stalw.art/docs/configuration/overview/#local-and-database-settings - maybe there are some things for future improvements to the modules that would optionally automatically expand the `config.local-keys` or maybe these options are most advisable managed through something else?
-* commits are squashed, reorganized, ...
+Sorry, overlooked this one - I've removed the comment now. I'm not sure if there is a big benefit of not automatically sourcing the spam-filter through https then as well, kinda packaging half of it through nix feels imperfect - but for now this at least restores the previous intent of the other nix package maintainers.

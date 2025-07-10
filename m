@@ -1,15 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conftest: 0.59.0 -> 0.62.0
-Date: Thu, 10 Jul 2025 11:03:35 +0000
-Message-ID: <423994.c3056951494@nixpkgs.nixlore.dev>
-In-Reply-To: <423994@nixpkgs.nixlore.dev>
-References: <423994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.puae: 0-unstable-2025-06-14 -> 0-unstable-2025-07-10
+Date: Thu, 10 Jul 2025 11:03:53 +0000
+Message-ID: <423970.r3005151522@nixpkgs.nixlore.dev>
+In-Reply-To: <423970@nixpkgs.nixlore.dev>
+References: <423970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423994#issuecomment-3056951494
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423970#pullrequestreview-3005151522
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah potentially. I've had failures still remain at least with full sandbox on x86_64-darwin but I'll throw it on there
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

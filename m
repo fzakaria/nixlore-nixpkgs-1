@@ -1,27 +1,16 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Add necessary details to understand dep propagation
-Date: Thu, 10 Jul 2025 18:54:06 +0000
-Message-ID: <423954.rc2198472078@nixpkgs.nixlore.dev>
-In-Reply-To: <423954.rc2198419816@nixpkgs.nixlore.dev>
-References: <423954@nixpkgs.nixlore.dev> <423954.rc2198419816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] emacs: bump elisp packages
+Date: Thu, 10 Jul 2025 18:56:09 +0000
+Message-ID: <423799.c3058594763@nixpkgs.nixlore.dev>
+In-Reply-To: <423799@nixpkgs.nixlore.dev>
+References: <423799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423954#discussion_r2198472078
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423799#issuecomment-3058594763
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -327,18 +327,54 @@ Dependency propagation takes cross compilation into account, meaning that depend
-> [...]
-> -| `host --> target`   | `buildInputs`       | `0, 1`   |
-> -| `target --> target` | `depsTargetTarget`  | `1, 1`   |
-> +| `host → target`     | attribute name      | offset   | typical purpose                             |
-> +| ------------------- | ------------------- | -------- | ------------------------------------------- |
-> +| `build --> build`   | `depsBuildBuild`    | `-1, -1` | compilers for build helpers                 |
-> +| `build --> host`    | `nativeBuildInputs` | `-1, 0`  | build tools, compilers, setup hooks         |
-> +| `build --> target`  | `depsBuildTarget`   | `-1, 1`  | compilers to build stdlibs to run on target |
-> +| `host --> host`     | `depsHostHost`      | `0, 0`   | rarely used                                 |
-
-changed, ty
+Maybe I was looking to the wrong package.
+But since they were fixed upstream, everything is nice.

@@ -1,75 +1,28 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtwebengine: fix build for gcc
-Date: Thu, 10 Jul 2025 12:12:09 +0000
-Message-ID: <424029.patch.1eb413049476@nixpkgs.nixlore.dev>
-In-Reply-To: <424029@nixpkgs.nixlore.dev>
-References: <424029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudgoat: init at 2.3.0
+Date: Thu, 10 Jul 2025 12:14:05 +0000
+Message-ID: <424025.c3057197861@nixpkgs.nixlore.dev>
+In-Reply-To: <424025@nixpkgs.nixlore.dev>
+References: <424025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424029/commits/1eb4130494764f27ca0deaabb68d1325ebf09398
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424025#issuecomment-3057197861
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../qt-6/modules/qtwebengine/default.nix      | 46 +++++++++----------
- 1 file changed, 22 insertions(+), 24 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-index 44ab5d63eb45..930d76b21280 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-@@ -101,30 +101,28 @@ qtModule {
-   # which cannot be set at the same time as -Wformat-security
-   hardeningDisable = [ "format" ];
- 
--  patches =
--    [
--      # Don't assume /usr/share/X11, and also respect the XKB_CONFIG_ROOT
--      # environment variable, since NixOS relies on it working.
--      # See https://github.com/NixOS/nixpkgs/issues/226484 for more context.
--      ./xkb-includes.patch
--
--      ./link-pulseaudio.patch
--
--      # Override locales install path so they go to QtWebEngine's $out
--      ./locales-path.patch
--
--      # Reproducibility QTBUG-136068
--      ./gn-object-sorted.patch
--    ]
--    ++ lib.optionals stdenv.cc.isClang [
--      # https://chromium-review.googlesource.com/c/chromium/src/+/6445471
--      (fetchpatch2 {
--        url = "https://github.com/chromium/chromium/commit/f8f21fb4aa01f75acbb12abf5ea8c263c6817141.patch?full_index=1";
--        stripLen = 1;
--        extraPrefix = "src/3rdparty/chromium/";
--        hash = "sha256-wcby9uD8xb4re9+s+rdl1hcpxDcHxuI68vUNAC7Baas=";
--      })
--    ];
-+  patches = [
-+    # Don't assume /usr/share/X11, and also respect the XKB_CONFIG_ROOT
-+    # environment variable, since NixOS relies on it working.
-+    # See https://github.com/NixOS/nixpkgs/issues/226484 for more context.
-+    ./xkb-includes.patch
-+
-+    ./link-pulseaudio.patch
-+
-+    # Override locales install path so they go to QtWebEngine's $out
-+    ./locales-path.patch
-+
-+    # Reproducibility QTBUG-136068
-+    ./gn-object-sorted.patch
-+
-+    # https://chromium-review.googlesource.com/c/chromium/src/+/6445471
-+    (fetchpatch2 {
-+      url = "https://github.com/chromium/chromium/commit/f8f21fb4aa01f75acbb12abf5ea8c263c6817141.patch?full_index=1";
-+      stripLen = 1;
-+      extraPrefix = "src/3rdparty/chromium/";
-+      hash = "sha256-wcby9uD8xb4re9+s+rdl1hcpxDcHxuI68vUNAC7Baas=";
-+    })
-+  ];
- 
-   postPatch =
-     ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424025`
+Commit: `d565b70653cf52fbb74fbf2c35ed8c778ce7b43e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cloudgoat
+- cloudgoat.dist

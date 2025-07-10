@@ -1,46 +1,37 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osu-lazer{,-bin}: 2025.607.0 -> 2025.710.0
-Date: Thu, 10 Jul 2025 20:00:03 +0000
-Message-ID: <424127.c3058857486@nixpkgs.nixlore.dev>
-In-Reply-To: <424127@nixpkgs.nixlore.dev>
-References: <424127@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 20:03:12 +0000
+Message-ID: <424127.rc2198611630@nixpkgs.nixlore.dev>
+In-Reply-To: <424127.patch.9a44598bc0d2@nixpkgs.nixlore.dev>
+References: <424127@nixpkgs.nixlore.dev> <424127.patch.9a44598bc0d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424127#issuecomment-3058857486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424127#discussion_r2198611630
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
+> @@ -10,23 +10,23 @@
+> [...]
+>    pname = "osu-lazer-bin";
+> -  version = "2025.607.0";
+> +  version = "2025.710.0";
+>  
+>    src =
+>      {
+>        aarch64-darwin = fetchzip {
+>          url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+They changed the URL format to
 
-Command: `nixpkgs-review pr 424127`
+```
+https://github.com/ppy/osu/releases/download/2025.710.0-lazer/osu.app.Apple.Silicon.zip
+                                                       ^^^^^^
+````
 
-Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/16204708674
+I guess update script might need some change as well
 
----
-### `x86_64-linux`
 
-  :x: 1 package failed to build:
-
-- osu-lazer-bin
-
-  :white_check_mark: 1 package built:
-
-- osu-lazer
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- osu-lazer-bin
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- osu-lazer-bin
+*btw yall should try [this gem](https://osu.ppy.sh/beatmapsets/2069485#osu/4330111) ;)

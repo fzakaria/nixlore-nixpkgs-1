@@ -1,38 +1,36 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.pocketid: init at 0.1.2
-Date: Thu, 10 Jul 2025 12:32:59 +0000
-Message-ID: <424036.patch.7ccf79b43b5d@nixpkgs.nixlore.dev>
-In-Reply-To: <424036@nixpkgs.nixlore.dev>
-References: <424036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regina-normal: init at 7.4.1
+Date: Thu, 10 Jul 2025 12:33:32 +0000
+Message-ID: <423945.rc2197606873@nixpkgs.nixlore.dev>
+In-Reply-To: <423945.rc2196564766@nixpkgs.nixlore.dev>
+References: <423945@nixpkgs.nixlore.dev> <423945.rc2196564766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424036/commits/7ccf79b43b5db3ae2e2e9cf8a2ca27155976205c
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423945#discussion_r2197606873
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/terraform-providers/providers.json           | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/by-name/re/regina-normal/package.nix b/pkgs/by-name/re/regina-normal/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +    patchShebangs utils/testsuite/*.{in,test,sh} python/testsuite/test*.in python/regina-python.in
+> +  '';
+> +
+> +  env = {
+> +    PKG_CONFIG_PATH = "${graphviz}/lib/pkgconfig";
+> +    PERL_PYLIBDIR = "${placeholder "out"}/${python3.sitePackages}";
+> +    NIX_CFLAGS_COMPILE = "-I${graphviz}/include/graphviz";
+> +    NIX_LDFLAGS = "-L${graphviz}/lib -lgvc";
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 57be8841841c..2eaeb12556ea 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1029,6 +1029,15 @@
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-Koojva0MAw5WC942VbxZ6d1Pf1VwFvJMmp16TsHRS3w="
-   },
-+  "pocketid": {
-+    "hash": "sha256-lXhxW75m4Tam5vyurDDxM4NJ+226VjBrNnNeK1dVZ1o=",
-+    "homepage": "https://registry.terraform.io/providers/Trozz/pocketid",
-+    "owner": "Trozz",
-+    "repo": "terraform-provider-pocketid",
-+    "rev": "v0.1.2",
-+    "spdx": "MIT",
-+    "vendorHash": "sha256-0oX7f4L5eljmOL8+g6KYdBcoIwng87+pi3XCXKDEb3w="
-+  },
-   "porkbun": {
-     "hash": "sha256-Vi73nRH32fJEUXGGV+RKaGNpsIv6PuPY0HqIkYDdcBY=",
-     "homepage": "https://registry.terraform.io/providers/cullenmcdermott/porkbun",
+Without `NIX_CFLAGS_COMPILE`, compilation fails:
+
+```
+/build/source/qtui/src/packets/facetgraphtab.cpp:63:10: fatal error: gvc.h: No such file or directory
+   63 | #include "gvc.h"
+      |          ^~~~~~~
+compilation terminated.
+make[2]: *** [qtui/src/CMakeFiles/regina-gui.dir/build.make:393: qtui/src/CMakeFiles/regina-gui.dir/packets/facetgraphtab.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+```

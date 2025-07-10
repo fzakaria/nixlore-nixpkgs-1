@@ -1,29 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yq-go: clean up & 4.45.4 -> 4.46.1
-Date: Thu, 10 Jul 2025 07:53:50 +0000
-Message-ID: <423943.rc2196900525@nixpkgs.nixlore.dev>
-In-Reply-To: <423943.patch.a3932b626d4c@nixpkgs.nixlore.dev>
-References: <423943@nixpkgs.nixlore.dev> <423943.patch.a3932b626d4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] theharvester: 4.8.0 -> 4.8.1
+Date: Thu, 10 Jul 2025 07:53:52 +0000
+Message-ID: <423899.c3056145888@nixpkgs.nixlore.dev>
+In-Reply-To: <423899@nixpkgs.nixlore.dev>
+References: <423899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423943#discussion_r2196900525
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423899#issuecomment-3056145888
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yq/yq-go/package.nix b/pkgs/by-name/yq/yq-go/package.nix
-> @@ -5,21 +5,21 @@
-> [...]
->    pname = "yq-go";
-> -  version = "4.45.4";
-> +  version = "4.46.1";
->  
->    src = fetchFromGitHub {
->      owner = "mikefarah";
->      repo = "yq";
->      rev = "v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423899`
+Commit: `7ef08450163341f814aa788fe6a759e1325a69a5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- theharvester
+- theharvester.dist

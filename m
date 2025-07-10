@@ -1,30 +1,49 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildPythonPackage does an incomplete job of wrapping executables
-Date: Thu, 10 Jul 2025 01:34:03 +0000
-Message-ID: <423927.c3054894433@nixpkgs.nixlore.dev>
-In-Reply-To: <423927@nixpkgs.nixlore.dev>
-References: <423927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] serverless: regenerate lockfile
+Date: Thu, 10 Jul 2025 01:36:44 +0000
+Message-ID: <423930.c3054899737@nixpkgs.nixlore.dev>
+In-Reply-To: <423930@nixpkgs.nixlore.dev>
+References: <423930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423927#issuecomment-3054894433
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423930#issuecomment-3054899737
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-posting without mentioning you did so is a bit gauche. [As mentioned on discourse](https://discourse.nixos.org/t/trying-to-diagnose-a-couple-bits-of-weirdness-in-my-derivation-of-my-python-module/66459/4?u=waffle8946), the standard way to handle this is with adding the following to the package attrs:
+## `nixpkgs-review` result
 
-```nix
-nativeBuildInputs = [
-  gobject-introspection
-  wrapGAppsNoGuiHook
-];
-dontWrapGApps = true;
-makeWrapperArgs = [
-  "\${gappsWrapperArgs[@]}"
-];
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-If you only want to wrap one of the scripts this way, you can also call `wrapProgram` manually and disable the python build helper's auto-wrapping, though that gets messier.
+Command: `nixpkgs-review pr 423930 `
 
-The python build helper will not automatically do this without those hooks/attrs.
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16183938713
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- serverless
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- serverless
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- serverless
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- serverless

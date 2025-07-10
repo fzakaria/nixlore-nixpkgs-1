@@ -1,39 +1,39 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cpm-cmake: add nix-update-script
-Date: Thu, 10 Jul 2025 16:00:35 +0000
-Message-ID: <424087.patch.f91476f97a4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gpredict: add nix-update-script
+Date: Thu, 10 Jul 2025 16:00:36 +0000
+Message-ID: <424087.patch.2496c60f41c0@nixpkgs.nixlore.dev>
 In-Reply-To: <424087@nixpkgs.nixlore.dev>
 References: <424087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424087/commits/f91476f97a4ced583c08dae8ede876efbe09629a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424087/commits/2496c60f41c0be76a50e5f4c960b8f5766f76813
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cp/cpm-cmake/package.nix | 3 +++
+ pkgs/by-name/gp/gpredict/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/cp/cpm-cmake/package.nix b/pkgs/by-name/cp/cpm-cmake/package.nix
-index 8fac7bd37c96..e2d55912388f 100644
---- a/pkgs/by-name/cp/cpm-cmake/package.nix
-+++ b/pkgs/by-name/cp/cpm-cmake/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/gp/gpredict/package.nix b/pkgs/by-name/gp/gpredict/package.nix
+index efefa509f622..b9adf285d466 100644
+--- a/pkgs/by-name/gp/gpredict/package.nix
++++ b/pkgs/by-name/gp/gpredict/package.nix
+@@ -13,6 +13,7 @@
+   gpsd,
+   hamlib_4,
+   wrapGAppsHook3,
 +  nix-update-script,
  }:
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -33,6 +34,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+ stdenv.mkDerivation (finalAttrs: {
+@@ -59,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hamlib_4
+   ];
  
 +  passthru.updateScript = nix-update-script { };
 +
    meta = {
-     homepage = "https://github.com/cpm-cmake/CPM.cmake";
-     description = "CMake's missing package manager";
+     description = "Real time satellite tracking and orbit prediction";
+     mainProgram = "gpredict";

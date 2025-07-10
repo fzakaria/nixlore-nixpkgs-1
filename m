@@ -1,54 +1,53 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {rundeck, rundeck-cli}: switch to jre
-Date: Thu, 10 Jul 2025 11:01:06 +0000
-Message-ID: <424017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rundeck: switch jdk to jre
+Date: Thu, 10 Jul 2025 11:01:07 +0000
+Message-ID: <424017.patch.04e863c982c0@nixpkgs.nixlore.dev>
+In-Reply-To: <424017@nixpkgs.nixlore.dev>
+References: <424017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424017/commits/04e863c982c0c94e2a42be21d9367bebe44fcf1f
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are two non-graphical applications that initially use JRE.
-Using OpenJDK was the default choice.
-And using JRE significantly reduces the package size.
-
-- Fix rundeck-cli issue with `jre_minimal`
-
-Wait of this PR : https://github.com/NixOS/nixpkgs/pull/424105
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ru/rundeck/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424017
-base-commit: 2a2fb995c7edab6ed6421a5d4b266ff5ca93eb07
+diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
+index c56b3c2082cd..356f923295c0 100644
+--- a/pkgs/by-name/ru/rundeck/package.nix
++++ b/pkgs/by-name/ru/rundeck/package.nix
+@@ -2,8 +2,8 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  makeWrapper,
+-  jdk17,
++  makeBinaryWrapper,
++  temurin-jre-bin-17,
+   which,
+   coreutils,
+   openssh,
+@@ -19,8 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-RqyJ0/gZQ1gIYSPoYfGGN5VB5ubUMl00pHPlw6v6tBQ=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ jdk17 ];
++  nativeBuildInputs = [ makeBinaryWrapper ];
++  buildInputs = [ temurin-jre-bin-17 ];
+ 
+   dontUnpack = true;
+ 
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cp $src $out/share/rundeck/rundeck.war
+ 
+     mkdir -p $out/bin
+-    makeWrapper ${lib.getExe jdk17} $out/bin/rundeck \
++    makeWrapper ${lib.getExe temurin-jre-bin-17} $out/bin/rundeck \
+       --add-flags "-jar $out/share/rundeck/rundeck.war" \
+       --prefix PATH : ${
+         lib.makeBinPath [

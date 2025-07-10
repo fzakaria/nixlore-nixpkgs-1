@@ -1,84 +1,85 @@
 From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyopensprinkler: init at 0.7.15
-Date: Thu, 10 Jul 2025 07:31:13 +0000
-Message-ID: <423969.patch.8db8449ac825@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.hass-opensprinkler: init at 1.5.1
+Date: Thu, 10 Jul 2025 07:31:14 +0000
+Message-ID: <423969.patch.f4352af1aa50@nixpkgs.nixlore.dev>
 In-Reply-To: <423969@nixpkgs.nixlore.dev>
 References: <423969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423969/commits/8db8449ac82515930decad934c4f5eac2c2904cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423969/commits/f4352af1aa50b34ded999221279d71a288fb752b
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyopensprinkler/default.nix               | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyopensprinkler/default.nix
+ .../pyopensprinkler/default.nix               | 10 +++---
+ .../hass-opensprinkler/package.nix            | 31 +++++++++++++++++++
+ 2 files changed, 35 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/hass-opensprinkler/package.nix
 
 diff --git a/pkgs/development/python-modules/pyopensprinkler/default.nix b/pkgs/development/python-modules/pyopensprinkler/default.nix
-new file mode 100644
-index 000000000000..b95ae440bd14
---- /dev/null
+index b95ae440bd14..52872cc92cff 100644
+--- a/pkgs/development/python-modules/pyopensprinkler/default.nix
 +++ b/pkgs/development/python-modules/pyopensprinkler/default.nix
-@@ -0,0 +1,45 @@
+@@ -5,8 +5,6 @@
+   setuptools,
+   aiohttp,
+   backoff,
+-  pytestCheckHook,
+-  pytest-asyncio,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -28,10 +26,10 @@ buildPythonPackage rec {
+     backoff
+   ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-asyncio
+-  ];
++  # There are no unit tests upstream. The existing tests are unmaintained
++  # integration tests that run against a docker container.
++  # See <https://github.com/vinteo/py-opensprinkler/issues/4>.
++  doCheck = false;
+ 
+   pythonImportsCheck = [ "pyopensprinkler" ];
+ 
+diff --git a/pkgs/servers/home-assistant/custom-components/hass-opensprinkler/package.nix b/pkgs/servers/home-assistant/custom-components/hass-opensprinkler/package.nix
+new file mode 100644
+index 000000000000..de84fb136b7c
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/hass-opensprinkler/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  aiohttp,
-+  backoff,
-+  pytestCheckHook,
-+  pytest-asyncio,
++  buildHomeAssistantComponent,
++  pyopensprinkler,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pyopensprinkler";
-+  version = "0.7.15";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "vinteo";
++  domain = "opensprinkler";
++  version = "1.5.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "vinteo";
-+    repo = "py-opensprinkler";
-+    rev = version;
-+    hash = "sha256-OfC3YYP2GeoiJh+3Ti35dmjtjg4xpN7KXPy/5BA3pPs=";
++    repo = "hass-opensprinkler";
++    tag = "v${version}";
++    hash = "sha256-cq9BCN/lvEZ5xPt4cLOFwNP36S+u0hQr4o2gGFz0IGo=";
 +  };
-+
-+  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    aiohttp
-+    backoff
++    pyopensprinkler
 +  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+  ];
-+
-+  pythonImportsCheck = [ "pyopensprinkler" ];
 +
 +  meta = {
-+    changelog = "https://github.com/vinteo/py-opensprinkler/releases/tag/${version}";
-+    homepage = "https://github.com/vinteo/py-opensprinkler";
++    changelog = "https://github.com/vinteo/hass-opensprinkler/releases/tag/${src.tag}";
++    description = "OpenSprinkler Integration for Home Assistant";
++    homepage = "https://github.com/vinteo/hass-opensprinkler";
 +    maintainers = with lib.maintainers; [ jfly ];
 +    license = lib.licenses.mit;
-+    description = "Python module for OpenSprinker API";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 111031fcc16c..6eeb0d576886 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13340,6 +13340,8 @@ self: super: with self; {
- 
-   pyopengltk = callPackage ../development/python-modules/pyopengltk { };
- 
-+  pyopensprinkler = callPackage ../development/python-modules/pyopensprinkler { };
-+
-   pyopenssl = callPackage ../development/python-modules/pyopenssl { };
- 
-   pyopenuv = callPackage ../development/python-modules/pyopenuv { };

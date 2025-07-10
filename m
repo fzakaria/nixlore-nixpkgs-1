@@ -1,15 +1,15 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python313Packages.cyclopts: 3.22.1 -> 3.22.2 (#423895)
-Date: Thu, 10 Jul 2025 16:48:22 +0000
-Message-ID: <424100.patch.b55655f5a45f@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] discordo: 0-unstable-2025-06-21 -> 0-unstable-2025-06-26 (#422010)
+Date: Thu, 10 Jul 2025 16:48:23 +0000
+Message-ID: <424100.patch.039358a9890c@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/b55655f5a45f8019ab80914f2daf648ef8043a5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/039358a9890cd7b67e673b8f3deae58363f24d6b
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b55655f5a45f8019ab80914f2daf648ef8043a5f is a merge and has no patch of its own.]
+[nixlore: commit 039358a9890cd7b67e673b8f3deae58363f24d6b is a merge and has no patch of its own.]

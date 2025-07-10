@@ -1,59 +1,64 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 138.0.7204.96-1 -> 138.0.7204.100-1
-Date: Thu, 10 Jul 2025 19:01:05 +0000
-Message-ID: <424130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 138.0.7204.96-1 -> 138.0.7204.100-1
+Date: Thu, 10 Jul 2025 19:01:06 +0000
+Message-ID: <424130.patch.435d2c036e33@nixpkgs.nixlore.dev>
+In-Reply-To: <424130@nixpkgs.nixlore.dev>
+References: <424130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424130/commits/435d2c036e3300bc9e60836b5a4df9715d93384b
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same underlying changes as #423608.
-
 https://chromereleases.googleblog.com/2025/07/stable-channel-update-for-desktop.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `435d2c036e3300bc9e60836b5a4df9715d93384b`
-
 ---
-### `x86_64-linux`
+ .../networking/browsers/chromium/info.json         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-  :white_check_mark: 3 packages built:
-
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424130
-base-commit: d63c01a000f9bbf4ec83b4c4ce695d3df0bf69d4
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index 9efb34dec8fd..41e0be5b3cc3 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -802,7 +802,7 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "138.0.7204.96",
++    "version": "138.0.7204.100",
+     "deps": {
+       "depot_tools": {
+         "rev": "a8900cc0f023d6a662eb66b317e8ddceeb113490",
+@@ -813,16 +813,16 @@
+         "hash": "sha256-UB9a7Fr1W0yYld6WbXyRR8dFqWsj/zx4KumDZ5JQKSM="
+       },
+       "ungoogled-patches": {
+-        "rev": "138.0.7204.96-1",
+-        "hash": "sha256-tOQSvdwK3lMN/7l23rbw7txJ/ovRguSXe9oMeol63Cs="
++        "rev": "138.0.7204.100-1",
++        "hash": "sha256-zIBOQlW8UAE7n8x6R5LLjiNUquLOiTPvyxx4sM9r85Y="
+       },
+       "npmHash": "sha256-8d5VTHutv51libabhxv7SqPRcHfhVmGDSOvTSv013rE="
+     },
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "f01343ee86bdb55cc999f82381f038cdbf20db62",
+-        "hash": "sha256-9Ryxv2DvnIKVk4ZvjXegubFDUNzJ3YXGPuYHlntC3RU=",
++        "rev": "5f45b4744e3d5ba82c2ca6d942f1e7a516110752",
++        "hash": "sha256-bI75IXPl6YeauK2oTnUURh1ch1H7KKw/QzKYZ/q6htI=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -1047,8 +1047,8 @@
+       },
+       "src/third_party/devtools-frontend/src": {
+         "url": "https://chromium.googlesource.com/devtools/devtools-frontend",
+-        "rev": "f8dfe8b36e516cef8a5a169e88d16480d8abdc68",
+-        "hash": "sha256-7ygnGBAeiLxwbTx5s7LRs9+ZOe06tr8VFcSY5cVHnS4="
++        "rev": "a6dbe06dafbad00ef4b0ea139ece1a94a5e2e6d8",
++        "hash": "sha256-XkyJFRxo3ZTBGfKdTwSIo14SLNPQAKQvY4lEX03j6LM="
+       },
+       "src/third_party/dom_distiller_js/dist": {
+         "url": "https://chromium.googlesource.com/chromium/dom-distiller/dist.git",

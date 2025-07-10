@@ -1,21 +1,28 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nagstamon: add missing dependency and add myself as maintainer
-Date: Thu, 10 Jul 2025 09:54:26 +0000
-Message-ID: <423811.c3056669498@nixpkgs.nixlore.dev>
-In-Reply-To: <423811@nixpkgs.nixlore.dev>
-References: <423811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-manager-tui: init at 1.1.0
+Date: Thu, 10 Jul 2025 09:55:06 +0000
+Message-ID: <423993.rc2197187070@nixpkgs.nixlore.dev>
+In-Reply-To: <423993.patch.9490dc0ac1cb@nixpkgs.nixlore.dev>
+References: <423993@nixpkgs.nixlore.dev> <423993.patch.9490dc0ac1cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423811#issuecomment-3056669498
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423993#discussion_r2197187070
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @liberodark,
+> diff --git a/pkgs/by-name/sy/systemd-manager-tui/package.nix b/pkgs/by-name/sy/systemd-manager-tui/package.nix
+> @@ -0,0 +1,30 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  rustPlatform,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-> Hi, @Videl
-> 
-> Remove `build-system = with python3Packages; [ setuptools ];` is not necessary please leave this. For the rest it's OK for me.
-
-Thanks for the feedback! I figured since it wasn't necessary I removed it :p. I brought it back in the PR.
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+Fixed-point lambdas are now supported for Rust builders and are in general preferred over rec whenever possible

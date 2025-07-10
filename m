@@ -1,17 +1,17 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.4.13 -> 0.4.25
-Date: Thu, 10 Jul 2025 01:53:23 +0000
-Message-ID: <423672.r3003610625@nixpkgs.nixlore.dev>
-In-Reply-To: <423672@nixpkgs.nixlore.dev>
-References: <423672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.4.3684.55 -> 7.5.3735.47
+Date: Thu, 10 Jul 2025 02:00:28 +0000
+Message-ID: <423850.r3003620337@nixpkgs.nixlore.dev>
+In-Reply-To: <423850@nixpkgs.nixlore.dev>
+References: <423850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423672#pullrequestreview-3003610625
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423850#pullrequestreview-3003620337
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: psibi <psibi@users.noreply.github.com>
+Reviewed-by: wineee <wineee@users.noreply.github.com>

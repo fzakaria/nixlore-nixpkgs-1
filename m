@@ -1,36 +1,36 @@
-From: "Luna Spirito" <guardspirit@protonmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Thu, 10 Jul 2025 18:08:46 +0000
-Message-ID: <424117.patch.ef8d81be0469@nixpkgs.nixlore.dev>
-In-Reply-To: <424117@nixpkgs.nixlore.dev>
-References: <424117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
+Date: Thu, 10 Jul 2025 18:10:10 +0000
+Message-ID: <424105.c3058439689@nixpkgs.nixlore.dev>
+In-Reply-To: <424105@nixpkgs.nixlore.dev>
+References: <424105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424117/commits/ef8d81be0469ecee82a5a82a82c86ad6bddaecc3
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#issuecomment-3058439689
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: turtton <tiny.idea1859@turtton.net>
----
- pkgs/by-name/ja/jan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
-index de5603a9e0b8..abe00cd50f38 100644
---- a/pkgs/by-name/ja/jan/package.nix
-+++ b/pkgs/by-name/ja/jan/package.nix
-@@ -6,10 +6,10 @@
- 
- let
-   pname = "Jan";
--  version = "0.6.4";
-+  version = "0.6.5";
-   src = fetchurl {
-     url = "https://github.com/janhq/jan/releases/download/v${version}/Jan_${version}_amd64.AppImage";
--    hash = "sha256-bMsJtu43UGJQ/ZyFsqTofym3BhT/mjvcnAV13WTXDSI=";
-+    hash = "sha256-0JRaefi8mUGoy63BbPa2C8EE/7/TGSsP1VmmWh7Lsko=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424105`
+Commit: `85a3eb5dd9932ac16326df9a82b7435b89b46f96`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- temurin-jdk (temurin-jdk-21)
+- temurin-jdk-11
+- temurin-jdk-17
+- temurin-jdk-23
+- temurin-jdk-24
+- temurin-jre (temurin-jre-21)
+- temurin-jre-11
+- temurin-jre-17
+- temurin-jre-23
+- temurin-jre-24

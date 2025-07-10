@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruffle: 0-nightly-2025-06-30 -> 0-nightly-2025-07-10
-Date: Thu, 10 Jul 2025 20:47:07 +0000
-Message-ID: <424149.patch.66da6a12afc4@nixpkgs.nixlore.dev>
-In-Reply-To: <424149@nixpkgs.nixlore.dev>
-References: <424149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.systemd-initrd-networkd: handleTest -> runTest
+Date: Thu, 10 Jul 2025 20:48:34 +0000
+Message-ID: <424076.merged.1752180514@nixpkgs.nixlore.dev>
+In-Reply-To: <424076@nixpkgs.nixlore.dev>
+References: <424076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424149/commits/66da6a12afc48aedd1a8f3559cb2f2a91825b971
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424076
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/ruffle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
-index 4ba88548a8ea..68bb7075a9c6 100644
---- a/pkgs/by-name/ru/ruffle/package.nix
-+++ b/pkgs/by-name/ru/ruffle/package.nix
-@@ -21,17 +21,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruffle";
--  version = "0-nightly-2025-06-30";
-+  version = "0-nightly-2025-07-10";
- 
-   src = fetchFromGitHub {
-     owner = "ruffle-rs";
-     repo = "ruffle";
-     tag = lib.strings.removePrefix "0-" finalAttrs.version;
--    hash = "sha256-D2IkIypkJMa4ndZnmIkSJwCKl5k3ZIa+99uMz/zEysQ=";
-+    hash = "sha256-uN+UqoTSj98ARkwgQT+npY75HDQBDyBO82USXKaq9bI=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-RboGtauRMuui8vewxF5mTiRF3/STxxG/ZG5Z9J/GtSI=";
-+  cargoHash = "sha256-2/Fbd6O233/464UXvK5HOk30Z8xbqeURjZNFWITVsW4=";
-   cargoBuildFlags = lib.optional withRuffleTools "--workspace";
- 
-   env =
+Merged into master as 896e44a863ffd4376f71aef6335bb49c4c0f4d37.

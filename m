@@ -1,27 +1,17 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] procfd: init at 1.1.0
-Date: Thu, 10 Jul 2025 04:33:22 +0000
-Message-ID: <423769.rc2196524207@nixpkgs.nixlore.dev>
-In-Reply-To: <423769.rc2195613077@nixpkgs.nixlore.dev>
-References: <423769@nixpkgs.nixlore.dev> <423769.rc2195613077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyghmi: 1.6.1 -> 1.6.2
+Date: Thu, 10 Jul 2025 04:39:20 +0000
+Message-ID: <423717.r3003868441@nixpkgs.nixlore.dev>
+In-Reply-To: <423717@nixpkgs.nixlore.dev>
+References: <423717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423769#discussion_r2196524207
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423717#pullrequestreview-3003868441
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/procfd/package.nix b/pkgs/by-name/pr/procfd/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  cargoHash = "sha256-c0fIv1yyOwgUsdiQuKPWE4ZKLsaZRwosjswV+++bjT8=";
-> +
-> +  meta = {
-> +    description = "Linux lsof replacement to list open file descriptors for processes";
-> +    homepage = "https://github.com/deshaw/procfd";
-> +    license = lib.licenses.bsd3;
-> +    mainProgram = "procfd";
-> +    platforms = lib.platforms.unix;
+Approved.
 
-Fair enough
+Reviewed-by: codgician <codgician@users.noreply.github.com>

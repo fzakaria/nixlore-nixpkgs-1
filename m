@@ -1,25 +1,23 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/networking: network.target depends on netdev service directly
-Date: Thu, 10 Jul 2025 20:57:20 +0000
-Message-ID: <421010.rc2198729201@nixpkgs.nixlore.dev>
-In-Reply-To: <421010.rc2174280124@nixpkgs.nixlore.dev>
-References: <421010@nixpkgs.nixlore.dev> <421010.rc2174280124@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 21:17:26 +0000
+Message-ID: <421010.c3059126815@nixpkgs.nixlore.dev>
+In-Reply-To: <421010@nixpkgs.nixlore.dev>
+References: <421010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421010#discussion_r2198729201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421010#issuecomment-3059126815
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-> @@ -300,6 +300,7 @@ let
->              bindsTo = optional (!config.boot.isContainer) "dev-net-tun.device";
->              after = optional (!config.boot.isContainer) "dev-net-tun.device" ++ [ "network-pre.target" ];
->              wantedBy = [
-> +              "network.target"
->                "network-setup.service"
+> As it stands we have no clear maintainers for the scripted networking stack 
 
-> Is network-setup not part of network.target? If it is: would it be risky to replace it?
+I'm the de facto maintainer. Should I put my name somewhere?
 
-It's not: it `wants` network.target, but is `wantedBy` multi-user.target.
+> We could flip useNetworkd on by default, but then we are still maintaining two interfaces for the same backend.
+
+I like the `networking` options more. Regarding the scripted backend, there are things that can be done exclusively with it and the fact that the network setup can be easily traced with `set -x` is also an advantage for me.
+
+I'm 100% ok with switching to networkd by default, but as I already said several times here and on the [forum](https://discourse.nixos.org/t/restructuring-nixos-to-work-without-systemd-e-g-with-sysvinit/21298/34?u=rnhmjoj) we should not be removing implementations of the (very few) abstractions we have in NixOS.

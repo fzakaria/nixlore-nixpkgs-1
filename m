@@ -1,48 +1,46 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "Elliot Berman" <eberman@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: Don't reappend patchFlags
-Date: Thu, 10 Jul 2025 17:04:19 +0000
-Message-ID: <424103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: Don't reappend patchFlags
+Date: Thu, 10 Jul 2025 17:04:20 +0000
+Message-ID: <424103.patch.bfc73fd139fc@nixpkgs.nixlore.dev>
+In-Reply-To: <424103@nixpkgs.nixlore.dev>
+References: <424103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424103/commits/bfc73fd139fc9cb89f33b5a663d93cda1cdf2fe0
 X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Presently, each patch in the for loop for patchPhase re-appends the patchFlags. This can be harmless "patch -p1 -p1" is effectively the same as "patch -p1". Other flags to patch, such as "-d" perform action each time it is present in the argument list. The flagsArray doesn't contain any patch-specific arguments and can be declared outside the loop.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Presently, each patch in the for loop for patchPhase re-appends the
+patchFlags. This can be harmless "patch -p1 -p1" is effectively the same
+as "patch -p1". Other flags to patch, such as "-d" perform action each
+time it is present in the argument list. The flagsArray doesn't contain
+any patch-specific arguments and can be declared outside the loop.
 ---
+ pkgs/stdenv/generic/setup.sh | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424103
-base-commit: d0dccf86933a1fc3ecc0eadc6c90d1b16ff4f5ef
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 4be15d11356d..a6294aff567b 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1381,6 +1381,9 @@ patchPhase() {
+     local -a patchesArray
+     concatTo patchesArray patches
+ 
++    local -a flagsArray
++    concatTo flagsArray patchFlags=-p1
++
+     for i in "${patchesArray[@]}"; do
+         echo "applying patch $i"
+         local uncompress=cat
+@@ -1399,8 +1402,6 @@ patchPhase() {
+                 ;;
+         esac
+ 
+-        local -a flagsArray
+-        concatTo flagsArray patchFlags=-p1
+         # "2>&1" is a hack to make patch fail if the decompressor fails (nonexistent patch, etc.)
+         # shellcheck disable=SC2086
+         $uncompress < "$i" 2>&1 | patch "${flagsArray[@]}"

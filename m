@@ -1,16 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/outline: add discord auth
-Date: Thu, 10 Jul 2025 12:24:47 +0000
-Message-ID: <422943.c3057232136@nixpkgs.nixlore.dev>
-In-Reply-To: <422943@nixpkgs.nixlore.dev>
-References: <422943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.grafana: 3.25.3 -> 3.25.6
+Date: Thu, 10 Jul 2025 12:37:02 +0000
+Message-ID: <422569.merged.1752151022@nixpkgs.nixlore.dev>
+In-Reply-To: <422569@nixpkgs.nixlore.dev>
+References: <422569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422943#issuecomment-3057232136
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422569
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do not merge anything inside PRs, they must remain linear. Rebase, if you need to
-(also, do you use Git in the terminal or only the Github UI?)
+Merged into master as 583c915423826048664a3a5def2731b5353e85d2.

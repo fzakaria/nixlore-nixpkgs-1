@@ -1,27 +1,33 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Depthaiv3 alpha15
-Date: Thu, 10 Jul 2025 13:51:14 +0000
-Message-ID: <402019.rc2197794050@nixpkgs.nixlore.dev>
-In-Reply-To: <402019.patch.4d51025664ad@nixpkgs.nixlore.dev>
-References: <402019@nixpkgs.nixlore.dev> <402019.patch.4d51025664ad@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jul 2025 13:52:02 +0000
+Message-ID: <402019.rc2197796190@nixpkgs.nixlore.dev>
+In-Reply-To: <402019.patch.c24455d0b43d@nixpkgs.nixlore.dev>
+References: <402019@nixpkgs.nixlore.dev> <402019.patch.c24455d0b43d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019#discussion_r2197794050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402019#discussion_r2197796190
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nanorpc/package.nix b/pkgs/by-name/na/nanorpc/package.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/by-name/mc/mcap/package.nix b/pkgs/by-name/mc/mcap/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
+> +    owner = "foxglove";
+> +    repo = "mcap";
+> +    rev = "releases/mcap-cli/v${finalAttrs.version}";
+> +    hash = "sha256-1NJ50dgbizOSl0ZMoqmuQxHc7Ca5JgS1bJ7tREDaKIU=";
+> +    fetchSubmodules = true;
+> +  };
 > +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  cmakeFlags = [
-> +    (lib.cmakeBool "BUILD_EXAMPLE" true)
-> +    (lib.cmakeBool "BUILD_TESTS" true)
-> +    (lib.cmakeBool "NANORPC_PURE_CORE" true) # Requires Boost 1.67
-> +    (lib.cmakeBool "NANORPC_WITH_SSL" false) # This option can't be enabled with NANORPC_PURE_CORE
+> +  sourceRoot = "source/cpp";
 
-Is there an open issue about this? If not, please make one; if so, please link it.
+Shouldn't this be
+
+```suggestion
+  sourceRoot = "${finalAttrs.src.name}/source/cpp";
+```
+
+Very well could be wrong, but I think this is more robust. `sourceRoot` is weird and I still don't understand it particularly well.

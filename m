@@ -1,17 +1,27 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envision: 2.0.1 -> 3.1.1, drop patch and tests
-Date: Thu, 10 Jul 2025 23:50:24 +0000
-Message-ID: <424064.c3059574671@nixpkgs.nixlore.dev>
-In-Reply-To: <424064@nixpkgs.nixlore.dev>
-References: <424064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osu-lazer{,-bin}: 2025.607.0 -> 2025.710.0
+Date: Thu, 10 Jul 2025 23:51:43 +0000
+Message-ID: <424127.rc2199021680@nixpkgs.nixlore.dev>
+In-Reply-To: <424127.rc2198611630@nixpkgs.nixlore.dev>
+References: <424127@nixpkgs.nixlore.dev> <424127.rc2198611630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424064#issuecomment-3059574671
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424127#discussion_r2199021680
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The patch is mandatory; the resulting OpenXR runtime that is intalled will not work properly without it. I'll rebase it (and add envision to my personal auto-update list so I get notifications if it fails to update).
+> diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
+> @@ -10,23 +10,23 @@
+> [...]
+>    pname = "osu-lazer-bin";
+> -  version = "2025.607.0";
+> +  version = "2025.710.0";
+>  
+>    src =
+>      {
+>        aarch64-darwin = fetchzip {
+>          url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
 
-Cool thanks. Will you supersede this PR?
+I updated the URL format in the update scripts and the source built package but forgot about this, thanks for catching it :)

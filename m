@@ -1,27 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: init at 0.5.10
-Date: Thu, 10 Jul 2025 02:11:14 +0000
-Message-ID: <415884.rc2196350981@nixpkgs.nixlore.dev>
-In-Reply-To: <415884.patch.9a5911842896@nixpkgs.nixlore.dev>
-References: <415884@nixpkgs.nixlore.dev> <415884.patch.9a5911842896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] game-music-emu: 0.6.3 -> 0.6.4 | source migration
+Date: Thu, 10 Jul 2025 07:55:21 +0000
+Message-ID: <415836.c3056152915@nixpkgs.nixlore.dev>
+In-Reply-To: <415836@nixpkgs.nixlore.dev>
+References: <415836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415884#discussion_r2196350981
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415836#issuecomment-3056152915
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bazaar/package.nix b/pkgs/by-name/ba/bazaar/package.nix
-> @@ -23,8 +24,40 @@
-> [...]
-> +  defaultConfig = writers.writeYAML "bazaar-config.yaml" {
-> +    sections = [
-> +      {
-> +        title = "Section #1";
-> +        subtitle = "The first section";
-> +        description = "These are some of my favorite apps!";
-> +        rows = 3;
-> +        banner = "https://pixls.us/articles/processing-a-nightscape-in-siril/resultat_03_final.jpg";
+## `nixpkgs-review` result
 
-Is it possible for the banner to be a local file instead?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415836 --package game-music-emu`
+Commit: `e65c57cbbc5d4258ee6445078afca9d1f0be0d66`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- game-music-emu
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- game-music-emu
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- game-music-emu

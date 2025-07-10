@@ -1,31 +1,28 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] conftest: allow local networking in darwin sandbox for testing
-Date: Thu, 10 Jul 2025 09:15:00 +0000
-Message-ID: <423994.patch.3705087b5488@nixpkgs.nixlore.dev>
-In-Reply-To: <423994@nixpkgs.nixlore.dev>
-References: <423994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix tests in darwin
+Date: Thu, 10 Jul 2025 09:16:30 +0000
+Message-ID: <423992.c3056495540@nixpkgs.nixlore.dev>
+In-Reply-To: <423992@nixpkgs.nixlore.dev>
+References: <423992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423994/commits/3705087b5488ad3e650be5336ee0ae802d40aab6
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423992#issuecomment-3056495540
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/conftest/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/conftest/package.nix b/pkgs/by-name/co/conftest/package.nix
-index 5446094dedec..f7ddb73e8bf8 100644
---- a/pkgs/by-name/co/conftest/package.nix
-+++ b/pkgs/by-name/co/conftest/package.nix
-@@ -13,6 +13,8 @@ buildGoModule (finalAttrs: {
-   pname = "conftest";
-   version = "0.62.0";
- 
-+  __darwinAllowLocalNetworking = true; # required for tests
-+
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "conftest";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423992`
+Commit: `306c312fc14fbec6bc4854da10b533082590475f`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- nixos-rebuild-ng
+- nixos-rebuild-ng.dist

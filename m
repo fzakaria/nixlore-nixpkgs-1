@@ -1,54 +1,93 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.suwayomi-server: handleTest -> runTest
-Date: Thu, 10 Jul 2025 15:04:37 +0000
-Message-ID: <424074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.suwayomi-server: handleTest -> runTest
+Date: Thu, 10 Jul 2025 15:04:38 +0000
+Message-ID: <424074.patch.dda9d6e8d10e@nixpkgs.nixlore.dev>
+In-Reply-To: <424074@nixpkgs.nixlore.dev>
+References: <424074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424074/commits/dda9d6e8d10e700ea2a522e192e504ff33627098
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes 0 rebuilds.
-
-Run the following commands on 2fcd5fed (master) and dda9d6e8 (this PR) and compare outputs, note that the derivations are the same.
-```
-nix eval --read-only .#nixosTests.suwayomi-server
-```
-Related to #386873.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/all-tests.nix       |  5 ++++-
+ nixos/tests/suwayomi-server.nix | 36 +++++++++++++++------------------
+ 2 files changed, 20 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424074
-base-commit: dc2b03fa8fe2f74b9e311ef785acb7e861e79107
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 5beb6b265e4d..998544f3189e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1324,7 +1324,10 @@ in
+   sudo-rs = runTest ./sudo-rs.nix;
+   sunshine = runTest ./sunshine.nix;
+   suricata = runTest ./suricata.nix;
+-  suwayomi-server = handleTest ./suwayomi-server.nix { };
++  suwayomi-server = import ./suwayomi-server.nix {
++    inherit (pkgs) lib;
++    inherit runTest;
++  };
+   swap-file-btrfs = runTest ./swap-file-btrfs.nix;
+   swap-partition = runTest ./swap-partition.nix;
+   swap-random-encryption = runTest ./swap-random-encryption.nix;
+diff --git a/nixos/tests/suwayomi-server.nix b/nixos/tests/suwayomi-server.nix
+index 7f7da9c3d831..b1392b6aafd8 100644
+--- a/nixos/tests/suwayomi-server.nix
++++ b/nixos/tests/suwayomi-server.nix
+@@ -1,22 +1,9 @@
+-{
+-  system ? builtins.currentSystem,
+-  pkgs,
+-  lib ? pkgs.lib,
+-}:
+-let
+-  inherit (import ../lib/testing-python.nix { inherit system pkgs; }) makeTest;
+-  inherit (lib) recursiveUpdate;
++{ lib, runTest }:
+ 
++let
+   baseTestConfig = {
+     meta.maintainers = with lib.maintainers; [ ratcornu ];
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        services.suwayomi-server = {
+-          enable = true;
+-          settings.server.port = 1234;
+-        };
+-      };
++
+     testScript = ''
+       machine.wait_for_unit("suwayomi-server.service")
+       machine.wait_for_open_port(1234)
+@@ -26,14 +13,23 @@ let
+ in
+ 
+ {
+-  without-auth = makeTest (
+-    recursiveUpdate baseTestConfig {
++  without-auth = runTest (
++    baseTestConfig
++    // {
+       name = "suwayomi-server-without-auth";
++
++      nodes.machine = {
++        services.suwayomi-server = {
++          enable = true;
++          settings.server.port = 1234;
++        };
++      };
+     }
+   );
+ 
+-  with-auth = makeTest (
+-    recursiveUpdate baseTestConfig {
++  with-auth = runTest (
++    baseTestConfig
++    // {
+       name = "suwayomi-server-with-auth";
+ 
+       nodes.machine =

@@ -1,32 +1,49 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rundeck-cli: fix missing `java.logging` module
-Date: Thu, 10 Jul 2025 08:34:37 +0000
-Message-ID: <423987.patch.3f4418f79d24@nixpkgs.nixlore.dev>
-In-Reply-To: <423987@nixpkgs.nixlore.dev>
-References: <423987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.refjump-nvim: init at 2025-04-04
+Date: Thu, 10 Jul 2025 08:34:50 +0000
+Message-ID: <423984.c3056328491@nixpkgs.nixlore.dev>
+In-Reply-To: <423984@nixpkgs.nixlore.dev>
+References: <423984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423987/commits/3f4418f79d24ce04decc6871e1e472e8d3704129
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423984#issuecomment-3056328491
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rundeck-cli/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rundeck-cli/package.nix b/pkgs/by-name/ru/rundeck-cli/package.nix
-index 7de143781188..7133be4c9825 100644
---- a/pkgs/by-name/ru/rundeck-cli/package.nix
-+++ b/pkgs/by-name/ru/rundeck-cli/package.nix
-@@ -11,6 +11,9 @@
- let
-   jre11_minimal_headless = jre11_minimal.override {
-     jdk = jdk11_headless;
-+    modules = [
-+      "java.logging"
-+    ];
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423984`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16190143585
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.refjump-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.refjump-nvim
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.refjump-nvim
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.refjump-nvim

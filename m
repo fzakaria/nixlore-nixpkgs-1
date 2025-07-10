@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juno-theme: 0.0.1 -> 0.0.3
-Date: Thu, 10 Jul 2025 01:04:48 +0000
-Message-ID: <420559.merged.1752109488@nixpkgs.nixlore.dev>
-In-Reply-To: <420559@nixpkgs.nixlore.dev>
-References: <420559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: 0-unstable-2025-05-30 -> 0-unstable-2025-06-30
+Date: Thu, 10 Jul 2025 01:43:30 +0000
+Message-ID: <420986.r3003595578@nixpkgs.nixlore.dev>
+In-Reply-To: <420986@nixpkgs.nixlore.dev>
+References: <420986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420559
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420986#pullrequestreview-3003595578
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1fc24b31b96b29fbf136aafe43b98a03dde8fa9.
+Approved.
+
+LGTM! Great to see glog-lock being dropped!
+
+Reviewed-by: xinyangli <xinyangli@users.noreply.github.com>

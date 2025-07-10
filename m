@@ -1,53 +1,45 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vscode-with-extensions: add propagatedExtensions feature
-Date: Thu, 10 Jul 2025 15:42:45 +0000
-Message-ID: <424081.patch.31a99c4080b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vscode-extensions.reditorsupport.r-syntax: init at 0.1.3
+Date: Thu, 10 Jul 2025 15:42:46 +0000
+Message-ID: <424081.patch.7f8275b48afb@nixpkgs.nixlore.dev>
 In-Reply-To: <424081@nixpkgs.nixlore.dev>
 References: <424081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424081/commits/31a99c4080b3463ee4589e26fa3d1359c28d72d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424081/commits/7f8275b48afb130eec1a4792f5912f8beea99327
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows extensions to declare that another extension must be installed alongside itself
 ---
- .../applications/editors/vscode/with-extensions.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
-index 5097d177d624..f1dda266e90d 100644
---- a/pkgs/applications/editors/vscode/with-extensions.nix
-+++ b/pkgs/applications/editors/vscode/with-extensions.nix
-@@ -52,18 +52,27 @@
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 6ab87df26539..0c0cf44beceb 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -4051,6 +4051,22 @@ let
  
- let
-   inherit (vscode) executableName longName;
-+  # This is expensive but I don't see a better way of doing this
-+  vscodeExtensions' = (
-+    lib.converge (
-+      extensions:
-+      lib.sort (a: b: a.outPath < b.outPath) (
-+        lib.unique (extensions ++ lib.concatMap (x: x.propagatedExtensions or [ ]) extensions)
-+      )
-+    ) vscodeExtensions
-+  );
-   wrappedPkgVersion = lib.getVersion vscode;
-   wrappedPkgName = lib.removeSuffix "-${wrappedPkgVersion}" vscode.name;
+       reditorsupport.r = callPackage ./reditorsupport.r { };
  
-   extensionJsonFile = writeTextFile {
-     name = "vscode-extensions-json";
-     destination = "/share/vscode/extensions/extensions.json";
--    text = vscode-utils.toExtensionJson vscodeExtensions;
-+    text = vscode-utils.toExtensionJson vscodeExtensions';
-   };
- 
-   combinedExtensionsDrv = buildEnv {
-     name = "vscode-extensions";
--    paths = vscodeExtensions ++ [ extensionJsonFile ];
-+    paths = vscodeExtensions' ++ [ extensionJsonFile ];
-   };
- 
-   extensionsFlag = ''
++      reditorsupport.r-syntax = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "r-syntax";
++          publisher = "reditorsupport";
++          version = "0.1.3";
++          hash = "sha256-grkfkmyERVUkB8kSH+NPd2Mv4WF/h/obw8ebmxPx5zU=";
++        };
++        meta = {
++          description = "Syntax highlighter for R";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=reditorsupport.r-syntax";
++          homepage = "https://github.com/REditorSupport/vscode-R-syntax";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.pandapip1 ];
++        };
++      };
++
+       reloadedextensions.reloaded-cpp = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "reloaded-cpp";

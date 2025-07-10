@@ -1,42 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.orbax-checkpoint: 0.11.18 -> 0.11.19
-Date: Thu, 10 Jul 2025 08:43:13 +0000
-Message-ID: <423990.patch.c3bd3e291f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <423990@nixpkgs.nixlore.dev>
-References: <423990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvrh: 0.1.15 -> 0.1.17
+Date: Thu, 10 Jul 2025 08:45:48 +0000
+Message-ID: <423983.c3056376401@nixpkgs.nixlore.dev>
+In-Reply-To: <423983@nixpkgs.nixlore.dev>
+References: <423983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423990/commits/c3bd3e291f7cbb6d31085cebe2ea0ceb0c0fddab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423983#issuecomment-3056376401
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/orbax/compare/refs/tags/v0.11.18...refs/tags/v0.11.19
+## `nixpkgs-review` result
 
-Changelog: https://github.com/google/orbax/blob/v0.11.19/checkpoint/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423983`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16190250410
+
 ---
- pkgs/development/python-modules/orbax-checkpoint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index 68c88de3c4ae..3176db485bec 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -35,14 +35,14 @@
- 
- buildPythonPackage rec {
-   pname = "orbax-checkpoint";
--  version = "0.11.18";
-+  version = "0.11.19";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${version}";
--    hash = "sha256-Uosd2TfC3KJMp46SnNnodPBc+G1nNdqFOwPQA+aVyrQ=";
-+    hash = "sha256-j15E4jGvxIjEdWG6Lwr9mvPXr9WifrD1zFF6Vj+7wik=";
-   };
- 
-   sourceRoot = "${src.name}/checkpoint";
+  :white_check_mark: 1 package built:
+
+- nvrh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nvrh
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nvrh
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nvrh

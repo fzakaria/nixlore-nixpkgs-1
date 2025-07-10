@@ -1,66 +1,69 @@
 From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.beziers: modernize
-Date: Thu, 10 Jul 2025 16:47:35 +0000
-Message-ID: <424100.patch.5e40f9bfee56@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.beziers: fix darwin build
+Date: Thu, 10 Jul 2025 16:47:36 +0000
+Message-ID: <424100.patch.e855ed38ea9c@nixpkgs.nixlore.dev>
 In-Reply-To: <424100@nixpkgs.nixlore.dev>
 References: <424100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/5e40f9bfee56f2c7924a005a422a7b4924cb9ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424100/commits/e855ed38ea9c0a479f9960ae482f8018389a95da
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/beziers/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../python-modules/beziers/default.nix        | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/beziers/default.nix b/pkgs/development/python-modules/beziers/default.nix
-index e0fdaaca9c0a..929ba75ae225 100644
+index 929ba75ae225..3131f75ab469 100644
 --- a/pkgs/development/python-modules/beziers/default.nix
 +++ b/pkgs/development/python-modules/beziers/default.nix
-@@ -5,6 +5,7 @@
+@@ -1,12 +1,14 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
    dotmap,
    matplotlib,
    pyclipper,
-+  setuptools,
-   unittestCheckHook,
++  pytestCheckHook,
++  pythonImportsCheckHook,
+   setuptools,
+-  unittestCheckHook,
    gitUpdater,
  }:
-@@ -12,9 +13,8 @@
- buildPythonPackage rec {
-   pname = "beziers";
-   version = "0.6.0";
--  format = "setuptools";
-+  pyproject = true;
  
--  # PyPI doesn't have a proper source tarball, fetch from Github instead
-   src = fetchFromGitHub {
-     owner = "simoncozens";
-     repo = "beziers.py";
-@@ -22,7 +22,9 @@ buildPythonPackage rec {
-     hash = "sha256-NjmWsRz/NPPwXPbiSaOeKJMrYmSyNTt5ikONyAljgvM=";
-   };
+@@ -26,17 +28,25 @@ buildPythonPackage rec {
  
--  propagatedBuildInputs = [ pyclipper ];
-+  build-system = [ setuptools ];
+   dependencies = [ pyclipper ];
+ 
++  preCheck = ''
++    # silence matplotlib warning
++    export MPLCONFIGDIR=$(mktemp -d)
++  '';
 +
-+  dependencies = [ pyclipper ];
- 
    nativeCheckInputs = [
      dotmap
-@@ -37,10 +39,10 @@ buildPythonPackage rec {
+     matplotlib
+-    unittestCheckHook
++    pytestCheckHook
++    pythonImportsCheckHook
+   ];
+-  unittestFlagsArray = [
+-    "-s"
+-    "test"
+-    "-v"
++
++  disabledTests = lib.optionals stdenv.isDarwin [
++    # Fails on macOS with Trace/BPT trap: 5 - something to do with recursion depth
++    "test_cubic_cubic"
+   ];
  
++  pythonImportsCheckFlags = [ "beziers" ];
++
    passthru.updateScript = gitUpdater { rev-prefix = "v"; };
  
--  meta = with lib; {
-+  meta = {
-     description = "Python library for manipulating Bezier curves and paths in fonts";
-     homepage = "https://github.com/simoncozens/beziers.py";
--    license = licenses.mit;
--    maintainers = with maintainers; [ danc86 ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ danc86 ];
-   };
- }
+   meta = {

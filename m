@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop vidister
-Date: Thu, 10 Jul 2025 09:42:49 +0000
-Message-ID: <424000.c3056614735@nixpkgs.nixlore.dev>
-In-Reply-To: <424000@nixpkgs.nixlore.dev>
-References: <424000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] emacs: bump elisp packages
+Date: Thu, 10 Jul 2025 09:44:38 +0000
+Message-ID: <423799.c3056621933@nixpkgs.nixlore.dev>
+In-Reply-To: <423799@nixpkgs.nixlore.dev>
+References: <423799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424000#issuecomment-3056614735
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423799#issuecomment-3056621933
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'm unsure how to deal with the "team aspect" of this. According to the contribution guidelines this would be a drop, because of inactivity. But if almost all packages are maintained by the team and somebody else does the work.. this inactivity might not mean much in itself.
+> Some of these packages have not been touched for a long heck of time. Should they be marked as broken?
 
-I came here because I saw r-ryantm trying to `@vidister` which didn't work, so that's what I ultimately would like to fix ;). I can also change the PR to fix the `github` handle for this maintainer entry, no problem.
-
-Edit: That being said, there is also the solo-maintained `ly` package - without activity on any of the pings as well: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr%20involves%3Aunfokus%20ly%20in%3Atitle%20 - this indicates, that a drop might reflect practical reality the most.
+Which packages are you referring to?  The remaining two broken packages, [org-vcard](https://github.com/pinoaffe/org-vcard) and [doom-modeline-now-playing](https://github.com/elken/doom-modeline-now-playing), are both touched a few days ago.  We can mark them as broken.  However, fixing them is also easy.  So I am not sure.

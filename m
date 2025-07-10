@@ -1,46 +1,55 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.refjump-nvim: init at 2025-04-04
-Date: Thu, 10 Jul 2025 08:27:53 +0000
-Message-ID: <423984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.refjump-nvim: init at 2025-04-04
+Date: Thu, 10 Jul 2025 08:27:54 +0000
+Message-ID: <423984.patch.b65216bfd6c8@nixpkgs.nixlore.dev>
+In-Reply-To: <423984@nixpkgs.nixlore.dev>
+References: <423984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423984/commits/b65216bfd6c84876f5dc3112df84f8d30820ccf8
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/423984
-base-commit: 33ea1421250ad9d088bf1675a540423efbaddede
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index eb2769a21f25..f9f909de8892 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -12925,6 +12925,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  refjump-nvim = buildVimPlugin {
++    pname = "refjump.nvim";
++    version = "2025-04-04";
++    src = fetchFromGitHub {
++      owner = "mawkler";
++      repo = "refjump.nvim";
++      rev = "571e60b34f751085e456b69f14ab12ae18d4c3fc";
++      sha256 = "0q16w0lfgagfqns2v98sdvywgd2qwj5hd894vbm7nwxn893fzm0f";
++    };
++    meta.homepage = "https://github.com/mawkler/refjump.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   registers-nvim = buildVimPlugin {
+     pname = "registers.nvim";
+     version = "2024-11-05";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 24e664e1caf6..a47663276a52 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -992,6 +992,7 @@ https://github.com/rafaqz/ranger.vim/,,
+ https://github.com/vim-scripts/rcshell.vim/,,
+ https://github.com/ryvnf/readline.vim/,,
+ https://github.com/theprimeagen/refactoring.nvim/,,
++https://github.com/mawkler/refjump.nvim/,HEAD,
+ https://github.com/tversteeg/registers.nvim/,,
+ https://github.com/vladdoster/remember.nvim/,,
+ https://github.com/amitds1997/remote-nvim.nvim/,HEAD,

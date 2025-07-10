@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.gapi-ocaml: 0.4.5 -> 0.4.6
-Date: Thu, 10 Jul 2025 09:34:20 +0000
-Message-ID: <409451.merged.1752140060@nixpkgs.nixlore.dev>
-In-Reply-To: <409451@nixpkgs.nixlore.dev>
-References: <409451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
+Date: Thu, 10 Jul 2025 22:40:48 +0000
+Message-ID: <409394.rc2198911623@nixpkgs.nixlore.dev>
+In-Reply-To: <409394.rc2157494411@nixpkgs.nixlore.dev>
+References: <409394@nixpkgs.nixlore.dev> <409394.rc2157494411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409451
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#discussion_r2198911623
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b405c80b4f3b3a0dacd04082ae5ec85d878012c.
+> diff --git a/pkgs/by-name/so/sonar-scanner-cli/minimal.nix b/pkgs/by-name/so/sonar-scanner-cli/minimal.nix
+
+I've asked for a merge in the Nixpkgs Review Requests Matrix channel.

@@ -1,29 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] teleport_17: 17.5.3 -> 17.5.4; teleport_16: 16.5.11 -> 16.5.13
-Date: Thu, 10 Jul 2025 20:06:05 +0000
-Message-ID: <423289.rc2198617683@nixpkgs.nixlore.dev>
-In-Reply-To: <423289.rc2192584330@nixpkgs.nixlore.dev>
-References: <423289@nixpkgs.nixlore.dev> <423289.rc2192584330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] opencode: 0.1.194 -> 0.2.33
+Date: Thu, 10 Jul 2025 20:06:30 +0000
+Message-ID: <423443.c3058879413@nixpkgs.nixlore.dev>
+In-Reply-To: <423443@nixpkgs.nixlore.dev>
+References: <423443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423289#discussion_r2198617683
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423443#issuecomment-3058879413
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teleport_16/package.nix b/pkgs/by-name/te/teleport_16/package.nix
-> @@ -2,9 +2,9 @@
-> [...]
-> -  version = "16.5.11";
-> -  hash = "sha256-uLis1oRTr5J2bKaJtnVAIQ0ixYT8BYLo4jQPcdFp82s=";
-> -  vendorHash = "sha256-OcVHckqxpTVz6Gaemt3+9WxBQc5D5QBxb3IMGOMq4LI=";
-> -  pnpmHash = "sha256-JQca2eFxcKJDHIaheJBg93ivZU95UWMRgbcK7QE4R10=";
-> +  version = "16.5.13";
-> +  hash = "sha256-X9Ujgvp+2dFCoku0tjGW4W05X8QrnExFE+H1kMhf91A=";
-> +  vendorHash = "sha256-0+7xbIONnZs7dPpfpHPmep+k4XxQE8TS/eKz4F5a3V0=";
-> +  pnpmHash = "sha256-waBzmNs20wbuoBDObVFnJjEYs3NJ/bzQksVz7ltMD7M=";
+> @delafthi Do we want to backport this into 25.05? Would get rid of the confusion with 25.05 having the non sst version which is causing confusion.
+> 
+> [x.com/bedesqui/status/1943047048867254365](https://x.com/bedesqui/status/1943047048867254365)
 
-It seems the only time the other hash appeared is in the GHA run in https://github.com/NixOS/nixpkgs/pull/423289#issuecomment-3046434592 - so I think nobody has access to the actual result with the other hash.
-
-Although I wonder whether the fact that this seems to be the only case where the sandbox was fully enabled (`sandbox = true`) plays a role? I assume all other tests were with a relaxed sandbox.
+Good idea. I opened #424150 with the backport.

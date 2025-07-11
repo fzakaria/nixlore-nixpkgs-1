@@ -1,179 +1,48 @@
-From: "Sam Schlegel" <git@lutin.us>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] some cleanup
-Date: Fri, 11 Jul 2025 05:58:41 +0000
-Message-ID: <424232.patch.4d68add87c87@nixpkgs.nixlore.dev>
-In-Reply-To: <424232@nixpkgs.nixlore.dev>
-References: <424232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] OVMF: disable hardening option "relro" on aarch64
+Date: Fri, 11 Jul 2025 06:00:35 +0000
+Message-ID: <424233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424232/commits/4d68add87c87542a0034c0eb3404885aef9d8d68
-X-GitHub-Login: samschlegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424233
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/discord/linux.nix      | 112 +++++++++---------
- 1 file changed, 53 insertions(+), 59 deletions(-)
+This option doesn't work with aarch64-elf toolchain for some reason. All other *-elf toolchains are just fine. Not sure if this is the best solution but this fixes issues when building OVMF with a freestanding toolchain.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index a9187e7fd599..18f5bc5af771 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -100,22 +100,16 @@ let
-     dontStrip = true;
-     dontPatchShebangs = true;
-     
--    unpackPhase = ''
--      runHook preUnpack
--      
--      mkdir -p $out
--      cd $out
--      tar -xzf $src --strip-components=1
--      
--      runHook postUnpack
--    '';
--    
-     dontBuild = true;
-     dontConfigure = true;
-     
-     installPhase = ''
-       runHook preInstall
-       
-+      mkdir -p $out/opt/${binaryName}
-+      mv * $out/opt/${binaryName}
-+      cd $out/opt
-+
-       # Apply modifications (do NOT chmod the binary - it breaks Krisp checksum validation)
-       ${lib.optionalString withOpenASAR ''
-         cp -f ${openasar} resources/app.asar
-@@ -141,63 +135,63 @@ let
-   fhsEnv = buildFHSEnv {
-     name = "${pname}-fhs";
-     
--    targetPkgs = pkgs: [
-+    targetPkgs = pkgs: with pkgs; [
-       # Core system libraries
--      pkgs.stdenv.cc.cc.lib
--      pkgs.glibc
-+      stdenv.cc.cc.lib
-+      glibc
-       
-       # Graphics and display
--      pkgs.libglvnd
--      pkgs.mesa
--      pkgs.libdrm
--      pkgs.libgbm
--      pkgs.wayland
-+      libglvnd
-+      mesa
-+      libdrm
-+      libgbm
-+      wayland
-       
-       # X11 libraries
--      pkgs.xorg.libX11
--      pkgs.xorg.libXcomposite
--      pkgs.xorg.libXcursor
--      pkgs.xorg.libXdamage
--      pkgs.xorg.libXext
--      pkgs.xorg.libXfixes
--      pkgs.xorg.libXi
--      pkgs.xorg.libXrandr
--      pkgs.xorg.libXrender
--      pkgs.xorg.libXtst
--      pkgs.xorg.libXScrnSaver
--      pkgs.xorg.libxcb
--      pkgs.xorg.libxshmfence
-+      xorg.libX11
-+      xorg.libXcomposite
-+      xorg.libXcursor
-+      xorg.libXdamage
-+      xorg.libXext
-+      xorg.libXfixes
-+      xorg.libXi
-+      xorg.libXrandr
-+      xorg.libXrender
-+      xorg.libXtst
-+      xorg.libXScrnSaver
-+      xorg.libxcb
-+      xorg.libxshmfence
-       
-       # GTK and desktop integration
--      pkgs.gtk3
--      pkgs.glib
--      pkgs.cairo
--      pkgs.pango
--      pkgs.gdk-pixbuf
--      pkgs.atk
--      pkgs.at-spi2-atk
--      pkgs.at-spi2-core
--      pkgs.libappindicator-gtk3
--      pkgs.libdbusmenu
-+      gtk3
-+      glib
-+      cairo
-+      pango
-+      gdk-pixbuf
-+      atk
-+      at-spi2-atk
-+      at-spi2-core
-+      libappindicator-gtk3
-+      libdbusmenu
-       
-       # Audio
--      pkgs.alsa-lib
--      pkgs.libpulseaudio
--      pkgs.pipewire
-+      alsa-lib
-+      libpulseaudio
-+      pipewire
-       
-       # Other system libraries
--      pkgs.dbus
--      pkgs.systemd
--      pkgs.fontconfig
--      pkgs.freetype
--      pkgs.expat
--      pkgs.libuuid
--      pkgs.cups
--      pkgs.nspr
--      pkgs.nss
--      pkgs.libnotify
--      pkgs.libcxx
--      pkgs.libxkbcommon
-+      dbus
-+      systemd
-+      fontconfig
-+      freetype
-+      expat
-+      libuuid
-+      cups
-+      nspr
-+      nss
-+      libnotify
-+      libcxx
-+      libxkbcommon
-     ] ++ lib.optional withTTS pkgs.speechd-minimal;
-     
-     multiPkgs = pkgs: [
-@@ -237,7 +231,7 @@ let
-       ''}
-       
-       # Execute Discord
--      exec ${discordDir}/${binaryName} \
-+      exec ${discordDir}/opt/${binaryName}/${binaryName} \
-         --no-sandbox \
-         --disable-gpu-sandbox \
-         $WAYLAND_FLAGS \
-@@ -282,8 +276,8 @@ stdenv.mkDerivation {
-     ln -s ${fhsEnv}/bin/${pname}-fhs $out/bin/${lib.strings.toLower binaryName}
-     
-     # Install icons
--    ln -s ${discordDir}/discord.png $out/share/pixmaps/${pname}.png
--    ln -s ${discordDir}/discord.png $out/share/icons/hicolor/256x256/apps/${pname}.png
-+    ln -s ${discordDir}/opt/${binaryName}/discord.png $out/share/pixmaps/${pname}.png
-+    ln -s ${discordDir}/opt/${binaryName}/discord.png $out/share/icons/hicolor/256x256/apps/${pname}.png
-     
-     # Install desktop file
-     ln -s ${desktopItem}/share/applications/${pname}.desktop $out/share/applications/
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424233
+base-commit: 62dd7c41f9a12c243fac931494ad48d93854a9a6

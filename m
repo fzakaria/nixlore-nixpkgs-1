@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvas-scanner: 23.20.2 -> 23.21.0
-Date: Fri, 11 Jul 2025 08:58:33 +0000
-Message-ID: <424265.patch.fc462d5b0434@nixpkgs.nixlore.dev>
-In-Reply-To: <424265@nixpkgs.nixlore.dev>
-References: <424265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
+Date: Fri, 11 Jul 2025 08:59:27 +0000
+Message-ID: <424105.rc2200126672@nixpkgs.nixlore.dev>
+In-Reply-To: <424105.rc2199932180@nixpkgs.nixlore.dev>
+References: <424105@nixpkgs.nixlore.dev> <424105.rc2199932180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424265/commits/fc462d5b0434dee276dd234ee9d1dcedb08126a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2200126672
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openvas-scanner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/temurin/default.nix b/pkgs/development/compilers/temurin/default.nix
+> @@ -0,0 +1,444 @@
+> [...]
+> +      configurePhase = ''
+> +        runHook preConfigure
+> +
+> +        if [ "${featureVersion}" = "21" ] || [ "${featureVersion}" = "23" ] || [ "${featureVersion}" = "24" ]; then
+> +          export SOURCE_DATE_EPOCH=315532802
+> +        fi
+> +
+> +        bash configure \
 
-diff --git a/pkgs/by-name/op/openvas-scanner/package.nix b/pkgs/by-name/op/openvas-scanner/package.nix
-index 73acf0ff9801..47b5b5c7f6a9 100644
---- a/pkgs/by-name/op/openvas-scanner/package.nix
-+++ b/pkgs/by-name/op/openvas-scanner/package.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openvas-scanner";
--  version = "23.20.2";
-+  version = "23.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "openvas-scanner";
-     tag = "v${version}";
--    hash = "sha256-n8ojCp2pGITsy7kY/8qZzKrVwD+4xxA1IEp+AEmU+FE=";
-+    hash = "sha256-OiW3+JAhqHsnxnyieiJcqbEYMZJ/7TGCpizKMQNcp4I=";
-   };
- 
-   nativeBuildInputs = [
+There's only one occurrence of `bash configure` in `nixpkgs`, that led me to think this is probably not the best practice? Perhaps I am wrong too.
+
+When I look at https://github.com/adoptium/jdk21u/blob/master/configure, I see `#!/bin/bash` which obviously doesn't exist on NixOS and the need of manually doing `bash configure`.
+
+Perhaps it would be a good idea to change the shebang in a `preConfigure` step ? (using `patchSheBangs`)

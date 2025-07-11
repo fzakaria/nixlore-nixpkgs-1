@@ -1,55 +1,75 @@
-From: "norpol" <norpol@users.noreply.github.com>
+From: "@norpol" <2230917+norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Netdata make package upstream aligned
-Date: Fri, 11 Jul 2025 20:23:57 +0000
-Message-ID: <424414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/netdata: fix claiming of instance
+Date: Fri, 11 Jul 2025 20:23:58 +0000
+Message-ID: <424414.patch.d0d33a004a2a@nixpkgs.nixlore.dev>
+In-Reply-To: <424414@nixpkgs.nixlore.dev>
+References: <424414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424414/commits/d0d33a004a2a03f529785ce9dfa142a33da58d43
 X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on #424409 I've noticed some potential improvements to the module
-
-* `wait-for-netdata-up` is not completely implemented, it would run unnecessarily long for a unit that failed because systemd doesn't provide a method to only run `ExecStartPost` only if `ExecStart` was successful -> maybe it's worth using the same settings as netdata upstream there, so this PR removes https://github.com/NixOS/nixpkgs/pull/181976 @wmertens. If you have other systemd services depending on netdata it's best if they use `ExecStartPre` with a similar command.
-* include more systemd settings of netdata upstream systemd service
-   * a bit unsure about the journal namespace as this would require people to use `sudo journalctl --namespace netdata -f` instead of `journalctl -fu netdata`, not sure why netdata did that in their default service
-* improve default type as there are more possible options allowed by systemd -> generally the `TimeoutStopSec` should maybe not be a config option as users can always use `systemd.services.netdata.ServiceConfig.TimeoutStopSec = "200s";` to change the desired
-* remove unused `PIDFILE` this is not needed when using `-D`
-* remove passing default config options
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Co-authored-by:    @norpl <2230917+norpol@users.noreply.github.com>
+Co-authored-by:    Ryan Horiguchi <ryan.horiguchi@gmail.com>
 ---
+ nixos/modules/services/monitoring/netdata.nix | 29 +++++++------------
+ 1 file changed, 11 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424414
-base-commit: f635b72b9a7b303142a851838069e47309ef4dfc
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index 24abc3d9ac12..237ee3ea68b5 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -303,6 +303,7 @@ in
+       wantedBy = [ "multi-user.target" ];
+       path =
+         (with pkgs; [
++          cfg.package
+           curl
+           gawk
+           iproute2
+@@ -334,8 +335,16 @@ in
+         config.environment.etc."netdata/netdata.conf".source
+         config.environment.etc."netdata/conf.d".source
+       ];
++      script = lib.concatLines [
++        (lib.optionalString (cfg.claimTokenFile != null) ''
++          set -euo pipefail
++          export NETDATA_CLAIM_TOKEN
++          NETDATA_CLAIM_TOKEN="$(cat "$CREDENTIALS_DIRECTORY/token")"
++          echo "Loaded NETDATA_CLAIM_TOKEN into env"
++        '')
++        "exec netdata -P /run/netdata/netdata.pid -D -c /etc/netdata/netdata.conf"
++      ];
+       serviceConfig = {
+-        ExecStart = "${cfg.package}/bin/netdata -P /run/netdata/netdata.pid -D -c /etc/netdata/netdata.conf";
+         ExecReload = "${pkgs.util-linux}/bin/kill -s HUP -s USR1 -s USR2 $MAINPID";
+         ExecStartPost = pkgs.writeShellScript "wait-for-netdata-up" ''
+           while [ "$(${cfg.package}/bin/netdatacli ping)" != pong ]; do sleep 0.5; done
+@@ -392,23 +401,7 @@ in
+         PrivateMounts = true;
+       }
+       // (lib.optionalAttrs (cfg.claimTokenFile != null) {
+-        LoadCredential = [
+-          "netdata_claim_token:${cfg.claimTokenFile}"
+-        ];
+-
+-        ExecStartPre = pkgs.writeShellScript "netdata-claim" ''
+-          set -euo pipefail
+-
+-          if [[ -f /var/lib/netdata/cloud.d/claimed_id ]]; then
+-            # Already registered
+-            exit
+-          fi
+-
+-          exec ${cfg.package}/bin/netdata-claim.sh \
+-            -token="$(< "$CREDENTIALS_DIRECTORY/netdata_claim_token")" \
+-            -url=https://app.netdata.cloud \
+-            -daemon-not-running
+-        '';
++        LoadCredential = [ "token:${cfg.claimTokenFile}" ];
+       });
+     };
+ 

@@ -1,26 +1,46 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.reditorsupport.r: unbreak
-Date: Fri, 11 Jul 2025 13:24:23 +0000
-Message-ID: <424081.rc2200743441@nixpkgs.nixlore.dev>
-In-Reply-To: <424081.rc2199779961@nixpkgs.nixlore.dev>
-References: <424081@nixpkgs.nixlore.dev> <424081.rc2199779961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] libzmf: fix build
+Date: Fri, 11 Jul 2025 13:24:30 +0000
+Message-ID: <424320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424081#discussion_r2200743441
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424320
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -4051,6 +4051,22 @@ let
->  
->        reditorsupport.r = callPackage ./reditorsupport.r { };
->  
-> +      reditorsupport.r-syntax = buildVscodeMarketplaceExtension {
+## Things done
 
-* For the `default.nix` stuff, please note that guideline is *not* being used, and quite frankly should just be removed. It appears that it is standard to you put the derivation in line (see the vast majority of other derivations in this file). If you really want me to move it to a separate file, I'm willing to do this, but I would also like to note that this is seemingly non-standard despite being part of the guidelines (the ones that do end up in their own files are the ones, like the original R extension, that require some non-trivial patching). Regardless, this is clearly not what is actually done in practice and I will be submitting a PR to fix these contributing guidelines to be in line with what people actually do.
-* The missing/incorrect meta fields are my bad; I copied the derivation from the one directly underneath it and swapped the values with the ones relevant to this extension. I guess that extension just didn't do stuff correctly.
-* The commit guidelines have clearly been updated since I last submitted an extension, as there was no requirement involving commit descriptions. 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-Side note: In the future, I'd recommend phrasing things in a way that doesn't assume I haven't read the document. I *had* already read the document, just an older revision of it, and a while ago. Even just rephrasing it to "Please (re)read..." would be a better way of putting it that comes off as a little less aggressive. And unlike updates to the toplevel contribution guidelines (which also get a bit more attention), GitHub does not notify you when changes to READMEs in subdirectories have been made. That being said, you clearly looker at the review guidelines and determined that I had not satisfied several rules. In the future, it'd just be more helpful for you to list those rules. Thanks!
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424320
+base-commit: de7b147666fa29aeb86dc8217bb66e008044fd63

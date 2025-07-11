@@ -1,47 +1,29 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netboxPlugins.netbox-branching: init at 1.2.1
-Date: Fri, 11 Jul 2025 16:37:57 +0000
-Message-ID: <382309.c3062973224@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 17:59:53 +0000
+Message-ID: <382309.rc2201454690@nixpkgs.nixlore.dev>
 In-Reply-To: <382309@nixpkgs.nixlore.dev>
 References: <382309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382309#issuecomment-3062973224
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382309#discussion_r2201454690
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't be able to test this today. Maybe tomorrow. If you would like to assist, test this plugin in a nixpkgs-unstable netbox instance. The following configuration should work (didn't test yet!):
-```nix
-{
-  services.netbox = ''
-    plugins = ps: [
-      (ps.callPackage ./default.nix { })
-    ];
-    settings.PLUGINS = [
-      # Note that netbox_branching MUST be the last plugin listed
-      # (see https://github.com/netboxlabs/netbox-branching/blob/main/README.md)
-      "netbox_branching"
-    ];
-    extraConfig = ''
-      from netbox_branching.utilities import DynamicSchemaDict
-  
-      DATABASES = DynamicSchemaDict({
-          'default': {
-              'ENGINE': 'django.db.backends.postgresql',
-              'NAME': 'netbox',               # Database name
-              'USER': 'netbox',               # PostgreSQL username
-              'PASSWORD': 'password',         # PostgreSQL password
-              'HOST': 'localhost',            # Database server
-              'PORT': '',                     # Database port (leave blank for default)
-              'CONN_MAX_AGE': 300,            # Max database connection age
-          }
-      })
-      
-      DATABASE_ROUTERS = [
-          'netbox_branching.database.BranchAwareRouter',
-      ]
-    '';
-  };
-}
+> diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+> @@ -216,6 +216,8 @@ buildPythonPackage rec {
+>      # https://github.com/psycopg/psycopg/pull/915
+>      "tests/test_notify.py"
+>      "tests/test_notify_async.py"
+> +
+> +    "tests/test_concurrency.py"
+
+> * Make sure the tests are enabled using for example [`pytestCheckHook`](#using-pytestcheckhook) and, in the case of
+  libraries, are passing for all interpreters. If certain tests fail they can be
+  disabled individually. Try to avoid disabling the tests altogether. In any
+  case, **when you disable tests, leave a comment explaining not only _what_ the failure
+  is but _why_ the test failure can be ignored** for safe distribution with nixpkgs.
+
+quoted from the Python section of the manual.

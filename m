@@ -1,22 +1,61 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.reditorsupport.r: unbreak
-Date: Fri, 11 Jul 2025 14:19:55 +0000
-Message-ID: <424081.rc2200863627@nixpkgs.nixlore.dev>
-In-Reply-To: <424081.rc2199779961@nixpkgs.nixlore.dev>
-References: <424081@nixpkgs.nixlore.dev> <424081.rc2199779961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Package.tsplib95: init at 0.7.1
+Date: Fri, 11 Jul 2025 14:21:19 +0000
+Message-ID: <424236.c3062526985@nixpkgs.nixlore.dev>
+In-Reply-To: <424236@nixpkgs.nixlore.dev>
+References: <424236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424081#discussion_r2200863627
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424236#issuecomment-3062526985
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -4051,6 +4051,22 @@ let
->  
->        reditorsupport.r = callPackage ./reditorsupport.r { };
->  
-> +      reditorsupport.r-syntax = buildVscodeMarketplaceExtension {
+## `nixpkgs-review` result
 
-Sounds good. Unresolving as the PR currently isn't compliant with the new guidelines (as you originally noted)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424236`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16221846229
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tsplib95
+- python312Packages.tsplib95.dist
+- python313Packages.tsplib95
+- python313Packages.tsplib95.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tsplib95
+- python312Packages.tsplib95.dist
+- python313Packages.tsplib95
+- python313Packages.tsplib95.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tsplib95
+- python312Packages.tsplib95.dist
+- python313Packages.tsplib95
+- python313Packages.tsplib95.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tsplib95
+- python312Packages.tsplib95.dist
+- python313Packages.tsplib95
+- python313Packages.tsplib95.dist

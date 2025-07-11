@@ -1,39 +1,49 @@
-From: "John D. Boy" <2187261+jboynyc@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iplotx: 0.3.1 -> 0.4.0
-Date: Fri, 11 Jul 2025 15:11:35 +0000
-Message-ID: <424343.patch.939a0d0b00f0@nixpkgs.nixlore.dev>
-In-Reply-To: <424343@nixpkgs.nixlore.dev>
-References: <424343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ntfy-sh: 2.12.0 -> 2.13.0
+Date: Fri, 11 Jul 2025 15:13:02 +0000
+Message-ID: <424251.c3062692207@nixpkgs.nixlore.dev>
+In-Reply-To: <424251@nixpkgs.nixlore.dev>
+References: <424251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424343/commits/939a0d0b00f0b124170a8e95c7ca078ad4c8743f
-X-GitHub-Login: jboynyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424251#issuecomment-3062692207
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iplotx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/iplotx/default.nix b/pkgs/development/python-modules/iplotx/default.nix
-index a4d0ae442fd2..bb7623222c28 100644
---- a/pkgs/development/python-modules/iplotx/default.nix
-+++ b/pkgs/development/python-modules/iplotx/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "iplotx";
--  version = "0.3.1";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fabilab";
-     repo = "iplotx";
-     tag = version;
--    hash = "sha256-3Nn/sz1yUaxhGFr0hMGoLEBF5pNs+tz/KpsGtKkYujo=";
-+    hash = "sha256-5piMXKr61F3euiCOlamZD7Iv6FQtrlbxwYYbZmD92Cg=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424251`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16222062721
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ntfy-sh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ntfy-sh
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ntfy-sh
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ntfy-sh

@@ -1,48 +1,112 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cowsql: 1.15.8 -> 1.15.9
-Date: Fri, 11 Jul 2025 21:19:04 +0000
-Message-ID: <424434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cowsql: 1.15.8 -> 1.15.9
+Date: Fri, 11 Jul 2025 21:19:05 +0000
+Message-ID: <424434.patch.2ed6f86266a5@nixpkgs.nixlore.dev>
+In-Reply-To: <424434@nixpkgs.nixlore.dev>
+References: <424434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424434/commits/2ed6f86266a54388cb21d5ab2800571169134254
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/cowsql/cowsql/compare/v1.15.8...v1.15.9
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/co/cowsql/37.patch    | 57 ------------------------------
+ pkgs/by-name/co/cowsql/package.nix | 10 ++----
+ 2 files changed, 2 insertions(+), 65 deletions(-)
+ delete mode 100644 pkgs/by-name/co/cowsql/37.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424434
-base-commit: 4bc0c95b427d8532a3994aea0522db44f8cce5f4
+diff --git a/pkgs/by-name/co/cowsql/37.patch b/pkgs/by-name/co/cowsql/37.patch
+deleted file mode 100644
+index 9f7eb84afc35..000000000000
+--- a/pkgs/by-name/co/cowsql/37.patch
++++ /dev/null
+@@ -1,57 +0,0 @@
+-From c0d7c99632ea2ee01066988708cbb41f335cbdc3 Mon Sep 17 00:00:00 2001
+-From: Brahmajit Das <listout@listout.xyz>
+-Date: Sat, 14 Jun 2025 00:18:38 +0530
+-Subject: [PATCH] src/lib/serialize.h: don't define double as float_t
+-
+-libuv with commit 85b526f makes uv.h include math.h for the definitions
+-of NAN/INFINITY. That header also defines the ISO C standard float_t
+-type. Now that that definition is in scope, the cowsql definition in
+-src/lib/serialize.h conflicts with it.
+-
+-Fixes: 451cff63b29366237a9502823299b05bbff8662b
+-Closes: https://github.com/cowsql/cowsql/issues/35
+-Signed-off-by: Brahmajit Das <listout@listout.xyz>
+----
+- src/lib/serialize.h | 8 ++++----
+- 1 file changed, 4 insertions(+), 4 deletions(-)
+-
+-diff --git a/src/lib/serialize.h b/src/lib/serialize.h
+-index 9fbd49c..a7f9147 100644
+---- a/src/lib/serialize.h
+-+++ b/src/lib/serialize.h
+-@@ -37,7 +37,7 @@ static_assert(sizeof(double) == sizeof(uint64_t),
+-  * Basic type aliases to used by macro-based processing.
+-  */
+- typedef const char *text_t;
+--typedef double float_t;
+-+typedef double cowsql_float;
+- typedef uv_buf_t blob_t;
+- 
+- /**
+-@@ -143,7 +143,7 @@ COWSQL_INLINE size_t int64__sizeof(const int64_t *value)
+- 	return sizeof(int64_t);
+- }
+- 
+--COWSQL_INLINE size_t float__sizeof(const float_t *value)
+-+COWSQL_INLINE size_t float__sizeof(const cowsql_float *value)
+- {
+- 	(void)value;
+- 	return sizeof(double);
+-@@ -190,7 +190,7 @@ COWSQL_INLINE void int64__encode(const int64_t *value, void **cursor)
+- 	*cursor += sizeof(int64_t);
+- }
+- 
+--COWSQL_INLINE void float__encode(const float_t *value, void **cursor)
+-+COWSQL_INLINE void float__encode(const cowsql_float *value, void **cursor)
+- {
+- 	*(uint64_t *)(*cursor) = ByteFlipLe64(*(uint64_t *)value);
+- 	*cursor += sizeof(uint64_t);
+-@@ -273,7 +273,7 @@ COWSQL_INLINE int int64__decode(struct cursor *cursor, int64_t *value)
+- 	return 0;
+- }
+- 
+--COWSQL_INLINE int float__decode(struct cursor *cursor, float_t *value)
+-+COWSQL_INLINE int float__decode(struct cursor *cursor, cowsql_float *value)
+- {
+- 	size_t n = sizeof(double);
+- 	if (n > cursor->cap) {
+diff --git a/pkgs/by-name/co/cowsql/package.nix b/pkgs/by-name/co/cowsql/package.nix
+index f7e19e77757e..538a46889ce1 100644
+--- a/pkgs/by-name/co/cowsql/package.nix
++++ b/pkgs/by-name/co/cowsql/package.nix
+@@ -13,21 +13,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cowsql";
+-  version = "1.15.8";
++  version = "1.15.9";
+ 
+   src = fetchFromGitHub {
+     owner = "cowsql";
+     repo = "cowsql";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rwTa9owtnkyI9OpUKLk6V7WbAkqlYucpGzPnHHvKW/A=";
++    hash = "sha256-7djVcozWklI/0KhDC20df+H3YQbodUZaXBnQT4Ug8oI=";
+   };
+ 
+-  patches = [
+-    # fix libuv changes. review removal in > 1.15.8
+-    # https://github.com/cowsql/cowsql/pull/37
+-    ./37.patch
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config

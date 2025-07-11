@@ -1,79 +1,227 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: telepresence2: package build incomplete
-Date: Fri, 11 Jul 2025 07:52:54 +0000
-Message-ID: <424252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.70.2 -> 1.70.3
+Date: Fri, 11 Jul 2025 07:54:24 +0000
+Message-ID: <424229.c3061100260@nixpkgs.nixlore.dev>
+In-Reply-To: <424229@nixpkgs.nixlore.dev>
+References: <424229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424252
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424229#issuecomment-3061100260
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 424229`
 
-The package build definition in nix uses the plain go builder. However, in recent versions of telepresence it is required to use the makefile to properly build the package. In particular, the current implementation fails to run `telepresence helm install` due to a missing file.
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16214369182
 
-### Steps to reproduce
+---
+### `x86_64-linux`
 
-* run: `telepresence helm install`
-* it will show this error: `telepresence helm install: error: unable to load built-in helm chart: open telepresence
--oss/k8s-defs.json`
+  :white_check_mark: 15 packages built:
 
-### Expected behaviour
+- backrest
+- celeste
+- deja-dup
+- git-annex-remote-rclone
+- librclone
+- prometheus-restic-exporter
+- python312Packages.rclone-python
+- python312Packages.rclone-python.dist
+- python313Packages.rclone-python
+- python313Packages.rclone-python.dist
+- rclone
+- rclone.man
+- restic
+- resticprofile
+- restique
 
-Telepresence should install the helm chart in a cluster.
+---
+### `aarch64-linux`
 
-### Screenshots
+  :white_check_mark: 15 packages built:
 
-_No response_
+- backrest
+- celeste
+- deja-dup
+- git-annex-remote-rclone
+- librclone
+- prometheus-restic-exporter
+- python312Packages.rclone-python
+- python312Packages.rclone-python.dist
+- python313Packages.rclone-python
+- python313Packages.rclone-python.dist
+- rclone
+- rclone.man
+- restic
+- resticprofile
+- restique
 
-### Relevant log output
+---
+### `x86_64-darwin` (sandbox = true)
 
-```console
+  :x: 4 packages failed to build:
 
-```
+- backrest
+- celeste
+- resticprofile
+- restique
 
-### Additional context
+  :white_check_mark: 10 packages built:
 
-The issue was confirmed in the upstream repository:
-https://github.com/telepresenceio/telepresence/issues/3911
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.34, NixOS, 25.05 (Warbler), 25.05.20250708.88983d4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `""`
- - nixpkgs: `/nix/store/qgycgcsahrjgyjxyb48izl0lm7r02b80-source`
-
-### Notify maintainers
-
-@mausch @Vilsol @wrbbz 
+- git-annex-remote-rclone
+- librclone
+- prometheus-restic-exporter
+- python312Packages.rclone-python
+- python312Packages.rclone-python.dist
+- python313Packages.rclone-python
+- python313Packages.rclone-python.dist
+- rclone
+- rclone.man
+- restic
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-darwin`
 
+backrest
+<pre>Building subPackage ./internal/orchestrator/logging
+Building subPackage ./internal/orchestrator/repo
+Building subPackage ./internal/orchestrator/tasks
+Building subPackage ./internal/protoutil
+Building subPackage ./internal/queue
+Building subPackage ./internal/resticinstaller
+Building subPackage ./internal/testutil
+Building subPackage ./pkg/restic
+Building subPackage ./test/helpers
+Building subPackage ./webui
+buildPhase completed in 4 minutes 26 seconds
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+panic: open /etc/protocols: operation not permitted
 
-### I assert that this issue is relevant for Nixpkgs
+goroutine 1 [running]:
+modernc.org/libc/honnef.co/go/netdb.init.0()
+	/nix/build/nix-build-backrest-1.8.1.drv-0/source/vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go:700 +0x70b
+FAIL	github.com/garethgeorge/backrest/internal/api	1.051s
+FAIL</pre>
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+resticprofile
+<pre>Building subPackage ./schedule
+Building subPackage ./schedule/mocks
+Building subPackage ./schtasks
+package github.com/creativeprojects/resticprofile/schtasks: build constraints exclude all Go files in /nix/build/nix-build-resticprofile-0.31.0.drv-0/source/schtasks
+Building subPackage ./shell
+Building subPackage ./shell/echo
+Building subPackage ./shell/mock
+Building subPackage ./systemd
+package github.com/creativeprojects/resticprofile/systemd: build constraints exclude all Go files in /nix/build/nix-build-resticprofile-0.31.0.drv-0/source/systemd
+Building subPackage ./term
+Building subPackage ./user
+Building subPackage ./util
+Building subPackage ./util/collect
+Building subPackage ./util/maybe
+Building subPackage ./util/shutdown
+Building subPackage ./util/templates
+Building subPackage ./win
+buildPhase completed in 4 minutes 15 seconds
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/424252
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 4 packages failed to build:
+
+- backrest
+- celeste
+- resticprofile
+- restique
+
+  :white_check_mark: 10 packages built:
+
+- git-annex-remote-rclone
+- librclone
+- prometheus-restic-exporter
+- python312Packages.rclone-python
+- python312Packages.rclone-python.dist
+- python313Packages.rclone-python
+- python313Packages.rclone-python.dist
+- rclone
+- rclone.man
+- restic
+
+---
+
+Error logs: `aarch64-darwin`
+
+backrest
+<pre>Building subPackage ./internal/orchestrator/logging
+Building subPackage ./internal/orchestrator/repo
+Building subPackage ./internal/orchestrator/tasks
+Building subPackage ./internal/protoutil
+Building subPackage ./internal/queue
+Building subPackage ./internal/resticinstaller
+Building subPackage ./internal/testutil
+Building subPackage ./pkg/restic
+Building subPackage ./test/helpers
+Building subPackage ./webui
+buildPhase completed in 2 minutes 1 seconds
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+panic: open /etc/protocols: operation not permitted
+
+goroutine 1 [running]:
+modernc.org/libc/honnef.co/go/netdb.init.0()
+	/nix/build/nix-build-backrest-1.8.1.drv-0/source/vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go:700 +0x648
+FAIL	github.com/garethgeorge/backrest/internal/api	0.028s
+FAIL</pre>
+
+celeste
+<pre>   Compiling webpki-roots v0.22.6
+   Compiling sea-query-derive v0.2.0
+   Compiling atoi v1.0.0
+   Compiling futures v0.3.30
+   Compiling gtk4-sys v0.5.5
+   Compiling crossbeam-queue v0.3.11
+   Compiling phf_shared v0.9.0
+   Compiling cssparser v0.27.2
+   Compiling ref-cast-impl v1.0.23
+   Compiling hashlink v0.8.4
+   Compiling malloc_buf v0.0.6
+   Compiling libloading v0.8.3
+   Compiling rustversion v1.0.17
+   Compiling dtoa v1.0.9
+   Compiling dotenvy v0.15.7
+   Compiling home v0.5.9
+   Compiling utf-8 v0.7.6
+   Compiling bindgen v0.68.1
+   Compiling hex v0.4.3
+   Compiling sqlx-core v0.6.3</pre>
+
+resticprofile
+<pre>Building subPackage ./schedule
+Building subPackage ./schedule/mocks
+Building subPackage ./schtasks
+package github.com/creativeprojects/resticprofile/schtasks: build constraints exclude all Go files in /nix/build/nix-build-resticprofile-0.31.0.drv-0/source/schtasks
+Building subPackage ./shell
+Building subPackage ./shell/echo
+Building subPackage ./shell/mock
+Building subPackage ./systemd
+package github.com/creativeprojects/resticprofile/systemd: build constraints exclude all Go files in /nix/build/nix-build-resticprofile-0.31.0.drv-0/source/systemd
+Building subPackage ./term
+Building subPackage ./user
+Building subPackage ./util
+Building subPackage ./util/collect
+Building subPackage ./util/maybe
+Building subPackage ./util/shutdown
+Building subPackage ./util/templates
+Building subPackage ./win
+buildPhase completed in 1 minutes 25 seconds
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }</pre>

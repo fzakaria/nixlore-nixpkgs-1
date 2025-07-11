@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
-Date: Fri, 11 Jul 2025 07:42:15 +0000
-Message-ID: <424105.rc2199932180@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 07:43:39 +0000
+Message-ID: <424105.rc2199935588@nixpkgs.nixlore.dev>
 In-Reply-To: <424105.patch.dc25b1af1ac1@nixpkgs.nixlore.dev>
 References: <424105@nixpkgs.nixlore.dev> <424105.patch.dc25b1af1ac1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2199932180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2199935588
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/temurin/default.nix b/pkgs/development/compilers/temurin/default.nix
 > @@ -0,0 +1,444 @@
 > [...]
-> +      configurePhase = ''
-> +        runHook preConfigure
+> +          --strip-debug \
+> +          --no-man-pages \
+> +          --no-header-files \
+> +          $COMPRESS_OPT \
+> +          --release-info ${jdk}/release
+> +      '';
 > +
-> +        if [ "${featureVersion}" = "21" ] || [ "${featureVersion}" = "23" ] || [ "${featureVersion}" = "24" ]; then
-> +          export SOURCE_DATE_EPOCH=315532802
-> +        fi
-> +
-> +        bash configure \
+> +      installPhase = ''
 
-`bash configure` ?
+Missing phase hooks

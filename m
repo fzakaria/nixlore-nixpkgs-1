@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ldapdomaindump: 0.9.4 -> 0.10.0-unstable-2025-04-06
-Date: Fri, 11 Jul 2025 15:03:34 +0000
-Message-ID: <418520.r3010651571@nixpkgs.nixlore.dev>
-In-Reply-To: <418520@nixpkgs.nixlore.dev>
-References: <418520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rimsort: init at 1.0.30
+Date: Fri, 11 Jul 2025 16:10:47 +0000
+Message-ID: <418507.rc2201146420@nixpkgs.nixlore.dev>
+In-Reply-To: <418507.rc2172275804@nixpkgs.nixlore.dev>
+References: <418507@nixpkgs.nixlore.dev> <418507.rc2172275804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418520#pullrequestreview-3010651571
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507#discussion_r2201146420
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/steam/default.nix b/pkgs/development/python-modules/steam/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    urllib3
+> +    vdf
+> +    gevent
+> +    protobuf
+> +    gevent-eventemitter
+> +    cachetools
+> +  ];
+> +
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+If that is the only change required, it might be worth it but if those changes pile up and up it is probably not. Your call in the end but tests are generally a good thing to have.

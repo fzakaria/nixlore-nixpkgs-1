@@ -1,48 +1,27 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] models-dev: init at 0-unstable-2025-07-14
-Date: Fri, 11 Jul 2025 18:33:30 +0000
-Message-ID: <424373.c3063327584@nixpkgs.nixlore.dev>
-In-Reply-To: <424373@nixpkgs.nixlore.dev>
-References: <424373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: Add `env` argument
+Date: Fri, 11 Jul 2025 18:36:03 +0000
+Message-ID: <424368.rc2201513567@nixpkgs.nixlore.dev>
+In-Reply-To: <424368.patch.d3e4f784aa1b@nixpkgs.nixlore.dev>
+References: <424368@nixpkgs.nixlore.dev> <424368.patch.d3e4f784aa1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424373#issuecomment-3063327584
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424368#discussion_r2201513567
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/test/haskell/env/default.nix b/pkgs/test/haskell/env/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  failures = lib.runTests {
+> +    testCanSetEnv = {
+> +      expr =
+> +        (withEnv {
+> +          PUPPY = "DOGGY";
+> +        }).env.PUPPY;
+> +      expected = "DOGGY";
+> +    };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 424373`
-Commit: `d719795f8f60fcfa7efb6f4973b1af3bfade15ee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- models-dev
+I think this should be doing something more clever to ensure that it's not just in passthru and actually lands in the derivation itself. Possibly `.drvAttrs` I think?

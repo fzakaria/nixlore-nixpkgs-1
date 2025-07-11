@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypiWirelessFirmware: unstable-2024-02-26 -> 0-unstable-2025-04-08
-Date: Fri, 11 Jul 2025 12:19:20 +0000
-Message-ID: <424263.r3010055899@nixpkgs.nixlore.dev>
-In-Reply-To: <424263@nixpkgs.nixlore.dev>
-References: <424263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.7.4 -> 0.8.2
+Date: Fri, 11 Jul 2025 12:20:42 +0000
+Message-ID: <424281.c3062109865@nixpkgs.nixlore.dev>
+In-Reply-To: <424281@nixpkgs.nixlore.dev>
+References: <424281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424263#pullrequestreview-3010055899
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424281#issuecomment-3062109865
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

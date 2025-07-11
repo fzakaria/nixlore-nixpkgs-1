@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] froide-govplan: 0-unstable-2025-01-27 -> 0-unstable-2025-06-25
-Date: Fri, 11 Jul 2025 09:10:02 +0000
-Message-ID: <422026.c3061401230@nixpkgs.nixlore.dev>
-In-Reply-To: <422026@nixpkgs.nixlore.dev>
-References: <422026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direnv: 2.36.0 -> 2.37.0
+Date: Fri, 11 Jul 2025 09:49:19 +0000
+Message-ID: <421905.merged.1752227359@nixpkgs.nixlore.dev>
+In-Reply-To: <421905@nixpkgs.nixlore.dev>
+References: <421905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422026#issuecomment-3061401230
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421905
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fido2 update broke several packages so this was the easiest way to keep this PR small :)
+Merged into master as 28a37dfa54a559ada54da91ee36010c51485c5b1.

@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvas-scanner: 23.20.2 -> 23.21.0
-Date: Fri, 11 Jul 2025 09:31:25 +0000
-Message-ID: <424265.merged.1752226285@nixpkgs.nixlore.dev>
-In-Reply-To: <424265@nixpkgs.nixlore.dev>
-References: <424265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gapless: 4.4 -> 4.5
+Date: Fri, 11 Jul 2025 09:36:31 +0000
+Message-ID: <424166.r3009517252@nixpkgs.nixlore.dev>
+In-Reply-To: <424166@nixpkgs.nixlore.dev>
+References: <424166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424265
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424166#pullrequestreview-3009517252
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 117b163b7844dca825a3b54fb473336126c55c9b.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

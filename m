@@ -1,46 +1,101 @@
-From: "thattemperature" <thattemperature@users.noreply.github.com>
+From: "thattemperature" <2719023332@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Package.tsplib95: init at 0.7.1
-Date: Fri, 11 Jul 2025 06:09:22 +0000
-Message-ID: <424236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Package.tsplib95: init at 0.7.1
+Date: Fri, 11 Jul 2025 06:09:23 +0000
+Message-ID: <424236.patch.97b958dc9ba9@nixpkgs.nixlore.dev>
+In-Reply-To: <424236@nixpkgs.nixlore.dev>
+References: <424236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424236/commits/97b958dc9ba9c9acfb1e6b75a2b7a419ca208e3e
 X-GitHub-Login: thattemperature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/tsplib95/default.nix       | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tsplib95/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424236
-base-commit: dd76278ca2d15eca1289ab1c4ca899ff16d36233
+diff --git a/pkgs/development/python-modules/tsplib95/default.nix b/pkgs/development/python-modules/tsplib95/default.nix
+new file mode 100644
+index 000000000000..1ac82c47d78e
+--- /dev/null
++++ b/pkgs/development/python-modules/tsplib95/default.nix
+@@ -0,0 +1,62 @@
++{
++  # Basic
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  # Build system
++  setuptools,
++  # Dependencies
++  click,
++  deprecated,
++  networkx,
++  tabulate,
++  # Test
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "tsplib95";
++  version = "0.7.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rhgrant10";
++    repo = "tsplib95";
++    tag = "v${version}";
++    hash = "sha256-rDKnfuauA9+mlgL6Prfz0uRP2rWxiQruXBj422/6Eak=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    click
++    deprecated
++    networkx
++    tabulate
++  ];
++
++  # Remove deprecated pytest-runner
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "'pytest-runner'," ""
++  '';
++
++  pythonRelaxDeps = [
++    "networkx"
++    "tabulate"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "tsplib95" ];
++
++  meta = {
++    description = "Library for working with TSPLIB 95 files.";
++    homepage = "https://github.com/rhgrant10/tsplib95";
++    mainProgram = "tsplib95";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ thattemperature ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9a5fa59e59dc..b3be2bf644fe 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18246,6 +18246,8 @@ self: super: with self; {
+ 
+   tskit = callPackage ../development/python-modules/tskit { };
+ 
++  tsplib95 = callPackage ../development/python-modules/tsplib95 { };
++
+   ttach = callPackage ../development/python-modules/ttach { };
+ 
+   ttfautohint-py = callPackage ../development/python-modules/ttfautohint-py { };

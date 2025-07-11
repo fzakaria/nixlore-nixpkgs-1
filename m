@@ -1,12 +1,12 @@
 From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] electron{-source,-bin,-chromedriver}: updates
-Date: Fri, 11 Jul 2025 13:39:43 +0000
-Message-ID: <422423.rc2200779040@nixpkgs.nixlore.dev>
-In-Reply-To: <422423.patch.6b8b928d24a1@nixpkgs.nixlore.dev>
-References: <422423@nixpkgs.nixlore.dev> <422423.patch.6b8b928d24a1@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 13:41:06 +0000
+Message-ID: <422423.rc2200782152@nixpkgs.nixlore.dev>
+In-Reply-To: <422423.rc2200779040@nixpkgs.nixlore.dev>
+References: <422423@nixpkgs.nixlore.dev> <422423.rc2200779040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422423#discussion_r2200779040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422423#discussion_r2200782152
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        "version": "36.6.0"
 > +        "version": "36.7.1"
 
-36.7.1 has been yeeted?
-curl: (22) The requested URL returned error: 404
-on https://github.com/electron/electron/archive/refs/tags/v36.7.1.tar.gz
+https://github.com/electron/electron/issues/47716

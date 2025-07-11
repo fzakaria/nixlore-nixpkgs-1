@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad: 1.9.7 -> 1.10.1
-Date: Wed, 18 Jun 2025 21:07:05 +0000
-Message-ID: <397553.closed.1750280825@nixpkgs.nixlore.dev>
-In-Reply-To: <397553@nixpkgs.nixlore.dev>
-References: <397553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.urllib3: add optional-dependencies.zstd; streamlink: add the decompress extra
+Date: Fri, 11 Jul 2025 16:59:14 +0000
+Message-ID: <397479.c3063053283@nixpkgs.nixlore.dev>
+In-Reply-To: <397479@nixpkgs.nixlore.dev>
+References: <397479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397553
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397479#issuecomment-3063053283
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased on top of #423997, separating version bump and this PR (since the version bump is trivial, and Streamlink works in a lot of cases without this PR).

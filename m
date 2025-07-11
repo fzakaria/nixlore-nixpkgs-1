@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tandoor-recipes: add 'database.createLocally'
-Date: Mon, 07 Jul 2025 14:58:05 +0000
-Message-ID: <403669.merged.1751900285@nixpkgs.nixlore.dev>
-In-Reply-To: <403669@nixpkgs.nixlore.dev>
-References: <403669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/device-tree: support out-of-tree device
+Date: Fri, 11 Jul 2025 11:09:46 +0000
+Message-ID: <403746.c3061846228@nixpkgs.nixlore.dev>
+In-Reply-To: <403746@nixpkgs.nixlore.dev>
+References: <403746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403669
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403746#issuecomment-3061846228
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da36112153075efa1163ad446d2b03d7550d8d26.
+cc @K900 may i have you attention on this pr.
+Keeping *.dtsi file adds up 26M to linux^dev (from 779M to 805M). However the benefical is obviouse for supporting out-of-tree boards. In fact the device-tree module is making use of those dtc include header files under linux^dev. https://github.com/NixOS/nixpkgs/blob/88983d4b665fb491861005137ce2b11a9f89f203/nixos/modules/hardware/device-tree.nix#L92-L108
+It's also reasonable to keep those *.dtsi file.

@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samschlegel" <samschlegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] peergos: 1.7.1 -> 1.8.0
-Date: Fri, 11 Jul 2025 06:05:32 +0000
-Message-ID: <424235.patch.6dab1fd5e77f@nixpkgs.nixlore.dev>
-In-Reply-To: <424235@nixpkgs.nixlore.dev>
-References: <424235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: fix krisp by using fhsEnv on linux
+Date: Fri, 11 Jul 2025 06:06:14 +0000
+Message-ID: <424232.rc2199705768@nixpkgs.nixlore.dev>
+In-Reply-To: <424232.patch.4d68add87c87@nixpkgs.nixlore.dev>
+References: <424232@nixpkgs.nixlore.dev> <424232.patch.4d68add87c87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424235/commits/6dab1fd5e77f1d5878c92de0a0b633db4730befd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424232#discussion_r2199705768
+X-GitHub-Login: samschlegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/peergos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
+> @@ -88,132 +89,164 @@ let
+> [...]
+> +      ${lib.optionalString enableAutoscroll ''
+> +        AUTOSCROLL_FLAGS="--enable-blink-features=MiddleClickAutoscroll"
+> +      ''}
+> +      
+> +      # Execute Discord
+> +      exec ${discordDir}/${binaryName} \
+> +        --no-sandbox \
+> +        --disable-gpu-sandbox \
 
-diff --git a/pkgs/by-name/pe/peergos/package.nix b/pkgs/by-name/pe/peergos/package.nix
-index a6153c9ae14c..191f3e1907df 100644
---- a/pkgs/by-name/pe/peergos/package.nix
-+++ b/pkgs/by-name/pe/peergos/package.nix
-@@ -41,12 +41,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "peergos";
--  version = "1.7.1";
-+  version = "1.8.0";
-   src = fetchFromGitHub {
-     owner = "Peergos";
-     repo = "web-ui";
-     rev = "v${version}";
--    hash = "sha256-gafFkHgTDBBon5fxjZwDGhEPyk6bp2XL4DxAWKtpWzo=";
-+    hash = "sha256-bvuJ/Z/GVBohUX7dgpx77QdWUEW0eI8FUAGUibOmaM0=";
-     fetchSubmodules = true;
-   };
- 
+Yeah, this definitely seems non-ideal lol. Hopefully there's some other way around the zygote/GPU launch issues?

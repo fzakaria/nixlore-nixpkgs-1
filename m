@@ -1,35 +1,61 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] .gitattributes: manage CRLF handling
-Date: Fri, 11 Jul 2025 14:35:47 +0000
-Message-ID: <424336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] .gitattributes: manage CRLF handling
+Date: Fri, 11 Jul 2025 14:35:48 +0000
+Message-ID: <424336.patch.abe1bcb0b91a@nixpkgs.nixlore.dev>
+In-Reply-To: <424336@nixpkgs.nixlore.dev>
+References: <424336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424336/commits/abe1bcb0b91a2e0430d31b47fd357aa92a2ca5da
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In certain circumstances, Git will munge line endings when it checks out and commits files.  This can result in difficult-to-debug errors when files are changed when they're checked out.  To avoid that problem, set .gitattributes such that Git will always use LF line endings for files it detects as text files.
+In certain circumstances, Git will munge line endings when it checks out
+and commits files.  This can result in difficult-to-debug errors when
+files are changed when they're checked out.  To avoid that problem, set
+.gitattributes such that Git will always use LF line endings for files
+it detects as text files.
 
-*.diff and *.patch files are excluded, as committed patch files may need to patch upstream source code that intentionally uses CRLF line endings.
-
-For the few other files that have been committed with CRLF line endings, normalise them to LF for consistency, having confirmed with `nixpkgs-review` that this doesn't result in any new build failures. (Although #424329 removes those few remaining files anyway...)
+*.diff and *.patch files are excluded, as committed patch files may need
+to patch upstream source code that intentionally uses CRLF line endings.
 
 Fixes #423762.
-
-## Things done
-
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .gitattributes | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424336
-base-commit: 92efecab2d92fbe6433a44df9d04b5b4465becb1
+diff --git a/.gitattributes b/.gitattributes
+index 32cd96ef9e2c..9b09a65c4fa4 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -18,3 +18,28 @@ nixos/modules/module-list.nix merge=union
+ # pkgs/top-level/all-packages.nix merge=union
+ 
+ ci/OWNERS linguist-language=CODEOWNERS
++
++# Avoid munging line endings when using Git for Windows, and instead keep files
++# using LF line endings.  This particularly affects scripts committed in the
++# nixpkgs repository.
++#
++# - `text` without `=auto` would mean "Git should always munge line endings on
++#   this file so there will never be a CRLF in the repository, and the line
++#   endings in the working directory should respect the local Git
++#   configuration."
++# - `text=auto` means "Git should try to work out if this file is a text file.
++#   If it is, it should do the line-ending munging as for `text`, and if it
++#   isn't, it should leave the file alone."
++# - `eol=lf` or `eol=crlf` means "Ignore any local configuration about how line
++#   endings normally work on this platform. This file should always and only
++#   have LF line endings in the repo (so if there's a CR in the repo, it's
++#   meant to be there in addition to any end-of-line mark), and the selected
++#   attribute is how the file should appear in the working directory.
++#
++# See https://github.com/NixOS/nixpkgs/issues/423762 for historical context.
++* text=auto eol=lf
++
++# Don't force LF line endings for diff/patch files, as they might be correctly
++# patching CRLF line endings from an upstream source package.
++*.diff !text !eol
++*.patch !text !eol

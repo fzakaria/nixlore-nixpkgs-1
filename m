@@ -1,21 +1,34 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ability to change xserver package
-Date: Fri, 11 Jul 2025 09:47:22 +0000
-Message-ID: <419940.c3061559602@nixpkgs.nixlore.dev>
-In-Reply-To: <419940@nixpkgs.nixlore.dev>
-References: <419940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocenaudio: 3.15 -> 3.15.2
+Date: Fri, 11 Jul 2025 18:13:35 +0000
+Message-ID: <419743.rc2201474812@nixpkgs.nixlore.dev>
+In-Reply-To: <419743.patch.536d3a238870@nixpkgs.nixlore.dev>
+References: <419743@nixpkgs.nixlore.dev> <419743.patch.536d3a238870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419940#issuecomment-3061559602
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419743#discussion_r2201474812
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think Ariadne Conill from Alpine made a really good point here: https://social.treehouse.systems/@ariadne/114768921289154195
+> diff --git a/pkgs/by-name/oc/ocenaudio/package.nix b/pkgs/by-name/oc/ocenaudio/package.nix
+> @@ -14,12 +14,12 @@
+> [...]
+> -  version = "3.15";
+> +  version = "3.15.1";
+>  
+>    src = fetchurl {
+>      name = "ocenaudio.deb";
+>      url = "https://www.ocenaudio.com/downloads/index.php/ocenaudio_debian12.deb?version=v${finalAttrs.version}";
+> -    hash = "sha256-MZjgdCBE+3dG6Ov+wwDKa/0Y8XIihwM50Gc/cgEf2FQ=";
+> +    hash = "sha256-kLEMLQwHvmBtP4OEMZUAvOaEI6aagBZBuYY00SUXISA=";
 
-> i don’t wish to wade through debates on whether parents of trans children should be lynched in order to ascertain relevant data for security maintenance of xlibre.  that is why i put a security hold on it in alpine.  we shouldn’t have to deal with that shit just to do our work on the security team…
+Seems like this URL is not stable :/
 
-The upstream's behavior is not only an issue for the direct distro maintainers, but given that we are talking about a component that sits deep in the stack this also involves folks like the security team who shouldn't have to be dealing with a downstream like this.
-
-Given that the issue "Ability to change the xserver package" is fulfilled thanks to overlays, and that therefore anybody can package XLibre outside of Nixpkgs, I vote for closing this issue
+```
+error: hash mismatch in fixed-output derivation '/nix/store/n7v8si2cvqy4iqgl2dv23yprwdajihpn-ocenaudio.deb.drv':
+        likely URL: https://www.ocenaudio.com/downloads/index.php/ocenaudio_debian12.deb?version=v3.15.1
+         specified: sha256-kLEMLQwHvmBtP4OEMZUAvOaEI6aagBZBuYY00SUXISA=
+            got:    sha256-sAsa/stC+OF7g7fNQGRT5x0GO0YKzH/lOPzWIZA0YsY=
+```

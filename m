@@ -1,13 +1,13 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cup-docker{,-noserver}: init at 3.4.0
-Date: Thu, 10 Jul 2025 17:35:18 +0000
-Message-ID: <412710.rc2198310316@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 03:58:48 +0000
+Message-ID: <412710.rc2199487401@nixpkgs.nixlore.dev>
 In-Reply-To: <412710.rc2196283159@nixpkgs.nixlore.dev>
 References: <412710@nixpkgs.nixlore.dev> <412710.rc2196283159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412710#discussion_r2198310316
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412710#discussion_r2199487401
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  web = stdenvNoCC.mkDerivation (finalAttrs: {
 
-Thanks for shining some light on this, @kuflierl.
-And yet, this is one of the reasons why you shouldn't yolo your own builder, at least not in nixpkgs.
+What makes this one so special is that bun acts a bit like a static site generator. IE no binaries. While sub-optimal i have determined that the output is highly reproducible. 
 
-You should have waited for a proper bun builder, e.g. #414837, to land and become available in nixpkgs instead of adding this FOD to nixpkgs.
-It would have literally been better if you had generated your own `package-lock.json` and used `buildNpmPackage` for this, especially for this very simple `package.json`.
+I have worked with pnpm packages in the past and do understand how that system works. I just don't want to roll my own custom solution when there is already a pr that is working on a general solution.
 
-Even going the route with per-platform-hashes would have been better. If you don't have access to a darwin machine, that's fine, most maintainers don't. You could have simply skipped darwin support and called it a day.
+This really is just a temporary solution till the bun dep-getter is added.
 
-This FOD is still a bad FOD which should not have been merged.
+> You should have waited for a proper bun builder
 
-> I even grepped for similar patterns for bun in nixpkgs before merging this.
-
-The existing bun FODs in nixpkgs are different and multistaged, as they should be.
+We do have a lot of bun packages. I see no reason why i should wait for a pr that isn't even merge ready and could slug around for months to come.

@@ -1,31 +1,54 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roblox-studio: init at 0.681.0.6810806
-Date: Fri, 11 Jul 2025 03:49:06 +0000
-Message-ID: <424118.r3008411973@nixpkgs.nixlore.dev>
-In-Reply-To: <424118@nixpkgs.nixlore.dev>
-References: <424118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: 0.3.9 -> 0.3.12
+Date: Fri, 11 Jul 2025 03:56:08 +0000
+Message-ID: <424204.c3060334275@nixpkgs.nixlore.dev>
+In-Reply-To: <424204@nixpkgs.nixlore.dev>
+References: <424204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424118#pullrequestreview-3008411973
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424204#issuecomment-3060334275
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 424118`
-Commit: `dbbe25883354cef9e30e9ceb2061bf08c61a85b5`
+Command: `nixpkgs-review pr 424204 --extra-nixpkgs-config '{ cudaSupport = true; }'`
+Commit: `25eb426efce930fe9d8002df1b938ee43d3e7413`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.llama-cpp-python
+- python312Packages.llama-cpp-python.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python313Packages.llama-cpp-python
+- python313Packages.llama-cpp-python.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.llama-cpp-python
+- python312Packages.llama-cpp-python.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python313Packages.llama-cpp-python
+- python313Packages.llama-cpp-python.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
-
-- roblox-studio
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+---
+### `aarch64-darwin`

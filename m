@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ibis-framework: disable duckdb test and implementation test
-Date: Fri, 11 Jul 2025 09:34:50 +0000
-Message-ID: <420628.c3061521205@nixpkgs.nixlore.dev>
-In-Reply-To: <420628@nixpkgs.nixlore.dev>
-References: <420628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: network.target depends on netdev service directly
+Date: Fri, 11 Jul 2025 11:37:50 +0000
+Message-ID: <421010.c3061951228@nixpkgs.nixlore.dev>
+In-Reply-To: <421010@nixpkgs.nixlore.dev>
+References: <421010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420628#issuecomment-3061521205
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421010#issuecomment-3061951228
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Marking as draft until the prerequisites land.
+> meta.maintainers in nixos/modules/tasks/network-interface-scripted.nix
 
-@sarahec are we still missing some?
+Done in https://github.com/NixOS/nixpkgs/pull/417150

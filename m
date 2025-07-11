@@ -1,48 +1,62 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.torchio: 0.20.17 -> 0.20.21
-Date: Fri, 11 Jul 2025 01:04:35 +0000
-Message-ID: <424196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.torchio: 0.20.17 -> 0.20.21
+Date: Fri, 11 Jul 2025 01:04:36 +0000
+Message-ID: <424196.patch.a02bc1dda104@nixpkgs.nixlore.dev>
+In-Reply-To: <424196@nixpkgs.nixlore.dev>
+References: <424196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424196/commits/a02bc1dda104106e463eed8eac48954e46b25e74
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Routine update; switch to `uv-build` ([changelog](https://github.com/TorchIO-project/torchio/compare/v0.20.17...v0.20.21)).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/development/python-modules/torchio/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424196
-base-commit: ede1a6a309bf46583cefaa517b7a3e3ab0c16fdf
+diff --git a/pkgs/development/python-modules/torchio/default.nix b/pkgs/development/python-modules/torchio/default.nix
+index b8955c65970b..b52fec6322f4 100644
+--- a/pkgs/development/python-modules/torchio/default.nix
++++ b/pkgs/development/python-modules/torchio/default.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+ 
+   # build-system
+-  hatchling,
++  uv-build,
+ 
+   # dependencies
+   deprecated,
+@@ -29,18 +29,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "torchio";
+-  version = "0.20.17";
++  version = "0.20.21";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TorchIO-project";
+     repo = "torchio";
+     tag = "v${version}";
+-    hash = "sha256-kZCbQGIkWmlXl25UviPrSDo0swCjWnvTTkBnxGI0Y7U=";
++    hash = "sha256-l2KQLZDxsP8Bjk/vPG2YbU+8Z6/lOvNvy9NYKTdW+cY=";
+   };
+ 
+   build-system = [
+-    hatchling
++    uv-build
+   ];
+ 
+   dependencies = [
+@@ -81,7 +81,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Medical imaging toolkit for deep learning";
+-    homepage = "https://torchio.readthedocs.io";
++    homepage = "https://docs.torchio.org";
+     changelog = "https://github.com/TorchIO-project/torchio/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.bcdarwin ];

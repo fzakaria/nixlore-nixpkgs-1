@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: add extraArgs option
-Date: Fri, 11 Jul 2025 00:06:50 +0000
-Message-ID: <423934.c3059622023@nixpkgs.nixlore.dev>
-In-Reply-To: <423934@nixpkgs.nixlore.dev>
-References: <423934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: use HTTPS sources where possible
+Date: Fri, 11 Jul 2025 01:40:20 +0000
+Message-ID: <423837.c3059914161@nixpkgs.nixlore.dev>
+In-Reply-To: <423837@nixpkgs.nixlore.dev>
+References: <423837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423934#issuecomment-3059622023
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423837#issuecomment-3059914161
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #424190
+I found one file that would not fetch (sweethome3d package), so I've removed it from the list.
+
+No idea about why nixpkgs-vet is now failing though.

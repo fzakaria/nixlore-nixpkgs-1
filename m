@@ -1,27 +1,29 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] [Backport release-25.05] opencode: 0.0.46 -> 0.2.33
-Date: Fri, 11 Jul 2025 18:15:33 +0000
-Message-ID: <424150.rc2201478031@nixpkgs.nixlore.dev>
-In-Reply-To: <424150.rc2200246748@nixpkgs.nixlore.dev>
-References: <424150@nixpkgs.nixlore.dev> <424150.rc2200246748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] models-dev: init at 0-unstable-2025-07-14
+Date: Fri, 11 Jul 2025 18:17:02 +0000
+Message-ID: <424373.rc2201479984@nixpkgs.nixlore.dev>
+In-Reply-To: <424373.patch.419678255eae@nixpkgs.nixlore.dev>
+References: <424373@nixpkgs.nixlore.dev> <424373.patch.419678255eae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424150#discussion_r2201478031
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424373#discussion_r2201479984
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -1,40 +1,187 @@
+> diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+> @@ -0,0 +1,112 @@
 > [...]
-> +    outputHashAlgo = "sha256";
-> +    outputHashMode = "recursive";
+> +    "aarch64-linux" = "sha256-nJgFnszwvknqA21uaqlGQQ1x+4ztKx0/tEvcNrv1LJg=";
+> +    "x86_64-darwin" = "sha256-Un6UxmvsmBuDdUwcWnu4qb0nPN1V1PFJi4VGVkNh/YU=";
+> +    "x86_64-linux" = "sha256-nlL+Ayacxz4fm404cABORSVGQcNxb3cB4mOezkrI90U=";
 > +  };
-> +
-> +  models-dev-data = fetchurl {
-> +    url = "https://models.dev/api.json";
-> +    sha256 = "sha256-igxQOC+Hz2FnXIW/S4Px9WhRuBhcIQIHO+7U8jHU1TQ=";
-> +  };
+> +in
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "models-dev";
+> +  version = "1295b9d";
 
-I’d prefer to add this as a new PR to `master` and then backport it. I’ve opened #424373—could you please take a look?
+```suggestion
+  version = "0-unstable-2025-07-11";
+```

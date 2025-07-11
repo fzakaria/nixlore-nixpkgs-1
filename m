@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: Use --replace-fail for substitutions
-Date: Fri, 11 Jul 2025 20:02:47 +0000
-Message-ID: <424364.merged.1752264167@nixpkgs.nixlore.dev>
-In-Reply-To: <424364@nixpkgs.nixlore.dev>
-References: <424364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] bruno: 2.6.1 -> 2.7.0
+Date: Fri, 11 Jul 2025 20:03:01 +0000
+Message-ID: <424386.r3011821273@nixpkgs.nixlore.dev>
+In-Reply-To: <424386@nixpkgs.nixlore.dev>
+References: <424386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424364
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424386#pullrequestreview-3011821273
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09657f8eb3d5a595dc769cb3a2701aa0028c0c57.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

@@ -1,8 +1,8 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tclPackages.tclcsv: init at 2.4.3
-Date: Fri, 11 Jul 2025 16:42:27 +0000
-Message-ID: <367887.closed.1752252147@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 16:42:31 +0000
+Message-ID: <367887.reopened.1752252151@nixpkgs.nixlore.dev>
 In-Reply-To: <367887@nixpkgs.nixlore.dev>
 References: <367887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

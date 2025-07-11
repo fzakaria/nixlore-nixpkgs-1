@@ -1,54 +1,20 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: 0.3.9 -> 0.3.12
-Date: Fri, 11 Jul 2025 03:56:08 +0000
-Message-ID: <424204.c3060334275@nixpkgs.nixlore.dev>
-In-Reply-To: <424204@nixpkgs.nixlore.dev>
-References: <424204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] janus-gateway: 1.3.1 -> 1.3.2
+Date: Fri, 11 Jul 2025 04:01:49 +0000
+Message-ID: <424217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424204#issuecomment-3060334275
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.05`, triggered by a label in #424047.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 424204 --extra-nixpkgs-config '{ cudaSupport = true; }'`
-Commit: `25eb426efce930fe9d8002df1b938ee43d3e7413`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.llama-cpp-python
-- python312Packages.llama-cpp-python.dist
-- python312Packages.llm-gguf
-- python312Packages.llm-gguf.dist
-- python313Packages.llama-cpp-python
-- python313Packages.llama-cpp-python.dist
-- python313Packages.llm-gguf
-- python313Packages.llm-gguf.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.llama-cpp-python
-- python312Packages.llama-cpp-python.dist
-- python312Packages.llm-gguf
-- python312Packages.llm-gguf.dist
-- python313Packages.llama-cpp-python
-- python313Packages.llama-cpp-python.dist
-- python313Packages.llm-gguf
-- python313Packages.llm-gguf.dist
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+GitHub: https://github.com/NixOS/nixpkgs/pull/424217
+base-commit: a70a12c75e13aa546c20ce0fe515de634d52c39e

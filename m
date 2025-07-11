@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarkus: 3.23.4 -> 3.24.4
-Date: Fri, 11 Jul 2025 18:10:34 +0000
-Message-ID: <424372.patch.8807211b192e@nixpkgs.nixlore.dev>
-In-Reply-To: <424372@nixpkgs.nixlore.dev>
-References: <424372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: Add `env` argument
+Date: Fri, 11 Jul 2025 18:10:57 +0000
+Message-ID: <424368.rc2201470554@nixpkgs.nixlore.dev>
+In-Reply-To: <424368.patch.d3e4f784aa1b@nixpkgs.nixlore.dev>
+References: <424368@nixpkgs.nixlore.dev> <424368.patch.d3e4f784aa1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424372/commits/8807211b192e4a26dd74ad706f190a5089c3f4b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424368#discussion_r2201470554
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quarkus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -553,6 +555,20 @@ let
+> [...]
+>        (lib.concatStringsSep " " testTargets);
+>  
+> +  env' =
+> +    {
+> +      LANG = "en_US.UTF-8"; # GHC needs the locale configured during the Haddock phase.
+> +    }
+> +    // optionalAttrs (stdenv.buildPlatform.libc == "glibc") {
+> +      LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
 
-diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
-index f91d1f1bec5e..e0ec3fc63f6d 100644
---- a/pkgs/by-name/qu/quarkus/package.nix
-+++ b/pkgs/by-name/qu/quarkus/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quarkus-cli";
--  version = "3.23.4";
-+  version = "3.24.4";
- 
-   src = fetchurl {
-     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
--    hash = "sha256-drN28p+tHCxvVFfBw+nlPZxtiF6sIseiW16/FxwxRLI=";
-+    hash = "sha256-MvLqKqFFrd3EV/9TEhYqn7lArWfNYzUg4UNUSFT2Nek=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+does this get included in the result? it's kind of weird that this is `buildInputs` equivalent whereas the one in the shell is `nativeBuildInputs`. I have no idea what the right semantics are.

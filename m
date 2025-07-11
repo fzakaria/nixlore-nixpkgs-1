@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angie: 1.9.1 -> 1.10.1
-Date: Fri, 11 Jul 2025 20:08:53 +0000
-Message-ID: <422574.c3063656739@nixpkgs.nixlore.dev>
-In-Reply-To: <422574@nixpkgs.nixlore.dev>
-References: <422574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] networkminer: 2.8 -> 3.0, .NET 6 -> .NET 8, refactor
+Date: Fri, 11 Jul 2025 21:32:00 +0000
+Message-ID: <422877.r3012069921@nixpkgs.nixlore.dev>
+In-Reply-To: <422877@nixpkgs.nixlore.dev>
+References: <422877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422574#issuecomment-3063656739
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422877#pullrequestreview-3012069921
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version has a bug with 'reuseport'. An update should be out soon.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

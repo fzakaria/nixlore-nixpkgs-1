@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conda-build: init at 25.5.0
-Date: Fri, 11 Jul 2025 16:13:01 +0000
-Message-ID: <423544.c3062891291@nixpkgs.nixlore.dev>
-In-Reply-To: <423544@nixpkgs.nixlore.dev>
-References: <423544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: fix cross-compilation issues
+Date: Fri, 11 Jul 2025 16:19:39 +0000
+Message-ID: <423545.merged.1752250779@nixpkgs.nixlore.dev>
+In-Reply-To: <423545@nixpkgs.nixlore.dev>
+References: <423545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423544#issuecomment-3062891291
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Finishing changes now.
-
-Update: I am nowhere close to being done with the conda-build tests.
+Merged into master as a4fd72001ab44553fe601934a350ac5bcfea4f79.

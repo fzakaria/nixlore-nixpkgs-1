@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.447 -> 3.2.450
-Date: Fri, 11 Jul 2025 10:29:31 +0000
-Message-ID: <424167.c3061710092@nixpkgs.nixlore.dev>
-In-Reply-To: <424167@nixpkgs.nixlore.dev>
-References: <424167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] firefox-{devedition,beta}-unwrapped: 141.0b5 -> 141.0b8
+Date: Fri, 11 Jul 2025 10:43:51 +0000
+Message-ID: <424260.merged.1752230631@nixpkgs.nixlore.dev>
+In-Reply-To: <424260@nixpkgs.nixlore.dev>
+References: <424260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424167#issuecomment-3061710092
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424260
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 424167`
-Commit: `03b2c5fe3d3ff4935551f291b06a4bc75b62b55c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkov
-- checkov.dist
+Merged into release-25.05 as 69df94e82213a885863d99ee827e38947d83f337.

@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
-Date: Fri, 11 Jul 2025 09:08:41 +0000
-Message-ID: <424105.rc2200153082@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 09:08:46 +0000
+Message-ID: <424105.rc2200153334@nixpkgs.nixlore.dev>
 In-Reply-To: <424105.rc2200102186@nixpkgs.nixlore.dev>
 References: <424105@nixpkgs.nixlore.dev> <424105.rc2200102186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2200153082
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2200153334
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            "macosx-aarch64-server-release";
 > +      };
 
-Thank for your suggestion @drupol
+I also think that. Thank you!

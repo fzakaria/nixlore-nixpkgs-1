@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dotnet: july 2025 updates for dotnet 8/9
-Date: Fri, 11 Jul 2025 21:34:31 +0000
-Message-ID: <424312.c3063918157@nixpkgs.nixlore.dev>
-In-Reply-To: <424312@nixpkgs.nixlore.dev>
-References: <424312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: Add `env` argument
+Date: Fri, 11 Jul 2025 21:35:01 +0000
+Message-ID: <424368.rc2201916260@nixpkgs.nixlore.dev>
+In-Reply-To: <424368.rc2201584038@nixpkgs.nixlore.dev>
+References: <424368@nixpkgs.nixlore.dev> <424368.rc2201584038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424312#issuecomment-3063918157
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424368#discussion_r2201916260
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+> @@ -223,6 +223,12 @@ If `null` (which is the default value), the one included in `src` is used.
+>  `editedCabalFile`
+>  : `sha256` hash of the cabal file identified by `revision` or `null`.
+>  
+> +`env`
+> +: Extra environment variables to set during the build.
+> +These will also be set in the [`passthru.env` attribute in the returned
+> +derivation](#haskell-development-environments), but will not be set in a
+> +[`shellFor`](#haskell-shellFor) that includes this package.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-424312-to-release-25.05 origin/release-25.05
-cd .worktree/backport-424312-to-release-25.05
-git switch --create backport-424312-to-release-25.05
-git cherry-pick -x c20e069e58099b912bfa342fbb568350e74793aa afedda5dda221bbc5b828e6f52f3693fdc26ed00 f1decc9abe9fa3ae29d84e8b8ee84613220025ff 93a23fe32c0d6fe8960da2cb65a1315ac20cc175 95afbf497426b1be679844c1ef8dbb6f76f799a6
-```
+The `passthru.env` is supposed to reflect the build environment as much as possible, so I think it makes sense to set environment variables that are used in the build there as well.
+
+`shellFor` doesn't include environment variables set in the builds, and it's pretty easy to imagine environment variables conflicting between different packages, so I think it makes sense to keep that unchanged (at least for now). It'd also be pretty easy to just do `hsPkgs.shellFor ({ ... } // hsPkgs.my-package.env)` in order to get the environment variables for a particular package into the shell.

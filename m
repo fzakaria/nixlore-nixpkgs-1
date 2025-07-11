@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-git: 0.9.0 -> 0.10.0, modernize
-Date: Fri, 11 Jul 2025 21:41:49 +0000
-Message-ID: <424430.c3063945948@nixpkgs.nixlore.dev>
-In-Reply-To: <424430@nixpkgs.nixlore.dev>
-References: <424430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.12.2 -> 0.12.3
+Date: Fri, 11 Jul 2025 21:42:26 +0000
+Message-ID: <424324.c3063949804@nixpkgs.nixlore.dev>
+In-Reply-To: <424324@nixpkgs.nixlore.dev>
+References: <424324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424430#issuecomment-3063945948
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424324#issuecomment-3063949804
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,77 +16,84 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 424430`
+Command: `nixpkgs-review pr 424324`
 
-Logs: https://github.com/FedericoSchonborn/nixpkgs-review-gha/actions/runs/16229904909
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16229913154
 
-Download packages from cache:
+---
+### `x86_64-linux`
 
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-424430-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://federicoschonborn.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  federicoschonborn.cachix.org-1:3uSAhXsNaOB0W3fRWBU4lVfHCCEXVPo4DMo2gnX1QGw=
-  ' \
-  /nix/store/nncj1k829nb6jgbcg1bk5znjg00l4m4m-guile-git-0.10.0 \
-  /nix/store/36b8n8g15p3qbd78g5bxv03d2v7yzdl5-guix-1.4.0-unstable-2025-06-24
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-424430-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://federicoschonborn.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  federicoschonborn.cachix.org-1:3uSAhXsNaOB0W3fRWBU4lVfHCCEXVPo4DMo2gnX1QGw=
-  ' \
-  /nix/store/jf25c9islgppk0439k1zpal54gmz2k80-guile-git-0.10.0
-```
+  :white_check_mark: 1 package built:
+
+- ruff
+
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- guile-git
-- guix
+- ruff
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- guile-git
+- ruff
+
+---
+
+Error logs: `x86_64-darwin`
+
+ruff
+<pre>────────────┬───────────────────────────────────────────────────────────────────
+    0       │-/home/ferris/project/code.py:1:1: E902 Permission denied (os error 13)
+    1       │-/home/ferris/project/notebook.ipynb:1:1: E902 Permission denied (os error 13)
+    2       │-/home/ferris/project/pyproject.toml:1:1: E902 Permission denied (os error 13)
+          0 │+/home/ferris/project/notebook.ipynb:1:1: SyntaxError: Expected a Jupyter Notebook, which must be internally stored as JSON, but this file isn't valid JSON: EOF while parsing a value at line 1 column 0
+────────────┴───────────────────────────────────────────────────────────────────
+To update snapshots run `cargo insta review`
+Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+
+thread 'commands::check::test::unreadable_files' panicked at /nix/build/nix-build-ruff-0.12.3.drv-5755-3932073055/ruff-0.12.3-vendor/insta-1.43.1/src/runtime.rs:679:13:
+snapshot assertion for 'E902_E902.py' failed in line 298
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    commands::check::test::unreadable_files
+
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.69s
+
+error: test failed, to rerun pass `-p ruff --lib`</pre>
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :x: 1 package failed to build:
 
-- guile-git
+- ruff
 
 ---
 
 Error logs: `aarch64-darwin`
 
-guile-git
-<pre>PASS: tests/submodule.scm - submodule-update
-PASS: tests/submodule.scm - submodule-update with options
-make[2]: Leaving directory '/nix/build/nix-build-guile-git-0.10.0.drv-5829-3886098835/source'
-make[1]: *** [Makefile:1125: check-TESTS] Error 2
-make[1]: *** Waiting for unfinished jobs....
-PASS: git_diff_hunk
-PASS: git_config_entry
-PASS: git_proxy_options
-PASS: git_indexer_progress
-PASS: git_remote_callbacks
-PASS: git_fetch_options
-PASS: git_checkout_options
-PASS: git_clone_options
-PASS: git_submodule_update_options
-PASS: git_remote_head
-PASS: git_describe_options
-PASS: git_describe_format_options
-PASS: git_diff_options
-make[1]: Leaving directory '/nix/build/nix-build-guile-git-0.10.0.drv-5829-3886098835/source'
-make: *** [Makefile:1332: check-am] Error 2</pre>
+ruff
+<pre>────────────┬───────────────────────────────────────────────────────────────────
+    0       │-/home/ferris/project/code.py:1:1: E902 Permission denied (os error 13)
+    1       │-/home/ferris/project/notebook.ipynb:1:1: E902 Permission denied (os error 13)
+    2       │-/home/ferris/project/pyproject.toml:1:1: E902 Permission denied (os error 13)
+          0 │+/home/ferris/project/notebook.ipynb:1:1: SyntaxError: Expected a Jupyter Notebook, which must be internally stored as JSON, but this file isn't valid JSON: EOF while parsing a value at line 1 column 0
+────────────┴───────────────────────────────────────────────────────────────────
+To update snapshots run `cargo insta review`
+Stopped on the first failure. Run `cargo insta test` to run all snapshots.
+
+thread 'commands::check::test::unreadable_files' panicked at /nix/build/nix-build-ruff-0.12.3.drv-5332-3570659094/ruff-0.12.3-vendor/insta-1.43.1/src/runtime.rs:679:13:
+snapshot assertion for 'E902_E902.py' failed in line 298
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+failures:
+    commands::check::test::unreadable_files
+
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+
+error: test failed, to rerun pass `-p ruff --lib`</pre>

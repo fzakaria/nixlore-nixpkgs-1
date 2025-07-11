@@ -1,29 +1,20 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .gitattributes: manage CRLF handling
-Date: Fri, 11 Jul 2025 15:32:13 +0000
-Message-ID: <424336.rc2201039394@nixpkgs.nixlore.dev>
-In-Reply-To: <424336.rc2200908522@nixpkgs.nixlore.dev>
-References: <424336@nixpkgs.nixlore.dev> <424336.rc2200908522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] tmc-cli: init at 1.1.2
+Date: Fri, 11 Jul 2025 15:33:27 +0000
+Message-ID: <424346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424336#discussion_r2201039394
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424346
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.gitattributes b/.gitattributes
-> @@ -18,3 +18,15 @@ nixos/modules/module-list.nix merge=union
-> [...]
->  ci/OWNERS linguist-language=CODEOWNERS
-> +
-> +# Avoid munging line endings when using Git for Windows, and instead keep files
-> +# using LF line endings.  This particularly affects scripts committed in the
-> +# nixpkgs repository.
-> +#
-> +# See https://github.com/NixOS/nixpkgs/issues/423762 for historical context.
-> +* text=auto eol=lf
+Bot-based backport to `release-25.05`, triggered by a label in #422351.
 
-I would personally prefer that there's some way to catch new CRLF files instead of auto normalizing, so there's no chance of confusion... but this is a *very* minor concern (since IIUC ofborg would catch it if it were a problem)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-i would say it fixes #423762
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424346
+base-commit: 4f875a2452d169eb88e900dd3f88a6126e35f6e5

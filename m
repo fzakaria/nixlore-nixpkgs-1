@@ -1,47 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sovemi" <220268909+sovemi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] e-search: init at 15.0.1
-Date: Fri, 11 Jul 2025 02:52:17 +0000
-Message-ID: <424210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tuynia
+Date: Fri, 11 Jul 2025 02:52:18 +0000
+Message-ID: <424210.patch.890032d17042@nixpkgs.nixlore.dev>
+In-Reply-To: <424210@nixpkgs.nixlore.dev>
+References: <424210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424210/commits/890032d17042f4e607efad4dc5ead1d52a644ba5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## eSearch
-
-### Description
-
-eSearch is an Electron-based desktop application that integrates screenshot capture, offline and online OCR, real-time translation, reverse image search, and advanced screen recording into a single tool. Designed to bring mobile-style smart search and annotation capabilities to desktops, eSearch offers rich features such as selectable region capture with annotation, multi-language OCR support, AI-powered translation with customizable engines, screen overlays, and supercharged recording with cursor tracking.
-
-### Key features:
-
-* Flexible screenshot capture with annotation, scrolling capture, and beautification
-* Offline OCR with PaddleOCR supporting multiple languages and scripts
-* Real-time translation via AI models
-* Screen recording with zoom, cursor highlights, virtual backgrounds, and editing
-* Reverse image search
-* Screen overlay windows for magnification and annotations
-* System tray integration
-
-### Dependencies:
-
-* Electron (for UI)
-* ONNX Runtime (for model execution)
-* PaddleOCR models
-
-Resolves #420381
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/424210
-base-commit: 6ab102c75cad17edae2171feac63b8bf8a825a15
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3259e4ac12b0..11cab346c2e2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -25972,6 +25972,11 @@
+     githubId = 57819359;
+     name = "Binh Nguyen";
+   };
++  tuynia = {
++    github = "sovemi";
++    githubId = 220268909;
++    name = "Qylia Vorlaque";
++  };
+   tv = {
+     email = "tv@krebsco.de";
+     github = "4z3";

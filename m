@@ -1,19 +1,16 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: increase limit of PR reviewers and assign first few if too many
-Date: Fri, 11 Jul 2025 15:25:24 +0000
-Message-ID: <422380.c3062735253@nixpkgs.nixlore.dev>
-In-Reply-To: <422380@nixpkgs.nixlore.dev>
-References: <422380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmc-cli: init at 1.1.2
+Date: Fri, 11 Jul 2025 15:33:28 +0000
+Message-ID: <422351.c3062761497@nixpkgs.nixlore.dev>
+In-Reply-To: <422351@nixpkgs.nixlore.dev>
+References: <422351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422380#issuecomment-3062735253
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422351#issuecomment-3062761497
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potential options other than random selection:
-
-*  Select all the teams from the set, pick 15 random ones if there are more than 15 (impossible currently, since there are not more than 15 teams), ping those, and then randomize the individual owners for any remaining slots. The rationale is that organized teams like the security team are usually more important to get pinged.
-
-* Select 15 owners deterministically based on how early they appear in `ci/OWNERS`, i.e., we will always prefer pinging an owner that appears earlier in the file if we have to pick. It’s already mostly ordered by importance, we could codify that explicitly.
+Successfully created backport PR for `release-25.05`:
+- #424346

@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datadog: 0.51.0 -> 0.52.0
-Date: Fri, 11 Jul 2025 16:31:05 +0000
-Message-ID: <423845.r3011045267@nixpkgs.nixlore.dev>
-In-Reply-To: <423845@nixpkgs.nixlore.dev>
-References: <423845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] tclPackages.zesty: 0.1 -> 0.2
+Date: Fri, 11 Jul 2025 16:35:13 +0000
+Message-ID: <423977.merged.1752251713@nixpkgs.nixlore.dev>
+In-Reply-To: <423977@nixpkgs.nixlore.dev>
+References: <423977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423845#pullrequestreview-3011045267
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423977
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into release-25.05 as 97ad0d00c360890ce3cd2d8ec2877c5b6dbee732.

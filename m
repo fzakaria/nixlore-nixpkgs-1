@@ -1,15 +1,17 @@
-From: "34j" <34j@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] genei-fonts: init
-Date: Fri, 11 Jul 2025 03:34:15 +0000
-Message-ID: <424024.c3060255676@nixpkgs.nixlore.dev>
-In-Reply-To: <424024@nixpkgs.nixlore.dev>
-References: <424024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janus-gateway: 1.3.1 -> 1.3.2
+Date: Fri, 11 Jul 2025 04:00:40 +0000
+Message-ID: <424047.r3008441921@nixpkgs.nixlore.dev>
+In-Reply-To: <424047@nixpkgs.nixlore.dev>
+References: <424047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424024#issuecomment-3060255676
-X-GitHub-Login: 34j
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424047#pullrequestreview-3008441921
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-vet
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

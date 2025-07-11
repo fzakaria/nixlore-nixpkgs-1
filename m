@@ -1,39 +1,30 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brltty: fix cross-compilation issues
-Date: Fri, 11 Jul 2025 16:11:11 +0000
-Message-ID: <423545.c3062885893@nixpkgs.nixlore.dev>
-In-Reply-To: <423545@nixpkgs.nixlore.dev>
-References: <423545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogh: init at 361
+Date: Fri, 11 Jul 2025 16:11:37 +0000
+Message-ID: <423177.rc2201149578@nixpkgs.nixlore.dev>
+In-Reply-To: <423177.patch.82ec74d15ce4@nixpkgs.nixlore.dev>
+References: <423177@nixpkgs.nixlore.dev> <423177.patch.82ec74d15ce4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545#issuecomment-3062885893
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#discussion_r2201149578
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    strictDeps = true;
+> +
+> +    nativeBuildInputs = [ makeWrapper ];
+> +
+> +    buildInputs = [ ncurses ];
+> +
+> +    meta = {
+> +      description = "Collection of color schemes for various terminal emulators, including Gnome Terminal, Pantheon Terminal, Tilix, XFCE4 Terminal and iTerm on macOS";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 423545`
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16224487798
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- brltty
-- orca
-- pantheon.elementary-session-settings
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- brltty
-- orca
-- pantheon.elementary-session-settings
+this description is kinda long, maybe save listing the support terminals for the long description?
+```suggestion
+      description = "Collection of color schemes for various terminal emulators";
+```

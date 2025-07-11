@@ -1,28 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "FooBarQuaxx" <FooBarQuaxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidyPackages: modernize and clean up
-Date: Fri, 11 Jul 2025 22:07:15 +0000
-Message-ID: <424443.rc2201962062@nixpkgs.nixlore.dev>
-In-Reply-To: <424443.patch.0c1a3a55ca00@nixpkgs.nixlore.dev>
-References: <424443@nixpkgs.nixlore.dev> <424443.patch.0c1a3a55ca00@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix path to agent-bootstrapper.jar for gocd agent.
+Date: Fri, 11 Jul 2025 22:17:42 +0000
+Message-ID: <424445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424443#discussion_r2201962062
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424445
+X-GitHub-Login: FooBarQuaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mopidy/mopidy.nix b/pkgs/applications/audio/mopidy/mopidy.nix
-> @@ -50,25 +50,26 @@ pythonPackages.buildPythonApplication rec {
-> [...]
-> +      gst-python
-> +      pygobject3
-> +      pykka
-> +      requests
-> +      setuptools
-> +      tornado
-> +    ]
-> +    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ dbus-python ];
+Add missing lib component in agent-bootstrapper.jar gocd-agent service script path.
 
-I swapped `lib.optional` for `lib.optionals`.
-I can revert this, but I find it more readable as `lib.optionals`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424445
+base-commit: db3df9f9195d7dcec7111e9b6b01353086d18528

@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] questdb: 8.3.3 -> 9.0.1
-Date: Fri, 11 Jul 2025 17:43:36 +0000
-Message-ID: <424317.c3063193347@nixpkgs.nixlore.dev>
-In-Reply-To: <424317@nixpkgs.nixlore.dev>
-References: <424317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] [Backport release-25.05] opencode: 0.0.46 -> 0.2.33
+Date: Fri, 11 Jul 2025 17:43:59 +0000
+Message-ID: <424150.rc2201431404@nixpkgs.nixlore.dev>
+In-Reply-To: <424150.rc2200246748@nixpkgs.nixlore.dev>
+References: <424150@nixpkgs.nixlore.dev> <424150.rc2200246748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424317#issuecomment-3063193347
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424150#discussion_r2201431404
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI @jakub-pravda: you cannot be added as a reveiwer because you haven't accepted your invitation to the NixOS org. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to fix this.
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -1,40 +1,187 @@
+> [...]
+> +    outputHashAlgo = "sha256";
+> +    outputHashMode = "recursive";
+> +  };
+> +
+> +  models-dev-data = fetchurl {
+> +    url = "https://models.dev/api.json";
+> +    sha256 = "sha256-igxQOC+Hz2FnXIW/S4Px9WhRuBhcIQIHO+7U8jHU1TQ=";
+> +  };
+
+Ok, do it within this PR, sort commits accordingly.

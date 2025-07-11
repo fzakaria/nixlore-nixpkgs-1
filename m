@@ -1,35 +1,17 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] networkminer: 2.8 -> 3.0, .NET 6 -> .NET 8, refactor
-Date: Fri, 11 Jul 2025 21:35:56 +0000
-Message-ID: <422877.c3063920402@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 21:36:32 +0000
+Message-ID: <422877.r3012075921@nixpkgs.nixlore.dev>
 In-Reply-To: <422877@nixpkgs.nixlore.dev>
 References: <422877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422877#issuecomment-3063920402
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422877#pullrequestreview-3012075921
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 422877`
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16230152116
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- networkminer
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- networkminer
+Reviewed-by: corngood <corngood@users.noreply.github.com>

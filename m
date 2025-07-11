@@ -1,17 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.optree: 0.14.1 -> 0.16.0
-Date: Fri, 11 Jul 2025 09:12:44 +0000
-Message-ID: <424084.c3061416227@nixpkgs.nixlore.dev>
-In-Reply-To: <424084@nixpkgs.nixlore.dev>
-References: <424084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
+Date: Fri, 11 Jul 2025 09:13:31 +0000
+Message-ID: <424105.rc2200166569@nixpkgs.nixlore.dev>
+In-Reply-To: <424105.rc2199932180@nixpkgs.nixlore.dev>
+References: <424105@nixpkgs.nixlore.dev> <424105.rc2199932180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424084#issuecomment-3061416227
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2200166569
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is my bot still getting first time contribution labels?! It's got several merged PRs at this point.
+> diff --git a/pkgs/development/compilers/temurin/default.nix b/pkgs/development/compilers/temurin/default.nix
+> @@ -0,0 +1,444 @@
+> [...]
+> +      configurePhase = ''
+> +        runHook preConfigure
+> +
+> +        if [ "${featureVersion}" = "21" ] || [ "${featureVersion}" = "23" ] || [ "${featureVersion}" = "24" ]; then
+> +          export SOURCE_DATE_EPOCH=315532802
+> +        fi
+> +
+> +        bash configure \
 
-I assume that's because of a misconfiguration of the git author settings. Aka the created commits can't be matched up with the bot's github account. I assume the email must match for that to happen (?). Maybe you can use the respective github-no-reply-email (each user has one for that purpose, IIRC) for the bot to commit with?
+For this point, I've tested several approaches and I like to keep it simple.
+The idea of ​​modifying the file and making it executable is to simply remove bash configure for ./configure.
+
+Initially, I wanted to use: `configureFlags = [`
+
+But I don't rule out the fact that there may be a better approach than mine.

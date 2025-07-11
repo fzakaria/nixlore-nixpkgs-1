@@ -1,17 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildDenoPackage: init
-Date: Fri, 11 Jul 2025 15:21:48 +0000
-Message-ID: <419255.c3062724485@nixpkgs.nixlore.dev>
-In-Reply-To: <419255@nixpkgs.nixlore.dev>
-References: <419255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dsym: init at 1.0.3
+Date: Fri, 11 Jul 2025 18:18:32 +0000
+Message-ID: <419494.rc2201483122@nixpkgs.nixlore.dev>
+In-Reply-To: <419494.patch.f478eeb42421@nixpkgs.nixlore.dev>
+References: <419494@nixpkgs.nixlore.dev> <419494.patch.f478eeb42421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419255#issuecomment-3062724485
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419494#discussion_r2201483122
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this not inevitably happen? I need to parse the lockfile at least for the list of packages. 'depending" on that I construct FODs. Why does it matter wether I use the hashes from the lockfile or not?
+> diff --git a/result b/result
+> @@ -0,0 +1 @@
+> +/nix/store/dqxx91cb2kcynpyjyjf6443wflxg3kkg-vm-test-run-dsym
 
-Right. That’s not something we can do in Nixpkgs and not something the Rust or NPM fetchers do. They create a single FOD that does all the downloads based on the `Cargo.lock` file – that means that the dependency on the lock file is only at build time, not eval time, which avoids IFD. The hash then covers that single FOD.
+Please don't commit `./result`. You probably should set up a sane global `.gitignore` or respect the projects `.gitignore` which includes:
+```gitignore
+result
+result-*
+```

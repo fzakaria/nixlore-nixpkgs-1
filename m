@@ -1,15 +1,17 @@
-From: "34j" <34j@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] genei-fonts: init
-Date: Fri, 11 Jul 2025 11:20:26 +0000
-Message-ID: <424024.closed.1752232826@nixpkgs.nixlore.dev>
-In-Reply-To: <424024@nixpkgs.nixlore.dev>
-References: <424024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-weasyprint: init at 2.4.0
+Date: Fri, 11 Jul 2025 11:20:55 +0000
+Message-ID: <424011.c3061879864@nixpkgs.nixlore.dev>
+In-Reply-To: <424011@nixpkgs.nixlore.dev>
+References: <424011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424024
-X-GitHub-Login: 34j
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424011#issuecomment-3061879864
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You did not, only interactive rebase lets you squash commits. 
+
+Or you should've `commit --amend`

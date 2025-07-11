@@ -1,62 +1,47 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: 0.3.9 -> 0.3.12
-Date: Fri, 11 Jul 2025 02:41:30 +0000
-Message-ID: <424204.c3060111724@nixpkgs.nixlore.dev>
-In-Reply-To: <424204@nixpkgs.nixlore.dev>
-References: <424204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] e-search: init at 15.0.1
+Date: Fri, 11 Jul 2025 02:52:17 +0000
+Message-ID: <424210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424204#issuecomment-3060111724
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424210
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## eSearch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### Description
 
-Command: `nixpkgs-review pr 424204`
-Commit: `25eb426efce930fe9d8002df1b938ee43d3e7413`
+eSearch is an Electron-based desktop application that integrates screenshot capture, offline and online OCR, real-time translation, reverse image search, and advanced screen recording into a single tool. Designed to bring mobile-style smart search and annotation capabilities to desktops, eSearch offers rich features such as selectable region capture with annotation, multi-language OCR support, AI-powered translation with customizable engines, screen overlays, and supercharged recording with cursor tracking.
 
----
-### `x86_64-linux`
+### Key features:
 
-  :white_check_mark: 8 packages built:
+* Flexible screenshot capture with annotation, scrolling capture, and beautification
+* Offline OCR with PaddleOCR supporting multiple languages and scripts
+* Real-time translation via AI models
+* Screen recording with zoom, cursor highlights, virtual backgrounds, and editing
+* Reverse image search
+* Screen overlay windows for magnification and annotations
+* System tray integration
 
-- python312Packages.llama-cpp-python
-- python312Packages.llama-cpp-python.dist
-- python312Packages.llm-gguf
-- python312Packages.llm-gguf.dist
-- python313Packages.llama-cpp-python
-- python313Packages.llama-cpp-python.dist
-- python313Packages.llm-gguf
-- python313Packages.llm-gguf.dist
+### Dependencies:
 
----
-### `x86_64-darwin`
+* Electron (for UI)
+* ONNX Runtime (for model execution)
+* PaddleOCR models
 
-  :white_check_mark: 8 packages built:
+Resolves #420381
 
-- python312Packages.llama-cpp-python
-- python312Packages.llama-cpp-python.dist
-- python312Packages.llm-gguf
-- python312Packages.llm-gguf.dist
-- python313Packages.llama-cpp-python
-- python313Packages.llama-cpp-python.dist
-- python313Packages.llm-gguf
-- python313Packages.llm-gguf.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.llama-cpp-python
-- python312Packages.llama-cpp-python.dist
-- python312Packages.llm-gguf
-- python312Packages.llm-gguf.dist
-- python313Packages.llama-cpp-python
-- python313Packages.llama-cpp-python.dist
-- python313Packages.llm-gguf
-- python313Packages.llm-gguf.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/424210
+base-commit: 6ab102c75cad17edae2171feac63b8bf8a825a15

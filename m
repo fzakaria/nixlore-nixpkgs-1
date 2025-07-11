@@ -1,32 +1,137 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] osu-lazer-bin: fix update script
-Date: Fri, 11 Jul 2025 09:49:03 +0000
-Message-ID: <424275.patch.8c2c536ad58a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] osu-lazer: 2025.607.0 -> 2025.710.0
+Date: Fri, 11 Jul 2025 09:49:04 +0000
+Message-ID: <424275.patch.d42c0ceb44d8@nixpkgs.nixlore.dev>
 In-Reply-To: <424275@nixpkgs.nixlore.dev>
 References: <424275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424275/commits/8c2c536ad58a81935a7d4ac82366cd1f864b5727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424275/commits/d42c0ceb44d843ae0a0aa508086015a518222742
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a468be49a81c2b16d122c15160ff94e20003b51c)
+(cherry picked from commit 11f7489365a7cab51c7b367c6c40b28d23c830e1)
 ---
- pkgs/by-name/os/osu-lazer-bin/update.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/os/osu-lazer/deps.json   | 30 +++++++++------------------
+ pkgs/by-name/os/osu-lazer/package.nix | 12 +++++++----
+ 2 files changed, 18 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/update.sh b/pkgs/by-name/os/osu-lazer-bin/update.sh
-index 0b06950762b5..30a1fb9bfe35 100755
---- a/pkgs/by-name/os/osu-lazer-bin/update.sh
-+++ b/pkgs/by-name/os/osu-lazer-bin/update.sh
-@@ -5,7 +5,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
+diff --git a/pkgs/by-name/os/osu-lazer/deps.json b/pkgs/by-name/os/osu-lazer/deps.json
+index b78a98c0bd35..b4ff6e7dc0cc 100644
+--- a/pkgs/by-name/os/osu-lazer/deps.json
++++ b/pkgs/by-name/os/osu-lazer/deps.json
+@@ -434,11 +434,6 @@
+     "version": "6.0.0-rc.1.21451.13",
+     "hash": "sha256-oTYhI+lMwaQ7l9CfDHeNMBAdfofv4kHC0vqBZ7oJr4U="
+   },
+-  {
+-    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
+-    "version": "8.0.0",
+-    "hash": "sha256-75KzEGWjbRELczJpCiJub+ltNUMMbz5A/1KQU+5dgP8="
+-  },
+   {
+     "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
+     "version": "9.0.2",
+@@ -459,11 +454,6 @@
+     "version": "9.0.2",
+     "hash": "sha256-vPCb4ZoiwZUSGJIOhYiLwcZLnsd0ZZhny6KQkT88nI0="
+   },
+-  {
+-    "pname": "Microsoft.Extensions.Logging.Abstractions",
+-    "version": "8.0.0",
+-    "hash": "sha256-Jmddjeg8U5S+iBTwRlVAVLeIHxc4yrrNgqVMOB7EjM4="
+-  },
+   {
+     "pname": "Microsoft.Extensions.Logging.Abstractions",
+     "version": "9.0.2",
+@@ -581,8 +571,8 @@
+   },
+   {
+     "pname": "NuGet.Versioning",
+-    "version": "6.12.1",
+-    "hash": "sha256-f/ejCuzCAwKs4N4Ec6yf2RovrhBT0nj0hRDP+03/Iy4="
++    "version": "6.14.0",
++    "hash": "sha256-DqdOJgsphKxSvqB8b60zNPCaiLfbiu3WnUJ/90feLrY="
+   },
+   {
+     "pname": "NUnit",
+@@ -651,8 +641,8 @@
+   },
+   {
+     "pname": "ppy.osu.Framework",
+-    "version": "2025.604.1",
+-    "hash": "sha256-TnxNneBVR6YYuaUbU1sHewwVzy15qmCpudSopHol1tM="
++    "version": "2025.710.0",
++    "hash": "sha256-p1AFltuRloCm/krTzGzhI5A89NT5yU2nK6ILwhgzLnc="
+   },
+   {
+     "pname": "ppy.osu.Framework.NativeLibs",
+@@ -666,8 +656,8 @@
+   },
+   {
+     "pname": "ppy.osu.Game.Resources",
+-    "version": "2025.605.0",
+-    "hash": "sha256-t9uNvlimF81LNECTBnhLidSmN8cOXi3Sn0rqI3na3zQ="
++    "version": "2025.708.0",
++    "hash": "sha256-lgGl/jLHMlguuPbQ7MW8uTUk+ZibmMiqtMZnE3xWEr4="
+   },
+   {
+     "pname": "ppy.osuTK.NS20",
+@@ -701,8 +691,8 @@
+   },
+   {
+     "pname": "ppy.Veldrid.SPIRV",
+-    "version": "1.0.15-gfbb03d21c2",
+-    "hash": "sha256-rnl6+U4E3BJVYTWtEjOx7fDVcJJNBP8MOisoGVLT7vA="
++    "version": "1.0.15-gb66ebf81d2",
++    "hash": "sha256-+0dUQTBEU0pPjRhZXvBkWTUpmMFfM9E6FWWT6yHS/9I="
+   },
+   {
+     "pname": "ppy.Vk",
+@@ -1616,8 +1606,8 @@
+   },
+   {
+     "pname": "Velopack",
+-    "version": "0.0.1053",
+-    "hash": "sha256-YAOvvHDyazxqxQoZ7rDB3szkYnTq/zrzS9mXnpI+2jI="
++    "version": "0.0.1298",
++    "hash": "sha256-oaejrsFMKymGY8/irvB1LEQdIe8NYtZbc+/RWUaL4hk="
+   },
+   {
+     "pname": "Vortice.D3DCompiler",
+diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+index 057b16df671e..a8730b51341e 100644
+--- a/pkgs/by-name/os/osu-lazer/package.nix
++++ b/pkgs/by-name/os/osu-lazer/package.nix
+@@ -22,13 +22,13 @@
  
- bin_file="$(realpath ./package.nix)"
+ buildDotnetModule rec {
+   pname = "osu-lazer";
+-  version = "2025.607.0";
++  version = "2025.710.0";
  
--new_version="$(curl -s "https://api.github.com/repos/ppy/osu/releases?per_page=1" | jq -r '.[0].name')"
-+new_version="$(curl -s "https://api.github.com/repos/ppy/osu/releases/latest" | jq -r '.name')"
- old_version="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./package.nix)"
- if [[ "$new_version" == "$old_version" ]]; then
-     echo "Already up to date."
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+-    tag = version;
+-    hash = "sha256-qAKtINbWbC76a4vhEFIE6WnEtn/0brcIPp5WXBGQoEI=";
++    tag = "${version}-lazer";
++    hash = "sha256-etIf0ZE1YHZntBQGciFlP1ARgWSTqytJIklAy77+q+Q=";
+   };
+ 
+   projectFile = "osu.Desktop/osu.Desktop.csproj";
+@@ -95,7 +95,11 @@ buildDotnetModule rec {
+     })
+   ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex=(.*)-lazer"
++    ];
++  };
+ 
+   meta = {
+     description = "Rhythm is just a *click* away (no score submission or multiplayer, see osu-lazer-bin)";

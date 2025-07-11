@@ -1,50 +1,58 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pillow-heif: 0.22.0 -> 1.1.0, cleanup, adopt
-Date: Fri, 11 Jul 2025 22:22:31 +0000
-Message-ID: <424448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pillow-heif: 0.22.0 -> 1.1.0
+Date: Fri, 11 Jul 2025 22:22:32 +0000
+Message-ID: <424448.patch.e34ae363034e@nixpkgs.nixlore.dev>
+In-Reply-To: <424448@nixpkgs.nixlore.dev>
+References: <424448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424448/commits/e34ae363034e38dba69743a3cea1f5f7e7a3ed92
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All dependency breakages that resulted from this update have been resolved.
-Ready to merge
-Required for #424416
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/pillow-heif/default.nix         | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424448
-base-commit: 6c203cd777327a105c802d6b79b0aab12493a649
+diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
+index 55114a3c6672..1b8c62a22956 100644
+--- a/pkgs/development/python-modules/pillow-heif/default.nix
++++ b/pkgs/development/python-modules/pillow-heif/default.nix
+@@ -27,14 +27,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pillow-heif";
+-  version = "0.22.0";
++  version = "1.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bigcat88";
+     repo = "pillow_heif";
+     tag = "v${version}";
+-    hash = "sha256-xof6lFb0DhmWVmYuBNslcGZs82NRkcgZgt+SX9gsrBY=";
++    hash = "sha256-CY//orCEKBfgHF7lTTSMenDsvf9NOQo8iiQS3p9NMH8=";
+   };
+ 
+   postPatch = ''
+@@ -74,17 +74,9 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  preCheck = ''
+-    # https://github.com/bigcat88/pillow_heif/issues/325
+-    rm tests/images/heif_other/L_xmp_latin1.heic
+-    rm tests/images/heif/L_xmp.heif
+-  '';
+-
+   disabledTests = [
+-    # Time based
++    # Time sensitive speed test, not reproducible
+     "test_decode_threads"
+-    # Missing EXIF info on WEBP-AVIF variant
+-    "test_exif_from_pillow"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # https://github.com/bigcat88/pillow_heif/issues/89

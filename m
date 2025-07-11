@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gccNGPackages: init
-Date: Fri, 11 Jul 2025 14:19:18 +0000
-Message-ID: <414299.rc2200862417@nixpkgs.nixlore.dev>
-In-Reply-To: <414299.rc2191031255@nixpkgs.nixlore.dev>
-References: <414299@nixpkgs.nixlore.dev> <414299.rc2191031255@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 14:22:42 +0000
+Message-ID: <414299.rc2200869162@nixpkgs.nixlore.dev>
+In-Reply-To: <414299.rc2191034559@nixpkgs.nixlore.dev>
+References: <414299@nixpkgs.nixlore.dev> <414299.rc2191034559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2200862417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2200869162
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
 > @@ -0,0 +1,246 @@
 > [...]
-> +    #
-> +    # In Git: https://github.com/Ericson2314/gcc/tree/prog-target-14
-> +    #
-> +    # This is all 3 commits squashed.
-> +    (getVersionFile "gcc/find-prefixed-progs.patch")
-> +    (getVersionFile "gcc/custom-threading-model.patch")
+> +      cp ${buildGccPackages.libiberty}/lib/libiberty.a "$buildRoot/libiberty"
+> +      cp ${buildGccPackages.libiberty}/lib/libiberty_pic.a "$buildRoot/libiberty/pic/libiberty.a"
+> +      touch "$buildRoot/libiberty/stamp-noasandir"
+> +      touch "$buildRoot/libiberty/stamp-h"
+> +      touch "$buildRoot/libiberty/stamp-picdir"
 > +
-> +    # TODO: fix up and send to upstream
+> +      mkdir -p "$buildRoot/build-${stdenv.hostPlatform.config}"
+> +      cp -r "$buildRoot/libiberty" "$buildRoot/build-${stdenv.hostPlatform.config}/libiberty"
 
-Actually find waiting on some of the other patches, as we might get feedback on how the exe lookup ought to work in general one one patch that would affect the other patches
+OK that sounds good. I see comparing to the earlier versions of this that this is not a different approach but just added stuff to the same approach -- I was worried you might be doing this instead of just CD'ing to a subproject, but I see that is not the case.

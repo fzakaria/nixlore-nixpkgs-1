@@ -1,15 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymatgen: disable test that crashes on Darwin
-Date: Fri, 11 Jul 2025 16:40:54 +0000
-Message-ID: <422968.c3062982854@nixpkgs.nixlore.dev>
-In-Reply-To: <422968@nixpkgs.nixlore.dev>
-References: <422968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpprobe: init at 0.7.2
+Date: Fri, 11 Jul 2025 17:29:41 +0000
+Message-ID: <422693.rc2201409995@nixpkgs.nixlore.dev>
+In-Reply-To: <422693.rc2187165563@nixpkgs.nixlore.dev>
+References: <422693@nixpkgs.nixlore.dev> <422693.rc2187165563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422968#issuecomment-3062982854
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422693#discussion_r2201409995
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 Thank you
+> diff --git a/pkgs/by-name/wp/wpprobe/package.nix b/pkgs/by-name/wp/wpprobe/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  vendorHash = "sha256-KV6Ss0fN3xwm5Id7MAHMUjq9TsQbaInLjd5xcLKGX6U=";
+> +
+> +  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X=github.com/Chocapikk/wpprobe/internal/utils.Version=v${version}"
+
+There is an issue with `-v`, see https://github.com/Chocapikk/wpprobe/issues/12

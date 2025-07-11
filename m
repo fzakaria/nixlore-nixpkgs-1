@@ -1,39 +1,101 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pymilvus: 2.5.11 -> 2.5.12
-Date: Fri, 11 Jul 2025 14:29:13 +0000
-Message-ID: <424332.patch.e9c28db6bd9a@nixpkgs.nixlore.dev>
-In-Reply-To: <424332@nixpkgs.nixlore.dev>
-References: <424332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobetween: 0.8.0 -> 0.8.1
+Date: Fri, 11 Jul 2025 14:30:55 +0000
+Message-ID: <424327.c3062561489@nixpkgs.nixlore.dev>
+In-Reply-To: <424327@nixpkgs.nixlore.dev>
+References: <424327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424332/commits/e9c28db6bd9a6d9dfb304eeea32c8edacb60d8a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424327#issuecomment-3062561489
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymilvus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pymilvus/default.nix b/pkgs/development/python-modules/pymilvus/default.nix
-index d1ecdfc79162..9d968ca8f9ab 100644
---- a/pkgs/development/python-modules/pymilvus/default.nix
-+++ b/pkgs/development/python-modules/pymilvus/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymilvus";
--  version = "2.5.11";
-+  version = "2.5.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "milvus-io";
-     repo = "pymilvus";
-     tag = "v${version}";
--    hash = "sha256-O8037LYuR6PX57s78OawPFyPrIi0ZFRX2vV3lC+wT0I=";
-+    hash = "sha256-IazZ/Cuy37k/gqLvM/2zqpx2IoL9uoWmiGtMWaTINg4=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424327`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16221985980
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- gobetween
+
+---
+
+Error logs: `x86_64-linux`
+
+gobetween
+<pre>golang.org/x/crypto/acme/autocert
+github.com/burntsushi/toml
+github.com/prometheus/client_golang/prometheus
+internal/profile
+github.com/yyyar/gobetween/utils/codec
+text/tabwriter
+runtime/trace
+github.com/spf13/pflag
+runtime/pprof
+net/http/pprof
+github.com/prometheus/client_golang/prometheus/promhttp
+github.com/spf13/cobra
+github.com/yyyar/gobetween/utils/profiler
+github.com/yyyar/gobetween/utils/pidfile
+github.com/yyyar/gobetween/metrics
+github.com/yyyar/gobetween/cmd
+github.com/yyyar/gobetween/stats
+github.com/eric-lindau/udpfacade/layers
+github.com/eric-lindau/udpfacade
+make: *** [Makefile:32: build] Error 1</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- gobetween
+
+---
+
+Error logs: `aarch64-linux`
+
+gobetween
+<pre>golang.org/x/crypto/acme/autocert
+github.com/prometheus/client_golang/prometheus
+github.com/burntsushi/toml
+github.com/yyyar/gobetween/utils/codec
+internal/profile
+text/tabwriter
+github.com/prometheus/client_golang/prometheus/promhttp
+runtime/pprof
+runtime/trace
+github.com/spf13/pflag
+github.com/yyyar/gobetween/metrics
+net/http/pprof
+github.com/yyyar/gobetween/stats
+github.com/yyyar/gobetween/utils/pidfile
+github.com/yyyar/gobetween/utils/profiler
+github.com/spf13/cobra
+github.com/yyyar/gobetween/cmd
+github.com/eric-lindau/udpfacade/layers
+github.com/eric-lindau/udpfacade
+make: *** [Makefile:32: build] Error 1</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gobetween
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gobetween

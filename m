@@ -1,29 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] models-dev: init at 0-unstable-2025-07-14
-Date: Fri, 11 Jul 2025 18:17:02 +0000
-Message-ID: <424373.rc2201479984@nixpkgs.nixlore.dev>
-In-Reply-To: <424373.patch.419678255eae@nixpkgs.nixlore.dev>
-References: <424373@nixpkgs.nixlore.dev> <424373.patch.419678255eae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] discord: update all
+Date: Fri, 11 Jul 2025 18:18:10 +0000
+Message-ID: <424354.c3063276356@nixpkgs.nixlore.dev>
+In-Reply-To: <424354@nixpkgs.nixlore.dev>
+References: <424354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424373#discussion_r2201479984
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424354#issuecomment-3063276356
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +    "aarch64-linux" = "sha256-nJgFnszwvknqA21uaqlGQQ1x+4ztKx0/tEvcNrv1LJg=";
-> +    "x86_64-darwin" = "sha256-Un6UxmvsmBuDdUwcWnu4qb0nPN1V1PFJi4VGVkNh/YU=";
-> +    "x86_64-linux" = "sha256-nlL+Ayacxz4fm404cABORSVGQcNxb3cB4mOezkrI90U=";
-> +  };
-> +in
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "models-dev";
-> +  version = "1295b9d";
-
-```suggestion
-  version = "0-unstable-2025-07-11";
-```
+@wolfgangwalther, could you please not merge pull requests updating a single discord package when there are others open and it is also outdated, and explicitly not when there is one open updating them all, as that causes unnecessary merge conflicts? Also, please add backport labels to them when you merge them.

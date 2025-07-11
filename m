@@ -1,27 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Tommimon" <Tommimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cup-docker{,-noserver}: init at 3.4.0
-Date: Fri, 11 Jul 2025 04:11:26 +0000
-Message-ID: <412710.rc2199511304@nixpkgs.nixlore.dev>
-In-Reply-To: <412710.rc2196302440@nixpkgs.nixlore.dev>
-References: <412710@nixpkgs.nixlore.dev> <412710.rc2196302440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.modularcalculator: init at 1.5.0
+Date: Fri, 11 Jul 2025 18:11:14 +0000
+Message-ID: <412879.c3063260550@nixpkgs.nixlore.dev>
+In-Reply-To: <412879@nixpkgs.nixlore.dev>
+References: <412879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412710#discussion_r2199511304
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412879#issuecomment-3063260550
+X-GitHub-Login: Tommimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cup-docker/package.nix b/pkgs/by-name/cu/cup-docker/package.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +
-> +  passthru = {
-> +    inherit web;
-> +    updateScript = nix-update-script {
-> +      extraArgs = [
-> +        "--subpackage"
-> +        "web"
-> +      ];
-
-This might be regression on my side. I had that working at some point.
+There have been no updates in the last month, I just want to make it clear that I'm waiting for somebody to confirm that the current implementation of the `checkPhase` is correct.

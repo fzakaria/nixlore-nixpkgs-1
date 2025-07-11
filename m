@@ -1,60 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-desktop: 1.19.2 -> 1.20.0
-Date: Fri, 11 Jul 2025 16:54:49 +0000
-Message-ID: <424358.patch.dbef56312deb@nixpkgs.nixlore.dev>
-In-Reply-To: <424358@nixpkgs.nixlore.dev>
-References: <424358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .gitattributes: manage CRLF handling
+Date: Fri, 11 Jul 2025 16:54:59 +0000
+Message-ID: <424336.rc2201305091@nixpkgs.nixlore.dev>
+In-Reply-To: <424336.rc2200908522@nixpkgs.nixlore.dev>
+References: <424336@nixpkgs.nixlore.dev> <424336.rc2200908522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424358/commits/dbef56312deb4815cf9c2870212e99324cc9d943
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424336#discussion_r2201305091
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/podman-desktop/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/.gitattributes b/.gitattributes
+> @@ -18,3 +18,15 @@ nixos/modules/module-list.nix merge=union
+> [...]
+>  ci/OWNERS linguist-language=CODEOWNERS
+> +
+> +# Avoid munging line endings when using Git for Windows, and instead keep files
+> +# using LF line endings.  This particularly affects scripts committed in the
+> +# nixpkgs repository.
+> +#
+> +# See https://github.com/NixOS/nixpkgs/issues/423762 for historical context.
+> +* text=auto eol=lf
 
-diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
-index 81b1010a6c7e..409d40d90adf 100644
---- a/pkgs/by-name/po/podman-desktop/package.nix
-+++ b/pkgs/by-name/po/podman-desktop/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   makeWrapper,
-   copyDesktopItems,
--  electron_36,
-+  electron_37,
-   nodejs,
-   pnpm_10,
-   makeDesktopItem,
-@@ -18,11 +18,11 @@
- }:
- 
- let
--  electron = electron_36;
-+  electron = electron_37;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podman-desktop";
--  version = "1.19.2";
-+  version = "1.20.0";
- 
-   passthru.updateScript = _experimental-update-script-combinators.sequence [
-     (nix-update-script { })
-@@ -55,12 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "containers";
-     repo = "podman-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Yw4HPHtMMxaI7MLamZy+MglvHHpO6h4/kHY2TBXWErg=";
-+    hash = "sha256-/RvT92rX74WAp4v/OJMzNS84yNQVTcRT2dy5WepyBM4=";
-   };
- 
-   pnpmDeps = pnpm_10.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-6xXTzqEeWpDKhZN6z4dSHrU7qWK9AAlD2DXnr7ac0So=";
-+    hash = "sha256-8lNmCLfuAkXK1Du4iYYasRTozZf0HoAttf8Dfc6Jglw=";
-   };
- 
-   patches = [
+> I would personally prefer that there's some way to catch new CRLF files instead of auto normalizing,
+
+I was going to comment the same.
+
+But now I see that patches are excluded and nixpkgs-review has been run, I think it is fine to migrate all files now in a treewide.
+
+Patches are the only case _I_ can think of that may legitimately need to use CRLF in nixpkgs. If nixpkgs-review is happy with the other cases then I'm happy.

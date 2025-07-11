@@ -1,41 +1,49 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.screensaver-asteroids: 22.0.2 -> 21.0.2
-Date: Fri, 11 Jul 2025 20:38:45 +0000
-Message-ID: <424417.patch.11664c6ec58e@nixpkgs.nixlore.dev>
-In-Reply-To: <424417@nixpkgs.nixlore.dev>
-References: <424417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmc-cli: fix tests with Darwin sandbox
+Date: Fri, 11 Jul 2025 20:41:44 +0000
+Message-ID: <424389.c3063760123@nixpkgs.nixlore.dev>
+In-Reply-To: <424389@nixpkgs.nixlore.dev>
+References: <424389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424417/commits/11664c6ec58e7b236a11b83363a7371016bd541f
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424389#issuecomment-3063760123
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tag contains the kodi release name and the combination of
-22.0.2-Omega doesn't exist. The right version to use is 21.0.2-Omega,
-thus downgrading.
----
- .../video/kodi/addons/screensaver-asteroids/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#424389](https://github.com/NixOS/nixpkgs/pull/424389)
 
-diff --git a/pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix b/pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix
-index 4b0b976b8415..70237c40d1f1 100644
---- a/pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix
-+++ b/pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix
-@@ -10,13 +10,13 @@
- buildKodiBinaryAddon rec {
-   pname = "screensaver-asteroids";
-   namespace = "screensaver.asteroids";
--  version = "22.0.2";
-+  version = "21.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "xbmc";
-     repo = namespace;
-     rev = "${version}-${rel}";
--    hash = "sha256-Ri9dgdhJbHybdUkZeRE7X7SQMaV2JZCm7znAyDEa470=";
-+    hash = "sha256-cepo7amJn6y1J9hVSt35VgOz/ixT7l/UfjtmHOajBrw=";
-   };
- 
-   extraNativeBuildInputs = [ pkg-config ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424389 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16229018420
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tmc-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tmc-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tmc-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tmc-cli

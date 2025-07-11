@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunatask: 2.1.1 -> 2.1.2
-Date: Fri, 11 Jul 2025 15:05:35 +0000
-Message-ID: <424339.patch.065c015c94e7@nixpkgs.nixlore.dev>
-In-Reply-To: <424339@nixpkgs.nixlore.dev>
-References: <424339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] mesen: 2.0.0-unstable-2025-04-01 -> 2.1.1
+Date: Fri, 11 Jul 2025 15:06:11 +0000
+Message-ID: <424340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424339/commits/065c015c94e72462b46804ca8cc71ec0084e568a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424340
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lunatask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #423323.
 
-diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
-index a63ae4563c62..440c8047ae79 100644
---- a/pkgs/by-name/lu/lunatask/package.nix
-+++ b/pkgs/by-name/lu/lunatask/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- let
--  version = "2.1.1";
-+  version = "2.1.2";
-   pname = "lunatask";
- 
-   src = fetchurl {
-     url = "https://github.com/lunatask/lunatask/releases/download/v${version}/Lunatask-${version}.AppImage";
--    hash = "sha256-2ks5sqE0NuVa3fyJzKJ/466Ztq9M/RhDxHZCL8tSwo4=";
-+    hash = "sha256-MjzqoLPtTspLowDO3MV0joGoYuxjybuExC1h03AayB0=";
-   };
- 
-   appimageContents = appimageTools.extract {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424340
+base-commit: 739c8f530a2c5e0b9eefc8019d201654264cb974

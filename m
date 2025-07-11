@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.redshift-connector: 2.1.7 -> 2.1.8
-Date: Fri, 11 Jul 2025 06:56:27 +0000
-Message-ID: <424239.patch.31dc88c4ad5c@nixpkgs.nixlore.dev>
-In-Reply-To: <424239@nixpkgs.nixlore.dev>
-References: <424239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.llvm-ffi: pin to 20.*
+Date: Fri, 11 Jul 2025 06:56:42 +0000
+Message-ID: <424175.rc2199811038@nixpkgs.nixlore.dev>
+In-Reply-To: <424175.patch.7a074ae5e719@nixpkgs.nixlore.dev>
+References: <424175@nixpkgs.nixlore.dev> <424175.patch.7a074ae5e719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424239/commits/31dc88c4ad5caeccadf894d4b4cf51c74458ffd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424175#discussion_r2199811038
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/redshift-connector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -505,11 +505,21 @@ builtins.intersectAttrs super {
+> [...]
+> -  llvm-ffi = addBuildDepends [
+> -    pkgs.llvmPackages_16.llvm.lib
+> -    pkgs.llvmPackages_16.llvm.dev
+> -  ] super.llvm-ffi;
+> +  # LLVM input that llvm-ffi declares.
+> +  llvm-ffi =
+> +    let
+> +      latestLlvmVersion = 20;
 
-diff --git a/pkgs/development/python-modules/redshift-connector/default.nix b/pkgs/development/python-modules/redshift-connector/default.nix
-index dda175d64495..7f5e9fb48e30 100644
---- a/pkgs/development/python-modules/redshift-connector/default.nix
-+++ b/pkgs/development/python-modules/redshift-connector/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "redshift-connector";
--  version = "2.1.7";
-+  version = "2.1.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "aws";
-     repo = "amazon-redshift-python-driver";
-     tag = "v${version}";
--    hash = "sha256-OMi8788F2qjMOVDLuJLVReqNv7c/DpXTy1UpqoKRmnQ=";
-+    hash = "sha256-q8TQYiPmm3w9Bh4+gvVW5XAa4FZ3+/MZqZL0RCgl77E=";
-   };
- 
-   # remove addops as they add test directory and coverage parameters to pytest
+How about taking this as the major version from `super.llvm-ffi`? Would eliminate one potential problem with those two getting out of sync accidentally.

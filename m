@@ -1,19 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "vaisriv" <vaisriv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: floorp sometimes crashes when navigating youtube
-Date: Thu, 10 Jul 2025 23:00:43 +0000
-Message-ID: <418473.c3059448284@nixpkgs.nixlore.dev>
-In-Reply-To: <418473@nixpkgs.nixlore.dev>
-References: <418473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.timple: init at 0.1.8
+Date: Fri, 11 Jul 2025 07:14:17 +0000
+Message-ID: <418308.rc2199857509@nixpkgs.nixlore.dev>
+In-Reply-To: <418308.rc2186972020@nixpkgs.nixlore.dev>
+References: <418308@nixpkgs.nixlore.dev> <418308.rc2186972020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-3059448284
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418308#discussion_r2199857509
+X-GitHub-Login: vaisriv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I found that firefox works for me, but I actually started using the Floorp Flatpack in the meantime. For some reason it works for me while the regular distribution does not.
+> diff --git a/pkgs/development/python-modules/timple/default.nix b/pkgs/development/python-modules/timple/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  pandas,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "timple";
+> +  version = "0.1.8";
+> +  pyproject = true;
+> +  build-system = [ setuptools ];
 
-That's because:
-- [flathub packages floorp from the official binaries](https://github.com/flathub/one.ablaze.floorp/blob/627358cd3c68377a0a8f894d46d3d36f15790fc1/one.ablaze.floorp.yml#L153)
-- Which, at time of writing, [don't use LTO](https://github.com/Floorp-Projects/Floorp-runtime/blob/3a69a9826f34fb44de9f6d010c9db721119135cd/.github/workflows/mozconfigs/linux64.mozconfig)
+What do you mean by "this"? the `disabled = pythonOlder...`text?

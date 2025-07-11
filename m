@@ -1,22 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PR-based workflow for periodic merges
-Date: Fri, 11 Jul 2025 15:29:22 +0000
-Message-ID: <424345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .gitattributes: manage CRLF handling
+Date: Fri, 11 Jul 2025 15:30:17 +0000
+Message-ID: <424336.rc2201034231@nixpkgs.nixlore.dev>
+In-Reply-To: <424336.rc2200908522@nixpkgs.nixlore.dev>
+References: <424336@nixpkgs.nixlore.dev> <424336.rc2200908522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424345
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424336#discussion_r2201034231
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Edit: See https://github.com/NixOS/nixpkgs/issues/424345#issuecomment-3064099460 for the main idea of this issue - the PR based workflow for periodic merges.**
+> diff --git a/.gitattributes b/.gitattributes
+> @@ -18,3 +18,15 @@ nixos/modules/module-list.nix merge=union
+> [...]
+>  ci/OWNERS linguist-language=CODEOWNERS
+> +
+> +# Avoid munging line endings when using Git for Windows, and instead keep files
+> +# using LF line endings.  This particularly affects scripts committed in the
+> +# nixpkgs repository.
+> +#
+> +# See https://github.com/NixOS/nixpkgs/issues/423762 for historical context.
+> +* text=auto eol=lf
 
----
+Possibly clearer explanation:
 
-Sometimes `master` → `staging-next` → `staging` conflicts are trivial to fix, and sometimes they’re not. I think it would be nice to be able to see what’s going on without having to pull down the branches and commit to fixing it. It would also make it easier to see when there’s a clear relevant person that should be pinged to fix it. The job could print the conflicted hunks when it fails, or even include them in the [issue](https://github.com/NixOS/nixpkgs/pull/105153) comment.
-
-cc @NixOS/nixpkgs-ci
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/424345
+- `text` means "Git should always munge line endings on this file so there will never be a CRLF in the repository, and the line endings in the working directory should respect the local Git configuration."
+- `text=auto` means "Git should try to work out if this file is a text file. If it is, it should do the line-ending munging as for `text`, and if it isn't, it should leave the file alone."
+- `eol=lf` or `eol=crlf` means "Ignore any local configuration about how line endings normally work on this platform. This file should always and only have LF line endings in the repo (so if there's a CR in the repo, it's meant to be there in addition to any end-of-line mark), and the selected attribute is how the file should appear in the working directory.

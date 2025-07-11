@@ -1,55 +1,34 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmc-cli: fix tests with Darwin sandbox
-Date: Fri, 11 Jul 2025 18:54:30 +0000
-Message-ID: <424389.patch.59dd45742590@nixpkgs.nixlore.dev>
-In-Reply-To: <424389@nixpkgs.nixlore.dev>
-References: <424389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop kanielrkirby
+Date: Fri, 11 Jul 2025 18:55:11 +0000
+Message-ID: <424390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424389/commits/59dd45742590ba664737d61e5bffeae37d8d9a4e
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424390
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmc-cli/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Added lazysql in April/June 2024 and became a maintainer for it. Never joined the nixos org and never interacted with any of the 13 update PRs.
 
-diff --git a/pkgs/by-name/tm/tmc-cli/package.nix b/pkgs/by-name/tm/tmc-cli/package.nix
-index 03ec3a00e500..21d407b6729a 100644
---- a/pkgs/by-name/tm/tmc-cli/package.nix
-+++ b/pkgs/by-name/tm/tmc-cli/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-   writableTmpDirAsHomeHook,
-@@ -23,6 +24,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # When sandboxing, "Attempted to create a NULL object."
-+    # https://github.com/mullvad/system-configuration-rs/pull/59 may fix.
-+    "--skip=commands::courses::tests::list_courses_with_client_test"
-+    # Same
-+    "--skip=all_integration_tests"
-+    # When sandboxing, "Lazy instance has previously been poisoned."
-+    "--skip=commands::exercises::tests::list_exercises_with_client_test"
-+  ];
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
-@@ -30,6 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-   versionCheckProgramArg = "--version";
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "CLI for using the TestMyCode programming assignment evaluator";
-     homepage = "https://github.com/rage/tmc-cli-rust";
+Dropping according to https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-lose-maintainer-status.
+
+@kanielrkirby if you'd like to stay maintainer please say so. In that case, please also consider asking for the invite to the nixos org again, so that you can be pinged for reviews properly: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#tools-for-maintainers
+
+Will wait a week before merging according to the contribution guidelines.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424390
+base-commit: 18916ed208d8daffdf95c842019d064a36136c27

@@ -1,17 +1,26 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Add CPE fields to meta
-Date: Thu, 10 Jul 2025 19:49:49 +0000
-Message-ID: <409797.r3007135490@nixpkgs.nixlore.dev>
-In-Reply-To: <409797@nixpkgs.nixlore.dev>
-References: <409797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-get-all: init at 1.4.1
+Date: Fri, 11 Jul 2025 08:06:45 +0000
+Message-ID: <409704.c3061147184@nixpkgs.nixlore.dev>
+In-Reply-To: <409704@nixpkgs.nixlore.dev>
+References: <409704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#pullrequestreview-3007135490
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409704#issuecomment-3061147184
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: h0nIg <h0nIg@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 409704`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kubectl-get-all

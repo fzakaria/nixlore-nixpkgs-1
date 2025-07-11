@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
-Date: Fri, 11 Jul 2025 09:08:46 +0000
-Message-ID: <424105.rc2200153334@nixpkgs.nixlore.dev>
-In-Reply-To: <424105.rc2200102186@nixpkgs.nixlore.dev>
-References: <424105@nixpkgs.nixlore.dev> <424105.rc2200102186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sheldon: 0.8.3 -> 0.8.4
+Date: Fri, 11 Jul 2025 09:08:49 +0000
+Message-ID: <424264.r3009406874@nixpkgs.nixlore.dev>
+In-Reply-To: <424264@nixpkgs.nixlore.dev>
+References: <424264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2200153334
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424264#pullrequestreview-3009406874
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/temurin/default.nix b/pkgs/development/compilers/temurin/default.nix
-> @@ -0,0 +1,445 @@
-> [...]
-> +          else
-> +            "macosx-x86_64-server-release";
-> +        aarch64-darwin =
-> +          if featureVersion == "11" then
-> +            "macosx-aarch64-normal-server-release"
-> +          else
-> +            "macosx-aarch64-server-release";
-> +      };
+Approved.
 
-I also think that. Thank you!
+lgtm, bugfix release + binary works
+
+Reviewed-by: seqizz <seqizz@users.noreply.github.com>

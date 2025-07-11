@@ -1,19 +1,53 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xformers: support aarch64-darwin
-Date: Fri, 11 Jul 2025 01:17:26 +0000
-Message-ID: <424164.r3008101926@nixpkgs.nixlore.dev>
-In-Reply-To: <424164@nixpkgs.nixlore.dev>
-References: <424164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
+Date: Fri, 11 Jul 2025 01:18:14 +0000
+Message-ID: <424105.c3059865347@nixpkgs.nixlore.dev>
+In-Reply-To: <424105@nixpkgs.nixlore.dev>
+References: <424105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424164#pullrequestreview-3008101926
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#issuecomment-3059865347
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-This looks good, do you have a chance to run nixpkgs-review ? Just to make sure everything is as expected.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: happysalada <happysalada@users.noreply.github.com>
+Command: `nixpkgs-review pr 424105`
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16208236832
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- temurin-jdk (temurin-jdk-21)
+- temurin-jdk-11
+- temurin-jdk-17
+- temurin-jdk-23
+- temurin-jdk-24
+- temurin-jre (temurin-jre-21)
+- temurin-jre-11
+- temurin-jre-17
+- temurin-jre-23
+- temurin-jre-24
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- temurin-jdk (temurin-jdk-21)
+- temurin-jdk-11
+- temurin-jdk-17
+- temurin-jdk-23
+- temurin-jdk-24
+- temurin-jre (temurin-jre-21)
+- temurin-jre-11
+- temurin-jre-17
+- temurin-jre-23
+- temurin-jre-24

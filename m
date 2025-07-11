@@ -1,15 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2-bin: 2.3.180 -> 2.4.0
-Date: Fri, 11 Jul 2025 10:21:31 +0000
-Message-ID: <416654.c3061681993@nixpkgs.nixlore.dev>
-In-Reply-To: <416654@nixpkgs.nixlore.dev>
-References: <416654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: build from source
+Date: Fri, 11 Jul 2025 12:12:09 +0000
+Message-ID: <417048.r3010024954@nixpkgs.nixlore.dev>
+In-Reply-To: <417048@nixpkgs.nixlore.dev>
+References: <417048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416654#issuecomment-3061681993
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#pullrequestreview-3010024954
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mvaude Thanks for the comment earlier, I've updated both the derivation and the update script, so it only picks up the latest stable version.
+Approved.
+
+Reviewed-by: yajo <yajo@users.noreply.github.com>

@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.702 -> 0.0.709
-Date: Fri, 11 Jul 2025 18:20:06 +0000
-Message-ID: <421850.c3063283722@nixpkgs.nixlore.dev>
-In-Reply-To: <421850@nixpkgs.nixlore.dev>
-References: <421850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.strawberry-graphql: 0.271.0 -> 0.275.5
+Date: Fri, 11 Jul 2025 20:05:20 +0000
+Message-ID: <421987.r3011825740@nixpkgs.nixlore.dev>
+In-Reply-To: <421987@nixpkgs.nixlore.dev>
+References: <421987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421850#issuecomment-3063283722
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421987#pullrequestreview-3011825740
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #424377
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

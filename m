@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
-Date: Fri, 11 Jul 2025 14:57:53 +0000
-Message-ID: <421104.rc2200941802@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 15:11:02 +0000
+Message-ID: <421104.rc2200969569@nixpkgs.nixlore.dev>
 In-Reply-To: <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
 References: <421104@nixpkgs.nixlore.dev> <421104.patch.b036b4565f4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2200941802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#discussion_r2200969569
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 > @@ -646,192 +640,200 @@ If you have any problems with formatting, please ping the [formatting team](http
 > [...]
-> -In the review process, the committer will have left some sort of feedback on your PR.
-> -They may have immediately approved of your PR or even merged it but the more likely case is that they want you to change a few things or that they require further input.
-> +Most likely, a reviewer wants you to change a few things or requires further input.
+> +If you feel some of the requests are unreasonable, out of scope, or merely a matter of personal preference, try to nicely ask the reviewers whether these requests are *critical* to the PR's success.
 >  
-> -A reviewer may have taken a look at the code and it looked good to them ("Diff LGTM") but they still need to be convinced of the artefact's quality.
-> -They might also be waiting on input from other users of the component or its listed maintainer on whether the intention of your PR makes sense for the component.
-> +A reviewer may have taken a look at the code and it looked good to them ("Diff LGTM"), but they still need to be convinced of the artifact's quality.
-> +They might also be waiting on input from other users or maintainers on whether the intention of your PR makes sense.
+> -While we do have a set of [official standards for the Nix community](https://github.com/NixOS/rfcs/), we don't have standards for everything and there are often multiple valid ways to achieve the same goal.
+> -Unless there are standards forbidding the patterns used in your code or there are serious technical, maintainability or readability issues with your code, you can insist to keep the code the way you made it and disregard the requests.
+> -Please communicate this clearly though; a simple "I prefer it this way and see no major issue with it" can save you a lot of arguing.
+> +While we do have a set of [official standards for the Nix community](https://github.com/NixOS/rfcs), we don't have standards for everything and there are often multiple valid ways to achieve the same goal.
+> +Unless there are standards forbidding the patterns used in your code or there are serious technical, maintainability or readability issues with your code, you can disregard these requests.
+> +Please communicate this clearly though; a simple "I prefer it this way and see no major issue with it" can save a lot of arguing.
+
+I'm split 50-50 whether this sneaky (and honestly a bit manipulative) change should be added or not.
 
 ```suggestion
-They might also be waiting on input from other users or maintainers on whether the intention and direction of your PR makes sense.
+Please communicate this clearly though; a simple "I prefer it this way and see no major issue with maintaining it" can save a lot of arguing.
 ```

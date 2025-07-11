@@ -1,33 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.dart-code.dart-code: 3.114.0 -> 3.114.2
-Date: Fri, 11 Jul 2025 23:12:28 +0000
-Message-ID: <424457.patch.2e17b9a4c006@nixpkgs.nixlore.dev>
-In-Reply-To: <424457@nixpkgs.nixlore.dev>
-References: <424457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] code-cursor: with-extensions
+Date: Fri, 11 Jul 2025 23:15:34 +0000
+Message-ID: <424272.c3064184593@nixpkgs.nixlore.dev>
+In-Reply-To: <424272@nixpkgs.nixlore.dev>
+References: <424272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424457/commits/2e17b9a4c006b2312ea83753a7f00ff4c9cfe6ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424272#issuecomment-3064184593
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Uhh, I don't understand the difference between:
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 6ab87df26539..049510054bc3 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1242,8 +1242,8 @@ let
-         mktplcRef = {
-           name = "dart-code";
-           publisher = "dart-code";
--          version = "3.114.0";
--          hash = "sha256-Ugr5pgIQUbnxvuqTxRrL+JXcVLHDm2crsmVLXhXyBiI=";
-+          version = "3.114.2";
-+          hash = "sha256-J/CrFUCgaGzZAeyS09Gz0m1nffNgfqCuRI6UoqdlmjM=";
-         };
- 
-         meta.license = lib.licenses.mit;
+```nix
+code-cursor-with-extensions.override {
+  vscodeExtensions = with vscode-extensions; [ bbenoist.nix ];
+}
+```
+
+and
+
+```nix
+vscode-with-extensions.override {
+  vscode = code-cursor;
+  vscodeExtensions = with vscode-extensions; [ bbenoist.nix ];
+}
+```
+
+They do the same thing to me, and I tested them both and they seem to work equally well. When I run `difft pkgs/applications/editors/vscode/with-extensions.nix pkgs/by-name/co/code-cursor/with-extensions.nix` I mostly see `s/vscode/code-cursor/`, further establishing that this is basically the same file twice.
+
+Thanks for implementing this idea, but I think duplicating code isn't really necessary to achieve this.
+
+To be fair to reduce confusion with this it might be helpful to have a `code-cursor-with-extensions = vscode-with-extensions.override { vscode = code-cursor; };` alias, so it is clear that such a wrapper can also be used for cursor.

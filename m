@@ -1,27 +1,29 @@
-From: "valentinegb" <valentinegb@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roblox-studio: init at 0.681.0.6810806
-Date: Fri, 11 Jul 2025 02:27:43 +0000
-Message-ID: <424118.rc2199341945@nixpkgs.nixlore.dev>
-In-Reply-To: <424118.rc2199113055@nixpkgs.nixlore.dev>
-References: <424118@nixpkgs.nixlore.dev> <424118.rc2199113055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
+Date: Fri, 11 Jul 2025 02:37:29 +0000
+Message-ID: <424177.rc2199354355@nixpkgs.nixlore.dev>
+In-Reply-To: <424177.patch.33b8a8046550@nixpkgs.nixlore.dev>
+References: <424177@nixpkgs.nixlore.dev> <424177.patch.33b8a8046550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424118#discussion_r2199341945
-X-GitHub-Login: valentinegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#discussion_r2199354355
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roblox-studio/package.nix b/pkgs/by-name/ro/roblox-studio/package.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +  meta = {
-> +    description = "Game engine of the Roblox platform";
-> +    homepage = "https://create.roblox.com/docs/studio";
-> +    downloadPage = "https://www.roblox.com/download/studio";
-> +    license = lib.licenses.unfreeRedistributable;
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    maintainers = with lib.maintainers; [ valentinegb ];
-> +    # I believe x86_64 is supported, but I couldn't discover the src url for it.
+> +  pname = "mlx-lm";
+> +  version = "0.26.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ml-explore";
+> +    repo = "mlx-lm";
+> +    rev = "v${version}";
 
-Thanks!
+```suggestion
+    tag = "v${version}";
+```

@@ -1,51 +1,32 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] navidromePlugins.apple-music: init at 0.2.0
-Date: Fri, 11 Jul 2025 23:56:18 +0000
-Message-ID: <424464.patch.072d267c95e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] navidrome: add tebriel as maintainer
+Date: Fri, 11 Jul 2025 23:56:19 +0000
+Message-ID: <424464.patch.0541efdcf6cd@nixpkgs.nixlore.dev>
 In-Reply-To: <424464@nixpkgs.nixlore.dev>
 References: <424464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464/commits/072d267c95e9ba6d51ff648867c7dcb40ae7f9a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464/commits/0541efdcf6cde2010ce6657b4d77e4e5a6b4b0ac
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../navidrome/plugins/apple-music/package.nix | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/na/navidrome/plugins/apple-music/package.nix
+ nixos/modules/services/audio/navidrome.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix b/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix
-new file mode 100644
-index 000000000000..0796270459da
---- /dev/null
-+++ b/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  pkgs,
-+  buildNavidromePlugin,
-+}:
-+
-+buildNavidromePlugin rec {
-+  pname = "apple-music-plugin";
-+  version = "0.2.0";
-+
-+  src = pkgs.fetchFromGitHub {
-+    owner = "navidrome";
-+    repo = "apple-music-plugin";
-+    tag = "v${version}";
-+    hash = "sha256-45nUrIDXCtkh08TeZoc6j2BcGLQnpVJu23L56nIBN1s=";
-+  };
-+
-+  vendorHash = "sha256-G1B6W8ZKoLuNwvOt3z5vSKcQmF2574j41A0lC+u39uI=";
-+
-+  meta = {
-+    description = "Fetches artist metadata from Apple Music using free iTunes/Apple Music endpoints";
-+    homepage = "https://github.com/navidrome/apple-music-plugin";
-+    license = lib.licenses.gpl3Only;
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+  };
-+}
+diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+index e7d79f838d93..8920c2d429ff 100644
+--- a/nixos/modules/services/audio/navidrome.nix
++++ b/nixos/modules/services/audio/navidrome.nix
+@@ -239,5 +239,8 @@ in
+ 
+       networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.settings.Port ];
+     };
+-  meta.maintainers = with maintainers; [ fsnkty ];
++  meta.maintainers = with maintainers; [
++    fsnkty
++    tebriel
++  ];
+ }

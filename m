@@ -1,45 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soteria: 0.1.4 -> 0.2.0
-Date: Fri, 11 Jul 2025 19:04:54 +0000
-Message-ID: <424395.patch.cfb4f17e1fae@nixpkgs.nixlore.dev>
-In-Reply-To: <424395@nixpkgs.nixlore.dev>
-References: <424395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] tmc-cli: init at 1.1.2
+Date: Fri, 11 Jul 2025 19:05:05 +0000
+Message-ID: <424346.c3063424376@nixpkgs.nixlore.dev>
+In-Reply-To: <424346@nixpkgs.nixlore.dev>
+References: <424346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424395/commits/cfb4f17e1faeb2e3b321cd26d6ef107ed7e9d526
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424346#issuecomment-3063424376
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soteria/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/soteria/package.nix b/pkgs/by-name/so/soteria/package.nix
-index 9598e11f50d0..5b3dc2928906 100644
---- a/pkgs/by-name/so/soteria/package.nix
-+++ b/pkgs/by-name/so/soteria/package.nix
-@@ -12,7 +12,7 @@
-   polkit,
- }:
- let
--  version = "0.1.4";
-+  version = "0.2.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "soteria";
-@@ -22,11 +22,11 @@ rustPlatform.buildRustPackage {
-     owner = "imvaskel";
-     repo = "soteria";
-     tag = "v${version}";
--    hash = "sha256-Dpu0GBpa3W2itIjCiqA4Yh4he0ZfLDSr26DYSfhMphI=";
-+    hash = "sha256-bZhxz6aycx7J3itInSsl2glbIs6OpIEkfSp3nYfPojk=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-RXPzmco+pLkLxY+jicafuqdul9LpkDv6YK8+bHCS+5s=";
-+  cargoHash = "sha256-rxZRDx+5srBbMTVLMNH8liOqjyg90FvTaTT7g+3fq7E=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424346 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16227470897
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tmc-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tmc-cli
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- tmc-cli
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- tmc-cli

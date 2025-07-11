@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pymetasploit3: init at 1.0.6
-Date: Fri, 11 Jul 2025 10:01:31 +0000
-Message-ID: <424279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pymetasploit3: init at 1.0.6
+Date: Fri, 11 Jul 2025 10:01:32 +0000
+Message-ID: <424279.patch.8d380afd16c7@nixpkgs.nixlore.dev>
+In-Reply-To: <424279@nixpkgs.nixlore.dev>
+References: <424279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424279/commits/8d380afd16c786609742986f967dc92c170d77cc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,72 @@ Content-Transfer-Encoding: 8bit
 Library for Metasploit framework
 
 https://pypi.org/project/pymetasploit3/
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/pymetasploit3/default.nix  | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymetasploit3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424279
-base-commit: 28a37dfa54a559ada54da91ee36010c51485c5b1
+diff --git a/pkgs/development/python-modules/pymetasploit3/default.nix b/pkgs/development/python-modules/pymetasploit3/default.nix
+new file mode 100644
+index 000000000000..eb26c25594f3
+--- /dev/null
++++ b/pkgs/development/python-modules/pymetasploit3/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  msgpack,
++  pytestCheckHook,
++  requests,
++  retry,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pymetasploit3";
++  version = "1.0.6";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-y4YBQo6va+/NEuE+CWeueo0aEIHEnEZYBr1WH90qHxQ=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    msgpack
++    requests
++    retry
++  ];
++
++  # No tests available on PyPI
++  doCheck = false;
++
++  pythonImportsCheck = [ "pymetasploit3" ];
++
++  meta = {
++    description = "Library for Metasploit framework";
++    homepage = "https://pypi.org/project/pymetasploit3/";
++    license = with lib.licenses; [
++      gpl2Only
++      mit
++    ];
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 98a11e205415..962212f6326d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13132,6 +13132,8 @@ self: super: with self; {
+ 
+   pymetar = callPackage ../development/python-modules/pymetar { };
+ 
++  pymetasploit3 = callPackage ../development/python-modules/pymetasploit3 { };
++
+   pymeteireann = callPackage ../development/python-modules/pymeteireann { };
+ 
+   pymeteoclimatic = callPackage ../development/python-modules/pymeteoclimatic { };

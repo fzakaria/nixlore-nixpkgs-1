@@ -1,33 +1,52 @@
-From: "FooBarQuaxx" <foobarquaxx@pm.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix path to agent-bootstrapper.jar for gocd agent.
-Date: Fri, 11 Jul 2025 22:17:43 +0000
-Message-ID: <424445.patch.6230da386d98@nixpkgs.nixlore.dev>
-In-Reply-To: <424445@nixpkgs.nixlore.dev>
-References: <424445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.wandb: Disable tests that fail in Darwin's strict sandbox
+Date: Fri, 11 Jul 2025 22:18:00 +0000
+Message-ID: <424446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424445/commits/6230da386d981a04bf954ceeec153f57d00fcb88
-X-GitHub-Login: FooBarQuaxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424446
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing lib component in agent-bootstrapper.jar gocd-agent service
-script.
----
- .../services/continuous-integration/gocd-agent/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+One last batch of fixes.
 
-diff --git a/nixos/modules/services/continuous-integration/gocd-agent/default.nix b/nixos/modules/services/continuous-integration/gocd-agent/default.nix
-index dd5014542507..7e4fd63b19f5 100644
---- a/nixos/modules/services/continuous-integration/gocd-agent/default.nix
-+++ b/nixos/modules/services/continuous-integration/gocd-agent/default.nix
-@@ -216,7 +216,7 @@ in
-         ${pkgs.git}/bin/git config --global --add http.sslCAinfo ${config.security.pki.caBundle}
-         ${pkgs.jre}/bin/java ${lib.concatStringsSep " " cfg.startupOptions} \
-                         ${lib.concatStringsSep " " cfg.extraOptions} \
--                              -jar ${pkgs.gocd-agent}/go-agent/agent-bootstrapper.jar \
-+                              -jar ${pkgs.gocd-agent}/go-agent/lib/agent-bootstrapper.jar \
-                               -serverUrl ${cfg.goServer}
-       '';
- 
+I normally run with a relaxed sandbox, but tested this time with a standard sandbox and found a few more non-working tests.
+
+@samuela apologies for three of these in a row!
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424446
+base-commit: db3df9f9195d7dcec7111e9b6b01353086d18528

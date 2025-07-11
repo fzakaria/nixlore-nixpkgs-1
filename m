@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thelounge: Allow loading configuration values from Environment Vars
-Date: Fri, 11 Jul 2025 13:37:21 +0000
-Message-ID: <424230.c3062377034@nixpkgs.nixlore.dev>
-In-Reply-To: <424230@nixpkgs.nixlore.dev>
-References: <424230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comma: 1.9.0 -> 2.0.0
+Date: Fri, 11 Jul 2025 13:39:24 +0000
+Message-ID: <424287.merged.1752241164@nixpkgs.nixlore.dev>
+In-Reply-To: <424287@nixpkgs.nixlore.dev>
+References: <424287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424230#issuecomment-3062377034
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424287
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the commit too (I'll get a notif if you push)
+Merged into master as e25694c04b10457b3afc67b9becb74412e3912ed.

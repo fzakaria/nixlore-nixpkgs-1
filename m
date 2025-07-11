@@ -1,15 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.8.1 -> 2025.12.1
-Date: Fri, 11 Jul 2025 08:21:22 +0000
-Message-ID: <424153.c3061195890@nixpkgs.nixlore.dev>
-In-Reply-To: <424153@nixpkgs.nixlore.dev>
-References: <424153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
+Date: Fri, 11 Jul 2025 08:23:13 +0000
+Message-ID: <424105.rc2200030568@nixpkgs.nixlore.dev>
+In-Reply-To: <424105.patch.dc25b1af1ac1@nixpkgs.nixlore.dev>
+References: <424105@nixpkgs.nixlore.dev> <424105.patch.dc25b1af1ac1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424153#issuecomment-3061195890
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2200030568
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you a lot for fixing the patches! I'll have a look into the circular reference issue, as I'd prefer keeping the separate outputs :)
+> diff --git a/pkgs/development/compilers/temurin/default.nix b/pkgs/development/compilers/temurin/default.nix
+> @@ -0,0 +1,447 @@
+> [...]
+> +          openjdk23
+> +        else if lib.versionAtLeast featureVersion "21" then
+> +          openjdk21
+> +        else
+> +          openjdk17;
+> +
+> +      repo = "jdk${featureVersion}u";
+> +      tag = "jdk-${version}+${build}";
+
+These two attributes are only used once, so I guess they could be removed.

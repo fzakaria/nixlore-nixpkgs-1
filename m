@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyswitchbot: 0.67.0 -> 0.68.1
-Date: Fri, 11 Jul 2025 18:49:15 +0000
-Message-ID: <424356.merged.1752259755@nixpkgs.nixlore.dev>
-In-Reply-To: <424356@nixpkgs.nixlore.dev>
-References: <424356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] models-dev: init at 0-unstable-2025-07-14
+Date: Fri, 11 Jul 2025 18:49:21 +0000
+Message-ID: <424373.rc2201537652@nixpkgs.nixlore.dev>
+In-Reply-To: <424373.rc2201479984@nixpkgs.nixlore.dev>
+References: <424373@nixpkgs.nixlore.dev> <424373.rc2201479984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424356
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424373#discussion_r2201537652
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18916ed208d8daffdf95c842019d064a36136c27.
+> diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +    "aarch64-linux" = "sha256-nJgFnszwvknqA21uaqlGQQ1x+4ztKx0/tEvcNrv1LJg=";
+> +    "x86_64-darwin" = "sha256-Un6UxmvsmBuDdUwcWnu4qb0nPN1V1PFJi4VGVkNh/YU=";
+> +    "x86_64-linux" = "sha256-nlL+Ayacxz4fm404cABORSVGQcNxb3cB4mOezkrI90U=";
+> +  };
+> +in
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "models-dev";
+> +  version = "1295b9d";
+
+Yes, my bad, changed the wrong field 🙄

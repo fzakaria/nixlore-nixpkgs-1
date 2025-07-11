@@ -1,16 +1,29 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.19.8 -> 1.20.2
-Date: Fri, 11 Jul 2025 22:02:57 +0000
-Message-ID: <424416.c3063991440@nixpkgs.nixlore.dev>
-In-Reply-To: <424416@nixpkgs.nixlore.dev>
-References: <424416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidyPackages: modernize and clean up
+Date: Fri, 11 Jul 2025 22:04:11 +0000
+Message-ID: <424443.rc2201958761@nixpkgs.nixlore.dev>
+In-Reply-To: <424443.patch.0c1a3a55ca00@nixpkgs.nixlore.dev>
+References: <424443@nixpkgs.nixlore.dev> <424443.patch.0c1a3a55ca00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424416#issuecomment-3063991440
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424443#discussion_r2201958761
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocked by:
-- python3Packages.pillow-heif: 0.22.0 -> 1.0.0, patch https://github.com/bigcat88/pillow_heif/commit/8bca08b1481800ea94ab6ca08b05a889835887ca.patch
+> diff --git a/pkgs/applications/audio/mopidy/youtube.nix b/pkgs/applications/audio/mopidy/youtube.nix
+> @@ -49,6 +29,25 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> +    mopidy
+> +    pythonPackages.beautifulsoup4
+> +    pythonPackages.cachetools
+> +    pythonPackages.pykka
+> +    pythonPackages.requests
+> +    pythonPackages.ytmusicapi
+> +    pythonPackages.yt-dlp
+> +  ] ++ extraPkgs pkgs; # should we remove this? If we do, don't forget to also change the docs!
+
+This was originally added so that `youtube_dl` could be swapped out for `yt_dlp`.
+Now, `yt_dlp` is patched in as the default value.
+Should we still provide a way to add extra pkgs?

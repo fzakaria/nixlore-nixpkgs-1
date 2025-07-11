@@ -1,52 +1,36 @@
-From: "botnk" <github-botnk@korz.dev>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] zed-editor: 0.192.8 -> 0.193.3
-Date: Fri, 11 Jul 2025 11:53:44 +0000
-Message-ID: <424297.patch.84aa01d4cd60@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] zed-editor: skip test test_open_workspace_with_directory on darwin
+Date: Fri, 11 Jul 2025 11:53:45 +0000
+Message-ID: <424297.patch.e0188a66fd77@nixpkgs.nixlore.dev>
 In-Reply-To: <424297@nixpkgs.nixlore.dev>
 References: <424297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424297/commits/84aa01d4cd6074ea685dbb1e5b066168a3848886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424297/commits/e0188a66fd778ecac69d2733e0cc7988e8908792
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zed-industries/zed/releases/tag/v0.193.3
+Resolves: https://github.com/NixOS/nixpkgs/issues/422673
 
-(cherry picked from commit 8c3e3dadcca7103f735bbde2bf7e0d9321149b07)
+(cherry picked from commit 7dc50f45d3cace41e19adf4887ea85691fbb2ec0)
 ---
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ze/zed-editor/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index e5bd8a6524cb..d9ea4032a886 100644
+index d9ea4032a886..6f4e92fdd96c 100644
 --- a/pkgs/by-name/ze/zed-editor/package.nix
 +++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -99,7 +99,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.192.8";
-+  version = "0.193.3";
- 
-   outputs =
-     [ "out" ]
-@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SvfxveVgi2GvnG4d3YUFSn0LY92YrNmwXAicQP5mivk=";
-+    hash = "sha256-6/WRuO0UgQFtV0nK8/u3mZPYfAqVzemi3LzuCprOSgY=";
-   };
- 
-   patches = [
-@@ -138,7 +138,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-H7IgJJsdL7UsAWavdzrMQAc8SZqErJSINaLkzh+0Qic=";
-+  cargoHash = "sha256-FG2JFnruGqUbIbCeBCqhuzrT/pwDv1tqpAYRMnmvxHk=";
- 
-   nativeBuildInputs =
-     [
+@@ -231,6 +231,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       # Flaky: unreliably fails on certain hosts (including Hydra)
+       "--skip=zed::tests::test_window_edit_state_restoring_enabled"
+     ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # Flaky: unreliably fails on certain hosts (including Hydra)
++      "--skip=zed::open_listener::tests::test_open_workspace_with_directory"
++    ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+       # Fails on certain hosts (including Hydra) for unclear reason
+       "--skip=test_open_paths_action"

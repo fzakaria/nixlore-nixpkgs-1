@@ -1,49 +1,15 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] sonar-scanner-cli-minimal: init at 7.1.0.4889
-Date: Fri, 11 Jul 2025 16:14:12 +0000
-Message-ID: <409394.c3062894551@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 16:17:41 +0000
+Message-ID: <409394.merged.1752250661@nixpkgs.nixlore.dev>
 In-Reply-To: <409394@nixpkgs.nixlore.dev>
 References: <409394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394#issuecomment-3062894551
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409394
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 409394`
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16224551795
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sonar-scanner-cli-minimal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sonar-scanner-cli-minimal
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sonar-scanner-cli-minimal
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- sonar-scanner-cli-minimal
+Merged into master as d44e75e6583aba9be84be0b1e59cbb80f1f9f829.

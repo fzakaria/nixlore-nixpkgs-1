@@ -1,32 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker-server: 3.7.0 -> 3.8.0
-Date: Fri, 11 Jul 2025 17:29:15 +0000
-Message-ID: <424360.patch.d509527a9597@nixpkgs.nixlore.dev>
-In-Reply-To: <424360@nixpkgs.nixlore.dev>
-References: <424360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] deluge: 2.1.1 -> 2.2.0
+Date: Fri, 11 Jul 2025 17:29:30 +0000
+Message-ID: <424361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424360/commits/d509527a9597b0656add0581d47f0bd3edb6423c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424361
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/woodpecker/common.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #408303.
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index e3cba7ead56d..9494ff61a362 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- let
--  version = "3.7.0";
--  srcHash = "sha256-5EmvmfkAUMkmImS37jAPOoEADYeAzQgV6zhpRbP9FVk=";
-+  version = "3.8.0";
-+  srcHash = "sha256-vU8lyWnXU2KnayZ863MMTMOc1/AkQ6p+uNiJOFqDNJk=";
-   # The tarball contains vendored dependencies
-   vendorHash = null;
- in
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424361
+base-commit: c32b002ee11210e4a8d0c6d7d31a5870ccb8e36a

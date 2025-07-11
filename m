@@ -1,17 +1,48 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: specify that mebibytes are used when it's ambiguous
-Date: Fri, 11 Jul 2025 19:31:39 +0000
-Message-ID: <424169.c3063529645@nixpkgs.nixlore.dev>
-In-Reply-To: <424169@nixpkgs.nixlore.dev>
-References: <424169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] models-dev: init at 0-unstable-2025-07-14
+Date: Fri, 11 Jul 2025 19:34:19 +0000
+Message-ID: <424373.c3063539010@nixpkgs.nixlore.dev>
+In-Reply-To: <424373@nixpkgs.nixlore.dev>
+References: <424373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424169#issuecomment-3063529645
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424373#issuecomment-3063539010
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we end up thinking that the spelled out "1024 × 1024 bytes" is too much, can always merge another PR to undo it.
+## `nixpkgs-review` result
 
-I like it, personally, because it's way too easy to scan "megabytes" and "mebibytes" as the same thing. The extra detail puts a visual speed bump on that misreading.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424373`
+Commit: `865e872df0395540e92b6b78f1d70ecbbd20d2a8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- models-dev

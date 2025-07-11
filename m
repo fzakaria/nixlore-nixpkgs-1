@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] [Backport release-25.05] opencode: 0.0.46 -> 0.2.33
-Date: Fri, 11 Jul 2025 11:20:53 +0000
-Message-ID: <424150.rc2200453566@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 11:22:37 +0000
+Message-ID: <424150.rc2200459372@nixpkgs.nixlore.dev>
 In-Reply-To: <424150.rc2200246748@nixpkgs.nixlore.dev>
 References: <424150@nixpkgs.nixlore.dev> <424150.rc2200246748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424150#discussion_r2200453566
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424150#discussion_r2200459372
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-igxQOC+Hz2FnXIW/S4Px9WhRuBhcIQIHO+7U8jHU1TQ=";
 > +  };
 
-Asking them to host the file on their repository? Hosting the file in NixOS/nixpkgs ?
+You mean a dedicated package for models.dev? I think the content is hosted [here](https://github.com/sst/models.dev).

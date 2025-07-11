@@ -1,27 +1,22 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.reditorsupport.r: unbreak
-Date: Fri, 11 Jul 2025 12:57:55 +0000
-Message-ID: <424081.rc2200666768@nixpkgs.nixlore.dev>
-In-Reply-To: <424081.rc2199780767@nixpkgs.nixlore.dev>
-References: <424081@nixpkgs.nixlore.dev> <424081.rc2199780767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: specify that mebibytes are used when it's ambiguous
+Date: Fri, 11 Jul 2025 12:59:21 +0000
+Message-ID: <424169.rc2200670470@nixpkgs.nixlore.dev>
+In-Reply-To: <424169.patch.7159ab6f4342@nixpkgs.nixlore.dev>
+References: <424169@nixpkgs.nixlore.dev> <424169.patch.7159ab6f4342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424081#discussion_r2200666768
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424169#discussion_r2200670470
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
-> @@ -52,18 +52,27 @@
-> [...]
-> +  vscodeExtensions' = (
-> +    lib.converge (
-> +      extensions:
-> +      lib.sort (a: b: a.outPath < b.outPath) (
-> +        lib.unique (extensions ++ lib.concatMap (x: x.propagatedExtensions or [ ]) extensions)
-> +      )
-> +    ) vscodeExtensions
-> +  );
+> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+> @@ -80,8 +80,7 @@ in
+>        type = types.int;
+>        default = 8;
+>        description = ''
+> -        Gap in front of the /boot/firmware partition, in mebibytes (1024×1024
 
-Sure, that seems reasonable.
+@teto, I got the idea for the 1024×1024 from here, but just mebibytes without anything else is probably the best option.

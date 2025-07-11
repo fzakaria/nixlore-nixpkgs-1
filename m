@@ -1,27 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
-Date: Fri, 11 Jul 2025 08:52:26 +0000
-Message-ID: <421200.rc2200112350@nixpkgs.nixlore.dev>
-In-Reply-To: <421200.rc2200067224@nixpkgs.nixlore.dev>
-References: <421200@nixpkgs.nixlore.dev> <421200.rc2200067224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING.md: shorten for readability
+Date: Fri, 11 Jul 2025 10:09:14 +0000
+Message-ID: <421104.c3061632307@nixpkgs.nixlore.dev>
+In-Reply-To: <421104@nixpkgs.nixlore.dev>
+References: <421104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#discussion_r2200112350
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421104#issuecomment-3061632307
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ji/jib-cli/package.nix b/pkgs/by-name/ji/jib-cli/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  installCheckPhase = ''
-> +    echo "Checking installed jib version..."
-> +    $out/bin/jib --version
-> +    echo "No additional install checks."
-> +  '';
-
-Also we generally want to follow upstream naming and keep the original name.
+Since there is other work going on the CONTRIBUTING file, for example see #422793, I'd like to merge this rather soon to avoid dealing with merge conflicts. We can still incorporate feedback from @Atemu afterwards. Any objections, @pbsds?

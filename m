@@ -1,13 +1,13 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ddgs: init at 9.0.2
-Date: Fri, 11 Jul 2025 12:09:53 +0000
-Message-ID: <423657.c3062054903@nixpkgs.nixlore.dev>
-In-Reply-To: <423657@nixpkgs.nixlore.dev>
-References: <423657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.libssh2: unbreak
+Date: Fri, 11 Jul 2025 12:14:39 +0000
+Message-ID: <424042.c3062072695@nixpkgs.nixlore.dev>
+In-Reply-To: <424042@nixpkgs.nixlore.dev>
+References: <424042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423657#issuecomment-3062054903
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424042#issuecomment-3062072695
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,37 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 423657`
-Commit: `835e515da929bab0d11dc61a15ce36602a2e93d1`
+Command: `nixpkgs-review pr 424042`
+Commit: `8e993898eb51cf0837b528f09d2633f396e50686`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.ddgs
-- python312Packages.ddgs.dist
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
+- haskellPackages.libssh2
+- haskellPackages.libssh2.doc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.libssh2
+- haskellPackages.libssh2.doc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.libssh2
+- haskellPackages.libssh2.doc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- haskellPackages.libssh2
+- haskellPackages.libssh2.doc

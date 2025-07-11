@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "peret" <peret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Package.sentence-transformers: disable performance-sensitive test
-Date: Fri, 11 Jul 2025 19:25:37 +0000
-Message-ID: <423873.merged.1752261937@nixpkgs.nixlore.dev>
-In-Reply-To: <423873@nixpkgs.nixlore.dev>
-References: <423873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-disk-usage: 0.12.0 -> 0.13.1
+Date: Fri, 11 Jul 2025 19:25:58 +0000
+Message-ID: <424018.r3011702954@nixpkgs.nixlore.dev>
+In-Reply-To: <424018@nixpkgs.nixlore.dev>
+References: <424018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423873
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424018#pullrequestreview-3011702954
+X-GitHub-Login: peret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddcd14b490b5cfdc6f03991a391454ec07fc928a.
+Approved.
+
+lgtm
+
+Reviewed-by: peret <peret@users.noreply.github.com>

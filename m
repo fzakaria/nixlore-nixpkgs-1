@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scikit-rf: 1.7.0 -> 1.8.0
-Date: Fri, 11 Jul 2025 12:09:14 +0000
-Message-ID: <424301.patch.df68037ca78f@nixpkgs.nixlore.dev>
-In-Reply-To: <424301@nixpkgs.nixlore.dev>
-References: <424301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: specify that mebibytes are used when it's ambiguous
+Date: Fri, 11 Jul 2025 12:12:21 +0000
+Message-ID: <424169.c3062063695@nixpkgs.nixlore.dev>
+In-Reply-To: <424169@nixpkgs.nixlore.dev>
+References: <424169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424301/commits/df68037ca78fd3e1a2bcc59669341a850e95ac14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424169#issuecomment-3062063695
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scikit-rf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I find odd to repeat the definition, Mib's definition is easy to find .
 
-diff --git a/pkgs/development/python-modules/scikit-rf/default.nix b/pkgs/development/python-modules/scikit-rf/default.nix
-index 7948fe945b72..ffb55f28ca28 100644
---- a/pkgs/development/python-modules/scikit-rf/default.nix
-+++ b/pkgs/development/python-modules/scikit-rf/default.nix
-@@ -27,7 +27,7 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-rf";
--  version = "1.7.0";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "scikit-rf";
-     repo = "scikit-rf";
-     tag = "v${version}";
--    hash = "sha256-Ovrr1U7VuuGKDNSBSCyYSz3DNpaJrA57ccl4AFdzC5E=";
-+    hash = "sha256-wQOphwG5/4Bfa+re3S0d7lS4CJlKRjrRqnFZKaTG70M=";
-   };
- 
-   build-system = [ setuptools ];
+It's hard to write too much documentation. I believe having the information on how many individual bytes a unit is, is important, especially when comparing to just saying MB or megabytes. Feel free to expand on your reasoning.
+
+When writing the docs, I could also have used the full name "mebibytes" (a more searchable and self-describing term), but preferred to use MiB so people don't erroneously shorten mebibytes to MB.

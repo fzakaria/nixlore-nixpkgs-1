@@ -1,17 +1,15 @@
-From: "tanya1866" <tanya1866@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhydrogen: init at 0-unstable-2025-04-06 (bbca575b)
-Date: Thu, 10 Jul 2025 20:23:26 +0000
-Message-ID: <397183.c3058946347@nixpkgs.nixlore.dev>
-In-Reply-To: <397183@nixpkgs.nixlore.dev>
-References: <397183@nixpkgs.nixlore.dev>
+Subject: Re: MPV: does not check for userscripts from `/etc/mpv/scripts/`
+Date: Fri, 11 Jul 2025 23:55:33 +0000
+Message-ID: <397333.c3064304325@nixpkgs.nixlore.dev>
+In-Reply-To: <397333@nixpkgs.nixlore.dev>
+References: <397333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397183#issuecomment-3058946347
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397333#issuecomment-3064304325
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm kind of peeved no one @ me on this since I have had an open PR to add this [since November last year](https://github.com/NixOS/nixpkgs/pull/355982) and volunteered to be a maintainer for this package.
-
-u can add urself as maintainer
+If anyone has a moment to check if https://github.com/mpv-player/mpv/pull/16526 allows us to set `-Dsysconfdir=/etc` which would resolve this bug it would be appreciated. If not I'll try to get to it when I have a moment.

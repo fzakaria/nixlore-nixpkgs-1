@@ -1,32 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.llvm-ffi: pin to 20.*
-Date: Fri, 11 Jul 2025 08:42:42 +0000
-Message-ID: <424175.rc2200092266@nixpkgs.nixlore.dev>
-In-Reply-To: <424175.patch.7a074ae5e719@nixpkgs.nixlore.dev>
-References: <424175@nixpkgs.nixlore.dev> <424175.patch.7a074ae5e719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
+Date: Fri, 11 Jul 2025 08:45:34 +0000
+Message-ID: <424105.rc2200098168@nixpkgs.nixlore.dev>
+In-Reply-To: <424105.rc2199932180@nixpkgs.nixlore.dev>
+References: <424105@nixpkgs.nixlore.dev> <424105.rc2199932180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424175#discussion_r2200092266
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2200098168
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -505,11 +505,22 @@ builtins.intersectAttrs super {
+> diff --git a/pkgs/development/compilers/temurin/default.nix b/pkgs/development/compilers/temurin/default.nix
+> @@ -0,0 +1,444 @@
 > [...]
-> +    lib.warnIf (pkgs ? "llvmPackages_${toString nextLlvmVersion}")
-> +      # This package can be updated by changing the version constraint in
-> +      # configuration-hackage2nix/main.yaml and regenerating the haskellPackages set.
-> +      "haskellPackages.llvm-ffi: LLVM ${toString nextLlvmVersion} is available in Nixpkgs, consider updating."
-> +      addBuildDepends
-> +      [
-> +        pkgs."llvmPackages_${toString latestLlvmVersion}".llvm.lib
-> +        pkgs."llvmPackages_${toString latestLlvmVersion}".llvm.dev
+> +      configurePhase = ''
+> +        runHook preConfigure
+> +
+> +        if [ "${featureVersion}" = "21" ] || [ "${featureVersion}" = "23" ] || [ "${featureVersion}" = "24" ]; then
+> +          export SOURCE_DATE_EPOCH=315532802
+> +        fi
+> +
+> +        bash configure \
 
-Eval still fails because of this, I think:
-
-```suggestion
-        pkgs."llvmPackages_${toString matchingLlvmVersion}".llvm.lib
-        pkgs."llvmPackages_${toString matchingLlvmVersion}".llvm.dev
-```
+Nop because configure have not correct permission because is want to run as `bash configure` have try that.

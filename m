@@ -1,49 +1,50 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] navidromePlugins.discord-rich-presence: init at 1.0.0
-Date: Fri, 11 Jul 2025 23:56:17 +0000
-Message-ID: <424464.patch.9b42026d7d06@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] navidromePlugins.apple-music: init at 0.2.0
+Date: Fri, 11 Jul 2025 23:56:18 +0000
+Message-ID: <424464.patch.072d267c95e9@nixpkgs.nixlore.dev>
 In-Reply-To: <424464@nixpkgs.nixlore.dev>
 References: <424464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464/commits/9b42026d7d06affac6fe159f4a48573933d004af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464/commits/072d267c95e9ba6d51ff648867c7dcb40ae7f9a8
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/discord-rich-presence/package.nix | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix
+ .../navidrome/plugins/apple-music/package.nix | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/na/navidrome/plugins/apple-music/package.nix
 
-diff --git a/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix b/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix
+diff --git a/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix b/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix
 new file mode 100644
-index 000000000000..07ebe9440af5
+index 000000000000..0796270459da
 --- /dev/null
-+++ b/pkgs/by-name/na/navidrome/plugins/discord-rich-presence/package.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/by-name/na/navidrome/plugins/apple-music/package.nix
+@@ -0,0 +1,26 @@
 +{
 +  lib,
 +  pkgs,
 +  buildNavidromePlugin,
 +}:
++
 +buildNavidromePlugin rec {
-+  pname = "discord-rich-presence-plugin";
-+  version = "1.0.0";
++  pname = "apple-music-plugin";
++  version = "0.2.0";
 +
 +  src = pkgs.fetchFromGitHub {
 +    owner = "navidrome";
-+    repo = "discord-rich-presence-plugin";
++    repo = "apple-music-plugin";
 +    tag = "v${version}";
-+    hash = "sha256-YH1K6uagIloQQ4gdezKMAfx9KbGL9chiTx/i8CiH4io=";
++    hash = "sha256-45nUrIDXCtkh08TeZoc6j2BcGLQnpVJu23L56nIBN1s=";
 +  };
 +
-+  vendorHash = "sha256-M5dI0gNfy2x9IVN1284pdvUaCui0sgxFCC+9weq2ipM=";
++  vendorHash = "sha256-G1B6W8ZKoLuNwvOt3z5vSKcQmF2574j41A0lC+u39uI=";
 +
 +  meta = {
-+    description = "Displays your currently playing track in your Discord status";
-+    homepage = "https://github.com/navidrome/discord-rich-presence-plugin";
++    description = "Fetches artist metadata from Apple Music using free iTunes/Apple Music endpoints";
++    homepage = "https://github.com/navidrome/apple-music-plugin";
 +    license = lib.licenses.gpl3Only;
 +    sourceProvenance = with lib.sourceTypes; [ fromSource ];
 +  };

@@ -1,94 +1,246 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-git: 0.9.0 -> 0.10.0, modernize
-Date: Fri, 11 Jul 2025 21:09:06 +0000
-Message-ID: <424430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-git: 0.9.0 -> 0.10.0
+Date: Fri, 11 Jul 2025 21:09:07 +0000
+Message-ID: <424430.patch.92db76bf5e37@nixpkgs.nixlore.dev>
+In-Reply-To: <424430@nixpkgs.nixlore.dev>
+References: <424430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424430/commits/92db76bf5e378d0c9ba41728014be4c3e8b731e4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guix is broken because upstream expects `guile-git` 0.10.0 since https://codeberg.org/guix/guix/commit/7e90241586f0bde614df343c600f2b15e99b63fd (3 months ago!).
-
-guix pull output
-```scheme
-Actualizando el canal 'guix' del repositorio Git en 'https://git.guix.gnu.org/guix.git'...
-Backtrace:
-In ice-9/boot-9.scm:
-    724:2 19 (call-with-prompt _ _ #<procedure default-prompt-handle…>)
-In ice-9/eval.scm:
-    619:8 18 (_ #(#(#<directory (guile-user) 7f8f26f16c80>)))
-In guix/ui.scm:
-   2369:7 17 (run-guix . _)
-  2332:10 16 (run-guix-command _ . _)
-In ice-9/boot-9.scm:
-  1755:12 15 (with-exception-handler _ _ #:unwind? _ # _)
-  1749:15 14 (with-exception-handler #<procedure 7f8f1e7118a0 at ic…> …)
-  1755:12 13 (with-exception-handler _ _ #:unwind? _ # _)
-In guix/store.scm:
-   690:37 12 (thunk)
-In guix/status.scm:
-    842:4 11 (call-with-status-report _ _)
-In guix/store.scm:
-   1354:3 10 (_)
-   1331:8  9 (call-with-build-handler #<procedure 7f8f1e7497e0 at g…> …)
-In guix/scripts/pull.scm:
-   882:26  8 (_)
-In guix/channels.scm:
-   570:23  7 (latest-channel-instances #<store-connection 256.100 7…> …)
-   428:18  6 (latest-channel-instance #<store-connection 256.100 7f…> …)
-In guix/git.scm:
-    599:7  5 (update-cached-checkout _ #:connection-timeout _ # _ # _ …)
-In git/remote.scm:
-    144:4  4 (_ _ #:reflog-message _ #:fetch-options _)
-In ice-9/boot-9.scm:
-  1676:22  3 (raise-exception _ #:continuable? _)
-In guix/store.scm:
-   697:30  2 (_ _)
-In ice-9/boot-9.scm:
-  1676:22  1 (raise-exception _ #:continuable? _)
-In guix/ui.scm:
-   890:18  0 (_ _)
-
-guix/ui.scm:890:18: Unrecognized keyword: #:refspecs
-```
-This PR updates `guile-git`, removes the no longer necessary patches, adds `finalAttrs` and removes `with lib;`.
-
-Tested by `guix pull`ing after overriding `guile-git` with the new version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
 ---
+ ...e-field-from-config-entry-on-libgit2.patch | 80 ------------------
+ ...te-refs-field-to-remote-callbacks-on.patch | 84 -------------------
+ pkgs/by-name/gu/guile-git/package.nix         | 21 ++---
+ 3 files changed, 8 insertions(+), 177 deletions(-)
+ delete mode 100644 pkgs/by-name/gu/guile-git/0001-structs-Omit-free-field-from-config-entry-on-libgit2.patch
+ delete mode 100644 pkgs/by-name/gu/guile-git/0002-structs-Add-update-refs-field-to-remote-callbacks-on.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424430
-base-commit: 056ea1afe3e1713c1bab2e04e2fcd05c78fdcb52
+diff --git a/pkgs/by-name/gu/guile-git/0001-structs-Omit-free-field-from-config-entry-on-libgit2.patch b/pkgs/by-name/gu/guile-git/0001-structs-Omit-free-field-from-config-entry-on-libgit2.patch
+deleted file mode 100644
+index ce3db57c0bf9..000000000000
+--- a/pkgs/by-name/gu/guile-git/0001-structs-Omit-free-field-from-config-entry-on-libgit2.patch
++++ /dev/null
+@@ -1,80 +0,0 @@
+-From cc70ed70b19a712babd834806d6fc700b20c020a Mon Sep 17 00:00:00 2001
+-From: Emily <hello@emily.moe>
+-Date: Wed, 22 Jan 2025 23:25:51 +0000
+-Subject: [PATCH 1/2] =?UTF-8?q?structs:=20Omit=20=E2=80=98free=E2=80=99=20?=
+- =?UTF-8?q?field=20from=20=E2=80=98%config-entry=E2=80=99=20on=20libgit2?=
+- =?UTF-8?q?=201.9+.?=
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-* configure.ac: Check for the ‘free’ field of ‘git_config_entry’.
+-* git/configuration.scm.in (%have-config-entry-free?): New variable.
+-* git/structs.scm (%config-entry): Omit ‘free’ field conditionally.
+----
+- configure.ac             | 10 ++++++++++
+- git/configuration.scm.in |  4 ++++
+- git/structs.scm          |  4 +++-
+- 3 files changed, 17 insertions(+), 1 deletion(-)
+-
+-diff --git a/configure.ac b/configure.ac
+-index b04ca6b..7f8f0b9 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -87,6 +87,16 @@ else
+- fi
+- AC_SUBST([HAVE_CONFIG_ENTRY_BACKEND_TYPE])
+- 
+-+dnl Does 'git_config_entry' have 'free'?  Removed in 1.9.
+-+AC_CHECK_MEMBER([git_config_entry.free], [], [],
+-+  [[#include <git2.h>]])
+-+if test "x$ac_cv_member_git_config_entry_free" = "xyes"; then
+-+  HAVE_CONFIG_ENTRY_FREE="#true"
+-+else
+-+  HAVE_CONFIG_ENTRY_FREE="#false"
+-+fi
+-+AC_SUBST([HAVE_CONFIG_ENTRY_FREE])
+-+
+- dnl Does 'git_diff_options' have 'oid_type'? It's new in 1.7.
+- AC_CHECK_MEMBER([git_diff_options.oid_type], [], [],
+-   [[#include <git2.h>]])
+-diff --git a/git/configuration.scm.in b/git/configuration.scm.in
+-index e10b195..864b9ff 100644
+---- a/git/configuration.scm.in
+-+++ b/git/configuration.scm.in
+-@@ -24,6 +24,7 @@
+-             %have-fetch-options-depth?
+-             %have-diff-options-oid-type?
+-             %have-config-entry-backend-type?
+-+            %have-config-entry-free?
+-             %have-GIT_OPT_SET_SERVER_CONNECT_TIMEOUT?
+-             %have-GIT_OPT_SET_HOMEDIR?
+-             %have-GIT_OPT_SET_USER_AGENT_PRODUCT?))
+-@@ -48,6 +49,9 @@
+- (define %have-config-entry-backend-type?
+-   @HAVE_CONFIG_ENTRY_BACKEND_TYPE@)
+- 
+-+(define %have-config-entry-free?
+-+  @HAVE_CONFIG_ENTRY_FREE@)
+-+
+- (define %have-GIT_OPT_SET_SERVER_CONNECT_TIMEOUT?
+-   @HAVE_GIT_OPT_SET_SERVER_CONNECT_TIMEOUT@)
+- 
+-diff --git a/git/structs.scm b/git/structs.scm
+-index beebd11..b35ae6d 100644
+---- a/git/structs.scm
+-+++ b/git/structs.scm
+-@@ -505,7 +505,9 @@
+-                      '())
+-                (include-depth ,unsigned-int)
+-                (level ,int)                       ;git_config_level_t
+--               (free ,(bs:pointer int))
+-+               ,@(if %have-config-entry-free?
+-+                     `(free ,(bs:pointer int))
+-+                     '())
+-                ,@(if %have-config-entry-backend-type?
+-                      '()
+-                      `((payload ,(bs:pointer int))))))) ;removed in 1.8
+--- 
+-2.47.0
+-
+diff --git a/pkgs/by-name/gu/guile-git/0002-structs-Add-update-refs-field-to-remote-callbacks-on.patch b/pkgs/by-name/gu/guile-git/0002-structs-Add-update-refs-field-to-remote-callbacks-on.patch
+deleted file mode 100644
+index 34de2004bb43..000000000000
+--- a/pkgs/by-name/gu/guile-git/0002-structs-Add-update-refs-field-to-remote-callbacks-on.patch
++++ /dev/null
+@@ -1,84 +0,0 @@
+-From 595b850c85f55592b94d2218a12084fd7050b508 Mon Sep 17 00:00:00 2001
+-From: Emily <hello@emily.moe>
+-Date: Wed, 22 Jan 2025 23:55:45 +0000
+-Subject: [PATCH 2/2] =?UTF-8?q?structs:=20Add=20=E2=80=98update-refs?=
+- =?UTF-8?q?=E2=80=99=20field=20to=20=E2=80=98%remote-callbacks=E2=80=99=20?=
+- =?UTF-8?q?on=20libgit2=201.9+.?=
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-* configure.ac: Check for the ‘update_refs’ field of
+-‘git_remote_callbacks’.
+-* git/configuration.scm.in (%have-remote-callbacks-update-refs?): New
+-variable.
+-* git/structs.scm (%remote-callbacks): Add ‘update-refs’ field
+-conditionally.
+----
+- configure.ac             | 10 ++++++++++
+- git/configuration.scm.in |  4 ++++
+- git/structs.scm          |  5 ++++-
+- 3 files changed, 18 insertions(+), 1 deletion(-)
+-
+-diff --git a/configure.ac b/configure.ac
+-index 7f8f0b9..a2575f4 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -107,6 +107,16 @@ else
+- fi
+- AC_SUBST([HAVE_DIFF_OPTIONS_OID_TYPE])
+- 
+-+dnl Does 'git_remote_callbacks' have 'update_refs'?  New in 1.9.
+-+AC_CHECK_MEMBER([git_remote_callbacks.update_refs], [], [],
+-+  [[#include <git2.h>]])
+-+if test "x$ac_cv_member_git_remote_callbacks_update_refs" = "xyes"; then
+-+  HAVE_REMOTE_CALLBACKS_UPDATE_REFS="#true"
+-+else
+-+  HAVE_REMOTE_CALLBACKS_UPDATE_REFS="#false"
+-+fi
+-+AC_SUBST([HAVE_REMOTE_CALLBACKS_UPDATE_REFS])
+-+
+- dnl 'GIT_OPT_SET_SERVER_CONNECT_TIMEOUT' & co. are new in 1.7.
+- GUILE_GIT_CHECK_DECLARATION([GIT_OPT_SET_SERVER_CONNECT_TIMEOUT])
+- 
+-diff --git a/git/configuration.scm.in b/git/configuration.scm.in
+-index 864b9ff..1e82c24 100644
+---- a/git/configuration.scm.in
+-+++ b/git/configuration.scm.in
+-@@ -25,6 +25,7 @@
+-             %have-diff-options-oid-type?
+-             %have-config-entry-backend-type?
+-             %have-config-entry-free?
+-+            %have-remote-callbacks-update-refs?
+-             %have-GIT_OPT_SET_SERVER_CONNECT_TIMEOUT?
+-             %have-GIT_OPT_SET_HOMEDIR?
+-             %have-GIT_OPT_SET_USER_AGENT_PRODUCT?))
+-@@ -52,6 +53,9 @@
+- (define %have-config-entry-free?
+-   @HAVE_CONFIG_ENTRY_FREE@)
+- 
+-+(define %have-remote-callbacks-update-refs?
+-+  @HAVE_REMOTE_CALLBACKS_UPDATE_REFS@)
+-+
+- (define %have-GIT_OPT_SET_SERVER_CONNECT_TIMEOUT?
+-   @HAVE_GIT_OPT_SET_SERVER_CONNECT_TIMEOUT@)
+- 
+-diff --git a/git/structs.scm b/git/structs.scm
+-index b35ae6d..664a7c1 100644
+---- a/git/structs.scm
+-+++ b/git/structs.scm
+-@@ -670,7 +670,10 @@ type to 'specified for this to take effect."
+-                (transport ,(bs:pointer uint8))
+-                (remote-ready ,(bs:pointer void))
+-                (payload ,(bs:pointer uint8))
+--               (resolve-url ,(bs:pointer uint8)))))
+-+               (resolve-url ,(bs:pointer uint8))
+-+               ,@(if %have-remote-callbacks-update-refs?
+-+                     `((update-refs ,(bs:pointer uint8)))
+-+                     '()))))
+- 
+- (define-record-type <remote-callbacks>
+-   (%make-remote-callbacks bytestructure)
+--- 
+-2.47.0
+-
+diff --git a/pkgs/by-name/gu/guile-git/package.nix b/pkgs/by-name/gu/guile-git/package.nix
+index 6b8a46b695fc..cd7ddae16674 100644
+--- a/pkgs/by-name/gu/guile-git/package.nix
++++ b/pkgs/by-name/gu/guile-git/package.nix
+@@ -10,22 +10,17 @@
+   texinfo,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "guile-git";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitLab {
+     owner = "guile-git";
+     repo = "guile-git";
+-    rev = "v${version}";
+-    hash = "sha256-lFBoA1VBJRHcZkP3h2gnlXQrMjDFWS4jl9RlF8VVf/Q=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ihKpEnng6Uemrguecbd25vElEhIu2Efb86aM8679TAc=";
+   };
+ 
+-  patches = [
+-    ./0001-structs-Omit-free-field-from-config-entry-on-libgit2.patch
+-    ./0002-structs-Add-update-refs-field-to-remote-callbacks-on.patch
+-  ];
+-
+   strictDeps = true;
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -52,11 +47,11 @@ stdenv.mkDerivation rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Bindings to Libgit2 for GNU Guile";
+     homepage = "https://gitlab.com/guile-git/guile-git";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ ethancedwards8 ];
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
+     platforms = guile.meta.platforms;
+   };
+-}
++})

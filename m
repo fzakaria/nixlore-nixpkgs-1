@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker_28: 28.2.2 -> 28.3.2, docker_25: 25.0.10 -> 25.0.11
-Date: Fri, 11 Jul 2025 07:08:20 +0000
-Message-ID: <422426.c3060915382@nixpkgs.nixlore.dev>
-In-Reply-To: <422426@nixpkgs.nixlore.dev>
-References: <422426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] electron{-source,-bin,-chromedriver}: updates
+Date: Fri, 11 Jul 2025 07:24:20 +0000
+Message-ID: <422423.c3060996556@nixpkgs.nixlore.dev>
+In-Reply-To: <422423@nixpkgs.nixlore.dev>
+References: <422423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422426#issuecomment-3060915382
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422423#issuecomment-3060996556
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please upgrade to the very latest version and I'll merge this.
+Built on `electron_36` and `electron_37` on `x86_64-linux` :white_check_mark:

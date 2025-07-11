@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.{plotly,chart-studio}: fixes
-Date: Fri, 11 Jul 2025 19:40:10 +0000
-Message-ID: <421308.c3063558849@nixpkgs.nixlore.dev>
-In-Reply-To: <421308@nixpkgs.nixlore.dev>
-References: <421308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-uml: 0.6.1 -> 0.6.2
+Date: Fri, 11 Jul 2025 20:08:45 +0000
+Message-ID: <421111.c3063656295@nixpkgs.nixlore.dev>
+In-Reply-To: <421111@nixpkgs.nixlore.dev>
+References: <421111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421308#issuecomment-3063558849
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421111#issuecomment-3063656295
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both prerequisite PRs seem to be merged, and the wandb test failure seems to be unrelated. The segfaults are weird though. Should be good to undraft?
+I never tested this, I will take a look

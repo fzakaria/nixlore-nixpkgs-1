@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awkward-cpp: 46 -> 47
-Date: Fri, 11 Jul 2025 20:42:11 +0000
-Message-ID: <422523.closed.1752266531@nixpkgs.nixlore.dev>
-In-Reply-To: <422523@nixpkgs.nixlore.dev>
-References: <422523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.28.2 -> 0.30.0
+Date: Fri, 11 Jul 2025 20:51:38 +0000
+Message-ID: <422186.c3063785856@nixpkgs.nixlore.dev>
+In-Reply-To: <422186@nixpkgs.nixlore.dev>
+References: <422186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422523
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422186#issuecomment-3063785856
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Been using this without issues for the past days. I wanted to try out the new Spotify feature, but I couldn't figure it out. I think this is fine, though, since it's still a WIP.

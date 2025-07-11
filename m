@@ -1,17 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glitchtip: apply patch to remove symbolic override
-Date: Fri, 11 Jul 2025 16:38:45 +0000
-Message-ID: <424185.r3011087374@nixpkgs.nixlore.dev>
-In-Reply-To: <424185@nixpkgs.nixlore.dev>
-References: <424185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .gitattributes: manage CRLF handling
+Date: Fri, 11 Jul 2025 16:40:06 +0000
+Message-ID: <424336.rc2201249333@nixpkgs.nixlore.dev>
+In-Reply-To: <424336.rc2200908522@nixpkgs.nixlore.dev>
+References: <424336@nixpkgs.nixlore.dev> <424336.rc2200908522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424185#pullrequestreview-3011087374
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424336#discussion_r2201249333
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.gitattributes b/.gitattributes
+> @@ -18,3 +18,15 @@ nixos/modules/module-list.nix merge=union
+> [...]
+>  ci/OWNERS linguist-language=CODEOWNERS
+> +
+> +# Avoid munging line endings when using Git for Windows, and instead keep files
+> +# using LF line endings.  This particularly affects scripts committed in the
+> +# nixpkgs repository.
+> +#
+> +# See https://github.com/NixOS/nixpkgs/issues/423762 for historical context.
+> +* text=auto eol=lf
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Maybe we can shorten the explanation in https://github.com/NixOS/nixpkgs/pull/424336#discussion_r2201034231 (which I think is really good) a bit and put this as a comment into the `.gitattributes` file?

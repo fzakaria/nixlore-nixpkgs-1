@@ -1,17 +1,18 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs should do something to stop line endings being converted to CRLF
-Date: Fri, 11 Jul 2025 12:50:00 +0000
-Message-ID: <423762.c3062217710@nixpkgs.nixlore.dev>
-In-Reply-To: <423762@nixpkgs.nixlore.dev>
-References: <423762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/systemd-oomd: add After=systemd-sysusers.service
+Date: Fri, 11 Jul 2025 13:08:54 +0000
+Message-ID: <424035.c3062282338@nixpkgs.nixlore.dev>
+In-Reply-To: <424035@nixpkgs.nixlore.dev>
+References: <424035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423762#issuecomment-3062217710
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424035#issuecomment-3062282338
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed I can reproduce the problem, and my naive attempt at using `.gitattributes` at https://github.com/me-and/nixpkgs/tree/crlf means the build works.  I'm currently checking what I've broken instead...
+We currently use 257.6, it's not yet part of our upstream unit because it only was added in 
+[36dd4296806b5541eb67cd13c535eb0fe3213121](https://github.com/systemd/systemd/commit/36dd4296806b5541eb67cd13c535eb0fe3213121).
 
-For context, I used the workflow suggested in the `gitattributes(5)` man page under "End-of-line conversion". That resulted in a bunch of files that are in the nixpkgs repo being converted from CRLF to LF line endings, mostly patch files. I'm not entirely clear on whether `patch` will handle that change cleanly or not; if it doesn't then the solution here will need at least a little bit more intelligence to avoid unexpectedly changing the line endings of files that do need CRLF.
+I'm ok with adding this, but it should be dropped again once we're on 258, so please add a comment to the line so we know when we can remove it again.

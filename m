@@ -1,34 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] opencode: 0.1.194 -> 0.2.33
-Date: Fri, 11 Jul 2025 15:49:54 +0000
-Message-ID: <423443.c3062821150@nixpkgs.nixlore.dev>
-In-Reply-To: <423443@nixpkgs.nixlore.dev>
-References: <423443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: fix cross-compilation issues
+Date: Fri, 11 Jul 2025 16:06:42 +0000
+Message-ID: <423545.r3010924961@nixpkgs.nixlore.dev>
+In-Reply-To: <423545@nixpkgs.nixlore.dev>
+References: <423545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423443#issuecomment-3062821150
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545#pullrequestreview-3010924961
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 423443`
-Commit: `ae30ba98d574b6618aca66457ec121388d439a58`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opencode
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opencode
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

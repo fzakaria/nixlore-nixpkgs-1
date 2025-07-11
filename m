@@ -1,19 +1,30 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: specify that mebibytes are used when it's ambiguous
-Date: Fri, 11 Jul 2025 12:12:21 +0000
-Message-ID: <424169.c3062063695@nixpkgs.nixlore.dev>
-In-Reply-To: <424169@nixpkgs.nixlore.dev>
-References: <424169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.oracledb: 3.1.0 -> 3.2.0
+Date: Fri, 11 Jul 2025 12:12:24 +0000
+Message-ID: <424284.c3062063877@nixpkgs.nixlore.dev>
+In-Reply-To: <424284@nixpkgs.nixlore.dev>
+References: <424284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424169#issuecomment-3062063695
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424284#issuecomment-3062063877
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I find odd to repeat the definition, Mib's definition is easy to find .
+## `nixpkgs-review` result
 
-It's hard to write too much documentation. I believe having the information on how many individual bytes a unit is, is important, especially when comparing to just saying MB or megabytes. Feel free to expand on your reasoning.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-When writing the docs, I could also have used the full name "mebibytes" (a more searchable and self-describing term), but preferred to use MiB so people don't erroneously shorten mebibytes to MB.
+Command: `nixpkgs-review pr 424284`
+Commit: `4da3316afa9878127ee3bc3c48c5940d68e64525`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.oracledb
+- python312Packages.oracledb.dist
+- python313Packages.oracledb
+- python313Packages.oracledb.dist

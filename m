@@ -1,15 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sqlite-vec: init at 0.1.6
-Date: Thu, 10 Jul 2025 21:57:28 +0000
-Message-ID: <420393.merged.1752184648@nixpkgs.nixlore.dev>
-In-Reply-To: <420393@nixpkgs.nixlore.dev>
-References: <420393@nixpkgs.nixlore.dev>
+Subject: Re: plasma-desktop/kwin: kwin crashing on login
+Date: Fri, 11 Jul 2025 07:36:47 +0000
+Message-ID: <420137.c3061046205@nixpkgs.nixlore.dev>
+In-Reply-To: <420137@nixpkgs.nixlore.dev>
+References: <420137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420393
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420137#issuecomment-3061046205
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34d64d9eb7d65afd9c22487533aebf3082edd8f6.
+Updating to the new nixpkgs-unstable and adding this overlay fixed it for me:
+
+```nix
+final: prev: {
+  kdePackages = prev.kdePackages.overrideScope (kfinal: kprev: {
+    extra-cmake-modules = kprev.extra-cmake-modules.overrideAttrs (old: rec {
+      version = "6.16.0-rc1";
+      src = prev.fetchFromGitLab {
+        domain = "invent.kde.org";
+        owner = "frameworks";
+        repo = "extra-cmake-modules";
+        tag = "v${version}";
+        hash = "sha256-pXiTJ+YRz+Q2B55w0BQyEpPixNsyJMyxy3jICrJR0NM=";
+      };
+      patches = [ ];
+    });
+    kconfig = kprev.kconfig.overrideAttrs (old: rec {
+      version = "6.16.0-rc1";
+      src = prev.fetchFromGitLab {
+        domain = "invent.kde.org";
+        owner = "frameworks";
+        repo = "kconfig";
+        tag = "v${version}";
+        hash = "sha256-XSeaXP86y8yX3nSHiRe5l8Ai/R1sMG2bC8uUKHbGCnw=";
+      };
+    });
+  });
+}
+
+```

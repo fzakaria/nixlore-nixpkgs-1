@@ -1,59 +1,137 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <write@ownrisk.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kubernetes: use nix coredns package by default
-Date: Fri, 11 Jul 2025 11:49:06 +0000
-Message-ID: <424296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kubernetes: use nixos coredns package per default
+Date: Fri, 11 Jul 2025 11:49:07 +0000
+Message-ID: <424296.patch.e94fa54b54c0@nixpkgs.nixlore.dev>
+In-Reply-To: <424296@nixpkgs.nixlore.dev>
+References: <424296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424296/commits/e94fa54b54c01738559d867483ae0266061ed9d4
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The coredns package uses the kubernetes dns tests as passthru, but currently the coredns image is fetched upstream from Docker Hub by default. So actually, the coredns nix package is not being tested.
-
-I believe it is sensible to use the Nix built CoreDNS package by default. If users want to pull the upstream image instead, they can do so by setting `services.kubernetes.addons.dns.corednsImage`.
-
-supersedes #418071
-
-cc
-@MisterRager
-@DeltaEvo
-@djds
-@rtreffer
-@rushmorem
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [X] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+- services.kubernetes.addons.dns.coredns is now
+services.kubernetes.addons.dns.corednsImage
+- the default value of the option is now a simple
+dockerTools-buildImage
+- added rel note for nixos 26.05
 ---
+ .../manual/release-notes/rl-2605.section.md   | 15 ++++++-
+ .../cluster/kubernetes/addons/dns.nix         | 40 +++++++++++++------
+ 2 files changed, 42 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424296
-base-commit: 45da9a0bfce1b611582d91abc363b88b6581bde0
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 0f7e00d6cb11..0da7812cf5e2 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -16,7 +16,20 @@
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+-- Create the first release note entry in this section!
++- `services.kubernetes.addons.dns.coredns` has been renamed to `services.kubernetes.addons.dns.corednsImage` and now expects a
++package instead of attrs. Now, by default, nixpkgs.coredns in conjunction with dockerTools.buildImage is used, instead
++of pulling the upstream container image from Docker Hub. If you want the old behavior, you can set:
++
++```nix
++{
++  services.kubernetes.addons.dns.corednsImage = pkgs.dockerTools.pullImage {
++    imageName = "coredns/coredns";
++    imageDigest = "sha256:af8c8d35a5d184b386c4a6d1a012c8b218d40d1376474c7d071bb6c07201f47d";
++    finalImageTag = "v1.12.2";
++    hash = "sha256-ZgXEyxVrdskQdgg0ONJ9sboAXEEHTgNsiptk5O945c0=";
++  };
++}
++```
+ 
+ ## Other Notable Changes {#sec-release-26.05-notable-changes}
+ 
+diff --git a/nixos/modules/services/cluster/kubernetes/addons/dns.nix b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
+index 0703bd7401f7..59870658a485 100644
+--- a/nixos/modules/services/cluster/kubernetes/addons/dns.nix
++++ b/nixos/modules/services/cluster/kubernetes/addons/dns.nix
+@@ -6,7 +6,6 @@
+   ...
+ }:
+ let
+-  version = "1.10.1";
+   cfg = config.services.kubernetes.addons.dns;
+   ports = {
+     dns = 10053;
+@@ -15,6 +14,26 @@ let
+   };
+ in
+ {
++  imports = [
++    (lib.mkRenamedOptionModuleWith {
++      sinceRelease = 2605;
++      from = [
++        "services"
++        "kubernetes"
++        "addons"
++        "dns"
++        "coredns"
++      ];
++      to = [
++        "services"
++        "kubernetes"
++        "addons"
++        "dns"
++        "corednsImage"
++      ];
++    })
++  ];
++
+   options.services.kubernetes.addons.dns = {
+     enable = lib.mkEnableOption "kubernetes dns addon";
+ 
+@@ -61,14 +80,12 @@ in
+       ];
+     };
+ 
+-    coredns = lib.mkOption {
++    corednsImage = lib.mkOption {
+       description = "Docker image to seed for the CoreDNS container.";
+-      type = lib.types.attrs;
+-      default = {
+-        imageName = "coredns/coredns";
+-        imageDigest = "sha256:a0ead06651cf580044aeb0a0feba63591858fb2e43ade8c9dea45a6a89ae7e5e";
+-        finalImageTag = version;
+-        sha256 = "0wg696920smmal7552a2zdhfncndn5kfammfa8bk8l7dz9bhk0y1";
++      type = lib.types.package;
++      default = pkgs.dockerTools.buildImage {
++        name = "coredns";
++        config.Entrypoint = [ "${pkgs.coredns}/bin/coredns" ];
+       };
+     };
+ 
+@@ -116,9 +133,7 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    services.kubernetes.kubelet.seedDockerImages = lib.singleton (
+-      pkgs.dockerTools.pullImage cfg.coredns
+-    );
++    services.kubernetes.kubelet.seedDockerImages = lib.singleton (cfg.corednsImage);
+ 
+     services.kubernetes.addonManager.bootstrapAddons = {
+       coredns-cr = {
+@@ -264,7 +279,7 @@ in
+                     "-conf"
+                     "/etc/coredns/Corefile"
+                   ];
+-                  image = with cfg.coredns; "${imageName}:${finalImageTag}";
++                  image = with cfg.corednsImage; "${imageName}:${imageTag}";
+                   imagePullPolicy = "Never";
+                   livenessProbe = {
+                     failureThreshold = 5;
+@@ -307,6 +322,7 @@ in
+                   securityContext = {
+                     allowPrivilegeEscalation = false;
+                     capabilities = {
++                      add = [ "NET_BIND_SERVICE" ];
+                       drop = [ "all" ];
+                     };
+                     readOnlyRootFilesystem = true;

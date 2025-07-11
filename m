@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] shader-slang: 2025.8.1 -> 2025.12.1
-Date: Fri, 11 Jul 2025 09:49:21 +0000
-Message-ID: <416790.closed.1752227361@nixpkgs.nixlore.dev>
-In-Reply-To: <416790@nixpkgs.nixlore.dev>
-References: <416790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2-bin: 2.3.180 -> 2.4.0
+Date: Fri, 11 Jul 2025 10:21:31 +0000
+Message-ID: <416654.c3061681993@nixpkgs.nixlore.dev>
+In-Reply-To: <416654@nixpkgs.nixlore.dev>
+References: <416654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416790
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416654#issuecomment-3061681993
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@mvaude Thanks for the comment earlier, I've updated both the derivation and the update script, so it only picks up the latest stable version.

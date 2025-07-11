@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdk11: 11.0.26+4 -> 11.0.27+6
-Date: Fri, 11 Jul 2025 20:50:06 +0000
-Message-ID: <404095.closed.1752267006@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 20:50:10 +0000
+Message-ID: <404095.reopened.1752267010@nixpkgs.nixlore.dev>
 In-Reply-To: <404095@nixpkgs.nixlore.dev>
 References: <404095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

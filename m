@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Fix native stdenv build on ppc64
-Date: Fri, 11 Jul 2025 11:35:49 +0000
-Message-ID: <421280.closed.1752233749@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jul 2025 11:35:50 +0000
+Message-ID: <421280.reopened.1752233750@nixpkgs.nixlore.dev>
 In-Reply-To: <421280@nixpkgs.nixlore.dev>
 References: <421280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

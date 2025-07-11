@@ -1,27 +1,29 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] [Backport release-25.05] opencode: 0.0.46 -> 0.2.33
-Date: Fri, 11 Jul 2025 15:31:26 +0000
-Message-ID: <424150.rc2201037322@nixpkgs.nixlore.dev>
-In-Reply-To: <424150.rc2200247306@nixpkgs.nixlore.dev>
-References: <424150@nixpkgs.nixlore.dev> <424150.rc2200247306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .gitattributes: manage CRLF handling
+Date: Fri, 11 Jul 2025 15:32:13 +0000
+Message-ID: <424336.rc2201039394@nixpkgs.nixlore.dev>
+In-Reply-To: <424336.rc2200908522@nixpkgs.nixlore.dev>
+References: <424336@nixpkgs.nixlore.dev> <424336.rc2200908522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424150#discussion_r2201037322
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424336#discussion_r2201039394
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -1,40 +1,187 @@
+> diff --git a/.gitattributes b/.gitattributes
+> @@ -18,3 +18,15 @@ nixos/modules/module-list.nix merge=union
 > [...]
-> +  models-dev-data = fetchurl {
-> +    url = "https://models.dev/api.json";
-> +    sha256 = "sha256-igxQOC+Hz2FnXIW/S4Px9WhRuBhcIQIHO+7U8jHU1TQ=";
-> +  };
+>  ci/OWNERS linguist-language=CODEOWNERS
 > +
-> +  nativeBuildInputs = [ bun ];
-> +
-> +  patches = [ ./fix-models-macro.patch ];
+> +# Avoid munging line endings when using Git for Windows, and instead keep files
+> +# using LF line endings.  This particularly affects scripts committed in the
+> +# nixpkgs repository.
+> +#
+> +# See https://github.com/NixOS/nixpkgs/issues/423762 for historical context.
+> +* text=auto eol=lf
 
-resolved in #423443
+I would personally prefer that there's some way to catch new CRLF files instead of auto normalizing, so there's no chance of confusion... but this is a *very* minor concern (since IIUC ofborg would catch it if it were a problem)
+
+i would say it fixes #423762

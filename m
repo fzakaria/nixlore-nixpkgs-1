@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stupidcomputer" <stupidcomputer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crabfit-api: regenerate lockfile
-Date: Fri, 11 Jul 2025 14:37:02 +0000
-Message-ID: <423847.c3062579296@nixpkgs.nixlore.dev>
-In-Reply-To: <423847@nixpkgs.nixlore.dev>
-References: <423847@nixpkgs.nixlore.dev>
+Subject: Re: musescore-4.5.2: segfault when opening project
+Date: Fri, 11 Jul 2025 15:11:19 +0000
+Message-ID: <423824.c3062686684@nixpkgs.nixlore.dev>
+In-Reply-To: <423824@nixpkgs.nixlore.dev>
+References: <423824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423847#issuecomment-3062579296
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423824#issuecomment-3062686684
+X-GitHub-Login: stupidcomputer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #424337
+Closed as #424070 fixes this issue.

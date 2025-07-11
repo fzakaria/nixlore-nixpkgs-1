@@ -1,43 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2025.07.02.08.36.stable_02 -> 0.2025.07.09.08.11.stable_01
-Date: Fri, 11 Jul 2025 00:02:25 +0000
-Message-ID: <424189.patch.1827c0ecaace@nixpkgs.nixlore.dev>
-In-Reply-To: <424189@nixpkgs.nixlore.dev>
-References: <424189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glitchtip: apply patch to remove symbolic override
+Date: Fri, 11 Jul 2025 00:03:59 +0000
+Message-ID: <424185.c3059614686@nixpkgs.nixlore.dev>
+In-Reply-To: <424185@nixpkgs.nixlore.dev>
+References: <424185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424189/commits/1827c0ecaace5ff03e0443d3bdaaf65018eee630
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424185#issuecomment-3059614686
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 9d5c6464ea98..69be747e2ba6 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-YXZbYooBqn3jGoWd+pvPs95Oq6V9sjEA2IC7dEsj2hs=",
--    "version": "0.2025.07.02.08.36.stable_02"
-+    "hash": "sha256-nRI0xtLFyFqqNCZjIH07Dxut4OdZMO3KHHyPeNT3XKo=",
-+    "version": "0.2025.07.09.08.11.stable_01"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-CXCCJhR6Re423ZxWTheh0qus7sh7EqsSHz2x0Tz0t1E=",
--    "version": "0.2025.07.02.08.36.stable_02"
-+    "hash": "sha256-zk3yHo3aimdmgA9bxbQrrZXXWYzNjJRB619PB/MRIG4=",
-+    "version": "0.2025.07.09.08.11.stable_01"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-uaOTKWuufzfu9T8DW86Nur9QSRIcnNYCCahCrEEDPpg=",
--    "version": "0.2025.07.02.08.36.stable_02"
-+    "hash": "sha256-b208xahTJ0e0wABB2m2M7x6CAyHKr/7uHMF/cY4LVfM=",
-+    "version": "0.2025.07.09.08.11.stable_01"
-   }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424185`
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/16208327278
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- blint
+- blint.dist
+- glitchtip
+- python312Packages.symbolic
+- python312Packages.symbolic.dist
+- python313Packages.symbolic
+- python313Packages.symbolic.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- blint
+- blint.dist
+- glitchtip
+- python312Packages.symbolic
+- python312Packages.symbolic.dist
+- python313Packages.symbolic
+- python313Packages.symbolic.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- blint
+- blint.dist
+- python312Packages.symbolic
+- python312Packages.symbolic.dist
+- python313Packages.symbolic
+- python313Packages.symbolic.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- blint
+- blint.dist
+- python312Packages.symbolic
+- python312Packages.symbolic.dist
+- python313Packages.symbolic
+- python313Packages.symbolic.dist

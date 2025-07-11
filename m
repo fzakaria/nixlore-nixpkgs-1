@@ -1,57 +1,91 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playwright: 1.53.1 -> 1.54.1
-Date: Fri, 11 Jul 2025 15:07:43 +0000
-Message-ID: <424342.patch.ece2cf0df04e@nixpkgs.nixlore.dev>
-In-Reply-To: <424342@nixpkgs.nixlore.dev>
-References: <424342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] crabfit-api: regenerate lockfile
+Date: Fri, 11 Jul 2025 15:07:53 +0000
+Message-ID: <424337.c3062674645@nixpkgs.nixlore.dev>
+In-Reply-To: <424337@nixpkgs.nixlore.dev>
+References: <424337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424342/commits/ece2cf0df04e7bf68aea0169a111022b63689927
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424337#issuecomment-3062674645
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Microsoft/playwright/compare/v1.53.1...v1.54.1
----
- pkgs/development/web/playwright/driver.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
-index cbd8d5ca9ea8..36234e2b0dab 100644
---- a/pkgs/development/web/playwright/driver.nix
-+++ b/pkgs/development/web/playwright/driver.nix
-@@ -27,13 +27,13 @@ let
-     }
-     .${system} or throwSystem;
- 
--  version = "1.53.1";
-+  version = "1.54.1";
- 
-   src = fetchFromGitHub {
-     owner = "Microsoft";
-     repo = "playwright";
-     rev = "v${version}";
--    hash = "sha256-N5BS8zpoQGUf5gly0fyutaK76CAhbwOGAUofGnfkmnM=";
-+    hash = "sha256-xwyREgelHLkpbUXOZTppKK7L6dE4jx0d/lbDWSKGzTY=";
-   };
- 
-   babel-bundle = buildNpmPackage {
-@@ -70,7 +70,7 @@ let
-     pname = "utils-bundle-core";
-     inherit version src;
-     sourceRoot = "${src.name}/packages/playwright-core/bundles/utils";
--    npmDepsHash = "sha256-3hdOmvs/IGAgW7vhldms9Q9/ZQfbjbc+xP+JEtGJ7g8=";
-+    npmDepsHash = "sha256-gEm2oTxj4QIiGnIOPffOLh3BYSngpGToF89ObnDYBqs=";
-     dontNpmBuild = true;
-     installPhase = ''
-       cp -r . "$out"
-@@ -92,7 +92,7 @@ let
-     inherit version src;
- 
-     sourceRoot = "${src.name}"; # update.sh depends on sourceRoot presence
--    npmDepsHash = "sha256-a1s1l8PG0ViVqYOksB2dkID/AHczMjLNQJW88+yB0B0=";
-+    npmDepsHash = "sha256-4bsX8Q8V3CBpIsyqMYTzfERQQPY5zlPf7CoqR6UkUHU=";
- 
-     nativeBuildInputs = [
-       cacert
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424337  -p crabfit-api -p nixosTests.crabfit`
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16223093264
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.crabfit
+
+  :white_check_mark: 1 package built:
+
+- crabfit-api
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.crabfit
+
+  :white_check_mark: 1 package built:
+
+- crabfit-api
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- crabfit-api
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.crabfit
+
+---
+
+Error logs: `x86_64-darwin`
+
+crabfit-api
+<pre>   Compiling zerofrom-derive v0.1.6
+   Compiling yoke-derive v0.8.0
+   Compiling bytes v1.10.1
+   Compiling value-bag v1.11.1
+   Compiling log v0.4.27
+   Compiling zerovec-derive v0.11.1
+   Compiling futures-io v0.3.31
+   Compiling parking_lot_core v0.9.11
+   Compiling itoa v1.0.15
+   Compiling displaydoc v0.2.5
+   Compiling shlex v1.3.0
+   Compiling futures-sink v0.3.31
+   Compiling slab v0.4.10
+   Compiling cc v1.2.29
+   Compiling parking_lot v0.12.4
+   Compiling tokio-macros v2.5.0
+   Compiling mio v1.0.4
+   Compiling signal-hook-registry v1.4.5
+   Compiling socket2 v0.5.10
+   Compiling getrandom v0.3.3</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.crabfit
+
+  :white_check_mark: 1 package built:
+
+- crabfit-api

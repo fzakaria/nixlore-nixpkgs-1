@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ada: 3.2.4 -> 3.2.5
-Date: Fri, 11 Jul 2025 09:07:28 +0000
-Message-ID: <424266.patch.45e9f457f994@nixpkgs.nixlore.dev>
-In-Reply-To: <424266@nixpkgs.nixlore.dev>
-References: <424266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
+Date: Fri, 11 Jul 2025 09:07:52 +0000
+Message-ID: <424105.rc2200150772@nixpkgs.nixlore.dev>
+In-Reply-To: <424105.rc2200102186@nixpkgs.nixlore.dev>
+References: <424105@nixpkgs.nixlore.dev> <424105.rc2200102186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424266/commits/45e9f457f9943c5e9ff28a22d4cc4c8da10370d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105#discussion_r2200150772
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/ada/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/temurin/default.nix b/pkgs/development/compilers/temurin/default.nix
+> @@ -0,0 +1,445 @@
+> [...]
+> +          else
+> +            "macosx-x86_64-server-release";
+> +        aarch64-darwin =
+> +          if featureVersion == "11" then
+> +            "macosx-aarch64-normal-server-release"
+> +          else
+> +            "macosx-aarch64-server-release";
+> +      };
 
-diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
-index 9bee2fc45d33..f8fc46ad7551 100644
---- a/pkgs/by-name/ad/ada/package.nix
-+++ b/pkgs/by-name/ad/ada/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ada";
--  version = "3.2.4";
-+  version = "3.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "ada-url";
-     repo = "ada";
-     tag = "v${version}";
--    hash = "sha256-tC7Hpf9xCysraTtVC+mYE/DVNrG02lwLAlDiTeaWpY4=";
-+    hash = "sha256-gXeQYNuhrlCEvvDQtQ07+nE/9gGzzEYPnEKMxWryLRI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I think is best to DRY

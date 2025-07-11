@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.postgis: 3.5.2 -> 3.5.3
-Date: Fri, 11 Jul 2025 13:50:16 +0000
-Message-ID: <424325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.postgis: 3.5.2 -> 3.5.3
+Date: Fri, 11 Jul 2025 13:50:17 +0000
+Message-ID: <424325.patch.c3a41f85e437@nixpkgs.nixlore.dev>
+In-Reply-To: <424325@nixpkgs.nixlore.dev>
+References: <424325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424325/commits/c3a41f85e4373895b979d5620d92f0925e65adc8
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,34 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Release notes:
 https://git.osgeo.org/gitea/postgis/postgis/raw/tag/3.5.3/NEWS
-
-This also fixes `postgresql18Packages.postgis`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/servers/sql/postgresql/ext/postgis.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424325
-base-commit: cf2a92bed8bacdac07b19db9a1a5b38f63be5ab7
+diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+index 2e9a76c43c7b..09c547075135 100644
+--- a/pkgs/servers/sql/postgresql/ext/postgis.nix
++++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
+@@ -4,7 +4,6 @@
+   cunit,
+   docbook5,
+   fetchFromGitHub,
+-  fetchpatch,
+   gdalMinimal,
+   geos,
+   jitSupport,
+@@ -36,7 +35,7 @@ let
+ in
+ postgresqlBuildExtension (finalAttrs: {
+   pname = "postgis";
+-  version = "3.5.2";
++  version = "3.5.3";
+ 
+   outputs = [
+     "out"
+@@ -47,18 +46,9 @@ postgresqlBuildExtension (finalAttrs: {
+     owner = "postgis";
+     repo = "postgis";
+     tag = finalAttrs.version;
+-    hash = "sha256-1kOLtG6AMavbWQ1lHG2ABuvIcyTYhgcbjuVmqMR4X+g=";
++    hash = "sha256-rJxIZGsQhh8QAacgkepBzzC79McVhY9wFphQIVRQHA8=";
+   };
+ 
+-  patches = [
+-    # Backport patch for compatibility with GDAL 3.11
+-    # FIXME: remove in next update
+-    (fetchpatch {
+-      url = "https://git.osgeo.org/gitea/postgis/postgis/commit/614eca7c169cd6e9819801d3ea99d5258262c58b.patch";
+-      hash = "sha256-VkNZFANAt8Jv+ExCusGvi+ZWB7XLcAheefSx7akA7Go=";
+-    })
+-  ];
+-
+   buildInputs =
+     [
+       geos

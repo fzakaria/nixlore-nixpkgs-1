@@ -1,10 +1,12 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib3mf: 2.3.2 -> 2.4.1, fix build, add updateScript
-Date: Fri, 11 Jul 2025 15:36:50 +0000
-Message-ID: <424347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib3mf: 2.3.2 -> 2.4.1, fix build, add updateScript
+Date: Fri, 11 Jul 2025 15:36:51 +0000
+Message-ID: <424347.patch.49b9448e9cb7@nixpkgs.nixlore.dev>
+In-Reply-To: <424347@nixpkgs.nixlore.dev>
+References: <424347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424347/commits/49b9448e9cb75da4260d5837dafb4cd9a861e816
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,66 @@ Content-Transfer-Encoding: 8bit
 Hydra failure: https://hydra.nixos.org/build/301834239
 
 release notes: https://github.com/3MFConsortium/lib3mf/releases/tag/v2.4.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/li/lib3mf/package.nix | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424347
-base-commit: e7ecba7a3ab9f9f3fc0866f6627fe19abdbaaa5d
+diff --git a/pkgs/by-name/li/lib3mf/package.nix b/pkgs/by-name/li/lib3mf/package.nix
+index 767dd6cfed66..d52b9ce8ae2d 100644
+--- a/pkgs/by-name/li/lib3mf/package.nix
++++ b/pkgs/by-name/li/lib3mf/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   ninja,
+   automaticcomponenttoolkit,
+@@ -12,19 +13,35 @@
+   openssl,
+   libuuid,
+   zlib,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lib3mf";
+-  version = "2.3.2";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "3MFConsortium";
+     repo = "lib3mf";
+     tag = "v${version}";
+-    hash = "sha256-XEwrJINiNpI2+1wXxczirci8VJsUVs5iDUAMS6jWuNk=";
++    hash = "sha256-wq/dT/8m+em/qFoNNj6s5lyx/MgNeEBGSMBpuJiORqA=";
+   };
+ 
++  patches = [
++    # some patches are required for the gcc 14 source build
++    # remove next release
++    # https://github.com/3MFConsortium/lib3mf/pull/413
++    (fetchpatch {
++      url = "https://github.com/3MFConsortium/lib3mf/pull/413/commits/96b2f5ec9714088907fe8a6f05633e2bbd82053f.patch?full_index=1";
++      hash = "sha256-cJRc+SW1/6Ypf2r34yroVTxu4NMJWuoSmzsmoXogrUk=";
++    })
++    # https://github.com/3MFConsortium/lib3mf/pull/421
++    (fetchpatch {
++      url = "https://github.com/3MFConsortium/lib3mf/pull/421/commits/6d7b5709a4a1cf9bd55ae8b4ae999c9ca014f62c.patch?full_index=1";
++      hash = "sha256-rGOyXZUZglRNMu1/oVhgSpRdi0pUa/wn5SFHCS9jVOY=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -79,6 +96,8 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Reference implementation of the 3D Manufacturing Format file standard";
+     homepage = "https://3mf.io/";

@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang-uml: 0.6.1 -> 0.6.2
-Date: Fri, 11 Jul 2025 20:08:45 +0000
-Message-ID: <421111.c3063656295@nixpkgs.nixlore.dev>
-In-Reply-To: <421111@nixpkgs.nixlore.dev>
-References: <421111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gpu-tools: 2.0 -> 2.1
+Date: Fri, 11 Jul 2025 20:14:26 +0000
+Message-ID: <421488.merged.1752264866@nixpkgs.nixlore.dev>
+In-Reply-To: <421488@nixpkgs.nixlore.dev>
+References: <421488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421111#issuecomment-3063656295
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421488
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I never tested this, I will take a look
+Merged into master as 6863afd6a8994f29ec044f47a90215e1f288ba9f.

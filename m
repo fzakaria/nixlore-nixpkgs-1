@@ -1,91 +1,52 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-keyvault-certificates: 4.9.0 -> 4.10.0
-Date: Sat, 12 Jul 2025 18:34:56 +0000
-Message-ID: <423736.c3065955351@nixpkgs.nixlore.dev>
-In-Reply-To: <423736@nixpkgs.nixlore.dev>
-References: <423736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.fastcore: 1.8.4 -> 1.8.5
+Date: Sat, 12 Jul 2025 18:35:36 +0000
+Message-ID: <423579.c3065955621@nixpkgs.nixlore.dev>
+In-Reply-To: <423579@nixpkgs.nixlore.dev>
+References: <423579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423736#issuecomment-3065955351
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423579#issuecomment-3065955621
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 423736 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16240803538
+Command: `nixpkgs-review pr 423579`
+Commit: `4c4afa156a499c3e9f57b3f553d576080d825447`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 26 packages built:
 
-- azure-cli
-- azure-cli.dist
-- python312Packages.azure-keyvault
-- python312Packages.azure-keyvault-certificates
-- python312Packages.azure-keyvault-certificates.dist
-- python312Packages.azure-keyvault.dist
-- python313Packages.azure-keyvault
-- python313Packages.azure-keyvault-certificates
-- python313Packages.azure-keyvault-certificates.dist
-- python313Packages.azure-keyvault.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- azure-cli
-- azure-cli.dist
-- python312Packages.azure-keyvault
-- python312Packages.azure-keyvault-certificates
-- python312Packages.azure-keyvault-certificates.dist
-- python312Packages.azure-keyvault.dist
-- python313Packages.azure-keyvault
-- python313Packages.azure-keyvault-certificates
-- python313Packages.azure-keyvault-certificates.dist
-- python313Packages.azure-keyvault.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 11 packages failed to build:
-
-- azure-cli
-- azure-cli.dist
-- python312Packages.azure-keyvault
-- python312Packages.azure-keyvault-certificates
-- python312Packages.azure-keyvault-certificates.dist
-- python312Packages.azure-keyvault.dist
-- python313Packages.azure-keyvault
-- python313Packages.azure-keyvault-certificates
-- python313Packages.azure-keyvault-certificates.dist
-- python313Packages.azure-keyvault.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 5 packages failed to build:
-
-- azure-cli
-- azure-cli.dist
-- python313Packages.azure-keyvault
-- python313Packages.azure-keyvault.dist
-- vscode-extensions.ms-azuretools.vscode-bicep
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.azure-keyvault
-- python312Packages.azure-keyvault-certificates
-- python312Packages.azure-keyvault-certificates.dist
-- python312Packages.azure-keyvault.dist
-- python313Packages.azure-keyvault-certificates
-- python313Packages.azure-keyvault-certificates.dist
+- ghdorker
+- ghdorker.dist
+- python312Packages.execnb
+- python312Packages.execnb.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.fastcore
+- python312Packages.fastcore.dist
+- python312Packages.fastdownload
+- python312Packages.fastdownload.dist
+- python312Packages.ghapi
+- python312Packages.ghapi.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist
+- python313Packages.execnb
+- python313Packages.execnb.dist
+- python313Packages.fastai
+- python313Packages.fastai.dist
+- python313Packages.fastcore
+- python313Packages.fastcore.dist
+- python313Packages.fastdownload
+- python313Packages.fastdownload.dist
+- python313Packages.ghapi
+- python313Packages.ghapi.dist
+- python313Packages.nbdev
+- python313Packages.nbdev.dist

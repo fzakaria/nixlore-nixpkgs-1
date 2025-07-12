@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: fix typo
-Date: Sat, 12 Jul 2025 14:46:26 +0000
-Message-ID: <423896.c3065606074@nixpkgs.nixlore.dev>
-In-Reply-To: <423896@nixpkgs.nixlore.dev>
-References: <423896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option experimentalFeatures
+Date: Sat, 12 Jul 2025 15:20:36 +0000
+Message-ID: <423892.c3065667673@nixpkgs.nixlore.dev>
+In-Reply-To: <423892@nixpkgs.nixlore.dev>
+References: <423892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423896#issuecomment-3065606074
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423892#issuecomment-3065667673
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #424619
+@erictapen This PR doesn't rename options.

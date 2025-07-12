@@ -1,17 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: merge previous init pr
-Date: Thu, 10 Jul 2025 07:43:47 +0000
-Message-ID: <385465.r3004379672@nixpkgs.nixlore.dev>
-In-Reply-To: <385465@nixpkgs.nixlore.dev>
-References: <385465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odpic: 5.4.1 -> 5.6.0
+Date: Sat, 12 Jul 2025 11:20:10 +0000
+Message-ID: <385147.c3065090488@nixpkgs.nixlore.dev>
+In-Reply-To: <385147@nixpkgs.nixlore.dev>
+References: <385147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385465#pullrequestreview-3004379672
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385147#issuecomment-3065090488
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+`cx-oracle` and `patator` are already broken on master.

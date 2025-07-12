@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Fix native stdenv build on ppc64
-Date: Sat, 12 Jul 2025 10:21:00 +0000
-Message-ID: <421280.rc2202493069@nixpkgs.nixlore.dev>
-In-Reply-To: <421280.patch.e23d64222a95@nixpkgs.nixlore.dev>
-References: <421280@nixpkgs.nixlore.dev> <421280.patch.e23d64222a95@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 10:23:20 +0000
+Message-ID: <421280.rc2202495499@nixpkgs.nixlore.dev>
+In-Reply-To: <421280.rc2202493069@nixpkgs.nixlore.dev>
+References: <421280@nixpkgs.nixlore.dev> <421280.rc2202493069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280#discussion_r2202493069
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280#discussion_r2202495499
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    # https://lists.gnu.org/archive/html/bug-gnulib/2025-07/msg00021.html
 > +    ./gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
 
-Can we now fetchpatch the upstream fixes from Savannah?
+I don't think so?
+
+https://github.com/NixOS/nixpkgs/blob/1bd5a8fb7abc74d461383f4841a6b3aaa047d2ed/pkgs/tools/misc/coreutils/default.nix#L31-L33

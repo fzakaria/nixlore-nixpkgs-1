@@ -1,27 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: Add `env` argument
-Date: Sat, 12 Jul 2025 16:13:08 +0000
-Message-ID: <424368.rc2202791860@nixpkgs.nixlore.dev>
-In-Reply-To: <424368.patch.d3e4f784aa1b@nixpkgs.nixlore.dev>
-References: <424368@nixpkgs.nixlore.dev> <424368.patch.d3e4f784aa1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/by-name/{o,p,q}*: migrate to pyproject = true
+Date: Sat, 12 Jul 2025 16:50:31 +0000
+Message-ID: <424370.rc2202820347@nixpkgs.nixlore.dev>
+In-Reply-To: <424370.patch.ec6994d319f6@nixpkgs.nixlore.dev>
+References: <424370@nixpkgs.nixlore.dev> <424370.patch.ec6994d319f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424368#discussion_r2202791860
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424370#discussion_r2202820347
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -985,24 +1001,28 @@ lib.fix (
-> [...]
-> +              "NIX_${ghcCommandCaps}" = "${ghcEnv}/bin/${ghcCommand}";
-> +              "NIX_${ghcCommandCaps}PKG" = "${ghcEnv}/bin/${ghcCommand}-pkg";
-> +              # TODO: is this still valid?
-> +              "NIX_${ghcCommandCaps}_DOCDIR" = "${ghcEnv}/share/doc/ghc/html";
-> +              "NIX_${ghcCommandCaps}_LIBDIR" =
-> +                if ghc.isHaLVM or false then "${ghcEnv}/lib/HaLVM-${ghc.version}" else "${ghcEnv}/${ghcLibdir}";
-> +            }
-> +            // env'
+> diff --git a/pkgs/by-name/pe/pentestgpt/package.nix b/pkgs/by-name/pe/pentestgpt/package.nix
+> @@ -16,6 +16,8 @@ python3.pkgs.buildPythonApplication rec {
+>      hash = "sha256-m0R/kMmbr5Ixuqvw6ZRoaAGCnI3j86Iwk4+TYqv0WbU=";
+>    };
+>  
+> +  build-system = with python3.pkgs; [ setuptools ];
+> +
+>    pythonRelaxDeps = [ "playwright" ];
+>    pythonRemoveDeps = [
+>      "beautifulsoup4"
 
-Shouldn't we be able to use `env = env'` here, too?
+Can't comment any further down, should `propagatedBuildInputs` below be `dependencies`, too?

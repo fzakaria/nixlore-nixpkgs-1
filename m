@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-github-datasource: 1.9.0 -> 1.9.2
-Date: Sat, 12 Jul 2025 10:04:23 +0000
-Message-ID: <359909.closed.1752314663@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 10:04:28 +0000
+Message-ID: <359909.reopened.1752314668@nixpkgs.nixlore.dev>
 In-Reply-To: <359909@nixpkgs.nixlore.dev>
 References: <359909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

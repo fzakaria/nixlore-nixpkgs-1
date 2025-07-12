@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] blender: 4.4 -> 4.5
-Date: Sat, 12 Jul 2025 14:05:27 +0000
-Message-ID: <415996.c3065552716@nixpkgs.nixlore.dev>
-In-Reply-To: <415996@nixpkgs.nixlore.dev>
-References: <415996@nixpkgs.nixlore.dev>
+Subject: Re: bitcoin: Add signature verification
+Date: Sat, 12 Jul 2025 21:24:14 +0000
+Message-ID: <415905.c3066055592@nixpkgs.nixlore.dev>
+In-Reply-To: <415905@nixpkgs.nixlore.dev>
+References: <415905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415996#issuecomment-3065552716
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415905#issuecomment-3066055592
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So tbb_2021 won't be needed and the file could be removed.  Please also rebase against latest master as the tbb packages have migrated to by-name.
+OK, I got it working with `preUnpack`.
+
+**Question:** I'm getting the GPG keys from the bitcoin-core/guix-sigs repo, but I created a derivation for it in a separate file along side the bitcoin default.nix with the intention of also importing the derivation into the bitcoin knots package. That way, the derivation for the guix-sigs repo can be maintained in one place. Is this a sensible approach?

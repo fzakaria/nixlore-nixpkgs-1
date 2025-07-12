@@ -1,48 +1,142 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libremines: migrate to by-name
-Date: Sat, 12 Jul 2025 13:21:43 +0000
-Message-ID: <424588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libremines: migrate to by-name
+Date: Sat, 12 Jul 2025 13:21:44 +0000
+Message-ID: <424588.patch.0df001137b8c@nixpkgs.nixlore.dev>
+In-Reply-To: <424588@nixpkgs.nixlore.dev>
+References: <424588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424588/commits/0df001137b8cf4556b077133412fe8ddbb8d4ec4
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate libremines to by-name, self-contain callPackage, update meta section.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/li/libremines/package.nix | 47 +++++++++++++++++++++++++
+ pkgs/games/libremines/default.nix      | 48 --------------------------
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 47 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/li/libremines/package.nix
+ delete mode 100644 pkgs/games/libremines/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424588
-base-commit: 02839caac69695267f30d04e33079d4bf14480af
+diff --git a/pkgs/by-name/li/libremines/package.nix b/pkgs/by-name/li/libremines/package.nix
+new file mode 100644
+index 000000000000..2023e5ca9e01
+--- /dev/null
++++ b/pkgs/by-name/li/libremines/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  qt6,
++  qt6Packages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libremines";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "Bollos00";
++    repo = "libremines";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TQwjEgtqAvKnrpia6VloRgFwtq5TNDmxU+ZWjtEK/n8=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs =
++    [
++      qt6Packages.qtmultimedia
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      qt6Packages.qtwayland
++    ];
++
++  cmakeFlags = [ "-DUSE_QT6=TRUE" ];
++
++  meta = {
++    description = "Qt based Minesweeper game";
++    mainProgram = "libremines";
++    longDescription = ''
++      A Free/Libre and Open Source Software Qt based Minesweeper game available for GNU/Linux, FreeBSD and Windows systems.
++    '';
++    homepage = "https://bollos00.github.io/LibreMines";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ aleksana ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/games/libremines/default.nix b/pkgs/games/libremines/default.nix
+deleted file mode 100644
+index b3b7cda9d4c6..000000000000
+--- a/pkgs/games/libremines/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  wrapQtAppsHook,
+-  qtmultimedia,
+-  qtwayland,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libremines";
+-  version = "2.0.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "Bollos00";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-TQwjEgtqAvKnrpia6VloRgFwtq5TNDmxU+ZWjtEK/n8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs =
+-    [
+-      qtmultimedia
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      qtwayland
+-    ];
+-
+-  cmakeFlags = [ "-DUSE_QT6=TRUE" ];
+-
+-  meta = with lib; {
+-    description = "Qt based Minesweeper game";
+-    mainProgram = "libremines";
+-    longDescription = ''
+-      A Free/Libre and Open Source Software Qt based Minesweeper game available for GNU/Linux, FreeBSD and Windows systems.
+-    '';
+-    homepage = "https://bollos00.github.io/LibreMines";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ aleksana ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b1703ecb84fc..d3cd91e996d0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8658,8 +8658,6 @@ with pkgs;
+     inherit (lomiri) cmake-extras;
+   };
+ 
+-  libremines = qt6.callPackage ../games/libremines { };
+-
+   librepo = callPackage ../tools/package-management/librepo { };
+ 
+   libretranslate = with python3.pkgs; toPythonApplication libretranslate;

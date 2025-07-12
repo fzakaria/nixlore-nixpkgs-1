@@ -1,48 +1,67 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] game-music-emu: 0.6.3 -> 0.6.4
-Date: Sat, 12 Jul 2025 14:19:29 +0000
-Message-ID: <424606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] game-music-emu: 0.6.3 -> 0.6.4
+Date: Sat, 12 Jul 2025 14:19:30 +0000
+Message-ID: <424606.patch.1f2de9c4107c@nixpkgs.nixlore.dev>
+In-Reply-To: <424606@nixpkgs.nixlore.dev>
+References: <424606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424606/commits/1f2de9c4107c054b344383118f1084ab7dd667dd
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update game-music-emu to 0.6.4, project has moved to github.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ga/game-music-emu/package.nix | 24 ++++++++++++----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424606
-base-commit: e17095d43f5bd2661a18bda2910b103090e0e2f0
+diff --git a/pkgs/by-name/ga/game-music-emu/package.nix b/pkgs/by-name/ga/game-music-emu/package.nix
+index ee1f18715f39..1f9a6daa8f2d 100644
+--- a/pkgs/by-name/ga/game-music-emu/package.nix
++++ b/pkgs/by-name/ga/game-music-emu/package.nix
+@@ -1,19 +1,21 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   cmake,
+   removeReferencesTo,
+   zlib,
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  version = "0.6.3";
++stdenv.mkDerivation (finalAttrs: {
++  version = "0.6.4";
+   pname = "game-music-emu";
+ 
+-  src = fetchurl {
+-    url = "https://bitbucket.org/mpyne/game-music-emu/downloads/${pname}-${version}.tar.xz";
+-    sha256 = "07857vdkak306d9s5g6fhmjyxk7vijzjhkmqb15s7ihfxx9lx8xb";
++  src = fetchFromGitHub {
++    owner = "libgme";
++    repo = "game-music-emu";
++    tag = finalAttrs.version;
++    hash = "sha256-qGNWFFUUjv2R5e/nQrriAyDJCARISqNB8e5/1zEJ3fk=";
+   };
+   cmakeFlags = [ "-DENABLE_UBSAN=OFF" ];
+   nativeBuildInputs = [
+@@ -30,11 +32,11 @@ stdenv.mkDerivation rec {
+     remove-references-to -t ${stdenv.cc.cc} "$(readlink -f $out/lib/libgme.so)"
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://bitbucket.org/mpyne/game-music-emu/wiki/Home";
+     description = "Collection of video game music file emulators";
+-    license = licenses.lgpl21Plus;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ ];
++    license = lib.licenses.lgpl21Plus;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ ];
+   };
+-}
++})

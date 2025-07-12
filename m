@@ -1,46 +1,30 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/labels: label rebuilds immediately
-Date: Sat, 12 Jul 2025 14:37:30 +0000
-Message-ID: <424615.patch.a0eb10ededf1@nixpkgs.nixlore.dev>
-In-Reply-To: <424615@nixpkgs.nixlore.dev>
-References: <424615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-applets: backport upstream bugfix
+Date: Sat, 12 Jul 2025 14:38:59 +0000
+Message-ID: <424604.rc2202702736@nixpkgs.nixlore.dev>
+In-Reply-To: <424604.patch.e7e4299e2bee@nixpkgs.nixlore.dev>
+References: <424604@nixpkgs.nixlore.dev> <424604.patch.e7e4299e2bee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424615/commits/a0eb10ededf16c7149b9007bd1ec50ad89e13c4f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424604#discussion_r2202702736
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes labeling in the context of the `pull_request` trigger. Of
-course, this was supposed to immediately label rebuilds after eval
-finishes, but we somehow lost this along the way. Rebuilds are still
-labeled fairly soon, because the scheduled trigger will pick up the same
-PR within 10 minutes again and then apply the rebuild labels. But of
-course, immediate is better.
+> diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
+> @@ -32,6 +33,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    useFetchCargoVendor = true;
+>    cargoHash = "sha256-wWs3B5hh2DP93i+4gGDTi+7NT4bj8ULJ+fT95sXxUdg=";
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/pop-os/cosmic-applets/commit/b6bb982f2dace0a3d19c78b4b4247760a8010d5b.patch";
+> +      hash = "sha256-sVgHc0X0GLwNxI8CBcuJCsK5+h0WAXnMZoZkqzKyO1c=";
 
-The reason this happened is, that we're looking at `item.pull_request`
-only. This is the correct distinction between "issue items" and "pull
-request items", which we both get back from the /issues endpoint. But
-the payload for the `pull_request*` event doesn't contain this, so
-labeling in this case was treated like an issue and skipped the whole
-pull request part.
-
-(cherry picked from commit acf5bc2417093a45a549caf7da0f3a5c9ef959aa)
----
- ci/labels/labels.cjs | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/ci/labels/labels.cjs b/ci/labels/labels.cjs
-index 5527059f6e45..809dc4581bb8 100644
---- a/ci/labels/labels.cjs
-+++ b/ci/labels/labels.cjs
-@@ -235,7 +235,7 @@ module.exports = async function ({ github, context, core, dry }) {
- 
-       const itemLabels = {}
- 
--      if (item.pull_request) {
-+      if (item.pull_request || context.payload.pull_request) {
-         stats.prs++
-         Object.assign(itemLabels, await handlePullRequest(item))
-       } else {
+```suggestion
+    (fetchpatch2 {
+      name = "fix-bluetooth-high-cpu-usage.patch";
+      url = "https://github.com/pop-os/cosmic-applets/commit/b6bb982f2dace0a3d19c78b4b4247760a8010d5b.patch?full_index=1";
+      hash = "sha256-S5F9rqYrB38T9R6i/n/j3s79Xeh6BMmNkC+E2kTsus4=";
+```

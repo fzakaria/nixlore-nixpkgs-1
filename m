@@ -1,47 +1,203 @@
-From: "connerohnesorge" <connerohnesorge@users.noreply.github.com>
+From: "connerohnesorge" <conneroisu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccusage: init at 15.3.1
-Date: Sat, 12 Jul 2025 00:58:23 +0000
-Message-ID: <424476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccusage: init at 15.3.1
+Date: Sat, 12 Jul 2025 00:58:24 +0000
+Message-ID: <424476.patch.f6f7ec485ba6@nixpkgs.nixlore.dev>
+In-Reply-To: <424476@nixpkgs.nixlore.dev>
+References: <424476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424476/commits/f6f7ec485ba6c47afc091563823bf66baa6e71c9
 X-GitHub-Login: connerohnesorge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+🤖 Generated with [Claude Code](https://claude.ai/code)
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Co-Authored-By: Claude <noreply@anthropic.com>
 ---
+ pkgs/by-name/cc/ccusage/README.md   |  51 ++++++++++++
+ pkgs/by-name/cc/ccusage/package.nix | 116 ++++++++++++++++++++++++++++
+ 2 files changed, 167 insertions(+)
+ create mode 100644 pkgs/by-name/cc/ccusage/README.md
+ create mode 100644 pkgs/by-name/cc/ccusage/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424476
-base-commit: 3db40dcb2e8211c0be2aa1bc8669179c1189db8f
+diff --git a/pkgs/by-name/cc/ccusage/README.md b/pkgs/by-name/cc/ccusage/README.md
+new file mode 100644
+index 000000000000..97e028ee0ad0
+--- /dev/null
++++ b/pkgs/by-name/cc/ccusage/README.md
+@@ -0,0 +1,51 @@
++# ccusage Package for nixpkgs
++
++This directory contains the nixpkgs package definition for `ccusage`, a CLI tool for analyzing Claude Code token usage and costs.
++
++## Package Structure
++
++- `package.nix` - Main package definition following nixpkgs best practices
++- `README.md` - This documentation file
++
++## Build Process
++
++The package uses `stdenv.mkDerivation` with the following key features:
++
++1. **Dependency Management**: Uses npm install during build phase to handle dependencies (upstream uses bun.lock)
++2. **Clean Patches**: Safely removes problematic workspace references and git hooks that interfere with the build
++3. **Build Configuration**: Uses TypeScript compilation via `tsdown` to generate distribution files
++4. **Runtime Dependencies**: Includes Node.js as a build input for CLI functionality
++
++## Upstream Information
++
++- **Repository**: https://github.com/ryoppippi/ccusage
++- **License**: MIT
++- **Language**: TypeScript (builds to JavaScript with tsdown)
++- **Package Manager**: Bun (uses npm during nixpkgs build process)
++
++## Maintenance
++
++The package includes automated update scripts and version testing to ensure it stays current with upstream releases.
++
++## Testing
++
++Run the following to test the package:
++
++```bash
++# Build the package
++nix-build -A ccusage
++
++# Test version output
++nix-shell -p ccusage --run "ccusage --version"
++```
++
++## Contributing
++
++When updating this package:
++
++1. Update the version in `package.nix`
++2. Update the source hash
++3. Test the build process to ensure dependencies resolve correctly
++4. Verify the TypeScript compilation works with any upstream changes
++
++For major version updates, review the upstream changes for any new dependencies or build requirements.
+diff --git a/pkgs/by-name/cc/ccusage/package.nix b/pkgs/by-name/cc/ccusage/package.nix
+new file mode 100644
+index 000000000000..f3cb7dce45fb
+--- /dev/null
++++ b/pkgs/by-name/cc/ccusage/package.nix
+@@ -0,0 +1,116 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nodejs,
++  testers,
++  ccusage,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ccusage";
++  version = "15.3.1";
++
++  src = fetchFromGitHub {
++    owner = "ryoppippi";
++    repo = "ccusage";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3FAW0R6Q0Uw9fn5c4Z+H3jnC5xLtatOz5l/FbHm/258=";
++  };
++
++  nativeBuildInputs = [ nodejs ];
++  buildInputs = [ nodejs ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    export HOME=$TMPDIR
++    export npm_config_cache=$TMPDIR/.npm
++    export npm_config_fund=false
++    export npm_config_audit=false
++
++    # Remove problematic workspace references
++    substituteInPlace package.json \
++      --replace-fail $'\t\t"docs"' ""
++
++    # Remove git hooks that interfere with the build process
++    substituteInPlace package.json \
++      --replace-fail '"simple-git-hooks": "^2.13.0",' "" \
++      --replace-fail '"lint-staged": "^16.1.2",' "" \
++      --replace-fail '"prepare": "simple-git-hooks",' ""
++
++    # Clean up git hooks configuration sections
++    sed -i '/"simple-git-hooks"/,/},/d' package.json
++    sed -i '/"lint-staged"/,/},/d' package.json
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Install dependencies
++    npm install --ignore-scripts
++
++    # Build the project
++    npm run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++        runHook preInstall
++
++        mkdir -p $out/bin $out/lib/node_modules/ccusage
++
++        # Copy built files and essential package files
++        cp -r dist $out/lib/node_modules/ccusage/
++        cp package.json $out/lib/node_modules/ccusage/
++
++        # Create executable wrapper
++        cat > $out/bin/ccusage << 'EOF'
++    #!/usr/bin/env node
++    require('$out/lib/node_modules/ccusage/dist/index.js');
++    EOF
++
++        chmod +x $out/bin/ccusage
++
++        runHook postInstall
++  '';
++
++  passthru = {
++    tests.version = testers.testVersion {
++      package = ccusage;
++      command = "ccusage --version";
++    };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "^v(\\d+\\.\\d+\\.\\d+)$"
++      ];
++    };
++  };
++
++  meta = {
++    description = "CLI tool for analyzing Claude Code token usage and costs from local JSONL files";
++    longDescription = ''
++      ccusage is a fast and informative CLI tool that analyzes Claude Code usage data
++      from local JSONL files. It provides detailed reports on token consumption, costs,
++      and usage patterns with support for daily, monthly, and session-based analysis.
++
++      Features include:
++      - Token usage analysis with cost calculations
++      - Multiple report formats (daily, monthly, session-based, billing blocks)
++      - JSON and table output formats
++      - Live monitoring capabilities
++      - Model Context Protocol (MCP) server integration
++    '';
++    homepage = "https://github.com/ryoppippi/ccusage";
++    changelog = "https://github.com/ryoppippi/ccusage/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ connerohnesorge ];
++    mainProgram = "ccusage";
++    platforms = lib.platforms.unix;
++  };
++})

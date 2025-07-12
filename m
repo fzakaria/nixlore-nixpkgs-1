@@ -1,15 +1,36 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rapidgzip: 0.14.3 -> 0.14.4
-Date: Sat, 12 Jul 2025 11:26:33 +0000
-Message-ID: <422393.merged.1752319593@nixpkgs.nixlore.dev>
-In-Reply-To: <422393@nixpkgs.nixlore.dev>
-References: <422393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcpayserver: 2.1.5 -> 2.1.6
+Date: Sat, 12 Jul 2025 11:32:24 +0000
+Message-ID: <422432.c3065104039@nixpkgs.nixlore.dev>
+In-Reply-To: <422432@nixpkgs.nixlore.dev>
+References: <422432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422432#issuecomment-3065104039
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbc0e5e3c0e045da5410aae25b31b246a7e7a762.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422432`
+Commit: `b39a78889696da3a71c122cebb62ede222673476`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- btcpayserver
+- btcpayserver-altcoins
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- btcpayserver
+- btcpayserver-altcoins

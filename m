@@ -1,27 +1,25 @@
-From: "sxmair" <sxmair@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
-Date: Sat, 12 Jul 2025 10:13:57 +0000
-Message-ID: <421200.rc2202486546@nixpkgs.nixlore.dev>
-In-Reply-To: <421200.rc2201451310@nixpkgs.nixlore.dev>
-References: <421200@nixpkgs.nixlore.dev> <421200.rc2201451310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix native stdenv build on ppc64
+Date: Sat, 12 Jul 2025 10:21:00 +0000
+Message-ID: <421280.rc2202493069@nixpkgs.nixlore.dev>
+In-Reply-To: <421280.patch.e23d64222a95@nixpkgs.nixlore.dev>
+References: <421280@nixpkgs.nixlore.dev> <421280.patch.e23d64222a95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#discussion_r2202486546
-X-GitHub-Login: sxmair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280#discussion_r2202493069
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ji/jib-cli/package.nix b/pkgs/by-name/ji/jib-cli/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  doInstallCheck = true;
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -59,6 +59,10 @@ stdenv.mkDerivation rec {
+>      # Heap buffer overflow that's been here since coreutils 7.2 in 2009:
+>      # https://www.openwall.com/lists/oss-security/2025/05/27/2
+>      ./CVE-2025-5278.patch
 > +
-> +  versionCheckProgram = "${placeholder "out"}/bin/jib";
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out
-> +    cp -r bin lib $out/
+> +    # Fixes test-float-h failure on ppc64 with C23
+> +    # https://lists.gnu.org/archive/html/bug-gnulib/2025-07/msg00021.html
+> +    ./gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
 
-@Prince213 If we exclude copying /bin over, only the `jib` will be generated. Is it safe to assume the `jib.bat` isnt required in nix?
+Can we now fetchpatch the upstream fixes from Savannah?

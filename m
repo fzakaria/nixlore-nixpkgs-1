@@ -1,15 +1,15 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maplestory-cursor: init at 1.0.0
-Date: Sat, 12 Jul 2025 20:00:24 +0000
-Message-ID: <424590.c3066010379@nixpkgs.nixlore.dev>
-In-Reply-To: <424590@nixpkgs.nixlore.dev>
-References: <424590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: enable hairpinning in flannel config
+Date: Sat, 12 Jul 2025 20:01:50 +0000
+Message-ID: <424585.c3066011016@nixpkgs.nixlore.dev>
+In-Reply-To: <424585@nixpkgs.nixlore.dev>
+References: <424585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424590#issuecomment-3066010379
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424585#issuecomment-3066011016
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And welcome to nixpkgs! These are just some small changes to follow conventions, but otherwise looks good in my eyes
+@NixOS/kubernetes Hello! Could I get one of you to review this PR, please?

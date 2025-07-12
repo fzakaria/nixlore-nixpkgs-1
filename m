@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] mediawiki: 1.43.1 -> 1.43.2
-Date: Sat, 12 Jul 2025 13:27:23 +0000
-Message-ID: <424589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediawiki: 1.43.1 -> 1.43.2
+Date: Sat, 12 Jul 2025 13:27:24 +0000
+Message-ID: <424589.patch.ff215cb575fc@nixpkgs.nixlore.dev>
+In-Reply-To: <424589@nixpkgs.nixlore.dev>
+References: <424589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424589/commits/ff215cb575fc11fc5054c3b055366818f13a6dd2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #421378.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6a3906cb0e510349aa3f6c0011cbc6116a508e0d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/424589
-base-commit: 613440a7f1db76d6845fbd8fda629b15df2914d3
+ pkgs/by-name/me/mediawiki/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
+index 3fd63ab4f664..788b901d2f1f 100644
+--- a/pkgs/by-name/me/mediawiki/package.nix
++++ b/pkgs/by-name/me/mediawiki/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "mediawiki";
+-  version = "1.43.1";
++  version = "1.43.2";
+ 
+   src = fetchurl {
+     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
+-    hash = "sha256-PIWqnEzWw1PGeASjpY57eWFdQUHD1msQHl8660BlPWw=";
++    hash = "sha256-3ECvcM1O9Cd63DvgXHIijpjbI4vo5qo/Dln4XIAY504=";
+   };
+ 
+   postPatch = ''

@@ -1,15 +1,29 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OpenHabitTracker
-Date: Sat, 12 Jul 2025 09:27:59 +0000
-Message-ID: <424388.c3064988462@nixpkgs.nixlore.dev>
-In-Reply-To: <424388@nixpkgs.nixlore.dev>
-References: <424388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pymodbustcp: init at 0.3.0
+Date: Sat, 12 Jul 2025 09:28:26 +0000
+Message-ID: <424357.rc2202469791@nixpkgs.nixlore.dev>
+In-Reply-To: <424357.rc2202392902@nixpkgs.nixlore.dev>
+References: <424357@nixpkgs.nixlore.dev> <424357.rc2202392902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424388#issuecomment-3064988462
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424357#discussion_r2202469791
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Thanks for opening this issue. Have you considered contributing this application with a pull request [by packaging it yourself](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)? If you plan on using this application on the long term, it will certainly be beneficial to have you as its maintainer. Should you need help with packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14).
+> diff --git a/pkgs/development/python-modules/pymodbustcp/default.nix b/pkgs/development/python-modules/pymodbustcp/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  fetchFromGitHub,
+> +  pythonOlder,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyModbusTCP";
+> +  version = "0.3.0";
+> +  format = "setuptools";
+
+I see it now.
+
+(btw, you can build the package with `nix-build -A python3Packages.pymodbustcp` from the root of Nixpkgs)

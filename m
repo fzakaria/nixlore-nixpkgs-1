@@ -1,20 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.05] linux_xanmod, linux_xanmod_latest: 2025-07-10
-Date: Sat, 12 Jul 2025 10:46:32 +0000
-Message-ID: <424560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod: 6.12.36 -> 6.12.37
+Date: Sat, 12 Jul 2025 10:46:33 +0000
+Message-ID: <424560.patch.59a628b65a16@nixpkgs.nixlore.dev>
+In-Reply-To: <424560@nixpkgs.nixlore.dev>
+References: <424560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424560/commits/59a628b65a16c10297384d4fe3707d2194981cc6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #424157.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6c669e715c8f18ee6fdc0229b94247988909356b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/424560
-base-commit: 4c5f91eb07a2029ec0d9b0d88b7ba3b5c2cc1ba5
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index d9767d286aac..5e3c130c3006 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -14,8 +14,8 @@ let
+   # kernel config in the xanmod version commit
+   variants = {
+     lts = {
+-      version = "6.12.36";
+-      hash = "sha256-F/vdX8vAKf2/70Kni1UPcx/XBNF1b9tcoyzV4+q2/rY=";
++      version = "6.12.37";
++      hash = "sha256-VH5w802w6ugpMP5YPUuOJtf9TnrLZmFJUrGCQVH4n+s=";
+     };
+     main = {
+       version = "6.15.5";

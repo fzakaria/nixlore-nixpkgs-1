@@ -1,33 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] julia_111: 1.11.5 -> 1.11.6
-Date: Sat, 12 Jul 2025 03:51:10 +0000
-Message-ID: <424505.patch.aa9abfd7203a@nixpkgs.nixlore.dev>
-In-Reply-To: <424505@nixpkgs.nixlore.dev>
-References: <424505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paru: 2.0.4 -> 2.1.0
+Date: Sat, 12 Jul 2025 03:59:51 +0000
+Message-ID: <424383.c3064625673@nixpkgs.nixlore.dev>
+In-Reply-To: <424383@nixpkgs.nixlore.dev>
+References: <424383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424505/commits/aa9abfd7203aa473e0979bc44fd580c1f9bbaf14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424383#issuecomment-3064625673
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/julia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/julia/default.nix b/pkgs/development/compilers/julia/default.nix
-index 77311f5e76bc..1a37dd5df768 100644
---- a/pkgs/development/compilers/julia/default.nix
-+++ b/pkgs/development/compilers/julia/default.nix
-@@ -79,8 +79,8 @@ in
-   );
-   julia_111 = wrapJulia (
-     callPackage (import ./generic.nix {
--      version = "1.11.5";
--      hash = "sha256-FHYm22toh7+2YSy2zSpI1omAZkn6403HSf3cg3XCxiU=";
-+      version = "1.11.6";
-+      hash = "sha256-smje9BrcF0lsPg59y14nssvmocYcePZGNUTF9Mc0Foo=";
-       patches = [
-         ./patches/1.11/0002-skip-failing-and-flaky-tests.patch
-       ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424383`
+Commit: `5b78ced4db046338848ffb5b955eb4ba5f30a2b4`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paru

@@ -1,15 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyvicare: 2.44.0 -> 2.50.0
-Date: Sat, 12 Jul 2025 16:54:19 +0000
-Message-ID: <424597.merged.1752339259@nixpkgs.nixlore.dev>
-In-Reply-To: <424597@nixpkgs.nixlore.dev>
-References: <424597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video: Add optional GUI and firmware components
+Date: Sat, 12 Jul 2025 16:56:14 +0000
+Message-ID: <424621.rc2202821672@nixpkgs.nixlore.dev>
+In-Reply-To: <424621.patch.122c845450ad@nixpkgs.nixlore.dev>
+References: <424621@nixpkgs.nixlore.dev> <424621.patch.122c845450ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424597
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424621#discussion_r2202821672
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 528f84e4b3b4a75258c175ae607fd871fcbf273c.
+> diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+> @@ -8,17 +8,48 @@
+> [...]
+> +  desktopVideoGUI ? desktopVideoFull,
+> +  dbus ? desktopVideoGUI,
+> +  fontconfig ? desktopVideoGUI,
+> +  freetype ? desktopVideoGUI,
+> +  glib ? desktopVideoGUI,
+> +  libICE ? desktopVideoGUI,
+> +  libXrender ? desktopVideoGUI,
+> +  qt5 ? desktopVideoGUI,
+
+```suggestion
+  # whether to include firmware update tool
+  desktopVideoUpdater ? desktopVideoFull,
+  libusb1,
+
+  # whether to include gui applications as well
+  desktopVideoGUI ? desktopVideoFull,
+  dbus,
+  fontconfig,
+  freetype,
+  glib,
+  libICE,
+  libXrender,
+  qt5,
+```
+
+These are not needed, as nix expressions are evaluated lazily.

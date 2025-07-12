@@ -1,21 +1,37 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k9s: use finalAttrs, renew, ship skins
-Date: Sat, 12 Jul 2025 16:48:35 +0000
-Message-ID: <424624.c3065861133@nixpkgs.nixlore.dev>
-In-Reply-To: <424624@nixpkgs.nixlore.dev>
-References: <424624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 2.0.21 -> 2.0.22
+Date: Sat, 12 Jul 2025 16:53:16 +0000
+Message-ID: <424579.c3065865035@nixpkgs.nixlore.dev>
+In-Reply-To: <424579@nixpkgs.nixlore.dev>
+References: <424579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424624#issuecomment-3065861133
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424579#issuecomment-3065865035
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen do the skins work for you as-is with this change? I added
-```
-ui:
-  skin: red
-```
+## `nixpkgs-review` result
 
-to my `config.yaml`, but it didn't seem to do anything. when I copied the skins to `~/.config/k9s/skins` that line did work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424579`
+Commit: `e7019d504e6dfd40844329684d957cca3938611a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- chickenPackages_5.chickenEggs.mosquitto
+- collectd
+- domoticz
+- ebusd
+- guile-mqtt
+- mosquitto
+- mosquitto.dev
+- mosquitto.lib
+- owntracks-recorder
+- shairport-sync
+- shairport-sync-airplay2

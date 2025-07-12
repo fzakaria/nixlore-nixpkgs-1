@@ -1,159 +1,80 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argyllcms: 3.3.0 -> 3.4.0
-Date: Sat, 12 Jul 2025 06:16:13 +0000
-Message-ID: <424510.c3064756580@nixpkgs.nixlore.dev>
-In-Reply-To: <424510@nixpkgs.nixlore.dev>
-References: <424510@nixpkgs.nixlore.dev>
+Subject: Build failure: plausible (staging-next)
+Date: Sat, 12 Jul 2025 06:17:13 +0000
+Message-ID: <424513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424510#issuecomment-3064756580
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424513
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- https://github.com/NixOS/nixpkgs/pull/422427
 
-Command: `nixpkgs-review pr 424510`
-Commit: `a074c186d530d7dc4851eaa955198fa1ed1f223b`
+### Steps to reproduce
+
+Plausible fails to build on the current staging-next branch: https://github.com/NixOS/nixpkgs/pull/422427
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/302340776#tabs-buildsteps
+
+### Relevant log output
+
+```console
+==> nimble_options
+Compiling 3 files (.ex)
+Generated nimble_options app
+==> nimble_parsec
+Compiling 4 files (.ex)
+Generated nimble_parsec app
+escript: Not an archive file
+==> plausible
+** (Mix) Could not compile dependency :gproc, "/nix/store/dipq10y0fnpxlzg5kxywdpz0i26anzc5-rebar3-3.25.0/bin/rebar3 bare compile --paths /build/source/_build/ce/lib/*/ebin" command failed. Errors may have been logged above. You can recompile this dependency with "mix deps.compile gproc --force", update it with "mix deps.update gproc" or clean it with "mix deps.clean gproc"
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.12.34, NixOS, 25.11 (Xantusia), 25.11.20250630.3016b4b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"nixos-24.11, nixpkgs"`
+ - nixpkgs: `/nix/store/g2d47shkdgamr3mlicjyzfxysk3dycnr-nixpkgs/nixpkgs`
+
+### Notify maintainers
+
+@xanderio @blitz @snue 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 133 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- adapta-gtk-theme
-- ansel
-- argyllcms
-- ayatana-indicator-session
-- budgie-analogue-clock-applet
-- budgie-control-center
-- budgie-control-center.debug
-- budgie-desktop
-- budgie-desktop-with-plugins
-- budgie-desktop.dev
-- budgie-desktop.man
-- budgie-gsettings-overrides
-- budgie-session
-- budgie-session.debug
-- budgie-session.man
-- budgie-systemmonitor-applet
-- budgie-user-indicator-redux
-- cinnamon-common
-- cinnamon-control-center
-- cinnamon-gsettings-overrides
-- cinnamon-screensaver
-- cinnamon-session
-- cinnamon-settings-daemon
-- cinnamon-settings-daemon.dev
-- colord
-- colord-gtk
-- colord-gtk.dev
-- colord-gtk.devdoc
-- colord-gtk4
-- colord-gtk4.dev
-- colord-gtk4.devdoc
-- colord.dev
-- colord.devdoc
-- colord.installedTests
-- colord.man
-- darktable
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- displaycal
-- displaycal.dist
-- gnome-browser-connector
-- gnome-color-manager
-- gnome-control-center
-- gnome-control-center.debug
-- gnome-disk-utility
-- gnome-session
-- gnome-session.debug
-- gnome-session.sessions
-- gnome-settings-daemon
-- gnome-settings-daemon46
-- gnome-shell
-- gnome-shell.debug
-- gnome-shell.devdoc
-- gnome-tweaks
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- img2pdf (python313Packages.img2pdf)
-- img2pdf.dist (python313Packages.img2pdf.dist)
-- magpie
-- magpie.debug
-- magpie.dev
-- magpie.devdoc
-- manga-cli
-- marble-shell-theme
-- matrix-gtk-theme
-- mojave-gtk-theme
-- monitor
-- mutter
-- mutter.debug
-- mutter.dev
-- mutter.devdoc
-- mutter.man
-- mutter46
-- mutter46.debug
-- mutter46.dev
-- mutter46.devdoc
-- mutter46.man
-- ocrmypdf (python313Packages.ocrmypdf)
-- ocrmypdf.dist (python313Packages.ocrmypdf.dist)
-- pantheon-tweaks
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-onboarding
-- pantheon.elementary-session-settings
-- pantheon.elementary-shortcut-overlay
-- pantheon.gala
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-- paperless-ngx
-- paperless-ngx.dist
-- pdfarranger
-- pdfarranger.dist
-- phoc
-- phosh
-- phosh-mobile-settings
-- photoprism
-- pix
-- python312Packages.img2pdf
-- python312Packages.img2pdf.dist
-- python312Packages.ocrmypdf
-- python312Packages.ocrmypdf.dist
-- simple-scan
-- streamcontroller
-- themechanger
-- tokyonight-gtk-theme
-- vimix-gtk-themes
-- wingpanel-indicator-ayatana
-- wingpanel-indicator-namarupa
-- xdg-desktop-portal-gtk
-- xfce.xfce4-settings
-- xfce.xfce4-settings.dev
-- xiccd
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/424513

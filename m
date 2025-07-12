@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid: remove duplicate, broken d-bus service
-Date: Sat, 05 Jul 2025 16:17:58 +0000
-Message-ID: <373282.closed.1751732278@nixpkgs.nixlore.dev>
-In-Reply-To: <373282@nixpkgs.nixlore.dev>
-References: <373282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: improve readability of meta using "with lib;"
+Date: Sat, 12 Jul 2025 10:19:07 +0000
+Message-ID: <373548.c3065031902@nixpkgs.nixlore.dev>
+In-Reply-To: <373548@nixpkgs.nixlore.dev>
+References: <373548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373282
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373548#issuecomment-3065031902
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing, because consensus is to remove `with lib` in meta instead.

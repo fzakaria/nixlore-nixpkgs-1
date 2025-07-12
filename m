@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goperf: 0-unstable-2025-06-05 -> 0-unstable-2025-07-10
-Date: Sat, 12 Jul 2025 20:16:03 +0000
-Message-ID: <424671.patch.381741be5601@nixpkgs.nixlore.dev>
-In-Reply-To: <424671@nixpkgs.nixlore.dev>
-References: <424671@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mealie_2.8.0_=E2=86=92_3.0.0?=
+Date: Sat, 12 Jul 2025 20:22:42 +0000
+Message-ID: <424672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424671/commits/381741be560193f86e4715f866c2fc03585c7ebc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424672
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goperf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/go/goperf/package.nix b/pkgs/by-name/go/goperf/package.nix
-index 0e45df953fb5..a4de4af4c403 100644
---- a/pkgs/by-name/go/goperf/package.nix
-+++ b/pkgs/by-name/go/goperf/package.nix
-@@ -9,15 +9,15 @@
- 
- buildGoModule rec {
-   pname = "goperf";
--  version = "0-unstable-2025-06-05";
-+  version = "0-unstable-2025-07-10";
- 
-   src = fetchgit {
-     url = "https://go.googlesource.com/perf";
--    rev = "b481878a17bef398145703a878ff39e5bedae345";
--    hash = "sha256-jaMJhBf6uE7pKhGYU5RiHl2DpOBhZLqmZvIYZuYFGP4=";
-+    rev = "7b7c2de18447122afb45241f2ca525b4dd19df7b";
-+    hash = "sha256-WUoInX/Wuq5TnDcCJWnPQtdX+2dIAFKTQdBDZyw8Z9Q=";
-   };
- 
--  vendorHash = "sha256-r0GYVYgBoTE5Dpma5xqp7llBF9+QDgD/PfL+P01LImA=";
-+  vendorHash = "sha256-wAHri6Tj+vDJ0vCvRngK+mdXG5tU5WVeni54gA26nDQ=";
- 
-   passthru.updateScript = writeShellScript "update-goperf" ''
-     export UPDATE_NIX_ATTR_PATH=goperf
+Please select a version.
+
+### Package name
+
+mealie
+
+### Upstream version
+
+3.0.0
+
+### Nixpkgs version
+
+2.8.0
+
+### Changelog
+
+https://github.com/mealie-recipes/mealie/releases/tag/v3.0.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@litchipi @anoadragon453 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/424672

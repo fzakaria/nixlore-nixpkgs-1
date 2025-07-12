@@ -1,15 +1,35 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name/{o,p,q}*: migrate to pyproject = true
-Date: Sat, 12 Jul 2025 17:41:57 +0000
-Message-ID: <424370.merged.1752342117@nixpkgs.nixlore.dev>
-In-Reply-To: <424370@nixpkgs.nixlore.dev>
-References: <424370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpsolve: 3.2.1 -> 3.2.2
+Date: Sat, 12 Jul 2025 17:44:22 +0000
+Message-ID: <424115.c3065907048@nixpkgs.nixlore.dev>
+In-Reply-To: <424115@nixpkgs.nixlore.dev>
+References: <424115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424370
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424115#issuecomment-3065907048
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b6e3e9e6992e1d72ec11dc971b6004788af8171.
+## `nixpkgs-review` result for [#424115](https://github.com/NixOS/nixpkgs/pull/424115)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424115 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16240443653
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mpsolve
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mpsolve

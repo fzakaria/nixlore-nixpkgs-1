@@ -1,27 +1,19 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mopidyPackages: modernize and clean up
-Date: Sat, 12 Jul 2025 17:19:57 +0000
-Message-ID: <424443.rc2202834400@nixpkgs.nixlore.dev>
-In-Reply-To: <424443.rc2201958761@nixpkgs.nixlore.dev>
-References: <424443@nixpkgs.nixlore.dev> <424443.rc2201958761@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 17:21:40 +0000
+Message-ID: <424443.r3013407123@nixpkgs.nixlore.dev>
+In-Reply-To: <424443@nixpkgs.nixlore.dev>
+References: <424443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424443#discussion_r2202834400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424443#pullrequestreview-3013407123
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mopidy/youtube.nix b/pkgs/applications/audio/mopidy/youtube.nix
-> @@ -49,6 +29,25 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> +    mopidy
-> +    pythonPackages.beautifulsoup4
-> +    pythonPackages.cachetools
-> +    pythonPackages.pykka
-> +    pythonPackages.requests
-> +    pythonPackages.ytmusicapi
-> +    pythonPackages.yt-dlp
-> +  ] ++ extraPkgs pkgs; # should we remove this? If we do, don't forget to also change the docs!
+Approved.
 
-I think it's not really needed anymore. But no harm in keeping it in for now.
+Diff looks good. Thanks for the comments!
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

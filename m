@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipyvuetify: 1.11.2 -> 1.11.3
-Date: Sat, 12 Jul 2025 09:45:29 +0000
-Message-ID: <422601.merged.1752313529@nixpkgs.nixlore.dev>
-In-Reply-To: <422601@nixpkgs.nixlore.dev>
-References: <422601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpprobe: init at 0.7.2
+Date: Sat, 12 Jul 2025 09:58:25 +0000
+Message-ID: <422693.c3065018616@nixpkgs.nixlore.dev>
+In-Reply-To: <422693@nixpkgs.nixlore.dev>
+References: <422693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422601
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422693#issuecomment-3065018616
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a7009014f9f211860c9c33b9794f2229d94d7cf.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422693`
+Commit: `940e7eb9ff8e2748d6df9472f3552952401b3abf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wpprobe

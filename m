@@ -1,17 +1,91 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: 1.47.2 -> 1.47.3
-Date: Sat, 12 Jul 2025 18:31:05 +0000
-Message-ID: <423766.c3065951866@nixpkgs.nixlore.dev>
-In-Reply-To: <423766@nixpkgs.nixlore.dev>
-References: <423766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-keyvault-certificates: 4.9.0 -> 4.10.0
+Date: Sat, 12 Jul 2025 18:34:56 +0000
+Message-ID: <423736.c3065955351@nixpkgs.nixlore.dev>
+In-Reply-To: <423736@nixpkgs.nixlore.dev>
+References: <423736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423766#issuecomment-3065951866
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423736#issuecomment-3065955351
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@usertam merge not permitted (#305350): 
-CommitterPR: pr author is not committer
-R-Ryantm Maintainer merge: usertam is not a package maintainer, valid maintainers are:
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423736 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16240803538
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python312Packages.azure-keyvault
+- python312Packages.azure-keyvault-certificates
+- python312Packages.azure-keyvault-certificates.dist
+- python312Packages.azure-keyvault.dist
+- python313Packages.azure-keyvault
+- python313Packages.azure-keyvault-certificates
+- python313Packages.azure-keyvault-certificates.dist
+- python313Packages.azure-keyvault.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python312Packages.azure-keyvault
+- python312Packages.azure-keyvault-certificates
+- python312Packages.azure-keyvault-certificates.dist
+- python312Packages.azure-keyvault.dist
+- python313Packages.azure-keyvault
+- python313Packages.azure-keyvault-certificates
+- python313Packages.azure-keyvault-certificates.dist
+- python313Packages.azure-keyvault.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 11 packages failed to build:
+
+- azure-cli
+- azure-cli.dist
+- python312Packages.azure-keyvault
+- python312Packages.azure-keyvault-certificates
+- python312Packages.azure-keyvault-certificates.dist
+- python312Packages.azure-keyvault.dist
+- python313Packages.azure-keyvault
+- python313Packages.azure-keyvault-certificates
+- python313Packages.azure-keyvault-certificates.dist
+- python313Packages.azure-keyvault.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 5 packages failed to build:
+
+- azure-cli
+- azure-cli.dist
+- python313Packages.azure-keyvault
+- python313Packages.azure-keyvault.dist
+- vscode-extensions.ms-azuretools.vscode-bicep
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.azure-keyvault
+- python312Packages.azure-keyvault-certificates
+- python312Packages.azure-keyvault-certificates.dist
+- python312Packages.azure-keyvault.dist
+- python313Packages.azure-keyvault-certificates
+- python313Packages.azure-keyvault-certificates.dist

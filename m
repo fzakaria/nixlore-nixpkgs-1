@@ -1,32 +1,30 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.llhttp: fix build
-Date: Sat, 12 Jul 2025 06:59:53 +0000
-Message-ID: <424520.patch.0b12222191a5@nixpkgs.nixlore.dev>
-In-Reply-To: <424520@nixpkgs.nixlore.dev>
-References: <424520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pymodbustcp: init at 0.3.0
+Date: Sat, 12 Jul 2025 07:06:54 +0000
+Message-ID: <424357.rc2202392902@nixpkgs.nixlore.dev>
+In-Reply-To: <424357.patch.4858fca241bb@nixpkgs.nixlore.dev>
+References: <424357@nixpkgs.nixlore.dev> <424357.patch.4858fca241bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424520/commits/0b12222191a5bee3e2bcbc36ff378a8c303ffac8
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424357#discussion_r2202392902
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llhttp/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pymodbustcp/default.nix b/pkgs/development/python-modules/pymodbustcp/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  fetchFromGitHub,
+> +  pythonOlder,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyModbusTCP";
+> +  version = "0.3.0";
+> +  format = "setuptools";
 
-diff --git a/pkgs/by-name/ll/llhttp/package.nix b/pkgs/by-name/ll/llhttp/package.nix
-index e1e34082491f..aea923e4c1b0 100644
---- a/pkgs/by-name/ll/llhttp/package.nix
-+++ b/pkgs/by-name/ll/llhttp/package.nix
-@@ -29,7 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=ON"
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "BUILD_STATIC_LIBS" stdenv.hostPlatform.isStatic)
-   ];
- 
-   passthru.updateScript = nix-update-script {
+The current convention is to build everything like pyprojects (still compatible with `setup.py`-type stuff)
+```suggestion
+  pyproject = true;
+```

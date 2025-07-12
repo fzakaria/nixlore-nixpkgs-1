@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpprobe: init at 0.7.2
-Date: Sat, 12 Jul 2025 09:58:25 +0000
-Message-ID: <422693.c3065018616@nixpkgs.nixlore.dev>
-In-Reply-To: <422693@nixpkgs.nixlore.dev>
-References: <422693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.54.0 -> 0.54.2
+Date: Sat, 12 Jul 2025 10:25:23 +0000
+Message-ID: <422784.r3012912021@nixpkgs.nixlore.dev>
+In-Reply-To: <422784@nixpkgs.nixlore.dev>
+References: <422784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422693#issuecomment-3065018616
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422784#pullrequestreview-3012912021
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422693`
-Commit: `940e7eb9ff8e2748d6df9472f3552952401b3abf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wpprobe
+passthru tests fail

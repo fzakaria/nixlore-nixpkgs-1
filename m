@@ -1,35 +1,74 @@
 From: "Willem Vanhulle" <willemvanhulle@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add wvhulle
-Date: Sat, 12 Jul 2025 17:38:14 +0000
-Message-ID: <424646.patch.28c93515ec6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.leanclient: init at 0.1.13
+Date: Sat, 12 Jul 2025 17:38:15 +0000
+Message-ID: <424646.patch.e812b5f80fb7@nixpkgs.nixlore.dev>
 In-Reply-To: <424646@nixpkgs.nixlore.dev>
 References: <424646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424646/commits/28c93515ec6d6d156a61fb25cd8879147b30a2cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424646/commits/e812b5f80fb7fe870458541f5be7ae91bad359d2
 X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/leanclient/default.nix     | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/leanclient/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3259e4ac12b0..a05fe4dd6c5b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27362,6 +27362,12 @@
-     github = "wuyoli";
-     githubId = 104238274;
-   };
-+  wvhulle = {
-+    name = "Willem Vanhulle";
-+    email = "willemvanhulle@protonmail.com";
-+    github = "wvhulle";
-+    githubId = 7688680;
+diff --git a/pkgs/development/python-modules/leanclient/default.nix b/pkgs/development/python-modules/leanclient/default.nix
+new file mode 100644
+index 000000000000..a806a7511022
+--- /dev/null
++++ b/pkgs/development/python-modules/leanclient/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  poetry-core,
++  orjson,
++  tqdm,
++}:
++
++buildPythonPackage rec {
++  pname = "leanclient";
++  version = "0.1.13";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-cSow9A4AnKnv3y0HUkeM28FYRsgCBTRKVpWDpCH1juc=";
 +  };
-   wykurz = {
-     email = "wykurz@gmail.com";
-     github = "wykurz";
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    orjson
++    tqdm
++  ];
++
++  doCheck = true;
++
++  meta = {
++    description = "Lean client library for Python";
++    homepage = "https://pypi.org/project/leanclient/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ wvhulle ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f0a0858c3d26..c8dc63c93739 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7931,6 +7931,8 @@ self: super: with self; {
+ 
+   leanblueprint = callPackage ../development/python-modules/leanblueprint { };
+ 
++  leanclient = callPackage ../development/python-modules/leanclient { };
++
+   leaone-ble = callPackage ../development/python-modules/leaone-ble { };
+ 
+   leather = callPackage ../development/python-modules/leather { };

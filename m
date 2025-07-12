@@ -1,22 +1,20 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: introduce settings and secrets
-Date: Sat, 12 Jul 2025 20:35:44 +0000
-Message-ID: <424594.c3066032140@nixpkgs.nixlore.dev>
-In-Reply-To: <424594@nixpkgs.nixlore.dev>
-References: <424594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] opencode: 0.0.46 -> 0.0.52, switch to sst fork
+Date: Sat, 12 Jul 2025 20:38:11 +0000
+Message-ID: <424673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424594#issuecomment-3066032140
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424673
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can do the following:
-> 
-> ```nix
-> type = types.listOf types.nonEmptyString;
-> apply = lib.concatStringsSep "|";
-> ```
+Bot-based backport to `release-25.05`, triggered by a label in #415562.
 
-Very interesting, didn't know about `apply` yet!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424673
+base-commit: e40e235767b5b5bb5f9fd254c1aa42dd561fe21b

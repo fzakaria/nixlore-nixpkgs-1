@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapcraft: 8.10.0 -> 8.10.1
-Date: Sat, 12 Jul 2025 17:58:48 +0000
-Message-ID: <424648.patch.ddf59fde7cd1@nixpkgs.nixlore.dev>
-In-Reply-To: <424648@nixpkgs.nixlore.dev>
-References: <424648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/backport: fix concurrent jobs cancelling each other
+Date: Sat, 12 Jul 2025 18:02:44 +0000
+Message-ID: <424613.rc2202852441@nixpkgs.nixlore.dev>
+In-Reply-To: <424613.rc2202830086@nixpkgs.nixlore.dev>
+References: <424613@nixpkgs.nixlore.dev> <424613.rc2202830086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424648/commits/ddf59fde7cd1dd1d79b937dc73c6822be9f4fa17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424613#discussion_r2202852441
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snapcraft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+> @@ -9,10 +9,6 @@ on:
+>    pull_request_target:
+>      types: [closed, labeled]
+>  
+> -concurrency:
+> -  group: backport-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+> -  cancel-in-progress: true
 
-diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
-index aeb6ca1b3206..8173976d6e18 100644
---- a/pkgs/by-name/sn/snapcraft/package.nix
-+++ b/pkgs/by-name/sn/snapcraft/package.nix
-@@ -14,7 +14,7 @@
- 
- python312Packages.buildPythonApplication rec {
-   pname = "snapcraft";
--  version = "8.10.0";
-+  version = "8.10.1";
- 
-   pyproject = true;
- 
-@@ -22,7 +22,7 @@ python312Packages.buildPythonApplication rec {
-     owner = "canonical";
-     repo = "snapcraft";
-     tag = version;
--    hash = "sha256-k48OgHg0Pm3WfjPex27UvMZBOq9708vGJy/rZvCZdbg=";
-+    hash = "sha256-WGCbqtuCOF5X8yOVrgLKWyDcqjpb8sbTPRZzVesnAIY=";
-   };
- 
-   patches = [
+Thanks for clarifying and finding the relevant docs. Indeed, that behaviour is rather unintuitive!
+
+> They use the term "canceled" for this, but they also use it for "cancel the job in progress". This is quite misleading, that's why I used "skip" to contrast "non-cancelling" in my first sentence.
+
+I believe they use the term "cancelled" correctly here; assuming it works the same as `cancel-in-progress`, which causes an actual "cancellation" (a kind of psido-failure (❌)), as opposed to a "skipped" job (🚫) which usually happens when a job's `if` condition is false.
+
+Based on what you've quoted, it sounds like the only difference between `cancel-in-progress: true` and `cancel-in-progress: false` is whether we can have one or two items in the queue?

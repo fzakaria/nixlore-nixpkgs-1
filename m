@@ -1,34 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xeddsa: 1.1.0 -> 1.1.1; python3Packages.x3dh: 1.1.0 -> 1.2.0
-Date: Sat, 12 Jul 2025 03:14:08 +0000
-Message-ID: <424396.c3064570587@nixpkgs.nixlore.dev>
-In-Reply-To: <424396@nixpkgs.nixlore.dev>
-References: <424396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kaidan: 0.11.0 -> 0.12.2
+Date: Sat, 12 Jul 2025 03:15:38 +0000
+Message-ID: <424425.rc2202271202@nixpkgs.nixlore.dev>
+In-Reply-To: <424425.patch.36361138abfe@nixpkgs.nixlore.dev>
+References: <424425@nixpkgs.nixlore.dev> <424425.patch.36361138abfe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424396#issuecomment-3064570587
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424425#discussion_r2202271202
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+> @@ -174,7 +174,7 @@ makeScopeWithSplicing' {
+>  
+>          kreport = callPackage ../development/libraries/kreport { };
+>  
+> -        kquickimageedit = callPackage ../development/libraries/kquickimageedit { };
+> +        kquickimageedit = callPackage ../development/libraries/kquickimageedit/0.3.0.nix { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Is there a good reason to pin to 0.3.0? How do we reference 0.5.1?
 
-Command: `nixpkgs-review pr 424396`
-Commit: `d37715ad0e53dac4358206f8e2b2648ee764096a`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.x3dh
-- python312Packages.x3dh.dist
-- python312Packages.xeddsa
-- python312Packages.xeddsa.dist
-- python313Packages.x3dh
-- python313Packages.x3dh.dist
-- python313Packages.xeddsa
-- python313Packages.xeddsa.dist
+```suggestion
+        kquickimageedit_0_3_0 = callPackage ../development/libraries/kquickimageedit/0.3.0.nix { };
+        kquickimageedit = callPackage ../development/libraries/kquickimageedit { };
+```

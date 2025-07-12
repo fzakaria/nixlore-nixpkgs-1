@@ -1,34 +1,46 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lean-lsp-mcp: init at 0.6.0
-Date: Sat, 12 Jul 2025 18:58:27 +0000
-Message-ID: <424646.r3013465293@nixpkgs.nixlore.dev>
-In-Reply-To: <424646@nixpkgs.nixlore.dev>
-References: <424646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libavif: fix cmake files
+Date: Sat, 12 Jul 2025 19:00:09 +0000
+Message-ID: <424658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424646#pullrequestreview-3013465293
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424658
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Things done
 
-Hello,
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-Great to see another fellow Belgian contributing to `nixpkgs`: welcome! 😊
+---
 
-Thanks again for your contributions! I'd recommend (re)reading the [contributing guide](https://nixos.org/manual/nixpkgs/stable/#chap-contributing) to familiarise yourself with how to properly structure a pull request, including the commit messages and the PR title.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Here’s what you should do to improve this PR:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-1. **Split the commits**: each change should have its own commit. For example:
-
-   * One commit for adding yourself to `maintainers`.
-   * One commit per new package or derivation you’re adding.
-
-2. **Format the commit messages properly**: follow the conventions outlined in the contributing guide.
-
-3. **No need to open a new PR**: all of this can be fixed within the current one by using `git rebase` to rewrite the commit history. I am a bit sad to see that you closed your previous PR https://github.com/NixOS/nixpkgs/pull/422796 without notice, especially since I took the time to leave detailed feedback on each point. Could you share why you decided to open a new PR instead of continuing with the original one? Please don't reopen a new PR from now on.
-
-If you need help with any of that, feel free to reach out — happy to assist!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424658
+base-commit: bef2d2e079db952fc02d82d8072f8baedddd675c

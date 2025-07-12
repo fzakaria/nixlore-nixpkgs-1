@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.fastcore: 1.8.4 -> 1.8.5
-Date: Sat, 12 Jul 2025 18:35:53 +0000
-Message-ID: <423579.merged.1752345353@nixpkgs.nixlore.dev>
-In-Reply-To: <423579@nixpkgs.nixlore.dev>
-References: <423579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.47.2 -> 1.47.3
+Date: Sat, 12 Jul 2025 18:38:39 +0000
+Message-ID: <423766.c3065956822@nixpkgs.nixlore.dev>
+In-Reply-To: <423766@nixpkgs.nixlore.dev>
+References: <423766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423766#issuecomment-3065956822
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a183740cb75996fde250a3e2a2814c1880527ef7.
+Heh, merge bot ran into an edge case here. I am a new maintainer with PR merged in staging but not yet on master. But somehow the nix-owners bot managed to hunt me down.

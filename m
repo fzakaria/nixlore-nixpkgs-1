@@ -1,32 +1,28 @@
-From: "ZepsiZola" <49735083+ZepsiZola@users.noreply.github.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/at/atlauncher/deps.json
-Date: Sat, 12 Jul 2025 21:16:25 +0000
-Message-ID: <424680.patch.1be3e5484684@nixpkgs.nixlore.dev>
-In-Reply-To: <424680@nixpkgs.nixlore.dev>
-References: <424680@nixpkgs.nixlore.dev>
+Subject: Feature request: allow Frigate service nginx backend to listen on a different IP/port
+Date: Sat, 12 Jul 2025 21:16:36 +0000
+Message-ID: <424681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424680/commits/1be3e548468453e4a8708b3246c192c5b6c52241
-X-GitHub-Login: ZepsiZola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424681
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Priyanshu Tripathi <priyanshu@getpsyched.dev>
----
- pkgs/by-name/at/atlauncher/deps.json | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+As it stands, the frigate service's nginx backend config impl on nixpkgs forces all ports to listen on `127.0.0.1`. In some network configurations, this is unsuitable (e.g., when building a backend allowing multiple services to communicate seamlessly over a VPN network device.)
 
-diff --git a/pkgs/by-name/at/atlauncher/deps.json b/pkgs/by-name/at/atlauncher/deps.json
-index 9d85590c60c7..b0fafa54d4d6 100644
---- a/pkgs/by-name/at/atlauncher/deps.json
-+++ b/pkgs/by-name/at/atlauncher/deps.json
-@@ -3,7 +3,7 @@
-  "!version": 1,
-  "https://jitpack.io/com": {
-   "github/ATLauncher/gradle-macappbundle#build/d22f8cdb94": {
--   "jar": "sha256-XGbB0YmVOlFzeMMuiQBUfrVV0jGTBH85Wm21cf8dyYY=",
-+   "jar": "sha256-jH3SXauqKfj/wonbe/jaMPsISthckyuc1ygUSdbsQpE=",
-    "module": "sha256-tZYrHWLuYmqeMw919dnXnIWR+ocLAmH/ZW0dgRAtnt8=",
-    "pom": "sha256-ySbX7ZLlXt7l+JcGEqV/peu6T+h7oJp6s/d95XQdIVo="
-   },
+Relevant code:
+
+https://github.com/NixOS/nixpkgs/blob/10e687235226880ed5e9f33f1ffa71fe60f2638a/nixos/modules/services/video/frigate.nix#L230-L242
+
+While I'm aware the frigate upstream has... made some unusual choices, with regard to their architecture, it doesn't look to my eyes like this ought to limit what port the frigate `upstream` directives listen on.
+
+It would be helpful to have the ability to override these `upstream` directives -- both individually and as a group, so that `nginx` _only_ listens on the devices/ports that are needed.
+
+Relevant maintainers:
+
+@mweinelt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/424681

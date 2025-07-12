@@ -1,27 +1,21 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
-Date: Sat, 12 Jul 2025 14:07:51 +0000
-Message-ID: <421200.rc2202684252@nixpkgs.nixlore.dev>
-In-Reply-To: <421200.rc2201451310@nixpkgs.nixlore.dev>
-References: <421200@nixpkgs.nixlore.dev> <421200.rc2201451310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.{plotly,chart-studio}: fixes
+Date: Sat, 12 Jul 2025 18:40:44 +0000
+Message-ID: <421308.c3065957795@nixpkgs.nixlore.dev>
+In-Reply-To: <421308@nixpkgs.nixlore.dev>
+References: <421308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#discussion_r2202684252
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421308#issuecomment-3065957795
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ji/jib-cli/package.nix b/pkgs/by-name/ji/jib-cli/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  doInstallCheck = true;
-> +
-> +  versionCheckProgram = "${placeholder "out"}/bin/jib";
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out
-> +    cp -r bin lib $out/
+> Ideally, failing tests should be reported upstream
 
-That's for Windows so I don't think it's necessary.
+I agree and generally file when:
+1. It's not our bug (sandbox, dependency override causing an issue, etc.)
+2. There's enough data to either 1) show a cause and/or 2) it's reproducible.
+
+The catch here is that when Darwin builds break on our infrastructure there's a good change it's the sandbox. Fortunately, testing with sandbox {on,relaxed,off} is usually enough to locate a cause.

@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sse-starlette: 2.3.6 -> 3.0.2
-Date: Sat, 12 Jul 2025 07:34:14 +0000
-Message-ID: <424527.patch.550639987b93@nixpkgs.nixlore.dev>
-In-Reply-To: <424527@nixpkgs.nixlore.dev>
-References: <424527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: Add `env` argument
+Date: Sat, 12 Jul 2025 07:39:00 +0000
+Message-ID: <424368.rc2202415539@nixpkgs.nixlore.dev>
+In-Reply-To: <424368.rc2201941261@nixpkgs.nixlore.dev>
+References: <424368@nixpkgs.nixlore.dev> <424368.rc2201941261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424527/commits/550639987b933dc20d0ce71bb5b958df62e85026
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424368#discussion_r2202415539
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sse-starlette/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+> @@ -223,6 +223,10 @@ If `null` (which is the default value), the one included in `src` is used.
+>  `editedCabalFile`
+>  : `sha256` hash of the cabal file identified by `revision` or `null`.
+>  
+> +`env`
+> +: Extra environment variables to set during the build.
+> +These will also be set in the [`passthru.env` attribute in the returned derivation](#haskell-development-environments), but will not be set in a [`shellFor`](#haskell-shellFor) that includes this package.
 
-diff --git a/pkgs/development/python-modules/sse-starlette/default.nix b/pkgs/development/python-modules/sse-starlette/default.nix
-index e64e15fe2c0a..7298d302a41b 100644
---- a/pkgs/development/python-modules/sse-starlette/default.nix
-+++ b/pkgs/development/python-modules/sse-starlette/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "sse-starlette";
--  version = "2.3.6";
-+  version = "3.0.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "sysid";
-     repo = "sse-starlette";
-     tag = "v${version}";
--    hash = "sha256-7FlyV+TsVKGFsecONPm/Z50cCnyuUsr6pimPdc4Cs6c=";
-+    hash = "sha256-9NI6CUcK5AqITKxtCMz9Z1+Ke87u2y2E0LlwsFUDhgw=";
-   };
- 
-   build-system = [ setuptools ];
+Ah, that's indeed much less confusing, yes.

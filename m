@@ -1,27 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.laspy: Add fast lazrs backend
-Date: Sat, 12 Jul 2025 18:41:27 +0000
-Message-ID: <423671.rc2202866922@nixpkgs.nixlore.dev>
-In-Reply-To: <423671.rc2202706869@nixpkgs.nixlore.dev>
-References: <423671@nixpkgs.nixlore.dev> <423671.rc2202706869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix-tlspol: 1.8.11 -> 1.8.12
+Date: Sat, 12 Jul 2025 18:58:24 +0000
+Message-ID: <423721.closed.1752346704@nixpkgs.nixlore.dev>
+In-Reply-To: <423721@nixpkgs.nixlore.dev>
+References: <423721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423671#discussion_r2202866922
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423721
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lazrs/default.nix b/pkgs/development/python-modules/lazrs/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    rustPlatform.cargoSetupHook
-> +    rustPlatform.maturinBuildHook
-> +  ];
-> +
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
-> +    inherit src;
-> +    name = "${pname}-${version}";
-
-Thanks! Done.
+Closed without merging.

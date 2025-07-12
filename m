@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-cli: 0.4.3 -> 0.4.4
-Date: Sat, 12 Jul 2025 15:06:41 +0000
-Message-ID: <424623.patch.37bd8c9d424f@nixpkgs.nixlore.dev>
-In-Reply-To: <424623@nixpkgs.nixlore.dev>
-References: <424623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 341.1 -> 342
+Date: Sat, 12 Jul 2025 15:09:18 +0000
+Message-ID: <424561.c3065646859@nixpkgs.nixlore.dev>
+In-Reply-To: <424561@nixpkgs.nixlore.dev>
+References: <424561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424623/commits/37bd8c9d424fd7904f2a94fe1c4c48a25ec18219
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424561#issuecomment-3065646859
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-index-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llama-index-cli/default.nix b/pkgs/development/python-modules/llama-index-cli/default.nix
-index d5c2e61913fa..64e8f8d4d8ec 100644
---- a/pkgs/development/python-modules/llama-index-cli/default.nix
-+++ b/pkgs/development/python-modules/llama-index-cli/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-cli";
--  version = "0.4.3";
-+  version = "0.4.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_cli";
-     inherit version;
--    hash = "sha256-2ugYOhBVG72JaGuU7SlKbPRGM8PdYoXE+ZHIUDG3pV8=";
-+    hash = "sha256-w68M8eKn5e9E0Lrlqo6IcrVMXda3Ma+66fE//rSZe+A=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424561 --package nixosTests.cockpit`
+Commit: `ecadc73b83f05d67274f5f719ef0489786430c97`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.cockpit

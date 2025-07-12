@@ -1,18 +1,48 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright: 1.53.1 -> 1.54.1
-Date: Sat, 12 Jul 2025 04:37:27 +0000
-Message-ID: <424342.c3064671571@nixpkgs.nixlore.dev>
-In-Reply-To: <424342@nixpkgs.nixlore.dev>
-References: <424342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] models-dev: init at 0-unstable-2025-07-14
+Date: Sat, 12 Jul 2025 04:37:28 +0000
+Message-ID: <424373.c3064671581@nixpkgs.nixlore.dev>
+In-Reply-To: <424373@nixpkgs.nixlore.dev>
+References: <424373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424342#issuecomment-3064671571
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424373#issuecomment-3064671581
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@guylamar2006 playwright must be updated by this script https://github.com/NixOS/nixpkgs/blob/12cb0d4a136cba28db44235f749df06f92b643ff/pkgs/development/python-modules/playwright/update.sh 
-The script lookups latest python playwright version and then extracts playwright driver version from it. This way we can be sure that python package is compatible with the driver.
+## `nixpkgs-review` result
 
-We need to wait when python package is updated to 1.54 https://github.com/microsoft/playwright-python/releases
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424373`
+Commit: `f5034861b1390542337d88293405c4cb551de55e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- models-dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- models-dev

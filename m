@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grml-zsh-config: 0.19.21 -> 0.19.23
-Date: Sat, 12 Jul 2025 07:53:28 +0000
-Message-ID: <424531.patch.ca570b5b6811@nixpkgs.nixlore.dev>
-In-Reply-To: <424531@nixpkgs.nixlore.dev>
-References: <424531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tidalapi: 0.8.3 -> 0.8.4
+Date: Sat, 12 Jul 2025 07:54:01 +0000
+Message-ID: <424524.rc2202423687@nixpkgs.nixlore.dev>
+In-Reply-To: <424524.rc2202418496@nixpkgs.nixlore.dev>
+References: <424524@nixpkgs.nixlore.dev> <424524.rc2202418496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424531/commits/ca570b5b68117c179b222d1b7bca8b499cf05586
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424524#discussion_r2202423687
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grml-zsh-config/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
+> @@ -12,15 +12,19 @@
+> [...]
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-3I5Xi9vmyAlUNKBmmTuGnetaiiVzL3sEEy31npRZlFU=";
+> +  src = fetchFromGitHub {
+> +    owner = "EbbLabs";
+> +    repo = "python-tidal";
+> +    tag = "v${version}";
+> +    hash = "sha256-PSM4aLjvG8b2HG86SCLgPjPo8PECVD5XrNZSbiAxcSk=";
 
-diff --git a/pkgs/by-name/gr/grml-zsh-config/package.nix b/pkgs/by-name/gr/grml-zsh-config/package.nix
-index 4d39810fd783..0553e99b92e9 100644
---- a/pkgs/by-name/gr/grml-zsh-config/package.nix
-+++ b/pkgs/by-name/gr/grml-zsh-config/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "grml-zsh-config";
--  version = "0.19.21";
-+  version = "0.19.23";
- 
-   src = fetchFromGitHub {
-     owner = "grml";
-     repo = "grml-etc-core";
-     rev = "v${version}";
--    sha256 = "sha256-OazsDuIMFnyJrmd4Idt6ciV0huC9QmtcqBxEVD4nf6g=";
-+    sha256 = "sha256-kaVDX+f2WeRjrpyW5pKkamNIKemdUq+1AU+8W+0vAx8=";
-   };
- 
-   strictDeps = true;
+> fetchFromGitHub allows for testing since fetchPypi strips tests
+
+Yeah, I just wanted to know the thinking behind. It's fine ngl, we can keep it the way it is

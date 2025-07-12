@@ -1,39 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argyllcms: 3.3.0 -> 3.4.0
-Date: Sat, 12 Jul 2025 05:24:30 +0000
-Message-ID: <424510.patch.a074c186d530@nixpkgs.nixlore.dev>
-In-Reply-To: <424510@nixpkgs.nixlore.dev>
-References: <424510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.25-unstable-2025-07-02 -> 0.0.25-unstable-2025-07-11
+Date: Sat, 12 Jul 2025 05:25:45 +0000
+Message-ID: <424493.c3064699958@nixpkgs.nixlore.dev>
+In-Reply-To: <424493@nixpkgs.nixlore.dev>
+References: <424493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424510/commits/a074c186d530d7dc4851eaa955198fa1ed1f223b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424493#issuecomment-3064699958
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.argyllcms.com/doc/ChangesSummary.html
----
- pkgs/by-name/ar/argyllcms/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/argyllcms/package.nix b/pkgs/by-name/ar/argyllcms/package.nix
-index cf9ddf139dc0..071d192685f0 100644
---- a/pkgs/by-name/ar/argyllcms/package.nix
-+++ b/pkgs/by-name/ar/argyllcms/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "argyllcms";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   src = fetchzip {
-     # Kind of flacky URL, it was reaturning 406 and inconsistent binaries for a
-     # while on me. It might be good to find a mirror
-     url = "https://www.argyllcms.com/Argyll_V${version}_src.zip";
--    hash = "sha256-xpbj15GzpGS0d1UjzvYiZ1nmmTjNIyv0ST2blmi7ZSk=";
-+    hash = "sha256-jY6X9mQaP9NTIkbpW5QO31s+5Iv/mFEDgtwDgYXzIU4=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424493`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16234687961
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim

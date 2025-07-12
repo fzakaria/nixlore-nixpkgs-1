@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deadbeefPlugins.waveform-seekbar: init at 0-unstable-2024-11-13
-Date: Wed, 09 Jul 2025 15:50:24 +0000
-Message-ID: <391936.c3053156037@nixpkgs.nixlore.dev>
-In-Reply-To: <391936@nixpkgs.nixlore.dev>
-References: <391936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/picom: refactor
+Date: Sat, 12 Jul 2025 16:06:26 +0000
+Message-ID: <391600.r3013332090@nixpkgs.nixlore.dev>
+In-Reply-To: <391600@nixpkgs.nixlore.dev>
+References: <391600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391936#issuecomment-3053156037
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391600#pullrequestreview-3013332090
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs! :)
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

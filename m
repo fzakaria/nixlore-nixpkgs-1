@@ -1,19 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.llhttp: fix build
-Date: Sat, 12 Jul 2025 08:03:11 +0000
-Message-ID: <424520.c3064916142@nixpkgs.nixlore.dev>
-In-Reply-To: <424520@nixpkgs.nixlore.dev>
-References: <424520@nixpkgs.nixlore.dev>
+Subject: Re: PR-based workflow for periodic merges
+Date: Sat, 12 Jul 2025 08:05:48 +0000
+Message-ID: <424345.c3064917752@nixpkgs.nixlore.dev>
+In-Reply-To: <424345@nixpkgs.nixlore.dev>
+References: <424345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424520#issuecomment-3064916142
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424345#issuecomment-3064917752
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about having a `override`-able `static ? stdenv.hostPlatform.isStatic` so we can build static libraries when `!stdenv.hostPlatform.isStatic`?
+> I was kind of hoping that the diff‐printing bot would also serve the “showing the conflict” purpose.
 
-Is there a good reason to have this?
-
-Imho this is an anti-pattern, since you now make it possible to have a linked-in and linked-to version in the same runtime closure. Consuming a package in this way should be disallowed in nixpkgs, and if you insist on doing that somewhere else you are free to `overrideAttrs` to your heart's content.
+Crazy idea, way in the future, **iff** we can make both the diff-printing and the showing the conflicts work nicely: We could try to use [mergigraf](https://codeberg.org/mergiraf/mergiraf) as a merge driver to resolve some conflicts automatically - of course only with manually double checking the result. It could potentially save manually pushing to branches when the merge conflict was only about a change of formatting.

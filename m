@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.Ordinal: 0.5.3 -> 0.5.4
-Date: Sat, 12 Jul 2025 10:15:04 +0000
-Message-ID: <371685.closed.1752315304@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 10:15:08 +0000
+Message-ID: <371685.reopened.1752315308@nixpkgs.nixlore.dev>
 In-Reply-To: <371685@nixpkgs.nixlore.dev>
 References: <371685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

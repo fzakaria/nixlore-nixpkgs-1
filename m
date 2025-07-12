@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter332: 3.32.5 -> 3.32.6
-Date: Sat, 12 Jul 2025 01:33:58 +0000
-Message-ID: <423865.r3012511383@nixpkgs.nixlore.dev>
-In-Reply-To: <423865@nixpkgs.nixlore.dev>
-References: <423865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_30: init at 2.30.1
+Date: Sat, 12 Jul 2025 05:53:21 +0000
+Message-ID: <423962.c3064721186@nixpkgs.nixlore.dev>
+In-Reply-To: <423962@nixpkgs.nixlore.dev>
+References: <423962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423865#pullrequestreview-3012511383
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423962#issuecomment-3064721186
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+I guess this needs https://github.com/NixOS/nix/pull/13458.

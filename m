@@ -1,41 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bootc: update upstream
-Date: Sat, 12 Jul 2025 17:15:28 +0000
-Message-ID: <424643.patch.13e949783ecb@nixpkgs.nixlore.dev>
-In-Reply-To: <424643@nixpkgs.nixlore.dev>
-References: <424643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/backport: fix concurrent jobs cancelling each other
+Date: Sat, 12 Jul 2025 17:17:54 +0000
+Message-ID: <424613.rc2202830086@nixpkgs.nixlore.dev>
+In-Reply-To: <424613.patch.58a3001a3a12@nixpkgs.nixlore.dev>
+References: <424613@nixpkgs.nixlore.dev> <424613.patch.58a3001a3a12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424643/commits/13e949783ecb4d22f37673838e1886c1b5441ce0
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424613#discussion_r2202830086
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/bootc redirects to https://github.com/bootc-dev/bootc
----
- pkgs/by-name/bo/bootc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+> @@ -9,10 +9,6 @@ on:
+>    pull_request_target:
+>      types: [closed, labeled]
+>  
+> -concurrency:
+> -  group: backport-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+> -  cancel-in-progress: true
 
-diff --git a/pkgs/by-name/bo/bootc/package.nix b/pkgs/by-name/bo/bootc/package.nix
-index 126c5a4c8d98..e0f4f3a0473c 100644
---- a/pkgs/by-name/bo/bootc/package.nix
-+++ b/pkgs/by-name/bo/bootc/package.nix
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
-   doInstallCheck = true;
- 
-   src = fetchFromGitHub {
--    owner = "containers";
-+    owner = "bootc-dev";
-     repo = "bootc";
-     rev = "v${version}";
-     hash = "sha256-FuU3rQtKpK+ScQ10GivisSJseY2GOFJ/y2HRKIiU0G8=";
-@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = {
-     description = "Boot and upgrade via container images";
--    homepage = "https://containers.github.io/bootc";
-+    homepage = "https://bootc-dev.github.io/bootc";
-     license = lib.licenses.mit;
-     mainProgram = "bootc";
-     maintainers = with lib.maintainers; [ thesola10 ];
+Shouldn't we keep the concurrency group (but without cancelling) so that the jobs run sequentially?

@@ -1,40 +1,34 @@
-From: "phucisstupid" <125681538+phucisstupid@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aerospace: 0.18.5-Beta -> 0.19.0-Beta
-Date: Sat, 12 Jul 2025 13:02:23 +0000
-Message-ID: <424582.patch.29472cc421c9@nixpkgs.nixlore.dev>
-In-Reply-To: <424582@nixpkgs.nixlore.dev>
-References: <424582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/labels: label rebuilds immediately
+Date: Sat, 12 Jul 2025 13:08:29 +0000
+Message-ID: <424583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424582/commits/29472cc421c90ab6f9fd664455aa9bc3baf4ae57
-X-GitHub-Login: phucisstupid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424583
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ae/aerospace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes labeling in the context of the `pull_request` trigger. Of course, this was supposed to immediately label rebuilds after eval finishes, but we somehow lost this along the way. Rebuilds are still labeled fairly soon, because the scheduled trigger will pick up the same PR within 10 minutes again and then apply the rebuild labels. But of course, immediate is better.
 
-diff --git a/pkgs/by-name/ae/aerospace/package.nix b/pkgs/by-name/ae/aerospace/package.nix
-index 1731a4a66d9a..b4f69227957f 100644
---- a/pkgs/by-name/ae/aerospace/package.nix
-+++ b/pkgs/by-name/ae/aerospace/package.nix
-@@ -9,7 +9,7 @@
- 
- let
-   appName = "AeroSpace.app";
--  version = "0.18.5-Beta";
-+  version = "0.19.0-Beta";
- in
- stdenv.mkDerivation {
-   pname = "aerospace";
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${version}/AeroSpace-v${version}.zip";
--    sha256 = "sha256-rF4emnLNVE1fFlxExliN7clSBocBrPwQOwBqRtX9Q4o=";
-+    sha256 = "sha256-Sq9Y/g3pR/G4546PXX9ROOi+m6zSNkl9VEU0pY9ykEc=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+The reason this happened is, that we're looking at `item.pull_request` only. This is the correct distinction between "issue items" and "pull request items", which we both get back from the /issues endpoint. But the payload for the `pull_request*` event doesn't contain this, so labeling in this case was treated like an issue and skipped the whole pull request part.
+
+This can be observed in practice by carefully looking at the history at the moment Eval finishes. At this time only the `actions/labeler` parts will add some labels for topics - and then a few minutes later, the rebuild labels appear.
+
+## Things done
+
+Did not test, because this can't be tested locally in a sensible way. But the new condition matches the condition in the outer function that calls `handle(context.payload.pull_request)`, so I am very confident that this works.
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424583
+base-commit: 02839caac69695267f30d04e33079d4bf14480af

@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.pocketid: 0.1.2 -> 0.1.5
-Date: Sat, 12 Jul 2025 07:27:31 +0000
-Message-ID: <424515.merged.1752305251@nixpkgs.nixlore.dev>
-In-Reply-To: <424515@nixpkgs.nixlore.dev>
-References: <424515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-viewer: add meta.mainProgram
+Date: Sat, 12 Jul 2025 07:33:27 +0000
+Message-ID: <424487.r3012800714@nixpkgs.nixlore.dev>
+In-Reply-To: <424487@nixpkgs.nixlore.dev>
+References: <424487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424515
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424487#pullrequestreview-3012800714
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dea17a35959849484396d03865383f83e638c6a3.
+Approved.
+
+Diff LGTM.  So `remote-viewer` is less used?
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

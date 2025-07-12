@@ -1,15 +1,15 @@
-From: "adamdicarlo0" <adamdicarlo0@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: 13.17.0 -> 14.5.0
-Date: Fri, 11 Jul 2025 16:28:18 +0000
-Message-ID: <376396.c3062938588@nixpkgs.nixlore.dev>
-In-Reply-To: <376396@nixpkgs.nixlore.dev>
-References: <376396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: add ngi2025 members to ngi team
+Date: Sat, 12 Jul 2025 10:23:57 +0000
+Message-ID: <376208.c3065035726@nixpkgs.nixlore.dev>
+In-Reply-To: <376208@nixpkgs.nixlore.dev>
+References: <376208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376396#issuecomment-3062938588
-X-GitHub-Login: adamdicarlo0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376208#issuecomment-3065035726
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You rock, thank you! 🙌🏻
+Is this still needed? There are merge conflicts, some of the members are already in the team now - my best guess is, that this is outdated now and can be closed?

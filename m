@@ -1,50 +1,60 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] podman-desktop: 1.19.2 -> 1.20.1
-Date: Sat, 12 Jul 2025 18:16:27 +0000
-Message-ID: <424651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] podman-desktop: 1.19.2 -> 1.20.0
+Date: Sat, 12 Jul 2025 18:16:28 +0000
+Message-ID: <424651.patch.dbef56312deb@nixpkgs.nixlore.dev>
+In-Reply-To: <424651@nixpkgs.nixlore.dev>
+References: <424651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424651/commits/dbef56312deb4815cf9c2870212e99324cc9d943
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **podman-desktop: 1.19.2 -> 1.20.0**
-- **podman-desktop: force disable electron-builder signing on arm64**
-- **podman-desktop: 1.20.0 -> 1.20.1**
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/po/podman-desktop/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424651
-base-commit: 58d0845753a666a9e5e7ad1538db39643f7469b5
+diff --git a/pkgs/by-name/po/podman-desktop/package.nix b/pkgs/by-name/po/podman-desktop/package.nix
+index 81b1010a6c7e..409d40d90adf 100644
+--- a/pkgs/by-name/po/podman-desktop/package.nix
++++ b/pkgs/by-name/po/podman-desktop/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   makeWrapper,
+   copyDesktopItems,
+-  electron_36,
++  electron_37,
+   nodejs,
+   pnpm_10,
+   makeDesktopItem,
+@@ -18,11 +18,11 @@
+ }:
+ 
+ let
+-  electron = electron_36;
++  electron = electron_37;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "podman-desktop";
+-  version = "1.19.2";
++  version = "1.20.0";
+ 
+   passthru.updateScript = _experimental-update-script-combinators.sequence [
+     (nix-update-script { })
+@@ -55,12 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "containers";
+     repo = "podman-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Yw4HPHtMMxaI7MLamZy+MglvHHpO6h4/kHY2TBXWErg=";
++    hash = "sha256-/RvT92rX74WAp4v/OJMzNS84yNQVTcRT2dy5WepyBM4=";
+   };
+ 
+   pnpmDeps = pnpm_10.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-6xXTzqEeWpDKhZN6z4dSHrU7qWK9AAlD2DXnr7ac0So=";
++    hash = "sha256-8lNmCLfuAkXK1Du4iYYasRTozZf0HoAttf8Dfc6Jglw=";
+   };
+ 
+   patches = [

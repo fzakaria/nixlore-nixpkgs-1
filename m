@@ -1,15 +1,16 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_30: init at 2.30.1
-Date: Sat, 12 Jul 2025 07:42:07 +0000
-Message-ID: <423962.c3064883759@nixpkgs.nixlore.dev>
-In-Reply-To: <423962@nixpkgs.nixlore.dev>
-References: <423962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: 1.3.21 -> 1.3.22
+Date: Sat, 12 Jul 2025 08:15:49 +0000
+Message-ID: <424007.c3064926809@nixpkgs.nixlore.dev>
+In-Reply-To: <424007@nixpkgs.nixlore.dev>
+References: <424007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423962#issuecomment-3064883759
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424007#issuecomment-3064926809
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.30.1 is out now with the fix for https://github.com/NixOS/nix/pull/13458.
+Successfully created backport PR for `release-25.05`:
+- #424535

@@ -1,27 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymodbustcp: init at 0.3.0
-Date: Sat, 12 Jul 2025 09:24:20 +0000
-Message-ID: <424357.rc2202468542@nixpkgs.nixlore.dev>
-In-Reply-To: <424357.rc2202394313@nixpkgs.nixlore.dev>
-References: <424357@nixpkgs.nixlore.dev> <424357.rc2202394313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orthanc: 1.12.7 -> 1.12.8
+Date: Sat, 12 Jul 2025 09:25:06 +0000
+Message-ID: <424471.r3012870994@nixpkgs.nixlore.dev>
+In-Reply-To: <424471@nixpkgs.nixlore.dev>
+References: <424471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424357#discussion_r2202468542
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424471#pullrequestreview-3012870994
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymodbustcp/default.nix b/pkgs/development/python-modules/pymodbustcp/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.8";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "sourceperl";
-> +    repo = "pyModbusTCP";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-troGTvGTzOTsbux7QQ6L6sHvjPIU9VRLHqFOBHEHUl0=";
+Approved.
 
-Yup, exactly. Apologies for mistake :sweat_smile:
+Reviewed-by: drupol <drupol@users.noreply.github.com>

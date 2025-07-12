@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-gmmlib: 22.7.3 -> 22.8.1
-Date: Sat, 12 Jul 2025 08:59:45 +0000
-Message-ID: <424542.patch.fa2942b28cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <424542@nixpkgs.nixlore.dev>
-References: <424542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduvpn-client: 4.5.0 -> 4.5.1
+Date: Sat, 12 Jul 2025 09:01:10 +0000
+Message-ID: <424530.c3064963778@nixpkgs.nixlore.dev>
+In-Reply-To: <424530@nixpkgs.nixlore.dev>
+References: <424530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424542/commits/fa2942b28cbf0a2cfe4cb15c054df2ee8ddf1033
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424530#issuecomment-3064963778
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intel-gmmlib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/intel-gmmlib/package.nix b/pkgs/by-name/in/intel-gmmlib/package.nix
-index 0197c3273edd..62006fbb8687 100644
---- a/pkgs/by-name/in/intel-gmmlib/package.nix
-+++ b/pkgs/by-name/in/intel-gmmlib/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-gmmlib";
--  version = "22.7.3";
-+  version = "22.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "gmmlib";
-     tag = "intel-gmmlib-${version}";
--    hash = "sha256-3KGDKdhy4jtBVdZYY6fhEEBQYmfYzXoTR7yPAuFqBvI=";
-+    hash = "sha256-TFa8EfrL14w8ameIinRhmeNnfOJ18hoXWEpTgxTeBBE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424530`
+Commit: `a9f6437293f8d3eb57548acaf9effe0f4868a644`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- eduvpn-client
+- eduvpn-client.dist

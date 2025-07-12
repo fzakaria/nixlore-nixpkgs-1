@@ -1,37 +1,15 @@
-From: "crertel" <chris@kedagital.com>
+From: "mlaga97" <mlaga97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.3.17.11 -> 0.3.18.3
-Date: Sat, 12 Jul 2025 03:39:54 +0000
-Message-ID: <424502.patch.7994de500bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <424502@nixpkgs.nixlore.dev>
-References: <424502@nixpkgs.nixlore.dev>
+Subject: Re: yubikey-manager: missing udev rules
+Date: Sat, 12 Jul 2025 03:40:21 +0000
+Message-ID: <424484.c3064612290@nixpkgs.nixlore.dev>
+In-Reply-To: <424484@nixpkgs.nixlore.dev>
+References: <424484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424502/commits/7994de500bd74bf80080d5aa50b1573c229fd169
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424484#issuecomment-3064612290
+X-GitHub-Login: mlaga97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index 5e4b95ac8c51..5b09ad492418 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,10 +7,10 @@
- let
-   pname = "lmstudio";
- 
--  version_aarch64-darwin = "0.3.17-11";
--  hash_aarch64-darwin = "sha256-z3QkWwzYrHw3l8Qm+FfnrfdtfhdpkLo67XTE/t2ji5Y=";
--  version_x86_64-linux = "0.3.17-11";
--  hash_x86_64-linux = "sha256-CCsGkhh5OSAhyt2CHKIEIh5OzllRWxm6ERuGqQW/0JE=";
-+  version_aarch64-darwin = "0.3.18-3";
-+  hash_aarch64-darwin = "sha256-U720DYnywuqzZuYewzDSIqKoA5+AV7IsupmQwxOG84k=";
-+  version_x86_64-linux = "0.3.18-3";
-+  hash_x86_64-linux = "sha256-KnOu1fUcx1HIaijnq5K5jfALWXuU4PISPT2bF4xP9NA=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+Does adding `services.udev.packages = [ pkgs.yubikey-personalization ]` to your system configuration work as a workaround?

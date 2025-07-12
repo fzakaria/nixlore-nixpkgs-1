@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 2.0.21 -> 2.0.22
-Date: Sat, 12 Jul 2025 18:19:47 +0000
-Message-ID: <424579.merged.1752344387@nixpkgs.nixlore.dev>
-In-Reply-To: <424579@nixpkgs.nixlore.dev>
-References: <424579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.15.51 -> 3.15.55
+Date: Sat, 12 Jul 2025 18:20:32 +0000
+Message-ID: <424571.r3013447143@nixpkgs.nixlore.dev>
+In-Reply-To: <424571@nixpkgs.nixlore.dev>
+References: <424571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424579
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424571#pullrequestreview-3013447143
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 690b2d316b5ec0edd21d0b64af111ce9115a5b3d.
+Approved.
+
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>

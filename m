@@ -1,60 +1,64 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/22] st: modernize
-Date: Sat, 12 Jul 2025 16:27:04 +0000
-Message-ID: <424634.patch.28ae06f536a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/22] dwm: move `nixpkgs.config` logic inside the recipe
+Date: Sat, 12 Jul 2025 16:27:05 +0000
+Message-ID: <424634.patch.df0a8d38ec8a@nixpkgs.nixlore.dev>
 In-Reply-To: <424634@nixpkgs.nixlore.dev>
 References: <424634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424634/commits/28ae06f536a1128ce0dc18f292e297011b81d6c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424634/commits/df0a8d38ec8a8e657b86f7e289b2eb591dcab315
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also added support for `conf` and `extraLibs`
 ---
- pkgs/by-name/st/st/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/window-managers/dwm/default.nix | 9 ++++++---
+ pkgs/top-level/all-packages.nix                   | 6 +-----
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/st/st/package.nix b/pkgs/by-name/st/st/package.nix
-index 23de36481dc5..c9ce15bbca56 100644
---- a/pkgs/by-name/st/st/package.nix
-+++ b/pkgs/by-name/st/st/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchzip,
+diff --git a/pkgs/applications/window-managers/dwm/default.nix b/pkgs/applications/window-managers/dwm/default.nix
+index efb5f34363ce..62fb5a5e1043 100644
+--- a/pkgs/applications/window-managers/dwm/default.nix
++++ b/pkgs/applications/window-managers/dwm/default.nix
+@@ -7,8 +7,11 @@
+   libXft,
+   writeText,
    pkg-config,
-   fontconfig,
-   freetype,
-@@ -22,9 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "st";
-   version = "0.9.2";
+-  patches ? [ ],
+-  conf ? null,
++  # customization
++  config,
++  conf ? config.dwm.conf or null,
++  patches ? config.dwm.patches or [ ],
++  extraLibs ? config.dwm.extraLibs or [ ],
+   # update script dependencies
+   gitUpdater,
+ }:
+@@ -28,7 +31,7 @@ stdenv.mkDerivation rec {
+     libX11
+     libXinerama
+     libXft
+-  ];
++  ] ++ extraLibs;
  
--  src = fetchurl {
-+  src = fetchzip {
-     url = "https://dl.suckless.org/st/st-${finalAttrs.version}.tar.gz";
--    hash = "sha256-ayFdT0crIdYjLzDyIRF6d34kvP7miVXd77dCZGf5SUs=";
-+    hash = "sha256-pFyK4XvV5Z4gBja8J996zF6wkdgQCNVccqUJ5+ejB/w=";
+   prePatch = ''
+     sed -i "s@/usr/local@$out@" config.mk
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01664628ec11..ba9311b383ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12042,11 +12042,7 @@ with pkgs;
+     wlroots = wlroots_0_18;
    };
  
-   outputs = [
-@@ -74,12 +74,12 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
+-  dwm = callPackage ../applications/window-managers/dwm {
+-    # dwm is configured entirely through source modification. Allow users to
+-    # specify patches through nixpkgs.config.dwm.patches
+-    patches = config.dwm.patches or [ ];
+-  };
++  dwm = callPackage ../applications/window-managers/dwm { };
  
--  meta = with lib; {
-+  meta = {
-     homepage = "https://st.suckless.org/";
-     description = "Simple Terminal for X from Suckless.org Community";
--    license = licenses.mit;
--    maintainers = with maintainers; [ qusic ];
--    platforms = platforms.unix;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ qusic ];
-+    platforms = lib.platforms.unix;
-     mainProgram = "st";
-   };
- })
+   evilwm = callPackage ../applications/window-managers/evilwm {
+     patches = config.evilwm.patches or [ ];

@@ -1,36 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocketchat-desktop: 4.7.0 -> 4.7.1
-Date: Sat, 12 Jul 2025 04:37:15 +0000
-Message-ID: <424508.patch.978962236bd5@nixpkgs.nixlore.dev>
-In-Reply-To: <424508@nixpkgs.nixlore.dev>
-References: <424508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: 1.53.1 -> 1.54.1
+Date: Sat, 12 Jul 2025 04:37:27 +0000
+Message-ID: <424342.c3064671571@nixpkgs.nixlore.dev>
+In-Reply-To: <424342@nixpkgs.nixlore.dev>
+References: <424342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424508/commits/978962236bd5e6b28a0b28d5f93de5309c71aaa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424342#issuecomment-3064671571
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rocketchat-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@guylamar2006 playwright must be updated by this script https://github.com/NixOS/nixpkgs/blob/12cb0d4a136cba28db44235f749df06f92b643ff/pkgs/development/python-modules/playwright/update.sh 
+The script lookups latest python playwright version and then extracts playwright driver version from it. This way we can be sure that python package is compatible with the driver.
 
-diff --git a/pkgs/by-name/ro/rocketchat-desktop/package.nix b/pkgs/by-name/ro/rocketchat-desktop/package.nix
-index 672ef4df2118..f62ff9c2c6d5 100644
---- a/pkgs/by-name/ro/rocketchat-desktop/package.nix
-+++ b/pkgs/by-name/ro/rocketchat-desktop/package.nix
-@@ -10,11 +10,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "rocketchat-desktop";
--  version = "4.7.0";
-+  version = "4.7.1";
- 
-   src = fetchurl {
-     url = "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/${version}/rocketchat-${version}-linux-amd64.deb";
--    hash = "sha256-ixEJ2NUIEaiuGk4j7c2howrFXU9OGSB9jFI9kjkdN8E=";
-+    hash = "sha256-6Wr4058jeU+hJafJmV9NQEkAt699E4fyKmtUwqkIQCw=";
-   };
- 
-   nativeBuildInputs = [
+We need to wait when python package is updated to 1.54 https://github.com/microsoft/playwright-python/releases

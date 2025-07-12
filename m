@@ -1,154 +1,42 @@
-From: "Minegame YTB" <53137994+minegameYTB@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deezer-enhanced: init at 1.3.0
-Date: Sat, 12 Jul 2025 21:45:33 +0000
-Message-ID: <424686.patch.5b0ee73c31b0@nixpkgs.nixlore.dev>
-In-Reply-To: <424686@nixpkgs.nixlore.dev>
-References: <424686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whisper-ctranslate2: fix aarch64-linux
+Date: Sat, 12 Jul 2025 21:52:30 +0000
+Message-ID: <424687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424686/commits/5b0ee73c31b024b285e06a9e02e13104837c1dbc
-X-GitHub-Login: minegameYTB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424687
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deezer-enhanced/package.nix | 129 ++++++++++++++++++++
- 1 file changed, 129 insertions(+)
- create mode 100644 pkgs/by-name/de/deezer-enhanced/package.nix
+Tests fail in build sandbox on aarch64-linux, but the program still works at runtime. See https://github.com/microsoft/onnxruntime/issues/10038.
 
-diff --git a/pkgs/by-name/de/deezer-enhanced/package.nix b/pkgs/by-name/de/deezer-enhanced/package.nix
-new file mode 100644
-index 000000000000..d5d581facd37
---- /dev/null
-+++ b/pkgs/by-name/de/deezer-enhanced/package.nix
-@@ -0,0 +1,129 @@
-+{
-+  ### Tools
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeWrapper,
-+  autoPatchelfHook,
-+  dpkg,
-+  gnutar,
-+
-+  ### Libs
-+  xorg,
-+  libxkbcommon,
-+  glib,
-+  nss,
-+  dbus,
-+  at-spi2-atk,
-+  cups,
-+  gtk3,
-+  pango,
-+  cairo,
-+  expat,
-+  systemdLibs,
-+  alsa-lib,
-+  nwjs,
-+  libGL,
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "deezer-enhanced";
-+  version = "1.3.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/duzda/deezer-enhanced/releases/download/v${version}/deezer-enhanced_${version}_amd64.deb";
-+    hash = "sha256-zHgrLzPByAPww0aSEDETsddX71O/GU80AZH729YjQQ0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    ### To unpack deezer-enhanced
-+    dpkg
-+    gnutar
-+
-+    makeWrapper
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+
-+    ### Xorg libs
-+    xorg.libX11
-+    xorg.libXcomposite
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXrandr
-+    xorg.libxcb
-+
-+    ### Systemd libs
-+    systemdLibs
-+    dbus
-+
-+    ### Other libs
-+    libxkbcommon
-+    nss
-+    glib
-+    at-spi2-atk
-+    cups
-+    gtk3
-+    libGL
-+    nwjs # For libffmpeg.so
-+  ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+
-+    dpkg-deb --fsys-tarfile $src | tar --no-same-owner --no-same-permissions -xvf -
-+
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ### Create directory and copy files
-+    mkdir -p $out
-+    mv usr/* $out
-+
-+    ### Wrap deezer-enhanced to include all libraries in the environment
-+    wrapProgram $out/bin/${pname} \
-+      --set LD_LIBRARY_PATH ${
-+        lib.makeLibraryPath [
-+          ### Xorg libs
-+          xorg.libX11
-+          xorg.libXcomposite
-+          xorg.libXdamage
-+          xorg.libXext
-+          xorg.libXfixes
-+          xorg.libXrandr
-+          xorg.libxcb
-+
-+          ### Systemd libs
-+          systemdLibs
-+          dbus
-+
-+          ### Other libs
-+          libxkbcommon
-+          nss
-+          glib
-+          at-spi2-atk
-+          cups
-+          gtk3
-+          nwjs
-+          libGL
-+        ]
-+      }
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/duzda/deezer-enhanced";
-+    changelog = "https://github.com/duzda/deezer-enhanced/releases/tag/v${version}";
-+    description = "Unofficial application for Deezer with enhanced features";
-+    license = lib.licenses.mit;
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "deezer-enhanced";
-+    maintainers = with lib.maintainers; [ minegameYTB ];
-+  };
-+}
+This should address the issue raised in https://github.com/NixOS/nixpkgs/pull/424059.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424687
+base-commit: 99afe02b71f3a4146e6faa4bcdde613045d15cc3

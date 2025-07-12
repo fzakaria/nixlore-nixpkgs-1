@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hvplot: 0.11.2 -> 0.11.3
-Date: Sat, 12 Jul 2025 17:27:10 +0000
-Message-ID: <424439.c3065893918@nixpkgs.nixlore.dev>
-In-Reply-To: <424439@nixpkgs.nixlore.dev>
-References: <424439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-mermaid2-plugin: 1.1.0 -> 1.2.1
+Date: Sat, 12 Jul 2025 17:28:35 +0000
+Message-ID: <424223.c3065896435@nixpkgs.nixlore.dev>
+In-Reply-To: <424223@nixpkgs.nixlore.dev>
+References: <424223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424439#issuecomment-3065893918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424223#issuecomment-3065896435
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,65 +16,94 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 424439 `
+Command: `nixpkgs-review pr 424223 `
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16240257425
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16240323335
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 16 packages built:
 
-- python312Packages.hvplot
-- python312Packages.hvplot.dist
-- python312Packages.intake
-- python312Packages.intake.dist
-- python313Packages.hvplot
-- python313Packages.hvplot.dist
-- python313Packages.intake
-- python313Packages.intake.dist
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- python312Packages.canals
+- python312Packages.canals.dist
+- python312Packages.copier
+- python312Packages.copier-template-tester
+- python312Packages.copier-template-tester.dist
+- python312Packages.copier.dist
+- python312Packages.mkdocs-mermaid2-plugin
+- python312Packages.mkdocs-mermaid2-plugin.dist
+- python313Packages.canals
+- python313Packages.canals.dist
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.mkdocs-mermaid2-plugin
+- python313Packages.mkdocs-mermaid2-plugin.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 16 packages built:
 
-- python312Packages.hvplot
-- python312Packages.hvplot.dist
-- python312Packages.intake
-- python312Packages.intake.dist
-- python313Packages.hvplot
-- python313Packages.hvplot.dist
-- python313Packages.intake
-- python313Packages.intake.dist
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- python312Packages.canals
+- python312Packages.canals.dist
+- python312Packages.copier
+- python312Packages.copier-template-tester
+- python312Packages.copier-template-tester.dist
+- python312Packages.copier.dist
+- python312Packages.mkdocs-mermaid2-plugin
+- python312Packages.mkdocs-mermaid2-plugin.dist
+- python313Packages.canals
+- python313Packages.canals.dist
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.mkdocs-mermaid2-plugin
+- python313Packages.mkdocs-mermaid2-plugin.dist
 
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :x: 8 packages failed to build:
+  :white_check_mark: 16 packages built:
 
-- python312Packages.hvplot
-- python312Packages.hvplot.dist
-- python312Packages.intake
-- python312Packages.intake.dist
-- python313Packages.hvplot
-- python313Packages.hvplot.dist
-- python313Packages.intake
-- python313Packages.intake.dist
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- python312Packages.canals
+- python312Packages.canals.dist
+- python312Packages.copier
+- python312Packages.copier-template-tester
+- python312Packages.copier-template-tester.dist
+- python312Packages.copier.dist
+- python312Packages.mkdocs-mermaid2-plugin
+- python312Packages.mkdocs-mermaid2-plugin.dist
+- python313Packages.canals
+- python313Packages.canals.dist
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.mkdocs-mermaid2-plugin
+- python313Packages.mkdocs-mermaid2-plugin.dist
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 16 packages built:
 
-- python312Packages.hvplot
-- python312Packages.hvplot.dist
-- python312Packages.intake
-- python312Packages.intake.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.hvplot
-- python313Packages.hvplot.dist
-- python313Packages.intake
-- python313Packages.intake.dist
+- copier (python313Packages.copier)
+- copier.dist (python313Packages.copier.dist)
+- python312Packages.canals
+- python312Packages.canals.dist
+- python312Packages.copier
+- python312Packages.copier-template-tester
+- python312Packages.copier-template-tester.dist
+- python312Packages.copier.dist
+- python312Packages.mkdocs-mermaid2-plugin
+- python312Packages.mkdocs-mermaid2-plugin.dist
+- python313Packages.canals
+- python313Packages.canals.dist
+- python313Packages.copier-template-tester
+- python313Packages.copier-template-tester.dist
+- python313Packages.mkdocs-mermaid2-plugin
+- python313Packages.mkdocs-mermaid2-plugin.dist

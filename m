@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ananicy-rules-cachyos: 0-unstable-2025-03-19 -> 0-unstable-2025-07-06
-Date: Sat, 12 Jul 2025 16:27:06 +0000
-Message-ID: <424635.patch.a7d8e91115f0@nixpkgs.nixlore.dev>
-In-Reply-To: <424635@nixpkgs.nixlore.dev>
-References: <424635@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] dwm: take PREFIX and CC from environment
+Date: Sat, 12 Jul 2025 16:27:07 +0000
+Message-ID: <424634.patch.051dd774d103@nixpkgs.nixlore.dev>
+In-Reply-To: <424634@nixpkgs.nixlore.dev>
+References: <424634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424635/commits/a7d8e91115f076a7ea9ab27c131b4ca8a8b63cd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424634/commits/051dd774d103bf43f06e248890bb3056ee02118b
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/ananicy-rules-cachyos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dw/dwm/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-index 2914da7fcd46..44632ea8ab7b 100644
---- a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-+++ b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/dw/dwm/package.nix b/pkgs/by-name/dw/dwm/package.nix
+index 62fb5a5e1043..43a27b4f86a2 100644
+--- a/pkgs/by-name/dw/dwm/package.nix
++++ b/pkgs/by-name/dw/dwm/package.nix
+@@ -33,12 +33,14 @@ stdenv.mkDerivation rec {
+     libXft
+   ] ++ extraLibs;
  
- stdenvNoCC.mkDerivation {
-   pname = "ananicy-rules-cachyos";
--  version = "0-unstable-2025-03-19";
-+  version = "0-unstable-2025-07-06";
+-  prePatch = ''
+-    sed -i "s@/usr/local@$out@" config.mk
+-  '';
+-
+-  preBuild = lib.optional stdenv.hostPlatform.isStatic ''
+-    makeFlagsArray+=(LDFLAGS="$(${stdenv.cc.targetPrefix}pkg-config --static --libs x11 xinerama xft)")
++  preBuild = ''
++    makeFlagsArray+=(
++      "PREFIX=$out"
++      "CC=$CC"
++      ${lib.optionalString stdenv.hostPlatform.isStatic ''
++        LDFLAGS="$(${stdenv.cc.targetPrefix}pkg-config --static --libs x11 xinerama xft)"
++      ''}
++    )
+   '';
  
-   src = fetchFromGitHub {
-     owner = "CachyOS";
-     repo = "ananicy-rules";
--    rev = "99693d533a238c19915057f9cd5e541e6dbf57d9";
--    hash = "sha256-dTGfOw2Cj4q3AiQswcyl9bWUw1qInyqap43r4j+qS1Y=";
-+    rev = "339bee6f2de3de8e866c23b210baf6cabf153549";
-+    hash = "sha256-D/+/7NdfV8kHwYm5mJ6b7Vl3QCUdK2+NbZSefWTZt5k=";
+   # Allow users set their own list of patches
+@@ -52,8 +54,6 @@ stdenv.mkDerivation rec {
+     in
+     lib.optionalString (conf != null) "cp ${configFile} config.def.h";
+ 
+-  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+-
+   passthru.updateScript = gitUpdater {
+     url = "git://git.suckless.org/dwm";
    };
- 
-   dontConfigure = true;

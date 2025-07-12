@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexpatch: 1.12.1 -> 1.12.2
-Date: Sat, 12 Jul 2025 22:37:22 +0000
-Message-ID: <424610.c3066142391@nixpkgs.nixlore.dev>
-In-Reply-To: <424610@nixpkgs.nixlore.dev>
-References: <424610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deezer-enhanced: init at 1.3.0
+Date: Sat, 12 Jul 2025 22:38:21 +0000
+Message-ID: <424686.rc2202967881@nixpkgs.nixlore.dev>
+In-Reply-To: <424686.rc2202950078@nixpkgs.nixlore.dev>
+References: <424686@nixpkgs.nixlore.dev> <424686.rc2202950078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424610#issuecomment-3066142391
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424686#discussion_r2202967881
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15310,6 +15310,8 @@ with pkgs;
+>  
+>    deep-translator = with python3Packages; toPythonApplication deep-translator;
+>  
+> +  deezer-enhanced = callPackage ../by-name/de/deezer-enhanced/package.nix { };
+> +
+
+See https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#name-based-package-directories

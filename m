@@ -1,15 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima, lima-additional-guestagents: 1.1.1 -> 1.2.0
-Date: Sat, 12 Jul 2025 12:02:54 +0000
-Message-ID: <423960.c3065135507@nixpkgs.nixlore.dev>
-In-Reply-To: <423960@nixpkgs.nixlore.dev>
-References: <423960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-manager-tui: init at 1.1.0
+Date: Sat, 12 Jul 2025 12:20:32 +0000
+Message-ID: <423993.c3065183703@nixpkgs.nixlore.dev>
+In-Reply-To: <423993@nixpkgs.nixlore.dev>
+References: <423993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423960#issuecomment-3065135507
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423993#issuecomment-3065183703
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@voanhduy1512 Could you review?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423993`
+Commit: `76483f7bcc64cc4ab9b680631e87fb22180971fa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- systemd-manager-tui

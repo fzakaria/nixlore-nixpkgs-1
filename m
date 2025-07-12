@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima, lima-additional-guestagents: 1.1.1 -> 1.2.0
-Date: Sat, 12 Jul 2025 06:14:55 +0000
-Message-ID: <423960.c3064755661@nixpkgs.nixlore.dev>
-In-Reply-To: <423960@nixpkgs.nixlore.dev>
-References: <423960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Move in-tree kernel modules to separate derivation output
+Date: Sat, 12 Jul 2025 06:46:51 +0000
+Message-ID: <423933.c3064784429@nixpkgs.nixlore.dev>
+In-Reply-To: <423933@nixpkgs.nixlore.dev>
+References: <423933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423960#issuecomment-3064755661
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423933#issuecomment-3064784429
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be related to https://github.com/NixOS/nix/pull/13455#issuecomment-3064114306?
+This is ready. I've tested locally with the `systemd-initrd-modprobe` test, though ofborg seems to be chugging on it.

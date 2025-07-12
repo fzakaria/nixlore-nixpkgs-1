@@ -1,26 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bookstack: Updated to accommodate passwordless login for mysql & Module now creates themes directory; nixosTests.bookstack: Updated to also test passwordless login for mysql; bookstack: Changed to allow themes directory to be writable
-Date: Sat, 12 Jul 2025 15:58:51 +0000
-Message-ID: <422309.rc2202783822@nixpkgs.nixlore.dev>
-In-Reply-To: <422309.rc2197466411@nixpkgs.nixlore.dev>
-References: <422309@nixpkgs.nixlore.dev> <422309.rc2197466411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules/configuration-common: explicitly list amazonka packages
+Date: Sat, 12 Jul 2025 16:14:37 +0000
+Message-ID: <422478.c3065772561@nixpkgs.nixlore.dev>
+In-Reply-To: <422478@nixpkgs.nixlore.dev>
+References: <422478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422309#discussion_r2202783822
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422478#issuecomment-3065772561
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
-> @@ -16,9 +16,13 @@ let
->  
->    artisan = "${cfg.package}/artisan";
->  
-> -  env-file-values = lib.attrsets.mapAttrs' (
-> -    n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v
-> -  ) (lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings);
-> +  env-file-values =
-> +    lib.attrsets.mapAttrs' (n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v)
-
-Does this read better?
+We should just do it.

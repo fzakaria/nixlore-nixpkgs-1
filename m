@@ -1,15 +1,17 @@
-From: "hey2022" <hey2022@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gitbutler_0.14.19_=E2=86=92_0.14.35?=
-Date: Sat, 12 Jul 2025 07:07:00 +0000
-Message-ID: <420204.closed.1752304020@nixpkgs.nixlore.dev>
-In-Reply-To: <420204@nixpkgs.nixlore.dev>
-References: <420204@nixpkgs.nixlore.dev>
+Subject: Re: plasma-desktop/kwin: kwin crashing on login
+Date: Sat, 12 Jul 2025 07:12:47 +0000
+Message-ID: <420137.c3064852585@nixpkgs.nixlore.dev>
+In-Reply-To: <420137@nixpkgs.nixlore.dev>
+References: <420137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420204
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420137#issuecomment-3064852585
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> [@Svenum](https://github.com/Svenum) Where did you find this solution?
+
+I got it on my own, but it seems like it only makes this behave rareer and does not resolve it completely.

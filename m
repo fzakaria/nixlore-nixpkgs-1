@@ -1,29 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: Add `env` argument
-Date: Sat, 12 Jul 2025 14:04:02 +0000
-Message-ID: <424368.rc2202683378@nixpkgs.nixlore.dev>
-In-Reply-To: <424368.patch.d3e4f784aa1b@nixpkgs.nixlore.dev>
-References: <424368@nixpkgs.nixlore.dev> <424368.patch.d3e4f784aa1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: add forceWayland flag
+Date: Sat, 12 Jul 2025 14:11:36 +0000
+Message-ID: <424521.c3065557425@nixpkgs.nixlore.dev>
+In-Reply-To: <424521@nixpkgs.nixlore.dev>
+References: <424521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424368#discussion_r2202683378
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424521#issuecomment-3065557425
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -985,24 +1001,28 @@ lib.fix (
-> [...]
-> +              # TODO: is this still valid?
-> +              "NIX_${ghcCommandCaps}_DOCDIR" = "${ghcEnv}/share/doc/ghc/html";
-> +              "NIX_${ghcCommandCaps}_LIBDIR" =
-> +                if ghc.isHaLVM or false then "${ghcEnv}/lib/HaLVM-${ghc.version}" else "${ghcEnv}/${ghcLibdir}";
-> +            }
-> +            // env'
-> +            // optionalAttrs (stdenv.buildPlatform.libc == "glibc") {
-> +              # TODO: Why is this `buildPackages` unlike the outer `env'`?
+>  (e.g. only work in Idea).
 
-The condition is based on `buildPlatform`, so it needs to match. `LOCALE_ARCHIVE` is set to accompany `LANG` which concerns things we execute on the build platform like `haddock`.
+It seems that this flag also works on others jetbrains IDEs such a CLion, PyCharm, GoLand, Rust Rover, Android Studio etc
 
-Arguably the outer non `buildPackages` one is incorrect and probably works by accident in most cases since the locale archive is not platform specific (the trouble is that it may sometimes be impossible to cross-compile). At least that would be my assumption.
+> In general I am against turning on features that are not already default upstream, especially in this case that it would result in inconsistent experience
+
+From looking at the [youtrack issue](https://youtrack.jetbrains.com/issue/JBR-3206) and feature parity https://wiki.openjdk.org/display/wakefield/Work+breakdown it seems a good idea to be an opt-in
+
+> If you want to add this as a flag for the derivation it is more ok-ish though.
+
+i'm thinking about a `forceWayland`flag and adding the flags to extraWrapperArgs inside this attribute, would that be good enough?

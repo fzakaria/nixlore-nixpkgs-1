@@ -1,19 +1,35 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: 2.30pre20250624_448cfb71 -> 2.31pre20250712_b1245123
-Date: Sat, 12 Jul 2025 13:41:10 +0000
-Message-ID: <424593.r3013154914@nixpkgs.nixlore.dev>
-In-Reply-To: <424593@nixpkgs.nixlore.dev>
-References: <424593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 2.0.21 -> 2.0.22
+Date: Sat, 12 Jul 2025 13:42:52 +0000
+Message-ID: <424579.c3065483477@nixpkgs.nixlore.dev>
+In-Reply-To: <424579@nixpkgs.nixlore.dev>
+References: <424579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424593#pullrequestreview-3013154914
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424579#issuecomment-3065483477
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-built on `x86_64-linux`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Command: `nixpkgs-review pr 424579`
+Commit: `e7019d504e6dfd40844329684d957cca3938611a`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- domoticz
+
+  :white_check_mark: 5 packages built:
+
+- chickenPackages_5.chickenEggs.mosquitto
+- guile-mqtt
+- mosquitto
+- mosquitto.dev
+- mosquitto.lib

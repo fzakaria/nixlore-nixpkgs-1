@@ -1,59 +1,27 @@
-From: "Hritwik" <hritwiksinghal@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] filebrowser: 2.32.0 -> 2.36.0
-Date: Sat, 12 Jul 2025 14:03:03 +0000
-Message-ID: <424605.patch.9dd18c0de67b@nixpkgs.nixlore.dev>
-In-Reply-To: <424605@nixpkgs.nixlore.dev>
-References: <424605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: introduce settings and secrets
+Date: Sat, 12 Jul 2025 14:09:00 +0000
+Message-ID: <424594.rc2202684724@nixpkgs.nixlore.dev>
+In-Reply-To: <424594.patch.42a9db201fa3@nixpkgs.nixlore.dev>
+References: <424594@nixpkgs.nixlore.dev> <424594.patch.42a9db201fa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424605/commits/9dd18c0de67b6ddf4c9990ef402fc0973e90108c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424594#discussion_r2202684724
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d7042d253cadfd30cae2a9f22275876197610099)
----
- pkgs/by-name/fi/filebrowser/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -892,10 +976,13 @@ in
+> [...]
+>                ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY="$(cat ${cfg.activeRecordEncryptionPrimaryKeyFile})"
+> -              SECRET_KEY_BASE="$(cat ${cfg.secretKeyBaseFile})"
+> +              SECRET_KEY_BASE="$(cat ${cfg.secrets.SECRET_KEY_BASE})"
+>                VAPID_PRIVATE_KEY="$(cat ${cfg.vapidPrivateKeyFile})"
+>                VAPID_PUBLIC_KEY="$(cat ${cfg.vapidPublicKeyFile})"
+>              ''
+> +            + (lib.concatMapAttrsStringSep "" (name: path: ''
+> +              ${name}="$(cat ${path})"
 
-diff --git a/pkgs/by-name/fi/filebrowser/package.nix b/pkgs/by-name/fi/filebrowser/package.nix
-index 4ce239006d9b..2a0b1020fa43 100644
---- a/pkgs/by-name/fi/filebrowser/package.nix
-+++ b/pkgs/by-name/fi/filebrowser/package.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "2.32.0";
-+  version = "2.36.0";
- 
-   pnpm = pnpm_9;
-   nodejs = nodejs_22;
-@@ -18,7 +18,7 @@ let
-     owner = "filebrowser";
-     repo = "filebrowser";
-     rev = "v${version}";
--    hash = "sha256-jckwk45pIRrlzZaG3jH8aLq08L5xnrbt4OdwKNS6+nI=";
-+    hash = "sha256-t3e4DBxGc3KWeNyqZrQRtySfECc+/lSZJFtOXTUPNk8=";
-   };
- 
-   frontend = stdenv.mkDerivation (finalAttrs: {
-@@ -35,7 +35,7 @@ let
-     pnpmDeps = pnpm.fetchDeps {
-       inherit (finalAttrs) pname version src;
-       sourceRoot = "${src.name}/frontend";
--      hash = "sha256-L3cKAp0vvLW5QPz6vYTtZwzuIN70EObU3SyJOlA0Ehc=";
-+      hash = "sha256-vLOtVeGFeHXgQglvKsih4lj1uIs6wipwfo374viIq4I=";
-     };
- 
-     installPhase = ''
-@@ -56,7 +56,7 @@ buildGo123Module {
-   pname = "filebrowser";
-   inherit version src;
- 
--  vendorHash = "sha256-Jce90mvNzjElCtEMQSSU3IQPz+WLhyEol1ktW4FG7yk=";
-+  vendorHash = "sha256-u5ybdo4Xe0ZIP90BymsdTxmCjoR4Mki+lYlp1wP+yrU=";
- 
-   excludedPackages = [ "tools" ];
- 
+Should we quote the path just to be sure?

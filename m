@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podman: 5.5.1 -> 5.5.2
-Date: Sat, 12 Jul 2025 13:31:23 +0000
-Message-ID: <419661.c3065439018@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 13:47:50 +0000
+Message-ID: <419661.c3065487476@nixpkgs.nixlore.dev>
 In-Reply-To: <419661@nixpkgs.nixlore.dev>
 References: <419661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419661#issuecomment-3065439018
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419661#issuecomment-3065487476
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-419661-to-release-25.05 origin/release-25.05
-cd .worktree/backport-419661-to-release-25.05
-git switch --create backport-419661-to-release-25.05
-git cherry-pick -x c99018bd428bc526fd24666e99d0d1d86cbde0d8
-```
+Handled the backport of the security fix in #424602

@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llama-swap: init at v137 & llama-swap: init module
-Date: Thu, 10 Jul 2025 17:08:39 +0000
-Message-ID: <417516.c3058268580@nixpkgs.nixlore.dev>
-In-Reply-To: <417516@nixpkgs.nixlore.dev>
-References: <417516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubihsm-shell: 2.6.0 -> 2.7.0
+Date: Sat, 12 Jul 2025 09:21:46 +0000
+Message-ID: <417393.merged.1752312106@nixpkgs.nixlore.dev>
+In-Reply-To: <417393@nixpkgs.nixlore.dev>
+References: <417393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417516#issuecomment-3058268580
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417393
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I copied the definitions from this PR into my configuration in order to update to v137 — by changing `linux` to `unix` — and all is working well here. So if you could make that change, I'd be happy to approve and merge.
+Merged into master as b0fa7bf73bad65af7a364c30ba2c03da40071583.

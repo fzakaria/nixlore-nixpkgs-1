@@ -1,35 +1,17 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mosquitto: 2.0.21 -> 2.0.22
-Date: Sat, 12 Jul 2025 13:42:52 +0000
-Message-ID: <424579.c3065483477@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 13:43:35 +0000
+Message-ID: <424579.r3013157491@nixpkgs.nixlore.dev>
 In-Reply-To: <424579@nixpkgs.nixlore.dev>
 References: <424579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424579#issuecomment-3065483477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424579#pullrequestreview-3013157491
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 424579`
-Commit: `e7019d504e6dfd40844329684d957cca3938611a`
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- domoticz
-
-  :white_check_mark: 5 packages built:
-
-- chickenPackages_5.chickenEggs.mosquitto
-- guile-mqtt
-- mosquitto
-- mosquitto.dev
-- mosquitto.lib
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

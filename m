@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-07-02 -> 0-unstable-2025-07-11
-Date: Sat, 12 Jul 2025 19:40:18 +0000
-Message-ID: <424636.r3013492899@nixpkgs.nixlore.dev>
-In-Reply-To: <424636@nixpkgs.nixlore.dev>
-References: <424636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.147.9 -> 0.148.1
+Date: Sat, 12 Jul 2025 19:40:59 +0000
+Message-ID: <424628.r3013493090@nixpkgs.nixlore.dev>
+In-Reply-To: <424628@nixpkgs.nixlore.dev>
+References: <424628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424636#pullrequestreview-3013492899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424628#pullrequestreview-3013493090
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

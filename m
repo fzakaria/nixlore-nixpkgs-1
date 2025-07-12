@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.xnatpy: 0.5.1 -> 0.7.2
-Date: Sat, 12 Jul 2025 10:06:39 +0000
-Message-ID: <364393.closed.1752314799@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 10:06:44 +0000
+Message-ID: <364393.reopened.1752314804@nixpkgs.nixlore.dev>
 In-Reply-To: <364393@nixpkgs.nixlore.dev>
 References: <364393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

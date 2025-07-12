@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hexpatch: 1.12.1 -> 1.12.2
-Date: Sat, 12 Jul 2025 14:28:49 +0000
-Message-ID: <424610.patch.8ceadb4466c4@nixpkgs.nixlore.dev>
-In-Reply-To: <424610@nixpkgs.nixlore.dev>
-References: <424610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] signal-desktop: 7.59.0 -> 7.61.0
+Date: Sat, 12 Jul 2025 14:31:46 +0000
+Message-ID: <424611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424610/commits/8ceadb4466c454b5aae9f5d67f098d9a16e1a4a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424611
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hexpatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.05`, triggered by a label in #424111.
 
-diff --git a/pkgs/by-name/he/hexpatch/package.nix b/pkgs/by-name/he/hexpatch/package.nix
-index 578f12ecfd08..924b34786ff5 100644
---- a/pkgs/by-name/he/hexpatch/package.nix
-+++ b/pkgs/by-name/he/hexpatch/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hexpatch";
--  version = "1.12.1";
-+  version = "1.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "Etto48";
-     repo = "HexPatch";
-     tag = "v${version}";
--    hash = "sha256-Fkje+wyYJIeCJGUHRMQubCm/OlQAeRPKXFtCnUSzPiQ=";
-+    hash = "sha256-vuxVaREquHaLG/9J8v64NSudHU4IYSjKDDKLkXURiC4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-TTIZEzufOE7m0PtiKKBQjY0fNVabC3oG2b06AyhPxq0=";
-+  cargoHash = "sha256-xq3UmXBR/53rfIrFccF0bXYRfg2NZ0tGunv309g5eM8=";
- 
-   nativeBuildInputs = [
-     cmake
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424611
+base-commit: f046a1038065ab181b0e7a363a415bd5be8b274c

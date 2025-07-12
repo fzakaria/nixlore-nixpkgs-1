@@ -1,35 +1,19 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpsolve: 3.2.1 -> 3.2.2
-Date: Sat, 12 Jul 2025 17:44:22 +0000
-Message-ID: <424115.c3065907048@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 17:44:31 +0000
+Message-ID: <424115.r3013419478@nixpkgs.nixlore.dev>
 In-Reply-To: <424115@nixpkgs.nixlore.dev>
 References: <424115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424115#issuecomment-3065907048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424115#pullrequestreview-3013419478
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#424115](https://github.com/NixOS/nixpkgs/pull/424115)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Diff LGTM
 
-Command: `nixpkgs-review pr 424115 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16240443653
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpsolve
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpsolve
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>

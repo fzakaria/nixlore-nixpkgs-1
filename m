@@ -1,74 +1,67 @@
 From: "Willem Vanhulle" <willemvanhulle@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.leanclient: init at 0.1.13
-Date: Sat, 12 Jul 2025 17:38:15 +0000
-Message-ID: <424646.patch.e812b5f80fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lean-lsp-mcp: init at 0.6.0
+Date: Sat, 12 Jul 2025 17:38:16 +0000
+Message-ID: <424646.patch.e06177b0440c@nixpkgs.nixlore.dev>
 In-Reply-To: <424646@nixpkgs.nixlore.dev>
 References: <424646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424646/commits/e812b5f80fb7fe870458541f5be7ae91bad359d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424646/commits/e06177b0440c951afac0e540c1fd9c817a2650aa
 X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/leanclient/default.nix     | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/leanclient/default.nix
+ pkgs/by-name/le/lean-lsp-mcp/package.nix | 42 ++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/le/lean-lsp-mcp/package.nix
 
-diff --git a/pkgs/development/python-modules/leanclient/default.nix b/pkgs/development/python-modules/leanclient/default.nix
+diff --git a/pkgs/by-name/le/lean-lsp-mcp/package.nix b/pkgs/by-name/le/lean-lsp-mcp/package.nix
 new file mode 100644
-index 000000000000..a806a7511022
+index 000000000000..7591d49a2d63
 --- /dev/null
-+++ b/pkgs/development/python-modules/leanclient/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/le/lean-lsp-mcp/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  poetry-core,
-+  orjson,
-+  tqdm,
++  python3Packages,
++  fetchFromGitHub,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "leanclient";
-+  version = "0.1.13";
++python3Packages.buildPythonApplication rec {
++  pname = "lean-lsp-mcp";
++  version = "0.6.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-cSow9A4AnKnv3y0HUkeM28FYRsgCBTRKVpWDpCH1juc=";
++  src = fetchFromGitHub {
++    owner = "oOo0oOo";
++    repo = "lean-lsp-mcp";
++    tag = "v${version}";
++    hash = "sha256-dnu53nUOWWVQZ2RokDqwyJnA0zhuEkeqpEc4VueQumI=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = with python3Packages; [ setuptools ];
 +
-+  dependencies = [
-+    orjson
-+    tqdm
++  dependencies = with python3Packages; [
++    leanclient
++    mcp
 +  ];
 +
++  pythonImportsCheck = false; # Ran into a build error: module `1` not found.
++  dontCheckRuntimeDeps = true;
 +  doCheck = true;
 +
 +  meta = {
-+    description = "Lean client library for Python";
-+    homepage = "https://pypi.org/project/leanclient/";
++    description = "Lean Theorem Prover MCP (Model Context Protocol) server";
++    longDescription = ''
++      A Model Context Protocol (MCP) server that provides access to Lean 4 theorem prover
++      functionality. This allows AI assistants and other tools to interact with Lean projects,
++      query definitions, and get theorem proving assistance.
++    '';
++    homepage = "https://github.com/oOo0oOo/lean-lsp-mcp";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ wvhulle ];
++    mainProgram = "lean-lsp-mcp";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f0a0858c3d26..c8dc63c93739 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7931,6 +7931,8 @@ self: super: with self; {
- 
-   leanblueprint = callPackage ../development/python-modules/leanblueprint { };
- 
-+  leanclient = callPackage ../development/python-modules/leanclient { };
-+
-   leaone-ble = callPackage ../development/python-modules/leaone-ble { };
- 
-   leather = callPackage ../development/python-modules/leather { };

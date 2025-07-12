@@ -1,19 +1,23 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldmud: move to pkgs/by-name
-Date: Fri, 11 Jul 2025 23:19:36 +0000
-Message-ID: <402169.c3064194175@nixpkgs.nixlore.dev>
-In-Reply-To: <402169@nixpkgs.nixlore.dev>
-References: <402169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux: fix compiler selection
+Date: Sat, 12 Jul 2025 10:50:46 +0000
+Message-ID: <402198.rc2202508837@nixpkgs.nixlore.dev>
+In-Reply-To: <402198.patch.c2420281d2c0@nixpkgs.nixlore.dev>
+References: <402198@nixpkgs.nixlore.dev> <402198.patch.c2420281d2c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402169#issuecomment-3064194175
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2202508837
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for migrating this package! Please feel free to @ me in the future if there's cleanup to do in packages I'm a maintainer of. It's hard to keep track of nixpkgs :-)
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -225,8 +228,7 @@ let
+>            # Get a basic config file for later refinement with $generateConfig.
+>            make $makeFlags \
+>                -C . O="$buildRoot" $kernelBaseConfig \
+> -              ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
+> -              $makeFlags
 
-> Would love to see rec -> finalAttrs, repo = name & with lib; being handled too to modernize the package
-
-@Sigmanificient I took a pass at this here: https://github.com/NixOS/nixpkgs/pull/424458 Does that PR match up with what you had in mind?
+This fix probably makes sense to be in its own commit? It's a bug fix regardless of the other changes.

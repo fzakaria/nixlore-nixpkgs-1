@@ -1,27 +1,32 @@
-From: "blemouzy" <blemouzy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymodbustcp: init at 0.3.0
-Date: Sat, 12 Jul 2025 09:19:19 +0000
-Message-ID: <424357.rc2202466779@nixpkgs.nixlore.dev>
-In-Reply-To: <424357.rc2202394313@nixpkgs.nixlore.dev>
-References: <424357@nixpkgs.nixlore.dev> <424357.rc2202394313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1420 -> 3.0.1421
+Date: Sat, 12 Jul 2025 09:20:22 +0000
+Message-ID: <424303.c3064984219@nixpkgs.nixlore.dev>
+In-Reply-To: <424303@nixpkgs.nixlore.dev>
+References: <424303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424357#discussion_r2202466779
-X-GitHub-Login: blemouzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424303#issuecomment-3064984219
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymodbustcp/default.nix b/pkgs/development/python-modules/pymodbustcp/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  disabled = pythonOlder "3.8";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "sourceperl";
-> +    repo = "pyModbusTCP";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-troGTvGTzOTsbux7QQ6L6sHvjPIU9VRLHqFOBHEHUl0=";
+## `nixpkgs-review` result
 
-I replaced `sha256` by `hash`, is it what you expected?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424303`
+Commit: `905ea08253f004698699b769595401057a5eb0a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist

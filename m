@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coin3d: 4.0.3 -> 4.0.4
-Date: Sat, 12 Jul 2025 09:26:29 +0000
-Message-ID: <420051.merged.1752312389@nixpkgs.nixlore.dev>
-In-Reply-To: <420051@nixpkgs.nixlore.dev>
-References: <420051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 5.5.1 -> 5.5.2
+Date: Sat, 12 Jul 2025 13:30:31 +0000
+Message-ID: <419661.c3065435211@nixpkgs.nixlore.dev>
+In-Reply-To: <419661@nixpkgs.nixlore.dev>
+References: <419661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420051
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419661#issuecomment-3065435211
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfcdd4df35f4011111a5848728ea58be71df3e35.
+Fixes CVE-2025-6032.
+
+https://github.com/advisories/GHSA-65gg-3w2w-hr4h

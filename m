@@ -1,29 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymodbustcp: init at 0.3.0
-Date: Sat, 12 Jul 2025 09:28:26 +0000
-Message-ID: <424357.rc2202469791@nixpkgs.nixlore.dev>
-In-Reply-To: <424357.rc2202392902@nixpkgs.nixlore.dev>
-References: <424357@nixpkgs.nixlore.dev> <424357.rc2202392902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grml-zsh-config: 0.19.21 -> 0.19.23
+Date: Sat, 12 Jul 2025 09:31:05 +0000
+Message-ID: <424531.r3012873949@nixpkgs.nixlore.dev>
+In-Reply-To: <424531@nixpkgs.nixlore.dev>
+References: <424531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424357#discussion_r2202469791
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424531#pullrequestreview-3012873949
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymodbustcp/default.nix b/pkgs/development/python-modules/pymodbustcp/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  fetchFromGitHub,
-> +  pythonOlder,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pyModbusTCP";
-> +  version = "0.3.0";
-> +  format = "setuptools";
+Approved.
 
-I see it now.
-
-(btw, you can build the package with `nix-build -A python3Packages.pymodbustcp` from the root of Nixpkgs)
+Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>

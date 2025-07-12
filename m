@@ -1,15 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "alinarielle" <alinarielle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxglove-studio: init at 2.37.0
-Date: Thu, 10 Jul 2025 10:16:15 +0000
-Message-ID: <417985.c3056758458@nixpkgs.nixlore.dev>
-In-Reply-To: <417985@nixpkgs.nixlore.dev>
-References: <417985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] unbound: support DNS over QUIC (RFC 9250)
+Date: Sat, 12 Jul 2025 17:18:26 +0000
+Message-ID: <417917.c3065887834@nixpkgs.nixlore.dev>
+In-Reply-To: <417917@nixpkgs.nixlore.dev>
+References: <417917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417985#issuecomment-3056758458
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417917#issuecomment-3065887834
+X-GitHub-Login: alinarielle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR title also needs an update w.r.t the bump to 1.30.0.
+omfg it seems like i accidentally closed this three days ago by fiddling around with my nixpkgs, i didnt even notice -.-

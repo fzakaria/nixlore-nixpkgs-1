@@ -1,12 +1,12 @@
 From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Sat, 12 Jul 2025 18:02:44 +0000
-Message-ID: <406725.rc2202852450@nixpkgs.nixlore.dev>
-In-Reply-To: <406725.rc2182376047@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev> <406725.rc2182376047@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jul 2025 18:29:09 +0000
+Message-ID: <406725.rc2202863288@nixpkgs.nixlore.dev>
+In-Reply-To: <406725.rc2182380437@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev> <406725.rc2182380437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2202852450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2202863288
 X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
 > @@ -0,0 +1,200 @@
 > [...]
-> +  libxml2' = libxml2.overrideAttrs (oldAttrs: {
-> +    src = fetchurl {
-> +      hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
-> +      url = "mirror://gnome/sources/libxml2/2.13/libxml2-2.13.8.tar.xz";
-> +    };
-> +    meta = oldAttrs.meta // {
-> +      knownVulnerabilities = oldAttrs.meta.knownVulnerabilities or [ ] ++ [
-> +        "CVE-2025-6021"
+> +    sed -i "s|$old_ovpn_path|$new_ovpn_path|" daemon/vpn/openvpn/config.go
+> +  '';
+> +
+> +  ldflags = [
+> +    "-X main.Environment=prod"
+> +    "-X main.Hash=${finalAttrs.version}"
+> +    # changing the salt would result in nordvpnd crash for existing users
+> +    "-X main.Salt=e91c1fee12f64ba7a12130a55d5d1d59"
 
-Hmm this looks like a copy-pasta mistake on my part. [CVE-2025-6021](https://www.cve.org/CVERecord?id=CVE-2025-6021) does not affect >= 2.12.6 and afaik there are no CVEs for 2.13.8 ([list of libxml2 CVEs](https://www.cve.org/CVERecord/SearchResults?query=libxml2)).
+> How did you end up with e91c1fee12f64ba7a12130a55d5d1d59? Upstream seems to use `f1nd1ngn3m0`
 
-I don't know why [one](https://github.com/NixOS/nixpkgs/blame/a328e664b00c853197702757042f58cf99c2a3e2/pkgs/by-name/ci/ciscoPacketTracer7/package.nix#L53), [two](https://github.com/NixOS/nixpkgs/blame/a328e664b00c853197702757042f58cf99c2a3e2/pkgs/applications/networking/remote/citrix-workspace/generic.nix#L93), [three](https://github.com/NixOS/nixpkgs/blame/a328e664b00c853197702757042f58cf99c2a3e2/pkgs/by-name/ci/ciscoPacketTracer8/package.nix#L44) mentions CVE-2025-6021. Maybe @alyssais can help?
+Upstream recently deprecated their **salt** which explains why they used their example **salt** value. I generated a UUID for the **salt**. For optimal user experience it mustn't change past first nixpkgs release, although seeing that deprecation status of the **salt**, one should expect that constraint to become irrelevant in the near future.

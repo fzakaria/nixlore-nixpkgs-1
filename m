@@ -1,38 +1,46 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/backport: fix concurrent jobs cancelling each other
-Date: Sat, 12 Jul 2025 14:34:33 +0000
-Message-ID: <424613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/backport: fix concurrent jobs cancelling each other
+Date: Sat, 12 Jul 2025 14:34:34 +0000
+Message-ID: <424613.patch.58a3001a3a12@nixpkgs.nixlore.dev>
+In-Reply-To: <424613@nixpkgs.nixlore.dev>
+References: <424613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424613/commits/58a3001a3a1220882a95dd97f8d4032270c33a3f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a PR is merged and labeled afterwards - with a non-backport label - the following will happen:
+When a PR is merged and labeled afterwards - with a non-backport label -
+the following will happen:
 - The first backport job is triggered on the merge.
 - The second backport job is triggered on the label event.
 - The second job will cancel the first one due to the concurrency group.
-- The second job will cancel itself because the label event didn't contain a backport label.
+- The second job will cancel itself because the label event didn't
+contain a backport label.
 
 Both jobs end up cancelled and no backport happens.
 
-We made the backport action idempotent upstream a while ago, so we don't need to cancel those actions. Instead, we'll run all of them - subsequent actions running through will just stay silent anyway.
-
-This happened for @emilazy in https://github.com/NixOS/nixpkgs/pull/424593#issuecomment-3065492398.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+We made the backport action idempotent upstream a while ago, so we don't
+need to cancel those actions. Instead, we'll run all of them -
+subsequent actions running through will just stay silent anyway.
 ---
+ .github/workflows/backport.yml | 4 ----
+ 1 file changed, 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424613
-base-commit: 41cbc56903391eda098240176a7a9cefa8198394
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index c0b92a986c7c..709d8a6edd8f 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -9,10 +9,6 @@ on:
+   pull_request_target:
+     types: [closed, labeled]
+ 
+-concurrency:
+-  group: backport-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+-  cancel-in-progress: true
+-
+ permissions:
+   contents: read
+   issues: write

@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.ha-mqtt-discoverable: 0.20.0 -> 0.20.1, ha-mqtt-discoverable-cli: 0.19.2.1 -> 0.20.1
-Date: Sat, 12 Jul 2025 16:58:39 +0000
-Message-ID: <424596.merged.1752339519@nixpkgs.nixlore.dev>
-In-Reply-To: <424596@nixpkgs.nixlore.dev>
-References: <424596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slipshow: 0.2.0 -> 0.4.1
+Date: Sat, 12 Jul 2025 16:59:00 +0000
+Message-ID: <424632.c3065868615@nixpkgs.nixlore.dev>
+In-Reply-To: <424632@nixpkgs.nixlore.dev>
+References: <424632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424596
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424632#issuecomment-3065868615
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 544fbe7e23bf9b5e025eec6efa2c48505bce5a6b.
+I wonder if the new dependencies on `ocamlPackages.{cf,fsevents}{,-lwt}` are actually optional:
+
+https://github.com/user-attachments/assets/364e5c0a-c484-4d3f-81cb-efffdc123ea9
+
+(But I packaged them anyway in my repo at https://github.com/wegank/nur-packages)

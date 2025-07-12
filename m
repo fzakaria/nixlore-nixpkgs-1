@@ -1,53 +1,39 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cypress: remove unnecessary deps from buildInputs
-Date: Sat, 12 Jul 2025 11:07:14 +0000
-Message-ID: <424566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.genesis-plus-gx: 0-unstable-2025-06-27 -> 0-unstable-2025-07-18
+Date: Sat, 12 Jul 2025 11:07:15 +0000
+Message-ID: <424565.patch.e43db66c7b92@nixpkgs.nixlore.dev>
+In-Reply-To: <424565@nixpkgs.nixlore.dev>
+References: <424565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424566
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424565/commits/e43db66c7b92eac68b5d1af8968ac8627f18cdc8
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GTK2 removal tracking PR: https://github.com/NixOS/nixpkgs/issues/410814
-
-was originally just planning on removing `gtk2`.
-It could be safely removed, since I checked, and it wasn't even in the built package's closure...
-
-I could remove some other deps as well, because they were either no longer needed (libXScrnSaver), or were propagated by `gtk3`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../emulators/libretro/cores/genesis-plus-gx.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424566
-base-commit: a34edd0509638330038d95bb4b174fd2bc32048f
+diff --git a/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix b/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix
+index ed405d6257bd..d09b19cdfedf 100644
+--- a/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix
++++ b/pkgs/applications/emulators/libretro/cores/genesis-plus-gx.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "genesis-plus-gx";
+-  version = "0-unstable-2025-06-27";
++  version = "0-unstable-2025-07-18";
+ 
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "Genesis-Plus-GX";
+-    rev = "7eaca304a77827d4ba0f9bd9e23aca1ed8eb231e";
+-    hash = "sha256-hcl0iN7AfZEncXFC8GvD6D8olr+NlIOcVV42dZ6G55Y=";
++    rev = "0cfb7a22b129f42feb3b48095871c122acf45158";
++    hash = "sha256-Fonxi2RQJ/iqSLAfun2anHCzVnM7TkJFkc8PtWkNsQY=";
+   };
+ 
+   meta = {

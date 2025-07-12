@@ -1,39 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sioyek: 2.0.0-unstable-2025-06-07 -> 2.0.0-unstable-2025-07-09
-Date: Sat, 12 Jul 2025 22:45:31 +0000
-Message-ID: <424697.patch.adeb2e58a566@nixpkgs.nixlore.dev>
-In-Reply-To: <424697@nixpkgs.nixlore.dev>
-References: <424697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: remove unnecessary deps from buildInputs
+Date: Sat, 12 Jul 2025 22:46:04 +0000
+Message-ID: <424566.c3066160554@nixpkgs.nixlore.dev>
+In-Reply-To: <424566@nixpkgs.nixlore.dev>
+References: <424566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424697/commits/adeb2e58a5662ad4beebb12988a8e890c259f506
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424566#issuecomment-3066160554
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sioyek/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/sioyek/package.nix b/pkgs/by-name/si/sioyek/package.nix
-index 54e8dd02bb77..fd19b798dce8 100644
---- a/pkgs/by-name/si/sioyek/package.nix
-+++ b/pkgs/by-name/si/sioyek/package.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sioyek";
--  version = "2.0.0-unstable-2025-06-07";
-+  version = "2.0.0-unstable-2025-07-09";
- 
-   src = fetchFromGitHub {
-     owner = "ahrm";
-     repo = "sioyek";
--    rev = "5726ccd9d28327c462e4853822ef55ef486e1e4d";
--    hash = "sha256-ANZYsOuTUEp5agbCdBX2uqTh8XKx53bMJn5UPpmKixY=";
-+    rev = "8d173d993738d78559da035cc051f2eb40df41e6";
-+    hash = "sha256-ZjITJ26zV6QOZ8qLHUyKza6YZAPxzV5k3pOVyqRCoIE=";
-   };
- 
-   buildInputs =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424566`
+
+Logs: https://github.com/jonhermansen/nixpkgs-review-gha/actions/runs/16242733333
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-424566-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/rmcalna35f031052vm332j3npfk27903-cypress-14.5.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-424566-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://jonhermansen.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  jonhermansen.cachix.org-1:SmAT0g8cixKmyT14Ay9aV8bPDKO6kjn35R1jRMWilKo=
+  ' \
+  /nix/store/5sngm46fc7h3g03cvhi6l8arcqji8wgd-cypress-14.5.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cypress
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cypress

@@ -1,19 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PR-based workflow for periodic merges
-Date: Sat, 12 Jul 2025 07:47:20 +0000
-Message-ID: <424345.c3064898447@nixpkgs.nixlore.dev>
-In-Reply-To: <424345@nixpkgs.nixlore.dev>
-References: <424345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tidalapi: 0.8.3 -> 0.8.4
+Date: Sat, 12 Jul 2025 07:47:49 +0000
+Message-ID: <424524.rc2202419946@nixpkgs.nixlore.dev>
+In-Reply-To: <424524.rc2202418496@nixpkgs.nixlore.dev>
+References: <424524@nixpkgs.nixlore.dev> <424524.rc2202418496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424345#issuecomment-3064898447
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424524#discussion_r2202419946
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After thinking about this some more, I actually feel like a PR workflow for merges would make a lot of sense, contrary to what you said in the other issue, and it would also help with this.
+> diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
+> @@ -12,15 +12,19 @@
+> [...]
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-3I5Xi9vmyAlUNKBmmTuGnetaiiVzL3sEEy31npRZlFU=";
+> +  src = fetchFromGitHub {
+> +    owner = "EbbLabs";
+> +    repo = "python-tidal";
+> +    tag = "v${version}";
+> +    hash = "sha256-PSM4aLjvG8b2HG86SCLgPjPo8PECVD5XrNZSbiAxcSk=";
 
-Yeah I mostly said that because I *assumed* a proposal would not be taken well, because it could induce more work. But if others agree that, if this is implemented well, it could actually *save* work, then I think a PR workflow would be great, because it has a ripple-effect: Once we can enable all the required status checks / required PRs / potentially merge queues for all the staging branches, the staging people will also have to deal with fewer broken PR merges *into* their branches from others.
+~~fetchFromGitHub allows for testing since fetchPypi strips tests~~ My bad, tests are disabled but I just prefer fetchFromGitHub
 
-WDYT, @K900 @mweinelt about @emilazy's comment above?
+Better clarified here: #405714

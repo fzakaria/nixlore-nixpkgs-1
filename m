@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ok-nick" <ok-nick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2025-06-16 -> 0-unstable-2025-07-08
-Date: Sat, 12 Jul 2025 14:55:45 +0000
-Message-ID: <424469.c3065629257@nixpkgs.nixlore.dev>
-In-Reply-To: <424469@nixpkgs.nixlore.dev>
-References: <424469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerospace: 0.18.5-Beta -> 0.19.0-Beta
+Date: Sat, 12 Jul 2025 15:05:54 +0000
+Message-ID: <424214.rc2202740337@nixpkgs.nixlore.dev>
+In-Reply-To: <424214.rc2199708544@nixpkgs.nixlore.dev>
+References: <424214@nixpkgs.nixlore.dev> <424214.rc2199708544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424469#issuecomment-3065629257
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424214#discussion_r2202740337
+X-GitHub-Login: ok-nick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/ae/aerospace/package.nix b/pkgs/by-name/ae/aerospace/package.nix
+> @@ -55,7 +55,7 @@ stdenv.mkDerivation {
+>      homepage = "https://github.com/nikitabobko/AeroSpace";
+>      description = "i3-like tiling window manager for macOS";
+>      platforms = lib.platforms.darwin;
+> -    maintainers = with lib.maintainers; [ alexandru0-dev ];
+> +    maintainers = with lib.maintainers; [ alexandru0-dev ok-nick ];
+
+Right.. I sent this PR just for the notification…

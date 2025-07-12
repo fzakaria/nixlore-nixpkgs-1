@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.147.9 -> 0.148.1
-Date: Sat, 12 Jul 2025 19:40:59 +0000
-Message-ID: <424628.r3013493090@nixpkgs.nixlore.dev>
-In-Reply-To: <424628@nixpkgs.nixlore.dev>
-References: <424628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: remove unnecessary deps from buildInputs
+Date: Sat, 12 Jul 2025 19:42:38 +0000
+Message-ID: <424566.r3013493344@nixpkgs.nixlore.dev>
+In-Reply-To: <424566@nixpkgs.nixlore.dev>
+References: <424566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424628#pullrequestreview-3013493090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424566#pullrequestreview-3013493344
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

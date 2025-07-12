@@ -1,35 +1,44 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libical: don't build examples
-Date: Sat, 12 Jul 2025 10:05:17 +0000
-Message-ID: <424555.patch.0dfc2d82d0ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libical: fix introspection default
+Date: Sat, 12 Jul 2025 10:05:18 +0000
+Message-ID: <424555.patch.093eac6f3e7f@nixpkgs.nixlore.dev>
 In-Reply-To: <424555@nixpkgs.nixlore.dev>
 References: <424555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424555/commits/0dfc2d82d0ac5ecc94f2f9fd4072f81238811a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424555/commits/093eac6f3e7f9236ca19818e38c7bd4a23c41f53
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of these fails to link in a static build.  I've fixed it
-upstream, but I don't think there's any value building the examples
-in Nixpkgs regardless, so let's disable them.
-
-Link: https://github.com/libical/libical/pull/932
+This is the same default used across Nixpkgs, and fixes it trying to
+use introspection in static builds.
 ---
- pkgs/by-name/li/libical/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/li/libical/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/libical/package.nix b/pkgs/by-name/li/libical/package.nix
-index 6015ecb0a668..7eeed0f33b2c 100644
+index 7eeed0f33b2c..e15d249db9f4 100644
 --- a/pkgs/by-name/li/libical/package.nix
 +++ b/pkgs/by-name/li/libical/package.nix
-@@ -80,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags =
-     [
-       "-DENABLE_GTK_DOC=False"
-+      "-DLIBICAL_BUILD_EXAMPLES=False"
-       "-DGOBJECT_INTROSPECTION=${if withIntrospection then "True" else "False"}"
-       "-DICAL_GLIB_VAPI=${if withIntrospection then "True" else "False"}"
-     ]
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   pkgsBuildBuild,
+-  pkgsBuildHost,
+   cmake,
+   glib,
+   icu,
+@@ -15,7 +14,10 @@
+   python3,
+   tzdata,
+   fixDarwinDylibNames,
+-  withIntrospection ? stdenv.hostPlatform.emulatorAvailable pkgsBuildHost,
++  withIntrospection ?
++    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
++    && stdenv.hostPlatform.emulatorAvailable buildPackages,
++  buildPackages,
+   gobject-introspection,
+   vala,
+ }:

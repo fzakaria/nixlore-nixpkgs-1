@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Move in-tree kernel modules to separate derivation output
-Date: Sat, 12 Jul 2025 06:46:51 +0000
-Message-ID: <423933.c3064784429@nixpkgs.nixlore.dev>
-In-Reply-To: <423933@nixpkgs.nixlore.dev>
-References: <423933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_30: init at 2.30.1
+Date: Sat, 12 Jul 2025 07:42:07 +0000
+Message-ID: <423962.c3064883759@nixpkgs.nixlore.dev>
+In-Reply-To: <423962@nixpkgs.nixlore.dev>
+References: <423962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423933#issuecomment-3064784429
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423962#issuecomment-3064883759
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is ready. I've tested locally with the `systemd-initrd-modprobe` test, though ofborg seems to be chugging on it.
+2.30.1 is out now with the fix for https://github.com/NixOS/nix/pull/13458.

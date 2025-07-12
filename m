@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mpi-pytest: 2025.6.0 -> 2025.7
-Date: Sat, 12 Jul 2025 07:10:38 +0000
-Message-ID: <424522.patch.23af69ee0412@nixpkgs.nixlore.dev>
-In-Reply-To: <424522@nixpkgs.nixlore.dev>
-References: <424522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.datasketch: init at 1.9.0
+Date: Sat, 12 Jul 2025 07:12:41 +0000
+Message-ID: <424318.rc2202405679@nixpkgs.nixlore.dev>
+In-Reply-To: <424318.patch.71d4115e5e0e@nixpkgs.nixlore.dev>
+References: <424318@nixpkgs.nixlore.dev> <424318.patch.71d4115e5e0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424522/commits/23af69ee041298d8bd5c595a8835d448ad18869b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424318#discussion_r2202405679
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mpi-pytest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/datasketch/default.nix b/pkgs/development/python-modules/datasketch/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  pytestCheckHook,
+> +  aiounittest,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "datasketch";
+> +  version = "1.6.5";
+> +  format = "setuptools";
 
-diff --git a/pkgs/development/python-modules/mpi-pytest/default.nix b/pkgs/development/python-modules/mpi-pytest/default.nix
-index 875f0d949bcc..c436e1f0a69a 100644
---- a/pkgs/development/python-modules/mpi-pytest/default.nix
-+++ b/pkgs/development/python-modules/mpi-pytest/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "mpi-pytest";
--  version = "2025.6.0";
-+  version = "2025.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "firedrakeproject";
-     repo = "mpi-pytest";
-     tag = "v${version}";
--    hash = "sha256-hZPTVqVaCd75UMoUQTZXrmnFM6cpMp9ejKqct3lN0Bo=";
-+    hash = "sha256-TZj1hObMVzYfAUC0UjXMvUThbKCNdiB1FMSA0AHjZ9s=";
-   };
- 
-   build-system = [
+```suggestion
+  pyproject = true;
+```
+The current convention is to use Pyproject everywhere (still compatible with `setup.py`-type sources)

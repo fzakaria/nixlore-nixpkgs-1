@@ -1,49 +1,19 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cypress: remove unnecessary deps from buildInputs
-Date: Sat, 12 Jul 2025 11:07:15 +0000
-Message-ID: <424566.patch.4707054b7ce1@nixpkgs.nixlore.dev>
-In-Reply-To: <424566@nixpkgs.nixlore.dev>
-References: <424566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.getExe, writeTextFile, makeScriptWriter: allow `lib.getExe` to return the store path of bare scripts
+Date: Sat, 12 Jul 2025 11:19:59 +0000
+Message-ID: <424558.c3065090391@nixpkgs.nixlore.dev>
+In-Reply-To: <424558@nixpkgs.nixlore.dev>
+References: <424558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424566/commits/4707054b7ce1337fad8e8d957baaf2b200f3b3d7
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424558#issuecomment-3065090391
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cypress/package.nix | 20 ++++++--------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+> I think this is just a case of a type error we shouldn't paper over.
 
-diff --git a/pkgs/by-name/cy/cypress/package.nix b/pkgs/by-name/cy/cypress/package.nix
-index 7790f3930468..2e9daf67078a 100644
---- a/pkgs/by-name/cy/cypress/package.nix
-+++ b/pkgs/by-name/cy/cypress/package.nix
-@@ -64,20 +64,12 @@ stdenv.mkDerivation rec {
-       (buildPackages.wrapGAppsHook3.override { makeWrapper = buildPackages.makeShellWrapper; })
-     ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux (
--    with xorg;
--    [
--      libXScrnSaver
--      libXdamage
--      libXtst
--      libxshmfence
--      nss
--      gtk2
--      alsa-lib
--      gtk3
--      libgbm
--    ]
--  );
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    nss
-+    alsa-lib
-+    gtk3
-+    libgbm
-+  ];
- 
-   runtimeDependencies = lib.optional stdenv.hostPlatform.isLinux (lib.getLib udev);
- 
+Ok, I can see that perspective, but that leaves me with a different problem. There's no way to detect this circumstance and do something intelligent with it at eval time short of IFD. Nothing informs you when a derivation is a bare executable in the nix store vs a directory with a `bin/foo` in it.
+
+This closely ties to the reason `meta.mainProgram` and `lib.getExe` exist in the first place, and while you might not want to paper over the type difference by default, I would at least argue the type difference should be *detectable*. (So, in my motivating example, `flake-parts` can decide to make this work intelligently.)

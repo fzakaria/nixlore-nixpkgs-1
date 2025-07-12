@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slack: 4.42.120 -> 4.44.59
-Date: Thu, 10 Jul 2025 01:19:10 +0000
-Message-ID: <404906.closed.1752110350@nixpkgs.nixlore.dev>
-In-Reply-To: <404906@nixpkgs.nixlore.dev>
-References: <404906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r53-ddns: 1.1.0 -> 1.3.0
+Date: Sat, 12 Jul 2025 17:18:18 +0000
+Message-ID: <405048.merged.1752340698@nixpkgs.nixlore.dev>
+In-Reply-To: <405048@nixpkgs.nixlore.dev>
+References: <405048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404906
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405048
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4bfecfb3451ce043657a342d7ea535759b9ebda2.

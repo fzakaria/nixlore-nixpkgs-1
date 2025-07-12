@@ -1,15 +1,49 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidyPackages: modernize and clean up
-Date: Sat, 12 Jul 2025 17:50:58 +0000
-Message-ID: <424443.merged.1752342658@nixpkgs.nixlore.dev>
-In-Reply-To: <424443@nixpkgs.nixlore.dev>
-References: <424443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerpipe: 1.2.7 -> 1.9.0
+Date: Sat, 12 Jul 2025 17:55:30 +0000
+Message-ID: <424067.c3065913921@nixpkgs.nixlore.dev>
+In-Reply-To: <424067@nixpkgs.nixlore.dev>
+References: <424067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424443
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424067#issuecomment-3065913921
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58d0845753a666a9e5e7ad1538db39643f7469b5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424067 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16240454961
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- powerpipe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- powerpipe
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- powerpipe
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- powerpipe

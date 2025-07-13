@@ -1,32 +1,42 @@
-From: "Stefan Weigl-Bosker" <stefan@s00.xyz>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/sweiglbosker: add gpg key
-Date: Sun, 13 Jul 2025 18:39:38 +0000
-Message-ID: <424879.patch.357f33091097@nixpkgs.nixlore.dev>
-In-Reply-To: <424879@nixpkgs.nixlore.dev>
-References: <424879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rollo-x1038: init at 1.8.4
+Date: Sun, 13 Jul 2025 18:40:08 +0000
+Message-ID: <424852.rc2203489592@nixpkgs.nixlore.dev>
+In-Reply-To: <424852.patch.de755158d93d@nixpkgs.nixlore.dev>
+References: <424852@nixpkgs.nixlore.dev> <424852.patch.de755158d93d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424879/commits/357f330910973ad342e8962bfd2286444a6b224f
-X-GitHub-Login: sweiglbosker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424852#discussion_r2203489592
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/ro/rollo-x1038/package.nix b/pkgs/by-name/ro/rollo-x1038/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 rastertorollo -t $out/lib/cups/filter
+> +    install -Dm644 rollo-x1038.ppd -t $out/share/cups/model
+> +
+> +    runHook postInstall
+> +  '';
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 94fd8b1dbfb5..77ec9189f8e3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24394,6 +24394,9 @@
-       {
-         fingerprint = "B520 0ABF BD21 3FC9 C17C  6DB9 1291 CBBC F3B9 F225";
-       }
-+      {
-+        fingerprint = "7783 298E CC2A 778E AC7E  F1C8 C430 A3B6 C376 10D1";
-+      }
-     ];
-   };
-   swendel = {
+Ight, I found a solution in [another similar driver package](https://github.com/NixOS/nixpkgs/blob/eb35e32444d75a72c989be2324a4f4f706921515/pkgs/by-name/li/libppd/package.nix#L44-L48):
+```suggestion
+  nativeBuildInputs = [
+    pkg-config
+    cups
+  ];
+  buildInputs = [
+    cups
+  ];
+  makeFlags = [
+    "CUPS_SERVERBIN=$(out)/lib/cups"
+    "CUPS_DATADIR=$(out)/share/cups"
+    "CUPS_SERVERROOT=$(out)/etc/cups"
+  ];
+
+```

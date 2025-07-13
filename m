@@ -1,15 +1,27 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: 6.0.5 -> 6.0.6
-Date: Sun, 13 Jul 2025 12:44:29 +0000
-Message-ID: <424253.c3067027187@nixpkgs.nixlore.dev>
-In-Reply-To: <424253@nixpkgs.nixlore.dev>
-References: <424253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
+Date: Sun, 13 Jul 2025 13:12:49 +0000
+Message-ID: <424177.rc2203387313@nixpkgs.nixlore.dev>
+In-Reply-To: <424177.rc2199354602@nixpkgs.nixlore.dev>
+References: <424177@nixpkgs.nixlore.dev> <424177.rc2199354602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424253#issuecomment-3067027187
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#discussion_r2203387313
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test redmine
+> diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Run LLMs with MLX";
+> +    homepage = "https://github.com/ml-explore/mlx-lm.git";
+> +    license = lib.licenses.mit;
+> +    platforms = [
+> +      "aarch64-darwin"
+> +    ];
+
+Oh, duh. Sorry. Thanks.

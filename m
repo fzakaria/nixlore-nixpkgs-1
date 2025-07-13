@@ -1,41 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/14]_gnome-builder:_48.0_=E2=86=92_48.2?=
-Date: Sun, 13 Jul 2025 15:50:19 +0000
-Message-ID: <424850.patch.8391b82ee0d0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/14]_gnome-online-accounts:_3.54.3_=E2=86=92_3.54.4?=
+Date: Sun, 13 Jul 2025 15:50:20 +0000
+Message-ID: <424850.patch.256507292313@nixpkgs.nixlore.dev>
 In-Reply-To: <424850@nixpkgs.nixlore.dev>
 References: <424850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424850/commits/8391b82ee0d0c6df668030af257517f186098d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424850/commits/256507292313907c711151c823d2b35ba011c43a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/48.0...48.2
+https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.54.3...3.54.4
 ---
- pkgs/by-name/gn/gnome-builder/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-online-accounts/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-builder/package.nix b/pkgs/by-name/gn/gnome-builder/package.nix
-index 429899d4c2f9..d8b3287f780a 100644
---- a/pkgs/by-name/gn/gnome-builder/package.nix
-+++ b/pkgs/by-name/gn/gnome-builder/package.nix
-@@ -42,7 +42,7 @@
+diff --git a/pkgs/by-name/gn/gnome-online-accounts/package.nix b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+index dcf5cf77f51e..178c1ae9b02b 100644
+--- a/pkgs/by-name/gn/gnome-online-accounts/package.nix
++++ b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+@@ -32,7 +32,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-builder";
--  version = "48.0";
-+  version = "48.2";
+   pname = "gnome-online-accounts";
+-  version = "3.54.3";
++  version = "3.54.4";
  
-   outputs = [
-     "out"
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs =
+     [
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-builder/${lib.versions.major finalAttrs.version}/gnome-builder-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ev6aejs8ZiF2i8RqYdaY3XiLNlP7RqcII4vcz03me6Q=";
-+    hash = "sha256-7BKA1H6BSjE7dMuSfVoFk4BUSqD1bodVKXg5fWx0zGM=";
+     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-vPZV3R3cIrwleTtoQNoZ9crXugtyJ/+WntnCUvA2qsU=";
++    hash = "sha256-VXOZQ+dH3LSIXqYHpMJ2fYAC9xKV4a/+pi6jb20c9ZM=";
    };
  
-   patches = [
+   mesonFlags = [

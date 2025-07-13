@@ -1,15 +1,21 @@
-From: "J0wsper" <J0wsper@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.fastapi-cli: handle missing optional-dependencies in uvicorn
-Date: Thu, 10 Jul 2025 14:10:35 +0000
-Message-ID: <365075.c3057628679@nixpkgs.nixlore.dev>
-In-Reply-To: <365075@nixpkgs.nixlore.dev>
-References: <365075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: undo split / re-merge library and server
+Date: Sun, 13 Jul 2025 15:55:27 +0000
+Message-ID: <365428.c3067126670@nixpkgs.nixlore.dev>
+In-Reply-To: <365428@nixpkgs.nixlore.dev>
+References: <365428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365075#issuecomment-3057628679
-X-GitHub-Login: J0wsper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365428#issuecomment-3067126670
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this problem is still ongoing and I have started running into it with poetry2nix. I've installed the latest version of uvicorn (0.35.0) with poetry.lock listing uvicorn <1 as a dependency for mlflow 3.1.1 in the latest major release of python (3.13). this problem also persists with python 3.11 and python 3.12.
+Here is an example of how to enable the update script for both together when they are merged into the same file:
+
+https://github.com/NixOS/nixpkgs/blob/fd3bd33d9b4aec41a3b3696007fd58c815389395/pkgs/by-name/xe/xed/package.nix#L78-L86
+
+If you set up the update script like this, I'm more than happy to merge the merge.
+
+Edit: Or maybe not, because... this example doesn't even work. It seems to have been merged without testing it. See https://github.com/NixOS/nixpkgs/pull/365428#issuecomment-2585310599 - the `subpackage` option doesn't work in these cases. Sorry for the noise.

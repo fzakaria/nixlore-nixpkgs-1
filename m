@@ -1,33 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-windows-ai-studio.windows-ai-studio: 0.16.0 -> 0.16.1
-Date: Sun, 13 Jul 2025 21:07:34 +0000
-Message-ID: <424916.patch.3a0cd56be2ca@nixpkgs.nixlore.dev>
-In-Reply-To: <424916@nixpkgs.nixlore.dev>
-References: <424916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.3.1 -> 7.3.2
+Date: Sun, 13 Jul 2025 21:08:34 +0000
+Message-ID: <424883.rc2203523917@nixpkgs.nixlore.dev>
+In-Reply-To: <424883.rc2203522100@nixpkgs.nixlore.dev>
+References: <424883@nixpkgs.nixlore.dev> <424883.rc2203522100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424916/commits/3a0cd56be2cab7e487c3c3e6c8d486c62da632db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424883#discussion_r2203523917
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ms-windows-ai-studio.windows-ai-studio/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
+> @@ -31,7 +31,7 @@ buildPythonPackage rec {
+>    '';
+>  
+>    meta = {
+> -    changelog = "https://github.com/robotframework/robotframework/blob/master/doc/releasenotes/rf-${version}.rst";
+> +    changelog = "https://github.com/robotframework/robotframework/blob/master/doc/releasenotes/rf-${src.tag}.rst";
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-index 11ccd1845d0e..00203e6a4b12 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "windows-ai-studio";
-     publisher = "ms-windows-ai-studio";
--    version = "0.16.0";
--    hash = "sha256-JBHdwvlJ4BHlphABT2ViR03R4zRVSwkHkOw1n3bNzAQ=";
-+    version = "0.16.1";
-+    hash = "sha256-uhAUSXB7ULNmkRSHqfbo3T3AZ3TiUaIqEZL4YwkWxtY=";
-   };
- 
-   meta = {
+I pushed a fix for this particular change.

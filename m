@@ -1,72 +1,50 @@
 From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.pynitrokey: 0.8.5 -> 0.9.0
-Date: Sun, 13 Jul 2025 12:10:52 +0000
-Message-ID: <424816.patch.7df3e2e7cd04@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python313Packages.django-mfa3: 0.15.1 -> 1.0.0
+Date: Sun, 13 Jul 2025 12:10:53 +0000
+Message-ID: <424816.patch.328c6e6f1801@nixpkgs.nixlore.dev>
 In-Reply-To: <424816@nixpkgs.nixlore.dev>
 References: <424816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424816/commits/7df3e2e7cd040fc1e83d1d036e4596d36258d3ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424816/commits/328c6e6f180182df6b0b352fefa34521cc5423ee
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Nitrokey/pynitrokey/releases/tag/v0.9.0
+https://github.com/xi/django-mfa3/releases/tag/1.0.0
 ---
- .../python-modules/pynitrokey/default.nix          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/django-mfa3/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
-index 1586313a8823..c2e95aa4f44c 100644
---- a/pkgs/development/python-modules/pynitrokey/default.nix
-+++ b/pkgs/development/python-modules/pynitrokey/default.nix
-@@ -1,10 +1,11 @@
- {
+diff --git a/pkgs/development/python-modules/django-mfa3/default.nix b/pkgs/development/python-modules/django-mfa3/default.nix
+index fe1c247ca603..80ce4aa6b479 100644
+--- a/pkgs/development/python-modules/django-mfa3/default.nix
++++ b/pkgs/development/python-modules/django-mfa3/default.nix
+@@ -2,6 +2,7 @@
    lib,
    buildPythonPackage,
+   fetchFromGitHub,
 +  pythonOlder,
-   fetchPypi,
-   installShellFiles,
-   libnitrokey,
--  flit-core,
-+  poetry-core,
-   certifi,
-   cffi,
-   click,
-@@ -30,7 +31,7 @@
+   django,
+   setuptools,
+   pyotp,
+@@ -12,14 +13,16 @@
  
- let
-   pname = "pynitrokey";
--  version = "0.8.5";
-+  version = "0.9.0";
-   mainProgram = "nitropy";
- in
- 
-@@ -40,12 +41,14 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mPhH4IdpKKA9d8sJOGMWpGerzki5qZHFHe4u4ao2RgE=";
-+    hash = "sha256-sRyJuyBSJdl+8DJKvhXsy1i8OzHRA7OtNn3KCM+dxuc=";
-   };
+ buildPythonPackage rec {
+   pname = "django-mfa3";
+-  version = "0.15.1";
++  version = "1.0.0";
+   pyproject = true;
  
 +  disabled = pythonOlder "3.10";
 +
-   nativeBuildInputs = [ installShellFiles ];
+   src = fetchFromGitHub {
+     owner = "xi";
+     repo = "django-mfa3";
+     tag = version;
+-    hash = "sha256-HcurgGSzPnKVRpL9NVq0vkCmYDvj/HoWYVbnIrK5pSI=";
++    hash = "sha256-bgIzrSM8KP6uQHvn393NWYw9DODdHLMqKn6pgw3EG/w=";
+   };
  
--  build-system = [ flit-core ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     certifi
-@@ -73,9 +76,6 @@ buildPythonPackage {
- 
-   pythonRelaxDeps = true;
- 
--  # pythonRelaxDepsHook runs in postBuild so cannot be used
--  pypaBuildFlags = [ "--skip-dependency-check" ];
--
-   # libnitrokey is not propagated to users of the pynitrokey Python package.
-   # It is only usable from the wrapped bin/nitropy
-   makeWrapperArgs = [ "--set LIBNK_PATH ${lib.makeLibraryPath [ libnitrokey ]}" ];
+   build-system = [ setuptools ];

@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.3.1 -> 7.3.2
-Date: Sun, 13 Jul 2025 21:09:02 +0000
-Message-ID: <424883.r3014312246@nixpkgs.nixlore.dev>
-In-Reply-To: <424883@nixpkgs.nixlore.dev>
-References: <424883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ia-writer-mono: init at 0-unstable-2023-06-16
+Date: Sun, 13 Jul 2025 21:10:49 +0000
+Message-ID: <424810.rc2203524526@nixpkgs.nixlore.dev>
+In-Reply-To: <424810.rc2203434120@nixpkgs.nixlore.dev>
+References: <424810@nixpkgs.nixlore.dev> <424810.rc2203434120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424883#pullrequestreview-3014312246
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424810#discussion_r2203524526
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ia/ia-writer-mono/package.nix b/pkgs/by-name/ia/ia-writer-mono/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "iA Writer Mono Typeface";
+> +    homepage = "https://ia.net/topics/in-search-of-the-perfect-writing-font";
+> +    license = licenses.ofl;
+> +    platforms = platforms.all;
+> +    maintainers = [ ];
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+If you wish so (it's only mandatory for this one)

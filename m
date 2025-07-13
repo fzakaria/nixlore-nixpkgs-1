@@ -1,54 +1,50 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scx.full: 1.0.13 -> 1.0.14
-Date: Sun, 13 Jul 2025 17:20:20 +0000
-Message-ID: <424862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scx.full: 1.0.13 -> 1.0.14
+Date: Sun, 13 Jul 2025 17:20:21 +0000
+Message-ID: <424862.patch.282a4423f0ac@nixpkgs.nixlore.dev>
+In-Reply-To: <424862@nixpkgs.nixlore.dev>
+References: <424862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424862/commits/282a4423f0ac9db077be74c7e6562265d653cdac
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sched-ext/scx/releases/tag/v1.0.14
-Diff: https://github.com/sched-ext/scx/compare/v1.0.13...v1.0.14
-
-Tests ran successfully and I manually ran all schedulers.
-`scx_central` is still non-functional, same as in `1.0.13` (in nixpkgs).
-
-The `substituteInPlace` is needed to compile. It should be removed in the next release, since it already has been changed in master (see: https://github.com/sched-ext/scx/blob/main/lib/scxtest/overrides.h#L16)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/os-specific/linux/scx/scx_cscheds.nix | 4 ++++
+ pkgs/os-specific/linux/scx/version.json    | 6 +++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424862
-base-commit: 1c844362864edc2f449e98564a3dd7ac7ee6e5f3
+diff --git a/pkgs/os-specific/linux/scx/scx_cscheds.nix b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+index 6d97e12447fa..d262c8b0d513 100644
+--- a/pkgs/os-specific/linux/scx/scx_cscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+@@ -67,6 +67,10 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+     cp ${finalAttrs.fetchLibbpf} meson-scripts/fetch_libbpf
+     substituteInPlace meson.build \
+       --replace-fail '[build_bpftool' "['${misbehaviorBash}', build_bpftool"
++
++    # TODO: Remove in next release.
++    substituteInPlace lib/scxtest/overrides.h \
++      --replace-fail '#define __builtin_preserve_enum_value(x,y,z) 1' '#define __builtin_preserve_enum_value(x,y) 1'
+   '';
+ 
+   nativeBuildInputs =
+diff --git a/pkgs/os-specific/linux/scx/version.json b/pkgs/os-specific/linux/scx/version.json
+index f517f6679ee3..822e674361ed 100644
+--- a/pkgs/os-specific/linux/scx/version.json
++++ b/pkgs/os-specific/linux/scx/version.json
+@@ -1,8 +1,8 @@
+ {
+   "scx": {
+-    "version": "1.0.13",
+-    "hash": "sha256-uSYkAsDZEWJ7sB6jd7PZrwYepeLlTdiTi4kAgSDeVsU=",
+-    "cargoHash": "sha256-+JDe7l4wX2balOUD11M9z60JSaRyMaIO7Pw1NrjnE30="
++    "version": "1.0.14",
++    "hash": "sha256-Wh+8vaQO93Erj+z8S2C633UDmUrFjQc3Bg+Nm7EML0E=",
++    "cargoHash": "sha256-6uiDx2/5ZcYkz8x8vuOTEUclIttzxVMvh1Q6QHg9N6E="
+   },
+   "bpftool": {
+     "rev": "183e7010387d1fc9f08051426e9a9fbd5f8d409e",

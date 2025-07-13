@@ -1,17 +1,49 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llm-github-copilot: init at 0.3.1
-Date: Sun, 13 Jul 2025 19:51:57 +0000
-Message-ID: <423311.c3067268493@nixpkgs.nixlore.dev>
-In-Reply-To: <423311@nixpkgs.nixlore.dev>
-References: <423311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victorialogs: 1.24.0 -> 1.25.0
+Date: Sun, 13 Jul 2025 21:45:23 +0000
+Message-ID: <423260.c3067318189@nixpkgs.nixlore.dev>
+In-Reply-To: <423260@nixpkgs.nixlore.dev>
+References: <423260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423311#issuecomment-3067268493
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423260#issuecomment-3067318189
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because upstream is removing all environment variables, instead of just the ones that he wants to remove:
+## `nixpkgs-review` result
 
-[See upstream](https://github.com/jmdaly/llm-github-copilot/blob/57832624dad10a9e9afb96dc4dd9a1607793daae/tests/conftest.py#L30). I've also [created a bug report upstream](https://github.com/jmdaly/llm-github-copilot/issues/25) for this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423260`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16253731501
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- victorialogs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- victorialogs
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- victorialogs
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- victorialogs

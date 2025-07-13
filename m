@@ -1,27 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thin-provisioning-tools: fix cross compilation
-Date: Sun, 13 Jul 2025 22:19:04 +0000
-Message-ID: <424930.rc2203541031@nixpkgs.nixlore.dev>
-In-Reply-To: <424930.patch.0f56caa881fc@nixpkgs.nixlore.dev>
-References: <424930@nixpkgs.nixlore.dev> <424930.patch.0f56caa881fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vlagent: init at 1.25.0
+Date: Sun, 13 Jul 2025 22:23:34 +0000
+Message-ID: <424934.rc2203548495@nixpkgs.nixlore.dev>
+In-Reply-To: <424934.patch.29a7ca734070@nixpkgs.nixlore.dev>
+References: <424934@nixpkgs.nixlore.dev> <424934.patch.29a7ca734070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424930#discussion_r2203541031
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424934#discussion_r2203548495
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thin-provisioning-tools/package.nix b/pkgs/by-name/th/thin-provisioning-tools/package.nix
-> @@ -19,13 +18,18 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/nixos/modules/services/databases/victorialogs.nix b/nixos/modules/services/databases/victorialogs.nix
+> @@ -61,15 +74,34 @@ in
 > [...]
->    };
+>        description = "VictoriaLogs logs database";
+>        wantedBy = [ "multi-user.target" ];
+>        after = [ "network.target" ];
+>        startLimitBurst = 5;
 >  
-> -  nativeBuildInputs = [
-> +  strictDeps = true;
-> +  depsBuildBuild = [
->      pkg-config
-> +    lvm2
-> +    udev
+>        serviceConfig = {
+> -        ExecStart = escapeShellArgs startCLIList;
+> +        ExecStart = escapeShellArgs (
 
-This is almost certainly wrong, since I think `udev` is only required at runtime. But the Rust per‐platform `pkg-config` stuff seems to be working weirdly. We might have to explicitly set platform‐specific variables for it.
+This should use utils.escapeSystemdExecArgs

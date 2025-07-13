@@ -1,151 +1,20 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery: 2.53.3 -> 3.4.0
-Date: Sun, 13 Jul 2025 09:28:41 +0000
-Message-ID: <417877.c3066759355@nixpkgs.nixlore.dev>
-In-Reply-To: <417877@nixpkgs.nixlore.dev>
-References: <417877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tracy: 0.11.1 -> 0.12.1
+Date: Sun, 13 Jul 2025 10:39:26 +0000
+Message-ID: <417618.c3066949553@nixpkgs.nixlore.dev>
+In-Reply-To: <417618@nixpkgs.nixlore.dev>
+References: <417618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417877#issuecomment-3066759355
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417618#issuecomment-3066949553
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#417877](https://github.com/NixOS/nixpkgs/pull/417877)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 417877`
-
-Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/16247072312
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 4 packages built:
-
-- git-team
-- go-mockery
-- go-mockery_2
-- opencloud
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 4 packages built:
-
-- git-team
-- go-mockery
-- go-mockery_2
-- opencloud
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- opencloud
-
-  :white_check_mark: 3 packages built:
-
-- git-team
-- go-mockery
-- go-mockery_2
-
----
-
-Error logs: `x86_64-darwin`
-
-opencloud
-<pre>------------------------------
-
-Summarizing 5 Failures:
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a noop debouncer AddActivity simple should match the expected activities
-  /nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/runtime/panic.go:262
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a noop debouncer AddActivity two activities on same resource should match the expected activities
-  /nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/runtime/panic.go:262
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer addActivity debounces activities
-  /nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/runtime/panic.go:262
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer addActivity adheres to the MaxActivities setting
-  /nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/runtime/panic.go:262
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer Activities combines multiple batches
-  /nix/store/n0gqcdpdk0ap2ikasi36r0szwpk2g35q-go-1.24.4/share/go/src/runtime/panic.go:262
-
-Ran 5 of 5 Specs in 1.029 seconds
-FAIL! -- 0 Passed | 5 Failed | 0 Pending | 0 Skipped
---- FAIL: TestService (1.03s)
-FAIL
-FAIL	github.com/opencloud-eu/opencloud/services/activitylog/pkg/service	2.587s
-FAIL</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- go-mockery
-- opencloud
-
-  :white_check_mark: 2 packages built:
-
-- git-team
-- go-mockery_2
-
----
-
-Error logs: `aarch64-darwin`
-
-go-mockery
-<pre>panic({0x10486d900?, 0x14000034660?})
-	runtime/panic.go:792 +0x124
-net/http/httptest.newLocalListener()
-	net/http/httptest/server.go:71 +0xdc
-net/http/httptest.NewUnstartedServer(...)
-	net/http/httptest/server.go:119
-net/http/httptest.NewServer({0x1048ee840, 0x140001280c0})
-	net/http/httptest/server.go:106 +0x28
-github.com/vektra/mockery/v3/e2e/test_remote_templates.TestRemoteTemplates.func1(0x14000156000)
-	github.com/vektra/mockery/v3/e2e/test_remote_templates/remote_templates_test.go:107 +0x25c
-testing.tRunner(0x14000156000, 0x14000106d00)
-	testing/testing.go:1792 +0xe4
-created by testing.(*T).Run in goroutine 7
-	testing/testing.go:1851 +0x374
-
-=== FAIL: e2e/test_remote_templates TestRemoteTemplates (0.00s)
-
-DONE 4 tests, 2 failures in 0.519s
-task: Failed to run task "test.ci": exit status 1
-</pre>
-
-opencloud
-<pre>------------------------------
-
-Summarizing 5 Failures:
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a noop debouncer AddActivity simple should match the expected activities
-  /nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/runtime/panic.go:262
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a noop debouncer AddActivity two activities on same resource should match the expected activities
-  /nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/runtime/panic.go:262
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer addActivity debounces activities
-  /nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/runtime/panic.go:262
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer addActivity adheres to the MaxActivities setting
-  /nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/runtime/panic.go:262
-  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer Activities combines multiple batches
-  /nix/store/rq7irijkj3nhapmjcv9d96xgkisj55x2-go-1.24.4/share/go/src/runtime/panic.go:262
-
-Ran 5 of 5 Specs in 1.008 seconds
-FAIL! -- 0 Passed | 5 Failed | 0 Pending | 0 Skipped
---- FAIL: TestService (1.01s)
-FAIL
-FAIL	github.com/opencloud-eu/opencloud/services/activitylog/pkg/service	1.028s
-FAIL</pre>
+Hi, it looks like the CPM hashing thing is a bit fragile at the moment:
+When trying to build this patch on a current nixpkgs version I had to adjust the hashes for `imgui` and `ppqsort`. The hashed value currently contains a full path to `${PATCH_EXECUTABLE}` like this:
+```python
+"GIT_REPOSITORY;https://github.com/ocornut/imgui.git;GIT_TAG;v1.91.9b-docking;PATCH_COMMAND;/nix/store/c9xmgszbf6i4dfq9r953khk9d7fdqigw-patch-2.8/bin/patch;-p1;<;/build/source/cmake/imgui-emscripten.patch;&&;/nix/store/c9xmgszbf6i4dfq9r953khk9d7fdqigw-patch-2.8/bin/patch;-p1;<;/build/source/cmake/imgui-loader.patch".
+```
+I'm not familiar enough with CMake/CPM to suggest the fix here but after adjusting the hashes `tracy` built and worked nicely. :slightly_smiling_face:

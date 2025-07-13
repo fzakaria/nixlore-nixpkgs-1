@@ -1,16 +1,31 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyflix: 1.0.0 -> 1.4.886
-Date: Sun, 13 Jul 2025 00:25:02 +0000
-Message-ID: <424683.c3066294725@nixpkgs.nixlore.dev>
-In-Reply-To: <424683@nixpkgs.nixlore.dev>
-References: <424683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deezer-enhanced: init at 1.3.0
+Date: Sun, 13 Jul 2025 00:26:56 +0000
+Message-ID: <424686.rc2203034646@nixpkgs.nixlore.dev>
+In-Reply-To: <424686.patch.5b0ee73c31b0@nixpkgs.nixlore.dev>
+References: <424686@nixpkgs.nixlore.dev> <424686.patch.5b0ee73c31b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424683#issuecomment-3066294725
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424686#discussion_r2203034646
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was fast :)
-Thanks!
+> diff --git a/pkgs/by-name/de/deezer-enhanced/package.nix b/pkgs/by-name/de/deezer-enhanced/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +  systemdLibs,
+> +  alsa-lib,
+> +  nwjs,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "deezer-enhanced";
+> +  version = "1.2.0";
+
+Is there something wrong with v1.3.0? Why not use the latest version?
+
+```suggestion
+  version = "1.3.0";
+```

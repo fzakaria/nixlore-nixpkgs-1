@@ -1,19 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: add godot team
-Date: Fri, 11 Jul 2025 17:52:57 +0000
-Message-ID: <403631.c3063212733@nixpkgs.nixlore.dev>
-In-Reply-To: <403631@nixpkgs.nixlore.dev>
-References: <403631@nixpkgs.nixlore.dev>
+Subject: Re: darktable: Incomplete photo export in darktable-cli without OpenCL
+Date: Sun, 13 Jul 2025 20:08:15 +0000
+Message-ID: <403954.c3067275688@nixpkgs.nixlore.dev>
+In-Reply-To: <403954@nixpkgs.nixlore.dev>
+References: <403954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403631#issuecomment-3063212733
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403954#issuecomment-3067275688
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd be willing to do reviews. I would also be fine being on the team, but the godot package is orders of magnitude more complicated than anything else I maintain, so I'm not sure I'm confident enough to create any PRs for it right now.
-
-I don't plan on changing the package maintainers for `godot`.  The team would be just be for people who want to be notified about godot related issues/PRs: e.g. maintainers of dependent packages, active godot users.
-
-Adding a matrix room might also be a good idea if there's interest.
+https://github.com/NixOS/nixpkgs/pull/418798 has been merged. Closing.

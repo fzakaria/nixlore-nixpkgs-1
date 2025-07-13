@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "goofansu" <goofansu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maa-assistant-arknights: 5.18.1 -> 5.18.3
-Date: Sun, 13 Jul 2025 14:49:51 +0000
-Message-ID: <424517.c3067092443@nixpkgs.nixlore.dev>
-In-Reply-To: <424517@nixpkgs.nixlore.dev>
-References: <424517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aporetic: 1.1.0 -> 1.2.0
+Date: Sun, 13 Jul 2025 14:50:06 +0000
+Message-ID: <424539.c3067092588@nixpkgs.nixlore.dev>
+In-Reply-To: <424539@nixpkgs.nixlore.dev>
+References: <424539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424517#issuecomment-3067092443
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424539#issuecomment-3067092588
+X-GitHub-Login: goofansu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> Maybe also update aporetic-bin? It's even quicker to build
+
+updated.

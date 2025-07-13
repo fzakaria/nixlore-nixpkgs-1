@@ -1,35 +1,41 @@
 From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] capnproto: fix platform offset
-Date: Sun, 13 Jul 2025 08:36:47 +0000
-Message-ID: <424775.patch.8b0263aba578@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lixPackageSets.*.lix: stop copying unnecessary boost libraries
+Date: Sun, 13 Jul 2025 08:36:48 +0000
+Message-ID: <424775.patch.dbe04a0b0c4a@nixpkgs.nixlore.dev>
 In-Reply-To: <424775@nixpkgs.nixlore.dev>
 References: <424775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424775/commits/8b0263aba578e2fa611a528bedcfc5cf4d5a687c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424775/commits/dbe04a0b0c4ab20b199c22b51bf4663d1048fd88
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to the wrong platform offset, buildPackages.capnproto would inappropriately
-depend on empty-libgcc_eh when building with dynamic build platform and static
-host platform. In turn the build would fail due to the archiver not being
-found.
+This is basically the same as https://gerrit.lix.systems/c/lix/+/3767 upstream.
 ---
- pkgs/by-name/ca/capnproto/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/package-management/lix/common-lix.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/capnproto/package.nix b/pkgs/by-name/ca/capnproto/package.nix
-index e02665fe0c50..cf43e3d27bea 100644
---- a/pkgs/by-name/ca/capnproto/package.nix
-+++ b/pkgs/by-name/ca/capnproto/package.nix
-@@ -45,7 +45,7 @@ clangStdenv.mkDerivation rec {
-     openssl
-     zlib
-   ]
--  ++ lib.optional (clangStdenv.cc.isClang && clangStdenv.targetPlatform.isStatic) empty-libgcc_eh;
-+  ++ lib.optional (clangStdenv.cc.isClang && clangStdenv.hostPlatform.isStatic) empty-libgcc_eh;
- 
-   # FIXME: separate the binaries from the stuff that user systems actually use
-   # This runs into a terrible UX issue in Lix and I just don't want to debug it
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index f414bd836135..9c08270cc9db 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -229,7 +229,7 @@ stdenv.mkDerivation (finalAttrs: {
+   preConfigure =
+     # Copy libboost_context so we don't get all of Boost in our closure.
+     # https://github.com/NixOS/nixpkgs/issues/45462
+-    lib.optionalString (!enableStatic) ''
++    lib.optionalString (lib.versionOlder version "2.91" && !enableStatic) ''
+       mkdir -p $out/lib
+       cp -pd ${boost}/lib/{libboost_context*,libboost_thread*,libboost_system*} $out/lib
+       rm -f $out/lib/*.a
+@@ -299,7 +299,7 @@ stdenv.mkDerivation (finalAttrs: {
+       mkdir -p $out/nix-support
+       echo "file binary-dist $out/bin/nix" >> $out/nix-support/hydra-build-products
+     ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    + lib.optionalString (lib.versionOlder version "2.91" && stdenv.hostPlatform.isDarwin) ''
+       for lib in liblixutil.dylib liblixexpr.dylib; do
+         install_name_tool \
+           -change "${lib.getLib boost}/lib/libboost_context.dylib" \

@@ -1,49 +1,79 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Cabia Rangris" <cab@cab.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] klipper: 0.13.0-unstable-2025-05-22 -> 0.13.0-unstable-2025-06-18; new flash script
-Date: Sun, 13 Jul 2025 22:14:43 +0000
-Message-ID: <424935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] klipper: 0.13.0-unstable-2025-05-22 -> 0.13.0-unstable-2025-07-12
+Date: Sun, 13 Jul 2025 22:14:44 +0000
+Message-ID: <424935.patch.439eb2bd1e00@nixpkgs.nixlore.dev>
+In-Reply-To: <424935@nixpkgs.nixlore.dev>
+References: <424935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424935/commits/439eb2bd1e00d81954725cf4901393ea8a47f8c3
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Klipper bumped, and kconfig updater integrated.
-- Klipper flash rewritten to work at least for some boards and not destroy your rpi sdcard on each update
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+KConfig is now getting refreshed automatically, making it easier to bump
+versions.
 ---
+ pkgs/servers/klipper/default.nix          |  6 +++---
+ pkgs/servers/klipper/klipper-firmware.nix | 12 +++++++++---
+ 2 files changed, 12 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424935
-base-commit: 39d5ebeaf142c20f2ca562d2be09d80062975255
+diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+index 82d51341c9fa..25b241970662 100644
+--- a/pkgs/servers/klipper/default.nix
++++ b/pkgs/servers/klipper/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "klipper";
+-  version = "0.13.0-unstable-2025-05-22";
++  version = "0.13.0-unstable-2025-07-12";
+ 
+   src = fetchFromGitHub {
+     owner = "KevinOConnor";
+     repo = "klipper";
+-    rev = "b1011e3fb14df7470d9b74e59042383012b199c6";
+-    sha256 = "sha256-gDOGGTS0UPe0ni+zcRUz9CRhkL6hq1PXCzYC9RpqNU8=";
++    rev = "9323a5dfe28619a53c7f350c2e894d299c342bca";
++    sha256 = "sha256-m6A8a3lR8aeMudA/kz1wCynm+6jZY3w6v2Pag54lQd8=";
+   };
+ 
+   sourceRoot = "${src.name}/klippy";
+diff --git a/pkgs/servers/klipper/klipper-firmware.nix b/pkgs/servers/klipper/klipper-firmware.nix
+index b314379be190..63feb8b07455 100644
+--- a/pkgs/servers/klipper/klipper-firmware.nix
++++ b/pkgs/servers/klipper/klipper-firmware.nix
+@@ -33,7 +33,14 @@ stdenv.mkDerivation rec {
+     wxGTK32 # Required for bossac
+   ];
+ 
+-  preBuild = "cp ${firmwareConfig} ./.config";
++  configurePhase = ''
++    cp ${firmwareConfig} ./.config
++    chmod +w ./.config
++    echo qy | { make menuconfig >/dev/null || true; }
++    if ! diff ${firmwareConfig} ./.config; then
++      echo " !!! Menuconfig has changed. Please update your configuration."
++    fi
++  '';
+ 
+   postPatch = ''
+     patchShebangs .
+@@ -41,7 +48,6 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "V=1"
+-    "KCONFIG_CONFIG=${firmwareConfig}"
+     "WXVERSION=3.2"
+   ];
+ 
+@@ -58,7 +64,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     inherit (klipper.meta) homepage license;
+     description = "Firmware part of Klipper";
+-    maintainers = with maintainers; [ vtuan10 ];
++    maintainers = with maintainers; [ vtuan10 cab404 ];
+     platforms = platforms.linux;
+   };
+ }

@@ -1,68 +1,53 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] ci/github-script: allow running for single PR
-Date: Sun, 13 Jul 2025 17:52:43 +0000
-Message-ID: <424872.patch.97d410394634@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] ci/github-script: allow running without dry mode
+Date: Sun, 13 Jul 2025 17:52:44 +0000
+Message-ID: <424872.patch.d71b8c3680b5@nixpkgs.nixlore.dev>
 In-Reply-To: <424872@nixpkgs.nixlore.dev>
 References: <424872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424872/commits/97d410394634b8bb5963faba4dec6bfda6f67661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424872/commits/d71b8c3680b5eb0a2cfcacc1972b37dd051ff028
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes specific tests in the upstream repo easier to do.
 ---
- ci/github-script/run | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ ci/github-script/run | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/ci/github-script/run b/ci/github-script/run
-index 1b670a8b2875..8241da429eeb 100755
+index 8241da429eeb..cbf3ea9315e0 100755
 --- a/ci/github-script/run
 +++ b/ci/github-script/run
-@@ -6,18 +6,28 @@ import { join } from 'node:path'
+@@ -6,7 +6,7 @@ import { join } from 'node:path'
  import { program } from 'commander'
  import { getOctokit } from '@actions/github'
  
--async function run(action, owner, repo) {
-+async function run(action, owner, repo, pull_number) {
+-async function run(action, owner, repo, pull_number) {
++async function run(action, owner, repo, pull_number, dry) {
    const token = execSync('gh auth token', { encoding: 'utf-8' }).trim()
  
-+  const github = getOctokit(token)
-+
-+  const payload = !pull_number ? {} : {
-+    pull_request: (await github.rest.pulls.get({
-+      owner,
-+      repo,
-+      pull_number,
-+    })).data
-+  }
-+
-   const tmp = mkdtempSync(join(tmpdir(), 'github-script-'))
-   try {
-     process.env.GITHUB_WORKSPACE = tmp
-     process.chdir(tmp)
- 
-     await action({
--      github: getOctokit(token),
-+      github,
-       context: {
--        payload: {},
-+        payload,
-         repo: {
-           owner,
-           repo,
-@@ -47,9 +57,10 @@ program
-   .description('Manage labels on pull requests.')
+   const github = getOctokit(token)
+@@ -45,7 +45,7 @@ async function run(action, owner, repo, pull_number) {
+           process.exitCode = 1
+         },
+       },
+-      dry: true,
++      dry,
+     })
+   } finally {
+     rmSync(tmp, { recursive: true })
+@@ -58,9 +58,10 @@ program
    .argument('<owner>', 'Owner of the GitHub repository to label (Example: NixOS)')
    .argument('<repo>', 'Name of the GitHub repository to label (Example: nixpkgs)')
--  .action(async (owner, repo) => {
-+  .argument('[pr]', 'Number of the Pull Request to label')
-+  .action(async (owner, repo, pr) => {
+   .argument('[pr]', 'Number of the Pull Request to label')
+-  .action(async (owner, repo, pr) => {
++  .option('--no-dry', 'Make actual modifications')
++  .action(async (owner, repo, pr, options) => {
      const labels = (await import('./labels.js')).default
--    run(labels, owner, repo)
-+    run(labels, owner, repo, pr)
+-    run(labels, owner, repo, pr)
++    run(labels, owner, repo, pr, options.dry)
    })
  
  await program.parse()

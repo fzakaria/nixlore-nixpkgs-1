@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gifski: 1.33.0 -> 1.34.0
-Date: Sun, 13 Jul 2025 20:02:40 +0000
-Message-ID: <424903.patch.620620ebe202@nixpkgs.nixlore.dev>
-In-Reply-To: <424903@nixpkgs.nixlore.dev>
-References: <424903@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Archipelago_0.6.1_=E2=86=92_0.6.2?=
+Date: Sun, 13 Jul 2025 20:02:55 +0000
+Message-ID: <424891.c3067273294@nixpkgs.nixlore.dev>
+In-Reply-To: <424891@nixpkgs.nixlore.dev>
+References: <424891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424903/commits/620620ebe2023c1dff48e3183197d526581198c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424891#issuecomment-3067273294
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gifski/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gi/gifski/package.nix b/pkgs/by-name/gi/gifski/package.nix
-index eb0ee73c73a9..ca5991392321 100644
---- a/pkgs/by-name/gi/gifski/package.nix
-+++ b/pkgs/by-name/gi/gifski/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gifski";
--  version = "1.33.0";
-+  version = "1.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "ImageOptim";
-     repo = "gifski";
-     rev = version;
--    hash = "sha256-IjQ2PqjXhNvXknVxfphSSwQEWBuTkSxMFrbwd2trlVI=";
-+    hash = "sha256-8EAC8YH3AIbvYdTL7HtqTL7WqztzCwvDwIVkhiqvtrQ=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-2A7SDu9f7Tf74SAD72gCQ00Ccp3r2MaPo0qjVe3nR5s=";
-+  cargoHash = "sha256-ZppSO3TyZBbNhG+YW71+C9kMu7ok2+kbnnCRbAKsbfs=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I'd encourage you to submit a PR if you were able to successfully build it. You can help out and possibly have your update pushed in faster since you'll be directly involved in the merging process.

@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tt-metal: init at 0.59.1
-Date: Sun, 13 Jul 2025 04:45:32 +0000
-Message-ID: <421169.merged.1752381932@nixpkgs.nixlore.dev>
-In-Reply-To: <421169@nixpkgs.nixlore.dev>
-References: <421169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcan: disable tracy by default
+Date: Sun, 13 Jul 2025 12:32:35 +0000
+Message-ID: <421250.r3014146709@nixpkgs.nixlore.dev>
+In-Reply-To: <421250@nixpkgs.nixlore.dev>
+References: <421250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421169
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421250#pullrequestreview-3014146709
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 208ffb59ec22b6533a9164c150df755423878b15.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

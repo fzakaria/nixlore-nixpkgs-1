@@ -1,40 +1,33 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] Revert "python3Packages.gpytorch: mark as broken due to underlying sklearn crashes"
-Date: Sun, 13 Jul 2025 17:57:40 +0000
-Message-ID: <424873.patch.0e125f85d81d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.sqlite-vec: re-enable on x86_64-darwin
+Date: Sun, 13 Jul 2025 17:57:41 +0000
+Message-ID: <424873.patch.20bab3e6d5a5@nixpkgs.nixlore.dev>
 In-Reply-To: <424873@nixpkgs.nixlore.dev>
 References: <424873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424873/commits/0e125f85d81d61bbc27157b211f0e87306e17f7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424873/commits/20bab3e6d5a578dbc4f7d4afefc662f19a36113e
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5b56f1daaa0b55124fbe0880c8f433551fe61bfd.
+apparent intel build failure was triggered when building under Rosetta due to torch ARM issue.
 ---
- pkgs/development/python-modules/gpytorch/default.nix | 4 ----
+ pkgs/development/python-modules/sqlite-vec/default.nix | 4 ----
  1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gpytorch/default.nix b/pkgs/development/python-modules/gpytorch/default.nix
-index 10eb6d95dc86..08db11be0e4f 100644
---- a/pkgs/development/python-modules/gpytorch/default.nix
-+++ b/pkgs/development/python-modules/gpytorch/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   jaxtyping,
-@@ -57,9 +56,6 @@ buildPythonPackage rec {
-     "test_t_matmul_matrix"
-   ];
- 
--  # Testing is broken on Darwin due to a `scikit-learn` issue, see https://github.com/NixOS/nixpkgs/issues/423831
--  doCheck = !stdenv.hostPlatform.isDarwin;
--
-   meta = with lib; {
-     description = "Highly efficient and modular implementation of Gaussian Processes, with GPU acceleration";
-     homepage = "https://gpytorch.ai";
+diff --git a/pkgs/development/python-modules/sqlite-vec/default.nix b/pkgs/development/python-modules/sqlite-vec/default.nix
+index 7a389f10d40f..fa5786b24425 100644
+--- a/pkgs/development/python-modules/sqlite-vec/default.nix
++++ b/pkgs/development/python-modules/sqlite-vec/default.nix
+@@ -80,9 +80,5 @@ buildPythonPackage rec {
+   meta = sqlite-vec-c.meta // {
+     description = "Python bindings for sqlite-vec";
+     maintainers = [ lib.maintainers.sarahec ];
+-    badPlatforms = [
+-      # segfaults during test
+-      "x86_64-darwin"
+-    ];
+   };
+ }

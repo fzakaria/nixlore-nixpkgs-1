@@ -1,78 +1,52 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild(-ng): --upgrade doesn't respect --sudo/--use-remote-sudo
-Date: Sun, 13 Jul 2025 06:19:40 +0000
-Message-ID: <424749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fpc: fix on x86_64-darwin by downgrading Clang
+Date: Sun, 13 Jul 2025 06:23:43 +0000
+Message-ID: <424750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424749
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424750
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+An [upstream issue][] in `fpc` keeps it from building for `x86_64-darwin` on Clang 18 or higher. Override it to use Clang 17 for now.
 
-- Unstable (25.11)
+Fixes #416485.
 
-### Describe the bug
+[upstream issue]: https://gitlab.com/freepascal.org/fpc/source/-/issues/41045
 
-I was helping my friend install NixOS. I always use `--sudo/--use-remote-sudo` flag. I recommended that he use this flag as well, but when he tried to upgrade the system using a single command:
+## Things done
 
-```bash
-nixos-rebuild boot --sudo --upgrade
-```
-
-it didn’t work. In `nixos-rebuild(-ng)`, the `nix-channel --update` is executed as the current user. However, I believe it should always be run as root, because the description of this option says:
-
-> Update the root user's channel named ‘nixos’ before rebuilding the system.
-
-But it doesn't if nixos-rebuild(-ng) was run not from root, and `--sudo/--use-remote-sudo` doesn't nothing in such case.
-
-But this doesn’t happen if `nixos-rebuild(-ng)` is not run as root, and in this case, `--sudo/--use-remote-sudo` flag doesn’t help either.
-
-### Steps to reproduce
-
-install nixos, try to upgrade it using `nixos-rebuild boot --sudo --upgrade`
-
-### Expected behaviour
-
-`nix-channel --update` is always run as root
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-I'm not sure if this was discussed before, but I couldn't find an issue that directly describes it — only the first comment in #381814 mentions it
-
-### Notify maintainers
-
-@thiagokokada @Mic92 @K900
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/424749
+GitHub: https://github.com/NixOS/nixpkgs/pull/424750
+base-commit: 63a64b083f65f93cb99cbbf273cbc594bbe9257c

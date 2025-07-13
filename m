@@ -1,17 +1,26 @@
-From: "Vilsol" <Vilsol@users.noreply.github.com>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telepresence2: package build incomplete
-Date: Sun, 13 Jul 2025 09:38:44 +0000
-Message-ID: <424252.c3066784541@nixpkgs.nixlore.dev>
-In-Reply-To: <424252@nixpkgs.nixlore.dev>
-References: <424252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-i18n: init at 2.6.0
+Date: Sun, 13 Jul 2025 09:49:39 +0000
+Message-ID: <424323.rc2203277029@nixpkgs.nixlore.dev>
+In-Reply-To: <424323.rc2202906105@nixpkgs.nixlore.dev>
+References: <424323@nixpkgs.nixlore.dev> <424323.rc2202906105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424252#issuecomment-3066784541
-X-GitHub-Login: Vilsol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424323#discussion_r2203277029
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got yelled at last time I refactored the package (after it was >1 year out of date), when I tried to use the prebuilt package: https://github.com/NixOS/nixpkgs/pull/254561
+> diff --git a/pkgs/by-name/go/go-i18n/package.nix b/pkgs/by-name/go/go-i18n/package.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +buildGoModule (finalAttrs: {
+> +  pname = "go-i18n";
+> +  version = "v2.6.0";
 
-I don't think anyone will approve the prebuilt package usage.
+Thanks, added

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Wolfsrudel" <Wolfsrudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] minijail: 2024.05.22 -> 2025.07.02
-Date: Sun, 13 Jul 2025 07:36:26 +0000
-Message-ID: <424015.merged.1752392186@nixpkgs.nixlore.dev>
-In-Reply-To: <424015@nixpkgs.nixlore.dev>
-References: <424015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hostname: default to hostname-debian on linux; xdg-utils: fix darwin build
+Date: Sun, 13 Jul 2025 08:14:04 +0000
+Message-ID: <423643.c3066711719@nixpkgs.nixlore.dev>
+In-Reply-To: <423643@nixpkgs.nixlore.dev>
+References: <423643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424015
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423643#issuecomment-3066711719
+X-GitHub-Login: Wolfsrudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a95b3719553ec10e879691ea6ebba0ebbff569b6.
+When does the PR reach the unstable channel?

@@ -1,52 +1,62 @@
-From: "IQubic" <IQubic@users.noreply.github.com>
+From: "iqubic" <avi.caspe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Archipelago: 0.6.1 -> 0.6.2
-Date: Sun, 13 Jul 2025 23:11:21 +0000
-Message-ID: <424950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Archipelago: 0.6.1 -> 0.6.2
+Date: Sun, 13 Jul 2025 23:11:22 +0000
+Message-ID: <424950.patch.392985c2f651@nixpkgs.nixlore.dev>
+In-Reply-To: <424950@nixpkgs.nixlore.dev>
+References: <424950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424950/commits/392985c2f651654b430ef8c29084c83a059ce1c0
 X-GitHub-Login: IQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated Archipelago to the most recent version. Changelog is here: https://github.com/ArchipelagoMW/Archipelago/releases/tag/0.6.2
-
-Closes #424891
-
-Also, I'm unsure if I should add myself as a maintainer of this project. I don't fully know the etiquette around that sort of stuff. I have the time to handle this, and from looking at the history of this file, it looks like most of the last PRs were from @r-ryantm and not the officially listed maintainer @pyrox0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ maintainers/maintainer-list.nix         | 6 ++++++
+ pkgs/by-name/ar/archipelago/package.nix | 6 +++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424950
-base-commit: a94dd3a654caea2e1229fc4eea0bd6f2f85ca530
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 67a635615292..e0029916a8d0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10946,6 +10946,12 @@
+     githubId = 16307070;
+     name = "iosmanthus";
+   };
++  iqubic = {
++    email = "sophia.b.caspe@gmail.com";
++    github = "iqubic";
++    githubId = 22628816;
++    name = "Sophia Caspe";
++  };
+   iquerejeta = {
+     github = "iquerejeta";
+     githubId = 31273774;
+diff --git a/pkgs/by-name/ar/archipelago/package.nix b/pkgs/by-name/ar/archipelago/package.nix
+index 4140936fc5e7..bcdf8704d3a6 100644
+--- a/pkgs/by-name/ar/archipelago/package.nix
++++ b/pkgs/by-name/ar/archipelago/package.nix
+@@ -7,10 +7,10 @@
+ }:
+ let
+   pname = "archipelago";
+-  version = "0.6.1";
++  version = "0.6.2";
+   src = fetchurl {
+     url = "https://github.com/ArchipelagoMW/Archipelago/releases/download/${version}/Archipelago_${version}_linux-x86_64.AppImage";
+-    hash = "sha256-8mPlR5xVnHL9I0rV4bMFaffSJv7dMlCcPHrLkM/pyVU=";
++    hash = "sha256-DdlfHb8iTCfTGGBUYQeELYh2NF/2GcamtuJzeYb2A5M=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+@@ -40,7 +40,7 @@ appimageTools.wrapType2 {
+     changelog = "https://github.com/ArchipelagoMW/Archipelago/releases/tag/${version}";
+     license = lib.licenses.mit;
+     mainProgram = "archipelago";
+-    maintainers = with lib.maintainers; [ pyrox0 ];
++    maintainers = with lib.maintainers; [ pyrox0 iqubic ];
+     platforms = lib.platforms.linux;
+   };
+ }

@@ -1,17 +1,25 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "bpeetz" <bpeetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lixPackageSets.git: 2.94.0-pre-20250704_362bfd827f52 -> 2.94.0-pre-20250711_ae00b1298353
-Date: Sun, 13 Jul 2025 17:11:09 +0000
-Message-ID: <424775.r3014254574@nixpkgs.nixlore.dev>
-In-Reply-To: <424775@nixpkgs.nixlore.dev>
-References: <424775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redlib: Use the unstable git updater
+Date: Sun, 13 Jul 2025 17:13:39 +0000
+Message-ID: <424795.rc2203469319@nixpkgs.nixlore.dev>
+In-Reply-To: <424795.rc2203419841@nixpkgs.nixlore.dev>
+References: <424795@nixpkgs.nixlore.dev> <424795.rc2203419841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424775#pullrequestreview-3014254574
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424795#discussion_r2203469319
+X-GitHub-Login: bpeetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/redlib/package.nix b/pkgs/by-name/re/redlib/package.nix
+> @@ -63,6 +64,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    passthru.tests = {
+>      inherit (nixosTests) redlib;
+> +    updateScript = unstableGitUpdater { };
+>    };
 
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+> Also, is there a reason to use `unstableGitUpdater { };` instead of [`nix-update-script { extraArgs = [ "--version=branch" ]; };`](https://wiki.nixos.org/wiki/Nixpkgs/Update_Scripts) ?
+
+I just didn't know that existed, thanks for the reference.

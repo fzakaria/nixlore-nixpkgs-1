@@ -1,143 +1,29 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
-Date: Sun, 13 Jul 2025 15:24:37 +0000
-Message-ID: <424286.c3067110918@nixpkgs.nixlore.dev>
-In-Reply-To: <424286@nixpkgs.nixlore.dev>
-References: <424286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldmud: 3.6.7 -> 3.6.8
+Date: Sun, 13 Jul 2025 15:28:21 +0000
+Message-ID: <424458.rc2203426986@nixpkgs.nixlore.dev>
+In-Reply-To: <424458.rc2203402385@nixpkgs.nixlore.dev>
+References: <424458@nixpkgs.nixlore.dev> <424458.rc2203402385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424286#issuecomment-3067110918
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424458#discussion_r2203426986
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ld/ldmud/package.nix b/pkgs/by-name/ld/ldmud/package.nix
+> @@ -26,29 +26,29 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "ldmud";
+> -    repo = "ldmud";
+> -    rev = version;
+> -    sha256 = "sha256-PkrjP7tSZMaj61Hsn++7+CumhqFPLbf0+eAI6afP9HA=";
+> +    repo = finalAttrs.pname;
+> +    rev = finalAttrs.version;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+:man_facepalming: Oops, thanks for catching. I think I messed that up rebasing.
 
-Command: `nixpkgs-review pr 424286`
-Commit: `7abb57f0248d694c13449934bf6bf03d7efe5c16`
-
----
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- ddm
-- electron-bin (electron_35-bin)
-- electron-chromedriver (electron-chromedriver_35)
-
-  :white_check_mark: 111 packages built:
-
-- affine
-- affine-bin
-- antares
-- antimatter-dimensions
-- anytype
-- appium-inspector
-- bilibili
-- bitwarden-desktop
-- bitwarden-directory-connector
-- blockbench
-- breitbandmessung
-- bruno
-- bs-manager
-- camunda-modeler
-- caprine
-- chatd
-- cherry-studio
-- drawio
-- drawio-headless
-- electron (electron_35)
-- electron-chromedriver_36
-- electron-chromedriver_37
-- electron_36
-- electron_36-bin
-- electron_37
-- electron_37-bin
-- element-desktop
-- ente-desktop
-- equibop
-- fcast-receiver
-- feishin
-- flaci
-- follow
-- freetube
-- gdlauncher-carbon
-- gfn-electron
-- gitify
-- goofcord
-- google-chat-linux
-- headset
-- heroic
-- heroic-unwrapped
-- httptoolkit
-- itch
-- ivpn-ui
-- jitsi-meet-electron
-- kando
-- koodo-reader
-- kopia-ui
-- kuro
-- legcord
-- logseq
-- lx-music-desktop
-- marktext
-- mattermost-desktop
-- morgen
-- mqtt-explorer
-- netron
-- nix-tour
-- obsidian
-- openfortivpn-webview
-- pandoc-drawio-filter
-- pandoc-drawio-filter.dist
-- penpot-desktop
-- pocket-casts
-- podman-desktop
-- pritunl-client
-- proton-pass
-- protonmail-desktop
-- python312Packages.mkdocs-drawio-exporter
-- python312Packages.mkdocs-drawio-exporter.dist
-- python313Packages.mkdocs-drawio-exporter
-- python313Packages.mkdocs-drawio-exporter.dist
-- r2modman
-- redisinsight
-- revolt-desktop
-- ride
-- rstudio
-- rstudioWrapper
-- sharedown
-- shogihome
-- sieve-editor-gui
-- signal-desktop
-- siyuan
-- standardnotes
-- stretchly
-- super-productivity
-- teams-for-linux
-- terra-station
-- tetrio-desktop
-- thedesk
-- threema-desktop
-- trilium-next-desktop
-- uhk-agent
-- uhk-udev-rules
-- uivonim
-- vesktop
-- vieb
-- voicevox
-- vrcx
-- webcord
-- webcord-vencord
-- webtorrent_desktop
-- whalebird
-- yandex-music
-- youtube-music
-- ytdownloader
-- ytmdesktop
-- zap-chip-gui
-- zepp-simulator
-- zulip
+Fixed properly w/ a9b384668b8d5b0dad6d1d2317fb3e78130d7b76

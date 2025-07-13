@@ -1,97 +1,179 @@
 From: "Quentin Smith" <quentin@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/openafs: Merge user-supplied global CellServDB
-Date: Sun, 13 Jul 2025 06:34:45 +0000
-Message-ID: <424753.patch.5167ce3c6a27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/tests/openafs: Add OpenAFS client and server test
+Date: Sun, 13 Jul 2025 06:34:46 +0000
+Message-ID: <424753.patch.9b4b8dae6390@nixpkgs.nixlore.dev>
 In-Reply-To: <424753@nixpkgs.nixlore.dev>
 References: <424753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753/commits/5167ce3c6a277bbe25cef3bb0dfb9f0233b0a022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753/commits/9b4b8dae63903a551c866adfabebe2bbb0974772
 X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This exposes a new configuration option,
-`services.openafsClient.globalCellServDBFile`, which can be used to pass
-an existing CellServDB file (such as the one distributed by
-grand.central.org).
-
-Also, the global CellServDB is now filtered to remove any cells
-configured in `services.openafsClient.cellServDB`, so local
-configuration can override the global file.
+This configures two nodes as an OpenAFS cell and OpenAFS clients and
+then tests to make sure that files can be written and read.
 ---
- .../network-filesystems/openafs/client.nix    | 41 +++++++++++++++----
- 1 file changed, 32 insertions(+), 9 deletions(-)
+ nixos/tests/all-tests.nix |   1 +
+ nixos/tests/openafs.nix   | 139 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 140 insertions(+)
+ create mode 100644 nixos/tests/openafs.nix
 
-diff --git a/nixos/modules/services/network-filesystems/openafs/client.nix b/nixos/modules/services/network-filesystems/openafs/client.nix
-index c1bf6bf627b4..602019723603 100644
---- a/nixos/modules/services/network-filesystems/openafs/client.nix
-+++ b/nixos/modules/services/network-filesystems/openafs/client.nix
-@@ -21,17 +21,28 @@ let
- 
-   cfg = config.services.openafsClient;
- 
--  cellServDB = pkgs.fetchurl {
--    url = "http://dl.central.org/dl/cellservdb/CellServDB.2018-05-14";
--    sha256 = "1wmjn6mmyy2r8p10nlbdzs4nrqxy8a9pjyrdciy5nmppg4053rk2";
--  };
--
-   clientServDB = pkgs.writeText "client-cellServDB-${cfg.cellName}" (mkCellServDB cfg.cellServDB);
- 
-+  cellServDB =
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 59e67971f083..c1f95c651af9 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1155,6 +1155,7 @@ in
+   onlyoffice = runTest ./onlyoffice.nix;
+   open-web-calendar = runTest ./web-apps/open-web-calendar.nix;
+   open-webui = runTest ./open-webui.nix;
++  openafs = runTest ./openafs.nix;
+   openarena = runTest ./openarena.nix;
+   openbao = runTest ./openbao.nix;
+   opencloud = runTest ./opencloud.nix;
+diff --git a/nixos/tests/openafs.nix b/nixos/tests/openafs.nix
+new file mode 100644
+index 000000000000..cfd072fbb23b
+--- /dev/null
++++ b/nixos/tests/openafs.nix
+@@ -0,0 +1,139 @@
++{ lib, ... }:
++let
++  cellName = "cell.com";
++  realmName = lib.toUpper cellName;
++in
++{
++  name = "openafs";
++  defaults =
++    { config, nodes, ... }:
 +    let
-+      localCells = builtins.attrNames cfg.cellServDB;
-+      localCellsRegex = lib.concatMapStringsSep "\\|" (lib.replaceStrings [ "." ] [ "\\." ]) localCells;
-+      sedExpr = '':x /^>\(${localCellsRegex}\) / { n; :y /^>/! { n; by }; bx }; p'';
-+      globalCommand =
-+        if cfg.cellServDB != { } then
-+          ''sed -n -e ${lib.escapeShellArg sedExpr} ${cfg.globalCellServDBFile}''
-+        else
-+          ''cat ${cfg.globalCellServDBFile}'';
-+    in
-+    pkgs.runCommand "CellServDB" { preferLocalBuild = true; } ''
-+      ${lib.optionalString (cfg.globalCellServDBFile != null) ''${globalCommand} > $out''}
-+      cat ${clientServDB} >> $out
-+    '';
-+
-   afsConfig = pkgs.runCommand "afsconfig" { preferLocalBuild = true; } ''
-     mkdir -p $out
-     echo ${cfg.cellName} > $out/ThisCell
--    cat ${cellServDB} ${clientServDB} > $out/CellServDB
-+    cp ${cellServDB} $out/CellServDB
-     echo "${cfg.mountPoint}:${cfg.cache.directory}:${toString cfg.cache.blocks}" > $out/cacheinfo
-   '';
- 
-@@ -62,6 +73,20 @@ in
-         example = "grand.central.org";
-       };
- 
-+      globalCellServDBFile = mkOption {
-+        default = pkgs.fetchurl {
-+          url = "http://dl.central.org/dl/cellservdb/CellServDB.2023-10-31";
-+          sha256 = "sha256-fuVHhTJI5FNwObBkAoTMZvZwVY4YEMTJX8fLpOVkQsU=";
-+        };
-+        type = types.nullOr types.pathInStore;
-+        description = ''
-+          Global CellServDB file to be deployed. Set to `null` to only deploy the
-+          cells in `cellServDB`. Any cells defined in `cellServDB` will override
-+          cells in the global file.
-+        '';
-+        example = lib.literalExpression "./CellServDB";
++      cellServDB = {
++        ${cellName} = lib.mapAttrsToList (_: config: {
++          ip = config.networking.primaryIPAddress;
++          dnsname = "${config.networking.hostName}.${config.networking.domain}";
++        }) nodes;
 +      };
++    in
++    {
++      config = {
++        virtualisation.vlans = [ 1 ];
++        networking.useDHCP = false; # Disable external connectivity
++        networking.domain = cellName;
++        networking.firewall.enable = false;
 +
-       cellServDB = mkOption {
-         default = { };
-         type = cellServDBType cfg.cellName;
-@@ -219,9 +244,7 @@ in
- 
-     environment.etc = {
-       clientCellServDB = {
--        source = pkgs.runCommand "CellServDB" { preferLocalBuild = true; } ''
--          cat ${cellServDB} ${clientServDB} > $out
--        '';
-+        source = cellServDB;
-         target = "openafs/CellServDB";
-         mode = "0644";
-       };
++        security.krb5 = {
++          enable = true;
++          settings.libdefaults.default_realm = realmName;
++        };
++        services.openafsClient = {
++          enable = true;
++          inherit cellName;
++          cellServDB = cellServDB // {
++            "grand.central.org" = [
++              {
++                ip = "1.1.1.1";
++                dnsname = "one.grand.central.org";
++              }
++            ];
++          };
++        };
++        services.openafsServer = {
++          enable = true;
++          inherit cellName cellServDB;
++        };
++        security.krb5.settings.realms.${realmName} = {
++          admin_server = nodes.a.networking.primaryIPAddress;
++          kdc = [ nodes.a.networking.primaryIPAddress ];
++        };
++      };
++    };
++  nodes.a = {
++    services.kerberos_server = {
++      enable = true;
++      settings.realms."CELL.COM".acl = [
++        {
++          principal = "admin";
++          access = [
++            "add"
++            "cpw"
++          ];
++        }
++      ];
++    };
++  };
++  nodes.b = { };
++
++  testScript = ''
++    import re
++
++    def setup_kdc(machine):
++      # Set up realm
++      machine.succeed(
++        "kdb5_util create -s -r CELL.COM -P master_key",
++        "systemctl restart kadmind.service kdc.service",
++      )
++      for unit in ["kadmind", "kdc"]:
++        machine.wait_for_unit(f"{unit}.service")
++      # Create admin and afs/ principals
++      machine.succeed(
++        "kadmin.local add_principal -randkey admin",
++        "rm -f /tmp/shared/admin.keytab",
++        "kadmin.local ktadd -k /tmp/shared/admin.keytab admin",
++        "kadmin.local add_principal -randkey -e aes256-cts-hmac-sha1-96:normal,aes128-cts-hmac-sha1-96:normal afs/${cellName}",
++      )
++      # Generate a keytab for afs/
++      out = machine.succeed(
++        "rm -f /tmp/shared/rxkad.keytab",
++        "kadmin.local ktadd -k /tmp/shared/rxkad.keytab -e aes256-cts-hmac-sha1-96:normal,aes128-cts-hmac-sha1-96:normal afs/${cellName}",
++      )
++      m = re.search(r"kvno (\d+)", out)
++      assert m
++      kvno = m.group(1)
++      return kvno
++
++    def setup_afs_daemons(machine, kvno):
++      machine.succeed(
++        "mkdir -p /vicepa",
++        "touch /vicepa/AlwaysAttach",
++      )
++      machine.succeed(*(
++        f"asetkey add rxkad_krb5 {kvno} {enctype} /tmp/shared/rxkad.keytab afs/${cellName}"
++        for enctype in (18, 17)
++      ))
++      machine.start_job("openafs-server")
++      machine.wait_until_succeeds("bos adduser localhost admin -localauth")
++
++    start_all()
++    kvno = setup_kdc(a)
++    setup_afs_daemons(a, kvno)
++    setup_afs_daemons(b, kvno)
++    # Create initial 'admin' user
++    # N.B. It can take 60+ seconds before the ptserver has quorum and accepts writes, so try a few times until it succeeds
++    a.wait_until_succeeds("pts createuser -name admin -localauth")
++    a.succeed(
++      "pts adduser admin system:administrators -localauth",
++    )
++    # Create initial volumes
++    a.wait_until_succeeds("vos listvol localhost -localauth")
++    a.succeed(
++      "vos create localhost vicepa root.afs -localauth",
++      "vos create localhost vicepa root.cell -localauth",
++    )
++    # Authenticate and add a file
++    a.succeed(
++      "kinit -k -t /tmp/shared/admin.keytab admin",
++      "aklog",
++      "echo pass > /afs/${cellName}/test.txt",
++    )
++    # Authenticate and read a file
++    b.succeed(
++      "kinit -k -t /tmp/shared/admin.keytab admin",
++      "aklog",
++    )
++    assert b.succeed("cat /afs/${cellName}/test.txt").strip() == "pass"
++
++    # Ensure the global CellServDB can be overridden.
++    assert a.succeed("fs listcells -n | grep grand.central.org").strip() == "Cell grand.central.org on hosts 1.1.1.1."
++  '';
++}

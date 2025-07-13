@@ -1,15 +1,23 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mlt-7.32.0
-Date: Sun, 13 Jul 2025 09:38:49 +0000
-Message-ID: <411302.c3066785137@nixpkgs.nixlore.dev>
-In-Reply-To: <411302@nixpkgs.nixlore.dev>
-References: <411302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: remove propagated-build-inputs when static
+Date: Sun, 13 Jul 2025 13:26:20 +0000
+Message-ID: <411293.rc2203391367@nixpkgs.nixlore.dev>
+In-Reply-To: <411293.patch.a36d61d09903@nixpkgs.nixlore.dev>
+References: <411293@nixpkgs.nixlore.dev> <411293.patch.a36d61d09903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411302#issuecomment-3066785137
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411293#discussion_r2203391367
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andrew-isakov could you test if this issue disappears after applying #421788 (onto master, nixos-unstable or nixos-25.05)?
+> diff --git a/pkgs/tools/package-management/nix/modular/packaging/components.nix b/pkgs/tools/package-management/nix/modular/packaging/components.nix
+> @@ -327,6 +340,7 @@ in
+>      setVersionLayer
+>      mesonBuildLayer
+>      mesonLibraryLayer
+> +    fixupStaticLayer
+
+```suggestion
+```

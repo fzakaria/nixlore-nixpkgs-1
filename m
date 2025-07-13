@@ -1,46 +1,377 @@
-From: "Defelo" <mail@defelo.de>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olivetin: 2025.6.22 -> 2025.7.13
-Date: Sun, 13 Jul 2025 14:08:38 +0000
-Message-ID: <424838.patch.e2d56866a15a@nixpkgs.nixlore.dev>
-In-Reply-To: <424838@nixpkgs.nixlore.dev>
-References: <424838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/by-name/{r,s,t}*: migrate to pyproject = true
+Date: Sun, 13 Jul 2025 14:10:07 +0000
+Message-ID: <424631.c3067070755@nixpkgs.nixlore.dev>
+In-Reply-To: <424631@nixpkgs.nixlore.dev>
+References: <424631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424838/commits/e2d56866a15a7fb94376c7ba202ae198f8f97b19
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424631#issuecomment-3067070755
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/OliveTin/OliveTin/releases/tag/2025.7.13
-Diff: https://github.com/OliveTin/OliveTin/compare/2025.6.22...2025.7.13
----
- pkgs/by-name/ol/olivetin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ol/olivetin/package.nix b/pkgs/by-name/ol/olivetin/package.nix
-index 21eb3657b331..775586a951ff 100644
---- a/pkgs/by-name/ol/olivetin/package.nix
-+++ b/pkgs/by-name/ol/olivetin/package.nix
-@@ -81,18 +81,18 @@ buildGoModule (
- 
-   {
-     pname = "olivetin";
--    version = "2025.6.22";
-+    version = "2025.7.13";
- 
-     src = fetchFromGitHub {
-       owner = "OliveTin";
-       repo = "OliveTin";
-       tag = finalAttrs.version;
--      hash = "sha256-fNE8x0d0lnKVxy4fk3h5QrcWnMKBcxhrxpDbZYTXimc=";
-+      hash = "sha256-/KylnGxamyhrvLNHAIcBUcDWU+Agizg7tlMOv6qnpCI=";
-     };
- 
-     modRoot = "service";
- 
--    vendorHash = "sha256-8rPJoB75de2Y56iyIwdI9HPk7OlCgfMPy28TW1i7+sU=";
-+    vendorHash = "sha256-mI17WV+U4wbcZhSymX4NnxwvHqQNehubrvH9CxXe4/o=";
- 
-     ldflags = [
-       "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424631`
+Commit: `7d571a936cfc366539901f402c4379b187d27e1a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 95 packages built:
+
+- apio
+- apio.dist
+- grml-zsh-config
+- libixp
+- plasticity
+- qgis
+- qgis-ltr
+- r128gain
+- r128gain.dist
+- raiseorlaunch
+- raiseorlaunch.dist
+- rdiff-backup
+- rdiff-backup.dist
+- redfishtool
+- redfishtool.dist
+- regexploit
+- regexploit.dist
+- replacement
+- replacement.dist
+- rfc-bibtex
+- rfc-bibtex.dist
+- ripe-atlas-tools
+- ripe-atlas-tools.dist
+- rivalcfg
+- rivalcfg.dist
+- rmtrash
+- rofi-mpd
+- rofi-mpd.dist
+- s3bro
+- s3bro.dist
+- s4cmd
+- s4cmd.dist
+- safeeyes
+- safeeyes.dist
+- savepagenow
+- savepagenow.dist
+- sca2d
+- sca2d.dist
+- screenkey
+- screenkey.dist
+- seashells
+- seashells.dist
+- semiphemeral
+- semiphemeral.dist
+- seventeenlands
+- seventeenlands.dist
+- sewer
+- sewer.dist
+- sftpman
+- sftpman.dist
+- shot-scraper
+- shot-scraper.dist
+- soco-cli
+- soco-cli.dist
+- sonata
+- sonata.dist
+- sqlite-web
+- sqlite-web.dist
+- swaggerhole
+- swaggerhole.dist
+- swaglyrics
+- swaglyrics.dist
+- syncrclone
+- syncrclone.dist
+- systemd-wait
+- systemd-wait.dist
+- tauon
+- tauon.dist
+- tebreak
+- tebreak.dist
+- terminator
+- terminator.dist
+- termtosvg
+- termtosvg.dist
+- terraform-compliance
+- terraform-compliance.dist
+- thonny
+- thonny.dist
+- thunderbolt
+- timetagger_cli
+- timetagger_cli.dist
+- tinyprog
+- tinyprog.dist
+- tockloader
+- tockloader.dist
+- trash-cli
+- trash-cli.dist
+- tuir
+- tuir.dist
+- tvnamer
+- tvnamer.dist
+- txt2tags
+- txt2tags.dist
+- wmii
+- xdgmenumaker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 92 packages built:
+
+- apio
+- apio.dist
+- grml-zsh-config
+- libixp
+- qgis
+- qgis-ltr
+- r128gain
+- r128gain.dist
+- raiseorlaunch
+- raiseorlaunch.dist
+- rdiff-backup
+- rdiff-backup.dist
+- redfishtool
+- redfishtool.dist
+- regexploit
+- regexploit.dist
+- replacement
+- replacement.dist
+- rfc-bibtex
+- rfc-bibtex.dist
+- ripe-atlas-tools
+- ripe-atlas-tools.dist
+- rivalcfg
+- rivalcfg.dist
+- rmtrash
+- rofi-mpd
+- rofi-mpd.dist
+- s3bro
+- s3bro.dist
+- s4cmd
+- s4cmd.dist
+- safeeyes
+- safeeyes.dist
+- savepagenow
+- savepagenow.dist
+- sca2d
+- sca2d.dist
+- screenkey
+- screenkey.dist
+- seashells
+- seashells.dist
+- semiphemeral
+- semiphemeral.dist
+- seventeenlands
+- seventeenlands.dist
+- sewer
+- sewer.dist
+- sftpman
+- sftpman.dist
+- shot-scraper
+- shot-scraper.dist
+- soco-cli
+- soco-cli.dist
+- sonata
+- sonata.dist
+- sqlite-web
+- sqlite-web.dist
+- swaggerhole
+- swaggerhole.dist
+- swaglyrics
+- swaglyrics.dist
+- syncrclone
+- syncrclone.dist
+- systemd-wait
+- systemd-wait.dist
+- tauon
+- tauon.dist
+- terminator
+- terminator.dist
+- termtosvg
+- termtosvg.dist
+- terraform-compliance
+- terraform-compliance.dist
+- thonny
+- thonny.dist
+- thunderbolt
+- timetagger_cli
+- timetagger_cli.dist
+- tinyprog
+- tinyprog.dist
+- tockloader
+- tockloader.dist
+- trash-cli
+- trash-cli.dist
+- tuir
+- tuir.dist
+- tvnamer
+- tvnamer.dist
+- txt2tags
+- txt2tags.dist
+- wmii
+- xdgmenumaker
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 73 packages built:
+
+- apio
+- apio.dist
+- grml-zsh-config
+- libixp
+- r128gain
+- r128gain.dist
+- rdiff-backup
+- rdiff-backup.dist
+- redfishtool
+- redfishtool.dist
+- regexploit
+- regexploit.dist
+- replacement
+- replacement.dist
+- rfc-bibtex
+- rfc-bibtex.dist
+- ripe-atlas-tools
+- ripe-atlas-tools.dist
+- rivalcfg
+- rivalcfg.dist
+- rmtrash
+- rofi-mpd
+- rofi-mpd.dist
+- s3bro
+- s3bro.dist
+- s4cmd
+- s4cmd.dist
+- savepagenow
+- savepagenow.dist
+- sca2d
+- sca2d.dist
+- seashells
+- seashells.dist
+- semiphemeral
+- semiphemeral.dist
+- seventeenlands
+- seventeenlands.dist
+- sewer
+- sewer.dist
+- sftpman
+- sftpman.dist
+- shot-scraper
+- shot-scraper.dist
+- soco-cli
+- soco-cli.dist
+- sqlite-web
+- sqlite-web.dist
+- swaggerhole
+- swaggerhole.dist
+- swaglyrics
+- swaglyrics.dist
+- syncrclone
+- syncrclone.dist
+- termtosvg
+- termtosvg.dist
+- terraform-compliance
+- terraform-compliance.dist
+- thonny
+- thonny.dist
+- timetagger_cli
+- timetagger_cli.dist
+- tinyprog
+- tinyprog.dist
+- tockloader
+- tockloader.dist
+- trash-cli
+- trash-cli.dist
+- tuir
+- tuir.dist
+- tvnamer
+- tvnamer.dist
+- txt2tags
+- txt2tags.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 73 packages built:
+
+- apio
+- apio.dist
+- grml-zsh-config
+- libixp
+- r128gain
+- r128gain.dist
+- rdiff-backup
+- rdiff-backup.dist
+- redfishtool
+- redfishtool.dist
+- regexploit
+- regexploit.dist
+- replacement
+- replacement.dist
+- rfc-bibtex
+- rfc-bibtex.dist
+- ripe-atlas-tools
+- ripe-atlas-tools.dist
+- rivalcfg
+- rivalcfg.dist
+- rmtrash
+- rofi-mpd
+- rofi-mpd.dist
+- s3bro
+- s3bro.dist
+- s4cmd
+- s4cmd.dist
+- savepagenow
+- savepagenow.dist
+- sca2d
+- sca2d.dist
+- seashells
+- seashells.dist
+- semiphemeral
+- semiphemeral.dist
+- seventeenlands
+- seventeenlands.dist
+- sewer
+- sewer.dist
+- sftpman
+- sftpman.dist
+- shot-scraper
+- shot-scraper.dist
+- soco-cli
+- soco-cli.dist
+- sqlite-web
+- sqlite-web.dist
+- swaggerhole
+- swaggerhole.dist
+- swaglyrics
+- swaglyrics.dist
+- syncrclone
+- syncrclone.dist
+- termtosvg
+- termtosvg.dist
+- terraform-compliance
+- terraform-compliance.dist
+- thonny
+- thonny.dist
+- timetagger_cli
+- timetagger_cli.dist
+- tinyprog
+- tinyprog.dist
+- tockloader
+- tockloader.dist
+- trash-cli
+- trash-cli.dist
+- tuir
+- tuir.dist
+- tvnamer
+- tvnamer.dist
+- txt2tags
+- txt2tags.dist

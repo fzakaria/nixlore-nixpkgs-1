@@ -1,17 +1,31 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binaryninja-free: 5.0.7486 -> 5.0.7648
-Date: Sun, 13 Jul 2025 11:12:20 +0000
-Message-ID: <424453.c3066978645@nixpkgs.nixlore.dev>
-In-Reply-To: <424453@nixpkgs.nixlore.dev>
-References: <424453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/meilisearch: generic settings; handle secrets better. + fix racy test
+Date: Sun, 13 Jul 2025 11:36:07 +0000
+Message-ID: <424481.rc2203359691@nixpkgs.nixlore.dev>
+In-Reply-To: <424481.patch.5a8660f10fd1@nixpkgs.nixlore.dev>
+References: <424481@nixpkgs.nixlore.dev> <424481.patch.5a8660f10fd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424453#issuecomment-3066978645
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424481#discussion_r2203359691
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I'll revert the `requireFile` change, thank you for the extensive explanation.
+> diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+> @@ -28,106 +100,86 @@ in
+> [...]
+> +          Use `services.meilisearch.masterKeyFile` instead.
+> +        '';
+> +      }
+> +    ];
+> +
+> +    services.meilisearch.settings = {
+> +      # we use `listenAddress` and `listenPort` to derive the `http_addr` setting.
+> +      # this is the only setting we treat like this; it's done because Misskey/Sharkey needs separate host,port for no good reason.
 
-However, do expect a PR (soon) that will make the error message fall back to `fullName`. :^)
+Not sure what is the best solution here, but how about something like
+
+" because other dependent services  Misskey/Sharkey need separate host,port for no good reason"
+
+Just to give more context to people coming here who might have no idea what those are.

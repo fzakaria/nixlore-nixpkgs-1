@@ -1,54 +1,59 @@
-From: "RichardJActon" <RichardJActon@users.noreply.github.com>
+From: "Richard J. Acton" <richardjacton@richardjacton.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ia-writer-mono: init at 0-unstable-2023-06-16
-Date: Sun, 13 Jul 2025 11:57:17 +0000
-Message-ID: <424810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ia-writer-mono: init at 0-unstable-2023-06-16
+Date: Sun, 13 Jul 2025 11:57:18 +0000
+Message-ID: <424810.patch.e1d28ae48680@nixpkgs.nixlore.dev>
+In-Reply-To: <424810@nixpkgs.nixlore.dev>
+References: <424810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424810/commits/e1d28ae48680298adaf1b58f97c5453623218ec8
 X-GitHub-Login: RichardJActon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new package for the iA Writer Mono Font `ia-writer-mono`. I recently wanted to use this font in a project and noticed that two other fonts in this family are packaged, Duospace & Quattro, but this one was not so I thought I'd add it.
-
-I've based the package of the existing packages for the other fonts in this family that originate from the same repo and just updated the version and changed the names/paths for this font.
-
-(This is a first time contribution so thought I try something that seems simple to learn the process.)
-
-## Things done
-
-I performed a simple manual test of the build locally, it successfully copies the files to the expected location - which is all that I think a font package needs to do.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ia/ia-writer-mono/package.nix | 34 ++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ia/ia-writer-mono/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424810
-base-commit: 790c37312111a3a809f2b97a8b527c8fcee2771a
+diff --git a/pkgs/by-name/ia/ia-writer-mono/package.nix b/pkgs/by-name/ia/ia-writer-mono/package.nix
+new file mode 100644
+index 000000000000..0239d3170c0c
+--- /dev/null
++++ b/pkgs/by-name/ia/ia-writer-mono/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "ia-writer-mono";
++  version = "0-unstable-2023-06-16";
++
++  src = fetchFromGitHub {
++    owner = "iaolo";
++    repo = "iA-Fonts";
++    rev = "f32c04c3058a75d7ce28919ce70fe8800817491b";
++    hash = "sha256-2T165nFfCzO65/PIHauJA//S+zug5nUwPcg8NUEydfc=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/fonts/truetype
++    cp iA\ Writer\ Mono/Variable/*.ttf $out/share/fonts/truetype
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "iA Writer Mono Typeface";
++    homepage = "https://ia.net/topics/in-search-of-the-perfect-writing-font";
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.richardjacton ];
++  };
++}

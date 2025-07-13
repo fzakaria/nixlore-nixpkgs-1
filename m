@@ -1,19 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orthanc: 1.12.7 -> 1.12.8
-Date: Sun, 13 Jul 2025 19:54:02 +0000
-Message-ID: <424471.r3014295352@nixpkgs.nixlore.dev>
-In-Reply-To: <424471@nixpkgs.nixlore.dev>
-References: <424471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Netdata make package upstream aligned
+Date: Sun, 13 Jul 2025 20:04:05 +0000
+Message-ID: <424414.rc2203509440@nixpkgs.nixlore.dev>
+In-Reply-To: <424414.rc2202039943@nixpkgs.nixlore.dev>
+References: <424414@nixpkgs.nixlore.dev> <424414.rc2202039943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424471#pullrequestreview-3014295352
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424414#discussion_r2203509440
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -334,21 +336,28 @@ in
+>          config.environment.etc."netdata/netdata.conf".source
+>          config.environment.etc."netdata/conf.d".source
+>        ];
+> +      script = lib.concatLines [
 
-Approved automatically following the successful run of `nixpkgs-review`.
+@rhoriguchi I will rebase/drop the other commits as it gets merged - otherwise this PR would need refactoring afterwards. Please discard the first commit.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Thank you for testing.

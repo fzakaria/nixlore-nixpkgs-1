@@ -1,17 +1,27 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "RichardJActon" <RichardJActon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighthouse: 7.0.1 -> 7.1.0
-Date: Sun, 13 Jul 2025 21:14:08 +0000
-Message-ID: <424779.r3014313328@nixpkgs.nixlore.dev>
-In-Reply-To: <424779@nixpkgs.nixlore.dev>
-References: <424779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ia-writer-mono: init at 0-unstable-2023-06-16
+Date: Sun, 13 Jul 2025 21:14:19 +0000
+Message-ID: <424810.rc2203525458@nixpkgs.nixlore.dev>
+In-Reply-To: <424810.rc2203464769@nixpkgs.nixlore.dev>
+References: <424810@nixpkgs.nixlore.dev> <424810.rc2203464769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424779#pullrequestreview-3014313328
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424810#discussion_r2203525458
+X-GitHub-Login: RichardJActon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ia/ia-writer-mono/package.nix b/pkgs/by-name/ia/ia-writer-mono/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "iA Writer Mono Typeface";
+> +    homepage = "https://ia.net/topics/in-search-of-the-perfect-writing-font";
+> +    license = licenses.ofl;
+> +    platforms = platforms.all;
+> +    maintainers = [ ];
+> +  };
 
-Reviewed-by: centromere <centromere@users.noreply.github.com>
+Thanks @langsjo good to know about avoiding `with lib`

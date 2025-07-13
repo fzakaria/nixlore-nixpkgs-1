@@ -1,113 +1,47 @@
-From: "barsikus007" <barsikus007@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: telegram-desktop: WebApp crashes whole app
-Date: Sun, 13 Jul 2025 17:27:58 +0000
-Message-ID: <424868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rehex: 0.63.0 -> 0.63.2
+Date: Sun, 13 Jul 2025 17:33:17 +0000
+Message-ID: <424869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424868
-X-GitHub-Login: barsikus007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424869
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
 
-- Unstable (25.11)
+## Things done
 
-### Describe the bug
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
-ayugram-desktop (and probably telegram-desktop itself), crashes, when any WebApp is opened [OG repo bug report](https://github.com/telegramdesktop/tdesktop/issues/29236)
-
-one is workarounds is to pass GDK_GL=disable variable like this: `GDK_GL=disable ayugram-desktop` (so, possible fix is to embed this var in package, or to make it toggle-able)
-
-as it is, probably, telegram-desktop bug, I'll mention its maintainers, if confirmed
-
-### Steps to reproduce
-
-same as in #227930 
-1. Open a chat with the demo bot [@DurgerKingBot](https://t.me/durgerkingbot).
-2. Click the "Order Food" 
-3. telegram-desktop crashes
-
-### Expected behaviour
-
-no crash
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-# ayugram-desktop crashes with log like this:
-
-QWindow::setWindowStates does not accept Qt::WindowActive
-
-(.ayugram-desktop-wrapped:855062): Gdk-CRITICAL **: 20:11:58.624: gdk_monitor_get_workarea: assertion 'GDK_IS_MONITOR (monitor)' failed
-
-(.ayugram-desktop-wrapped:855062): Gdk-CRITICAL **: 20:11:58.655: gdk_monitor_get_workarea: assertion 'GDK_IS_MONITOR (monitor)' failed
-
-(.ayugram-desktop-wrapped:855062): Gdk-CRITICAL **: 20:11:58.997: gdk_monitor_get_workarea: assertion 'GDK_IS_MONITOR (monitor)' failed
-
-(.ayugram-desktop-wrapped:855062): Gdk-CRITICAL **: 20:11:58.999: gdk_monitor_get_workarea: assertion 'GDK_IS_MONITOR (monitor)' failed
-Gdk-Message: 20:12:10.585: Error reading events from display: Broken pipe
-Gdk-Message: 20:12:10.585: Error flushing display: Connection reset by peer
-zsh: segmentation fault (core dumped)  ayugram-desktop
-
-
-# with environment variable set it prints this:
-
-QWindow::setWindowStates does not accept Qt::WindowActive
-
-(.ayugram-desktop-wrapped:860830): Gdk-CRITICAL **: 20:20:53.184: gdk_monitor_get_workarea: assertion 'GDK_IS_MONITOR (monitor)' failed
-
-(.ayugram-desktop-wrapped:860830): Gdk-CRITICAL **: 20:20:53.211: gdk_monitor_get_workarea: assertion 'GDK_IS_MONITOR (monitor)' failed
-
-** (.ayugram-desktop-wrapped:860830): WARNING **: 20:20:53.211: Disabled hardware acceleration because GTK failed to initialize GL: GL support disabled via GDK_DEBUG.
-
-(.ayugram-desktop-wrapped:860830): Gdk-CRITICAL **: 20:20:53.564: gdk_monitor_get_workarea: assertion 'GDK_IS_MONITOR (monitor)' failed
-
-(.ayugram-desktop-wrapped:860830): Gdk-CRITICAL **: 20:20:53.565: gdk_monitor_get_workarea: assertion 'GDK_IS_MONITOR (monitor)' failed
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-```sh
-:) nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.4-xanmod1, NixOS, 25.05 (Warbler), 25.05.20250710.10e6872`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/f4989aa56frar4hhr107kg3dxmvv4g9h-source`
-```
-
-### Notify maintainers
-
-@kaeeraa 
-@s0me1newithhand7s 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/424868
+GitHub: https://github.com/NixOS/nixpkgs/pull/424869
+base-commit: 9897dbd7f7751d50e26597fd8d16402f39d07477

@@ -1,19 +1,23 @@
-From: "1randomguy" <1randomguy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ddclient: generic secrets
-Date: Sun, 13 Jul 2025 19:44:49 +0000
-Message-ID: <423898.c3067265378@nixpkgs.nixlore.dev>
-In-Reply-To: <423898@nixpkgs.nixlore.dev>
-References: <423898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Move in-tree kernel modules to separate derivation output
+Date: Sun, 13 Jul 2025 20:19:18 +0000
+Message-ID: <423933.rc2203512550@nixpkgs.nixlore.dev>
+In-Reply-To: <423933.patch.f71277d66db8@nixpkgs.nixlore.dev>
+References: <423933@nixpkgs.nixlore.dev> <423933.patch.f71277d66db8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423898#issuecomment-3067265378
-X-GitHub-Login: 1randomguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423933#discussion_r2203512550
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw when using `configFile` it also removes the setting for the changed cache file location (the default makes it crash), so when writing my config I not only had to know the ddclinet config format, but also the peculiarities of nixos (and ended up looking inside the nix source code of this very module to figure that out).
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -439,10 +449,13 @@ lib.makeOverridable (
+>            if [ -z "''${dontStrip-}" ]; then
+>              installFlagsArray+=("INSTALL_MOD_STRIP=1")
+>            fi
+> +
+> +          installFlagsArray+=("INSTALL_MOD_PATH=''${outputs[modules]}")
 
-So in my opinion knowing the ddclient config format for the credentials is a much lower hurdle than that, so having a `secretFile` would have simplified the process a lot for me.
-
-Ultimately it's a design question, but if you don't want a generic `secretFile` it ultimately forces you into knowing all possible options that ddclient might take and making config options for them.
+This could just be `INSTALL_MOD_PATH=${placeholder "modules"}` in the flags, right? Am I misunderstanding?

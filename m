@@ -1,28 +1,79 @@
 From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kpg@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lisp-modules: import quicklisp dist 2025-06-22
-Date: Sun, 13 Jul 2025 19:35:26 +0000
-Message-ID: <424897.patch.6b3a44663220@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lisp-modules: add nixfmt step
+Date: Sun, 13 Jul 2025 19:35:27 +0000
+Message-ID: <424897.patch.7992efedf07b@nixpkgs.nixlore.dev>
 In-Reply-To: <424897@nixpkgs.nixlore.dev>
 References: <424897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424897/commits/6b3a446632207cec5d0de799cdc605903b6c601d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424897/commits/7992efedf07bcb443c2bb885d992066475064772
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-State after import: 646 out of 4717 packages fail to build.
-
-Added release note.
+Recently the imported.nix file was re-formatted using nixfmt. Adding that step
+to the QL import script, to keep up the spirit. Keeps diffs smaller.
 ---
- doc/release-notes/rl-2511.section.md       |    2 +
- pkgs/development/lisp-modules/imported.nix | 9434 ++++++++++----------
- 2 files changed, 4935 insertions(+), 4501 deletions(-)
+ .../development/lisp-modules/import/main.lisp |  6 +++-
+ pkgs/development/lisp-modules/shell.nix       | 29 +++++++++++--------
+ 2 files changed, 22 insertions(+), 13 deletions(-)
 
-[nixlore: this patch is 798429 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-diff --git a/pkgs/development/lisp-modules/imported.nix b/pkgs/development/lisp-modules/imported.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6b3a446632207cec5d0de799cdc605903b6c601d.patch
+diff --git a/pkgs/development/lisp-modules/import/main.lisp b/pkgs/development/lisp-modules/import/main.lisp
+index 2ab754d05a4c..6671b8f22b4f 100644
+--- a/pkgs/development/lisp-modules/import/main.lisp
++++ b/pkgs/development/lisp-modules/import/main.lisp
+@@ -48,8 +48,12 @@
+   (format t "Dumped nix file to ~a~%"
+           (truename "imported.nix")))
+ 
++(defun run-nix-formatter ()
++  (uiop:run-program '("nixfmt" "imported.nix")))
++
+ (defun main ()
+   (format t "~%")
+   (init-quicklisp)
+   (run-importers)
+-  (gen-nix-file))
++  (gen-nix-file)
++  (run-nix-formatter))
+diff --git a/pkgs/development/lisp-modules/shell.nix b/pkgs/development/lisp-modules/shell.nix
+index 85b79bcbff6f..811e8d3c1d28 100644
+--- a/pkgs/development/lisp-modules/shell.nix
++++ b/pkgs/development/lisp-modules/shell.nix
+@@ -1,18 +1,23 @@
+ let
+   pkgs = import ../../../. { };
++  inherit (pkgs) mkShellNoCC sbcl nixfmt-rfc-style;
+ in
+-pkgs.mkShell {
+-  nativeBuildInputs = [
+-    (pkgs.sbcl.withPackages (
+-      ps: with ps; [
+-        alexandria
+-        str
+-        dexador
+-        cl-ppcre
+-        sqlite
+-        arrow-macros
+-        jzon
+-      ]
++mkShellNoCC {
++  packages = [
++    nixfmt-rfc-style
++    (sbcl.withPackages (
++      ps:
++      builtins.attrValues {
++        inherit (ps)
++          alexandria
++          str
++          dexador
++          cl-ppcre
++          sqlite
++          arrow-macros
++          jzon
++          ;
++      }
+     ))
+   ];
+ }

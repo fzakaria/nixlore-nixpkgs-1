@@ -1,26 +1,387 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: use HTTPS sources where possible
-Date: Sun, 13 Jul 2025 19:18:55 +0000
-Message-ID: <423837.rc2203498881@nixpkgs.nixlore.dev>
-In-Reply-To: <423837.rc2203437652@nixpkgs.nixlore.dev>
-References: <423837@nixpkgs.nixlore.dev> <423837.rc2203437652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ndindex: 1.9.2 -> 1.10.0
+Date: Sun, 13 Jul 2025 19:28:39 +0000
+Message-ID: <423841.c3067258258@nixpkgs.nixlore.dev>
+In-Reply-To: <423841@nixpkgs.nixlore.dev>
+References: <423841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423837#discussion_r2203498881
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423841#issuecomment-3067258258
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rott/package.nix b/pkgs/by-name/ro/rott/package.nix
-> @@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
->        })
->      ]
->      ++ lib.optional withSharewareData (fetchzip {
-> -      url = "http://icculus.org/rott/share/1rott13.zip";
-> +      url = "https://icculus.org/rott/share/1rott13.zip";
->        hash = "sha256-l0pP+mNPAabGh7LZrwcB6KOhPRSycrZpAlPVTyDXc6Y=";
->        stripRoot = false;
->      });
+## `nixpkgs-review` result for [#423841](https://github.com/NixOS/nixpkgs/pull/423841)
 
-There are a few of them, which made the verificaiton testing process painful, sorry about that. That became a little bit off a mess. I probably shouldn't have touched optional/conditional dependencies.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423841 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16250168593
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 91 packages built:
+
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.dm-sonnet
+- python312Packages.dm-sonnet.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.h5io
+- python312Packages.h5io.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.mne
+- python312Packages.mne.dist
+- python312Packages.ndindex
+- python312Packages.ndindex.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python312Packages.tensorflow-datasets
+- python312Packages.tensorflow-datasets.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.h5io
+- python313Packages.h5io.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.mne
+- python313Packages.mne.dist
+- python313Packages.ndindex
+- python313Packages.ndindex.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+
+---
+### `aarch64-linux`
+
+  :x: 30 packages failed to build:
+
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- tocpdf
+- tocpdf.dist
+
+  :white_check_mark: 52 packages built:
+
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.h5io
+- python312Packages.h5io.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.mne
+- python312Packages.mne.dist
+- python312Packages.ndindex
+- python312Packages.ndindex.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.h5io
+- python313Packages.h5io.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.mne
+- python313Packages.mne.dist
+- python313Packages.ndindex
+- python313Packages.ndindex.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 83 packages built:
+
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.h5io
+- python312Packages.h5io.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.mne
+- python312Packages.mne.dist
+- python312Packages.ndindex
+- python312Packages.ndindex.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.h5io
+- python313Packages.h5io.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.mne
+- python313Packages.mne.dist
+- python313Packages.ndindex
+- python313Packages.ndindex.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 83 packages built:
+
+- python312Packages.apptools
+- python312Packages.apptools.dist
+- python312Packages.blosc2
+- python312Packages.blosc2.dist
+- python312Packages.deepdish
+- python312Packages.deepdish.dist
+- python312Packages.envisage
+- python312Packages.envisage.dist
+- python312Packages.flammkuchen
+- python312Packages.flammkuchen.dist
+- python312Packages.h5io
+- python312Packages.h5io.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+- python312Packages.mdtraj
+- python312Packages.mdtraj.dist
+- python312Packages.mlcroissant
+- python312Packages.mlcroissant.dist
+- python312Packages.mne
+- python312Packages.mne.dist
+- python312Packages.ndindex
+- python312Packages.ndindex.dist
+- python312Packages.pandantic
+- python312Packages.pandantic.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist
+- python312Packages.pandera
+- python312Packages.pandera.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+- python312Packages.pyseries
+- python312Packages.pyseries.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- python312Packages.tables
+- python312Packages.tables.dist
+- python312Packages.unstructured-inference
+- python312Packages.unstructured-inference.dist
+- python313Packages.apptools
+- python313Packages.apptools.dist
+- python313Packages.blosc2
+- python313Packages.blosc2.dist
+- python313Packages.deepdish
+- python313Packages.deepdish.dist
+- python313Packages.envisage
+- python313Packages.envisage.dist
+- python313Packages.flammkuchen
+- python313Packages.flammkuchen.dist
+- python313Packages.h5io
+- python313Packages.h5io.dist
+- python313Packages.layoutparser
+- python313Packages.layoutparser.dist
+- python313Packages.mdtraj
+- python313Packages.mdtraj.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.mne
+- python313Packages.mne.dist
+- python313Packages.ndindex
+- python313Packages.ndindex.dist
+- python313Packages.pandantic
+- python313Packages.pandantic.dist
+- python313Packages.pandas-stubs
+- python313Packages.pandas-stubs.dist
+- python313Packages.pandera
+- python313Packages.pandera.dist
+- python313Packages.pdfplumber
+- python313Packages.pdfplumber.dist
+- python313Packages.pyseries
+- python313Packages.pyseries.dist
+- python313Packages.stytra
+- python313Packages.stytra.dist
+- python313Packages.tables
+- python313Packages.tables.dist
+- python313Packages.unstructured-inference
+- python313Packages.unstructured-inference.dist
+- tocpdf
+- tocpdf.dist
+- unstructured-api

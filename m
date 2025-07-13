@@ -1,23 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: use HTTPS sources where possible
-Date: Sun, 13 Jul 2025 16:00:32 +0000
-Message-ID: <423837.rc2203435789@nixpkgs.nixlore.dev>
-In-Reply-To: <423837.rc2203434411@nixpkgs.nixlore.dev>
-References: <423837@nixpkgs.nixlore.dev> <423837.rc2203434411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Move in-tree kernel modules to separate derivation output
+Date: Sun, 13 Jul 2025 16:01:59 +0000
+Message-ID: <423933.rc2203436164@nixpkgs.nixlore.dev>
+In-Reply-To: <423933.rc2203373009@nixpkgs.nixlore.dev>
+References: <423933@nixpkgs.nixlore.dev> <423933.rc2203373009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423837#discussion_r2203435789
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423933#discussion_r2203436164
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/molden/package.nix b/pkgs/by-name/mo/molden/package.nix
-> @@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
->      homepage = "http://www3.cmbi.umcn.nl/molden/";
->      license = {
->        fullName = "Free for academic/non-profit use";
-> -      url = "http://www3.cmbi.umcn.nl/molden/CopyRight.html";
-> +      url = "https://www3.cmbi.umcn.nl/molden/CopyRight.html";
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -337,15 +342,20 @@ lib.makeOverridable (
+> [...]
+> -          [
+> -            "INSTALL_PATH=$(out)"
+> -          ]
+> -          ++ (optional isModular "INSTALL_MOD_PATH=$(out)")
+> +          [ "INSTALL_PATH=${placeholder "out"}" ]
+>            ++ optionals buildDTBs [
+>              "dtbs_install"
+>              "INSTALL_DTBS_PATH=$(out)/dtbs"
 
-Just fix it now, no need to delay it.
+How is it incorrect? Does `placeholder` not work with `__structuredAttrs`? Regardless, the change to `placeholder` here is on a piece of code technically not handled by the intended change of my PR, so I will change back to the `$(out)` style.

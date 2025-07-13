@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.play: 0-unstable-2025-07-01 -> 0-unstable-2025-07-09
-Date: Sun, 13 Jul 2025 09:49:11 +0000
-Message-ID: <424745.merged.1752400151@nixpkgs.nixlore.dev>
-In-Reply-To: <424745@nixpkgs.nixlore.dev>
-References: <424745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] qt6.qtwebengine: fix build on darwin
+Date: Sun, 13 Jul 2025 09:53:03 +0000
+Message-ID: <424794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424745
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424794
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d530b62ce58ace6b61ad83bc8b6f2efeea309ef0.
+Bot-based backport to `release-25.05`, triggered by a label in #424034.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424794
+base-commit: 6a38039cce6754c3eef6136d208d1104aaef3a0c

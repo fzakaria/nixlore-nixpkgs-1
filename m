@@ -1,48 +1,77 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightdm: use regular gettext to fix build
-Date: Sun, 13 Jul 2025 18:17:01 +0000
-Message-ID: <424874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightdm: use regular gettext to fix build
+Date: Sun, 13 Jul 2025 18:17:02 +0000
+Message-ID: <424874.patch.c0e0c0351bbb@nixpkgs.nixlore.dev>
+In-Reply-To: <424874@nixpkgs.nixlore.dev>
+References: <424874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424874/commits/c0e0c0351bbbc06b114b34cd015cceec51fa75ef
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`glib` gettext is deprecated and currently broken. This fixes the build by using regular gettext instead.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+`glib` gettext is deprecated and currently broken.
+This fixes the build by using regular gettext instead.
 ---
+ .../display-managers/lightdm/default.nix            | 11 +++++++----
+ .../lightdm/use-regular-gettext.patch               | 13 +++++++++++++
+ 2 files changed, 20 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/applications/display-managers/lightdm/use-regular-gettext.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424874
-base-commit: eb35e32444d75a72c989be2324a4f4f706921515
+diff --git a/pkgs/applications/display-managers/lightdm/default.nix b/pkgs/applications/display-managers/lightdm/default.nix
+index 802f200440dd..32b6ae0e0c2f 100644
+--- a/pkgs/applications/display-managers/lightdm/default.nix
++++ b/pkgs/applications/display-managers/lightdm/default.nix
+@@ -8,8 +8,8 @@
+   plymouth,
+   pam,
+   pkg-config,
+-  autoconf,
+-  automake,
++  autoreconfHook,
++  gettext,
+   libtool,
+   libxcb,
+   glib,
+@@ -50,8 +50,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    autoconf
+-    automake
++    autoreconfHook
++    gettext
+     yelp-tools
+     yelp-xsl
+     gobject-introspection
+@@ -88,6 +88,9 @@ stdenv.mkDerivation rec {
+     (replaceVars ./fix-paths.patch {
+       plymouth = "${plymouth}/bin/plymouth";
+     })
++
++    # glib gettext is deprecated and broken, so use regular gettext instead
++    ./use-regular-gettext.patch
+   ];
+ 
+   dontWrapQtApps = true;
+diff --git a/pkgs/applications/display-managers/lightdm/use-regular-gettext.patch b/pkgs/applications/display-managers/lightdm/use-regular-gettext.patch
+new file mode 100644
+index 000000000000..78efed8bf8de
+--- /dev/null
++++ b/pkgs/applications/display-managers/lightdm/use-regular-gettext.patch
+@@ -0,0 +1,13 @@
++diff --git a/configure.ac b/configure.ac
++index 6f2e706f..6307dd59 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -195,6 +195,8 @@ dnl Internationalization
++ dnl ###########################################################################
++ 
++ IT_PROG_INTLTOOL(0.35.0)
+++AM_GNU_GETTEXT([external])
+++AM_GNU_GETTEXT_VERSION([0.21])
++ AC_SUBST(GETTEXT_PACKAGE, lightdm)
++ AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, "$GETTEXT_PACKAGE", Gettext package)
++ 

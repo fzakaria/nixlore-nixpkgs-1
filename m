@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] linux: fix compiler selection
-Date: Sat, 12 Jul 2025 13:28:16 +0000
-Message-ID: <402198.rc2202653057@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jul 2025 18:30:46 +0000
+Message-ID: <402198.rc2203487545@nixpkgs.nixlore.dev>
 In-Reply-To: <402198.rc2202508837@nixpkgs.nixlore.dev>
 References: <402198@nixpkgs.nixlore.dev> <402198.rc2202508837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2202653057
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402198#discussion_r2203487545
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -              ARCH=$kernelArch CROSS_COMPILE=${stdenv.cc.targetPrefix} \
 > -              $makeFlags
 
-Idk, I don't remember why that change is made
+Seems pretty obvious to me — it used to be passed twice, which doesn't make any sense.
+
+Thinking about it some more, it might actually make sense to keep the second one rather than the first, so that it's possible to override the hardcoded flags?

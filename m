@@ -1,25 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix native stdenv build on ppc64
-Date: Sun, 13 Jul 2025 18:31:37 +0000
-Message-ID: <421280.rc2203487746@nixpkgs.nixlore.dev>
-In-Reply-To: <421280.rc2202493069@nixpkgs.nixlore.dev>
-References: <421280@nixpkgs.nixlore.dev> <421280.rc2202493069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reactive-resume: init at 4.4.4
+Date: Sun, 13 Jul 2025 18:53:18 +0000
+Message-ID: <421196.rc2203493078@nixpkgs.nixlore.dev>
+In-Reply-To: <421196.patch.767c2fbf4b69@nixpkgs.nixlore.dev>
+References: <421196@nixpkgs.nixlore.dev> <421196.patch.767c2fbf4b69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280#discussion_r2203487746
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421196#discussion_r2203493078
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -59,6 +59,10 @@ stdenv.mkDerivation rec {
->      # Heap buffer overflow that's been here since coreutils 7.2 in 2009:
->      # https://www.openwall.com/lists/oss-security/2025/05/27/2
->      ./CVE-2025-5278.patch
+> diff --git a/pkgs/by-name/re/reactive-resume/package.nix b/pkgs/by-name/re/reactive-resume/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  };
 > +
-> +    # Fixes test-float-h failure on ppc64 with C23
-> +    # https://lists.gnu.org/archive/html/bug-gnulib/2025-07/msg00021.html
-> +    ./gnulib-float-h-tests-port-to-C23-PowerPC-GCC.patch
+> +  pnpmDeps = pnpm.fetchDeps {
+> +    inherit (finalAttrs) pname version src;
+> +    hash = "sha256-l5cUyAH/Fg/8T3JrneoIrfqkMWBrhIuf1PCIBkb9X4A=";
+> +  };
+> +
+> +  buildInputs = [ openssl.dev ];
 
-Yes please!
+```suggestion
+  buildInputs = [ openssl ];
+```
+stdenv already resolves dev outputs

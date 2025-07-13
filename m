@@ -1,31 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: use override priorities to set SSH_AUTH_SOCK
-Date: Mon, 07 Jul 2025 21:54:43 +0000
-Message-ID: <400878.rc2191066373@nixpkgs.nixlore.dev>
-In-Reply-To: <400878.rc2116711961@nixpkgs.nixlore.dev>
-References: <400878@nixpkgs.nixlore.dev> <400878.rc2116711961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg-full: Prefer libvpl over libmfx for recent ffmpeg versions
+Date: Sun, 13 Jul 2025 15:02:27 +0000
+Message-ID: <400786.c3067099030@nixpkgs.nixlore.dev>
+In-Reply-To: <400786@nixpkgs.nixlore.dev>
+References: <400786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400878#discussion_r2191066373
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400786#issuecomment-3067099030
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-> @@ -226,17 +226,10 @@ in
-> [...]
-> -    assertions = [
-> -      {
-> -        assertion = cfg.agent.enableSSHSupport -> !config.programs.ssh.startAgent;
-> -        message = "You can't use ssh-agent and GnuPG agent with SSH support enabled at the same time!";
-> -      }
-> -    ];
-> +    environment.variables.SSH_AUTH_SOCK = lib.mkIf cfg.agent.enableSSHSupport (
-> +      builtins.addErrorContext "while setting SSH_AUTH_SOCK, did you enable another agent already?" (
-
-> The point of this is to catch the conflict early during eval.
- 
-> the 2 conflicting variable definitions will always throw an error before assertions are run.
-
-This answers my question. Thanks
+Superseded by #424061

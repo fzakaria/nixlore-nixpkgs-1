@@ -1,47 +1,66 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rehex: 0.63.0 -> 0.63.2
-Date: Sun, 13 Jul 2025 17:33:17 +0000
-Message-ID: <424869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rehex: 0.63.0 -> 0.63.2
+Date: Sun, 13 Jul 2025 17:33:18 +0000
+Message-ID: <424869.patch.30ffb1e7c883@nixpkgs.nixlore.dev>
+In-Reply-To: <424869@nixpkgs.nixlore.dev>
+References: <424869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424869/commits/30ffb1e7c883ee704aeb98e3635af5316af1cd07
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/re/rehex/package.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424869
-base-commit: 9897dbd7f7751d50e26597fd8d16402f39d07477
+diff --git a/pkgs/by-name/re/rehex/package.nix b/pkgs/by-name/re/rehex/package.nix
+index 519029d052ba..231036543d19 100644
+--- a/pkgs/by-name/re/rehex/package.nix
++++ b/pkgs/by-name/re/rehex/package.nix
+@@ -15,29 +15,25 @@
+   lua53Packages,
+   perlPackages,
+   gtk3,
++  nix-update-script,
++  wrapGAppsHook3,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rehex";
+-  version = "0.63.0";
++  version = "0.63.2";
+ 
+   src = fetchFromGitHub {
+     owner = "solemnwarning";
+     repo = "rehex";
+     tag = version;
+-    hash = "sha256-wFVAytrcRu3Ezy/VcbmXwl+X96QMa5KimjUoP07hmFg=";
++    hash = "sha256-de92lBnn0tp7Awm6PLJw12GfYohXY9m59XPmw7npvOg=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/solemnwarning/rehex/commit/0cfe145e034019952383ad28a431f552a5567f89.patch";
+-      hash = "sha256-PmqvjAXjqZM1BuqHHyQC5qXubTDYlE3VR1DiCCx3aeU=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     which
++    wrapGAppsHook3
+     zip
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libicns ];
+ 
+@@ -71,6 +67,8 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Reverse Engineers' Hex Editor";
+     longDescription = ''

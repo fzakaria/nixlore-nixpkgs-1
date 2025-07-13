@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rclone-python: 0.1.21 -> 0.1.23
-Date: Sun, 13 Jul 2025 13:12:34 +0000
-Message-ID: <424826.patch.2e332ce335a3@nixpkgs.nixlore.dev>
-In-Reply-To: <424826@nixpkgs.nixlore.dev>
-References: <424826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.4.1 -> 1.4.2
+Date: Sun, 13 Jul 2025 13:13:29 +0000
+Message-ID: <424679.c3067041679@nixpkgs.nixlore.dev>
+In-Reply-To: <424679@nixpkgs.nixlore.dev>
+References: <424679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424826/commits/2e332ce335a3e5d3d1da07db349f73078cb45036
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424679#issuecomment-3067041679
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rclone-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rclone-python/default.nix b/pkgs/development/python-modules/rclone-python/default.nix
-index 6d0a508c3fc2..1b6be818b936 100644
---- a/pkgs/development/python-modules/rclone-python/default.nix
-+++ b/pkgs/development/python-modules/rclone-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "rclone-python";
--  version = "0.1.21";
-+  version = "0.1.23";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Johannes11833";
-     repo = "rclone_python";
-     tag = "v${version}";
--    hash = "sha256-lYrPSDBWGVQmT2/MgzbtZ6hHNZXINCmmFP+ZHFZQDw8=";
-+    hash = "sha256-vvsiXS3uI0TcL+X8+75BQmycrF+EGIgQE1dmGef35rI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424679`
+Commit: `28613796a5b0dc5dd1d7b7503b06dfbd95aec6ab`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate

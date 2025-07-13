@@ -1,79 +1,45 @@
 From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kpg@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lisp-modules: add nixfmt step
-Date: Sun, 13 Jul 2025 19:35:27 +0000
-Message-ID: <424897.patch.7992efedf07b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] sbcl.pkgs.reblocks: fix build after bump
+Date: Sun, 13 Jul 2025 19:35:28 +0000
+Message-ID: <424897.patch.0e19aa4ab51d@nixpkgs.nixlore.dev>
 In-Reply-To: <424897@nixpkgs.nixlore.dev>
 References: <424897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424897/commits/7992efedf07bcb443c2bb885d992066475064772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424897/commits/0e19aa4ab51d576d0c91668d8e29b79ce8fe0f2c
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recently the imported.nix file was re-formatted using nixfmt. Adding that step
-to the QL import script, to keep up the spirit. Keeps diffs smaller.
+added some extra systems which other packages were looking for
 ---
- .../development/lisp-modules/import/main.lisp |  6 +++-
- pkgs/development/lisp-modules/shell.nix       | 29 +++++++++++--------
- 2 files changed, 22 insertions(+), 13 deletions(-)
+ pkgs/development/lisp-modules/packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/lisp-modules/import/main.lisp b/pkgs/development/lisp-modules/import/main.lisp
-index 2ab754d05a4c..6671b8f22b4f 100644
---- a/pkgs/development/lisp-modules/import/main.lisp
-+++ b/pkgs/development/lisp-modules/import/main.lisp
-@@ -48,8 +48,12 @@
-   (format t "Dumped nix file to ~a~%"
-           (truename "imported.nix")))
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+index 9acb067effaf..ea47ea457262 100644
+--- a/pkgs/development/lisp-modules/packages.nix
++++ b/pkgs/development/lisp-modules/packages.nix
+@@ -86,6 +86,21 @@ let
  
-+(defun run-nix-formatter ()
-+  (uiop:run-program '("nixfmt" "imported.nix")))
+       jzon = super.com_dot_inuoe_dot_jzon;
+ 
++      _40ants-routes = super._40ants-routes.overrideLispAttrs (o: {
++        systems = o.systems ++ [ "40ants-routes/handler" ];
++      });
 +
- (defun main ()
-   (format t "~%")
-   (init-quicklisp)
-   (run-importers)
--  (gen-nix-file))
-+  (gen-nix-file)
-+  (run-nix-formatter))
-diff --git a/pkgs/development/lisp-modules/shell.nix b/pkgs/development/lisp-modules/shell.nix
-index 85b79bcbff6f..811e8d3c1d28 100644
---- a/pkgs/development/lisp-modules/shell.nix
-+++ b/pkgs/development/lisp-modules/shell.nix
-@@ -1,18 +1,23 @@
- let
-   pkgs = import ../../../. { };
-+  inherit (pkgs) mkShellNoCC sbcl nixfmt-rfc-style;
- in
--pkgs.mkShell {
--  nativeBuildInputs = [
--    (pkgs.sbcl.withPackages (
--      ps: with ps; [
--        alexandria
--        str
--        dexador
--        cl-ppcre
--        sqlite
--        arrow-macros
--        jzon
--      ]
-+mkShellNoCC {
-+  packages = [
-+    nixfmt-rfc-style
-+    (sbcl.withPackages (
-+      ps:
-+      builtins.attrValues {
-+        inherit (ps)
-+          alexandria
-+          str
-+          dexador
-+          cl-ppcre
-+          sqlite
-+          arrow-macros
-+          jzon
-+          ;
-+      }
-     ))
-   ];
- }
++      reblocks-ui2 = super.reblocks-ui2.overrideLispAttrs (o: {
++        systems = o.systems ++ [
++          "reblocks-ui2/themes/color"
++          "reblocks-ui2/themes/tailwind"
++          "reblocks-ui2/utils/padding"
++          "reblocks-ui2/utils/align"
++          "reblocks-ui2/card"
++          "reblocks-ui2/card/view"
++        ];
++      });
++
+       cl-notify = build-asdf-system {
+         pname = "cl-notify";
+         version = "20080904-138ca7038";

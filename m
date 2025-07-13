@@ -1,31 +1,48 @@
 From: "Ryan Trimble" <mrtrimble2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fix: correct maintainers list formatting in polypane package
-Date: Sun, 13 Jul 2025 22:09:48 +0000
-Message-ID: <424933.patch.844fcc1fcecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] feat: add new maintainers Kilian Valkhof and Ryan Trimble to the maintainer list
+Date: Sun, 13 Jul 2025 22:09:49 +0000
+Message-ID: <424933.patch.96f235091ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <424933@nixpkgs.nixlore.dev>
 References: <424933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424933/commits/844fcc1fcecc3876b2525f1e4af39a5de29f6a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424933/commits/96f235091ee390372fff6e7b07f2a71af7006636
 X-GitHub-Login: mrtrimble
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/polypane/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/by-name/po/polypane/package.nix b/pkgs/by-name/po/polypane/package.nix
-index b8f623db2d50..59f368b5404f 100644
---- a/pkgs/by-name/po/polypane/package.nix
-+++ b/pkgs/by-name/po/polypane/package.nix
-@@ -35,7 +35,7 @@ appimageTools.wrapType2 {
-       A desktop browser for web devs. Preview viewports side-by-side, audit accessibility, SEO and performance. Built to boost productivity and streamline building and testing.
-     '';
-     homepage = "https://polypane.app/";
--    maintainers = with maintainers; [ kilian, mrtrimble ];
-+    maintainers = with maintainers; [ kilian mrtrimble ];
-     platforms = [ "x86_64-linux" ];
-     changelog = "https://polypane.app/docs/changelog/";
-     license = licenses.unfree;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 67a635615292..3cf785cef1d9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13256,6 +13256,12 @@
+     githubId = 464625;
+     name = "Enric Morales";
+   };
++  kilian = {
++    email = "kilian@kilianvalkhof.com";
++    github = "kilian";
++    githubId = 41970;
++    name = "Kilian Valkhof";
++  };
+   kilianar = {
+     email = "mail@kilianar.de";
+     github = "kilianar";
+@@ -17088,6 +17094,12 @@
+     githubId = 48406064;
+     keys = [ { fingerprint = "6FAD DB43 D5A5 FE52 6835  0943 5B33 79E9 81EF 48B1"; } ];
+   };
++  mrtrimble = {
++    name = "Ryan Trimble";
++    email = "mrtrimble2@gmail.com";
++    github = "mrtrimble";
++    githubId = 5217768;
++  };
+   mrVanDalo = {
+     email = "contact@ingolf-wagner.de";
+     github = "mrVanDalo";

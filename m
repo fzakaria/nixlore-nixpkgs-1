@@ -1,17 +1,16 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "toastedcrumpets" <toastedcrumpets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: add option maxCpuCores to limit cpu-usage per backup-job
-Date: Tue, 10 Jun 2025 21:42:02 +0000
-Message-ID: <314668.c2960649906@nixpkgs.nixlore.dev>
-In-Reply-To: <314668@nixpkgs.nixlore.dev>
-References: <314668@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python-qemu-qmp
+Date: Sun, 13 Jul 2025 20:57:03 +0000
+Message-ID: <314829.c3067297238@nixpkgs.nixlore.dev>
+In-Reply-To: <314829@nixpkgs.nixlore.dev>
+References: <314829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314668#issuecomment-2960649906
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314829#issuecomment-3067297238
+X-GitHub-Login: toastedcrumpets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dantefromhell Thanks for the feedback :) Always feel free to pick-up open PRs from me ✌🏻 
-
-Rebased
+@RaitoBezarius 
+Did you find an alternative route to packaging this, as you said in https://github.com/NixOS/nixpkgs/pull/257530? Or should we restart your pull request with the suggested changes?

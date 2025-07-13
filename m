@@ -1,50 +1,72 @@
 From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.fido2: 1.2.0 -> 2.0.0
-Date: Sun, 13 Jul 2025 12:10:51 +0000
-Message-ID: <424816.patch.bc9c74bd1c8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.pynitrokey: 0.8.5 -> 0.9.0
+Date: Sun, 13 Jul 2025 12:10:52 +0000
+Message-ID: <424816.patch.7df3e2e7cd04@nixpkgs.nixlore.dev>
 In-Reply-To: <424816@nixpkgs.nixlore.dev>
 References: <424816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424816/commits/bc9c74bd1c8eec14ac625f9474feaf0d10e9b2ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424816/commits/7df3e2e7cd040fc1e83d1d036e4596d36258d3ec
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Yubico/python-fido2/releases/tag/2.0.0
+https://github.com/Nitrokey/pynitrokey/releases/tag/v0.9.0
 ---
- pkgs/development/python-modules/fido2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/pynitrokey/default.nix          | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
-index 9b08a708cfb1..5a67f1582259 100644
---- a/pkgs/development/python-modules/fido2/default.nix
-+++ b/pkgs/development/python-modules/fido2/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/pynitrokey/default.nix b/pkgs/development/python-modules/pynitrokey/default.nix
+index 1586313a8823..c2e95aa4f44c 100644
+--- a/pkgs/development/python-modules/pynitrokey/default.nix
++++ b/pkgs/development/python-modules/pynitrokey/default.nix
+@@ -1,10 +1,11 @@
+ {
+   lib,
+   buildPythonPackage,
++  pythonOlder,
+   fetchPypi,
+   installShellFiles,
+   libnitrokey,
+-  flit-core,
++  poetry-core,
+   certifi,
+   cffi,
+   click,
+@@ -30,7 +31,7 @@
  
- buildPythonPackage rec {
-   pname = "fido2";
--  version = "1.2.0";
-+  version = "2.0.0";
-   pyproject = true;
+ let
+   pname = "pynitrokey";
+-  version = "0.8.5";
++  version = "0.9.0";
+   mainProgram = "nitropy";
+ in
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.10";
+@@ -40,12 +41,14 @@ buildPythonPackage {
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-45+VkgEi1kKD/aXlWB2VogbnBPpChGv6RmL4aqDTMzs=";
-+    hash = "sha256-MGHNBec7Og72r8O4A9V8gmqi1qlzLRar1ydzYfWOeWQ=";
+-    hash = "sha256-mPhH4IdpKKA9d8sJOGMWpGerzki5qZHFHe4u4ao2RgE=";
++    hash = "sha256-sRyJuyBSJdl+8DJKvhXsy1i8OzHRA7OtNn3KCM+dxuc=";
    };
  
-   build-system = [ poetry-core ];
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
++  disabled = pythonOlder "3.10";
++
+   nativeBuildInputs = [ installShellFiles ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+-  build-system = [ flit-core ];
++  build-system = [ poetry-core ];
  
--  unittestFlagsArray = [ "-v" ];
-+  pytestFlagsArray = [ "-v" "--no-device" ];
+   dependencies = [
+     certifi
+@@ -73,9 +76,6 @@ buildPythonPackage {
  
-   pythonImportsCheck = [ "fido2" ];
+   pythonRelaxDeps = true;
  
+-  # pythonRelaxDepsHook runs in postBuild so cannot be used
+-  pypaBuildFlags = [ "--skip-dependency-check" ];
+-
+   # libnitrokey is not propagated to users of the pynitrokey Python package.
+   # It is only usable from the wrapped bin/nitropy
+   makeWrapperArgs = [ "--set LIBNK_PATH ${lib.makeLibraryPath [ libnitrokey ]}" ];

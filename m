@@ -1,33 +1,33 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.compressai: disable test that fails in the sandbox on Darwin
-Date: Sun, 13 Jul 2025 17:57:43 +0000
-Message-ID: <424873.patch.ff649083b3b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.pylance: disable test that hangs the build on Darwin
+Date: Sun, 13 Jul 2025 17:57:44 +0000
+Message-ID: <424873.patch.73f686de629c@nixpkgs.nixlore.dev>
 In-Reply-To: <424873@nixpkgs.nixlore.dev>
 References: <424873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424873/commits/ff649083b3b20fd2644032d218288d1e9611c50a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424873/commits/73f686de629c0964b2eb65d3e32b7133d597c5d7
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on optional osascript app which isn't in nixpkgs.
 ---
- pkgs/development/python-modules/compressai/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/pylance/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/compressai/default.nix b/pkgs/development/python-modules/compressai/default.nix
-index 2749d88def59..79de2d7596fd 100644
---- a/pkgs/development/python-modules/compressai/default.nix
-+++ b/pkgs/development/python-modules/compressai/default.nix
-@@ -98,6 +98,9 @@ buildPythonPackage rec {
-     # Cause pytest to hang on Darwin after the tests are done
-     "tests/test_eval_model.py"
-     "tests/test_train.py"
-+
-+    # fails in sandbox as it tries to launch a web browser (which fails due to missing `osascript`)
-+    "tests/test_plot.py::test_plot[plotly-ms-ssim-rgb]"
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index 758c3299f513..3213913fe641 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -129,6 +129,10 @@ buildPythonPackage rec {
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     # OSError: LanceError(IO): Resources exhausted: Failed to allocate additional 1245184 bytes for ExternalSorter[0]...
+     "test_merge_insert_large"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Build hangs after all the tests are run due to a torch subprocess not exiting
++    "test_multiprocess_loading"
    ];
  
    meta = {

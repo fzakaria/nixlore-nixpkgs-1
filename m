@@ -1,37 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/14]_gnome-software:_48.2_=E2=86=92_48.3?=
-Date: Sun, 13 Jul 2025 15:50:23 +0000
-Message-ID: <424850.patch.4fed923d2138@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/14]_gnome-user-share:_48.0_=E2=86=92_48.1?=
+Date: Sun, 13 Jul 2025 15:50:24 +0000
+Message-ID: <424850.patch.f1ad3fdb4899@nixpkgs.nixlore.dev>
 In-Reply-To: <424850@nixpkgs.nixlore.dev>
 References: <424850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424850/commits/4fed923d2138ee4669ea9aa91f7b407edd28d930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424850/commits/f1ad3fdb48995bc8c8b40fa2c8b5c47cbc262437
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-software/-/compare/48.2...48.3
+https://gitlab.gnome.org/GNOME/gnome-user-share/-/compare/48.0...48.1
 ---
- pkgs/by-name/gn/gnome-software/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-user-share/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-software/package.nix b/pkgs/by-name/gn/gnome-software/package.nix
-index dda5eef005eb..475449737e09 100644
---- a/pkgs/by-name/gn/gnome-software/package.nix
-+++ b/pkgs/by-name/gn/gnome-software/package.nix
-@@ -48,11 +48,11 @@ in
+diff --git a/pkgs/by-name/gn/gnome-user-share/package.nix b/pkgs/by-name/gn/gnome-user-share/package.nix
+index b49dd59173c8..cb300d5afd47 100644
+--- a/pkgs/by-name/gn/gnome-user-share/package.nix
++++ b/pkgs/by-name/gn/gnome-user-share/package.nix
+@@ -26,11 +26,11 @@ in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-software";
--  version = "48.2";
-+  version = "48.3";
+   pname = "gnome-user-share";
+-  version = "48.0";
++  version = "48.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-software/${lib.versions.major finalAttrs.version}/gnome-software-${finalAttrs.version}.tar.xz";
--    hash = "sha256-q/0wZDqGxl9IhrZ2XrO7YhXJ6gmBfWvRZcUAVokIIsk=";
-+    hash = "sha256-Emlx6LwADdwgAXjI+sj3EU7tQt5KTiASugaz/+cH4jo=";
+     url = "mirror://gnome/sources/gnome-user-share/${lib.versions.major finalAttrs.version}/gnome-user-share-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-tVgFBwGVwvZYQVuc0shbLNFOqYHWGCOlANTWK4v4OAE=";
++    hash = "sha256-grz9TvPqf9eyr3+6mkW0dOF03NgowcS/5/+KLvhYunc=";
    };
  
-   patches = [
+   cargoDeps = rustPlatform.fetchCargoVendor {

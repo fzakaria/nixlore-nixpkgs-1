@@ -1,27 +1,17 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-i18n: init at 2.6.0
-Date: Sun, 13 Jul 2025 09:49:48 +0000
-Message-ID: <424323.rc2203277137@nixpkgs.nixlore.dev>
-In-Reply-To: <424323.rc2202906341@nixpkgs.nixlore.dev>
-References: <424323@nixpkgs.nixlore.dev> <424323.rc2202906341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: add forceWayland flag
+Date: Sun, 13 Jul 2025 09:50:29 +0000
+Message-ID: <424521.r3014034254@nixpkgs.nixlore.dev>
+In-Reply-To: <424521@nixpkgs.nixlore.dev>
+References: <424521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424323#discussion_r2203277137
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424521#pullrequestreview-3014034254
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-i18n/package.nix b/pkgs/by-name/go/go-i18n/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +buildGoModule (finalAttrs: {
-> +  pname = "go-i18n";
-> +  version = "v2.6.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nicksnyder";
-> +    repo = finalAttrs.pname;
-> +    tag = "${finalAttrs.version}";
+Approved.
 
-Thanks, added
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

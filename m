@@ -1,42 +1,48 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scx.full: 1.0.13 -> 1.0.14
-Date: Sun, 13 Jul 2025 20:47:12 +0000
-Message-ID: <424862.c3067293016@nixpkgs.nixlore.dev>
-In-Reply-To: <424862@nixpkgs.nixlore.dev>
-References: <424862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] evcc: 0.204.5 -> 0.205.0
+Date: Sun, 13 Jul 2025 20:49:23 +0000
+Message-ID: <424914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424862#issuecomment-3067293016
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424914
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[johnrtitor@build01:~]$ nix build github:nixos/nixpkgs/refs/pull/424862/merge#nixosTests.scx --print-out-paths
-warning: killing stray builder process 159619 ()...
-warning: killing stray builder process 159696 ()...
-warning: killing stray builder process 159697 ()...
-warning: killing stray builder process 159699 ()...
-warning: killing stray builder process 159700 ()...
-warning: killing stray builder process 159703 ()...
-error: cycle detected in build of '/nix/store/7k4390h4rf4i5dr0yr6v2jnx0k69kmz3-scx_cscheds-1.0.14.drv' in the references of output 'dev' from output 'out'
+https://github.com/evcc-io/evcc/releases/tag/0.205.0
 
-```
+## Things done
 
-Nix info on the Nix community builder.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.37, NixOS, 25.11 (Xantusia), 25.11.20250711.1bd4d0d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/9kjmc1d0zgi9b53nk9dif5965nq3app5-source`
- 
- There wasn't any error as far as I remember the last time I tried this. I guess something changed on the Nix side.
- 
- The only place where it could create a cycle as far I can think of is: https://github.com/NixOS/nixpkgs/blob/9807714d6944a957c2e036f84b0ff8caf9930bc0/pkgs/os-specific/linux/scx/scx_cscheds.nix#L117-L121 where we are building libbpf and the way we are importing these files from the dev output and then using it in rustscheds.
- 
- This had to be done this way as the rust binaries wouldn't run properly without properly linking of the compiled libbpf.
- 
- I am currently busy with real life and exams, so I can not investigate this right now.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424914
+base-commit: 5bc2562019fbbc203b98c57cdc92a433454db083

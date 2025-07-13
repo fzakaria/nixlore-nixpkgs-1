@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiio: 0.24 -> 0.26
-Date: Sun, 13 Jul 2025 21:15:20 +0000
-Message-ID: <420677.merged.1752441320@nixpkgs.nixlore.dev>
-In-Reply-To: <420677@nixpkgs.nixlore.dev>
-References: <420677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ibis-framework: disable duckdb test and implementation test
+Date: Sun, 13 Jul 2025 22:32:05 +0000
+Message-ID: <420628.merged.1752445925@nixpkgs.nixlore.dev>
+In-Reply-To: <420628@nixpkgs.nixlore.dev>
+References: <420628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420677
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420628
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 172caa2b9721ef29a4e22974e31a8af5930d8503.
+Merged into master as 1cf0996c9b92d50ea60e73296dd7f5661e2fed38.

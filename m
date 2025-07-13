@@ -1,50 +1,64 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] meson: use pyproject = true, use --replace-fail
-Date: Sun, 13 Jul 2025 20:45:41 +0000
-Message-ID: <424913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] meson: use python3Packages
+Date: Sun, 13 Jul 2025 20:45:42 +0000
+Message-ID: <424913.patch.f725590ed87a@nixpkgs.nixlore.dev>
+In-Reply-To: <424913@nixpkgs.nixlore.dev>
+References: <424913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424913/commits/f725590ed87aeac239352ad59c0be38b292d3a57
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll eventually remove the legacy `format = "setuptools"` functionality.
-
-Checked the files before and after: only the self-referential store-paths differed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/me/meson/package.nix  | 7 +++++--
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424913
-base-commit: 82df7d5565d769b9d520a93fada182480f6ab5f2
+diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+index 7674462985cc..f0f5792442d0 100644
+--- a/pkgs/by-name/me/meson/package.nix
++++ b/pkgs/by-name/me/meson/package.nix
+@@ -8,13 +8,16 @@
+   llvmPackages,
+   ninja,
+   pkg-config,
+-  python3,
++  python3Packages,
+   replaceVars,
+   writeShellScriptBin,
+   zlib,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++let
++  python3 = python3Packages.python;
++in
++python3Packages.buildPythonApplication rec {
+   pname = "meson";
+   version = "1.8.2";
+   format = "setuptools";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6669372f0255..51cc2c1a8ccf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9043,7 +9043,7 @@ self: super: with self; {
+   meshtastic = callPackage ../development/python-modules/meshtastic { };
+ 
+   meson = toPythonModule (
+-    (pkgs.meson.override { python3 = python; }).overridePythonAttrs (oldAttrs: {
++    (pkgs.meson.override { python3Packages = self; }).overridePythonAttrs (oldAttrs: {
+       # We do not want the setup hook in Python packages because the build is performed differently.
+       setupHook = null;
+     })
+@@ -14817,7 +14817,7 @@ self: super: with self; {
+ 
+   pythonix = callPackage ../development/python-modules/pythonix {
+     nix = pkgs.nixVersions.nix_2_3;
+-    meson = pkgs.meson.override { python3 = self.python; };
++    meson = pkgs.meson.override { python3Packages = self; };
+   };
+ 
+   pythonnet = callPackage ../development/python-modules/pythonnet { };

@@ -1,16 +1,15 @@
-From: "angaz" <angaz@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esphome: riscv-esp needs pip
-Date: Sun, 13 Jul 2025 20:21:05 +0000
-Message-ID: <424905.c3067281126@nixpkgs.nixlore.dev>
-In-Reply-To: <424905@nixpkgs.nixlore.dev>
-References: <424905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmapi: 0.0.30 -> 0.0.31
+Date: Sun, 13 Jul 2025 20:22:40 +0000
+Message-ID: <424884.merged.1752438160@nixpkgs.nixlore.dev>
+In-Reply-To: <424884@nixpkgs.nixlore.dev>
+References: <424884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424905#issuecomment-3067281126
-X-GitHub-Login: angaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424884
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh no, it looks like it's quite an old and unsolved problem:
-https://github.com/NixOS/nixpkgs/issues/133185
+Merged into master as 25b523479235e52df12e836ef3e5c465380691ae.

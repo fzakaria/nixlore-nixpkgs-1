@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name/{u,v,w,x,y,z}*: migrate to pyproject = true
-Date: Sun, 13 Jul 2025 18:48:30 +0000
-Message-ID: <424841.c3067238920@nixpkgs.nixlore.dev>
-In-Reply-To: <424841@nixpkgs.nixlore.dev>
-References: <424841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rollo-x1038: init at 1.8.4
+Date: Sun, 13 Jul 2025 18:51:30 +0000
+Message-ID: <424852.rc2203492581@nixpkgs.nixlore.dev>
+In-Reply-To: <424852.rc2203489592@nixpkgs.nixlore.dev>
+References: <424852@nixpkgs.nixlore.dev> <424852.rc2203489592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424841#issuecomment-3067238920
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424852#discussion_r2203492581
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Personally I think the difference is so trivial and the treewide to convert between the two so easy that I can’t comprehend why anyone would pick the nit.
+> diff --git a/pkgs/by-name/ro/rollo-x1038/package.nix b/pkgs/by-name/ro/rollo-x1038/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 rastertorollo -t $out/lib/cups/filter
+> +    install -Dm644 rollo-x1038.ppd -t $out/share/cups/model
+> +
+> +    runHook postInstall
+> +  '';
 
-I think for somebody on the outside, not dealing with python much, this is not easy to tell. The docs only mention `pyproject = true` - they don't even say `format = ` is a *thing*. At least in the parts that I looked at. So I can see where it's coming from, for sure.
+Now the original `make install` target works properly (initially it wanted to create new dirs inside `cups`, and `./configure` doesn't have an option for that)

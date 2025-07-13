@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.airportsdata: 20250523 -> 20250706
-Date: Sun, 13 Jul 2025 15:35:10 +0000
-Message-ID: <420956.r3014199434@nixpkgs.nixlore.dev>
-In-Reply-To: <420956@nixpkgs.nixlore.dev>
-References: <420956@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lttng-tools
+Date: Sun, 13 Jul 2025 17:33:52 +0000
+Message-ID: <420795.closed.1752428032@nixpkgs.nixlore.dev>
+In-Reply-To: <420795@nixpkgs.nixlore.dev>
+References: <420795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420956#pullrequestreview-3014199434
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420795
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Closed.

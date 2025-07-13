@@ -1,25 +1,16 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modular-services: merge process.argv from executable and args
-Date: Sun, 13 Jul 2025 20:19:33 +0000
-Message-ID: <424881.rc2203512601@nixpkgs.nixlore.dev>
-In-Reply-To: <424881.patch.0ad2b32cac6a@nixpkgs.nixlore.dev>
-References: <424881@nixpkgs.nixlore.dev> <424881.patch.0ad2b32cac6a@nixpkgs.nixlore.dev>
+Subject: Re: esphome: riscv-esp needs pip
+Date: Sun, 13 Jul 2025 20:21:05 +0000
+Message-ID: <424905.c3067281126@nixpkgs.nixlore.dev>
+In-Reply-To: <424905@nixpkgs.nixlore.dev>
+References: <424905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424881#discussion_r2203512601
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424905#issuecomment-3067281126
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/service/portable/service.nix b/nixos/modules/system/service/portable/service.nix
-> @@ -45,19 +45,15 @@ in
->        visible = "shallow";
->      };
->      process = {
-> -      executable = mkOption {
-> -        type = program;
-> +      argv = lib.mkOption {
-> +        type = types.listOf programOrStr;
-
-I don't think I should have used `programOrStr` for anything but the `executable`. It overloads string coercion and that's surprising. (my fault)
+Oh no, it looks like it's quite an old and unsolved problem:
+https://github.com/NixOS/nixpkgs/issues/133185

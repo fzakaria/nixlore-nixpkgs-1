@@ -1,29 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 4.3.8 -> 4.4.0
-Date: Sat, 12 Jul 2025 13:36:37 +0000
-Message-ID: <414502.c3065469051@nixpkgs.nixlore.dev>
-In-Reply-To: <414502@nixpkgs.nixlore.dev>
-References: <414502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: 0.13.0-unstable-2025-05-22 -> 0.13.0-unstable-2025-06-18
+Date: Sun, 13 Jul 2025 12:19:32 +0000
+Message-ID: <414400.c3067014751@nixpkgs.nixlore.dev>
+In-Reply-To: <414400@nixpkgs.nixlore.dev>
+References: <414400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414502#issuecomment-3065469051
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414400#issuecomment-3067014751
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That being said, I wonder wether one day we could have something like this:
-> 
-> ```nix
-> {
->   services.mastodon.settings = {
->     SMTP_HOST = …;
->     DB_HOST = …;
->     …
->   };
-> }
-> ```
-> 
-> This would still enable us to document options and assert their values, but would enable new users to use [upstream documentation](https://docs.joinmastodon.org/admin/config/) to configure their Mastodon instance.
-
-For the record, I opened a PR for this: https://github.com/NixOS/nixpkgs/pull/424594
+okay, seeing that there's now a [load_cell_probe] i am superhyped, and going to do something about breakages

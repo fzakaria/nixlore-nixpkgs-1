@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dart: 3.8.0 -> 3.8.1
-Date: Sun, 13 Jul 2025 13:57:56 +0000
-Message-ID: <423024.merged.1752415076@nixpkgs.nixlore.dev>
-In-Reply-To: <423024@nixpkgs.nixlore.dev>
-References: <423024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdk-sdk: 0.33.0 -> 0.33.1
+Date: Sun, 13 Jul 2025 15:10:56 +0000
+Message-ID: <422780.c3067103761@nixpkgs.nixlore.dev>
+In-Reply-To: <422780@nixpkgs.nixlore.dev>
+References: <422780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423024
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422780#issuecomment-3067103761
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70d302a673498601b569a761320d1fbd93396c2a.
+@orivej FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.

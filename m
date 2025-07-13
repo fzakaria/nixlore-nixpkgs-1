@@ -1,15 +1,15 @@
 From: "boralg" <boralg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] repomix: 1.0.0 -> 1.1.0
-Date: Sun, 13 Jul 2025 20:46:20 +0000
-Message-ID: <424854.c3067292539@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jul 2025 20:46:59 +0000
+Message-ID: <424854.c3067292901@nixpkgs.nixlore.dev>
 In-Reply-To: <424854@nixpkgs.nixlore.dev>
 References: <424854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424854#issuecomment-3067292539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424854#issuecomment-3067292901
 X-GitHub-Login: boralg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I somehow missed it. Thank you for this!
+@NixOS/nixpkgs-merge-bot merge

@@ -1,48 +1,87 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-rebuild-ng: run upgrade_channels with sudo
-Date: Sun, 13 Jul 2025 11:09:14 +0000
-Message-ID: <424802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-rebuild-ng: run upgrade_channels with sudo
+Date: Sun, 13 Jul 2025 11:09:15 +0000
+Message-ID: <424802.patch.d75ba2e8f04a@nixpkgs.nixlore.dev>
+In-Reply-To: <424802@nixpkgs.nixlore.dev>
+References: <424802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424802/commits/d75ba2e8f04a0f80bb9a5eb344235b1a25a3b4e9
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix #424749.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../src/nixos_rebuild/__init__.py                |  2 +-
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py |  8 ++++++--
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py    | 16 ++++++++++------
+ 3 files changed, 17 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424802
-base-commit: 89dc88bf09a22319ca845d1fbf0e99018d4438a7
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index 4208fb3dc1d5..59ba3fd340da 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -281,7 +281,7 @@ def execute(argv: list[str]) -> None:
+     copy_flags = common_flags | vars(args_groups["copy_flags"])
+ 
+     if args.upgrade or args.upgrade_all:
+-        nix.upgrade_channels(bool(args.upgrade_all))
++        nix.upgrade_channels(args.upgrade_all, args.sudo)
+ 
+     action = Action(args.action)
+     # Only run shell scripts from the Nixpkgs tree if the action is
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index 3cee183c96b1..ed989e1b4e24 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -693,7 +693,7 @@ def switch_to_configuration(
+     )
+ 
+ 
+-def upgrade_channels(all_channels: bool = False) -> None:
++def upgrade_channels(all_channels: bool = False, sudo: bool = False) -> None:
+     """Upgrade channels for classic Nix.
+ 
+     It will either upgrade just the `nixos` channel (including any channel
+@@ -705,4 +705,8 @@ def upgrade_channels(all_channels: bool = False) -> None:
+             or channel_path.name == "nixos"
+             or (channel_path / ".update-on-nixos-rebuild").exists()
+         ):
+-            run_wrapper(["nix-channel", "--update", channel_path.name], check=False)
++            run_wrapper(
++                ["nix-channel", "--update", channel_path.name],
++                check=False,
++                sudo=sudo,
++            )
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index 601eea1da212..8078cd2b36c0 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -838,15 +838,19 @@ def test_switch_to_configuration_with_systemd_run(
+ @patch("pathlib.Path.is_dir", autospec=True, return_value=True)
+ def test_upgrade_channels(mock_is_dir: Mock, mock_glob: Mock) -> None:
+     with patch(get_qualified_name(n.run_wrapper, n), autospec=True) as mock_run:
+-        n.upgrade_channels(False)
+-    mock_run.assert_called_once_with(["nix-channel", "--update", "nixos"], check=False)
++        n.upgrade_channels(all_channels=False, sudo=True)
++    mock_run.assert_called_once_with(
++        ["nix-channel", "--update", "nixos"], check=False, sudo=True
++    )
+ 
+     with patch(get_qualified_name(n.run_wrapper, n), autospec=True) as mock_run:
+-        n.upgrade_channels(True)
++        n.upgrade_channels(all_channels=True, sudo=False)
+     mock_run.assert_has_calls(
+         [
+-            call(["nix-channel", "--update", "nixos"], check=False),
+-            call(["nix-channel", "--update", "nixos-hardware"], check=False),
+-            call(["nix-channel", "--update", "home-manager"], check=False),
++            call(["nix-channel", "--update", "nixos"], check=False, sudo=False),
++            call(
++                ["nix-channel", "--update", "nixos-hardware"], check=False, sudo=False
++            ),
++            call(["nix-channel", "--update", "home-manager"], check=False, sudo=False),
+         ]
+     )

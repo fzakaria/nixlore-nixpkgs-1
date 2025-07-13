@@ -1,15 +1,17 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Archipelago_0.6.1_=E2=86=92_0.6.2?=
-Date: Sun, 13 Jul 2025 20:02:55 +0000
-Message-ID: <424891.c3067273294@nixpkgs.nixlore.dev>
-In-Reply-To: <424891@nixpkgs.nixlore.dev>
-References: <424891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devcontainer: 0.78.0 -> 0.80.0
+Date: Sun, 13 Jul 2025 20:03:14 +0000
+Message-ID: <424896.r3014297157@nixpkgs.nixlore.dev>
+In-Reply-To: <424896@nixpkgs.nixlore.dev>
+References: <424896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424891#issuecomment-3067273294
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424896#pullrequestreview-3014297157
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd encourage you to submit a PR if you were able to successfully build it. You can help out and possibly have your update pushed in faster since you'll be directly involved in the merging process.
+Approved.
+
+Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>

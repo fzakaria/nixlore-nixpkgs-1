@@ -1,37 +1,17 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: GE-Proton10-8 -> GE-Proton10-9
-Date: Sun, 13 Jul 2025 12:35:06 +0000
-Message-ID: <424820.patch.046c6aff302f@nixpkgs.nixlore.dev>
-In-Reply-To: <424820@nixpkgs.nixlore.dev>
-References: <424820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generate-config: prefer `/dev/mapper` paths for mounts
+Date: Sun, 13 Jul 2025 12:37:40 +0000
+Message-ID: <424814.c3067023822@nixpkgs.nixlore.dev>
+In-Reply-To: <424814@nixpkgs.nixlore.dev>
+References: <424814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424820/commits/046c6aff302f4e13fcfa155dafea2b4cbd725491
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424814#issuecomment-3067023822
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 050c16dd9de0307a4e1dade8de28d5d68ff6e8b2)
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I believe `sfdisk(8)` can copy partition tables too. But I personally think it’s kind of evil to reuse UUIDs like that, because it after all makes them not so UU any more. Things could get screwy if you have two drives with the same UUIDs and plugged them in simultaneously. So copying over everything verbatim but making sure to wipe the previous device so it’s a clean move, or rotating the UUIDs, are the operations that seem okay to me.
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 4a6e1c0c0a41..bab83e3a3fb2 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
--  version = "GE-Proton10-8";
-+  version = "GE-Proton10-9";
- 
-   src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-cbmOQYWEP/uB2ZoMAbtbeXbOJjxZui0n2U+Tr/OLKjA=";
-+    hash = "sha256-DJ7bRjzJehSFIyBo+oJyyWui+a3udGxc38P9Hw+xU9U=";
-   };
- 
-   dontUnpack = true;
+But yeah I’m okay dropping that commit if it’s controversial; the LUKS change is the real motivator here.

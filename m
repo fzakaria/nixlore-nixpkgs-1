@@ -1,42 +1,81 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ale-py: 0.11.1 -> 0.11.2
-Date: Sun, 13 Jul 2025 12:14:17 +0000
-Message-ID: <424817.patch.e72ba488f1ef@nixpkgs.nixlore.dev>
-In-Reply-To: <424817@nixpkgs.nixlore.dev>
-References: <424817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mergiraf: do not install "mgf_dev"
+Date: Sun, 13 Jul 2025 12:14:50 +0000
+Message-ID: <424807.c3067012511@nixpkgs.nixlore.dev>
+In-Reply-To: <424807@nixpkgs.nixlore.dev>
+References: <424807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424817/commits/e72ba488f1ef68e34e0ed59663a29c6d6a1f72c3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424807#issuecomment-3067012511
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Farama-Foundation/Arcade-Learning-Environment/compare/refs/tags/v0.11.1...refs/tags/v0.11.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/Farama-Foundation/Arcade-Learning-Environment/releases/tag/v0.11.2
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424807`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16248855931
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-424807-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/3nmfgyvbvlx0jllyx24z8s3z68y0820q-mergiraf-0.11.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-424807-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/9cyngiyvxg0fh1fgamqfhvgm9ymjk7az-mergiraf-0.11.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-424807-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/72d5r3d4ff0nm3af2sz5a80iwcqlr4bk-mergiraf-0.11.0
+```
 ---
- pkgs/development/python-modules/ale-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/ale-py/default.nix b/pkgs/development/python-modules/ale-py/default.nix
-index 7c9d147d03ea..6977ece2f648 100644
---- a/pkgs/development/python-modules/ale-py/default.nix
-+++ b/pkgs/development/python-modules/ale-py/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage rec {
-   pname = "ale-py";
--  version = "0.11.1";
-+  version = "0.11.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Farama-Foundation";
-     repo = "Arcade-Learning-Environment";
-     tag = "v${version}";
--    hash = "sha256-VrPc3i1VYuThKdQn/wimNzMHNmPIAdTxbh2tuJb4YJY=";
-+    hash = "sha256-4IkjW8HX21uBEHFtb3qETxco6FfDMgLbG1BDHWwvn58=";
-   };
- 
-   build-system = [
+  :white_check_mark: 1 package built:
+
+- mergiraf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mergiraf
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mergiraf
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- mergiraf

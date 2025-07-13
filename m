@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylitterbot: 2024.2.1 -> 2024.2.2
-Date: Sun, 13 Jul 2025 17:39:57 +0000
-Message-ID: <424871.patch.5ee1a5f186f7@nixpkgs.nixlore.dev>
-In-Reply-To: <424871@nixpkgs.nixlore.dev>
-References: <424871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: run upgrade_channels with sudo
+Date: Sun, 13 Jul 2025 17:44:53 +0000
+Message-ID: <424802.c3067190484@nixpkgs.nixlore.dev>
+In-Reply-To: <424802@nixpkgs.nixlore.dev>
+References: <424802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424871/commits/5ee1a5f186f70774db60e70df9fd24bd397ef149
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424802#issuecomment-3067190484
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylitterbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Works for me. But I'm not sure if this problem should be solved in this way. I see 3 possible solutions:
+> 
+>     1. Current, where `--upgrade` respects `--sudo`. But in cases when user will run `nixos-rebuild` without `--sudo` and not as root, it will silently upgrade `nixos` user channel. And This behavior is not obvious to the user, because, as I mentioned in issue, the manual says: _Update the root user's channel named ‘nixos’ before rebuilding the system_.
+> 
+>     2. Deprecate `--upgrade(-all)` options.
+> 
+>     3. When user pass `--upgrade(-all)` flag we check whether the user is root or the command is run with `--sudo` flag. If neither is true, we throw an error, like: _If you pass the `--upgrade` or `--upgrade-all` flag, you must also pass `--sudo` or run the command as root (e.g., with sudo)._
 
-diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
-index 7f9d01ae3964..26f7b8934954 100644
---- a/pkgs/development/python-modules/pylitterbot/default.nix
-+++ b/pkgs/development/python-modules/pylitterbot/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "pylitterbot";
--  version = "2024.2.1";
-+  version = "2024.2.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "natekspencer";
-     repo = "pylitterbot";
-     tag = "v${version}";
--    hash = "sha256-33LiWgI9E7/I6fyrdv+YXcw+gxUOsPZ0mYvEIF8/fOI=";
-+    hash = "sha256-FKBgvP3qXT3nKHn5R9pp4nYNX+mO4vfDi5fzQ5+y1Nc=";
-   };
- 
-   pythonRelaxDeps = [ "deepdiff" ];
+Let me expand this a little. I think the current channel upgrade code is messy and maybe it shouldn't exist, so I would like to actually do 2, but I also think deprecating this option will cause headaches for channel users, so 3 is probably the quickest solution, this is why I decided to implement it.

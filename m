@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] poco: add checkPhase
-Date: Sun, 13 Jul 2025 20:24:09 +0000
-Message-ID: <390150.c3067282429@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jul 2025 20:50:34 +0000
+Message-ID: <390150.c3067294508@nixpkgs.nixlore.dev>
 In-Reply-To: <390150@nixpkgs.nixlore.dev>
 References: <390150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-3067282429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-3067294508
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-
 
 Command: `nixpkgs-review pr 390150`
 
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16252373079
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16252612406
 
 ---
 ### `x86_64-linux`
@@ -75,77 +75,35 @@ Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/1625237307
 ---
 ### `x86_64-darwin` (sandbox = true)
 
-  :x: 9 packages failed to build:
+  :x: 7 packages failed to build:
 
 - ioq3-scion
 - ioquake3
 - mumble
-- poco
-- poco.dev
 - quake3arena
 - quake3arena-hires
 - quake3demo
 - quake3demo-hires
 
----
+  :white_check_mark: 2 packages built:
 
-Error logs: `x86_64-darwin`
-
-poco
-<pre>testIndex:
-
-!!!FAILURES!!!
-Runs: 839   Failures: 1   Errors: 0
-
-There was 1 failure:
- 1: CppUnit::TestCaller<UniqueExpireLRUCacheTest>.testExpireN
-    "aCache.has(3)"
-    in "/nix/build/nix-build-poco-1.14.1.drv-0/source/Foundation/testsuite/src/UniqueExpireLRUCacheTest.cpp", line 135
-
-92% tests passed, 1 tests failed out of 12
-
-Total Test time (real) = 290.91 sec
-
-The following tests FAILED:
-	  1 - Foundation (Failed)
-Errors while running CTest
-make: *** [Makefile:91: test] Error 8</pre>
+- poco
+- poco.dev
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 9 packages failed to build:
+  :x: 7 packages failed to build:
 
 - ioq3-scion
 - ioquake3
 - mumble
-- poco
-- poco.dev
 - quake3arena
 - quake3arena-hires
 - quake3demo
 - quake3demo-hires
 
----
+  :white_check_mark: 2 packages built:
 
-Error logs: `aarch64-darwin`
-
-poco
-<pre>testIndex:
-
-!!!FAILURES!!!
-Runs: 839   Failures: 1   Errors: 0
-
-There was 1 failure:
- 1: CppUnit::TestCaller<UniqueExpireLRUCacheTest>.testExpireN
-    "aCache.has(1)"
-    in "/nix/build/nix-build-poco-1.14.1.drv-0/source/Foundation/testsuite/src/UniqueExpireLRUCacheTest.cpp", line 126
-
-92% tests passed, 1 tests failed out of 12
-
-Total Test time (real) = 260.48 sec
-
-The following tests FAILED:
-	  1 - Foundation (Failed)
-Errors while running CTest
-make: *** [Makefile:91: test] Error 8</pre>
+- poco
+- poco.dev

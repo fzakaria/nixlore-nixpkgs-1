@@ -1,65 +1,123 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.scikit-learn: disable test mark expression with __structuredAttrs = true
-Date: Sun, 13 Jul 2025 08:57:05 +0000
-Message-ID: <424782.patch.0c1b02b98e31@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] home-assistant.tests.components: refactor with enabledTestPaths and disabledTestPaths instead of pytestFlagsArray
+Date: Sun, 13 Jul 2025 08:57:06 +0000
+Message-ID: <424782.patch.08572b9a28f5@nixpkgs.nixlore.dev>
 In-Reply-To: <424782@nixpkgs.nixlore.dev>
 References: <424782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424782/commits/0c1b02b98e312dc7747154ea2e338f0f766052cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424782/commits/08572b9a28f55e1b85598c92bc5cea363b9c93df
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scikit-learn/default.nix    | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/servers/home-assistant/tests.nix | 76 ++++++++++++---------------
+ 1 file changed, 35 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
-index 319d7c71e7f2..8a376d9fb908 100644
---- a/pkgs/development/python-modules/scikit-learn/default.nix
-+++ b/pkgs/development/python-modules/scikit-learn/default.nix
-@@ -23,6 +23,8 @@
- }:
+diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
+index da4f2f66adb1..c760a74104b0 100644
+--- a/pkgs/servers/home-assistant/tests.nix
++++ b/pkgs/servers/home-assistant/tests.nix
+@@ -56,10 +56,44 @@ let
+   };
  
- buildPythonPackage rec {
-+  _structuredAttrs = true;
-+
-   pname = "scikit-learn";
-   version = "1.6.1";
-   pyproject = true;
-@@ -85,6 +87,12 @@ buildPythonPackage rec {
-       "test_logistic_regression_path_convergence_fail"
-       "test_linalg_warning_with_newton_solver"
-       "test_newton_cholesky_fallback_to_lbfgs"
-+
-+      # NuSVC memmap tests causes segmentation faults in certain environments
-+      # (e.g. Hydra Darwin machines) related to a long-standing joblib issue
-+      # (https://github.com/joblib/joblib/issues/563). See also:
-+      # https://github.com/scikit-learn/scikit-learn/issues/17582
-+      "NuSVC and memmap"
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-       # doesn't seem to produce correct results?
-@@ -92,19 +100,11 @@ buildPythonPackage rec {
-       "test_sparse_input"
+   extraDisabledTestPaths = {
++    backup = [
++      # outdated snapshot
++      "tests/components/backup/test_sensors.py::test_sensors"
++    ];
++    bmw_connected_drive = [
++      # outdated snapshot
++      "tests/components/bmw_connected_drive/test_binary_sensor.py::test_entity_state_attrs"
++    ];
++    dnsip = [
++      # Tries to resolve DNS entries
++      "tests/components/dnsip/test_config_flow.py::test_options_flow"
++    ];
++    jellyfin = [
++      # AssertionError: assert 'audio/x-flac' == 'audio/flac'
++      "tests/components/jellyfin/test_media_source.py::test_resolve"
++      "tests/components/jellyfin/test_media_source.py::test_audio_codec_resolve"
++      "tests/components/jellyfin/test_media_source.py::test_music_library"
++    ];
++    matter = [
++      # outdated snapshot in eve_weather_sensor variant
++      "tests/components/matter/test_number.py::test_numbers"
++    ];
++    modem_callerid = [
++      # aioserial mock produces wrong state
++      "tests/components/modem_callerid/test_init.py::test_setup_entry"
++    ];
++    openai_conversation = [
++      # outdated snapshot
++      "tests/components/openai_conversation/test_conversation.py::test_function_call"
++    ];
+     overseerr = [
+       # imports broken future module
+       "tests/components/overseerr/test_event.py"
      ];
++    technove = [
++      # outdated snapshot
++      "tests/components/technove/test_switch.py::test_switches"
++    ];
+   };
  
--  pytestFlagsArray = [
-+  pytestFlags = [
-     # verbose build outputs needed to debug hard-to-reproduce hydra failures
-     "-v"
-     "--pyargs"
-     "sklearn"
+   extraDisabledTests = {
+@@ -99,43 +133,6 @@ let
+       "test_subscribe_discovery"
+     ];
+   };
 -
--    # NuSVC memmap tests causes segmentation faults in certain environments
--    # (e.g. Hydra Darwin machines) related to a long-standing joblib issue
--    # (https://github.com/joblib/joblib/issues/563). See also:
--    # https://github.com/scikit-learn/scikit-learn/issues/17582
--    # Since we are overriding '-k' we need to include the 'disabledTests' from above manually.
--    "-k"
--    "'not (NuSVC and memmap) ${toString (lib.forEach disabledTests (t: "and not ${t}"))}'"
-   ];
+-  extraPytestFlagsArray = {
+-    backup = [
+-      # outdated snapshot
+-      "--deselect tests/components/backup/test_sensors.py::test_sensors"
+-    ];
+-    bmw_connected_drive = [
+-      # outdated snapshot
+-      "--deselect tests/components/bmw_connected_drive/test_binary_sensor.py::test_entity_state_attrs"
+-    ];
+-    dnsip = [
+-      # Tries to resolve DNS entries
+-      "--deselect tests/components/dnsip/test_config_flow.py::test_options_flow"
+-    ];
+-    jellyfin = [
+-      # AssertionError: assert 'audio/x-flac' == 'audio/flac'
+-      "--deselect tests/components/jellyfin/test_media_source.py::test_resolve"
+-      "--deselect tests/components/jellyfin/test_media_source.py::test_audio_codec_resolve"
+-      "--deselect tests/components/jellyfin/test_media_source.py::test_music_library"
+-    ];
+-    matter = [
+-      # outdated snapshot in eve_weather_sensor variant
+-      "--deselect tests/components/matter/test_number.py::test_numbers"
+-    ];
+-    modem_callerid = [
+-      # aioserial mock produces wrong state
+-      "--deselect tests/components/modem_callerid/test_init.py::test_setup_entry"
+-    ];
+-    openai_conversation = [
+-      # outdated snapshot
+-      "--deselect tests/components/openai_conversation/test_conversation.py::test_function_call"
+-    ];
+-    technove = [
+-      # outdated snapshot
+-      "--deselect tests/components/technove/test_switch.py::test_switches"
+-    ];
+-  };
+ in
+ lib.listToAttrs (
+   map (
+@@ -160,10 +157,7 @@ lib.listToAttrs (
+         # components are more often racy than the core
+         dontUsePytestXdist = true;
  
-   preCheck = ''
+-        pytestFlagsArray =
+-          lib.remove "tests" old.pytestFlagsArray
+-          ++ extraPytestFlagsArray.${component} or [ ]
+-          ++ [ "tests/components/${component}" ];
++        enabledTestPaths = [ "tests/components/${component}" ];
+ 
+         meta = old.meta // {
+           broken = lib.elem component [ ];

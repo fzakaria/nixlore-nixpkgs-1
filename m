@@ -1,48 +1,72 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus-test-runner: use regular gettext to fix build
-Date: Sun, 13 Jul 2025 10:05:16 +0000
-Message-ID: <424796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus-test-runner: use regular gettext to fix build
+Date: Sun, 13 Jul 2025 10:05:17 +0000
+Message-ID: <424796.patch.7a0af8fd4a94@nixpkgs.nixlore.dev>
+In-Reply-To: <424796@nixpkgs.nixlore.dev>
+References: <424796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424796/commits/7a0af8fd4a944e55fe9407537c0f5ae55740170c
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`glib` gettext is deprecated and currently broken. This fixes the build by using regular gettext instead.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+`glib` gettext is deprecated and currently broken.
+This fixes the build by using regular gettext instead.
 ---
+ pkgs/by-name/db/dbus-test-runner/package.nix         |  7 +++++++
+ .../db/dbus-test-runner/use-regular-gettext.patch    | 12 ++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/db/dbus-test-runner/use-regular-gettext.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424796
-base-commit: ea5785e8c4793b2b289c2a1bbacb06f9c03437c1
+diff --git a/pkgs/by-name/db/dbus-test-runner/package.nix b/pkgs/by-name/db/dbus-test-runner/package.nix
+index 225df1ebae0e..740b24c42f4c 100644
+--- a/pkgs/by-name/db/dbus-test-runner/package.nix
++++ b/pkgs/by-name/db/dbus-test-runner/package.nix
+@@ -12,6 +12,7 @@
+   pkg-config,
+   python3,
+   xvfb-run,
++  gettext,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -24,6 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-4yH19X98SVqpviCBIWzIX6FYHWxCbREpuKCNjQuTFDk=";
+   };
+ 
++  patches = [
++    # glib gettext is deprecated and broken, so use regular gettext instead
++    ./use-regular-gettext.patch
++  ];
++
+   postPatch = ''
+     patchShebangs tests/test-wait-outputer
+ 
+@@ -39,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     autoreconfHook
+     glib # for autoconf macro, gtester, gdbus
++    gettext
+     intltool
+     pkg-config
+   ];
+diff --git a/pkgs/by-name/db/dbus-test-runner/use-regular-gettext.patch b/pkgs/by-name/db/dbus-test-runner/use-regular-gettext.patch
+new file mode 100644
+index 000000000000..f2eb2a3e61dc
+--- /dev/null
++++ b/pkgs/by-name/db/dbus-test-runner/use-regular-gettext.patch
+@@ -0,0 +1,12 @@
++--- a/configure.ac
+++++ b/configure.ac
++@@ -46,7 +46,8 @@ GETTEXT_PACKAGE=dbus-test-runner
++ AC_SUBST(GETTEXT_PACKAGE)
++ AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, "$GETTEXT_PACKAGE", [Name of the default gettext domain])
++ 
++-AM_GLIB_GNU_GETTEXT
+++AM_GNU_GETTEXT([external])
+++AM_GNU_GETTEXT_VERSION([0.21])
++ 
++ ###########################
++ # gcov coverage reporting

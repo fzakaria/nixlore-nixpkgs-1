@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghostfolio: 2.176.0 -> 2.181.0
-Date: Sun, 13 Jul 2025 08:46:36 +0000
-Message-ID: <424734.c3066727667@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jul 2025 08:46:45 +0000
+Message-ID: <424734.c3066727738@nixpkgs.nixlore.dev>
 In-Reply-To: <424734@nixpkgs.nixlore.dev>
 References: <424734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424734#issuecomment-3066727667
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424734#issuecomment-3066727738
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merge completed (#306934)

@@ -1,49 +1,40 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] protonvpn-gui: 4.9.6 -> 4.9.7
-Date: Sun, 13 Jul 2025 12:05:33 +0000
-Message-ID: <424815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.proton-vpn-network-manager: 0.12.13 -> 0.12.14
+Date: Sun, 13 Jul 2025 12:05:34 +0000
+Message-ID: <424815.patch.46b0f0b3c938@nixpkgs.nixlore.dev>
+In-Reply-To: <424815@nixpkgs.nixlore.dev>
+References: <424815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424815/commits/46b0f0b3c938eb1f2ae4e3f3b01abab949f548dd
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the package and it's dependencies to the latest version.
-Also, this PR takes into consideration that the upstream latest tag is named 'v4.9.7' instead of only '4.9.7'.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Update the package to the latest upstream version.
 ---
+ .../python-modules/proton-vpn-network-manager/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424815
-base-commit: 9085efd37f788d497e51563270d7e7285cd2df84
+diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+index 937c54b5c103..1d1da8138ed5 100644
+--- a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
++++ b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+@@ -20,14 +20,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "proton-vpn-network-manager";
+-  version = "0.12.13";
++  version = "0.12.14";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonVPN";
+     repo = "python-proton-vpn-network-manager";
+     tag = "v${version}";
+-    hash = "sha256-LRjC1uuAG2OG52moRBSvTR7HvqdldNmW0Tv7AZmUf60=";
++    hash = "sha256-flZeEdmGXsSFHtlm6HrBtuwOcYJFjWmkMvGgnHL4cPw=";
+   };
+ 
+   nativeBuildInputs = [

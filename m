@@ -1,27 +1,20 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suricata-language-server: init at 1.0.0
-Date: Sun, 13 Jul 2025 18:06:58 +0000
-Message-ID: <424553.rc2203482096@nixpkgs.nixlore.dev>
-In-Reply-To: <424553.rc2202895601@nixpkgs.nixlore.dev>
-References: <424553@nixpkgs.nixlore.dev> <424553.rc2202895601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldmud: 3.6.7 -> 3.6.8
+Date: Sun, 13 Jul 2025 18:17:46 +0000
+Message-ID: <424458.c3067224629@nixpkgs.nixlore.dev>
+In-Reply-To: <424458@nixpkgs.nixlore.dev>
+References: <424458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424553#discussion_r2203482096
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424458#issuecomment-3067224629
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/suricata-language-server/package.nix b/pkgs/by-name/su/suricata-language-server/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  version = "1.0.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "StamusNetworks";
-> +    repo = "suricata-language-server";
-> +    tag = "v${version}";
-> +    sha256 = "sha256-4V98VHe44hBPjJ7uZuVXr7QMmeS6C6mgeJH2ZYQ1nPk=";
+> x86_64-darwin (sandbox = true)
+> ❌ 2 packages failed to build:
+> aarch64-darwin (sandbox = true)
+> ❌ 2 packages failed to build:
 
-Thanks!
+I believe these will be fixed by https://github.com/NixOS/nixpkgs/pull/424458/commits/468fd1ddba67abf549c9ac9cc8d5facb970dd9cb

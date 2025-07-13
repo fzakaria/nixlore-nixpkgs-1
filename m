@@ -1,48 +1,36 @@
-From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
+From: "Trent Baldwin" <trent.baldwin@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tandoor-recipes: fix database management script
-Date: Sun, 13 Jul 2025 19:37:52 +0000
-Message-ID: <424899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tandoor-recipes: fix database management script
+Date: Sun, 13 Jul 2025 19:37:53 +0000
+Message-ID: <424899.patch.a6071697b74e@nixpkgs.nixlore.dev>
+In-Reply-To: <424899@nixpkgs.nixlore.dev>
+References: <424899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424899/commits/a6071697b74e5ea2a672837e37bdc39ba2d55d73
 X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 UID is a read-only shell variable. Lowercase shell variables are used to avoid this conflict.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/modules/services/misc/tandoor-recipes.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424899
-base-commit: 19331827f62c85e29ac14da62a5c26828f138517
+diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
+index 6984b1ea7949..25b79d2385ab 100644
+--- a/nixos/modules/services/misc/tandoor-recipes.nix
++++ b/nixos/modules/services/misc/tandoor-recipes.nix
+@@ -24,9 +24,10 @@ let
+   manage = pkgs.writeShellScript "manage" ''
+     set -o allexport # Export the following env vars
+     ${lib.toShellVars env}
+-    eval "$(${config.systemd.package}/bin/systemctl show -pUID,GID,MainPID tandoor-recipes.service)"
++    # UID is a read-only shell variable
++    eval "$(${config.systemd.package}/bin/systemctl show -pUID,GID,MainPID tandoor-recipes.service | tr '[:upper:]' '[:lower:]')"
+     exec ${pkgs.util-linux}/bin/nsenter \
+-      -t $MainPID -m -S $UID -G $GID --wdns=${env.MEDIA_ROOT} \
++      -t $mainpid -m -S $uid -G $gid --wdns=${env.MEDIA_ROOT} \
+       ${pkg}/bin/tandoor-recipes "$@"
+   '';
+ in

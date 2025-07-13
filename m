@@ -1,54 +1,108 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.vscodium: handleTest -> runTest
-Date: Sun, 13 Jul 2025 15:02:00 +0000
-Message-ID: <424840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.vscodium: handleTest -> runTest
+Date: Sun, 13 Jul 2025 15:02:01 +0000
+Message-ID: <424840.patch.f391cba84139@nixpkgs.nixlore.dev>
+In-Reply-To: <424840@nixpkgs.nixlore.dev>
+References: <424840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424840/commits/f391cba8413982d1e033e85d47b282caefef7e4f
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes 0 rebuilds.
-
-Run the following commands on d806a8e1 (master) and f391cba8 (this PR) and compare outputs, note that the derivations are the same.
-```
-nix eval --read-only .#nixosTests.vscodium
-```
-Related to #386873.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/vscodium.nix  | 31 ++++++++++++++-----------------
+ 2 files changed, 15 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424840
-base-commit: 214bf60564521fadcaed67728428e47069f224e8
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4664120c75db..7aa2dbdbdaf5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1528,7 +1528,7 @@ in
+   virtualbox = handleTestOn [ "x86_64-linux" ] ./virtualbox.nix { };
+   vm-variant = handleTest ./vm-variant.nix { };
+   vscode-remote-ssh = handleTestOn [ "x86_64-linux" ] ./vscode-remote-ssh.nix { };
+-  vscodium = discoverTests (import ./vscodium.nix);
++  vscodium = import ./vscodium.nix { inherit runTest; };
+   vsftpd = runTest ./vsftpd.nix;
+   waagent = runTest ./waagent.nix;
+   wakapi = runTest ./wakapi.nix;
+diff --git a/nixos/tests/vscodium.nix b/nixos/tests/vscodium.nix
+index a3efd07bf501..8badad20b03c 100644
+--- a/nixos/tests/vscodium.nix
++++ b/nixos/tests/vscodium.nix
+@@ -1,12 +1,13 @@
++{ runTest }:
+ let
+   tests = {
+     wayland =
+-      { pkgs, ... }:
++      { lib, pkgs, ... }:
+       {
+         imports = [ ./common/wayland-cage.nix ];
+ 
+         # We scale vscodium to help OCR find the small "Untitled" text.
+-        services.cage.program = "${pkgs.vscodium}/bin/codium --force-device-scale-factor=2";
++        services.cage.program = "${lib.getExe pkgs.vscodium} --force-device-scale-factor=2";
+ 
+         environment.variables.NIXOS_OZONE_WL = "1";
+         environment.variables.DISPLAY = "do not use";
+@@ -14,7 +15,7 @@ let
+         fonts.packages = with pkgs; [ dejavu_fonts ];
+       };
+     xorg =
+-      { pkgs, ... }:
++      { lib, pkgs, ... }:
+       {
+         imports = [
+           ./common/user-account.nix
+@@ -24,7 +25,7 @@ let
+         virtualisation.memorySize = 2047;
+         services.xserver.enable = true;
+         services.xserver.displayManager.sessionCommands = ''
+-          ${pkgs.vscodium}/bin/codium --force-device-scale-factor=2
++          ${lib.getExe pkgs.vscodium} --force-device-scale-factor=2
+         '';
+         test-support.displayManager.auto.user = "alice";
+       };
+@@ -32,21 +33,18 @@ let
+ 
+   mkTest =
+     name: machine:
+-    import ./make-test-python.nix (
+-      { pkgs, ... }:
++    runTest (
++      { lib, ... }:
+       {
+         inherit name;
+ 
+-        nodes = {
+-          "${name}" = machine;
+-        };
++        nodes."${name}" = machine;
++
++        meta.maintainers = with lib.maintainers; [
++          synthetica
++          turion
++        ];
+ 
+-        meta = with pkgs.lib.maintainers; {
+-          maintainers = [
+-            synthetica
+-            turion
+-          ];
+-        };
+         enableOCR = true;
+ 
+         testScript = ''
+@@ -91,6 +89,5 @@ let
+         '';
+       }
+     );
+-
+ in
+-builtins.mapAttrs (k: v: mkTest k v) tests
++builtins.mapAttrs mkTest tests

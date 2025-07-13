@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_linux-wallpaperengine_0-unstable-2024-11-8_?= =?utf-8?q?=E2=86=92_0-unstable-2025-05-17?=
-Date: Sat, 12 Jul 2025 08:54:03 +0000
-Message-ID: <417648.closed.1752310443@nixpkgs.nixlore.dev>
-In-Reply-To: <417648@nixpkgs.nixlore.dev>
-References: <417648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery: 2.53.3 -> 3.4.0
+Date: Sun, 13 Jul 2025 08:11:48 +0000
+Message-ID: <417877.c3066710682@nixpkgs.nixlore.dev>
+In-Reply-To: <417877@nixpkgs.nixlore.dev>
+References: <417877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417648
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417877#issuecomment-3066710682
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bump, again. Should I take this over?

@@ -1,102 +1,50 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.watchdog: deselect tests with disabledTestPaths
-Date: Sun, 13 Jul 2025 19:14:22 +0000
-Message-ID: <424888.patch.bd9f62cae864@nixpkgs.nixlore.dev>
-In-Reply-To: <424888@nixpkgs.nixlore.dev>
-References: <424888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.1-47 -> 7.1.2-0
+Date: Sun, 13 Jul 2025 19:15:06 +0000
+Message-ID: <424889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424888/commits/bd9f62cae864e43906ef0e53e937ad7dbefe2897
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424889
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db1a3f61c4aceaa19564ad5f41b3e350a2001734)
----
- .../python-modules/watchdog/default.nix       | 56 +++++++++----------
- 1 file changed, 25 insertions(+), 31 deletions(-)
+Diff: https://github.com/ImageMagick/ImageMagick/compare/refs/tags/7.1.1-47...refs/tags/7.1.2-0
 
-diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-index 5742b9049bff..0558ebc6b248 100644
---- a/pkgs/development/python-modules/watchdog/default.nix
-+++ b/pkgs/development/python-modules/watchdog/default.nix
-@@ -43,53 +43,47 @@ buildPythonPackage rec {
-       --replace "--cov-report=term-missing" ""
-   '';
- 
--  pytestFlagsArray =
-+  disabledTestPaths =
-     [
--      "--deselect=tests/test_emitter.py::test_create_wrong_encoding"
--      "--deselect=tests/test_emitter.py::test_close"
-+      "tests/test_emitter.py::test_create_wrong_encoding"
-+      "tests/test_emitter.py::test_close"
-+      # tests timeout easily
-+      "tests/test_inotify_buffer.py"
-       # assert cap.out.splitlines(keepends=False).count('+++++ 0') == 2 != 3
--      "--deselect=tests/test_0_watchmedo.py::test_auto_restart_on_file_change_debounce"
-+      "tests/test_0_watchmedo.py::test_auto_restart_on_file_change_debounce"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
-+      # segfaults the testsuite
-+      "tests/test_emitter.py"
-+      # unsupported on x86_64-darwin
-+      "tests/test_fsevents.py"
-       # fails to stop process in teardown
--      "--deselect=tests/test_0_watchmedo.py::test_auto_restart_subprocess_termination"
-+      "tests/test_0_watchmedo.py::test_auto_restart_subprocess_termination"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-       # FileCreationEvent != FileDeletionEvent
--      "--deselect=tests/test_emitter.py::test_separate_consecutive_moves"
--      "--deselect=tests/test_observers_polling.py::test___init__"
-+      "tests/test_emitter.py::test_separate_consecutive_moves"
-+      "tests/test_observers_polling.py::test___init__"
-       # segfaults
--      "--deselect=tests/test_delayed_queue.py::test_delayed_get"
--      "--deselect=tests/test_emitter.py::test_delete"
-+      "tests/test_delayed_queue.py::test_delayed_get"
-+      "tests/test_emitter.py::test_delete"
-       # AttributeError: '_thread.RLock' object has no attribute 'key'"
--      "--deselect=tests/test_skip_repeats_queue.py::test_eventlet_monkey_patching"
-+      "tests/test_skip_repeats_queue.py::test_eventlet_monkey_patching"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-       # segfaults
--      "--deselect=tests/test_delayed_queue.py::test_delayed_get"
--      "--deselect=tests/test_0_watchmedo.py::test_tricks_from_file"
--      "--deselect=tests/test_fsevents.py::test_watcher_deletion_while_receiving_events_1"
--      "--deselect=tests/test_fsevents.py::test_watcher_deletion_while_receiving_events_2"
--      "--deselect=tests/test_skip_repeats_queue.py::test_eventlet_monkey_patching"
--      "--deselect=tests/test_fsevents.py::test_recursive_check_accepts_relative_paths"
-+      "tests/test_delayed_queue.py::test_delayed_get"
-+      "tests/test_0_watchmedo.py::test_tricks_from_file"
-+      "tests/test_fsevents.py::test_watcher_deletion_while_receiving_events_1"
-+      "tests/test_fsevents.py::test_watcher_deletion_while_receiving_events_2"
-+      "tests/test_skip_repeats_queue.py::test_eventlet_monkey_patching"
-+      "tests/test_fsevents.py::test_recursive_check_accepts_relative_paths"
-       # fsevents:fsevents.py:318 Unhandled exception in FSEventsEmitter
--      "--deselect=tests/test_fsevents.py::test_watchdog_recursive"
-+      "tests/test_fsevents.py::test_watchdog_recursive"
-       # SystemError: Cannot start fsevents stream. Use a kqueue or polling observer...
--      "--deselect=tests/test_fsevents.py::test_add_watch_twice"
-+      "tests/test_fsevents.py::test_add_watch_twice"
-       # gets stuck
--      "--deselect=tests/test_fsevents.py::test_converting_cfstring_to_pyunicode"
--    ];
--
--  disabledTestPaths =
--    [
--      # tests timeout easily
--      "tests/test_inotify_buffer.py"
--    ]
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
--      # segfaults the testsuite
--      "tests/test_emitter.py"
--      # unsupported on x86_64-darwin
--      "tests/test_fsevents.py"
-+      "tests/test_fsevents.py::test_converting_cfstring_to_pyunicode"
-     ];
- 
-   pythonImportsCheck = [ "watchdog" ];
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424889
+base-commit: 028893d7f46a4b9704180f2e6d817cb1b8c283f1

@@ -1,17 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Sat, 12 Jul 2025 20:46:58 +0000
-Message-ID: <406725.c3066036496@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jul 2025 16:34:24 +0000
+Message-ID: <406725.rc2203459723@nixpkgs.nixlore.dev>
 In-Reply-To: <406725@nixpkgs.nixlore.dev>
 References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-3066036496
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2203459723
+X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> set version to 4.0.0
+> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
+> @@ -0,0 +1,170 @@
+> [...]
+> +        ];
+> +
+> +      });
+> +    })
+> +  ];
+> +
+> +  # libxml2 2.14.[0-4] breaks daemon
+> +  libxml2' = libxml2.overrideAttrs (oldAttrs: {
 
-Don't forget to update the commit message accordingly.
+Related forthcoming changes: 
+- https://github.com/NixOS/nixpkgs/pull/421740

@@ -1,15 +1,38 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisparr: 2.0.0.1112 -> 2.0.0.1171
+Subject: [PATCH 1/1] devcontainer: 0.78.0 -> 0.80.0
 Date: Sun, 13 Jul 2025 19:35:23 +0000
-Message-ID: <424859.c3067261283@nixpkgs.nixlore.dev>
-In-Reply-To: <424859@nixpkgs.nixlore.dev>
-References: <424859@nixpkgs.nixlore.dev>
+Message-ID: <424896.patch.3bdcb37ba7f7@nixpkgs.nixlore.dev>
+In-Reply-To: <424896@nixpkgs.nixlore.dev>
+References: <424896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424859#issuecomment-3067261283
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424896/commits/3bdcb37ba7f7c218f1a0c93d28320c2e083cac11
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paveloom FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
+---
+ pkgs/by-name/de/devcontainer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/de/devcontainer/package.nix b/pkgs/by-name/de/devcontainer/package.nix
+index 1f5749299ab8..d32898162f76 100644
+--- a/pkgs/by-name/de/devcontainer/package.nix
++++ b/pkgs/by-name/de/devcontainer/package.nix
+@@ -19,13 +19,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "devcontainer";
+-  version = "0.78.0";
++  version = "0.80.0";
+ 
+   src = fetchFromGitHub {
+     owner = "devcontainers";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xQrfYtBL9hUiB6KZcA03KNgGfL8DpkxVNmjl+wS1L00=";
++    hash = "sha256-p6iBDNTGYgOPQUTRbiu8IT7kN72OCrw7R0ouhWW9yok=";
+   };
+ 
+   yarnOfflineCache = fetchYarnDeps {

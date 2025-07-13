@@ -1,25 +1,19 @@
-From: "stupidcomputer" <stupidcomputer@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libsForQt5.kdb
-Date: Sun, 13 Jul 2025 05:12:04 +0000
-Message-ID: <388419.c3066607718@nixpkgs.nixlore.dev>
-In-Reply-To: <388419@nixpkgs.nixlore.dev>
-References: <388419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
+Date: Sun, 13 Jul 2025 14:05:00 +0000
+Message-ID: <388514.c3067067976@nixpkgs.nixlore.dev>
+In-Reply-To: <388514@nixpkgs.nixlore.dev>
+References: <388514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388419#issuecomment-3066607718
-X-GitHub-Login: stupidcomputer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#issuecomment-3067067976
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm, this is still broken on 25.05 stable. I've attached my complete build log files if it's helpful.
+> Sorry for being annoying, but is there anything I could do to speed up the merge process?
 
-[kdb-build.log](https://github.com/user-attachments/files/21202598/kdb-build.log)
+There is a big section in the contribution guidelines about this: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-received-a-review-how-do-i-get-it-over-the-finish-line
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.36, NixOS, 25.05 (Warbler),
-25.05.20250708.88983d4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - nixpkgs: `/nix/store/qgycgcsahrjgyjxyb48izl0lm7r02b80-source`
+In the end you will just have to wait (if all open issues have been addressed).

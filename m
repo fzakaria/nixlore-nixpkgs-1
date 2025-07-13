@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.ibis-framework: disable duckdb test and implementation test
-Date: Sat, 12 Jul 2025 19:18:37 +0000
-Message-ID: <420628.c3065986590@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jul 2025 00:56:25 +0000
+Message-ID: <420628.c3066308489@nixpkgs.nixlore.dev>
 In-Reply-To: <420628@nixpkgs.nixlore.dev>
 References: <420628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420628#issuecomment-3065986590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420628#issuecomment-3066308489
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,16 +20,14 @@ Command: `nixpkgs-review pr 420628`
 Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- python312Packages.optuna-dashboard
-- python312Packages.optuna-dashboard.dist
-- python313Packages.optuna-dashboard
-- python313Packages.optuna-dashboard.dist
+- picosnitch
+- picosnitch.dist
 
-  :white_check_mark: 425 packages built:
+  :white_check_mark: 498 packages built:
 
 - aider-chat-full
 - aider-chat-full.dist
@@ -55,25 +53,36 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - das.dist
 - deeptools
 - deeptools.dist
+- exo
+- exo.dist
 - flattenReferencesGraph
 - flattenReferencesGraph.dist
+- hp2p
 - jadx
 - marimo (python313Packages.marimo)
 - marimo.dist (python313Packages.marimo.dist)
 - multiqc
 - multiqc.dist
+- newelle
 - pianotrans
 - pianotrans.dist
+- pitivi
+- private-gpt
+- private-gpt.dist
 - prowler
 - prowler.dist
 - python312Packages.altair
 - python312Packages.altair.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
 - python312Packages.atopile
 - python312Packages.atopile.dist
 - python312Packages.ax-platform
 - python312Packages.ax-platform.dist
 - python312Packages.backtesting
 - python312Packages.backtesting.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
 - python312Packages.bokeh
 - python312Packages.bokeh.dist
 - python312Packages.chart-studio
@@ -82,6 +91,8 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python312Packages.coiled.dist
 - python312Packages.compressai
 - python312Packages.compressai.dist
+- python312Packages.corner
+- python312Packages.corner.dist
 - python312Packages.dalle-mini
 - python312Packages.dalle-mini.dist
 - python312Packages.dash
@@ -98,6 +109,8 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python312Packages.explorerscript.dist
 - python312Packages.fastai
 - python312Packages.fastai.dist
+- python312Packages.fmpy
+- python312Packages.fmpy.dist
 - python312Packages.gradio
 - python312Packages.gradio.dist
 - python312Packages.great-tables
@@ -120,10 +133,14 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python312Packages.k-diffusion.dist
 - python312Packages.kmapper
 - python312Packages.kmapper.dist
+- python312Packages.kokoro
+- python312Packages.kokoro.dist
 - python312Packages.leidenalg
 - python312Packages.leidenalg.dist
 - python312Packages.librosa
 - python312Packages.librosa.dist
+- python312Packages.lida
+- python312Packages.lida.dist
 - python312Packages.livelossplot
 - python312Packages.livelossplot.dist
 - python312Packages.llama-cloud-services
@@ -187,6 +204,8 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python312Packages.llama-index-vector-stores-chroma.dist
 - python312Packages.llama-index-vector-stores-google
 - python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
 - python312Packages.llama-index-vector-stores-qdrant
 - python312Packages.llama-index-vector-stores-qdrant.dist
 - python312Packages.llama-index.dist
@@ -194,6 +213,8 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python312Packages.llama-parse.dist
 - python312Packages.marimo
 - python312Packages.marimo.dist
+- python312Packages.meshtastic
+- python312Packages.meshtastic.dist
 - python312Packages.msticpy
 - python312Packages.msticpy.dist
 - python312Packages.narwhals
@@ -204,20 +225,30 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python312Packages.neurokit2.dist
 - python312Packages.niaarm
 - python312Packages.niaarm.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
 - python312Packages.optuna
+- python312Packages.optuna-dashboard
+- python312Packages.optuna-dashboard.dist
 - python312Packages.optuna.dist
 - python312Packages.panel
 - python312Packages.panel.dist
 - python312Packages.piano-transcription-inference
 - python312Packages.piano-transcription-inference.dist
+- python312Packages.plopp
+- python312Packages.plopp.dist
 - python312Packages.plotly
 - python312Packages.plotly.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
 - python312Packages.pyannote-audio
 - python312Packages.pyannote-audio.dist
 - python312Packages.pyannote-pipeline
 - python312Packages.pyannote-pipeline.dist
 - python312Packages.pymatgen
 - python312Packages.pymatgen.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
 - python312Packages.reflex
 - python312Packages.reflex-chakra
 - python312Packages.reflex-chakra.dist
@@ -232,6 +263,12 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python312Packages.skops.dist
 - python312Packages.skrl
 - python312Packages.skrl.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
 - python312Packages.smolagents
 - python312Packages.smolagents.dist
 - python312Packages.spacy
@@ -254,12 +291,16 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python312Packages.textacy.dist
 - python312Packages.textnets
 - python312Packages.textnets.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
 - python312Packages.torch-audiomentations
 - python312Packages.torch-audiomentations.dist
 - python312Packages.torchcrepe
 - python312Packages.torchcrepe.dist
 - python312Packages.torchlibrosa
 - python312Packages.torchlibrosa.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
 - python312Packages.vega
 - python312Packages.vega.dist
 - python312Packages.wandb
@@ -292,6 +333,8 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python313Packages.explorerscript.dist
 - python313Packages.fastai
 - python313Packages.fastai.dist
+- python313Packages.fmpy
+- python313Packages.fmpy.dist
 - python313Packages.gradio
 - python313Packages.gradio.dist
 - python313Packages.great-tables
@@ -314,10 +357,14 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python313Packages.k-diffusion.dist
 - python313Packages.kmapper
 - python313Packages.kmapper.dist
+- python313Packages.kokoro
+- python313Packages.kokoro.dist
 - python313Packages.leidenalg
 - python313Packages.leidenalg.dist
 - python313Packages.librosa
 - python313Packages.librosa.dist
+- python313Packages.lida
+- python313Packages.lida.dist
 - python313Packages.livelossplot
 - python313Packages.livelossplot.dist
 - python313Packages.llama-cloud-services
@@ -379,11 +426,15 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python313Packages.llama-index-vector-stores-chroma.dist
 - python313Packages.llama-index-vector-stores-google
 - python313Packages.llama-index-vector-stores-google.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
 - python313Packages.llama-index-vector-stores-qdrant
 - python313Packages.llama-index-vector-stores-qdrant.dist
 - python313Packages.llama-index.dist
 - python313Packages.llama-parse
 - python313Packages.llama-parse.dist
+- python313Packages.meshtastic
+- python313Packages.meshtastic.dist
 - python313Packages.msticpy
 - python313Packages.msticpy.dist
 - python313Packages.narwhals
@@ -395,13 +446,19 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python313Packages.niaarm
 - python313Packages.niaarm.dist
 - python313Packages.optuna
+- python313Packages.optuna-dashboard
+- python313Packages.optuna-dashboard.dist
 - python313Packages.optuna.dist
 - python313Packages.panel
 - python313Packages.panel.dist
 - python313Packages.piano-transcription-inference
 - python313Packages.piano-transcription-inference.dist
+- python313Packages.plopp
+- python313Packages.plopp.dist
 - python313Packages.plotly
 - python313Packages.plotly.dist
+- python313Packages.private-gpt
+- python313Packages.private-gpt.dist
 - python313Packages.pyannote-audio
 - python313Packages.pyannote-audio.dist
 - python313Packages.pyannote-pipeline
@@ -418,8 +475,12 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python313Packages.shiny.dist
 - python313Packages.skops
 - python313Packages.skops.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
+- python313Packages.skytemple-dtef
+- python313Packages.skytemple-dtef.dist
+- python313Packages.skytemple-files
+- python313Packages.skytemple-files.dist
+- python313Packages.skytemple-ssb-debugger
+- python313Packages.skytemple-ssb-debugger.dist
 - python313Packages.smolagents
 - python313Packages.smolagents.dist
 - python313Packages.spacy
@@ -438,12 +499,16 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - python313Packages.synergy.dist
 - python313Packages.textacy
 - python313Packages.textacy.dist
+- python313Packages.tinygrad
+- python313Packages.tinygrad.dist
 - python313Packages.torch-audiomentations
 - python313Packages.torch-audiomentations.dist
 - python313Packages.torchcrepe
 - python313Packages.torchcrepe.dist
 - python313Packages.torchlibrosa
 - python313Packages.torchlibrosa.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
 - python313Packages.vega
 - python313Packages.vega.dist
 - python313Packages.wandb
@@ -452,53 +517,13 @@ Commit: `695fdacd2827564cfc30812410f0026f147036dd`
 - whisperx.dist (python313Packages.whisperx.dist)
 - quark-engine
 - quark-engine.dist
+- rembg
+- rembg.dist
+- skytemple
+- skytemple.dist
+- supergee
+- tests.devShellTools.nixos
 - theharvester
 - theharvester.dist
 - whisper-ctranslate2
 - whisper-ctranslate2.dist
-
----
-
-Error logs: `aarch64-darwin`
-
-python312Packages.optuna-dashboard
-<pre>collecting 0 items
-collecting 30 items
-collecting 127 items
-collected 221 items
-
-python_tests/artifact/test_backend.py .................                  [  7%]
-python_tests/artifact/test_backoff.py ..                                 [  8%]
-python_tests/artifact/test_boto3.py ...                                  [  9%]
-python_tests/artifact/test_file_system.py ..                             [ 10%]
-python_tests/artifact/test_optuna_compatibility.py ..                    [ 11%]
-python_tests/artifact/test_prefix.py ..                                  [ 12%]
-python_tests/preferential/samplers/test_gp.py ..                         [ 13%]
-python_tests/preferential/test_samplers.py .Fatal Python error: Segmentation fault
-
-Thread 0x00000003502d3000 (most recent call first):
-  <no Python frame>
-
-Thread 0x00000001fc105f00 (most recent call first):
-  File "/nix/store/brw0knlmj41cxn822agj7mvlsl1m4va7-python3.12-torch-2.7.1/lib/python3.12/site-packages/torch/distributions/multivariate_normal.py", line 187 in __init__
-  File "/nix/store/qbkvqqdycq76nwx17zjrk7ly3142aai0-python3.12-gpytorch-1.14/lib/python3.12/site-packages/gpytorch/distributions/multivariate_normal.py", line 65/nix/store/0znljckc2qhpsjs033wjc07xzqiysp3g-pytest-check-hook/nix-support/setup-hook: line 23:  2685 Segmentation fault: 11  /nix/store/q54d9qqlb27g2nf9ja4zsa89gl7b3yvm-python3-3.12.11/bin/python3.12 "${flagsArray[@]}"</pre>
-
-python313Packages.optuna-dashboard
-<pre>python_tests/artifact/test_optuna_compatibility.py ..                    [ 11%]
-python_tests/artifact/test_prefix.py ..                                  [ 12%]
-python_tests/preferential/samplers/test_gp.py ..                         [ 13%]
-python_tests/preferential/test_samplers.py .Fatal Python error: Fatal Python error: Segmentation faultSegmentation fault
-
-Thread 0x00000003564d3000 (most recent call first):
-  <no Python frame>
-
-Thread 0x00000001fc105f00 (most recent call first):
-  File "/nix/store/bjy6ax4pygbyd2p60lpc04yzpnimd91x-python3.13-torch-2.7.1/lib/python3.13/site-packages/torch/distributions/multivariate_normal.py", line 187 in __init__
-  File "/nix/store/f6bds88bw0k31y2jmazp9mhvb5kcajlp-python3.13-gpytorch-1.14/lib/python3.13/site-packages/gpytorch/distributions/multivariate_normal.py", line 65 in __init__
-  File "/nix/store/fqlck1dzxz234z3dclras7vi8yib9vqf-python3.13-pyro-ppl-1.9.1/lib/python3.13/site-packages/pyro/distributions/distribution.py", line 26 in __call__
-  File Fatal Python error: Segmentation fault
-
-"/private/tmp/nix-build-python3.13-optuna-dashboard-0.18.0.drv-0/source/optuna_dashboard/preferential/samplers/gp.py", line 137 in posterior
-  File "/private/tmp/nix-build-python3.13-optuna-dashboard-0.18.0.drv-0/source/optuna_dashboard/preferential/samplers/gp.py", line 385 in sample_relative
-  File "/nix/store/gvrkpq2nw23rhkjvf3nw6z25lil8y1gm-python3.13-optuna-4.2.1/lib/python3.13/site-packages/optuna/trial/_trial.py", line 71 in relative_params
-/nix/store/w2k4627hj4xfsz1kwh3bxblv425yw726-pytest-check-hook/nix-support/setup-hook: line 23:  2687 Segmentation fault: 11  /nix/store/j1spz18w5a10r9nj4wpkyh0cx730rs4z-python3-3.13.4/bin/python3.13 "${flagsArray[@]}"</pre>

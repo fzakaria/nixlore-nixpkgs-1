@@ -1,52 +1,87 @@
-From: "notohh" <notohh@users.noreply.github.com>
+From: "notohh" <github@notohh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gale: 1.7.1 -> 1.8.6, switch to pnpm, add updateScript
-Date: Sun, 13 Jul 2025 16:23:08 +0000
-Message-ID: <424855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gale: 1.7.1 -> 1.8.6, switch to pnpm, add updateScript
+Date: Sun, 13 Jul 2025 16:23:09 +0000
+Message-ID: <424855.patch.cd06a25980e5@nixpkgs.nixlore.dev>
+In-Reply-To: <424855@nixpkgs.nixlore.dev>
+References: <424855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424855/commits/cd06a25980e5f5274cf5352b1a67d9b388fdb78d
 X-GitHub-Login: notohh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/424741
-
-[Kesomannen/gale@1.8.6/CHANGELOG.md](https://github.com/Kesomannen/gale/blob/1.8.6/CHANGELOG.md)
-
-gale switched to using pnpm, so i've reflected those changes here. i also kept the addition of `updateScript` from #418091, and i've added myself as a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ga/gale/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424855
-base-commit: cdeba33c9de3f7ac2f254d8938e3a244c2fe72ff
+diff --git a/pkgs/by-name/ga/gale/package.nix b/pkgs/by-name/ga/gale/package.nix
+index 8793164a0ce7..96e1844c5648 100644
+--- a/pkgs/by-name/ga/gale/package.nix
++++ b/pkgs/by-name/ga/gale/package.nix
+@@ -2,11 +2,11 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  nix-update-script,
+ 
+   jq,
+   moreutils,
+-  fetchNpmDeps,
+-  npmHooks,
++  pnpm_10,
+   nodejs,
+   cargo-tauri,
+   pkg-config,
+@@ -20,34 +20,33 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gale";
+-  version = "1.7.1";
++  version = "1.8.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Kesomannen";
+     repo = "gale";
+     tag = finalAttrs.version;
+-    hash = "sha256-OaUpyG+XdP7AIA55enPf6/viBGBBQVuNi2QxgD5EVNc=";
++    hash = "sha256-5xUBW9Owyeet8Jyc+7TQr6XQTbkopbJLeyI5c35iqr0=";
+   };
+ 
+   postPatch = ''
+     jq '.bundle.createUpdaterArtifacts = false' src-tauri/tauri.conf.json | sponge src-tauri/tauri.conf.json
+   '';
+ 
+-  npmDeps = fetchNpmDeps {
+-    name = "gale-${finalAttrs.version}-npm-deps";
+-    inherit (finalAttrs) src;
+-    hash = "sha256-yaPUNtlb2vMwK42u+3/rViGx6YzhYxRDJylPu++tbNs=";
++  pnpmDeps = pnpm_10.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-QQXP/x7AjDtUpe6h+pC6vUsIAptv1kN/1MJZjHAIdMo=";
+   };
+ 
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+-  cargoHash = "sha256-v0/A4jUq5t61KB7NLwvsl6wR7N0UUbdVCk7nFZVTOi8=";
++  cargoHash = "sha256-6yWRl9WAPJoqoXm0kLfZhEf7AYD6J//FlOmDxzeknFo=";
+ 
+   nativeBuildInputs = [
+     jq
+     moreutils
+-    npmHooks.npmConfigHook
++    pnpm_10.configHook
+     nodejs
+     cargo-tauri.hook
+     pkg-config
+@@ -61,6 +60,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     webkitgtk_4_1
+   ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Lightweight Thunderstore client";
+     homepage = "https://github.com/Kesomannen/gale";

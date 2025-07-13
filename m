@@ -1,50 +1,50 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swaybg: add webp support
-Date: Sun, 13 Jul 2025 01:14:25 +0000
-Message-ID: <424711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swaybg: add webp support
+Date: Sun, 13 Jul 2025 01:14:26 +0000
+Message-ID: <424711.patch.d5953612a459@nixpkgs.nixlore.dev>
+In-Reply-To: <424711@nixpkgs.nixlore.dev>
+References: <424711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424711/commits/d5953612a45974dd7a0c1b3fb5f3b83f03ad913d
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add support for webp images to `swaybg`.
-
-Fixes #321983 and is a continuation of #322045 which was closed. I've based this PR off #325365.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/sw/swaybg/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424711
-base-commit: 89d01f29ee586f24139d6832d92dca35190e6fa6
+diff --git a/pkgs/by-name/sw/swaybg/package.nix b/pkgs/by-name/sw/swaybg/package.nix
+index 3f24ffb75864..48af7410eb36 100644
+--- a/pkgs/by-name/sw/swaybg/package.nix
++++ b/pkgs/by-name/sw/swaybg/package.nix
+@@ -10,6 +10,8 @@
+   wayland-protocols,
+   cairo,
+   gdk-pixbuf,
++  gnome,
++  webp-pixbuf-loader,
+   wayland-scanner,
+   wrapGAppsNoGuiHook,
+   librsvg,
+@@ -50,6 +52,18 @@ stdenv.mkDerivation rec {
+     "-Dman-pages=enabled"
+   ];
+ 
++  # add support for webp
++  postInstall = ''
++    export GDK_PIXBUF_MODULE_FILE="${
++      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
++        extraLoaders = [
++          librsvg
++          webp-pixbuf-loader
++        ];
++      }
++    }"
++  '';
++
+   meta = with lib; {
+     description = "Wallpaper tool for Wayland compositors";
+     inherit (src.meta) homepage;

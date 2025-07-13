@@ -1,19 +1,15 @@
-From: "A1ca7raz" <A1ca7raz@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sillytavern: add it
-Date: Sun, 13 Jul 2025 16:31:06 +0000
-Message-ID: <418452.r3014245077@nixpkgs.nixlore.dev>
-In-Reply-To: <418452@nixpkgs.nixlore.dev>
-References: <418452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gale: 1.7.1 -> 1.8.2, add updateScript
+Date: Sun, 13 Jul 2025 17:57:54 +0000
+Message-ID: <418091.closed.1752429474@nixpkgs.nixlore.dev>
+In-Reply-To: <418091@nixpkgs.nixlore.dev>
+References: <418091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418452#pullrequestreview-3014245077
-X-GitHub-Login: A1ca7raz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418091
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: A1ca7raz <A1ca7raz@users.noreply.github.com>
+Closed without merging.

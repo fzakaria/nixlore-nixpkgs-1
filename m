@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "becknik" <becknik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-tui: 1.6.1 -> 1.7.0
-Date: Sun, 13 Jul 2025 20:55:43 +0000
-Message-ID: <424315.c3067296653@nixpkgs.nixlore.dev>
-In-Reply-To: <424315@nixpkgs.nixlore.dev>
-References: <424315@nixpkgs.nixlore.dev>
+Subject: Re: darwin-system-25.11: throws errors with latest nix-darwin
+Date: Sun, 13 Jul 2025 20:58:49 +0000
+Message-ID: <424291.c3067297893@nixpkgs.nixlore.dev>
+In-Reply-To: <424291@nixpkgs.nixlore.dev>
+References: <424291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424315#issuecomment-3067296653
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424291#issuecomment-3067297893
+X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I don't want to be rude but why can this even happen? Every week or so I have a number of packages on arm darwin breaking out of nowhere when rebuilding my closure on my working device.
+It starts getting annoying...

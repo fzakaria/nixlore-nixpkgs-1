@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "bryce-hoehn" <bryce-hoehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formats.kdl: init
-Date: Sat, 12 Jul 2025 06:47:45 +0000
-Message-ID: <412029.c3064785186@nixpkgs.nixlore.dev>
-In-Reply-To: <412029@nixpkgs.nixlore.dev>
-References: <412029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-dfr: 0.3.2 -> 0.3.5
+Date: Sun, 13 Jul 2025 08:02:29 +0000
+Message-ID: <411698.c3066705630@nixpkgs.nixlore.dev>
+In-Reply-To: <411698@nixpkgs.nixlore.dev>
+References: <411698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412029#issuecomment-3064785186
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411698#issuecomment-3066705630
+X-GitHub-Login: bryce-hoehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bloxx12 i think i've addressed the reviewers' suggestions here, so as far as i'm concerned this is ready - further reviews welcome
+Can confirm that this works on my M1 Macbook Pro, whereas version 0.3.2 was giving me this error: https://github.com/AsahiLinux/tiny-dfr/issues/62

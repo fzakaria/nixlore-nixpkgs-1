@@ -1,17 +1,48 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llm-github-copilot: init at 0.3.1
-Date: Sun, 13 Jul 2025 18:08:16 +0000
-Message-ID: <423311.r3014268835@nixpkgs.nixlore.dev>
-In-Reply-To: <423311@nixpkgs.nixlore.dev>
-References: <423311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.11.14 -> 1.11.15
+Date: Sun, 13 Jul 2025 18:18:03 +0000
+Message-ID: <423408.c3067224736@nixpkgs.nixlore.dev>
+In-Reply-To: <423408@nixpkgs.nixlore.dev>
+References: <423408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423311#pullrequestreview-3014268835
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423408#issuecomment-3067224736
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Something strange is going with python ignoring the writable home directory hook. Other than that this looks fine.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423408 --package sing-box.tests`
+Commit: `67dd1a4d20e603af12b09ba18435f8afc97dca87`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sing-box.tests.sing-box
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sing-box.tests.sing-box
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- sing-box.tests.sing-box
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- sing-box.tests.sing-box

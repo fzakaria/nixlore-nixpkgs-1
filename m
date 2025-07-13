@@ -1,49 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/14]_libglycin:_1.2.1_=E2=86=92_1.2.2?=
-Date: Sun, 13 Jul 2025 15:50:18 +0000
-Message-ID: <424850.patch.2aebae6243ac@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/14]_gnome-builder:_48.0_=E2=86=92_48.2?=
+Date: Sun, 13 Jul 2025 15:50:19 +0000
+Message-ID: <424850.patch.8391b82ee0d0@nixpkgs.nixlore.dev>
 In-Reply-To: <424850@nixpkgs.nixlore.dev>
 References: <424850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424850/commits/2aebae6243aceff4e28d7cd0437f0a5175289d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424850/commits/8391b82ee0d0c6df668030af257517f186098d02
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glycin/-/compare/1.2.1...1.2.2
+https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/48.0...48.2
 ---
- pkgs/by-name/li/libglycin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gn/gnome-builder/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
-index a9bb734a160f..389977babf4f 100644
---- a/pkgs/by-name/li/libglycin/package.nix
-+++ b/pkgs/by-name/li/libglycin/package.nix
-@@ -24,14 +24,14 @@
- }:
+diff --git a/pkgs/by-name/gn/gnome-builder/package.nix b/pkgs/by-name/gn/gnome-builder/package.nix
+index 429899d4c2f9..d8b3287f780a 100644
+--- a/pkgs/by-name/gn/gnome-builder/package.nix
++++ b/pkgs/by-name/gn/gnome-builder/package.nix
+@@ -42,7 +42,7 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libglycin";
--  version = "1.2.1";
-+  version = "1.2.2";
+   pname = "gnome-builder";
+-  version = "48.0";
++  version = "48.2";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "glycin";
-     tag = finalAttrs.version;
--    hash = "sha256-M4DcWLE40OPB7zIkv4uLj6xTac3LTDcZ2uAO2S/cUz4=";
-+    hash = "sha256-K+cR+0a/zRpOvMsX1ZljjJYYOXbHkyDGE9Q9vY1qJBg=";
+   outputs = [
+     "out"
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-builder/${lib.versions.major finalAttrs.version}/gnome-builder-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ev6aejs8ZiF2i8RqYdaY3XiLNlP7RqcII4vcz03me6Q=";
++    hash = "sha256-7BKA1H6BSjE7dMuSfVoFk4BUSqD1bodVKXg5fWx0zGM=";
    };
  
-   nativeBuildInputs =
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-iNSpLvIi3oZKSRlkwkDJp5i8MdixRvmWIOCzbFHIdHw=";
-+    hash = "sha256-zGDmmRbaR2boaf9lLzvW/H7xgMo9uHTmlC0oNupLUos=";
-   };
- 
-   buildInputs = [
+   patches = [

@@ -1,27 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jaki161" <jaki161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rollo-x1038: init at 1.8.4
-Date: Sun, 13 Jul 2025 16:51:57 +0000
-Message-ID: <424852.rc2203463925@nixpkgs.nixlore.dev>
-In-Reply-To: <424852.patch.de755158d93d@nixpkgs.nixlore.dev>
-References: <424852@nixpkgs.nixlore.dev> <424852.patch.de755158d93d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/invidious-router: Add systemd dependency on `network-online.target`
+Date: Sun, 13 Jul 2025 16:52:56 +0000
+Message-ID: <424790.r3014250053@nixpkgs.nixlore.dev>
+In-Reply-To: <424790@nixpkgs.nixlore.dev>
+References: <424790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424852#discussion_r2203463925
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424790#pullrequestreview-3014250053
+X-GitHub-Login: jaki161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rollo-x1038/package.nix b/pkgs/by-name/ro/rollo-x1038/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    install -d -m 755 $out/lib/cups/filter
-> +    install -c -m 755 rastertorollo $out/lib/cups/filter
-> +    install -d -m 755 $out/share/cups/model
-> +    install -c -m 644 rollo-x1038.ppd $out/share/cups/model
-> +  '';
-> +  meta = with lib; {
-> +    description = "CUPS Linux drivers for the Rollo X1038 thermal label printer";
-> +    downloadPage = "https://www.rollo.com/driver-linux/";
+Approved.
 
-`homepage` also should be present
+Splendid work
+
+Reviewed-by: jaki161 <jaki161@users.noreply.github.com>

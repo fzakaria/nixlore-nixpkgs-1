@@ -1,10 +1,12 @@
-From: "lukadev-0" <lukadev-0@users.noreply.github.com>
+From: "LukaDev" <hi@lukadev.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lune: 0.8.9 -> 0.10.1
-Date: Sun, 13 Jul 2025 13:33:32 +0000
-Message-ID: <424831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lune: 0.8.9 -> 0.10.1
+Date: Sun, 13 Jul 2025 13:33:33 +0000
+Message-ID: <424831.patch.3e29dd17a76f@nixpkgs.nixlore.dev>
+In-Reply-To: <424831@nixpkgs.nixlore.dev>
+References: <424831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424831/commits/3e29dd17a76fb2ca6bb8e58dcc8017cdfd81eb85
 X-GitHub-Login: lukadev-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,67 @@ Content-Transfer-Encoding: 8bit
 https://github.com/lune-org/lune/releases/tag/v0.10.1
 
 - Updated lune to 0.10.1.
-- Removed `nativeBuildInputs` as `libz-ng-sys` has been replaced with `libz-rs-sys`, which is a pure Rust implementation.
+- Removed `nativeBuildInputs` as `libz-ng-sys` has been replaced with
+  `libz-rs-sys`, which is a pure Rust implementation.
 - Updated skipped tests.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/lu/lune/package.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424831
-base-commit: d8ec5f7c5143d99b4f49a14976aa73c7f04394d8
+diff --git a/pkgs/by-name/lu/lune/package.nix b/pkgs/by-name/lu/lune/package.nix
+index bf7c742bdd28..cddf59b4bbd2 100644
+--- a/pkgs/by-name/lu/lune/package.nix
++++ b/pkgs/by-name/lu/lune/package.nix
+@@ -7,23 +7,18 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "lune";
+-  version = "0.8.9";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "filiptibell";
+     repo = "lune";
+     rev = "v${version}";
+-    hash = "sha256-KZt3w+nhJjz3ZLtLzJz0zpFTwQ28OmFWnCsLbo36Ryc=";
++    hash = "sha256-Kk3ZIF+kQzsg/ApUm12bbWlIthj5cpVefAqEGhgxb3w=";
+     fetchSubmodules = true;
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-oOz7r/5NTzdNbVvO2erWlWR0f0fH7HWBo9LVkZN65pU=";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    cmake # required for libz-ng-sys
+-  ];
++  cargoHash = "sha256-zGXxck/cH8nIS1B/bPTJf1LLCl1viOGSDL0TRQSNaRk=";
+ 
+   # error: linker `aarch64-linux-gnu-gcc` not found
+   postPatch = ''
+@@ -32,19 +27,22 @@ rustPlatform.buildRustPackage rec {
+ 
+   checkFlags = [
+     # require internet access
+-    "--skip=tests::net_socket_basic"
+     "--skip=tests::net_request_codes"
+     "--skip=tests::net_request_compression"
++    "--skip=tests::net_request_https"
+     "--skip=tests::net_request_methods"
+     "--skip=tests::net_request_query"
+     "--skip=tests::net_request_redirect"
++    "--skip=tests::net_socket_basic"
+     "--skip=tests::net_socket_wss"
+     "--skip=tests::net_socket_wss_rw"
++    "--skip=tests::net_tcp_basic"
++    "--skip=tests::net_tcp_info"
++    "--skip=tests::net_tcp_tls"
+     "--skip=tests::roblox_instance_custom_async"
+-    "--skip=tests::serde_json_decode"
+ 
+     # uses root as the CWD
+-    "--skip=tests::process_spawn_cwd"
++    "--skip=tests::process_exec_cwd"
+   ];
+ 
+   meta = with lib; {

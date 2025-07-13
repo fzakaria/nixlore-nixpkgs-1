@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] portmod: 2.6.2 -> 2.8.0
-Date: Fri, 27 Jun 2025 21:12:45 +0000
-Message-ID: <353324.closed.1751058765@nixpkgs.nixlore.dev>
-In-Reply-To: <353324@nixpkgs.nixlore.dev>
-References: <353324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kavita: only create user and group if default
+Date: Sun, 13 Jul 2025 08:23:10 +0000
+Message-ID: <353120.r3013974109@nixpkgs.nixlore.dev>
+In-Reply-To: <353120@nixpkgs.nixlore.dev>
+References: <353120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353324
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353120#pullrequestreview-3013974109
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ibizaman <ibizaman@users.noreply.github.com>

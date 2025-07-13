@@ -1,27 +1,28 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fennel-ls: 0.1.3 -> 0.2.1
-Date: Sun, 13 Jul 2025 20:03:46 +0000
-Message-ID: <424893.rc2203509385@nixpkgs.nixlore.dev>
-In-Reply-To: <424893.rc2203506854@nixpkgs.nixlore.dev>
-References: <424893@nixpkgs.nixlore.dev> <424893.rc2203506854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 13.44 -> 13.45
+Date: Sun, 13 Jul 2025 20:06:15 +0000
+Message-ID: <424894.c3067274767@nixpkgs.nixlore.dev>
+In-Reply-To: <424894@nixpkgs.nixlore.dev>
+References: <424894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424893#discussion_r2203509385
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424894#issuecomment-3067274767
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fennel-ls/package.nix b/pkgs/by-name/fe/fennel-ls/package.nix
-> @@ -4,20 +4,22 @@
-> [...]
->      rev = finalAttrs.version;
-> -    hash = "sha256-7NifEbOH8TDzon3f6w4I/7uryE1e9M5iYvqEb0hLv5s=";
-> +    hash = "sha256-6ZbGRTBBRktudGVBZ+UMn8l0+wKa8f5dg7UOwLhOT7E=";
->    };
->    buildInputs = [
->      lua
->      luaPackages.fennel
-> +    pandoc
+## `nixpkgs-review` result
 
-@acid-bong Applied suggestion
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424894`
+Commit: `ed79197505eb7c1f43c66c16e34a892e04c7f9ac`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gpxsee
+- gpxsee-qt6

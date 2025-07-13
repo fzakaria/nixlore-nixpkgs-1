@@ -1,106 +1,87 @@
 From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/victorialogs: add basicAuth options
-Date: Sun, 13 Jul 2025 22:11:50 +0000
-Message-ID: <424934.patch.29a7ca734070@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vlagent: init at 1.25.0
+Date: Sun, 13 Jul 2025 22:11:51 +0000
+Message-ID: <424934.patch.4faaa9ab9e35@nixpkgs.nixlore.dev>
 In-Reply-To: <424934@nixpkgs.nixlore.dev>
 References: <424934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424934/commits/29a7ca7340702e0ce87f87563f8da23d5fc3f57a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424934/commits/4faaa9ab9e359ff08594e12533706831eebe0e12
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/databases/victorialogs.nix       | 43 +++++++++++++++++--
- 1 file changed, 39 insertions(+), 4 deletions(-)
+ pkgs/by-name/vi/victorialogs/package.nix | 25 +++++++++++++++---------
+ pkgs/by-name/vl/vlagent/package.nix      | 11 +++++++++++
+ 2 files changed, 27 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/by-name/vl/vlagent/package.nix
 
-diff --git a/nixos/modules/services/databases/victorialogs.nix b/nixos/modules/services/databases/victorialogs.nix
-index eb6a54352172..f9af9b89eed2 100644
---- a/nixos/modules/services/databases/victorialogs.nix
-+++ b/nixos/modules/services/databases/victorialogs.nix
-@@ -2,6 +2,7 @@
-   config,
-   pkgs,
-   lib,
-+  utils,
-   ...
+diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
+index 13d2cbcba14a..69f5c39f6c8b 100644
+--- a/pkgs/by-name/vi/victorialogs/package.nix
++++ b/pkgs/by-name/vi/victorialogs/package.nix
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   nix-update-script,
+   nixosTests,
++  withServer ? true,
++  withVlAgent ? false,
  }:
- let
-@@ -24,7 +25,12 @@ let
-     "-storageDataPath=/var/lib/${cfg.stateDir}"
-     "-httpListenAddr=${cfg.listenAddress}"
-   ]
--  ++ cfg.extraOptions;
-+  ++ lib.optionals (cfg.basicAuthUsername != null) [
-+    "-httpAuth.username=${cfg.basicAuthUsername}"
-+  ]
-+  ++ lib.optionals (cfg.basicAuthPasswordFile != null) [
-+    "-httpAuth.password=file://%d/basic_auth_password"
-+  ];
- in
- {
-   options.services.victorialogs = {
-@@ -45,13 +51,26 @@ in
-         This directory will be created automatically using systemd's StateDirectory mechanism.
-       '';
-     };
-+    basicAuthUsername = lib.mkOption {
-+      default = null;
-+      type = lib.types.nullOr lib.types.str;
-+      description = ''
-+        Basic Auth username used to protect VictoriaLogs instance by authorization
-+      '';
-+    };
-+
-+    basicAuthPasswordFile = lib.mkOption {
-+      default = null;
-+      type = lib.types.nullOr lib.types.str;
-+      description = ''
-+        File that contains the Basic Auth password used to protect VictoriaLogs instance by authorization
-+      '';
-+    };
-     extraOptions = mkOption {
-       type = types.listOf types.str;
-       default = [ ];
-       example = literalExpression ''
-         [
--          "-httpAuth.username=username"
--          "-httpAuth.password=file:///abs/path/to/file"
-           "-loggerLevel=WARN"
-         ]
-       '';
-@@ -62,6 +81,16 @@ in
-     };
-   };
-   config = mkIf cfg.enable {
-+
-+    assertions = [
-+      {
-+        assertion =
-+          (cfg.basicAuthUsername == null && cfg.basicAuthPasswordFile == null)
-+          || (cfg.basicAuthUsername != null && cfg.basicAuthPasswordFile != null);
-+        message = "Both basicAuthUsername and basicAuthPasswordFile must be set together to enable basicAuth functionality, or neither should be set.";
-+      }
-+    ];
-+
-     systemd.services.victorialogs = {
-       description = "VictoriaLogs logs database";
-       wantedBy = [ "multi-user.target" ];
-@@ -69,8 +98,14 @@ in
-       startLimitBurst = 5;
  
-       serviceConfig = {
--        ExecStart = escapeShellArgs startCLIList;
-+        ExecStart = lib.concatStringsSep " " [
-+          (escapeShellArgs startCLIList)
-+          (utils.escapeSystemdExecArgs cfg.extraOptions)
-+        ];
-         DynamicUser = true;
-+        LoadCredential = lib.optional (
-+          cfg.basicAuthPasswordFile != null
-+        ) "basic_auth_password:${cfg.basicAuthPasswordFile}";
-         RestartSec = 1;
-         Restart = "on-failure";
-         RuntimeDirectory = "victorialogs";
+ buildGoModule (finalAttrs: {
+@@ -19,14 +21,16 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = null;
+ 
+-  subPackages = [
+-    "app/victoria-logs"
+-    "app/vlinsert"
+-    "app/vlselect"
+-    "app/vlstorage"
+-    "app/vlogsgenerator"
+-    "app/vlogscli"
+-  ];
++  subPackages =
++    lib.optionals withServer [
++      "app/victoria-logs"
++      "app/vlinsert"
++      "app/vlselect"
++      "app/vlstorage"
++      "app/vlogsgenerator"
++      "app/vlogscli"
++    ]
++    ++ lib.optionals withVlAgent [ "app/vlagent" ];
+ 
+   ldflags = [
+     "-s"
+@@ -49,7 +53,10 @@ buildGoModule (finalAttrs: {
+     homepage = "https://docs.victoriametrics.com/victorialogs/";
+     description = "User friendly log database from VictoriaMetrics";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ marie ];
++    maintainers = with lib.maintainers; [
++      marie
++      shawn8901
++    ];
+     changelog = "https://github.com/VictoriaMetrics/VictoriaLogs/releases/tag/${finalAttrs.src.tag}";
+     mainProgram = "victoria-logs";
+   };
+diff --git a/pkgs/by-name/vl/vlagent/package.nix b/pkgs/by-name/vl/vlagent/package.nix
+new file mode 100644
+index 000000000000..0f5247645107
+--- /dev/null
++++ b/pkgs/by-name/vl/vlagent/package.nix
+@@ -0,0 +1,11 @@
++{ lib, victorialogs }:
++
++# This package is build out of the victorialogs package.
++# so no separate update prs are needed for vlagent
++# nixpkgs-update: no auto update
++lib.addMetaAttrs { mainProgram = "vlagent"; } (
++  victorialogs.override {
++    withServer = false;
++    withVlAgent = true;
++  }
++)

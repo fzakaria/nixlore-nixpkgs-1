@@ -1,43 +1,22 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.11.14 -> 1.11.15
-Date: Sun, 13 Jul 2025 18:19:14 +0000
-Message-ID: <424875.patch.08d0170d2b60@nixpkgs.nixlore.dev>
-In-Reply-To: <424875@nixpkgs.nixlore.dev>
-References: <424875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: use regular gettext to fix build
+Date: Sun, 13 Jul 2025 18:19:56 +0000
+Message-ID: <424874.c3067225522@nixpkgs.nixlore.dev>
+In-Reply-To: <424874@nixpkgs.nixlore.dev>
+References: <424874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424875/commits/08d0170d2b60860c8a5e44f0e960cb87cb4b2483
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424874#issuecomment-3067225522
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 67dd1a4d20e603af12b09ba18435f8afc97dca87)
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 7bf3abce085b..6f558689e0d5 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.11.14";
-+  version = "1.11.15";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GgFsTLMyrNsYT9GUlnXnSzynIa2D2ECtcYvKMfvndkA=";
-+    hash = "sha256-uqPV3PGk3hFpV1B8+htBG9x58RVWew0sBDUItpxyv8Q=";
-   };
- 
--  vendorHash = "sha256-ULfPmVQ2Ngr1ujeCmUPOOaqxyQmbgqH1w6P9TwvjhSo=";
-+  vendorHash = "sha256-qZlnY0MxB4/ttgjuAroTfqGWqGRea549EyIjSxPAlOI=";
- 
-   tags = [
-     "with_quic"
+The PR's base branch is set to master, but 1 commits from the staging branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the staging branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to staging
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto cdeba33c9de3f7ac2f254d8938e3a244c2fe72ff fc8fd14826202cc80bc274c7a445cc59fced3ab8
+  git push --force-with-lease
+  ```

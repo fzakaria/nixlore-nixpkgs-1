@@ -1,34 +1,28 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gemini-cli: fix updater script
-Date: Sun, 13 Jul 2025 08:17:29 +0000
-Message-ID: <424768.patch.42430abbac09@nixpkgs.nixlore.dev>
-In-Reply-To: <424768@nixpkgs.nixlore.dev>
-References: <424768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-packager: Init at 0.11.5
+Date: Sun, 13 Jul 2025 08:23:55 +0000
+Message-ID: <424732.rc2203231717@nixpkgs.nixlore.dev>
+In-Reply-To: <424732.patch.5af682ffd9c4@nixpkgs.nixlore.dev>
+References: <424732@nixpkgs.nixlore.dev> <424732.patch.5af682ffd9c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424768/commits/42430abbac09c25fa595b68a01b15c525a8c4d0a
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424732#discussion_r2203231717
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ca/cargo-packager/package.nix b/pkgs/by-name/ca/cargo-packager/package.nix
+> @@ -0,0 +1,28 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchCrate,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 962596d20570..d9c15b5cdef8 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -53,7 +53,10 @@ buildNpmPackage (finalAttrs: {
-     chmod +x "$out/bin/gemini"
-   '';
- 
--  passthru.updateScript = gitUpdater { };
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
-+    ignoredVersions = "-nightly|-rc";
-+  };
- 
-   meta = {
-     description = "AI agent that brings the power of Gemini directly into your terminal";
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+Rust builder now supports fixed-point lambdas, prefer them over rec whenever possible

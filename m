@@ -1,23 +1,27 @@
 From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] datalad: 1.2.1 -> 1.2.2, add missing runtime dependency, remove obsolete substitution, add maintainer
-Date: Sun, 13 Jul 2025 15:55:34 +0000
-Message-ID: <387986.c3067126723@nixpkgs.nixlore.dev>
-In-Reply-To: <387986@nixpkgs.nixlore.dev>
-References: <387986@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jul 2025 15:59:27 +0000
+Message-ID: <387986.rc2203435433@nixpkgs.nixlore.dev>
+In-Reply-To: <387986.patch.3ff9afad433d@nixpkgs.nixlore.dev>
+References: <387986@nixpkgs.nixlore.dev> <387986.patch.3ff9afad433d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#issuecomment-3067126723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#discussion_r2203435433
 X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could propably also reactivate the tests that need git-annex
+> diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
+> @@ -73,6 +73,10 @@ buildPythonPackage rec {
+>      git
+>    ];
+>  
+> +  propagatedBuildInputs = [
+> +    git-annex
+> +  ];
+> +
 
-Yes, you can add them. Judging by the description, some of them may require an internet connection. They should be left disabled.
+Non-Python dependencies must be added by wrapping or patching according to the contributing guidelines https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines
 
-> Or was there a reason to exclude git-annex from the dependencies?
-
-~~No. I don't remember why, but I don't think there was any particular reason for it.~~
-
-Perhaps I understand why it wasn't added to the dependencies :) It's probably better to add a dependency for testing, but the package can work without it and may not need to be linked.
+> Non-python runtime dependencies should be added via explicit wrapping or patching (using e.g. substituteInPlace), rather than through propagation via dependencies/propagatedBuildInputs, to reduce clutter in $PATH.

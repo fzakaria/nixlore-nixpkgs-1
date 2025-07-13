@@ -1,20 +1,15 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update tiny-dfr to v0.3.5
-Date: Sun, 13 Jul 2025 07:54:36 +0000
-Message-ID: <424726.c3066701757@nixpkgs.nixlore.dev>
-In-Reply-To: <424726@nixpkgs.nixlore.dev>
-References: <424726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: Add conffile to gdm-fingerprint
+Date: Sun, 13 Jul 2025 07:57:04 +0000
+Message-ID: <424733.c3066702908@nixpkgs.nixlore.dev>
+In-Reply-To: <424733@nixpkgs.nixlore.dev>
+References: <424733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424726#issuecomment-3066701757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424733#issuecomment-3066702908
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moin and welcome to Nixpkgs.
-
-> [!IMPORTANT]
-> PR and commit title should follow conventions in the docs.
-
-In your case it's `tiny-dfr: 0.3.2 -> 0.3.5`
+Moin. The PR and the commit should be titled according to the conventions (see the linked docs), in your case -- `nixos/MODULE: CHANGE` (replace words in caps with the corresponding names)

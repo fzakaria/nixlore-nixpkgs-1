@@ -1,62 +1,52 @@
 From: "fumnanya" <fmowete@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: update @poopsicles to @dibenzepin
-Date: Sun, 13 Jul 2025 18:21:30 +0000
-Message-ID: <424876.patch.4713038ba52e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] yaak: fix nix run
+Date: Sun, 13 Jul 2025 18:21:31 +0000
+Message-ID: <424876.patch.802cca5376ce@nixpkgs.nixlore.dev>
 In-Reply-To: <424876@nixpkgs.nixlore.dev>
 References: <424876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424876/commits/4713038ba52e91d754eb2cc938af9cafafe19e5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424876/commits/802cca5376ceb1410f828150c769c381ac7f9f23
 X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix   | 12 ++++++------
- pkgs/by-name/mo/mochi/package.nix |  2 +-
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/ya/yaak/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a552d8cf9a4e..c42cfd881322 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6385,6 +6385,12 @@
-     githubId = 15774340;
-     name = "Thomas Depierre";
-   };
-+  dibenzepin = {
-+    name = "Fumnanya";
-+    email = "fmowete@outlook.com";
-+    github = "dibenzepin";
-+    githubId = 87488715;
-+  };
-   DictXiong = {
-     email = "me@beardic.cn";
-     github = "DictXiong";
-@@ -20186,12 +20192,6 @@
-     githubId = 4201956;
-     name = "pongo1231";
-   };
--  poopsicles = {
--    name = "Fumnanya";
--    email = "fmowete@outlook.com";
--    github = "poopsicles";
--    githubId = 87488715;
--  };
-   PopeRigby = {
-     name = "PopeRigby";
-     github = "poperigby";
-diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
-index 22b87f1a4e5d..13557894d786 100644
---- a/pkgs/by-name/mo/mochi/package.nix
-+++ b/pkgs/by-name/mo/mochi/package.nix
-@@ -58,7 +58,7 @@ let
-     changelog = "https://mochi.cards/changelog.html";
-     license = lib.licenses.unfree;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [ poopsicles ];
-+    maintainers = with lib.maintainers; [ dibenzepin ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- in
+diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
+index d5fb84a8348d..b18a33c6f82d 100644
+--- a/pkgs/by-name/ya/yaak/package.nix
++++ b/pkgs/by-name/ya/yaak/package.nix
+@@ -104,7 +104,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   preInstall = "pushd src-tauri";
+ 
+-  postInstall = "popd";
++  postInstall =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir $out/bin
++      makeWrapper $out/Applications/Yaak.app/Contents/MacOS/yaak-app $out/bin/yaak-app
++    ''
++    + ''
++      popd
++    '';
+ 
+   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+     wrapProgram $out/bin/yaak-app \
+@@ -119,8 +126,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://yaak.app/";
+     changelog = "https://github.com/mountain-loop/yaak/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ redyf ];
+-    mainProgram = "yaak";
++    maintainers = with lib.maintainers; [
++      redyf
++      dibenzepin
++    ];
++    mainProgram = "yaak-app";
+     platforms = [
+       "x86_64-linux"
+       "aarch64-linux"

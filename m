@@ -1,17 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.xml-picklers: fix edge case in test suite
-Date: Sun, 13 Jul 2025 14:27:13 +0000
-Message-ID: <424677.r3014180241@nixpkgs.nixlore.dev>
-In-Reply-To: <424677@nixpkgs.nixlore.dev>
-References: <424677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-neoxihei: 1.218 -> 1.218.1
+Date: Sun, 13 Jul 2025 14:34:25 +0000
+Message-ID: <424832.c3067083656@nixpkgs.nixlore.dev>
+In-Reply-To: <424832@nixpkgs.nixlore.dev>
+References: <424832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424677#pullrequestreview-3014180241
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424832#issuecomment-3067083656
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
+@zendo: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.

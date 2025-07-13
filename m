@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 12.2.5 -> 12.2.7
-Date: Sun, 13 Jul 2025 04:59:26 +0000
-Message-ID: <424735.patch.25d00647a441@nixpkgs.nixlore.dev>
-In-Reply-To: <424735@nixpkgs.nixlore.dev>
-References: <424735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scuba: init at 2.14.0
+Date: Sun, 13 Jul 2025 05:01:10 +0000
+Message-ID: <424640.r3013874931@nixpkgs.nixlore.dev>
+In-Reply-To: <424640@nixpkgs.nixlore.dev>
+References: <424640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424735/commits/25d00647a441aa26cb347baff53fa0b2d762eb4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424640#pullrequestreview-3013874931
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index aa0ca52f32d8..9c54b6b68acd 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -10,16 +10,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "12.2.5";
-+  version = "12.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     tag = finalAttrs.version;
--    hash = "sha256-xpIpcjteIC9rpDxySqcDwJu1e3oMs6qC8u0zYlInxMw=";
-+    hash = "sha256-pSmxvDGsD2NFKwP0tA8LTBxfZEXDJFwLACdmK//6Ks8=";
-   };
- 
--  vendorHash = "sha256-G67bYh61xTtqg2dj2laxYed/wXVIRZsG31mZETxohjM=";
-+  vendorHash = "sha256-py1mJRNb8Wcsw9sq0sGZc7lHzi52Ui4HmTUeAvTaXwY=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+lgtm
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>

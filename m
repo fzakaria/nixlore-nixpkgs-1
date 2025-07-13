@@ -1,37 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_10/14]_gnome-user-share:_48.0_=E2=86=92_48.1?=
-Date: Sun, 13 Jul 2025 15:50:24 +0000
-Message-ID: <424850.patch.f1ad3fdb4899@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_11/14]_libdex:_0.10.0_=E2=86=92_0.10.1?=
+Date: Sun, 13 Jul 2025 15:50:25 +0000
+Message-ID: <424850.patch.859ada395b46@nixpkgs.nixlore.dev>
 In-Reply-To: <424850@nixpkgs.nixlore.dev>
 References: <424850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424850/commits/f1ad3fdb48995bc8c8b40fa2c8b5c47cbc262437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424850/commits/859ada395b46198514d55b46f097dca46fb47de3
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-user-share/-/compare/48.0...48.1
+https://gitlab.gnome.org/GNOME/libdex/-/compare/0.10.0...0.10.1
 ---
- pkgs/by-name/gn/gnome-user-share/package.nix | 4 ++--
+ pkgs/by-name/li/libdex/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-user-share/package.nix b/pkgs/by-name/gn/gnome-user-share/package.nix
-index b49dd59173c8..cb300d5afd47 100644
---- a/pkgs/by-name/gn/gnome-user-share/package.nix
-+++ b/pkgs/by-name/gn/gnome-user-share/package.nix
-@@ -26,11 +26,11 @@ in
+diff --git a/pkgs/by-name/li/libdex/package.nix b/pkgs/by-name/li/libdex/package.nix
+index a7a060d9dc6d..34078fc48c3c 100644
+--- a/pkgs/by-name/li/libdex/package.nix
++++ b/pkgs/by-name/li/libdex/package.nix
+@@ -15,7 +15,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-user-share";
--  version = "48.0";
-+  version = "48.1";
+   pname = "libdex";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   outputs = [
+     "out"
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-user-share/${lib.versions.major finalAttrs.version}/gnome-user-share-${finalAttrs.version}.tar.xz";
--    hash = "sha256-tVgFBwGVwvZYQVuc0shbLNFOqYHWGCOlANTWK4v4OAE=";
-+    hash = "sha256-grz9TvPqf9eyr3+6mkW0dOF03NgowcS/5/+KLvhYunc=";
+     url = "mirror://gnome/sources/libdex/${lib.versions.majorMinor finalAttrs.version}/libdex-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-mKaWJqp2Rq1FW+p6f5LSof+kfkVZoVShv+mMFvpxHuE=";
++    hash = "sha256-dHLogJDbKyKDB1Be3rpEg+hyaBNAywQErmSsPaW+0KY=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
+   nativeBuildInputs = [

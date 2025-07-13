@@ -1,21 +1,64 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo-workflows: remove unused staticfiles
-Date: Sun, 13 Jul 2025 12:29:20 +0000
-Message-ID: <423982.rc2203374921@nixpkgs.nixlore.dev>
-In-Reply-To: <423982.patch.82eb03f69840@nixpkgs.nixlore.dev>
-References: <423982@nixpkgs.nixlore.dev> <423982.patch.82eb03f69840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tensordict: 0.8.3 -> 0.9.0
+Date: Sun, 13 Jul 2025 12:32:00 +0000
+Message-ID: <423963.c3067021006@nixpkgs.nixlore.dev>
+In-Reply-To: <423963@nixpkgs.nixlore.dev>
+References: <423963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423982#discussion_r2203374921
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423963#issuecomment-3067021006
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/argo-workflows/package.nix b/pkgs/by-name/ar/argo-workflows/package.nix
-> @@ -62,8 +33,6 @@ buildGoModule rec {
->    preBuild = ''
->      mkdir -p ui/dist/app
->      echo "Built without static files" > ui/dist/app/index.html
+## `nixpkgs-review` result
 
-Is this still needed without the `staticfiles` binary?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423963`
+Commit: `5a39beace1d05a48b7a4dff170fa7bca08d2f04b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python313Packages.tensordict
+- python313Packages.tensordict.dist

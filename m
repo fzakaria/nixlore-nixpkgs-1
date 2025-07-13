@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tarlz: 0.28 -> 0.28.1
-Date: Sun, 13 Jul 2025 15:03:02 +0000
-Message-ID: <424080.c3067099379@nixpkgs.nixlore.dev>
-In-Reply-To: <424080@nixpkgs.nixlore.dev>
-References: <424080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldmud: 3.6.7 -> 3.6.8
+Date: Sun, 13 Jul 2025 15:17:45 +0000
+Message-ID: <424458.rc2203423882@nixpkgs.nixlore.dev>
+In-Reply-To: <424458.rc2203402385@nixpkgs.nixlore.dev>
+References: <424458@nixpkgs.nixlore.dev> <424458.rc2203402385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424080#issuecomment-3067099379
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424458#discussion_r2203423882
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry: FYI, you cannot be added as a reviewer because you haven't accepted your invitation to the NixOS org and the nixpkgs maintainers team. Please see https://github.com/NixOS/nixpkgs/tree/master/maintainers#tools-for-maintainers for instructions on how to request a new invitation.
+> diff --git a/pkgs/by-name/ld/ldmud/package.nix b/pkgs/by-name/ld/ldmud/package.nix
+> @@ -26,29 +26,29 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "ldmud";
+> -    repo = "ldmud";
+> -    rev = version;
+> -    sha256 = "sha256-PkrjP7tSZMaj61Hsn++7+CumhqFPLbf0+eAI6afP9HA=";
+> +    repo = finalAttrs.pname;
+> +    rev = finalAttrs.version;
+
+Looks like the change hasn't been applied, it's still `rev` instead of `tag`.

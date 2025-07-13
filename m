@@ -1,52 +1,32 @@
 From: "fumnanya" <fmowete@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] yaak: fix nix run
-Date: Sun, 13 Jul 2025 18:21:31 +0000
-Message-ID: <424876.patch.802cca5376ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] yaak: stop update check
+Date: Sun, 13 Jul 2025 18:21:32 +0000
+Message-ID: <424876.patch.871cdf902463@nixpkgs.nixlore.dev>
 In-Reply-To: <424876@nixpkgs.nixlore.dev>
 References: <424876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424876/commits/802cca5376ceb1410f828150c769c381ac7f9f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424876/commits/871cdf9024631ac5fabaf1ae88844e3c5c4b0158
 X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yaak/package.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/by-name/ya/yaak/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
-index d5fb84a8348d..b18a33c6f82d 100644
+index b18a33c6f82d..4987d62a2039 100644
 --- a/pkgs/by-name/ya/yaak/package.nix
 +++ b/pkgs/by-name/ya/yaak/package.nix
-@@ -104,7 +104,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   preInstall = "pushd src-tauri";
- 
--  postInstall = "popd";
-+  postInstall =
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mkdir $out/bin
-+      makeWrapper $out/Applications/Yaak.app/Contents/MacOS/yaak-app $out/bin/yaak-app
-+    ''
-+    + ''
-+      popd
-+    '';
- 
-   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-     wrapProgram $out/bin/yaak-app \
-@@ -119,8 +126,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://yaak.app/";
-     changelog = "https://github.com/mountain-loop/yaak/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ redyf ];
--    mainProgram = "yaak";
-+    maintainers = with lib.maintainers; [
-+      redyf
-+      dibenzepin
-+    ];
-+    mainProgram = "yaak-app";
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
+@@ -73,7 +73,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postPatch = ''
+     substituteInPlace src-tauri/tauri.conf.json \
+       --replace-fail '"createUpdaterArtifacts": "v1Compatible"' '"createUpdaterArtifacts": false' \
+-      --replace-fail '"0.0.0"' '"${finalAttrs.version}"'
++      --replace-fail '"0.0.0"' '"${finalAttrs.version}"' \
++      --replace-fail '"https://update.yaak.app/check/{{target}}/{{arch}}/{{current_version}}"' '"https://non.existent.domain"'
+     substituteInPlace package.json \
+       --replace-fail '"bootstrap:vendor-node": "node scripts/vendor-node.cjs",' "" \
+       --replace-fail '"bootstrap:vendor-protoc": "node scripts/vendor-protoc.cjs",' ""

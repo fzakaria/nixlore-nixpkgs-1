@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjkeller-xyz" <tjkeller-xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition-unwrapped: 141.0b8 -> 141.0b9
-Date: Sun, 13 Jul 2025 02:53:18 +0000
-Message-ID: <424723.patch.e56af3fa5cf8@nixpkgs.nixlore.dev>
-In-Reply-To: <424723@nixpkgs.nixlore.dev>
-References: <424723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video: Add optional GUI and firmware components
+Date: Sun, 13 Jul 2025 03:04:31 +0000
+Message-ID: <424621.rc2203097646@nixpkgs.nixlore.dev>
+In-Reply-To: <424621.rc2202823430@nixpkgs.nixlore.dev>
+References: <424621@nixpkgs.nixlore.dev> <424621.rc2202823430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424723/commits/e56af3fa5cf8ad5d9eae32acb8c3b0da4c74c5f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424621#discussion_r2203097646
+X-GitHub-Login: tjkeller-xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+> @@ -84,17 +115,40 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        --replace-fail "/usr/lib/blackmagic/DesktopVideo/DesktopVideoHelper" "$out/bin/DesktopVideoHelper"
+> +    ''
+> +    + lib.optionalString desktopVideoUpdater ''
+> +      mkdir -p $out/{bin/Firmware,share/icons,share/applications}
+> +      cp $unpacked/usr/share/man/man1/DesktopVideo{UpdateTool,Updater}.1 $out/share/man/man1
+> +      cp -r $unpacked/usr/share/icons/* $out/share/icons
+> +      cp $unpacked/usr/share/applications/DesktopVideoUpdater.desktop $out/share/applications
+> +      cp -r $unpacked/usr/lib/blackmagic/DesktopVideo/Firmware $out/bin/Firmware  # UpdateTool expects Firmware dir next to it
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 6f323f4822b9..c7e29fc1677f 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -10,13 +10,13 @@
- buildMozillaMach rec {
-   pname = "firefox-devedition";
-   binaryName = pname;
--  version = "141.0b8";
-+  version = "141.0b9";
-   applicationName = "Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "b64e483eb1ad1c3bf9b60d59b9fbd99f32eb1689f8b15cde0b08fde4e1fe68481e2f128ff450b1c4922029c328b493d2a2a21434ae7479a744ecb067fc376476";
-+    sha512 = "0acb95c53c35d086aa777a96563e5cdc2838b8fedceeba344a2d4f5c9b0cbd148e8d1313463c35cf98fb52048bebd1b7a3aefc63e0d3ac9ae66de69fa25fc2e8";
-   };
- 
-   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
+Truth be told, I am not 100% sure about putting the firmware dir next to the update tool. It is my best guess of how the tool works considering that I couldn't find the original path embedded anywhere in the binary. It seems to work as intended but further testing is needed. But I will go ahead assuming that Im right and put it all in opt for now

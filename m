@@ -1,12 +1,12 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-packager: Init at 0.11.5
-Date: Sun, 13 Jul 2025 08:24:04 +0000
-Message-ID: <424732.rc2203231753@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jul 2025 08:25:13 +0000
+Message-ID: <424732.rc2203232157@nixpkgs.nixlore.dev>
 In-Reply-To: <424732.patch.5af682ffd9c4@nixpkgs.nixlore.dev>
 References: <424732@nixpkgs.nixlore.dev> <424732.patch.5af682ffd9c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424732#discussion_r2203231753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424732#discussion_r2203232157
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ca/cargo-packager/package.nix b/pkgs/by-name/ca/cargo-packager/package.nix
 > @@ -0,0 +1,28 @@
 > [...]
-> +    homepage = "https://github.com/crabnebula-dev/cargo-packager";
-> +    license = with lib.licenses; [
-> +      mit
-> +      asl20
-> +    ];
-> +    maintainers = with lib.maintainers; [ haruki7049 ];
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cargo-packager";
+> +  version = "0.11.5";
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-g8S3tm8Wgu7/ApUqcnORsd+XIwG3VuFWE2l16aXUULU=";
 > +  };
-> +}
 
-```suggestion
-})
-```
+Git forge sources are generally preferred, unless it's more convenient to fetch versioned tarballs from elsewhere (e.g. the author doesn't set git tags and only uploads versioned sources to Crates/Pypi)

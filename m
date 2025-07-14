@@ -1,13 +1,13 @@
-From: "Pavuucek" <Pavuucek@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Mon, 14 Jul 2025 20:30:33 +0000
-Message-ID: <380731.rc2205753314@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.patch.5dbf685defee@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.patch.5dbf685defee@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 22:05:36 +0000
+Message-ID: <380731.rc2205907430@nixpkgs.nixlore.dev>
+In-Reply-To: <380731.rc2205753314@nixpkgs.nixlore.dev>
+References: <380731@nixpkgs.nixlore.dev> <380731.rc2205753314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2205753314
-X-GitHub-Login: Pavuucek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2205907430
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ProtectControlGroups = true;
 > +        ProtectHome = true;
 
-Hi, i've done some testing and ProtectHome should be "read-only", not true. I have /home on separate drive and if set to true it shows usage as zero in graphs.
+I don't really understand why. Shouldn't it work as-is?

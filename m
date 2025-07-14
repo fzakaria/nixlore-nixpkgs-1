@@ -1,52 +1,50 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-pyroscope-app: init at 1.5.0
-Date: Mon, 14 Jul 2025 09:54:09 +0000
-Message-ID: <425043.patch.f32354ec135e@nixpkgs.nixlore.dev>
-In-Reply-To: <425043@nixpkgs.nixlore.dev>
-References: <425043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafanaPlugins.grafana-exploretraces-app: init at 1.1.1
+Date: Mon, 14 Jul 2025 09:54:45 +0000
+Message-ID: <425044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425043/commits/f32354ec135e2b0365d37c153b1eaae45f779922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425044
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/profiles-drilldown
----
- .../plugins/grafana-pyroscope-app/default.nix       | 13 +++++++++++++
- pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
+https://github.com/grafana/traces-drilldown
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
-new file mode 100644
-index 000000000000..d7d915552a45
---- /dev/null
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-pyroscope-app/default.nix
-@@ -0,0 +1,13 @@
-+{ grafanaPlugin, lib }:
-+
-+grafanaPlugin {
-+  pname = "grafana-pyroscope-app";
-+  version = "1.5.0";
-+  zipHash = "sha256-C3TbXJa17ciEmvnKgw/5i6bq/5bzDe2iJebNaFFMxXQ=";
-+  meta = with lib; {
-+    description = "Profiles Drilldown is a native Grafana application designed to integrate seamlessly with Pyroscope, the open-source continuous profiling platform, providing a smooth, query-less experience for browsing and analyzing profiling data.";
-+    license = licenses.agpl3Only;
-+    teams = [ lib.teams.fslabs ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-index 3b20f29f2be9..a44c72d13808 100644
---- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-@@ -21,6 +21,7 @@
-   grafana-opensearch-datasource = callPackage ./grafana-opensearch-datasource { };
-   grafana-piechart-panel = callPackage ./grafana-piechart-panel { };
-   grafana-polystat-panel = callPackage ./grafana-polystat-panel { };
-+  grafana-pyroscope-app = callPackage ./grafana-pyroscope-app { };
-   grafana-worldmap-panel = callPackage ./grafana-worldmap-panel { };
-   marcusolsson-calendar-panel = callPackage ./marcusolsson-calendar-panel { };
-   marcusolsson-csv-datasource = callPackage ./marcusolsson-csv-datasource { };
+When using declarative plugins with Grafana 12+, this seems to be required to have in services.grafana.declarativePlugins for the new drilldown menu to work.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425044
+base-commit: 28c1c6e349d85c1b1e6e7afa68bb9decab81a483

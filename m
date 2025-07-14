@@ -1,17 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdeconnect-macos: init at master-5196-macos
-Date: Mon, 14 Jul 2025 11:38:41 +0000
-Message-ID: <425048.r3015993968@nixpkgs.nixlore.dev>
-In-Reply-To: <425048@nixpkgs.nixlore.dev>
-References: <425048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k9s: use finalAttrs, renew, ship skins
+Date: Mon, 14 Jul 2025 11:40:57 +0000
+Message-ID: <424624.c3069167196@nixpkgs.nixlore.dev>
+In-Reply-To: <424624@nixpkgs.nixlore.dev>
+References: <424624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425048#pullrequestreview-3015993968
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424624#issuecomment-3069167196
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @katexochen do the skins work for you as-is with this change? I added
+> 
+> ```
+> ui:
+>   skin: red
+> ```
+> 
+> to my `config.yaml`, but it didn't seem to do anything. when I copied the skins to `~/.config/k9s/skins` that line did work.
 
-And speaking of building from source: why not tinker on https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/kde/gear/kdeconnect-kde/default.nix instead?
+No, this is not working out of the box. But you could link `~/.config/k9s/skins -> ${k9s}/share/k9s/skins`, for example in an activation script. This way, you can easily consume upstream skins without copying and skins will be updated. I'll check if I can integrate that in home manager.

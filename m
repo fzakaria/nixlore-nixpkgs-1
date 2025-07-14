@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.4.25 -> 0.4.30
-Date: Mon, 14 Jul 2025 03:05:28 +0000
-Message-ID: <424691.c3067675499@nixpkgs.nixlore.dev>
-In-Reply-To: <424691@nixpkgs.nixlore.dev>
-References: <424691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgroll: 0.14.0 -> 0.14.1
+Date: Mon, 14 Jul 2025 03:09:00 +0000
+Message-ID: <424972.c3067687247@nixpkgs.nixlore.dev>
+In-Reply-To: <424972@nixpkgs.nixlore.dev>
+References: <424972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424691#issuecomment-3067675499
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424972#issuecomment-3067687247
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge

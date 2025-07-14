@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.vulkan_beta: 570.123.18 -> 570.123.19
-Date: Mon, 14 Jul 2025 19:54:10 +0000
-Message-ID: <423528.merged.1752522850@nixpkgs.nixlore.dev>
-In-Reply-To: <423528@nixpkgs.nixlore.dev>
-References: <423528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.password-strength: init at 0.0.3
+Date: Mon, 14 Jul 2025 19:58:50 +0000
+Message-ID: <423477.c3070791150@nixpkgs.nixlore.dev>
+In-Reply-To: <423477@nixpkgs.nixlore.dev>
+References: <423477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423528
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423477#issuecomment-3070791150
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47ec109a90418d8237feb4fc3adf3a4ee6cf35cf.
+Ah. good question. the last release I had looked at required it, but it seems with this new release that is no longer the case. Thanks.

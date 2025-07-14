@@ -1,21 +1,17 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cddl: 0.12.9 -> 0.12.11
-Date: Sat, 12 Jul 2025 17:52:44 +0000
-Message-ID: <406456.r3013413308@nixpkgs.nixlore.dev>
-In-Reply-To: <406456@nixpkgs.nixlore.dev>
-References: <406456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixpkgs-manual: enable Markdown formatting with Prettier (using markdown lists)
+Date: Mon, 14 Jul 2025 18:27:40 +0000
+Message-ID: <406256.c3070561346@nixpkgs.nixlore.dev>
+In-Reply-To: <406256@nixpkgs.nixlore.dev>
+References: <406256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406456#pullrequestreview-3013413308
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406256#issuecomment-3070561346
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks, builds fine and passes smoke tests :+1: Only a very minor comment.
-
-Sorry for not noticing this sooner; not sure why there was no automatic request for review by the maintainers; maybe because `package.nix` wasn't modified (which is the usual case for Ruby package updates)?
-
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+https://discourse.nixos.org/t/formatting-team-meeting-2025-07-08/66454/1

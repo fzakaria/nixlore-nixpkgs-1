@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] grafanaPlugins: updates
-Date: Mon, 14 Jul 2025 14:18:36 +0000
-Message-ID: <425032.merged.1752502716@nixpkgs.nixlore.dev>
-In-Reply-To: <425032@nixpkgs.nixlore.dev>
-References: <425032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] meson: use pyproject = true, use --replace-fail
+Date: Mon, 14 Jul 2025 14:20:59 +0000
+Message-ID: <424913.c3069797698@nixpkgs.nixlore.dev>
+In-Reply-To: <424913@nixpkgs.nixlore.dev>
+References: <424913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425032
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424913#issuecomment-3069797698
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6d2b439c23fa01b18ae6f677f5e5aba3be48518.
+Looks like doing `python3Packages = self` in `python-modules.nix` breaks the splicing for `python3Packages.meson`.
+(Note: it was broken even before this PR)
+
+If I manually copy the contents of `pkgs/by-name/me/meson/package.nix` (the version where I fixed the splicing issue) to `pkgs/development/python-modules/meson/default.nix`, and make it into a normal python package, the splicing works.

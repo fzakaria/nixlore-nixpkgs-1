@@ -1,15 +1,15 @@
-From: "talex5" <talex5@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: videos stall after a couple of frames on NixOS 25.05
-Date: Sat, 12 Jul 2025 14:37:55 +0000
-Message-ID: <409093.c3065590608@nixpkgs.nixlore.dev>
-In-Reply-To: <409093@nixpkgs.nixlore.dev>
-References: <409093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.6.0 -> 4.8.7.2
+Date: Mon, 14 Jul 2025 06:18:15 +0000
+Message-ID: <409251.c3067980486@nixpkgs.nixlore.dev>
+In-Reply-To: <409251@nixpkgs.nixlore.dev>
+References: <409251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409093#issuecomment-3065590608
-X-GitHub-Login: talex5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409251#issuecomment-3067980486
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've reported this upstream at https://bugzilla.mozilla.org/show_bug.cgi?id=1977053
+I created a new PR https://github.com/NixOS/nixpkgs/pull/425006

@@ -1,24 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix native stdenv build on ppc64
-Date: Mon, 14 Jul 2025 14:55:43 +0000
-Message-ID: <421280.rc2205150774@nixpkgs.nixlore.dev>
-In-Reply-To: <421280.rc2188471524@nixpkgs.nixlore.dev>
-References: <421280@nixpkgs.nixlore.dev> <421280.rc2188471524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.broadcom_sta: add fixes, patches for kernel 6.15, and security notices
+Date: Mon, 14 Jul 2025 14:57:09 +0000
+Message-ID: <421163.rc2205153839@nixpkgs.nixlore.dev>
+In-Reply-To: <421163.patch.c6299b550623@nixpkgs.nixlore.dev>
+References: <421163@nixpkgs.nixlore.dev> <421163.patch.c6299b550623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421280#discussion_r2205150774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421163#discussion_r2205153839
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
-> @@ -3,7 +3,8 @@
->    stdenv,
->    fetchurl,
->    updateAutotoolsGnuConfigScriptsHook,
-> -  withJitSealloc ? true,
-> +  # Causes consistent segfaults on ELFv1 PPC64 when trying to use Perl regex in gnugrep
-> +  withJitSealloc ? !(stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isAbiElfv1),
+> diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+> @@ -3,12 +3,12 @@
+> [...]
+>    fetchFromGitHub,
+> -  fetchpatch2,
+>    kernel,
+>  }:
+>  
+>  let
+>    version = "6.30.223.271";
+> +  release = "57";
 
-Want to open a separate PR to undo the change that enabled it then?
+Would be nice to have a comment explaining what this is, so it doesn't need to be tracked down in the blame.

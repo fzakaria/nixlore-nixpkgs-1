@@ -1,29 +1,17 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dvr-scan: init at 1.8.2
-Date: Mon, 14 Jul 2025 21:57:35 +0000
-Message-ID: <401564.rc2205899528@nixpkgs.nixlore.dev>
-In-Reply-To: <401564.patch.90c987c15c1a@nixpkgs.nixlore.dev>
-References: <401564@nixpkgs.nixlore.dev> <401564.patch.90c987c15c1a@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 22:00:01 +0000
+Message-ID: <401564.r3017933475@nixpkgs.nixlore.dev>
+In-Reply-To: <401564@nixpkgs.nixlore.dev>
+References: <401564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401564#discussion_r2205899528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401564#pullrequestreview-3017933475
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dv/dvr-scan/package.nix b/pkgs/by-name/dv/dvr-scan/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "Find and extract motion events in videos";
-> +    longDescription = ''
-> +      Command-line application that automatically detects motion events in video files (e.g. security camera footage). DVR-Scan looks for areas in footage containing motion, and saves each event to a separate video clip. DVR-Scan is free and open-source software, and works on Windows, Linux, and Mac.
-> +    '';
-> +    homepage = "http://www.dvr-scan.com";
+Changes requested.
 
-```suggestion
-    homepage = "https://www.dvr-scan.com";
-```
+Otherwise lgtm

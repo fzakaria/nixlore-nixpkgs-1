@@ -1,48 +1,103 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mobilizon: 5.1.4 -> 5.1.5
-Date: Mon, 14 Jul 2025 09:44:00 +0000
-Message-ID: <425039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mobilizon: 5.1.4 -> 5.1.5
+Date: Mon, 14 Jul 2025 09:44:01 +0000
+Message-ID: <425039.patch.b46d1b31715b@nixpkgs.nixlore.dev>
+In-Reply-To: <425039@nixpkgs.nixlore.dev>
+References: <425039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425039/commits/b46d1b31715b10daad02ed40cf4ceb42bb36bfb8
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://framagit.org/kaihuri/mobilizon/-/releases/5.1.5
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/servers/mobilizon/common.nix   |  4 ++--
+ pkgs/servers/mobilizon/default.nix  | 10 +++++-----
+ pkgs/servers/mobilizon/frontend.nix |  2 +-
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425039
-base-commit: b926cabb9b91d4bc36e40a309fda0d1b8f59a311
+diff --git a/pkgs/servers/mobilizon/common.nix b/pkgs/servers/mobilizon/common.nix
+index 813dcb1da927..15dd8337a01c 100644
+--- a/pkgs/servers/mobilizon/common.nix
++++ b/pkgs/servers/mobilizon/common.nix
+@@ -2,13 +2,13 @@
+ rec {
+ 
+   pname = "mobilizon";
+-  version = "5.1.4";
++  version = "5.1.5";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "kaihuri";
+     repo = pname;
+     tag = version;
+-    sha256 = "sha256-rtYb9wptP1wAaQrK60apjjSCqtfolXag6QgRYf6pwzQ=";
++    hash = "sha256-nwEmW43GO0Ta7O7mUSJaEtm4hBfXInPqatBRdaWrhBU=";
+   };
+ }
+diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
+index 61dd5c7f8dfa..0d88715bb0f2 100644
+--- a/pkgs/servers/mobilizon/default.nix
++++ b/pkgs/servers/mobilizon/default.nix
+@@ -46,7 +46,7 @@ mixRelease rec {
+             owner = "elixir-cldr";
+             repo = "cldr";
+             rev = "v${old.version}";
+-            sha256 =
++            hash =
+               assert old.version == "2.37.5";
+               "sha256-T5Qvuo+xPwpgBsqHNZYnTCA4loToeBn1LKTMsDcCdYs=";
+           };
+@@ -67,7 +67,7 @@ mixRelease rec {
+             owner = "danhper";
+             repo = "elixir-web-push-encryption";
+             rev = "6e143dcde0a2854c4f0d72816b7ecab696432779";
+-            sha256 = "sha256-Da+/28SPZuUQBi8fQj31zmMvhMrYUaQIW4U4E+mRtMg=";
++            hash = "sha256-Da+/28SPZuUQBi8fQj31zmMvhMrYUaQIW4U4E+mRtMg=";
+           };
+           beamDeps = with final; [
+             httpoison
+@@ -81,7 +81,7 @@ mixRelease rec {
+             owner = "tcitworld";
+             repo = name;
+             rev = "1033d922c82a7223db0ec138e2316557b70ff49f";
+-            sha256 = "sha256-N3bJZznNazLewHS4c2B7LP1lgxd1wev+EWVlQ7rOwfU=";
++            hash = "sha256-N3bJZznNazLewHS4c2B7LP1lgxd1wev+EWVlQ7rOwfU=";
+           };
+           beamDeps = with final; [
+             mix_test_watch
+@@ -96,7 +96,7 @@ mixRelease rec {
+             owner = "tcitworld";
+             repo = name;
+             rev = "0c036448e261e8be6a512581c592fadf48982d84";
+-            sha256 = "sha256-4pfply1vTAIT2Xvm3kONmrCK05xKfXFvcb8EKoSCXBE=";
++            hash = "sha256-4pfply1vTAIT2Xvm3kONmrCK05xKfXFvcb8EKoSCXBE=";
+           };
+           beamDeps = with final; [
+             ex_doc
+@@ -114,7 +114,7 @@ mixRelease rec {
+             owner = "tcitworld";
+             repo = name;
+             rev = "8b5485fde00fafbde20f315bec387a77f7358334";
+-            sha256 = "sha256-ttgCWoBKU7VTjZJBhZNtqVF4kN7psBr/qOeR65MbTqw=";
++            hash = "sha256-ttgCWoBKU7VTjZJBhZNtqVF4kN7psBr/qOeR65MbTqw=";
+           };
+           beamDeps = with final; [
+             httpoison
+diff --git a/pkgs/servers/mobilizon/frontend.nix b/pkgs/servers/mobilizon/frontend.nix
+index 23b83bc16d7f..8a5ca34f9a1f 100644
+--- a/pkgs/servers/mobilizon/frontend.nix
++++ b/pkgs/servers/mobilizon/frontend.nix
+@@ -11,7 +11,7 @@ in
+ buildNpmPackage {
+   inherit (common) pname version src;
+ 
+-  npmDepsHash = "sha256-vf8qEXMZ+TGqKjDN7LjUyOm98EQqweW6NKdJuNoMuVc=";
++  npmDepsHash = "sha256-5ilhuFaIvksXsJmNu20m8MV3hYtyPUz4zp8NIvhR5Nw=";
+ 
+   nativeBuildInputs = [ imagemagick ];
+ 

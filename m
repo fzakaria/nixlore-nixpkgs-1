@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins: recurse into package set
-Date: Mon, 14 Jul 2025 12:01:05 +0000
-Message-ID: <420579.merged.1752494465@nixpkgs.nixlore.dev>
-In-Reply-To: <420579@nixpkgs.nixlore.dev>
-References: <420579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stdenv: allow preserving meta fields in derivation
+Date: Mon, 14 Jul 2025 17:16:36 +0000
+Message-ID: <420575.c3070344422@nixpkgs.nixlore.dev>
+In-Reply-To: <420575@nixpkgs.nixlore.dev>
+References: <420575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420575#issuecomment-3070344422
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0e19131785b953354d3a4874c8f2e2aded82405.
+@Princemachiavelli I'd like to see a check or assertion on the values being serialized into the derivation which prevents addition of any paths, derivations, or strings with context -- I believe allowing any of those would cause their closures to be propagated forever.

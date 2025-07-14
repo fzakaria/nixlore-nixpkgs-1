@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: use default python3
-Date: Mon, 14 Jul 2025 12:21:01 +0000
-Message-ID: <424922.merged.1752495661@nixpkgs.nixlore.dev>
-In-Reply-To: <424922@nixpkgs.nixlore.dev>
-References: <424922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] code-cursor: 1.2.1 -> 1.2.2
+Date: Mon, 14 Jul 2025 12:21:10 +0000
+Message-ID: <425042.c3069283070@nixpkgs.nixlore.dev>
+In-Reply-To: <425042@nixpkgs.nixlore.dev>
+References: <425042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424922
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425042#issuecomment-3069283070
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5136495cd514c51987cdfc72a0416d73a9e94ed8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425042`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- code-cursor
+- code-cursor-fhs

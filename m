@@ -1,20 +1,27 @@
 From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graalvm-oracle_24: init at 24.0.2
-Date: Mon, 14 Jul 2025 15:26:20 +0000
-Message-ID: <423224.c3070014049@nixpkgs.nixlore.dev>
-In-Reply-To: <423224@nixpkgs.nixlore.dev>
-References: <423224@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 15:29:18 +0000
+Message-ID: <423224.rc2205221743@nixpkgs.nixlore.dev>
+In-Reply-To: <423224.rc2203579985@nixpkgs.nixlore.dev>
+References: <423224@nixpkgs.nixlore.dev> <423224.rc2203579985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423224#issuecomment-3070014049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423224#discussion_r2205221743
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @farnoy I made a draft PR that adds a commit fixing the formatting issues that are causing the two failing checks: PR #425010.
-> > The second commit has the changes you need. Feel free to squash it into your PR. See [farnoy@4b09641](https://github.com/farnoy/nixpkgs/commit/4b09641854c0b8afd83ba9d2dd42417eb4dd85c6)
-> 
-> Please use the review function. Opening such a PR is not only inconvenient but also narrows the scope of discussion. If you want, you can also open a new PR in nixpkgs.
+> diff --git a/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix b/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix
+> @@ -3,14 +3,21 @@
+> [...]
+>    meta.license = lib.licenses.unfree;
+>    pname = "graalvm-oracle";
+> -}
+> +}).overrideAttrs (prev: {
+> +  propagatedBuildInputs = (prev.propagatedBuildInputs or []) ++ [ onnxruntime ];
+> +  postFixup = (prev.postFixup or "") + ''
+> +    patchelf --replace-needed libonnxruntime.so.1.18.0 libonnxruntime.so.1 $out/lib/svm/profile_inference/onnx/native/libonnxruntime4j_jni.so
+> +  '';
 
-I thought there was a way to propose changes to be merged via the review function as I've had people do that to my PRs before. That's what I was trying to do. In this case I was just trying to make it easy for the PR author to resolve the `PR / Lint / treefmt` failure.
+@farnoy I would recommend creating a PR to remove the JDK 23 version immediately after this one is merged.

@@ -1,19 +1,20 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 1.2.1 -> 1.2.2
-Date: Mon, 14 Jul 2025 09:50:11 +0000
-Message-ID: <424956.r3015602089@nixpkgs.nixlore.dev>
-In-Reply-To: <424956@nixpkgs.nixlore.dev>
-References: <424956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] comic-neue: fetch source from GitHub
+Date: Mon, 14 Jul 2025 09:50:13 +0000
+Message-ID: <425041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424956#pullrequestreview-3015602089
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.05`, triggered by a label in #416476.
 
-Briefly tested on x86_64-linux.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425041
+base-commit: 1156bb3c3d94de7c6a7dc798b42c98bb975f3a75

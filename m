@@ -1,25 +1,20 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update archipelago
-Date: Mon, 14 Jul 2025 03:33:07 +0000
-Message-ID: <424980.rc2203786509@nixpkgs.nixlore.dev>
-In-Reply-To: <424980.patch.5bfca71fd2b3@nixpkgs.nixlore.dev>
-References: <424980@nixpkgs.nixlore.dev> <424980.patch.5bfca71fd2b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] lmstudio: 0.3.17.11 -> 0.3.18.3
+Date: Mon, 14 Jul 2025 03:38:44 +0000
+Message-ID: <424981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424980#discussion_r2203786509
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/archipelago/package.nix b/pkgs/by-name/ar/archipelago/package.nix
-> @@ -40,7 +40,10 @@ appimageTools.wrapType2 {
->      changelog = "https://github.com/ArchipelagoMW/Archipelago/releases/tag/${version}";
->      license = lib.licenses.mit;
->      mainProgram = "archipelago";
-> -    maintainers = with lib.maintainers; [ pyrox0 ];
-> +    maintainers = with lib.maintainers; [
-> +      pyrox0
-> +      iqubic
+Bot-based backport to `release-25.05`, triggered by a label in #424502.
 
-adding yourself as a maintainer is functionality unrelated to the update and thus needs a separate commit (within this PR)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/424981
+base-commit: 1e2574f4dc3ae37b711b11555e4ba4cfb17997b9

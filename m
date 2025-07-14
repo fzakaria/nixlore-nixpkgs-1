@@ -1,19 +1,20 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: add shell completions
-Date: Mon, 14 Jul 2025 08:48:40 +0000
-Message-ID: <424987.r3015371752@nixpkgs.nixlore.dev>
-In-Reply-To: <424987@nixpkgs.nixlore.dev>
-References: <424987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.05] gcc14: 14.2.1.20250322 -> 14.3.0
+Date: Mon, 14 Jul 2025 08:49:54 +0000
+Message-ID: <425034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424987#pullrequestreview-3015371752
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425034
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-25.05`, triggered by a label in #410319.
 
-`installShellFiles` must be included in `nativeBuildInputs` to avoid build failures. @acid-bong, I’d appreciate your feedback on these changes.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425034
+base-commit: 8fa542639907baafc043aced3d29fe7ed2908713

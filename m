@@ -1,48 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyter-collaboration: 4.0.2 -> 4.1.0
-Date: Mon, 14 Jul 2025 04:47:20 +0000
-Message-ID: <424994.patch.480338db33f2@nixpkgs.nixlore.dev>
-In-Reply-To: <424994@nixpkgs.nixlore.dev>
-References: <424994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: introduce settings and secrets
+Date: Mon, 14 Jul 2025 04:54:54 +0000
+Message-ID: <424594.rc2203846246@nixpkgs.nixlore.dev>
+In-Reply-To: <424594.patch.42a9db201fa3@nixpkgs.nixlore.dev>
+References: <424594@nixpkgs.nixlore.dev> <424594.patch.42a9db201fa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424994/commits/480338db33f288dc3b1212a4ab39a5e1d25ee02b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424594#discussion_r2203846246
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jupyter-collaboration/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -10,14 +10,23 @@ let
+> [...]
+> +    if lib.isList v then
+> +      lib.concatMapStringsSep "," (lib.generators.mkValueStringDefault { }) v
+> +    else
+> +      lib.generators.mkValueStringDefault { } v;
+> +
+>    # We only want to create a Redis and PostgreSQL databases if we're actually going to connect to it local.
+>    redisActuallyCreateLocally =
+>      cfg.redis.createLocally && (cfg.redis.host == "127.0.0.1" || cfg.redis.enableUnixSocket);
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-index dace73df26e3..b990300eac78 100644
---- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "jupyter-collaboration";
--  version = "4.0.2";
-+  version = "4.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jupyterlab";
-     repo = "jupyter-collaboration";
-     tag = "v${version}";
--    hash = "sha256-BCvTtrlP45YC9G/m/e8Nvbls7AugIaQzO2Gect1EmGE=";
-+    hash = "sha256-PnfUWtOXdXYG5qfzAW5kATSQr2sWKDBNiINA8/G4ZX4=";
-   };
- 
-   sourceRoot = "${src.name}/projects/jupyter-collaboration";
-@@ -67,7 +67,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "JupyterLab Extension enabling Real-Time Collaboration";
-     homepage = "https://github.com/jupyterlab/jupyter_collaboration";
--    changelog = "https://github.com/jupyterlab/jupyter_collaboration/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/jupyterlab/jupyter_collaboration/blob/${src.tag}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     teams = [ lib.teams.jupyter ];
-   };
+I think need to replace `cfg.redis.host` with `cfg.settings.REDIS_HOST` and so on.

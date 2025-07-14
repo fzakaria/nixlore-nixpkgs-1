@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gccNGPackages_15: fix gfortran & libstdcxx
-Date: Mon, 14 Jul 2025 03:40:45 +0000
-Message-ID: <424411.rc2203791783@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 04:05:42 +0000
+Message-ID: <424411.rc2203808394@nixpkgs.nixlore.dev>
 In-Reply-To: <424411.rc2203790352@nixpkgs.nixlore.dev>
 References: <424411@nixpkgs.nixlore.dev> <424411.rc2203790352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424411#discussion_r2203791783
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424411#discussion_r2203808394
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      done
 > +      for dir in ${getDev libcxx}/include/c++/*/${targetPlatform.config}; do
 
-No, I get missing headers that are located in a bits directory when I didn't have it. Already tried it.
+https://github.com/gcc-mirror/gcc/blob/db3afff48fc7ed896b3dd17eb93f0cfe3cc41da8/libstdc%2B%2B-v3/acinclude.m4#L760-L810 well need to patch out this stuff. This can be a separate PR however, I relent :)

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] galene-stream: init at 0.2.0
-Date: Mon, 14 Jul 2025 18:40:17 +0000
-Message-ID: <405556.c3070593117@nixpkgs.nixlore.dev>
-In-Reply-To: <405556@nixpkgs.nixlore.dev>
-References: <405556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gettext: 0.22.5 -> 0.25
+Date: Mon, 14 Jul 2025 19:57:44 +0000
+Message-ID: <405793.c3070787762@nixpkgs.nixlore.dev>
+In-Reply-To: <405793@nixpkgs.nixlore.dev>
+References: <405793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405556#issuecomment-3070593117
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405793#issuecomment-3070787762
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Opened https://github.com/NixOS/nixpkgs/pull/425196 for `dvdauthor`.
 
-https://discourse.nixos.org/t/nix-ngi-monthly-team-update-june/66535/1
+I really have no idea what I'm doing, I've never really worked with autotools stuff.

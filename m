@@ -1,24 +1,24 @@
-From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/immich-machine-learning: huggingface-hub permissions error
-Date: Mon, 14 Jul 2025 21:01:06 +0000
-Message-ID: <418799.c3070976572@nixpkgs.nixlore.dev>
-In-Reply-To: <418799@nixpkgs.nixlore.dev>
-References: <418799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-decoder: overhaul derivation, move to pkgs/by-name
+Date: Mon, 14 Jul 2025 22:45:54 +0000
+Message-ID: <418563.c3071255842@nixpkgs.nixlore.dev>
+In-Reply-To: <418563@nixpkgs.nixlore.dev>
+References: <418563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418799#issuecomment-3070976572
-X-GitHub-Login: HritwikSinghal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418563#issuecomment-3071255842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking at the strace for `258884` for `EPERM`/`ENOENT` I see that `/var/empty` comes up quite a bit, making me wonder if this could have something to do with the `immich` user's home directory being `/var/empty`?
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-i was looking at immich-machine-learning logs and found matplotlib error which complained of permission denied on /var/empty and then proceeded to create a dir in /tmp. To mitigate that, i added `MPLCONFIGDIR = "/var/cache/immich"` in the env of immich-machine-learning. Did not solve that issue tho.
-
-
->   users.users.immich = {
->     home = "/var/cache/immich";
->   };
-
-This also fixes it for me...
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-418563-to-release-25.05 origin/release-25.05
+cd .worktree/backport-418563-to-release-25.05
+git switch --create backport-418563-to-release-25.05
+git cherry-pick -x 106ba85d7120eb4049b7764088e71fe38e5945d6
+```

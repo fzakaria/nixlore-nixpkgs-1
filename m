@@ -1,27 +1,30 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/postsrd: settings option, hardening, postfix integration
-Date: Mon, 14 Jul 2025 16:43:10 +0000
-Message-ID: <424954.rc2205362393@nixpkgs.nixlore.dev>
-In-Reply-To: <424954.patch.c915f104b0c8@nixpkgs.nixlore.dev>
-References: <424954@nixpkgs.nixlore.dev> <424954.patch.c915f104b0c8@nixpkgs.nixlore.dev>
+Subject: Re: Proper channel for requesting new packages?
+Date: Mon, 14 Jul 2025 16:44:39 +0000
+Message-ID: <425040.c3070255763@nixpkgs.nixlore.dev>
+In-Reply-To: <425040@nixpkgs.nixlore.dev>
+References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424954#discussion_r2205362393
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3070255763
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
-> @@ -214,97 +222,114 @@ in
-> [...]
-> -  config = lib.mkIf cfg.enable {
-> -    users.users = lib.optionalAttrs (cfg.user == "postsrsd") {
-> -      postsrsd = {
-> -        group = cfg.group;
-> -        uid = config.ids.uids.postsrsd;
-> +  config = lib.mkMerge [
-> +    (lib.mkIf (cfg.enable && cfg.configurePostfix && config.services.postfix.enable) {
-> +      services.postfix.config = lib.mkIf (cfg.configurePostfix && config.services.postfix.enable) {
+> If we want a place for people to make a wishlist, then put it in a long running discourse thread. If we want clarity in the issue template regarding these requests, I would then explicitly tell users to post in that thread and not create an issue.
 
-Why the `lib.mkIf (...)`? Aren't we *already* inside of a `lib.mkIf` that guards for that?
+It's not just a simple wishlist, it's a **trackpad**. Many package request issues have valuable information, and IMO github issue is still one of the best tool here for such purpose.
+
+ https://github.com/NixOS/nixpkgs/issues/419502
+In this issue for example, people have meaningful conversation and linked pr etc.
+
+https://github.com/NixOS/nixpkgs/issues/419794
+Someone mentioned working on it and open a PR soon, so there's chance to reduce duplicated effort.
+
+https://github.com/NixOS/nixpkgs/issues/425013
+My another example, although I don't have capability raise and package and maintain it myself in Nixpkgs, I raised this request and did some research for future maintianers. Also people vote on it for wanting the same package. 
+
+All those are what I said **information**. Do we have better tooling this case than github, or do we really want to close all those issues and moving people to discourse?
+
+And by all cases, if raise package requests as trackpad are valid use cases, why delete the issue template and hide it from people?

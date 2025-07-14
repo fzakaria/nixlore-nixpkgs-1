@@ -1,19 +1,22 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "satabin" <satabin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: remove propagated-build-inputs when static
-Date: Sun, 13 Jul 2025 17:33:30 +0000
-Message-ID: <411293.c3067184894@nixpkgs.nixlore.dev>
-In-Reply-To: <411293@nixpkgs.nixlore.dev>
-References: <411293@nixpkgs.nixlore.dev>
+Subject: Re: nixos/peertube: constant crashes on random features
+Date: Mon, 14 Jul 2025 18:15:18 +0000
+Message-ID: <411519.c3070522607@nixpkgs.nixlore.dev>
+In-Reply-To: <411519@nixpkgs.nixlore.dev>
+References: <411519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411293#issuecomment-3067184894
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411519#issuecomment-3070522607
+X-GitHub-Login: satabin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I get a big difference with the runtime dependency tree for `pkgsStatic.nixVersions.nixComponents_2_29.nix-cli`, not for the legacy packaging variants.
+I can also confirm it happens with 7.2.1.
+Looking into the unit status, I see that the last logged line is:
 
-That being said, master branch at the moment fails for llhttp. (related: https://github.com/NixOS/nixpkgs/pull/424520)
+```
+peertube.service: bpf-firewall: Attaching egress BPF program to cgroup /sys/fs/cgroup/system.slice/peertube.service failed: Invalid argument
+```
 
-Edit: And after that we seem to have a problem with perl.
+I am not sure yet what could cause this as I have not investigated further but it makes my instance unusable.

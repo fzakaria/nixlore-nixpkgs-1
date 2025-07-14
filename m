@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixpkgs-manual: enable Markdown formatting with Prettier (using markdown lists)
-Date: Mon, 14 Jul 2025 18:27:40 +0000
-Message-ID: <406256.c3070561346@nixpkgs.nixlore.dev>
-In-Reply-To: <406256@nixpkgs.nixlore.dev>
-References: <406256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/windowManager.*: remove with lib, add package option
+Date: Mon, 14 Jul 2025 18:49:59 +0000
+Message-ID: <406398.c3070616574@nixpkgs.nixlore.dev>
+In-Reply-To: <406398@nixpkgs.nixlore.dev>
+References: <406398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406256#issuecomment-3070561346
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406398#issuecomment-3070616574
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/formatting-team-meeting-2025-07-08/66454/1
+I was going to comment that I had read somewhere that not all nixos modules should have package options, because one can always use overlays. I couldn't find it... and then learned about #371513. Seems it's flipped now, still wanted to post my finding here.

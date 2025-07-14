@@ -1,30 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jokatzke" <jokatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.restriction-card: init at 1.2.19
-Date: Mon, 14 Jul 2025 07:06:12 +0000
-Message-ID: <424387.rc2204006765@nixpkgs.nixlore.dev>
-In-Reply-To: <424387.patch.089a8d87cb08@nixpkgs.nixlore.dev>
-References: <424387@nixpkgs.nixlore.dev> <424387.patch.089a8d87cb08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.datasketch: init at 1.9.0
+Date: Mon, 14 Jul 2025 07:19:55 +0000
+Message-ID: <424318.rc2204029223@nixpkgs.nixlore.dev>
+In-Reply-To: <424318.rc2202405679@nixpkgs.nixlore.dev>
+References: <424318@nixpkgs.nixlore.dev> <424318.rc2202405679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424387#discussion_r2204006765
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424318#discussion_r2204029223
+X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/restriction-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/restriction-card/package.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/development/python-modules/datasketch/default.nix b/pkgs/development/python-modules/datasketch/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +    mkdir $out
-> +    install -m0644 dist/restriction-card.js $out
+> +  pytestCheckHook,
+> +  aiounittest,
+> +}:
 > +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Apply restrictions to Lovelace cards";
+> +buildPythonPackage rec {
+> +  pname = "datasketch";
+> +  version = "1.6.5";
+> +  format = "setuptools";
 
-```suggestion
-    changelog = "https://github.com/iantrich/restriction-card/releases/tag/${finalAttrs.src.tag}";
-    description = "Apply restrictions to Lovelace cards";
-```
+Ah, good to know, thanks! I was a bit unsure what do use here, as this version also still seems quite prevalent in Nixpkgs

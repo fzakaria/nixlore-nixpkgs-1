@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voicevox: 0.24.1 -> 0.24.2; voicevox-engine: 0.24.0 -> 0.24.1; voicevox-core: 0.15.8 -> 0.15.9
-Date: Mon, 14 Jul 2025 13:27:28 +0000
-Message-ID: <423965.c3069619488@nixpkgs.nixlore.dev>
-In-Reply-To: <423965@nixpkgs.nixlore.dev>
-References: <423965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 5.2.9 -> 5.2.10
+Date: Mon, 14 Jul 2025 13:35:54 +0000
+Message-ID: <423985.merged.1752500154@nixpkgs.nixlore.dev>
+In-Reply-To: <423985@nixpkgs.nixlore.dev>
+References: <423985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423965#issuecomment-3069619488
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423985
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In any case, it's still building on darwin if we disregard the issues with `electron_35-bin`.
+Merged into master as f46a4e078bb7be3714d6035bb13db459f6f28cd4.

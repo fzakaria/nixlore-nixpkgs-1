@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-github-datasource: 1.9.0 -> 1.9.2
-Date: Sat, 12 Jul 2025 15:30:59 +0000
-Message-ID: <359909.merged.1752334259@nixpkgs.nixlore.dev>
-In-Reply-To: <359909@nixpkgs.nixlore.dev>
-References: <359909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
+Date: Mon, 14 Jul 2025 08:09:51 +0000
+Message-ID: <359718.c3068281914@nixpkgs.nixlore.dev>
+In-Reply-To: <359718@nixpkgs.nixlore.dev>
+References: <359718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359909
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#issuecomment-3068281914
+X-GitHub-Login: AdrienLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 937c7c3d4b16df2a83145945c3f22be28a39e2c6.
+With the new [ACP course on DeepLearning](https://learn.deeplearning.ai/courses/acp-agent-communication-protocol), I would have loved to test out CrewAI on NixOS.

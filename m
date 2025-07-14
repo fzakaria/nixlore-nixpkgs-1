@@ -1,10 +1,12 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] importNpmLock: Don't create intermediate symlink files
-Date: Mon, 14 Jul 2025 06:45:42 +0000
-Message-ID: <425009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] importNpmLock: Don't create intermediate symlink files
+Date: Mon, 14 Jul 2025 06:45:43 +0000
+Message-ID: <425009.patch.db7050bb887b@nixpkgs.nixlore.dev>
+In-Reply-To: <425009@nixpkgs.nixlore.dev>
+References: <425009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425009/commits/db7050bb887b72530d4c65a71af33cb49f710fab
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -40,41 +42,39 @@ Error: ENOENT: no such file or directory, rename 'node_modules/.bin-nix-hook-tem
 Node.js v20.17.0
 Finished executing linkNodeModulesShellHook
 ```
-This change removes the intermediate file creation and simply tries to create a symlink directly. If the target `node_modules/foo` already exists we unlink it and try to create the symlink again.
 
-cc @hsjobeki @pelme @
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+This change removes the intermediate file creation and simply tries to create a symlink directly.
+If the target `node_modules/foo` already exists we unlink it and try to create the symlink again.
 ---
+ .../node/import-npm-lock/hooks/link-node-modules.js  | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425009
-base-commit: 809d25992e5f185fbb16e57cb1dc3bd8ddf184da
+diff --git a/pkgs/build-support/node/import-npm-lock/hooks/link-node-modules.js b/pkgs/build-support/node/import-npm-lock/hooks/link-node-modules.js
+index 79e247eb4acb..b045e4e0918c 100644
+--- a/pkgs/build-support/node/import-npm-lock/hooks/link-node-modules.js
++++ b/pkgs/build-support/node/import-npm-lock/hooks/link-node-modules.js
+@@ -69,19 +69,17 @@ async function main() {
+       // Don't unlink this file, we just wrote it.
+       managed.delete(file);
+ 
+-      // Link to a temporary dummy path and rename.
+-      // This is to get some degree of atomicity.
++      // Link file
+       try {
+-        await fs.promises.symlink(sourcePath, targetPath + "-nix-hook-temp");
++        await fs.promises.symlink(sourcePath, targetPath);
+       } catch (err) {
++        // If the target file already exists remove it and try again
+         if (err.code !== "EEXIST") {
+           throw err;
+         }
+-
+-        await fs.promises.unlink(targetPath + "-nix-hook-temp");
+-        await fs.promises.symlink(sourcePath, targetPath + "-nix-hook-temp");
++        await fs.promises.unlink(targetPath);
++        await fs.promises.symlink(sourcePath, targetPath);
+       }
+-      await fs.promises.rename(targetPath + "-nix-hook-temp", targetPath);
+     })
+   );
+ 

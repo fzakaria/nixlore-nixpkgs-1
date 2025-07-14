@@ -1,17 +1,23 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librecad: 2.2.1.1 -> 2.2.1.2
-Date: Mon, 14 Jul 2025 12:28:30 +0000
-Message-ID: <424971.r3016151441@nixpkgs.nixlore.dev>
-In-Reply-To: <424971@nixpkgs.nixlore.dev>
-References: <424971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 1.100.1 -> 1.101.2
+Date: Mon, 14 Jul 2025 12:29:28 +0000
+Message-ID: <424639.rc2204787976@nixpkgs.nixlore.dev>
+In-Reply-To: <424639.rc2204695952@nixpkgs.nixlore.dev>
+References: <424639@nixpkgs.nixlore.dev> <424639.rc2204695952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424971#pullrequestreview-3016151441
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424639#discussion_r2204787976
+X-GitHub-Login: AdrienLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+> @@ -17,18 +17,18 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "n8n";
+> -  version = "1.100.1";
+> +  version = "1.101.2";
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Ok. Should I create a new PR ?

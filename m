@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "jaki161" <jaki161@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] opencode: 0.0.46 -> 0.0.52, switch to sst fork
-Date: Mon, 14 Jul 2025 09:05:48 +0000
-Message-ID: <424673.c3068544580@nixpkgs.nixlore.dev>
-In-Reply-To: <424673@nixpkgs.nixlore.dev>
-References: <424673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] nixos/invidious-router: Add systemd dependency on `network-online.target`
+Date: Mon, 14 Jul 2025 09:07:59 +0000
+Message-ID: <425024.r3015458272@nixpkgs.nixlore.dev>
+In-Reply-To: <425024@nixpkgs.nixlore.dev>
+References: <425024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424673#issuecomment-3068544580
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425024#pullrequestreview-3015458272
+X-GitHub-Login: jaki161
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage, should I close my backport PR (#424150) in favor of backporting all necessary changes using the backport tag worflow?
+Approved.
+
+Reviewed-by: jaki161 <jaki161@users.noreply.github.com>

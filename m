@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pnpm.fetchDeps: ensure consistent permissions, add versioning
-Date: Mon, 14 Jul 2025 11:45:45 +0000
-Message-ID: <422975.rc2204697090@nixpkgs.nixlore.dev>
-In-Reply-To: <422975.patch.71e3980f188d@nixpkgs.nixlore.dev>
-References: <422975@nixpkgs.nixlore.dev> <422975.patch.71e3980f188d@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 12:06:33 +0000
+Message-ID: <422975.rc2204735331@nixpkgs.nixlore.dev>
+In-Reply-To: <422975.rc2204697090@nixpkgs.nixlore.dev>
+References: <422975@nixpkgs.nixlore.dev> <422975.rc2204697090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422975#discussion_r2204697090
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422975#discussion_r2204735331
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +            # inconsistent permissions, for example inside the ubuntu-24.04
 > +            # github actions runner.
 
-This is probably related to the sandbox. What installed was used? The cachix one with the sanbox or another one? I think I've hit the same problem before, see https://github.com/NuschtOS/search/commit/2ab7909ac0430e456fad99fe92723ea2066f8139
+In https://github.com/NixOS/nixpkgs/pull/350063 `nix-quick-install` was used and the `pnpm.fetchDeps` generated result had `555` permissions on a `ubuntu-24.04` runner and `444` permissions on `ubuntu-22.04` runner (and their local env)
+
+I'm not sure which runner was used in https://github.com/NixOS/nixpkgs/issues/422889, cc @jfraudeau @jmoggr

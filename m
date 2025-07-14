@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.*: enable NUMA in rts if supported
-Date: Mon, 14 Jul 2025 10:35:07 +0000
-Message-ID: <425052.closed.1752489307@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 10:35:09 +0000
+Message-ID: <425052.reopened.1752489309@nixpkgs.nixlore.dev>
 In-Reply-To: <425052@nixpkgs.nixlore.dev>
 References: <425052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

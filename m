@@ -1,26 +1,19 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/path: properly handle /. in hasStorePathPrefix
-Date: Mon, 14 Jul 2025 08:23:03 +0000
-Message-ID: <389497.c3068361063@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 09:19:54 +0000
+Message-ID: <389497.c3068589010@nixpkgs.nixlore.dev>
 In-Reply-To: <389497@nixpkgs.nixlore.dev>
 References: <389497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389497#issuecomment-3068361063
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389497#issuecomment-3068589010
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, I feel GitHub should have recognized that this was already merged in
-> 
->     * [lib/types: check paths in pathWith with hasStorePathPrefix #387304](https://github.com/NixOS/nixpkgs/pull/387304)
->       
->       * [bf790d1](https://github.com/NixOS/nixpkgs/commit/bf790d1a7fffcfd5c6a92711179d644119128a61)
-> 
-> 
-> Don't worry about it :)
+Doesn't [this line](https://github.com/NixOS/nixpkgs/pull/387304/files#diff-fe88ea774079337ab124dccf0b4b29d0078ebf50daf0b5f613e1f6546d05e4d4R168) cover it?
 
-#387304 does unfortunately not contain the `components != [ ]` check this PR adds, which leads to `lib.hasStorePathPrefix /.` throwing an error instead of returning `false`.
+When I tried to rebase this, git said it skipped because it was already applied; a clean rebase from 1 commit to 0 commits.
 
-I hope you don’t mind me re‐opening it.
+I've seen it happen before that GitHub will show a diff based on the merge _base_, not the actual merge as it would happen. That's probably what's going on with this PR.

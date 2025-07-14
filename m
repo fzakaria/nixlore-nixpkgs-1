@@ -1,17 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/87] haskellPackages: stackage LTS 23.24 -> LTS 23.27
-Date: Mon, 14 Jul 2025 09:27:24 +0000
-Message-ID: <424162.c3068611647@nixpkgs.nixlore.dev>
-In-Reply-To: <424162@nixpkgs.nixlore.dev>
-References: <424162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] [Backport release-25.05] opencode: 0.0.46 -> 0.2.33
+Date: Mon, 14 Jul 2025 09:33:52 +0000
+Message-ID: <424150.c3068632747@nixpkgs.nixlore.dev>
+In-Reply-To: <424150@nixpkgs.nixlore.dev>
+References: <424150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162#issuecomment-3068611647
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424150#issuecomment-3068632747
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It usually takes some time for each library to release a new version after agda's package bump, so I feel merging agda library bumps into `haskell-updates` would delay things more than desired.
+> until #423443 is merged.
 
-Just for clarity, the breaking packages are things which use `agda` as an executable, not as a haskell library, and the breakages are due to (intentional) changes in the executable rather than just haskell version bumping.
+Done!

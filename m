@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnpypp: init at 0-unstable-2025-06-22
-Date: Mon, 14 Jul 2025 18:21:29 +0000
-Message-ID: <422095.c3070543271@nixpkgs.nixlore.dev>
-In-Reply-To: <422095@nixpkgs.nixlore.dev>
-References: <422095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: only eliminate directory prefixes when merging BindPaths
+Date: Mon, 14 Jul 2025 18:23:56 +0000
+Message-ID: <422229.c3070551491@nixpkgs.nixlore.dev>
+In-Reply-To: <422229@nixpkgs.nixlore.dev>
+References: <422229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422095#issuecomment-3070543271
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422229#issuecomment-3070551491
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/can-i-add-libraries-with-no-dependents-inside-nixpkgs/66396/1
+Good point, we can't rule that out.

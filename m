@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/configuration-common: explicitly list amazonka packages
-Date: Mon, 14 Jul 2025 08:40:06 +0000
-Message-ID: <422478.merged.1752482406@nixpkgs.nixlore.dev>
-In-Reply-To: <422478@nixpkgs.nixlore.dev>
-References: <422478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebrowser: 2.32.0 -> 2.36.0
+Date: Mon, 14 Jul 2025 08:51:18 +0000
+Message-ID: <422073.c3068482789@nixpkgs.nixlore.dev>
+In-Reply-To: <422073@nixpkgs.nixlore.dev>
+References: <422073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422478
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422073#issuecomment-3068482789
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 1a7e00b03d4312a83cfadf2f441e7291146ac793.
+Perfect then! It was not very clear since it is not mentioned in the advisories.

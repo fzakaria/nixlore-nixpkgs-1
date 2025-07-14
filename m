@@ -1,16 +1,23 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klipper: 0.13.0-unstable-2025-05-22 -> 0.13.0-unstable-2025-06-18; new flash script
-Date: Mon, 14 Jul 2025 12:39:31 +0000
-Message-ID: <424935.c3069365891@nixpkgs.nixlore.dev>
-In-Reply-To: <424935@nixpkgs.nixlore.dev>
-References: <424935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 1.100.1 -> 1.101.2
+Date: Mon, 14 Jul 2025 12:41:28 +0000
+Message-ID: <424639.rc2204826814@nixpkgs.nixlore.dev>
+In-Reply-To: <424639.rc2204695952@nixpkgs.nixlore.dev>
+References: <424639@nixpkgs.nixlore.dev> <424639.rc2204695952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424935#issuecomment-3069365891
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424639#discussion_r2204826814
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-packaging hw stuff be like
-![PXL_20250714_123655418.jpg](https://github.com/user-attachments/assets/bfe5238a-1825-4767-bf42-9d8ab4f9c9d9)
+> diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+> @@ -17,18 +17,18 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "n8n";
+> -  version = "1.100.1";
+> +  version = "1.101.2";
+
+Go ahead :)

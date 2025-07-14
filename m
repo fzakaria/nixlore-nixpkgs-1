@@ -1,41 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nipy: fix build with deprecated numpy api
-Date: Mon, 14 Jul 2025 20:37:16 +0000
-Message-ID: <423726.c3070903572@nixpkgs.nixlore.dev>
-In-Reply-To: <423726@nixpkgs.nixlore.dev>
-References: <423726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: 2.03.32 -> 2.03.33
+Date: Mon, 14 Jul 2025 22:39:00 +0000
+Message-ID: <423948.r3018003628@nixpkgs.nixlore.dev>
+In-Reply-To: <423948@nixpkgs.nixlore.dev>
+References: <423948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423726#issuecomment-3070903572
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423948#pullrequestreview-3018003628
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 423726`
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/16277197347
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.nipy
-- python312Packages.nipy.dist
-- python313Packages.nipy
-- python313Packages.nipy.dist
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.nipy
-- python312Packages.nipy.dist
-- python313Packages.nipy
-- python313Packages.nipy.dist
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

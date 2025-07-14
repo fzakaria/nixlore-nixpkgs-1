@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.llhttp: fix build
-Date: Mon, 14 Jul 2025 04:27:17 +0000
-Message-ID: <424520.merged.1752467237@nixpkgs.nixlore.dev>
-In-Reply-To: <424520@nixpkgs.nixlore.dev>
-References: <424520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-udp-forwarder: 4.2.0 -> 4.2.1
+Date: Mon, 14 Jul 2025 04:31:40 +0000
+Message-ID: <424506.r3014741152@nixpkgs.nixlore.dev>
+In-Reply-To: <424506@nixpkgs.nixlore.dev>
+References: <424506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424520
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424506#pullrequestreview-3014741152
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3da60e527613463ae21dc9de5b2e41d66248ea0e.
+Approved.
+
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>

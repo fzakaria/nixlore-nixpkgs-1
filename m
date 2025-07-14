@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: 1.12.1 -> 1.13.1
-Date: Mon, 14 Jul 2025 19:16:11 +0000
-Message-ID: <418073.c3070683913@nixpkgs.nixlore.dev>
-In-Reply-To: <418073@nixpkgs.nixlore.dev>
-References: <418073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo-unwrapped: 2.5.3 -> 2.5.4
+Date: Mon, 14 Jul 2025 23:13:59 +0000
+Message-ID: <418159.c3071304520@nixpkgs.nixlore.dev>
+In-Reply-To: <418159@nixpkgs.nixlore.dev>
+References: <418159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418073#issuecomment-3070683913
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418159#issuecomment-3071304520
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5673
+Successfully created backport PR for `release-25.05`:
+- #425234

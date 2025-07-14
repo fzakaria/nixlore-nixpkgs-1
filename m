@@ -1,21 +1,64 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "astrojhgu" <astrojhgu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2025.8.1 -> 2025.12.1
-Date: Mon, 14 Jul 2025 14:47:33 +0000
-Message-ID: <424153.c3069886507@nixpkgs.nixlore.dev>
-In-Reply-To: <424153@nixpkgs.nixlore.dev>
-References: <424153@nixpkgs.nixlore.dev>
+Subject: Re: python313Packages.astropy-helpers: cannot be installed
+Date: Mon, 14 Jul 2025 14:48:17 +0000
+Message-ID: <424288.c3069888919@nixpkgs.nixlore.dev>
+In-Reply-To: <424288@nixpkgs.nixlore.dev>
+References: <424288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424153#issuecomment-3069886507
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424288#issuecomment-3069888919
+X-GitHub-Login: astrojhgu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks @niklaskorz for fixing and merging this!
+> Upstream repository is archived. The last version of python this package supports is 3.11: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/astropy-helpers/default.nix#L15
 > 
-> As a heads up, this package will need to be manually fixed again for the next Slang release, due to [shader-slang/slang#7577](https://github.com/shader-slang/slang/pull/7577) (the build still succeeds on the previous commit [shader-slang/slang@00746bf](https://github.com/shader-slang/slang/commit/00746bf09047cdf01c19dac513a532bcf3ed3ea3)).
-> 
-> I'm wondering whether it would make sense to try to upstream any of this into the Slang repo; also cc @expipiplus1 who maintains [her own Slang `flake.nix`](https://github.com/expipiplus1/slang/blob/30c245e2bfb74bb52a5f60246cc7a0c0ecee3380/flake.nix) but has limited bandwidth at the moment.
+> If you have a good reason to use it with py3.13, I can try to patch it.
 
-Yeah we should definitely upstream these patches, they are breaking too often to maintain them in nixpkgs I'm afraid.
+
+
+> Please test out if everything works as expected for you [#424335](https://github.com/NixOS/nixpkgs/pull/424335)
+
+Thanks, it works!
+
+The flake that I use to perform the testing:
+
+```nix
+{
+  description = "Test astropy-helpers from PR fork with Python 3.13";
+
+  inputs = {
+    patchedNixpkgs.url = "github:amadejkastelic/nixpkgs/astropy-helpers-fix";
+    
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs = { self, patchedNixpkgs, flake-utils, ... }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let
+        pkgs = import patchedNixpkgs {
+          inherit system;
+        };
+
+        python = pkgs.python313;
+
+        
+        python-with-packages = python.withPackages (ps: with ps; [
+          astropy-helpers
+          ipython # optional: for testing
+        ]);
+      in {
+        devShells.default = pkgs.mkShell {
+          name = "astropy-helpers-test-shell";
+          packages = [ python-with-packages ];
+          shellHook = ''
+            echo "Ready: try 'python -c \"import astropy_helpers\"'"
+          '';
+        };
+
+        packages.default = python-with-packages;
+      }
+    );
+}
+```

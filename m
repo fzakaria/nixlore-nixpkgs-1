@@ -1,27 +1,24 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: add shell completions
-Date: Mon, 14 Jul 2025 12:23:31 +0000
-Message-ID: <424987.rc2204766746@nixpkgs.nixlore.dev>
-In-Reply-To: <424987.patch.687e2d9ac086@nixpkgs.nixlore.dev>
-References: <424987@nixpkgs.nixlore.dev> <424987.patch.687e2d9ac086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.*: enable NUMA in rts if supported
+Date: Mon, 14 Jul 2025 12:24:34 +0000
+Message-ID: <425052.rc2204768989@nixpkgs.nixlore.dev>
+In-Reply-To: <425052.rc2204561937@nixpkgs.nixlore.dev>
+References: <425052@nixpkgs.nixlore.dev> <425052.rc2204561937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424987#discussion_r2204766746
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425052#discussion_r2204768989
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -147,6 +149,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> 
-> +    ${lib.optionalString installShellCompletions ''
-> +      installShellCompletion --cmd opencode \
-> +        --bash <($out/bin/opencode completion bash) \
-> +        --fish <($out/bin/opencode completion fish) \
-> +        --zsh <($out/bin/opencode completion zsh)
-> +    ''}
-> +
+> diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+> @@ -69,6 +69,11 @@ in
+>        || (stdenv.hostPlatform != stdenv.targetPlatform)
+>      ),
+>  
+> +  # Enable NUMA support in RTS
+> +  enableNuma ? lib.meta.availableOn stdenv.hostPlatform numactl
+> +               && lib.meta.availableOn stdenv.targetPlatform numactl,
 
-Also, I would add this to `postInstall`.
+Actually, it does not appear that stage1 links against `numactl` which is somewhat logical since it uses the stage0 RTS. If that is NUMA enabled, it would be, but we don't need to take care of that.

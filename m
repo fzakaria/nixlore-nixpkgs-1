@@ -1,27 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogh: init at 361
-Date: Mon, 14 Jul 2025 10:34:46 +0000
-Message-ID: <423177.rc2204519345@nixpkgs.nixlore.dev>
-In-Reply-To: <423177.patch.82ec74d15ce4@nixpkgs.nixlore.dev>
-References: <423177@nixpkgs.nixlore.dev> <423177.patch.82ec74d15ce4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scipy-stubs: 1.16.0.0 -> 1.16.0.2
+Date: Mon, 14 Jul 2025 13:09:10 +0000
+Message-ID: <423359.c3069562791@nixpkgs.nixlore.dev>
+In-Reply-To: <423359@nixpkgs.nixlore.dev>
+References: <423359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#discussion_r2204519345
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423359#issuecomment-3069562791
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    installPhase = ''
-> +      runHook preInstall
-> +
-> +      mkdir --parents $out/bin/
-> +      cp gogh.sh $out/bin/${finalAttrs.meta.mainProgram}
-> +      cp *.py $out/bin/
-> +      cp apply-colors.sh $out/bin/
-> +      cp -r installs themes $out/bin/
+## `nixpkgs-review` result
 
-Thanks for the comment.  What's your suggestion here?  How can I make the main script be able to call the python scripts at runtime without copying them to `$out/bin/`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423359`
+Commit: `b510c51711b85da33409feaabb4dc3ab3fd0ed5c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.scipy-stubs
+- python312Packages.scipy-stubs.dist
+- python313Packages.scipy-stubs
+- python313Packages.scipy-stubs.dist

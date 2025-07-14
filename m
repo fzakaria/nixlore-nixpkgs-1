@@ -1,24 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] meson: use pyproject = true, use --replace-fail
-Date: Mon, 14 Jul 2025 10:45:58 +0000
-Message-ID: <424913.rc2204544443@nixpkgs.nixlore.dev>
-In-Reply-To: <424913.rc2203525204@nixpkgs.nixlore.dev>
-References: <424913@nixpkgs.nixlore.dev> <424913.rc2203525204@nixpkgs.nixlore.dev>
+Subject: Re: Proper channel for requesting new packages?
+Date: Mon, 14 Jul 2025 10:46:17 +0000
+Message-ID: <425040.c3068928168@nixpkgs.nixlore.dev>
+In-Reply-To: <425040@nixpkgs.nixlore.dev>
+References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424913#discussion_r2204544443
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3068928168
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-> @@ -85,6 +85,8 @@ python3.pkgs.buildPythonApplication rec {
->      else
->        null;
->  
-> +  build-system = [ python3.pkgs.setuptools ];
+> After deleting the template, package request issues increase more slowly.
 
->  don't think this needs to be modified.
+If these package request issues are only for tracking, I don't see the sheer number can be an issue. Instead the number only shows the great adoption for Nixpkgs/NixOS.
 
-Why not? Have you tested it's spliced correctly?
+Nowadays, People are just randomly ask on discouse or somewhere. Since the channel closed and no proper documentation.
+
+https://discourse.nixos.org/t/package-requests/41497

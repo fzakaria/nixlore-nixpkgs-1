@@ -1,112 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] coredns: 1.11.3 -> 1.12.2
-Date: Sun, 13 Jul 2025 16:38:21 +0000
-Message-ID: <416006.c3067157015@nixpkgs.nixlore.dev>
-In-Reply-To: <416006@nixpkgs.nixlore.dev>
-References: <416006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blender: 4.4 -> 4.5
+Date: Mon, 14 Jul 2025 00:53:34 +0000
+Message-ID: <415996.c3067460173@nixpkgs.nixlore.dev>
+In-Reply-To: <415996@nixpkgs.nixlore.dev>
+References: <415996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416006#issuecomment-3067157015
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415996#issuecomment-3067460173
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Prince213 According to a Blender maintainer not directly familiar with TBB, they use the [VFX Reference Platform 2025](https://vfxplatform.com/) which recommends `2021.x`, I'm unsure what the difference between 2021.13 and 2022.x is, or why other packages are having issues with these versions, but it has me wary about shipping Blender against either version. Other distros seem to be skipping 2021.13 as well.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I have no experience with TBB, but my gut feeling is telling me that using 2021.12 is the best option, despite upstreams requirement for .13, we can revert the [PR](https://projects.blender.org/blender/blender/pulls/137063) if we start seeing users complain about stability.
 
-Command: `nixpkgs-review pr 416006`
-Commit: `42d05aab87aec2ef53d2b9b55b859fbd4ad95c8b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- coredns
-- coredns.man
-- kuma
-- kuma-experimental
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- coredns
-- coredns.man
-- kuma
-- kuma-experimental
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- coredns
-- coredns.man
-- kuma
-- kuma-experimental
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- coredns
-- coredns.man
-- kuma
-- kuma-experimental
-
----
-
-Error logs: `x86_64-darwin`
-
-coredns
-<pre>ok      github.com/coredns/coredns/plugin/template      0.934s
-ok      github.com/coredns/coredns/plugin/test  0.586s
-ok      github.com/coredns/coredns/plugin/timeouts      0.901s
-ok      github.com/coredns/coredns/plugin/tls   0.904s
-ok      github.com/coredns/coredns/plugin/trace 1.084s
-ok      github.com/coredns/coredns/plugin/transfer      0.809s
-ok      github.com/coredns/coredns/plugin/tsig  0.881s
-ok      github.com/coredns/coredns/plugin/view  0.835s
-ok      github.com/coredns/coredns/plugin/whoami        0.853s
-ok      github.com/coredns/coredns/request      0.650s
-Not executing TestPrometheusImports: faillint not found
---- FAIL: TestQUIC (0.02s)
-    quic_test.go:48: Expected no error but got: write udp [::]:50478->127.0.0.1:61228: sendmsg: operation not permitted
---- FAIL: TestQUICProtocolError (0.00s)
-    quic_test.go:104: Expected no error but got: write udp [::]:63068->127.0.0.1:50212: sendmsg: operation not permitted
---- FAIL: TestQUICStreamLimits (0.00s)
-    quic_test.go:144: Expected no error but got: write udp [::]:50209->127.0.0.1:63797: sendmsg: operation not permitted
-FAIL
-FAIL    github.com/coredns/coredns/test 13.590s
-FAIL</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-coredns
-<pre>ok      github.com/coredns/coredns/plugin/template      0.260s
-ok      github.com/coredns/coredns/plugin/test  0.198s
-ok      github.com/coredns/coredns/plugin/timeouts      0.259s
-ok      github.com/coredns/coredns/plugin/tls   0.257s
-ok      github.com/coredns/coredns/plugin/trace 0.607s
-ok      github.com/coredns/coredns/plugin/transfer      0.218s
-ok      github.com/coredns/coredns/plugin/tsig  0.217s
-ok      github.com/coredns/coredns/plugin/view  0.215s
-ok      github.com/coredns/coredns/plugin/whoami        0.216s
-ok      github.com/coredns/coredns/request      0.219s
-Not executing TestPrometheusImports: faillint not found
---- FAIL: TestQUIC (0.01s)
-    quic_test.go:48: Expected no error but got: write udp [::]:63153->127.0.0.1:52419: sendmsg: operation not permitted
---- FAIL: TestQUICProtocolError (0.00s)
-    quic_test.go:104: Expected no error but got: write udp [::]:61267->127.0.0.1:61934: sendmsg: operation not permitted
---- FAIL: TestQUICStreamLimits (0.00s)
-    quic_test.go:144: Expected no error but got: write udp [::]:64421->127.0.0.1:56562: sendmsg: operation not permitted
-FAIL
-FAIL    github.com/coredns/coredns/test 10.028s
-FAIL</pre>
+Also WRT to the build failure for nix, I don't see any issues on TBB upstream related to it, have you considered reporting it as a bug?

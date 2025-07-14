@@ -1,15 +1,15 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.193.3 -> 0.194.3
-Date: Mon, 14 Jul 2025 00:00:57 +0000
-Message-ID: <423935.c3067409913@nixpkgs.nixlore.dev>
-In-Reply-To: <423935@nixpkgs.nixlore.dev>
-References: <423935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana-to-ntfy: added nullOr type to ntfyBAuthPass
+Date: Mon, 14 Jul 2025 00:07:50 +0000
+Message-ID: <423598.r3014459197@nixpkgs.nixlore.dev>
+In-Reply-To: <423598@nixpkgs.nixlore.dev>
+References: <423598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423935#issuecomment-3067409913
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423598#pullrequestreview-3014459197
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rebase and check again?
+The change looks good. However, you have a merge commit in your branch. You should rebase your changes on top of `master` instead of merging `master` into your branch.

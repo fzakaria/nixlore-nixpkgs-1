@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
-Date: Sun, 13 Jul 2025 16:36:41 +0000
-Message-ID: <388514.merged.1752424601@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 18:36:39 +0000
+Message-ID: <388514.c3070584151@nixpkgs.nixlore.dev>
 In-Reply-To: <388514@nixpkgs.nixlore.dev>
 References: <388514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#issuecomment-3070584151
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 733f85ec4f3f86121f624e7c9bb67544a2890937.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2458

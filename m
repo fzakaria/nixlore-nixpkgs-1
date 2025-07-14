@@ -1,29 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smoked-salmon: init at 0.9.6
-Date: Mon, 14 Jul 2025 13:57:28 +0000
-Message-ID: <416926.rc2205017759@nixpkgs.nixlore.dev>
-In-Reply-To: <416926.patch.9c8e02a0a34e@nixpkgs.nixlore.dev>
-References: <416926@nixpkgs.nixlore.dev> <416926.patch.9c8e02a0a34e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/services.resolved: Move to systemd tooling
+Date: Mon, 14 Jul 2025 18:24:50 +0000
+Message-ID: <416720.c3070554430@nixpkgs.nixlore.dev>
+In-Reply-To: <416720@nixpkgs.nixlore.dev>
+References: <416720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416926#discussion_r2205017759
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416720#issuecomment-3070554430
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smoked-salmon/package.nix b/pkgs/by-name/sm/smoked-salmon/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  ];
-> +
-> +  makeWrapperArgs = [
-> +    "--suffix"
-> +    "PATH"
-> +    ":"
-> +    (lib.makeBinPath runtimeDeps)
-> +  ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Nope, that's definitely less readable.
-
-I also noticed that I forgot to `inherit runtimeDeps` in `passthru`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5647

@@ -1,21 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glitchtip: add nginx options
-Date: Sun, 13 Jul 2025 22:27:44 +0000
-Message-ID: <421466.r3014321894@nixpkgs.nixlore.dev>
-In-Reply-To: <421466@nixpkgs.nixlore.dev>
-References: <421466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.broadcom_sta: add fixes, patches for kernel 6.15, and security notices
+Date: Mon, 14 Jul 2025 01:08:30 +0000
+Message-ID: <421163.c3067474172@nixpkgs.nixlore.dev>
+In-Reply-To: <421163@nixpkgs.nixlore.dev>
+References: <421163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421466#pullrequestreview-3014321894
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421163#issuecomment-3067474172
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ah I had seen that, and that is probably a good idea, as much as it would bug me personally to have to have that eval warning every time I build my config for my laptop.
 
-These changes currently break the nixos test.
-
-> This requires changing the depends/requires/after a bit, so that the main service and the worker share a RuntimeDirectory.
-
-As this should already be the case, did you mean they should *not* share a RuntimeDirectory (which would also match your changes)? If so, why?
+~~How would I go about simply adding a warning? I'm struggling a little searching through the stdenv documentation.~~ I figured something out. I could instead add a comment in `meta.knownVulnerabilities` with roughly the same text as the patch, but that causes a build failure and not just a warning.

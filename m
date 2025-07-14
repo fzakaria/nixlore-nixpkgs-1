@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.password-strength: init at 0.0.3
-Date: Mon, 14 Jul 2025 20:00:48 +0000
-Message-ID: <423477.closed.1752523248@nixpkgs.nixlore.dev>
-In-Reply-To: <423477@nixpkgs.nixlore.dev>
-References: <423477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kryoflux: init at 3.50
+Date: Mon, 14 Jul 2025 21:02:38 +0000
+Message-ID: <423548.c3070981208@nixpkgs.nixlore.dev>
+In-Reply-To: <423548@nixpkgs.nixlore.dev>
+References: <423548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423477
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423548#issuecomment-3070981208
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I added udev rules and a system module `programs.kryoflux.enable = true` according to https://github.com/archivistsguidetokryoflux/archivists-guide-to-kryoflux/blob/master/1%20PART%20ONE%20Getting%20Started/1.1%20SET-UP%20AND%20INSTALLATION/README.md#113-using-linux-prerequisites-and-dependencies
+
+I'm pretty sure you need to do this in a new commit.

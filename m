@@ -1,35 +1,35 @@
 From: "iqubic" <avi.caspe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add iqubic
-Date: Mon, 14 Jul 2025 03:19:52 +0000
-Message-ID: <424980.patch.899f83016113@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] archipelago: 0.6.1 -> 0.6.2
+Date: Mon, 14 Jul 2025 03:19:53 +0000
+Message-ID: <424980.patch.385685141693@nixpkgs.nixlore.dev>
 In-Reply-To: <424980@nixpkgs.nixlore.dev>
 References: <424980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424980/commits/899f83016113825868e883229b6406dfc398058c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424980/commits/3856851416938f3108f15ca989c5143f77f745d7
 X-GitHub-Login: IQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ar/archipelago/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 67a635615292..e0029916a8d0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10946,6 +10946,12 @@
-     githubId = 16307070;
-     name = "iosmanthus";
+diff --git a/pkgs/by-name/ar/archipelago/package.nix b/pkgs/by-name/ar/archipelago/package.nix
+index 4140936fc5e7..07414957532e 100644
+--- a/pkgs/by-name/ar/archipelago/package.nix
++++ b/pkgs/by-name/ar/archipelago/package.nix
+@@ -7,10 +7,10 @@
+ }:
+ let
+   pname = "archipelago";
+-  version = "0.6.1";
++  version = "0.6.2";
+   src = fetchurl {
+     url = "https://github.com/ArchipelagoMW/Archipelago/releases/download/${version}/Archipelago_${version}_linux-x86_64.AppImage";
+-    hash = "sha256-8mPlR5xVnHL9I0rV4bMFaffSJv7dMlCcPHrLkM/pyVU=";
++    hash = "sha256-DdlfHb8iTCfTGGBUYQeELYh2NF/2GcamtuJzeYb2A5M=";
    };
-+  iqubic = {
-+    email = "sophia.b.caspe@gmail.com";
-+    github = "iqubic";
-+    githubId = 22628816;
-+    name = "Sophia Caspe";
-+  };
-   iquerejeta = {
-     github = "iquerejeta";
-     githubId = 31273774;
+ 
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };

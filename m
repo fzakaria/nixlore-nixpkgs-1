@@ -1,15 +1,24 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jsonnet: move build logic out of python-packages.nix
-Date: Mon, 14 Jul 2025 15:49:56 +0000
-Message-ID: <424845.merged.1752508196@nixpkgs.nixlore.dev>
-In-Reply-To: <424845@nixpkgs.nixlore.dev>
-References: <424845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 1.100.1 -> 1.101.2
+Date: Mon, 14 Jul 2025 16:02:05 +0000
+Message-ID: <424639.rc2205286281@nixpkgs.nixlore.dev>
+In-Reply-To: <424639.rc2204695952@nixpkgs.nixlore.dev>
+References: <424639@nixpkgs.nixlore.dev> <424639.rc2204695952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424845
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424639#discussion_r2205286281
+X-GitHub-Login: AdrienLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 846f56556a27523a0c6476b2a2d875a66c714c26.
+> diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+> @@ -17,18 +17,18 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "n8n";
+> -  version = "1.100.1";
+> +  version = "1.101.2";
+
+Thanks for approving the PR ! 
+So all's left is for me to understand what must be done to get these 4 test checks to be executed.

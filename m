@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neon: 0.32.5 -> 0.34.2
-Date: Sat, 12 Jul 2025 10:02:50 +0000
-Message-ID: <284907.merged.1752314570@nixpkgs.nixlore.dev>
-In-Reply-To: <284907@nixpkgs.nixlore.dev>
-References: <284907@nixpkgs.nixlore.dev>
+Subject: Re: `awesome` is missing inputs
+Date: Mon, 14 Jul 2025 18:26:17 +0000
+Message-ID: <284596.c3070558114@nixpkgs.nixlore.dev>
+In-Reply-To: <284596@nixpkgs.nixlore.dev>
+References: <284596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284907
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284596#issuecomment-3070558114
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 916612fbc17fe2dd924ec650c736ca96eacb8ce3.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/solved-how-to-account-for-dependencies-of-dependencies-of-dependencies-etc-when-writing-a-package/66434/1

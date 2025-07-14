@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlvncc: 0-unstable-2025-04-20 -> 0-unstable-2025-07-07
-Date: Mon, 14 Jul 2025 10:29:22 +0000
-Message-ID: <424405.c3068865574@nixpkgs.nixlore.dev>
-In-Reply-To: <424405@nixpkgs.nixlore.dev>
-References: <424405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] agda: fixes for 2.8.0
+Date: Mon, 14 Jul 2025 10:30:13 +0000
+Message-ID: <424180.c3068867903@nixpkgs.nixlore.dev>
+In-Reply-To: <424180@nixpkgs.nixlore.dev>
+References: <424180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424405#issuecomment-3068865574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424180#issuecomment-3068867903
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Thanks @alexarice @sternenseemann ! This should be ready to merge (I did check that all packages build before opening this), unless we want to wait for releases.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-424405-to-release-25.05 origin/release-25.05
-cd .worktree/backport-424405-to-release-25.05
-git switch --create backport-424405-to-release-25.05
-git cherry-pick -x a143f72199562a060730d34dbf84ea9b5ec78220
-```
+EDIT: `agda.tests.allPackages` still builds.

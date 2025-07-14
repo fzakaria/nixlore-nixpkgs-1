@@ -1,26 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci/github-script: move from ci/labels; allow single PR testing and non-dry mode
-Date: Mon, 14 Jul 2025 08:34:28 +0000
-Message-ID: <424872.rc2204216442@nixpkgs.nixlore.dev>
-In-Reply-To: <424872.rc2203522809@nixpkgs.nixlore.dev>
-References: <424872@nixpkgs.nixlore.dev> <424872.rc2203522809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.globus-sdk: 3.59.0 -> 3.60.0
+Date: Mon, 14 Jul 2025 08:35:03 +0000
+Message-ID: <425028.r3015317350@nixpkgs.nixlore.dev>
+In-Reply-To: <425028@nixpkgs.nixlore.dev>
+References: <425028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424872#discussion_r2204216442
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425028#pullrequestreview-3015317350
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/README.md b/ci/github-script/README.md
-> @@ -0,0 +1,13 @@
-> +# GitHub specific CI scripts
-> +
-> +This folder contains `actions/github-script`-based JavaScript code.
-> +It provides a `nix-shell` environment to run and test these actions locally.
-> +
-> +To run any of the scripts locally:
-> +
-> +- Provide `gh` on `PATH` and make sure it's authenticated.
+Approved.
 
-Added `gh` to the shell.
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

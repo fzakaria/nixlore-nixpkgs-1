@@ -1,49 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jumpy: 0.8.0 -> 0.12.2
-Date: Mon, 14 Jul 2025 10:12:36 +0000
-Message-ID: <377607.c3068799205@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 10:18:17 +0000
+Message-ID: <377607.merged.1752488297@nixpkgs.nixlore.dev>
 In-Reply-To: <377607@nixpkgs.nixlore.dev>
 References: <377607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377607#issuecomment-3068799205
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377607
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 377607`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16263374530
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jumpy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jumpy
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jumpy
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- jumpy
+Merged into master as 6b33302e62c09ab7347e3db5955ae5a6e72ca06e.

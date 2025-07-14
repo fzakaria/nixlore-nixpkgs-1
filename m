@@ -1,28 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: introduce settings and secrets
-Date: Mon, 14 Jul 2025 05:00:37 +0000
-Message-ID: <424594.rc2203851106@nixpkgs.nixlore.dev>
-In-Reply-To: <424594.rc2203846246@nixpkgs.nixlore.dev>
-References: <424594@nixpkgs.nixlore.dev> <424594.rc2203846246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: disable nixpkgs-update
+Date: Mon, 14 Jul 2025 05:00:53 +0000
+Message-ID: <424976.c3067840469@nixpkgs.nixlore.dev>
+In-Reply-To: <424976@nixpkgs.nixlore.dev>
+References: <424976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424594#discussion_r2203851106
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424976#issuecomment-3067840469
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -10,14 +10,23 @@ let
-> [...]
-> +    if lib.isList v then
-> +      lib.concatMapStringsSep "," (lib.generators.mkValueStringDefault { }) v
-> +    else
-> +      lib.generators.mkValueStringDefault { } v;
-> +
->    # We only want to create a Redis and PostgreSQL databases if we're actually going to connect to it local.
->    redisActuallyCreateLocally =
->      cfg.redis.createLocally && (cfg.redis.host == "127.0.0.1" || cfg.redis.enableUnixSocket);
-
-Sorry, I didn't notice you didn't touch those options.
-Shouldn't they have been replaced too?
+Hmm yeah maybe that's better for now, there isn't that much done anyway upstream.

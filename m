@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] coredns: 1.11.3 -> 1.12.2
-Date: Mon, 14 Jul 2025 17:37:27 +0000
-Message-ID: <416006.c3070410868@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 17:55:58 +0000
+Message-ID: <416006.c3070459842@nixpkgs.nixlore.dev>
 In-Reply-To: <416006@nixpkgs.nixlore.dev>
 References: <416006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416006#issuecomment-3070410868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416006#issuecomment-3070459842
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 416006`
 Commit: `42d05aab87aec2ef53d2b9b55b859fbd4ad95c8b`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
@@ -30,7 +30,7 @@ Commit: `42d05aab87aec2ef53d2b9b55b859fbd4ad95c8b`
 - kuma-experimental
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 

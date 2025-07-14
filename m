@@ -1,23 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] agda: fixes for 2.8.0
+Subject: Re: [PATCH 0/1] wlvncc: 0-unstable-2025-04-20 -> 0-unstable-2025-07-07
 Date: Mon, 14 Jul 2025 10:28:30 +0000
-Message-ID: <424180.rc2204506716@nixpkgs.nixlore.dev>
-In-Reply-To: <424180.rc2204305748@nixpkgs.nixlore.dev>
-References: <424180@nixpkgs.nixlore.dev> <424180.rc2204305748@nixpkgs.nixlore.dev>
+Message-ID: <424405.c3068863177@nixpkgs.nixlore.dev>
+In-Reply-To: <424405@nixpkgs.nixlore.dev>
+References: <424405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424180#discussion_r2204506716
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424405#issuecomment-3068863177
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-> @@ -90,8 +90,6 @@ let
->        pname,
->        meta,
->        buildInputs ? [ ],
-> -      everythingFile ? "./Everything.agda",
-> -      includePaths ? [ ],
-
-Indeed, `agda --build-library` just ignores any `-i` arguments.
+Merge completed (#306934)

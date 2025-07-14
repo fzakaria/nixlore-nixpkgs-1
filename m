@@ -1,50 +1,262 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] amarok: 3.2.2 -> 3.3.1
-Date: Mon, 14 Jul 2025 01:54:59 +0000
-Message-ID: <424973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] amarok: 3.2.2 -> 3.3.0
+Date: Mon, 14 Jul 2025 01:55:00 +0000
+Message-ID: <424973.patch.7c4d48ad61b7@nixpkgs.nixlore.dev>
+In-Reply-To: <424973@nixpkgs.nixlore.dev>
+References: <424973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424973/commits/7c4d48ad61b7053fce8ea8a9374bd2d41aa1c2ae
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt5 -> qt6
-
-Closes: #424740
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/audio/amarok/default.nix | 109 ---------------------
+ pkgs/by-name/am/amarok/package.nix         | 105 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |   3 -
+ 3 files changed, 105 insertions(+), 112 deletions(-)
+ delete mode 100644 pkgs/applications/audio/amarok/default.nix
+ create mode 100644 pkgs/by-name/am/amarok/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/424973
-base-commit: dfe6a41c3691b4a3b93e3a5afe296c88cabf7cb8
+diff --git a/pkgs/applications/audio/amarok/default.nix b/pkgs/applications/audio/amarok/default.nix
+deleted file mode 100644
+index 75f2d9e807de..000000000000
+--- a/pkgs/applications/audio/amarok/default.nix
++++ /dev/null
+@@ -1,109 +0,0 @@
+-{
+-  stdenv,
+-  fetchurl,
+-  lib,
+-  extra-cmake-modules,
+-  kdoctools,
+-  qca-qt5,
+-  qjson,
+-  qtquickcontrols2,
+-  qtscript,
+-  qtwebengine,
+-  karchive,
+-  kcmutils,
+-  kconfig,
+-  kdnssd,
+-  kguiaddons,
+-  kinit,
+-  kirigami2,
+-  knewstuff,
+-  knotifyconfig,
+-  ktexteditor,
+-  kwindowsystem,
+-  fftw,
+-  phonon,
+-  plasma-framework,
+-  threadweaver,
+-  breeze-icons,
+-  wrapQtAppsHook,
+-  curl,
+-  ffmpeg,
+-  gdk-pixbuf,
+-  libaio,
+-  liblastfm,
+-  libmtp,
+-  loudmouth,
+-  lzo,
+-  lz4,
+-  mariadb-embedded,
+-  snappy,
+-  taglib,
+-  taglib_extras,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "amarok";
+-  version = "3.2.2";
+-
+-  src = fetchurl {
+-    url = "mirror://kde/stable/amarok/${finalAttrs.version}/amarok-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-/N48N9H4FezIiTD+bR6k1LCx7Tsz/NMt9VQq+HTdKrA=";
+-  };
+-
+-  outputs = [
+-    "out"
+-    "doc"
+-  ];
+-
+-  nativeBuildInputs = [
+-    extra-cmake-modules
+-    kdoctools
+-    wrapQtAppsHook
+-  ];
+-
+-  propagatedBuildInputs = [
+-    qca-qt5
+-    qjson
+-    qtquickcontrols2
+-    qtscript
+-    qtwebengine
+-    karchive
+-    kcmutils
+-    kconfig
+-    kdnssd
+-    kguiaddons
+-    kinit
+-    kirigami2
+-    knewstuff
+-    knotifyconfig
+-    ktexteditor
+-    kwindowsystem
+-    phonon
+-    plasma-framework
+-    threadweaver
+-    curl
+-    fftw
+-    ffmpeg
+-    gdk-pixbuf
+-    libaio
+-    liblastfm
+-    libmtp
+-    loudmouth
+-    lz4
+-    lzo
+-    mariadb-embedded
+-    snappy
+-    taglib
+-    taglib_extras
+-    breeze-icons
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    homepage = "https://amarok.kde.org";
+-    description = "Powerful music player with an intuitive interface";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ peterhoeg ];
+-  };
+-})
+diff --git a/pkgs/by-name/am/amarok/package.nix b/pkgs/by-name/am/amarok/package.nix
+new file mode 100644
+index 000000000000..0e51fcfc8fc8
+--- /dev/null
++++ b/pkgs/by-name/am/amarok/package.nix
+@@ -0,0 +1,105 @@
++{
++  stdenv,
++  fetchurl,
++  lib,
++  cmake,
++  extra-cmake-modules,
++  pkg-config,
++  kdePackages,
++  fftw,
++  curl,
++  ffmpeg,
++  gdk-pixbuf,
++  gst_all_1,
++  libaio,
++  libmtp,
++  libsysprof-capture,
++  libunwind,
++  loudmouth,
++  lzo,
++  lz4,
++  mariadb-embedded,
++  snappy,
++  taglib,
++  taglib_extras,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "amarok";
++  version = "3.3.0";
++
++  src = fetchurl {
++    url = "mirror://kde/stable/amarok/${finalAttrs.version}/amarok-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Lc5YezwUv5IOpNiQdpZOuXT8Q0VwFHKA/NHkPPFP8aw=";
++  };
++
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  buildInputs = [
++    curl
++    fftw
++    ffmpeg
++    gdk-pixbuf
++    libaio
++    libmtp
++    libsysprof-capture
++    libunwind
++    loudmouth
++    lz4
++    lzo
++    mariadb-embedded
++    snappy
++    taglib
++    taglib_extras
++  ]
++  ++ (with kdePackages; [
++    qca
++    qt5compat
++    qtbase
++    qtdeclarative
++    qtwebengine
++    kcmutils
++    kcoreaddons
++    kdnssd
++    kio
++    kpackage
++    kstatusnotifieritem
++    ktexteditor
++    threadweaver
++  ])
++  ++ (with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++  ]);
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ]
++  ++ (with kdePackages; [
++    extra-cmake-modules
++    kdoctools
++    qttools
++    wrapQtAppsHook
++  ]);
++
++  env.LANG = "C.UTF-8";
++
++  postInstall = ''
++    qtWrapperArgs+=(
++      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
++    )
++  '';
++
++  meta = {
++    homepage = "https://amarok.kde.org";
++    description = "Powerful music player with an intuitive interface";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ ];
++    mainProgram = "amarok";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2187a7fa3929..29458537c9de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11588,9 +11588,6 @@ with pkgs;
+ 
+   airwave = libsForQt5.callPackage ../applications/audio/airwave { };
+ 
+-  amarok = libsForQt5.callPackage ../applications/audio/amarok { };
+-  amarok-kf5 = amarok; # for compatibility
+-
+   androidStudioPackages = recurseIntoAttrs (callPackage ../applications/editors/android-studio { });
+   android-studio = androidStudioPackages.stable;
+   android-studio-full = android-studio.full;

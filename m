@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 25.1.1 -> 25.1.2
-Date: Mon, 14 Jul 2025 09:05:32 +0000
-Message-ID: <425027.c3068543395@nixpkgs.nixlore.dev>
-In-Reply-To: <425027@nixpkgs.nixlore.dev>
-References: <425027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] opencode: 0.0.46 -> 0.0.52, switch to sst fork
+Date: Mon, 14 Jul 2025 09:05:48 +0000
+Message-ID: <424673.c3068544580@nixpkgs.nixlore.dev>
+In-Reply-To: <424673@nixpkgs.nixlore.dev>
+References: <424673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425027#issuecomment-3068543395
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424673#issuecomment-3068544580
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@GaetanLepage, should I close my backport PR (#424150) in favor of backporting all necessary changes using the backport tag worflow?

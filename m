@@ -1,27 +1,52 @@
-From: "sxmair" <sxmair@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
-Date: Mon, 14 Jul 2025 04:59:27 +0000
-Message-ID: <421200.rc2203850255@nixpkgs.nixlore.dev>
-In-Reply-To: <421200.rc2201451310@nixpkgs.nixlore.dev>
-References: <421200@nixpkgs.nixlore.dev> <421200.rc2201451310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu24: 24.0.0 -> 24.0.1
+Date: Mon, 14 Jul 2025 07:19:06 +0000
+Message-ID: <421362.c3068118421@nixpkgs.nixlore.dev>
+In-Reply-To: <421362@nixpkgs.nixlore.dev>
+References: <421362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#discussion_r2203850255
-X-GitHub-Login: sxmair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421362#issuecomment-3068118421
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ji/jib-cli/package.nix b/pkgs/by-name/ji/jib-cli/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  doInstallCheck = true;
-> +
-> +  versionCheckProgram = "${placeholder "out"}/bin/jib";
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out
-> +    cp -r bin lib $out/
+## `nixpkgs-review` result
 
-Noted, will disable the copying over of `/bin` folder then.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421362 --package zulu24 --package zulu24.tests`
+Commit: `6a13f90e88435fd4bc505d7124ee949dcd7279ed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zulu24
+- zulu24.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zulu24
+- zulu24.tests.version
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zulu24
+- zulu24.tests.version
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- zulu24
+- zulu24.tests.version

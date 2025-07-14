@@ -1,23 +1,19 @@
-From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 1.100.1 -> 1.101.2
-Date: Mon, 14 Jul 2025 12:29:28 +0000
-Message-ID: <424639.rc2204787976@nixpkgs.nixlore.dev>
-In-Reply-To: <424639.rc2204695952@nixpkgs.nixlore.dev>
-References: <424639@nixpkgs.nixlore.dev> <424639.rc2204695952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_24: remove
+Date: Mon, 14 Jul 2025 12:29:35 +0000
+Message-ID: <424961.r3016157167@nixpkgs.nixlore.dev>
+In-Reply-To: <424961@nixpkgs.nixlore.dev>
+References: <424961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424639#discussion_r2204787976
-X-GitHub-Login: AdrienLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424961#pullrequestreview-3016157167
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-> @@ -17,18 +17,18 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "n8n";
-> -  version = "1.100.1";
-> +  version = "1.101.2";
+Approved.
 
-Ok. Should I create a new PR ?
+Thank you!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,29 +1,30 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/deluge: fix null coercion when using `delugePassword`
-Date: Mon, 14 Jul 2025 01:54:12 +0000
-Message-ID: <424537.rc2203703550@nixpkgs.nixlore.dev>
-In-Reply-To: <424537.rc2203637110@nixpkgs.nixlore.dev>
-References: <424537@nixpkgs.nixlore.dev> <424537.rc2203637110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 0.47.0 -> 0.50.0
+Date: Mon, 14 Jul 2025 02:45:47 +0000
+Message-ID: <424551.r3014634348@nixpkgs.nixlore.dev>
+In-Reply-To: <424551@nixpkgs.nixlore.dev>
+References: <424551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424537#discussion_r2203703550
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424551#pullrequestreview-3014634348
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-> @@ -569,14 +569,17 @@ in
-> [...]
-> +        (
-> +          config.services.prometheus.exporters.deluge.enable
-> +          && config.services.prometheus.exporters.deluge.delugePasswordFile != null
-> +        )
-> +        {
-> +          environment.etc."deluge-exporter/password".text = ''
-> +            DELUGE_PASSWORD=${builtins.readFile config.services.prometheus.exporters.deluge.delugePasswordFile}
->            '';
+Approved.
 
-Ahh, I hadn't been aware of the purpose of `system.activationScripts`'s usage here. With this in mind I'll revert it back to use that with the only change being the null coercion fix.
+## `nixpkgs-review` result
 
-Thanks for your insight
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424551`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- harper
+
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>

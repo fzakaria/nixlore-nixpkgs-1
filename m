@@ -1,24 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.*: enable NUMA in rts if supported
-Date: Mon, 14 Jul 2025 11:05:36 +0000
-Message-ID: <425052.rc2204591884@nixpkgs.nixlore.dev>
-In-Reply-To: <425052.rc2204561937@nixpkgs.nixlore.dev>
-References: <425052@nixpkgs.nixlore.dev> <425052.rc2204561937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mobilizon: 5.1.4 -> 5.1.5
+Date: Mon, 14 Jul 2025 11:07:19 +0000
+Message-ID: <425039.r3015893680@nixpkgs.nixlore.dev>
+In-Reply-To: <425039@nixpkgs.nixlore.dev>
+References: <425039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425052#discussion_r2204591884
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425039#pullrequestreview-3015893680
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-> @@ -69,6 +69,11 @@ in
->        || (stdenv.hostPlatform != stdenv.targetPlatform)
->      ),
->  
-> +  # Enable NUMA support in RTS
-> +  enableNuma ? lib.meta.availableOn stdenv.hostPlatform numactl
-> +               && lib.meta.availableOn stdenv.targetPlatform numactl,
+Approved.
 
-I don't remember exactly how it is for cross when finalStage=Stage1. I'll just try a build for good measure and check (thinking about ghc bootstrap invariably gives you a headache).
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>

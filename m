@@ -1,29 +1,21 @@
 From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Tracking] Improve JDK infrastucture
-Date: Mon, 14 Jul 2025 18:41:18 +0000
-Message-ID: <313216.c3070595497@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 18:50:14 +0000
+Message-ID: <313216.c3070617160@nixpkgs.nixlore.dev>
 In-Reply-To: <313216@nixpkgs.nixlore.dev>
 References: <313216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313216#issuecomment-3070595497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313216#issuecomment-3070617160
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Idea 1:
+Idea 2:
 
-Create a Nix JDK Package dashboard. This would be a Nixpkgs utility module/package that uses metadata from the various JDK packages to generate a (JSON?) file containing a table that lists all the major versions of each package and has columns like "current version", "is free", "platforms supported", "has JavaFX", "is alias", etc.
+Create a JDK test module that could be used to perform basic testing on any of the JDK packages (e.g. openjdk, zulu, graalvm-ce, etc.) This would be an expansion and generalization of PR #421637 and similar existing tests. It could be called with metadata that describes whether a JDK package provides optional features (e.g. JavaFX or `jpackage`.) At a minimum it could simply invoke each tool in the JDK with a `--help` option  (e.g. `java`, `javac`, `jar`, `jlink`, `jpackage` etc.) It could also compile some simple Java examples.
 
-The JSON could be transformed to HTML for easy viewing, either as a build option, a separate module, etc.
+Ultimately we might be able to port something link [Eclipse AQAvit™](https://adoptium.net/aqavit/) to Nixpkgs.
 
-As I am new to Nixpkgs, I would love input or suggestions as to how this could be done.
-
-Stretch goal: For Nix JDK packages that provide an updater (to find the latest version) list which packages are up-to-date or EOL.
-
-~~If there is interest, I will create an issue for this where we can continue discussion.~~
-
-I created an issue for this task as I have started working on it:
-
-* Issue #425860
+If there is interest, I will create an issue for this where we can continue discussion.

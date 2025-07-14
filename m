@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Reformat all nix blocks in markdown files
-Date: Mon, 14 Jul 2025 18:27:40 +0000
-Message-ID: <299694.c3070561377@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 19:40:16 +0000
+Message-ID: <299694.c3070744921@nixpkgs.nixlore.dev>
 In-Reply-To: <299694@nixpkgs.nixlore.dev>
 References: <299694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299694#issuecomment-3070561377
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299694#issuecomment-3070744921
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/formatting-team-meeting-2025-07-08/66454/1
+Wow, this has been around for so long. Anything preventing us from doing an update and merging? Because there's also @drupol's markdown linting PR lingering.

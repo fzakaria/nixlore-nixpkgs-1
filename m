@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synapse-admin-etkecc: 0.11.1-etke44 -> 0.11.1-etke45
-Date: Mon, 14 Jul 2025 18:28:19 +0000
-Message-ID: <424947.c3070563150@nixpkgs.nixlore.dev>
-In-Reply-To: <424947@nixpkgs.nixlore.dev>
-References: <424947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.8.4 -> 0.9.0
+Date: Mon, 14 Jul 2025 18:38:02 +0000
+Message-ID: <424620.c3070587385@nixpkgs.nixlore.dev>
+In-Reply-To: <424620@nixpkgs.nixlore.dev>
+References: <424620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424947#issuecomment-3070563150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424620#issuecomment-3070587385
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425173
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5665

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "quinneden" <quinneden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rav1e: 0.8.0 -> 0.8.1
-Date: Mon, 14 Jul 2025 19:16:10 +0000
-Message-ID: <417366.c3070683884@nixpkgs.nixlore.dev>
-In-Reply-To: <417366@nixpkgs.nixlore.dev>
-References: <417366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libkrun-efi: init at 1.15.1, krunkit: init at 1.0.0 (Supersedes #416870)
+Date: Mon, 14 Jul 2025 19:42:13 +0000
+Message-ID: <417062.rc2205673973@nixpkgs.nixlore.dev>
+In-Reply-To: <417062@nixpkgs.nixlore.dev>
+References: <417062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417366#issuecomment-3070683884
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417062#discussion_r2205673973
+X-GitHub-Login: quinneden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/li/libkrun-efi/virglrenderer-override.nix b/pkgs/by-name/li/libkrun-efi/virglrenderer-override.nix
+> @@ -0,0 +1,20 @@
+> +final: prev:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5673
+My mistake, forgot to remove it when I added the `virglrenderer` override inline in `package.nix`.

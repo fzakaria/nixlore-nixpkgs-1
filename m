@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.resolved: Move to systemd tooling
-Date: Mon, 14 Jul 2025 18:37:51 +0000
-Message-ID: <416720.c3070586928@nixpkgs.nixlore.dev>
-In-Reply-To: <416720@nixpkgs.nixlore.dev>
-References: <416720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
+Date: Mon, 14 Jul 2025 18:38:54 +0000
+Message-ID: <417018.c3070589765@nixpkgs.nixlore.dev>
+In-Reply-To: <417018@nixpkgs.nixlore.dev>
+References: <417018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416720#issuecomment-3070586928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#issuecomment-3070589765
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5664
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2459

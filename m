@@ -1,17 +1,15 @@
-From: "OJII3" <OJII3@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdeconnect-macos: init at master-5196-macos
-Date: Mon, 14 Jul 2025 15:19:32 +0000
-Message-ID: <425048.c3069992514@nixpkgs.nixlore.dev>
-In-Reply-To: <425048@nixpkgs.nixlore.dev>
-References: <425048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.65.1 -> 1.65.3
+Date: Mon, 14 Jul 2025 15:19:35 +0000
+Message-ID: <425016.merged.1752506375@nixpkgs.nixlore.dev>
+In-Reply-To: <425016@nixpkgs.nixlore.dev>
+References: <425016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425048#issuecomment-3069992514
-X-GitHub-Login: OJII3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425016
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KDE Connect depends on `extra-cmake-modules` to build from source, but that package doesn’t support` aarch64-darwin`. Given that, and the need to follow Nixpkgs conventions, building it seems quite difficult. 
-
-Should I give up and close the PR, or continue by downloading the .dmg?
+Merged into master as d507961110e0bca9b626542616b2ae15c2f5daf3.

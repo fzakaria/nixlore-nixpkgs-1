@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devpi-server: 6.14.0 -> 6.15.0
-Date: Sun, 13 Jul 2025 10:50:06 +0000
-Message-ID: <409700.merged.1752403806@nixpkgs.nixlore.dev>
-In-Reply-To: <409700@nixpkgs.nixlore.dev>
-References: <409700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: Apply some more hardening settings
+Date: Mon, 14 Jul 2025 16:20:23 +0000
+Message-ID: <410041.c3070185593@nixpkgs.nixlore.dev>
+In-Reply-To: <410041@nixpkgs.nixlore.dev>
+References: <410041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409700
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410041#issuecomment-3070185593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91870837c864e82025323b1d4523686042c00bc9.
+Successfully created backport PR for `release-25.05`:
+- #425135

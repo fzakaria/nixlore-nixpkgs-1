@@ -1,15 +1,25 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] datalad: 1.2.1 -> 1.2.2, add missing runtime dependency, remove obsolete substitution, add maintainer
-Date: Sun, 13 Jul 2025 15:59:32 +0000
-Message-ID: <387986.r3014205566@nixpkgs.nixlore.dev>
-In-Reply-To: <387986@nixpkgs.nixlore.dev>
-References: <387986@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 12:52:09 +0000
+Message-ID: <387986.rc2204870474@nixpkgs.nixlore.dev>
+In-Reply-To: <387986.rc2203435433@nixpkgs.nixlore.dev>
+References: <387986@nixpkgs.nixlore.dev> <387986.rc2203435433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#pullrequestreview-3014205566
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#discussion_r2204870474
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
+> @@ -73,6 +73,10 @@ buildPythonPackage rec {
+>      git
+>    ];
+>  
+> +  propagatedBuildInputs = [
+> +    git-annex
+> +  ];
+> +
+
+Lets see how https://github.com/NixOS/nixpkgs/pull/387986/commits/76ff4be405e2ab070ad6fcb7ea787dcd7f39177d works

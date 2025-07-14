@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bpeetz" <bpeetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocl-icd: 2.3.2 -> 2.3.3
-Date: Fri, 20 Jun 2025 20:28:48 +0000
-Message-ID: <395637.merged.1750451328@nixpkgs.nixlore.dev>
-In-Reply-To: <395637@nixpkgs.nixlore.dev>
-References: <395637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redlib: harden systemd service
+Date: Mon, 14 Jul 2025 08:30:21 +0000
+Message-ID: <395856.c3068385203@nixpkgs.nixlore.dev>
+In-Reply-To: <395856@nixpkgs.nixlore.dev>
+References: <395856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395637
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395856#issuecomment-3068385203
+X-GitHub-Login: bpeetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d3a85c66efc5cf9166d274375c7d985380b722ab.
+Is there anything still blocking this?

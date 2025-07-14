@@ -1,47 +1,49 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: add shell completions
-Date: Mon, 14 Jul 2025 08:42:18 +0000
-Message-ID: <424987.rc2204237616@nixpkgs.nixlore.dev>
-In-Reply-To: <424987.patch.687e2d9ac086@nixpkgs.nixlore.dev>
-References: <424987@nixpkgs.nixlore.dev> <424987.patch.687e2d9ac086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.39.4 -> 4.39.6
+Date: Mon, 14 Jul 2025 08:42:36 +0000
+Message-ID: <424767.c3068439460@nixpkgs.nixlore.dev>
+In-Reply-To: <424767@nixpkgs.nixlore.dev>
+References: <424767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424987#discussion_r2204237616
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424767#issuecomment-3068439460
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -147,6 +147,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      mkdir -p $out/bin
->      install -Dm755 opencode $out/bin/opencode
->  
-> +    ${lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
+## `nixpkgs-review` result
 
-According to the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#installshellfiles-installshellcompletion), `installShellFiles` must be included in `nativeBuildInputs`. When reviewing other packages, such as [`just`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ju/just/package.nix), I found a neat approach they use:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-First, add these inputs:
+Command: `nixpkgs-review pr 424767`
 
-```nix
-{
-  ...
-  installShellFiles,
-  installShellCompletions ? stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform,
-}:
-```
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/16262082476
 
-Then, conditionally add `installShellFiles` to `nativeBuildInputs` only if `installShellCompletions` is `true`. In our case:
+---
+### `x86_64-linux`
 
-```nix
-nativeBuildInputs = [
-  bun
-  writableTmpDirAsHomeHook
-] ++ lib.optional (installShellCompletions) installShellFiles;
-```
+  :white_check_mark: 1 package built:
 
-Finally:
+- authelia
 
-```suggestion
-    ${lib.optionalString installShellCompletions ''
-```
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- authelia
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- authelia
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- authelia

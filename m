@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fixVersioneerSourcesHook: init
-Date: Mon, 14 Jul 2025 18:40:38 +0000
-Message-ID: <417859.c3070593918@nixpkgs.nixlore.dev>
-In-Reply-To: <417859@nixpkgs.nixlore.dev>
-References: <417859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.35.1 -> 3.35.2
+Date: Mon, 14 Jul 2025 22:42:45 +0000
+Message-ID: <417577.c3071250986@nixpkgs.nixlore.dev>
+In-Reply-To: <417577@nixpkgs.nixlore.dev>
+References: <417577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417859#issuecomment-3070593918
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417577#issuecomment-3071250986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/fetchfromgithub-and-the-versioneer-fixing-source-reproducibility/66539/1
+Successfully created backport PR for `release-25.05`:
+- #425227

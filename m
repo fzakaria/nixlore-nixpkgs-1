@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/postsrd: settings option, hardening, postfix integration
-Date: Mon, 14 Jul 2025 22:40:03 +0000
-Message-ID: <424954.rc2205941439@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 22:43:44 +0000
+Message-ID: <424954.rc2205944736@nixpkgs.nixlore.dev>
 In-Reply-To: <424954.rc2205362393@nixpkgs.nixlore.dev>
 References: <424954@nixpkgs.nixlore.dev> <424954.rc2205362393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424954#discussion_r2205941439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424954#discussion_r2205944736
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.mkIf (cfg.enable && cfg.configurePostfix && config.services.postfix.enable) {
 > +      services.postfix.config = lib.mkIf (cfg.configurePostfix && config.services.postfix.enable) {
 
-Oops.
+Fixed.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaction: 2.1.0 -> 2.1.1
-Date: Mon, 14 Jul 2025 18:40:35 +0000
-Message-ID: <423500.c3070593806@nixpkgs.nixlore.dev>
-In-Reply-To: <423500@nixpkgs.nixlore.dev>
-References: <423500@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zenpower (linuxPackages_testing)
+Date: Mon, 14 Jul 2025 19:15:16 +0000
+Message-ID: <423420.c3070681623@nixpkgs.nixlore.dev>
+In-Reply-To: <423420@nixpkgs.nixlore.dev>
+References: <423420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423500#issuecomment-3070593806
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423420#issuecomment-3070681623
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5671
+Seems like there is another more up-to-date upstream that [AUR](https://aur.archlinux.org/packages/zenpower3-dkms) is using: https://github.com/AliEmreSenel/zenpower3. Should we switch to this one?

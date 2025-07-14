@@ -1,28 +1,21 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] open-fprintd: 0.6 -> 0.7
-Date: Mon, 14 Jul 2025 06:49:43 +0000
-Message-ID: <417901.c3068048548@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 07:17:44 +0000
+Message-ID: <417901.r3015038187@nixpkgs.nixlore.dev>
 In-Reply-To: <417901@nixpkgs.nixlore.dev>
 References: <417901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417901#issuecomment-3068048548
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417901#pullrequestreview-3015038187
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM, but:
+- needs a rebase because of merge conflict
+- while at it, please add spaces around `->` in the commit message, see PR title that I modified.
 
-Command: `nixpkgs-review pr 417901`
-Commit: `7d893c66ea7a5b888f3cd5ca5183b86df2cadafe`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- open-fprintd
-- open-fprintd.dist
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

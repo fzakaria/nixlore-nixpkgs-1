@@ -1,17 +1,29 @@
 From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Standardize on specific JDK Versions
-Date: Mon, 14 Jul 2025 18:28:06 +0000
-Message-ID: <313211.c3070562619@nixpkgs.nixlore.dev>
-In-Reply-To: <313211@nixpkgs.nixlore.dev>
-References: <313211@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Improve JDK infrastucture
+Date: Mon, 14 Jul 2025 18:41:18 +0000
+Message-ID: <313216.c3070595497@nixpkgs.nixlore.dev>
+In-Reply-To: <313216@nixpkgs.nixlore.dev>
+References: <313216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313211#issuecomment-3070562619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313216#issuecomment-3070595497
 X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we add metadata to JDK-based packages that specifies a minimum and/or maximum JDK? The minimum version would be mandatory (would default to the dependency version currently used) and maximum could be set if there is a known issue (currently) preventing update.
+Idea 1:
 
-It might also be possible to create a test that tries to build all JDK packages with a new (e.g. LTS) JDK and creates an issue against the package if that package fails.  (I know this is ambitious, but I think it can be done with an override and should probably be opt-in for each package.)
+Create a Nix JDK Package dashboard. This would be a Nixpkgs utility module/package that uses metadata from the various JDK packages to generate a (JSON?) file containing a table that lists all the major versions of each package and has columns like "current version", "is free", "platforms supported", "has JavaFX", "is alias", etc.
+
+The JSON could be transformed to HTML for easy viewing, either as a build option, a separate module, etc.
+
+As I am new to Nixpkgs, I would love input or suggestions as to how this could be done.
+
+Stretch goal: For Nix JDK packages that provide an updater (to find the latest version) list which packages are up-to-date or EOL.
+
+~~If there is interest, I will create an issue for this where we can continue discussion.~~
+
+I created an issue for this task as I have started working on it:
+
+* Issue #425860

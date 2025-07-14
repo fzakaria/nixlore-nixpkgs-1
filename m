@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: ignores uncomitted changes - different behavior from non-ng
-Date: Mon, 14 Jul 2025 19:10:09 +0000
-Message-ID: <424014.closed.1752520209@nixpkgs.nixlore.dev>
-In-Reply-To: <424014@nixpkgs.nixlore.dev>
-References: <424014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stratis-cli: 3.8.1 -> 3.8.2
+Date: Mon, 14 Jul 2025 19:52:37 +0000
+Message-ID: <423816.r3017572883@nixpkgs.nixlore.dev>
+In-Reply-To: <423816@nixpkgs.nixlore.dev>
+References: <423816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424014
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423816#pullrequestreview-3017572883
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

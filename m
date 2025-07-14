@@ -1,15 +1,24 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncspot: 1.2.2 -> 1.3.0
-Date: Mon, 14 Jul 2025 23:27:08 +0000
-Message-ID: <423452.merged.1752535628@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 23:27:47 +0000
+Message-ID: <423452.c3071328060@nixpkgs.nixlore.dev>
 In-Reply-To: <423452@nixpkgs.nixlore.dev>
 References: <423452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423452
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423452#issuecomment-3071328060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44c1943301353f638d0897483a2f1800c2884e74.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-423452-to-release-25.05 origin/release-25.05
+cd .worktree/backport-423452-to-release-25.05
+git switch --create backport-423452-to-release-25.05
+git cherry-pick -x e615182da27b07e7f4685aeb7d01e55134f55d5f
+```

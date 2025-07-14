@@ -1,42 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "minhnbnt" <minhnbnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cef-binary: 138.0.17 -> 138.0.33
-Date: Mon, 14 Jul 2025 04:01:55 +0000
-Message-ID: <424985.patch.e7d401d09c75@nixpkgs.nixlore.dev>
-In-Reply-To: <424985@nixpkgs.nixlore.dev>
-References: <424985@nixpkgs.nixlore.dev>
+Subject: btop: can't monitor Intel GPU usage
+Date: Mon, 14 Jul 2025 04:04:02 +0000
+Message-ID: <424986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424985/commits/e7d401d09c7576d1acb7b66a1bdd3544848c28f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424986
+X-GitHub-Login: minhnbnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcef/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
-index 6c1dfa39ed26..59d9b0e73d3b 100644
---- a/pkgs/development/libraries/libcef/default.nix
-+++ b/pkgs/development/libraries/libcef/default.nix
-@@ -92,14 +92,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libcef";
--  version = "138.0.17";
--  gitRevision = "ac9b751";
--  chromiumVersion = "138.0.7204.97";
-+  version = "138.0.33";
-+  gitRevision = "276ed6d";
-+  chromiumVersion = "138.0.7204.169";
-   buildType = "Release";
- 
-   srcHash = selectSystem {
--    aarch64-linux = "sha256-kdO7c9oUfv0HK8wTmvYzw9S6EapnSGEQNCGN9D1JSL0=";
--    x86_64-linux = "sha256-3qgIhen6l/kxttyw0z78nmwox62riVhlmFSGPkUot7g=";
-+    aarch64-linux = "sha256-CWO0jwDstuLfyNLGSR/DDxB6LYl8IySn04FxQ9MI6qQ=";
-+    x86_64-linux = "sha256-M1lpsDCGqm65bR6tTglkW6ENliEmLDk/Ko+NW7UTtoc=";
-   };
- 
-   src = fetchurl {
+- Unstable (25.11)
+
+### Describe the bug
+
+`btop` requires additional capabilities to monitor Intel GPU. See [this comment](https://github.com/aristocratos/btop/pull/903#issuecomment-2480255033).
+
+### Steps to reproduce
+
+Install `btop` from `nixpkgs`.
+Run `btop` as a **normal user**.
+
+### Expected behaviour
+
+Btop will also show the GPU graph.
+
+### Screenshots
+
+### `btop` from `nixpkgs`
+https://github.com/user-attachments/assets/bd6f3e5a-f68c-4a69-9cd5-e328dd85e61c
+
+### `btop` with `setcap cap_perfmon=+ep`
+https://github.com/user-attachments/assets/94319b6d-eef2-4fe5-8564-81383eec9e15
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.2-zen1, NixOS, 25.05 (Warbler), 25.05.20250629.b43c397`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.3`
+ - channels(root): `"nixos-25.05"`
+ - nixpkgs: `/nix/store/j95fcik6rzsydwips4m89dmlvfj9hg9y-source`
+```
+### Notify maintainers
+
+@khaneliman @rmcgibbo @ryan4yin
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/424986

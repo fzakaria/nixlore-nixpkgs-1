@@ -1,15 +1,20 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauno-monitor: 0.2.1 -> 0.2.9
-Date: Mon, 14 Jul 2025 12:41:48 +0000
-Message-ID: <424982.c3069390192@nixpkgs.nixlore.dev>
-In-Reply-To: <424982@nixpkgs.nixlore.dev>
-References: <424982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-orc: Fix cross-compilation
+Date: Mon, 14 Jul 2025 12:41:49 +0000
+Message-ID: <425014.c3069390320@nixpkgs.nixlore.dev>
+In-Reply-To: <425014@nixpkgs.nixlore.dev>
+References: <425014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424982#issuecomment-3069390192
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425014#issuecomment-3069390320
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #421921
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425014`
+Commit: `5057f6f1c85ac9b0a4e80ccad87d68001c65ac27`

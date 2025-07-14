@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labwc: 0.8.4 -> 0.9.0
-Date: Mon, 14 Jul 2025 18:38:02 +0000
-Message-ID: <424620.c3070587385@nixpkgs.nixlore.dev>
-In-Reply-To: <424620@nixpkgs.nixlore.dev>
-References: <424620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-07-02 -> 0-unstable-2025-07-11
+Date: Mon, 14 Jul 2025 18:39:08 +0000
+Message-ID: <424636.c3070590342@nixpkgs.nixlore.dev>
+In-Reply-To: <424636@nixpkgs.nixlore.dev>
+References: <424636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424620#issuecomment-3070587385
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424636#issuecomment-3070590342
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5665
+@NixOS/nixpkgs-merge-bot merge

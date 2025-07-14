@@ -1,15 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii-data-importer: 1.7.3 -> 1.7.6
-Date: Mon, 14 Jul 2025 10:29:49 +0000
-Message-ID: <425036.closed.1752488989@nixpkgs.nixlore.dev>
-In-Reply-To: <425036@nixpkgs.nixlore.dev>
-References: <425036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5Packages.kimageformats: temporarily disable libavif support
+Date: Mon, 14 Jul 2025 10:30:05 +0000
+Message-ID: <425017.c3068867571@nixpkgs.nixlore.dev>
+In-Reply-To: <425017@nixpkgs.nixlore.dev>
+References: <425017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425036
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425017#issuecomment-3068867571
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ah, I forgot this one.

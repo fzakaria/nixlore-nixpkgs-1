@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiny-dfr: 0.3.2 -> 0.3.5
-Date: Sun, 13 Jul 2025 08:29:16 +0000
-Message-ID: <411698.c3066718901@nixpkgs.nixlore.dev>
-In-Reply-To: <411698@nixpkgs.nixlore.dev>
-References: <411698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit: 4.0.3 -> 4.0.5
+Date: Mon, 14 Jul 2025 07:20:06 +0000
+Message-ID: <411944.c3068120903@nixpkgs.nixlore.dev>
+In-Reply-To: <411944@nixpkgs.nixlore.dev>
+References: <411944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411698#issuecomment-3066718901
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411944#issuecomment-3068120903
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #424772
+Backport: https://github.com/NixOS/nixpkgs/pull/425015

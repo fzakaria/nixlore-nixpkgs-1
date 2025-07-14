@@ -1,17 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: spamassassin
-Date: Mon, 14 Jul 2025 11:40:35 +0000
-Message-ID: <401737.c3069166215@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 11:57:37 +0000
+Message-ID: <401737.c3069213681@nixpkgs.nixlore.dev>
 In-Reply-To: <401737@nixpkgs.nixlore.dev>
 References: <401737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401737#issuecomment-3069166215
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401737#issuecomment-3069213681
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It fails on a single machine out of three I tested on, although the failures are locally-consistent.
+Two of these machines are quite similar in terms of `systemPackages` (my desktop and laptop PCs, GNOME etc), the third one is a server with a much more minimal package set but with ECC RAM. All machines are running NixOS. The failure is observed only on the desktop one. Its march is alderlake, if it has any significance.
 
-That's very interesting. Are there any obvious differences between those machines?  Another possibility could be that it's caused by some non-reproducibility in one of one of SpamAssassin's dependencies. You could try checking for differences in output hashes of all of the spamassassin drv's requisites.
+Comparing closure hashes didn't help unfortunately—they are the same. AFAIK the sandboxing is enabled by default on Linux systems, but what are its caveats? Can it leak the external environment in a non-deterministic way because Hydra is able to build the package from time to time?
+
+EDIT: it's very weird that spamd appears to detect the sample spammy letter correctly according to its logs but fails to set the required headers.

@@ -1,26 +1,17 @@
-From: "AdrienLemaire" <AdrienLemaire@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 1.100.1 -> 1.101.2
-Date: Mon, 14 Jul 2025 15:48:20 +0000
-Message-ID: <424639.rc2205260053@nixpkgs.nixlore.dev>
-In-Reply-To: <424639.rc2204695952@nixpkgs.nixlore.dev>
-References: <424639@nixpkgs.nixlore.dev> <424639.rc2204695952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonnet: move build logic out of python-packages.nix
+Date: Mon, 14 Jul 2025 15:49:35 +0000
+Message-ID: <424845.r3016874580@nixpkgs.nixlore.dev>
+In-Reply-To: <424845@nixpkgs.nixlore.dev>
+References: <424845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424639#discussion_r2205260053
-X-GitHub-Login: AdrienLemaire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424845#pullrequestreview-3016874580
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-> @@ -17,18 +17,18 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "n8n";
-> -  version = "1.100.1";
-> +  version = "1.101.2";
+Approved.
 
-> If you want to make other changes to the package (like adding yourself as a maintainer), you need to make a new PR instead of waiting for r-ryantm
-
-Are you saying that [my PR](https://github.com/NixOS/nixpkgs/pull/425104) is no good ?
-I understood from the doc that I could either create a new PR to add myself to the maintainers, or add a commit to the package PR with a specific message format, [which I did](https://github.com/NixOS/nixpkgs/pull/425104/commits/70464c867da8699665c659b04ed9b27d348992d3)
+Reviewed-by: benley <benley@users.noreply.github.com>

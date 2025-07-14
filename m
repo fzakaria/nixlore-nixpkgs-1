@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopify-cli: 3.69.3 -> 3.72.2
-Date: Wed, 09 Jul 2025 14:29:29 +0000
-Message-ID: <369278.closed.1752071369@nixpkgs.nixlore.dev>
-In-Reply-To: <369278@nixpkgs.nixlore.dev>
-References: <369278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparkleshare: Remove
+Date: Mon, 14 Jul 2025 15:08:31 +0000
+Message-ID: <369454.r3016741423@nixpkgs.nixlore.dev>
+In-Reply-To: <369454@nixpkgs.nixlore.dev>
+References: <369454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369278
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369454#pullrequestreview-3016741423
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>

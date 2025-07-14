@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto: 1.1.0 -> 1.2.0
-Date: Mon, 14 Jul 2025 11:26:38 +0000
-Message-ID: <417114.merged.1752492398@nixpkgs.nixlore.dev>
-In-Reply-To: <417114@nixpkgs.nixlore.dev>
-References: <417114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trzsz-ssh: init at 0.1.22
+Date: Mon, 14 Jul 2025 13:34:48 +0000
+Message-ID: <417517.merged.1752500088@nixpkgs.nixlore.dev>
+In-Reply-To: <417517@nixpkgs.nixlore.dev>
+References: <417517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417114
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417517
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e77f66ad91054354db1cda7a59fc392024af93ea.
+Merged into master as d8429c3561f332fcedd2a0b4ad44e3b3743a90b1.

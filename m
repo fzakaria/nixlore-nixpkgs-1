@@ -1,24 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k9s: use finalAttrs, renew, ship skins
-Date: Mon, 14 Jul 2025 11:40:57 +0000
-Message-ID: <424624.c3069167196@nixpkgs.nixlore.dev>
-In-Reply-To: <424624@nixpkgs.nixlore.dev>
-References: <424624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5Packages.kimageformats: temporarily disable libavif support
+Date: Mon, 14 Jul 2025 11:42:21 +0000
+Message-ID: <425017.c3069171169@nixpkgs.nixlore.dev>
+In-Reply-To: <425017@nixpkgs.nixlore.dev>
+References: <425017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424624#issuecomment-3069167196
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425017#issuecomment-3069171169
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @katexochen do the skins work for you as-is with this change? I added
-> 
-> ```
-> ui:
->   skin: red
-> ```
-> 
-> to my `config.yaml`, but it didn't seem to do anything. when I copied the skins to `~/.config/k9s/skins` that line did work.
-
-No, this is not working out of the box. But you could link `~/.config/k9s/skins -> ${k9s}/share/k9s/skins`, for example in an activation script. This way, you can easily consume upstream skins without copying and skins will be updated. I'll check if I can integrate that in home manager.
+Opened #425069 for staging

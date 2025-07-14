@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trzsz-ssh: init at 0.1.22
-Date: Mon, 14 Jul 2025 13:34:48 +0000
-Message-ID: <417517.merged.1752500088@nixpkgs.nixlore.dev>
-In-Reply-To: <417517@nixpkgs.nixlore.dev>
-References: <417517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: added support for plugin alias handling
+Date: Mon, 14 Jul 2025 18:26:09 +0000
+Message-ID: <417247.c3070557783@nixpkgs.nixlore.dev>
+In-Reply-To: <417247@nixpkgs.nixlore.dev>
+References: <417247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417517
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417247#issuecomment-3070557783
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8429c3561f332fcedd2a0b4ad44e3b3743a90b1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5650

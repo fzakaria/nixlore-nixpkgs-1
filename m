@@ -1,19 +1,15 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lasuite-docs: 3.3.0 -> 3.4.1
-Date: Mon, 14 Jul 2025 18:41:27 +0000
-Message-ID: <423860.r3017400614@nixpkgs.nixlore.dev>
-In-Reply-To: <423860@nixpkgs.nixlore.dev>
-References: <423860@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: ignores uncomitted changes - different behavior from non-ng
+Date: Mon, 14 Jul 2025 19:10:09 +0000
+Message-ID: <424014.c3070667600@nixpkgs.nixlore.dev>
+In-Reply-To: <424014@nixpkgs.nixlore.dev>
+References: <424014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423860#pullrequestreview-3017400614
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424014#issuecomment-3070667600
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Runs on my deployment
-
-Reviewed-by: networkException <networkException@users.noreply.github.com>
+Will close this one since neither me nor others can reproduce this issue. Feel free to reopen this @con-f-use if you create a minimal reproducing example against the current `master` branch.

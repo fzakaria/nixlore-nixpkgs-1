@@ -1,17 +1,65 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Package.tsplib95: init at 0.7.1
-Date: Mon, 14 Jul 2025 18:34:49 +0000
-Message-ID: <424236.c3070579491@nixpkgs.nixlore.dev>
-In-Reply-To: <424236@nixpkgs.nixlore.dev>
-References: <424236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: Add `env` argument
+Date: Mon, 14 Jul 2025 18:38:18 +0000
+Message-ID: <424368.rc2205573732@nixpkgs.nixlore.dev>
+In-Reply-To: <424368.rc2201938109@nixpkgs.nixlore.dev>
+References: <424368@nixpkgs.nixlore.dev> <424368.rc2201938109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424236#issuecomment-3070579491
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424368#discussion_r2205573732
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -553,6 +555,20 @@ let
+> [...]
+>  
+> +  env' =
+> +    {
+> +      LANG = "en_US.UTF-8"; # GHC needs the locale configured during the Haddock phase.
+> +    }
+> +    // optionalAttrs (stdenv.buildPlatform.libc == "glibc") {
+> +      LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
+> +    }
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5659
+My concern is not about unification, but about the order of overrides, which *this PR introduces*.
+
+It is like this right now:
+
+```
+env =
+  ...
+  // optionalAttrs (stdenv.buildPlatform.libc == "glibc") {
+      LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
+  }
+  // env
+  // optionalAttrs (stdenv.buildPlatform.libc == "glibc") {
+    LOCALE_ARCHIVE = "${buildPackages.glibcLocales}/lib/locale/locale-archive";
+  };
+```
+
+But I am saying, you should do this:
+
+```
+env =
+  ...
+  // optionalAttrs (stdenv.buildPlatform.libc == "glibc") {
+      LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
+  }
+  // env';
+
+env =
+  ...
+  // optionalAttrs (stdenv.buildPlatform.libc == "glibc") {
+    LOCALE_ARCHIVE = "${buildPackages.glibcLocales}/lib/locale/locale-archive";
+  }
+  // env';
+```
+
+Aka `LOCALE_ARCHIVE` should **not** be part of `env'` - instead it should be applied **before**\* `env'` in both cases.
+
+Or put differently: `env'` should contain code that is shared between both code paths. But `LOCALE_ARCHIVE` is different between both, so should not be part of that.
+
+\* or alternatively consistently *after* it.

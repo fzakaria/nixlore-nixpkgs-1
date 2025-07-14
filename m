@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.xml-picklers: fix edge case in test suite
-Date: Mon, 14 Jul 2025 08:32:41 +0000
-Message-ID: <424677.closed.1752481961@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 08:32:42 +0000
+Message-ID: <424677.reopened.1752481962@nixpkgs.nixlore.dev>
 In-Reply-To: <424677@nixpkgs.nixlore.dev>
 References: <424677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

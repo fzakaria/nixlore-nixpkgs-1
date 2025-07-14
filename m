@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.xml-picklers: fix edge case in test suite
-Date: Mon, 14 Jul 2025 08:45:34 +0000
-Message-ID: <424677.merged.1752482734@nixpkgs.nixlore.dev>
-In-Reply-To: <424677@nixpkgs.nixlore.dev>
-References: <424677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5Packages.kimageformats: temporarily disable libavif support
+Date: Mon, 14 Jul 2025 08:46:46 +0000
+Message-ID: <425017.c3068464203@nixpkgs.nixlore.dev>
+In-Reply-To: <425017@nixpkgs.nixlore.dev>
+References: <425017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424677
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425017#issuecomment-3068464203
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e710aa4f758492895f903a8fd236d54d6b2e6df.
+GitHub search fails me 🤷🏽 
+https://github.com/NixOS/nixpkgs/issues?q=kimageformats

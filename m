@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flannel: 0.27.0 -> 0.27.1
-Date: Mon, 14 Jul 2025 08:24:18 +0000
-Message-ID: <424098.merged.1752481458@nixpkgs.nixlore.dev>
-In-Reply-To: <424098@nixpkgs.nixlore.dev>
-References: <424098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/87] haskellPackages: stackage LTS 23.24 -> LTS 23.27
+Date: Mon, 14 Jul 2025 08:27:51 +0000
+Message-ID: <424162.c3068376965@nixpkgs.nixlore.dev>
+In-Reply-To: <424162@nixpkgs.nixlore.dev>
+References: <424162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424098
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162#issuecomment-3068376965
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec9b26c4fefbfa176f130a5a8083e3d2861b0d40.
+@jwiegley @laMudri @alexarice @turion [Regression in agdaPackages.standard-library](https://hydra.nixos.org/build/302351901).
+
+Agda was updated from 2.7.0.1 -> 2.8.0 in this PR, so maybe that is related.

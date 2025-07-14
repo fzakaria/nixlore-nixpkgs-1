@@ -1,12 +1,12 @@
 From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Mon, 14 Jul 2025 20:26:58 +0000
-Message-ID: <406725.rc2205747770@nixpkgs.nixlore.dev>
-In-Reply-To: <406725.rc2182380437@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev> <406725.rc2182380437@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 20:31:16 +0000
+Message-ID: <406725.rc2205754446@nixpkgs.nixlore.dev>
+In-Reply-To: <406725.rc2182376047@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev> <406725.rc2182376047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2205747770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2205754446
 X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,20 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
 > @@ -0,0 +1,200 @@
 > [...]
-> +    sed -i "s|$old_ovpn_path|$new_ovpn_path|" daemon/vpn/openvpn/config.go
-> +  '';
-> +
-> +  ldflags = [
-> +    "-X main.Environment=prod"
-> +    "-X main.Hash=${finalAttrs.version}"
-> +    # changing the salt would result in nordvpnd crash for existing users
-> +    "-X main.Salt=e91c1fee12f64ba7a12130a55d5d1d59"
+> +  libxml2' = libxml2.overrideAttrs (oldAttrs: {
+> +    src = fetchurl {
+> +      hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
+> +      url = "mirror://gnome/sources/libxml2/2.13/libxml2-2.13.8.tar.xz";
+> +    };
+> +    meta = oldAttrs.meta // {
+> +      knownVulnerabilities = oldAttrs.meta.knownVulnerabilities or [ ] ++ [
+> +        "CVE-2025-6021"
 
-Upstream responded with the following:
+Ah woops, I made a mistake! I misunderstood the CVE as it said `unaffected from 0:2.12.5-7.el10_0`, and since `2.12.5-7.el10_0 < 2.12.6 < 2.13.8` in semver.. I now understand that does not follow. Thanks for clarifying!
 
-> The use of SALT will be removed, most likely in the next major release. This decision is based on the fact that the encrypted files are already safeguarded by operating system permissions—only the root user or members of the nordvpn group can access them. Additionally, since the SALT is included in the build variables, it can be easily accessed, reducing its effectiveness as a security measure.
-This is a known thing and because of this there are already comments in the code indicating that SALT is deprecated.
-
-> The change will most likely be part of a major release because it breaks backward compatibility. Once the application is updated without SALT and configuration files changed, the older versions will not be able to read the files anymore.
-
-I think we can rely on the filesystem permissions and consequently ignore the security implications of the deprecated salt.
+Looks like [421740](https://github.com/NixOS/nixpkgs/pull/421740) resolves the CVE, I intend to use `libxml2_13` once the pr merges.

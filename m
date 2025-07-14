@@ -1,27 +1,27 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/postsrd: settings option, hardening, postfix integration
-Date: Mon, 14 Jul 2025 17:00:01 +0000
-Message-ID: <424954.rc2205393882@nixpkgs.nixlore.dev>
-In-Reply-To: <424954.patch.c915f104b0c8@nixpkgs.nixlore.dev>
-References: <424954@nixpkgs.nixlore.dev> <424954.patch.c915f104b0c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: modernize Python package pytest flags and move away from `pytestFlagsArray`
+Date: Mon, 14 Jul 2025 17:04:11 +0000
+Message-ID: <424782.rc2205402643@nixpkgs.nixlore.dev>
+In-Reply-To: <424782.rc2203362603@nixpkgs.nixlore.dev>
+References: <424782@nixpkgs.nixlore.dev> <424782.rc2203362603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424954#discussion_r2205393882
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424782#discussion_r2205402643
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
-> @@ -214,97 +222,114 @@ in
+> diff --git a/pkgs/development/python-modules/graspologic/default.nix b/pkgs/development/python-modules/graspologic/default.nix
+> @@ -73,17 +73,21 @@ buildPythonPackage rec {
 > [...]
-> -      '';
-> -      serviceConfig = {
-> -        Type = "oneshot";
-> +    (lib.mkIf cfg.enable {
-> +      users.users = lib.optionalAttrs (cfg.user == "postsrsd") {
-> +        postsrsd = {
-> +          group = cfg.group;
-> +          uid = config.ids.uids.postsrsd;
+> +    "docs"
+> +
+>      # SIGABRT
+>      "tests/test_plot.py"
+>      "tests/test_plot_matrix.py"
+> +
+> +    "tests/test_sklearn.py"
+>    ];
 
-IIUC, this (and the `users.groups` code below) could go away if we remove the `SupplementaryGroups` option I commented on above.
+No. Addressed.

@@ -1,20 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] stdenv: allow preserving meta fields in derivation
-Date: Mon, 14 Jul 2025 21:32:19 +0000
-Message-ID: <420575.r3017800425@nixpkgs.nixlore.dev>
-In-Reply-To: <420575@nixpkgs.nixlore.dev>
-References: <420575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-fast-build: added bashInteractive as runtime dependency
+Date: Mon, 14 Jul 2025 22:48:07 +0000
+Message-ID: <420988.r3018014508@nixpkgs.nixlore.dev>
+In-Reply-To: <420988@nixpkgs.nixlore.dev>
+References: <420988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420575#pullrequestreview-3017800425
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420988#pullrequestreview-3018014508
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thank you for taking this initiative @Princemachiavelli!
+Thanks!
 
-I think it's unfortunate that we don't have a good opportunity to integrate `meta` cleverly into the derivation format without the rebuild trouble, which is feasible. We may get around to it one day, along with other changes.
-Before such a future, I agree it's better to deliver *a* solution that works, and this approach supports that.
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

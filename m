@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 300 -> 301
-Date: Mon, 14 Jul 2025 22:38:22 +0000
-Message-ID: <424366.merged.1752532702@nixpkgs.nixlore.dev>
-In-Reply-To: <424366@nixpkgs.nixlore.dev>
-References: <424366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xformers: support aarch64-darwin
+Date: Mon, 14 Jul 2025 23:45:02 +0000
+Message-ID: <424164.c3071352582@nixpkgs.nixlore.dev>
+In-Reply-To: <424164@nixpkgs.nixlore.dev>
+References: <424164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424366
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424164#issuecomment-3071352582
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d552bdeaaf50fd204697ba97294f02ad50da2f5.
+The nixpkgs review output is weird and should have generated some outputs.

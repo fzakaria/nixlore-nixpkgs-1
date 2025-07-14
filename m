@@ -1,17 +1,34 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Archipelago_0.6.1_=E2=86=92_0.6.2?=
-Date: Mon, 14 Jul 2025 01:15:11 +0000
-Message-ID: <424891.c3067480368@nixpkgs.nixlore.dev>
-In-Reply-To: <424891@nixpkgs.nixlore.dev>
-References: <424891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] intel-oneapi.{base,hpc}kit: init at 2025.2.0.592, 2025.2.0.575
+Date: Mon, 14 Jul 2025 01:22:20 +0000
+Message-ID: <424900.c3067487612@nixpkgs.nixlore.dev>
+In-Reply-To: <424900@nixpkgs.nixlore.dev>
+References: <424900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424891#issuecomment-3067480368
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424900#issuecomment-3067487612
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@Frontear](https://github.com/Frontear) Done. Making that PR was a lot simpler than I thought it would be. Nixpkgs seems like a monumentally large project that I was kinda intimidated by the prospect of making a PR. But the documentation is great and I was able to do it easily.
+## `nixpkgs-review` result
 
-Glad to hear you did so. It definitely does feel intimidating but don't sweat it, we appreciate the contributions!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424900`
+Commit: `48e2a7bd5bc3f06cbb7adfdadfe95409150c0390`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- gdbm_1_13
+- intel-oneapi-basekit
+- intel-oneapi-hpckit
+- libffi_3_2_1
+- libffi_3_2_1.dev
+- libffi_3_2_1.info
+- libffi_3_2_1.man
+- opencl-clang_14

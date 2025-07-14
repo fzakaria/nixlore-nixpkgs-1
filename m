@@ -1,34 +1,21 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] crates-lsp: init at version 0.4.3
-Date: Mon, 14 Jul 2025 09:02:16 +0000
-Message-ID: <380675.c3068529915@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jul 2025 09:09:56 +0000
+Message-ID: <380675.r3015464096@nixpkgs.nixlore.dev>
 In-Reply-To: <380675@nixpkgs.nixlore.dev>
 References: <380675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380675#issuecomment-3068529915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380675#pullrequestreview-3015464096
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I have no access to a Darwin machine and so I cannot tell whether the `x86_64-darwin` build failure previously noticed by @wolfgangwalther is still relevant after the update.
 
-Command: `nixpkgs-review pr 380675`
-Commit: `ad2574fdc0481c89189d9674519198b17b8315b3`
+Beyond that I think that the PR is looking good now and ready to be merged.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- crates-lsp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- crates-lsp
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>

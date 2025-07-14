@@ -1,19 +1,23 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update archipelago
-Date: Mon, 14 Jul 2025 14:35:12 +0000
-Message-ID: <424980.c3069845639@nixpkgs.nixlore.dev>
-In-Reply-To: <424980@nixpkgs.nixlore.dev>
-References: <424980@nixpkgs.nixlore.dev>
+Subject: Re: Proper channel for requesting new packages?
+Date: Mon, 14 Jul 2025 14:37:16 +0000
+Message-ID: <425040.c3069852513@nixpkgs.nixlore.dev>
+In-Reply-To: <425040@nixpkgs.nixlore.dev>
+References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424980#issuecomment-3069845639
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3069852513
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I'm not sure what the best way to go about doing that is, especially as removing a package from`all-packages.nix` would be a breaking change.
-> 
-> @pyrox0 Since you're listed as a maintainer of `archipelago-minecraft` maybe you can give me some guidance here, and teach a new nixpkgs contributor how to handle this sort of thing.
+> I still have the opinion I had previously: the best way to get a new package in Nixpkgs is to package and maintain it yourself (something many contributors are happy to help with), and it’s not beneficial to the project for people to do checklist‐driven development by making drive‐by PRs for packages one person requested that inevitably go unmaintained due to lack of maintenance interest.
 
-Sure! If you just remove it from all-packages.nix, that's fine. Then(in the same commit) add an entry to `pkgs/top-level/aliases.nix` with a `throw` call(see other packages in the file for how to do it) detailing why the package was dropped. Finally(still in the same commit), add an entry to the release notes(specifically `nixos/doc/manual/release-notes/rl-2511.section.md`) under the "Backwards Incompatibilities" section, noting that the `archipelago-minecraft` package has been dropped, and again detail the reason, like other entries in that file. Hope this makes sense, I'm glad to detail any other changes if you would like!
+The package request should never be a checklist-driven development for people to race to close as many as those requests to win a contest in the first place. Nobody has obligation to packages those packages and become a maintainer at first place only if they want to.
+
+https://github.com/NixOS/nixpkgs/issues/419794
+
+Above issue for example, I can see someone working on it and open a PR soon, so there's chance to reduce duplicated effort. 
+
+Now with that template hidden(deleted), and many people don't know the proper way to raise such issue, how do they effectively track such information?

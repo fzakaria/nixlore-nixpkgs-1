@@ -2,14 +2,14 @@ From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.aioamazondevices: 3.2.3 -> 3.2.8
 Date: Tue, 15 Jul 2025 00:36:34 +0000
-Message-ID: <423416.c3071503164@nixpkgs.nixlore.dev>
+Message-ID: <423416.closed.1752539794@nixpkgs.nixlore.dev>
 In-Reply-To: <423416@nixpkgs.nixlore.dev>
 References: <423416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423416#issuecomment-3071503164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423416
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by 3.2.10.
+Closed without merging.

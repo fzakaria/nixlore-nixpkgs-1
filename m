@@ -1,36 +1,36 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] Revert "po4a: disable tests"
-Date: Tue, 15 Jul 2025 11:00:07 +0000
-Message-ID: <425387.patch.18cdef87f3bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] gettext: 0.25 -> 0.25.1
+Date: Tue, 15 Jul 2025 11:00:08 +0000
+Message-ID: <425387.patch.39752822fdcd@nixpkgs.nixlore.dev>
 In-Reply-To: <425387@nixpkgs.nixlore.dev>
 References: <425387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425387/commits/18cdef87f3bfd50e6441e04ef7b3de4a2419019d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425387/commits/39752822fdcdab6a1fb2991fffaf6a21fea4ebc6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0be5477be0b7345b58bcfde31f1aa7664ce18d5b.
-
-Fix is now applied.
 ---
- pkgs/development/perl-modules/Po4a/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/libraries/gettext/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/perl-modules/Po4a/default.nix b/pkgs/development/perl-modules/Po4a/default.nix
-index 19dca9e70b46..9974cc217752 100644
---- a/pkgs/development/perl-modules/Po4a/default.nix
-+++ b/pkgs/development/perl-modules/Po4a/default.nix
-@@ -105,9 +105,7 @@ buildPerlPackage rec {
-   # https://git.alpinelinux.org/aports/tree/main/po4a/APKBUILD#n11
-   #
-   # Disabling tests on Darwin until https://github.com/NixOS/nixpkgs/issues/236560 is resolved.
--  #
--  # Disabling tests on linux (gettext-0.25): https://github.com/mquinson/po4a/issues/580
--  doCheck = false;
-+  doCheck = (!stdenv.hostPlatform.isMusl) && (!stdenv.hostPlatform.isDarwin);
+diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+index 9465e2df505e..fba99ce9baf3 100644
+--- a/pkgs/development/libraries/gettext/default.nix
++++ b/pkgs/development/libraries/gettext/default.nix
+@@ -14,11 +14,11 @@
  
-   checkPhase = ''
-     export SGML_CATALOG_FILES=${docbook_sgml_dtd_41}/sgml/dtd/docbook-4.1/docbook.cat
+ stdenv.mkDerivation rec {
+   pname = "gettext";
+-  version = "0.25";
++  version = "0.25.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gettext/${pname}-${version}.tar.gz";
+-    hash = "sha256-ruAtq3nZE4/cxyJrZ+yYUSG85gB+3r4w0OOdQvaaNA4=";
++    hash = "sha256-dG+VXULXHrac52OGnLkmgvCaQGZSjQGLbKej9ICJoIU=";
+   };
+   patches = [
+     ./absolute-paths.diff

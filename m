@@ -1,22 +1,27 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clink: init at 2024.12.07-unstable-2026-09-11
-Date: Tue, 15 Jul 2025 07:13:56 +0000
-Message-ID: <423352.c3072341818@nixpkgs.nixlore.dev>
-In-Reply-To: <423352@nixpkgs.nixlore.dev>
-References: <423352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogh: init at 361
+Date: Tue, 15 Jul 2025 07:15:53 +0000
+Message-ID: <423177.rc2206616912@nixpkgs.nixlore.dev>
+In-Reply-To: <423177.rc2204519345@nixpkgs.nixlore.dev>
+References: <423177@nixpkgs.nixlore.dev> <423177.rc2204519345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423352#issuecomment-3072341818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#discussion_r2206616912
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > build failed
-> > 
-> > 
-> > The checks look good. Does it not build on your machine?
-> 
-> https://github.com/NixOS/nixpkgs/pull/423352/checks?check_run_id=45727681320
+> diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    installPhase = ''
+> +      runHook preInstall
+> +
+> +      mkdir --parents $out/bin/
+> +      cp gogh.sh $out/bin/${finalAttrs.meta.mainProgram}
+> +      cp *.py $out/bin/
+> +      cp apply-colors.sh $out/bin/
+> +      cp -r installs themes $out/bin/
 
-Thanks!  Fixed :)
+Is the conventional way to put them in `$out/lib/`?

@@ -1,15 +1,26 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] melange-json: init at version 2.0.0
-Date: Tue, 15 Jul 2025 12:29:13 +0000
-Message-ID: <425393.c3073410799@nixpkgs.nixlore.dev>
-In-Reply-To: <425393@nixpkgs.nixlore.dev>
-References: <425393@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jdk8
+Date: Tue, 15 Jul 2025 12:32:58 +0000
+Message-ID: <425323.c3073424293@nixpkgs.nixlore.dev>
+In-Reply-To: <425323@nixpkgs.nixlore.dev>
+References: <425323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425393#issuecomment-3073410799
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425323#issuecomment-3073424293
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we normally backport inits of packages. But someone more experienced can feel free to correct me if I'm wrong
+Yeah, the overlay suggested by @magneticflux- would be something like
+
+```nix
+nixpkgs.overlays = [
+  (final: prev: {
+    jdk8 = prev.jdk8.overrideAttrs {
+      separateDebugInfo = false;
+      __structuredAttrs = false;
+    };
+  })
+];
+```

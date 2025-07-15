@@ -1,27 +1,26 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_redka:_0.5.3_=E2=86=92_0.6.0?=
-Date: Tue, 15 Jul 2025 16:36:15 +0000
-Message-ID: <425162.c3074360692@nixpkgs.nixlore.dev>
-In-Reply-To: <425162@nixpkgs.nixlore.dev>
-References: <425162@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnuradio
+Date: Tue, 15 Jul 2025 16:36:17 +0000
+Message-ID: <425465.c3074360785@nixpkgs.nixlore.dev>
+In-Reply-To: <425465@nixpkgs.nixlore.dev>
+References: <425465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425162#issuecomment-3074360692
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425465#issuecomment-3074360785
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I think this has been fixed somewhere between the current nixpkgs-unstable and master branches, specifically 52d200b8c0eaa53cff81a16b3fee0e4301dcdd7a.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Build succeeds in current master branch:
 
-Command: `nixpkgs-review pr 425162`
-Commit: `69cc24741fdb731d2e400f70caef18e25d401335`
+```
+$ git rev-parse HEAD
+dab3a6e781554f965bde3def0aa2fda4eb8f1708
+$ nix-build -A gnuradio
+/nix/store/dqmgzi2lrgm3f03az3035x9iz1y6yzr4-gnuradio-wrapped-3.10.12.0
+```
 
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- redka
+So the next channel update should fix it.

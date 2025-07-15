@@ -1,33 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Revert "kdePackages.kimageformats: temporarily disable libavif support"
-Date: Tue, 15 Jul 2025 10:59:50 +0000
-Message-ID: <425387.patch.0874bc72c185@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Merge staging-next into staging
+Date: Tue, 15 Jul 2025 10:59:51 +0000
+Message-ID: <425387.patch.062c21a00a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <425387@nixpkgs.nixlore.dev>
 References: <425387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425387/commits/0874bc72c18555e7c6bc8d9bdeb664130a7edfed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425387/commits/062c21a00a0e17e2cbcdd5c61dd9d1fa5e0c0d4e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 2c91b7b6b8eb9910d5877d9cc270d197b4b2e8db.
----
- pkgs/kde/frameworks/kimageformats/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/kde/frameworks/kimageformats/default.nix b/pkgs/kde/frameworks/kimageformats/default.nix
-index 3ec166b8c061..71e6d884af98 100644
---- a/pkgs/kde/frameworks/kimageformats/default.nix
-+++ b/pkgs/kde/frameworks/kimageformats/default.nix
-@@ -15,8 +15,7 @@ mkKdeDerivation {
-   extraBuildInputs = [
-     libheif
-     libjxl
--    # FIXME: cmake files are broken, disabled for now
--    # libavif
-+    libavif
-     libraw
-     openexr
-   ];
+[nixlore: commit 062c21a00a0e17e2cbcdd5c61dd9d1fa5e0c0d4e is a merge and has no patch of its own.]

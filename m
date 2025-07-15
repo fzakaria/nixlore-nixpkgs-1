@@ -1,32 +1,27 @@
-From: "bstanderline" <153822813+bstanderline@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zabbix: 6.0.36 -> 6.0.41
-Date: Tue, 15 Jul 2025 14:44:11 +0000
-Message-ID: <425459.patch.f5fec6a15598@nixpkgs.nixlore.dev>
-In-Reply-To: <425459@nixpkgs.nixlore.dev>
-References: <425459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gccNGPackages_15: init grust, dedupe flags, better pname in gcc
+Date: Tue, 15 Jul 2025 14:46:58 +0000
+Message-ID: <425294.rc2207723237@nixpkgs.nixlore.dev>
+In-Reply-To: <425294.rc2207707315@nixpkgs.nixlore.dev>
+References: <425294@nixpkgs.nixlore.dev> <425294.rc2207707315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425459/commits/f5fec6a155987dd7711e90dba142d9cb4b3dad87
-X-GitHub-Login: bstanderline
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425294#discussion_r2207723237
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/ng/common/libgrust/default.nix b/pkgs/development/compilers/gcc/ng/common/libgrust/default.nix
+> @@ -0,0 +1,190 @@
+> [...]
+> +      export LD_FOR_TARGET=${lib.getExe' stdenv.cc.bintools "$LD"}
+> +
+> +      export NIX_CFLAGS_COMPILE_FOR_BUILD+=' -DGENERATOR_FILE=1'
+> +
+> +      "$sourceRoot/../gcc/configure" $topLevelConfigureFlags
+> +
+> +      make \
+> +        config.h
 
-diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index 4378c4aac1cc..d846dcb419d8 100644
---- a/pkgs/servers/monitoring/zabbix/versions.nix
-+++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -12,7 +12,7 @@ generic: {
-     hash = "sha256-puolxEye+RpDJcyobH8UFaiWRE9ECbHLY5b2i5NW0WM=";
-   };
-   v60 = generic {
--    version = "6.0.36";
--    hash = "sha256-Ne0OY6NGzTYOn3sDVd+5tfawBu5VBjxNRtlxasubGCk=";
-+    version = "6.0.41";
-+    hash = "sha256-E5dtwTdSMV4RIR90eEqh+2keDYmeKWeEDRM0PuA4dxM=";
-   };
- }
+I'm not sure, still figuring things out. I've ran into a configure error about the C++ dependency style not being right.

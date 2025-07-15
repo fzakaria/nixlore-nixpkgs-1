@@ -1,15 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holo-daemon: 0.7.0 -> 0.8.0
-Date: Tue, 15 Jul 2025 11:17:19 +0000
-Message-ID: <425356.merged.1752578239@nixpkgs.nixlore.dev>
-In-Reply-To: <425356@nixpkgs.nixlore.dev>
-References: <425356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sat-tmp: init at 0.8.0
+Date: Tue, 15 Jul 2025 11:17:24 +0000
+Message-ID: <425287.rc2207191241@nixpkgs.nixlore.dev>
+In-Reply-To: <425287.rc2206661338@nixpkgs.nixlore.dev>
+References: <425287@nixpkgs.nixlore.dev> <425287.rc2206661338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425356
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425287#discussion_r2207191241
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d928752083988c264d0294c949a5dc37477864f4.
+> diff --git a/pkgs/development/python-modules/sat-tmp/default.nix b/pkgs/development/python-modules/sat-tmp/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  # Taken from import_test.py
+> +  pythonImportsCheck = [
+> +    "sat_tmp.wokkel.pubsub"
+> +    "sat_tmp.wokkel.rsm"
+> +    "sat_tmp.wokkel.mam"
+> +  ];
+> +
+> +  # no pytest tests exist
+
+No problem, thank you for reviewing and being involved!

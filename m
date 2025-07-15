@@ -1,35 +1,33 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cachix: reduce closure from 166M to 153M
-Date: Tue, 15 Jul 2025 19:58:19 +0000
-Message-ID: <425553.patch.9a9dcb276c18@nixpkgs.nixlore.dev>
-In-Reply-To: <425553@nixpkgs.nixlore.dev>
-References: <425553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixfmt[-rfc-style]: unstable -> 1.0.0
+Date: Tue, 15 Jul 2025 19:59:05 +0000
+Message-ID: <425068.rc2208536390@nixpkgs.nixlore.dev>
+In-Reply-To: <425068.rc2205316498@nixpkgs.nixlore.dev>
+References: <425068@nixpkgs.nixlore.dev> <425068.rc2205316498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425553/commits/9a9dcb276c18cfb5de243833aac7436589f6e177
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068#discussion_r2208536390
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+> @@ -1,5 +1,5 @@
+>  #! /usr/bin/env nix-shell
+> -#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt-rfc-style -I nixpkgs=.
+> +#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt -I nixpkgs=.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9cf00c318a16..617973316544 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -638,10 +638,10 @@ with haskellLib;
-       (
-         lib.pipe
-           (super.cachix.override {
--            nix = self.hercules-ci-cnix-store.nixPackage;
-+            nix = self.hercules-ci-cnix-store.nixPackage.override { withAWS = false; };
-           })
-           [
--            (addBuildTool self.hercules-ci-cnix-store.nixPackage)
-+            (addBuildTool self.hercules-ci-cnix-store.nixPackage.override { withAWS = false; })
-             (addBuildTool pkgs.buildPackages.pkg-config)
-             (addBuildDepend self.hnix-store-nar)
-           ]
+> > Just assume `nixfmt` is available on PATH. We do the same for `nix` in general.
+> 
+> I don't think an update script should assume any of its dependencies are already available on the PATH; `nix` itself is an exception, because logically it **must** be available to run the update script's shebang in the first place. It is also very unlikely that an update script would require a _specific_ version of nix.
+
+While I do agree with that, the logic behind this argument is:
+
+To be able to work on nixpkgs, you *must* have its `treefmt` available. If you don't have it available, you can't reasonably work on anything, without hitting CI errors all the time. Thus it's also a kind of requirement, similar to `nix` itself. Not as *hard* of a dependency, but nonetheless it is one.
+
+Thus, one *could* say: Running any update scripts is only supported *from within the nixpkgs shell* - and thus `treefmt` would be available on PATH.
+
+I mean... specifying `nixfmt` as a dependency in the shebang for those update scripts only works *by accident*. That is, because `nixfmt` *doesn't require any configuration in treefmt*. Consider an update script which writes `.yaml`. This would need to run `ymlfmt`, which is also part of `treefmt`. But there is specific configuration inside `ci/default.nix` for it. Thus, the only way this will ever work is to make `treefmt` available.
+
+I guess, I just convinced myself that the only sensible way to do this is to *assume that the nixpkgs' provided `treefmt` is available on PATH* - and then encourage users to be inside nixpkgs' shell when they run these update scripts.

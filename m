@@ -1,237 +1,48 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tela-circle-icon-themes: migrate to by-name
-Date: Tue, 15 Jul 2025 14:11:16 +0000
-Message-ID: <425443.patch.756117b09fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <425443@nixpkgs.nixlore.dev>
-References: <425443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mdbtools: fix build failure; improve
+Date: Tue, 15 Jul 2025 14:12:27 +0000
+Message-ID: <425444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425443/commits/756117b09fa08e61c7bf6fe63b9321788c60745d
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425444
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../te/tela-circle-icon-theme/package.nix     | 94 +++++++++++++++++++
- .../icons/tela-circle-icon-theme/default.nix  | 94 -------------------
- pkgs/top-level/all-packages.nix               |  4 -
- 3 files changed, 94 insertions(+), 98 deletions(-)
- create mode 100644 pkgs/by-name/te/tela-circle-icon-theme/package.nix
- delete mode 100644 pkgs/data/icons/tela-circle-icon-theme/default.nix
+Resolves https://github.com/NixOS/nixpkgs/issues/425426
 
-diff --git a/pkgs/by-name/te/tela-circle-icon-theme/package.nix b/pkgs/by-name/te/tela-circle-icon-theme/package.nix
-new file mode 100644
-index 000000000000..dd1c27305de6
---- /dev/null
-+++ b/pkgs/by-name/te/tela-circle-icon-theme/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  adwaita-icon-theme,
-+  libsForQt5,
-+  gtk3,
-+  hicolor-icon-theme,
-+  jdupes,
-+  gitUpdater,
-+  allColorVariants ? false,
-+  circularFolder ? false,
-+  colorVariants ? [ ], # default is standard
-+}:
-+
-+let
-+  pname = "tela-circle-icon-theme";
-+in
-+lib.checkListOfEnum "${pname}: color variants"
-+  [
-+    "standard"
-+    "black"
-+    "blue"
-+    "brown"
-+    "green"
-+    "grey"
-+    "orange"
-+    "pink"
-+    "purple"
-+    "red"
-+    "yellow"
-+    "manjaro"
-+    "ubuntu"
-+    "dracula"
-+    "nord"
-+  ]
-+  colorVariants
-+
-+  stdenvNoCC.mkDerivation
-+  rec {
-+    inherit pname;
-+    version = "2025-02-10";
-+
-+    src = fetchFromGitHub {
-+      owner = "vinceliuice";
-+      repo = pname;
-+      tag = version;
-+      hash = "sha256-5Kqf6QNM+/JGGp2H3Vcl69Vh1iZYPq3HJxhvSH6k+eQ=";
-+    };
-+
-+    nativeBuildInputs = [
-+      gtk3
-+      jdupes
-+    ];
-+
-+    propagatedBuildInputs = [
-+      adwaita-icon-theme
-+      libsForQt5.breeze-icons
-+      hicolor-icon-theme
-+    ];
-+
-+    dontDropIconThemeCache = true;
-+
-+    # These fixup steps are slow and unnecessary for this package.
-+    # Package may install almost 400 000 small files.
-+    dontPatchELF = true;
-+    dontRewriteSymlinks = true;
-+
-+    postPatch = ''
-+      patchShebangs install.sh
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      ./install.sh -d $out/share/icons \
-+        ${lib.optionalString circularFolder "-c"} \
-+        ${if allColorVariants then "-a" else builtins.toString colorVariants}
-+
-+      jdupes --quiet --link-soft --recurse $out/share
-+
-+      runHook postInstall
-+    '';
-+
-+    passthru.updateScript = gitUpdater { };
-+
-+    meta = {
-+      description = "Flat and colorful personality icon theme";
-+      homepage = "https://github.com/vinceliuice/Tela-circle-icon-theme";
-+      license = lib.licenses.gpl3Only;
-+      platforms = lib.platforms.linux; # darwin use case-insensitive filesystems that cause hash mismatches
-+      maintainers = with lib.maintainers; [ romildo ];
-+    };
-+  }
-diff --git a/pkgs/data/icons/tela-circle-icon-theme/default.nix b/pkgs/data/icons/tela-circle-icon-theme/default.nix
-deleted file mode 100644
-index e9226c205d0a..000000000000
---- a/pkgs/data/icons/tela-circle-icon-theme/default.nix
-+++ /dev/null
-@@ -1,94 +0,0 @@
--{
--  lib,
--  stdenvNoCC,
--  fetchFromGitHub,
--  adwaita-icon-theme,
--  breeze-icons,
--  gtk3,
--  hicolor-icon-theme,
--  jdupes,
--  gitUpdater,
--  allColorVariants ? false,
--  circularFolder ? false,
--  colorVariants ? [ ], # default is standard
--}:
--
--let
--  pname = "tela-circle-icon-theme";
--in
--lib.checkListOfEnum "${pname}: color variants"
--  [
--    "standard"
--    "black"
--    "blue"
--    "brown"
--    "green"
--    "grey"
--    "orange"
--    "pink"
--    "purple"
--    "red"
--    "yellow"
--    "manjaro"
--    "ubuntu"
--    "dracula"
--    "nord"
--  ]
--  colorVariants
--
--  stdenvNoCC.mkDerivation
--  rec {
--    inherit pname;
--    version = "2025-02-10";
--
--    src = fetchFromGitHub {
--      owner = "vinceliuice";
--      repo = pname;
--      rev = version;
--      hash = "sha256-5Kqf6QNM+/JGGp2H3Vcl69Vh1iZYPq3HJxhvSH6k+eQ=";
--    };
--
--    nativeBuildInputs = [
--      gtk3
--      jdupes
--    ];
--
--    propagatedBuildInputs = [
--      adwaita-icon-theme
--      breeze-icons
--      hicolor-icon-theme
--    ];
--
--    dontDropIconThemeCache = true;
--
--    # These fixup steps are slow and unnecessary for this package.
--    # Package may install almost 400 000 small files.
--    dontPatchELF = true;
--    dontRewriteSymlinks = true;
--
--    postPatch = ''
--      patchShebangs install.sh
--    '';
--
--    installPhase = ''
--      runHook preInstall
--
--      ./install.sh -d $out/share/icons \
--        ${lib.optionalString circularFolder "-c"} \
--        ${if allColorVariants then "-a" else builtins.toString colorVariants}
--
--      jdupes --quiet --link-soft --recurse $out/share
--
--      runHook postInstall
--    '';
--
--    passthru.updateScript = gitUpdater { };
--
--    meta = with lib; {
--      description = "Flat and colorful personality icon theme";
--      homepage = "https://github.com/vinceliuice/Tela-circle-icon-theme";
--      license = licenses.gpl3Only;
--      platforms = platforms.linux; # darwin use case-insensitive filesystems that cause hash mismatches
--      maintainers = with maintainers; [ romildo ];
--    };
--  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f6cde488533..b3c726d4ab85 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11700,10 +11700,6 @@ with pkgs;
- 
-   themes = name: callPackage (../data/misc/themes + ("/" + name + ".nix")) { };
- 
--  tela-circle-icon-theme = callPackage ../data/icons/tela-circle-icon-theme {
--    inherit (libsForQt5) breeze-icons;
--  };
--
-   tex-gyre = callPackages ../data/fonts/tex-gyre { };
- 
-   tex-gyre-math = callPackages ../data/fonts/tex-gyre-math { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425444
+base-commit: c8f05bbd5cfbfd6cfcb92c5b6312a11c69a2629c

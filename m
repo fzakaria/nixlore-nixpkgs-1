@@ -1,18 +1,27 @@
-From: "bdd" <bdd@users.noreply.github.com>
+From: "shimunn" <shimunn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OVMF.fd: Hardcoded directory on virt-manager (can break if profile don't referrence ovmf in the configuration after nix-collect-garbage)
-Date: Sat, 05 Jul 2025 21:11:49 +0000
-Message-ID: <378894.c3040247131@nixpkgs.nixlore.dev>
-In-Reply-To: <378894@nixpkgs.nixlore.dev>
-References: <378894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synochat: init at 1.2.3-0232
+Date: Tue, 15 Jul 2025 17:18:36 +0000
+Message-ID: <378881.rc2208099856@nixpkgs.nixlore.dev>
+In-Reply-To: <378881.patch.8ceec95a5528@nixpkgs.nixlore.dev>
+References: <378881@nixpkgs.nixlore.dev> <378881.patch.8ceec95a5528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378894#issuecomment-3040247131
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378881#discussion_r2208099856
+X-GitHub-Login: shimunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #421549 addresses this issue.
+> diff --git a/pkgs/by-name/sy/synochat/package.nix b/pkgs/by-name/sy/synochat/package.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +    autoPatchelfHook
+> +  ];
+> +
+> +  runtimeInputs = [
+> +    lsb-release
+> +    xdg-utils
+> +    xdg-user-dirs
+> +  ];
 
-This issue  was first fixed in 2017 but broke in 2019 after a libvirt change. To the best of my understanding, it's been broken since then.
-The PR above makes the firmware (and NVRAM template) images available under a stable filesystem path (`/run/libvirt/nix-ovmf`), puts patched descriptors of these imaged under `/var/lib/qemu/firmware`, and simplifies the `virtualisation.libvirtd` module by removing `[...].qemu.ovmf` submodule.
+Using a variable allows those to be overridden, hence the usage of `finalAttrs`

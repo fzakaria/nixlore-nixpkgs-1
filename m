@@ -1,21 +1,29 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: refactor inherit statement
-Date: Tue, 15 Jul 2025 14:06:26 +0000
-Message-ID: <425437.c3073754368@nixpkgs.nixlore.dev>
-In-Reply-To: <425437@nixpkgs.nixlore.dev>
-References: <425437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instaloader: migrate to by-name
+Date: Tue, 15 Jul 2025 14:06:34 +0000
+Message-ID: <425127.rc2207603127@nixpkgs.nixlore.dev>
+In-Reply-To: <425127.patch.31c1369438d1@nixpkgs.nixlore.dev>
+References: <425127@nixpkgs.nixlore.dev> <425127.patch.31c1369438d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425437#issuecomment-3073754368
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425127#discussion_r2207603127
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/in/instaloader/package.nix b/pkgs/by-name/in/instaloader/package.nix
+> @@ -1,43 +1,39 @@
+> [...]
+>    fetchFromGitHub,
+> -  setuptools,
+> -  sphinx,
+> -  requests,
+>  }:
+>  
+> -buildPythonPackage rec {
+> +python3Packages.buildPythonPackage rec {
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 425437`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/16295395294
+```suggestion
+python3Packages.buildPythonApplication rec {
+```

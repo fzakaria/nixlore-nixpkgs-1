@@ -1,46 +1,125 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gazelle-origin: migrate to by-name
-Date: Tue, 15 Jul 2025 18:48:29 +0000
-Message-ID: <425538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gazelle-origin: migrate to by-name
+Date: Tue, 15 Jul 2025 18:48:30 +0000
+Message-ID: <425538.patch.e5c7114db14c@nixpkgs.nixlore.dev>
+In-Reply-To: <425538@nixpkgs.nixlore.dev>
+References: <425538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425538/commits/e5c7114db14c77ed89078e7471ac7e6fa6b5686f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ga/gazelle-origin/package.nix | 39 ++++++++++++++++++++++
+ pkgs/tools/misc/gazelle-origin/default.nix | 39 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 --
+ 3 files changed, 39 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/ga/gazelle-origin/package.nix
+ delete mode 100644 pkgs/tools/misc/gazelle-origin/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425538
-base-commit: fd05b94c724ac3294aedff3f85fa930fb0ce7840
+diff --git a/pkgs/by-name/ga/gazelle-origin/package.nix b/pkgs/by-name/ga/gazelle-origin/package.nix
+new file mode 100644
+index 000000000000..37ef0aedd9cc
+--- /dev/null
++++ b/pkgs/by-name/ga/gazelle-origin/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonApplication,
++  fetchFromGitHub,
++  bencoder,
++  pyyaml,
++  requests,
++}:
++buildPythonApplication rec {
++  pname = "gazelle-origin";
++  version = "3.0.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    repo = pname;
++    # Use the spinfast319 fork, since it seems that upstream
++    # at <https://github.com/x1ppy/gazelle-origin> is inactive
++    owner = "spinfast319";
++    rev = version;
++    hash = "sha256-+yMKnfG2f+A1/MxSBFLaHfpCgI2m968iXqt+2QanM/c=";
++  };
++
++  propagatedBuildInputs = [
++    bencoder
++    pyyaml
++    requests
++  ];
++
++  pythonImportsCheck = [ "gazelleorigin" ];
++
++  meta = with lib; {
++    description = "Tool for generating origin files using the API of Gazelle-based torrent trackers";
++    homepage = "https://github.com/spinfast319/gazelle-origin";
++    # TODO license is unspecified in the upstream, as well as the fork
++    license = licenses.unfree;
++    maintainers = with maintainers; [ somasis ];
++    mainProgram = "gazelle-origin";
++  };
++}
+diff --git a/pkgs/tools/misc/gazelle-origin/default.nix b/pkgs/tools/misc/gazelle-origin/default.nix
+deleted file mode 100644
+index 37ef0aedd9cc..000000000000
+--- a/pkgs/tools/misc/gazelle-origin/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchFromGitHub,
+-  bencoder,
+-  pyyaml,
+-  requests,
+-}:
+-buildPythonApplication rec {
+-  pname = "gazelle-origin";
+-  version = "3.0.0";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    repo = pname;
+-    # Use the spinfast319 fork, since it seems that upstream
+-    # at <https://github.com/x1ppy/gazelle-origin> is inactive
+-    owner = "spinfast319";
+-    rev = version;
+-    hash = "sha256-+yMKnfG2f+A1/MxSBFLaHfpCgI2m968iXqt+2QanM/c=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    bencoder
+-    pyyaml
+-    requests
+-  ];
+-
+-  pythonImportsCheck = [ "gazelleorigin" ];
+-
+-  meta = with lib; {
+-    description = "Tool for generating origin files using the API of Gazelle-based torrent trackers";
+-    homepage = "https://github.com/spinfast319/gazelle-origin";
+-    # TODO license is unspecified in the upstream, as well as the fork
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ somasis ];
+-    mainProgram = "gazelle-origin";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17d3cb80f782..de1e77cc8941 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12133,8 +12133,6 @@ with pkgs;
+ 
+   gauche = callPackage ../development/interpreters/gauche { };
+ 
+-  gazelle-origin = python3Packages.callPackage ../tools/misc/gazelle-origin { };
+-
+   geany = callPackage ../applications/editors/geany { };
+   geany-with-vte = callPackage ../applications/editors/geany/with-vte.nix { };
+ 

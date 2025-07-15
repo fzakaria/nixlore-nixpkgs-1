@@ -1,10 +1,12 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zabbix: fix build for zabbix74
-Date: Tue, 15 Jul 2025 12:40:13 +0000
-Message-ID: <425409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zabbix: fix build for zabbix74
+Date: Tue, 15 Jul 2025 12:40:14 +0000
+Message-ID: <425409.patch.2867b465b57a@nixpkgs.nixlore.dev>
+In-Reply-To: <425409@nixpkgs.nixlore.dev>
+References: <425409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425409/commits/2867b465b57a40ab34e146519828e53eb698687e
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,95 @@ Content-Transfer-Encoding: 8bit
 
 add conditional for pcre2 starting at version 7.4
 
-fixes https://github.com/NixOS/nixpkgs/pull/421739#issuecomment-3070692734
-@bstanderline
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ pkgs/servers/monitoring/zabbix/agent.nix  | 3 ++-
+ pkgs/servers/monitoring/zabbix/agent2.nix | 3 ++-
+ pkgs/servers/monitoring/zabbix/proxy.nix  | 3 ++-
+ pkgs/servers/monitoring/zabbix/server.nix | 3 ++-
+ 4 files changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425409
-base-commit: c1bdb17d00d772ffe08b78e9912d13b5700ae170
+diff --git a/pkgs/servers/monitoring/zabbix/agent.nix b/pkgs/servers/monitoring/zabbix/agent.nix
+index ae6e5618167d..aeae46821891 100644
+--- a/pkgs/servers/monitoring/zabbix/agent.nix
++++ b/pkgs/servers/monitoring/zabbix/agent.nix
+@@ -6,6 +6,7 @@
+   libiconv,
+   openssl,
+   pcre,
++  pcre2,
+ }:
+ 
+ import ./versions.nix (
+@@ -23,7 +24,7 @@ import ./versions.nix (
+     buildInputs = [
+       libiconv
+       openssl
+-      pcre
++      (if (lib.versions.major version >= "7" && lib.versions.minor version >= "4") then pcre2 else pcre)
+     ];
+ 
+     configureFlags = [
+diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
+index e4e009cc64a7..1bd5bae89d3a 100644
+--- a/pkgs/servers/monitoring/zabbix/agent2.nix
++++ b/pkgs/servers/monitoring/zabbix/agent2.nix
+@@ -7,6 +7,7 @@
+   libiconv,
+   openssl,
+   pcre,
++  pcre2,
+   zlib,
+ }:
+ 
+@@ -36,7 +37,7 @@ import ./versions.nix (
+     buildInputs = [
+       libiconv
+       openssl
+-      pcre
++      (if (lib.versions.major version >= "7" && lib.versions.minor version >= "4") then pcre2 else pcre)
+       zlib
+     ];
+ 
+diff --git a/pkgs/servers/monitoring/zabbix/proxy.nix b/pkgs/servers/monitoring/zabbix/proxy.nix
+index 65cc2c024e1a..cd66c2997046 100644
+--- a/pkgs/servers/monitoring/zabbix/proxy.nix
++++ b/pkgs/servers/monitoring/zabbix/proxy.nix
+@@ -8,6 +8,7 @@
+   libiconv,
+   openssl,
+   pcre,
++  pcre2,
+   zlib,
+   buildPackages,
+   odbcSupport ? true,
+@@ -61,7 +62,7 @@ import ./versions.nix (
+         libevent
+         libiconv
+         openssl
+-        pcre
++        (if (lib.versions.major version >= "7" && lib.versions.minor version >= "4") then pcre2 else pcre)
+         zlib
+       ]
+       ++ optional odbcSupport unixODBC
+diff --git a/pkgs/servers/monitoring/zabbix/server.nix b/pkgs/servers/monitoring/zabbix/server.nix
+index 54968b0bd4ff..a45d0a52eda9 100644
+--- a/pkgs/servers/monitoring/zabbix/server.nix
++++ b/pkgs/servers/monitoring/zabbix/server.nix
+@@ -10,6 +10,7 @@
+   libxml2,
+   openssl,
+   pcre,
++  pcre2,
+   zlib,
+   jabberSupport ? true,
+   iksemel,
+@@ -58,7 +59,7 @@ import ./versions.nix (
+         libiconv
+         libxml2
+         openssl
+-        pcre
++        (if (lib.versions.major version >= "7" && lib.versions.minor version >= "4") then pcre2 else pcre)
+         zlib
+       ]
+       ++ optional odbcSupport unixODBC

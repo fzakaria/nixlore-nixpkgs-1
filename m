@@ -1,23 +1,29 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] resumed: update to 6.0.0, add update script, fix "---version" and add version test, use finalAttrs
-Date: Tue, 15 Jul 2025 20:47:57 +0000
-Message-ID: <425386.rc2208639053@nixpkgs.nixlore.dev>
-In-Reply-To: <425386.rc2207414833@nixpkgs.nixlore.dev>
-References: <425386@nixpkgs.nixlore.dev> <425386.rc2207414833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] easyeffects: 7.2.3 -> 7.2.4
+Date: Tue, 15 Jul 2025 20:48:39 +0000
+Message-ID: <425253.c3075572320@nixpkgs.nixlore.dev>
+In-Reply-To: <425253@nixpkgs.nixlore.dev>
+References: <425253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425386#discussion_r2208639053
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425253#issuecomment-3075572320
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resumed/package.nix b/pkgs/by-name/re/resumed/package.nix
-> @@ -18,11 +21,21 @@ buildNpmPackage (finalAttrs: {
->  
->    npmDepsHash = "sha256-UElS1pEzPv0FnvMGCnqEFBi7JzE8QWRFynkAPHy35FY=";
->  
-> +  postPatch = ''
-> +    ${lib.getExe jq} '.version = "${finalAttrs.version}"' package.json | ${lib.getExe' moreutils "sponge"} package.json
+## `nixpkgs-review` result
 
-I meant the package's `version` attribute: you'd end up with malformed JSON.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425253`
+Commit: `c5aaa19603bf7b9ddf3a9af31f430e5bd8e06d54`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector

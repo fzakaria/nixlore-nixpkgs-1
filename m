@@ -1,28 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
-Date: Tue, 15 Jul 2025 20:31:46 +0000
-Message-ID: <425516.rc2208605550@nixpkgs.nixlore.dev>
-In-Reply-To: <425516.patch.476ea979028c@nixpkgs.nixlore.dev>
-References: <425516@nixpkgs.nixlore.dev> <425516.patch.476ea979028c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] komikku: 1.80.0 -> 1.81.0
+Date: Tue, 15 Jul 2025 20:32:29 +0000
+Message-ID: <425237.c3075490243@nixpkgs.nixlore.dev>
+In-Reply-To: <425237@nixpkgs.nixlore.dev>
+References: <425237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#discussion_r2208605550
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425237#issuecomment-3075490243
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -18,19 +19,30 @@ For new packages please briefly describe the package or provide a link to its ho
->  - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
->    - [ ] `sandbox = relaxed`
->    - [ ] `sandbox = true`
-> +- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-> +
+## `nixpkgs-review` result
 
-Perhaps a dividing line so that this separation is visible when rendered?
-```suggestion
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425237`
+Commit: `ecf1f149e296d1837087aa875e12736ee96d8d73`
 
 ---
-```
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- komikku

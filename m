@@ -1,12 +1,12 @@
 From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/picom: refactor
-Date: Tue, 15 Jul 2025 11:32:15 +0000
-Message-ID: <391600.rc2207233240@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 11:33:40 +0000
+Message-ID: <391600.rc2207236174@nixpkgs.nixlore.dev>
 In-Reply-To: <391600.rc2203177900@nixpkgs.nixlore.dev>
 References: <391600@nixpkgs.nixlore.dev> <391600.rc2203177900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391600#discussion_r2207233240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391600#discussion_r2207236174
 X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    # This serializes a Nix expression to the libconfig format.
 >    mkValueString =
 
-Hi, please review my recent changes and let me know what you think :D
+let me know if i made any mistakes im still very new to nix :(

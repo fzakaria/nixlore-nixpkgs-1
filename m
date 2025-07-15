@@ -1,80 +1,27 @@
-From: "nikableh" <nikableh@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rust-bindgen: Unable to generate bindings: header '...' does not exist.
-Date: Tue, 15 Jul 2025 15:20:38 +0000
-Message-ID: <425470@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_session-desktop:_1.15.2_=E2=86=92_1.16.3?=
+Date: Tue, 15 Jul 2025 15:21:12 +0000
+Message-ID: <425464.c3074107803@nixpkgs.nixlore.dev>
+In-Reply-To: <425464@nixpkgs.nixlore.dev>
+References: <425464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425470
-X-GitHub-Login: nikableh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425464#issuecomment-3074107803
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-Running `bindgen` causes this error:
-
-```
-Unable to generate bindings: header '-B/nix/store/6i862vz60awrlsila8vw18rg4d4l66iy-gcc-14.2.1.20250322/lib/gcc/x86_64-unknown-linux-gnu/14.2.1.20250322' does not exist.
-```
-
-Thing is thought...
-
-```console
-[nix-shell:~]$ file /nix/store/6i862vz60awrlsila8vw18rg4d4l66iy-gcc-14.2.1.20250322/lib/gcc/x86_64-unknown-linux-gnu/14.2.1.20250322
-/nix/store/6i862vz60awrlsila8vw18rg4d4l66iy-gcc-14.2.1.20250322/lib/gcc/x86_64-unknown-linux-gnu/14.2.1.20250322: cannot open `/nix/store/6i862vz60awrlsila8vw18rg4d4l66iy-gcc-14.2.1.20250322/lib/gcc/x86_64-unknown-linux-gnu/14.2.1.20250322' (No such file or directory)
-
-[nix-shell:~]$ file /nix/store/6i862vz60awrlsila8vw18rg4d4l66iy-gcc-14.2.1.20250322/lib/gcc/x86_64-unknown-linux-gnu/14.2.1
-/nix/store/6i862vz60awrlsila8vw18rg4d4l66iy-gcc-14.2.1.20250322/lib/gcc/x86_64-unknown-linux-gnu/14.2.1: directory
-```
-
-I don't know what is this parameter the `bindgen` inserts and where is it coming from, but for some reason it tries to access directory `14.2.1.20250322` instead of `14.2.1` which actually exists.
-
-### Steps to reproduce
-
-1. Run `nix-shell -p rust-bindgen`.
-2. Run `bindgen`.
-
-
-### Expected behaviour
-
-No error should happen.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.15.5, NixOS, 25.05 (Warbler), 25.05.805977.88983d4b665f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `"nixos-25.05, nixos-hardware, nixos-unstable"`
- - nixpkgs: `/nix/store/fw0ra797qv90xhr2033xbjlxv0520zaw-nixos-25.05/nixos`
-
-### Notify maintainers
-
-@JohnTitor 
+Command: `nixpkgs-review pr 425464`
+Commit: `d521745d6cc57c42e77f3ff3534a198dfa5142bc`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/425470
+- session-desktop

@@ -1,46 +1,83 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] {d,x}avs2: fix build on non-x86
-Date: Tue, 15 Jul 2025 18:08:51 +0000
-Message-ID: <425520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {d,x}avs2: fix build on non-x86
+Date: Tue, 15 Jul 2025 18:08:52 +0000
+Message-ID: <425520.patch.8d3571269836@nixpkgs.nixlore.dev>
+In-Reply-To: <425520@nixpkgs.nixlore.dev>
+References: <425520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425520/commits/8d357126983656710b7ab330a9886e17d53928ed
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/da/davs2/package.nix | 21 +++++++++++----------
+ pkgs/by-name/xa/xavs2/package.nix | 21 +++++++++++----------
+ 2 files changed, 22 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425520
-base-commit: 82976e511069e6006833c5077d8928ec5f8ffc3f
+diff --git a/pkgs/by-name/da/davs2/package.nix b/pkgs/by-name/da/davs2/package.nix
+index 5c28a0f05b93..d9d0405b70fc 100644
+--- a/pkgs/by-name/da/davs2/package.nix
++++ b/pkgs/by-name/da/davs2/package.nix
+@@ -23,16 +23,17 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "date" 'date -ud "@$SOURCE_DATE_EPOCH"'
+   '';
+ 
+-  preConfigure =
+-    ''
+-      # Generate version.h
+-      ./version.sh
+-      cd build/linux
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isx86 ''
+-      # `AS' is set to the binutils assembler, but we need nasm
+-      unset AS
+-    '';
++  preConfigure = ''
++    # Generate version.h
++    ./version.sh
++    cd build/linux
++
++    # We need to explicitly set AS to nasm on x86, because the assembly code uses NASM-isms,
++    # and to empty string on all other platforms, because the build system erroneously assumes
++    # that assembly code exists for non-x86 platforms, and will not attempt to build it
++    # if AS is explicitly set to empty.
++    export AS=${if stdenv.hostPlatform.isx86 then "nasm" else ""}
++  '';
+ 
+   configureFlags =
+     [ "--cross-prefix=${stdenv.cc.targetPrefix}" ]
+diff --git a/pkgs/by-name/xa/xavs2/package.nix b/pkgs/by-name/xa/xavs2/package.nix
+index 594e43a59aec..da978b4a4213 100644
+--- a/pkgs/by-name/xa/xavs2/package.nix
++++ b/pkgs/by-name/xa/xavs2/package.nix
+@@ -32,16 +32,17 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "date" 'date -ud "@$SOURCE_DATE_EPOCH"'
+   '';
+ 
+-  preConfigure =
+-    ''
+-      # Generate version.h
+-      ./version.sh
+-      cd build/linux
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isx86 ''
+-      # `AS' is set to the binutils assembler, but we need nasm
+-      unset AS
+-    '';
++  preConfigure = ''
++    # Generate version.h
++    ./version.sh
++    cd build/linux
++
++    # We need to explicitly set AS to nasm on x86, because the assembly code uses NASM-isms,
++    # and to empty string on all other platforms, because the build system erroneously assumes
++    # that assembly code exists for non-x86 platforms, and will not attempt to build it
++    # if AS is explicitly set to empty.
++    export AS=${if stdenv.hostPlatform.isx86 then "nasm" else ""}
++  '';
+ 
+   configureFlags =
+     [ "--cross-prefix=${stdenv.cc.targetPrefix}" ]

@@ -1,30 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
-Date: Tue, 15 Jul 2025 21:04:25 +0000
-Message-ID: <425530.rc2208676022@nixpkgs.nixlore.dev>
-In-Reply-To: <425530.rc2208455762@nixpkgs.nixlore.dev>
-References: <425530@nixpkgs.nixlore.dev> <425530.rc2208455762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piper1-gpl: init at 1.3.0
+Date: Tue, 15 Jul 2025 21:05:08 +0000
+Message-ID: <425484.c3075661612@nixpkgs.nixlore.dev>
+In-Reply-To: <425484@nixpkgs.nixlore.dev>
+References: <425484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2208676022
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425484#issuecomment-3075661612
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    ls -la source/thirdparty/implot/ || echo "No implot files"
-> +    find source/thirdparty -name "*.cpp" | head -5 || echo "No cpp files in thirdparty"
-> +  '';
-> +
-> +  # The project uses cmake internally for building the C++ parts
-> +  dontUseCmakeConfigure = true;
-> +
-> +  pythonImportsCheck = [ "dearpygui" ];
-
-Not a complatint, just a note. 
-> I want to leave it in.
-
-Totally fine with me :)
+@normalcea If you have the energy for that, then go ahead, I do not. The patch is relatively small.

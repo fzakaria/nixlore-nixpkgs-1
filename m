@@ -1,27 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxengine: init at unstable-2025-04-14
-Date: Tue, 15 Jul 2025 14:14:57 +0000
-Message-ID: <425174.rc2207633176@nixpkgs.nixlore.dev>
-In-Reply-To: <425174.rc2206599661@nixpkgs.nixlore.dev>
-References: <425174@nixpkgs.nixlore.dev> <425174.rc2206599661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmoxer: disable flaky test
+Date: Tue, 15 Jul 2025 14:15:34 +0000
+Message-ID: <425411.merged.1752588934@nixpkgs.nixlore.dev>
+In-Reply-To: <425411@nixpkgs.nixlore.dev>
+References: <425411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425174#discussion_r2207633176
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425411
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fluxengine/package.nix b/pkgs/by-name/fl/fluxengine/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "fluxengine";
-> +  version = "unstable-2025-04-14";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "davidgiven";
-> +    repo = "fluxengine";
-> +    rev = version;
-
-Thanks again ;D
+Merged into master as 604a720efbd537ad209a9c5d51c7ba2db1b84fc8.

@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] yanic: 1.7.2 -> 1.8.3
-Date: Tue, 15 Jul 2025 16:02:33 +0000
-Message-ID: <424049.merged.1752595353@nixpkgs.nixlore.dev>
-In-Reply-To: <424049@nixpkgs.nixlore.dev>
-References: <424049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sheep_net: init
+Date: Tue, 15 Jul 2025 16:43:29 +0000
+Message-ID: <423744.rc2208010798@nixpkgs.nixlore.dev>
+In-Reply-To: <423744.patch.c58a266a1eaf@nixpkgs.nixlore.dev>
+References: <423744@nixpkgs.nixlore.dev> <423744.patch.c58a266a1eaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424049
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423744#discussion_r2208010798
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 93f15771dc2c455e61fcec94d784748845fb61cb.
+> diff --git a/pkgs/os-specific/linux/sheep-net/default.nix b/pkgs/os-specific/linux/sheep-net/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
+> +  ];
+> +
+> +  patches = [
+> +    ./module_init.patch
+> +  ];
+> +
+> +  installPhase = ''
+
+runHook preInstall and postInstall missing.

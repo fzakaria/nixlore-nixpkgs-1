@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: 1.8.6 -> 1.8.7
-Date: Tue, 15 Jul 2025 18:25:47 +0000
-Message-ID: <415955.merged.1752603947@nixpkgs.nixlore.dev>
-In-Reply-To: <415955@nixpkgs.nixlore.dev>
-References: <415955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazaar: init at 0.5.10
+Date: Tue, 15 Jul 2025 19:16:22 +0000
+Message-ID: <415884.c3075164543@nixpkgs.nixlore.dev>
+In-Reply-To: <415884@nixpkgs.nixlore.dev>
+References: <415884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415955
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415884#issuecomment-3075164543
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a6b6b2a6e26c4b215046801f6848f6003099e8db.
+Without a config it'll display the "flathub" tab by default, and show a placeholder like "there's nothing here" in the curated section. So it doesn't matter if we supply one. I am still having issues with the flathub tab however, even though the search function works fine. Updating to 0.2.3, if the issue persists I'll contact upstream.

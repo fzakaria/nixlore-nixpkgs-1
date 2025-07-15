@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bottleneck: 1.4.2 -> 1.5.0
-Date: Sat, 28 Jun 2025 20:41:46 +0000
-Message-ID: <408144.merged.1751143306@nixpkgs.nixlore.dev>
-In-Reply-To: <408144@nixpkgs.nixlore.dev>
-References: <408144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docopts: Expose docopts.sh as well as docopts itself
+Date: Tue, 15 Jul 2025 19:04:22 +0000
+Message-ID: <408168.c3075104594@nixpkgs.nixlore.dev>
+In-Reply-To: <408168@nixpkgs.nixlore.dev>
+References: <408168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408144
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408168#issuecomment-3075104594
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d54c8284ae328db7a6363247b93b2ec9d94a774f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5676

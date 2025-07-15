@@ -1,29 +1,20 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
-Date: Tue, 15 Jul 2025 19:13:04 +0000
-Message-ID: <425530.rc2208447656@nixpkgs.nixlore.dev>
-In-Reply-To: <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
-References: <425530@nixpkgs.nixlore.dev> <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] networkmanager: 1.52.0 -> 1.52.1
+Date: Tue, 15 Jul 2025 19:14:27 +0000
+Message-ID: <425542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2208447656
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425542
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +
-> +  # The project uses cmake internally for building the C++ parts
-> +  dontUseCmakeConfigure = true;
-> +
-> +  pythonImportsCheck = [ "dearpygui" ];
-> +
-> +  meta = {
-> +    description = "A fast and powerful Graphical User Interface Toolkit for Python with minimal dependencies";
+Bot-based backport to `release-25.05`, triggered by a label in #423504.
 
-```suggestion
-    description = "Fast and powerful Graphical User Interface Toolkit for Python with minimal dependencies";
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425542
+base-commit: a72b1b4f2f68fa2dd93f5e4063bc8585ecad73d8

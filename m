@@ -1,15 +1,15 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-ed: init at 0.3.0
-Date: Tue, 15 Jul 2025 06:50:44 +0000
-Message-ID: <411846.c3072252112@nixpkgs.nixlore.dev>
-In-Reply-To: <411846@nixpkgs.nixlore.dev>
-References: <411846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [bevy-cli, bevy]: init at 0-unstable-cli-v0.1.0-alpha.1
+Date: Tue, 15 Jul 2025 06:55:35 +0000
+Message-ID: <411755.c3072270816@nixpkgs.nixlore.dev>
+In-Reply-To: <411755@nixpkgs.nixlore.dev>
+References: <411755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411846#issuecomment-3072252112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411755#issuecomment-3072270816
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What else is missing from this package?
+We can now save ourselves the trouble of releasing this package. I originally went to all this effort to make things easier for Bevy developers using nixos and to facilitate entry into the Bevy game jam. That has long since come to an end.

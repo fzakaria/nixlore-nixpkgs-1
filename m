@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: explicitly set commit hash to "Nixpkgs"
-Date: Tue, 15 Jul 2025 02:27:27 +0000
-Message-ID: <417830.c3071684825@nixpkgs.nixlore.dev>
-In-Reply-To: <417830@nixpkgs.nixlore.dev>
-References: <417830@nixpkgs.nixlore.dev>
+Subject: Re: docker: Missing forward rules for custom bridge network
+Date: Tue, 15 Jul 2025 11:59:17 +0000
+Message-ID: <417641.c3073324425@nixpkgs.nixlore.dev>
+In-Reply-To: <417641@nixpkgs.nixlore.dev>
+References: <417641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417830#issuecomment-3071684825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417641#issuecomment-3073324425
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425272
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/docker-container-not-resolving-to-host/30259/9

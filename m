@@ -1,15 +1,23 @@
-From: "srd424" <srd424@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 25.05: raspberry pi zero 2W firmware won't connect to some access points
-Date: Tue, 15 Jul 2025 20:05:57 +0000
-Message-ID: <425395.c3075350055@nixpkgs.nixlore.dev>
-In-Reply-To: <425395@nixpkgs.nixlore.dev>
-References: <425395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixfmt[-rfc-style]: unstable -> 1.0.0
+Date: Tue, 15 Jul 2025 20:05:58 +0000
+Message-ID: <425068.rc2208549264@nixpkgs.nixlore.dev>
+In-Reply-To: <425068.rc2205316498@nixpkgs.nixlore.dev>
+References: <425068@nixpkgs.nixlore.dev> <425068.rc2205316498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425395#issuecomment-3075350055
-X-GitHub-Login: srd424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068#discussion_r2208549264
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If my arithmetic is right, according to https://github.com/torvalds/linux/blob/master/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.h 0x2000 is bit 13, which is `BRCMF_FEAT_FWSUP` - "FWSUP: Firmware supplicant." Not sure what that does exactly, or what the implications of disabling for all RPis might be. ~Some other googling suggests that recent changes in wpa_supplicant may also be implicated here.~
+> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+> @@ -1,5 +1,5 @@
+>  #! /usr/bin/env nix-shell
+> -#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt-rfc-style -I nixpkgs=.
+> +#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt -I nixpkgs=.
+
+> This then allows using e.g. `-p foo _ci.pkgs.bar` to get `foo` from HEAD but `bar` from the pinned CI version. If that's a solution that would be appreciated here, I can do it.
+
+With my reasoning above, this would only work when we expose the configured treefmt instance at `_ci.treefmt` and not all of `pkgs` (without any configuration).

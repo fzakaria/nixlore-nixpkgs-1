@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.15.51 -> 3.15.55
-Date: Tue, 15 Jul 2025 10:25:02 +0000
-Message-ID: <424571.merged.1752575102@nixpkgs.nixlore.dev>
-In-Reply-To: <424571@nixpkgs.nixlore.dev>
-References: <424571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deezer-enhanced: init at 1.3.0
+Date: Tue, 15 Jul 2025 10:29:12 +0000
+Message-ID: <424686.r3019708794@nixpkgs.nixlore.dev>
+In-Reply-To: <424686@nixpkgs.nixlore.dev>
+References: <424686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424571
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424686#pullrequestreview-3019708794
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c54544ee7c85300daad9ee0c8368747ff3a993c.
+Approved.
+
+Reviewed-by: langsjo <langsjo@users.noreply.github.com>

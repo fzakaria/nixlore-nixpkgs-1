@@ -1,15 +1,15 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.1.15 -> 1.3.0
-Date: Fri, 11 Jul 2025 18:24:47 +0000
-Message-ID: <353610.c3063303342@nixpkgs.nixlore.dev>
-In-Reply-To: <353610@nixpkgs.nixlore.dev>
-References: <353610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github/PULL_REQUEST_TEMPLATE: re-think PR testing
+Date: Tue, 15 Jul 2025 17:58:47 +0000
+Message-ID: <353578.c3074723438@nixpkgs.nixlore.dev>
+In-Reply-To: <353578@nixpkgs.nixlore.dev>
+References: <353578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353610#issuecomment-3063303342
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353578#issuecomment-3074723438
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please merge
+Working on an alternate concept in #425516. If we end up preferring this version, that's totally fine - I'd just like to get *some* improvement over the current template.

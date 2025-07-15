@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] instaloader: migrate to by-name
-Date: Tue, 15 Jul 2025 14:06:34 +0000
-Message-ID: <425127.rc2207603127@nixpkgs.nixlore.dev>
-In-Reply-To: <425127.patch.31c1369438d1@nixpkgs.nixlore.dev>
-References: <425127@nixpkgs.nixlore.dev> <425127.patch.31c1369438d1@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: Passwords app crashes
+Date: Tue, 15 Jul 2025 14:06:51 +0000
+Message-ID: <425060.closed.1752588411@nixpkgs.nixlore.dev>
+In-Reply-To: <425060@nixpkgs.nixlore.dev>
+References: <425060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425127#discussion_r2207603127
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425060
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/instaloader/package.nix b/pkgs/by-name/in/instaloader/package.nix
-> @@ -1,43 +1,39 @@
-> [...]
->    fetchFromGitHub,
-> -  setuptools,
-> -  sphinx,
-> -  requests,
->  }:
->  
-> -buildPythonPackage rec {
-> +python3Packages.buildPythonPackage rec {
-
-```suggestion
-python3Packages.buildPythonApplication rec {
-```
+Closed as not planned.

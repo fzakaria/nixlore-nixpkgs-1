@@ -1,48 +1,84 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "Andreas Zweili" <zweili@contria.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dataconf: init at 3.6.0
-Date: Tue, 15 Jul 2025 12:17:54 +0000
-Message-ID: <425406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dataconf: init at 3.6.0
+Date: Tue, 15 Jul 2025 12:17:55 +0000
+Message-ID: <425406.patch.eb10ce12a24a@nixpkgs.nixlore.dev>
+In-Reply-To: <425406@nixpkgs.nixlore.dev>
+References: <425406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425406/commits/eb10ce12a24a5885051617a2243c8ea96c26b7b6
 X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/dataconf/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dataconf/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-#ZurichZHF
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425406
-base-commit: 13e0094c4939aa245a9ab148fb1e24c9364cd600
+diff --git a/pkgs/development/python-modules/dataconf/default.nix b/pkgs/development/python-modules/dataconf/default.nix
+new file mode 100644
+index 000000000000..390cd97e0c14
+--- /dev/null
++++ b/pkgs/development/python-modules/dataconf/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  isodate,
++  poetry-core,
++  pyhocon,
++  pyparsing,
++  python-dateutil,
++  pyyaml,
++}:
++let
++  pname = "dataconf";
++  version = "3.6.0";
++in
++buildPythonPackage {
++  inherit pname version;
++
++  pyproject = true;
++
++  dependencies = [
++    isodate
++    pyhocon
++    pyparsing
++    python-dateutil
++    pyyaml
++  ];
++
++  build-system = [ poetry-core ];
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-hcZi8n290GZkgIM074Z1Ne2gOS5WDmX8fPR+BJGZyzU=";
++  };
++
++  pythonImportsCheck = [ "dataconf" ];
++
++  meta = {
++    description = "Simple dataclasses configuration management for Python with hocon/json/yaml/properties/env-vars/dict/cli support";
++    changelog = "https://github.com/zifeo/dataconf/blob/main/CHANGELOG.md";
++    homepage = "https://github.com/zifeo/dataconf";
++    license = lib.licenses.mpl20;
++    maintainers = [ lib.maintainers.Nebucatnetzer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eb82560f6b42..60ed77695492 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3447,6 +3447,8 @@ self: super: with self; {
+ 
+   dataclasses-serialization = callPackage ../development/python-modules/dataclasses-serialization { };
+ 
++  dataconf = callPackage ../development/python-modules/dataconf { };
++
+   datadiff = callPackage ../development/python-modules/datadiff { };
+ 
+   datadog = callPackage ../development/python-modules/datadog { };

@@ -1,23 +1,15 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Tue, 15 Jul 2025 15:02:12 +0000
-Message-ID: <371092.rc2207761312@nixpkgs.nixlore.dev>
-In-Reply-To: <371092.patch.2f2715c98722@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev> <371092.patch.2f2715c98722@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 16:11:13 +0000
+Message-ID: <371092.c3074290175@nixpkgs.nixlore.dev>
+In-Reply-To: <371092@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2207761312
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#issuecomment-3074290175
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-> @@ -131,6 +131,8 @@ let
->        ""
->      else if targetPlatform.libc == "musl" then
->        "${sharedLibraryLoader}/lib/ld-musl-*"
-> +    else if targetPlatform.libc == "mlibc" then
-> +      "${sharedLibraryLoader}/lib/ld.so"
-
-This path hasn't been "standardised" upstream, and might change (probably to follow musl paradigms). Would that be a breaking change in the future?
+I am interested in this PR because I would like to add picolibc as another libc option. Though not for native, native picolibc doesn't really work. This shows how it can be done.

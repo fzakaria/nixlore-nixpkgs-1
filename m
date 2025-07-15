@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsStatic.toybox: fix macOS/linux build
-Date: Tue, 15 Jul 2025 02:53:23 +0000
-Message-ID: <422330.merged.1752548003@nixpkgs.nixlore.dev>
-In-Reply-To: <422330@nixpkgs.nixlore.dev>
-References: <422330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bongocat: init at 0.6.2
+Date: Tue, 15 Jul 2025 06:30:28 +0000
+Message-ID: <422358.c3072187350@nixpkgs.nixlore.dev>
+In-Reply-To: <422358@nixpkgs.nixlore.dev>
+References: <422358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422330
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422358#issuecomment-3072187350
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6750c3dbec851d86420c353d0b11f1f05c9be6b0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 422358`
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/16285835388

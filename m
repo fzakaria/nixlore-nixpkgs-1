@@ -1,50 +1,68 @@
-From: "hendrikheil" <hendrikheil@users.noreply.github.com>
+From: "Hendrik Heil" <hendrik@heil.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google-genai: 1.20.0 -> 1.25.0
-Date: Tue, 15 Jul 2025 14:39:17 +0000
-Message-ID: <425455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.google-genai: 1.20.0 -> 1.25.0
+Date: Tue, 15 Jul 2025 14:39:18 +0000
+Message-ID: <425455.patch.2c0f0b06820f@nixpkgs.nixlore.dev>
+In-Reply-To: <425455@nixpkgs.nixlore.dev>
+References: <425455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425455/commits/2c0f0b06820f8986204e80519a4dbe8fcca8f351
 X-GitHub-Login: hendrikheil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR bumps the python3 module `google-genai` to the latest stable version, 1.25.0. This update brings support for the Google AI Batch API.
-
-https://github.com/googleapis/python-genai/releases/tag/v1.25.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../python-modules/google-genai/default.nix          | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425455
-base-commit: b5c5527f0552483b833f0139aef14914500c2345
+diff --git a/pkgs/development/python-modules/google-genai/default.nix b/pkgs/development/python-modules/google-genai/default.nix
+index 76c5c3b78d66..d31ae3004c0d 100644
+--- a/pkgs/development/python-modules/google-genai/default.nix
++++ b/pkgs/development/python-modules/google-genai/default.nix
+@@ -12,6 +12,7 @@
+   pytestCheckHook,
+   requests,
+   setuptools,
++  tenacity,
+   twine,
+   typing-extensions,
+   websockets,
+@@ -19,14 +20,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-genai";
+-  version = "1.20.0";
++  version = "1.25.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "python-genai";
+     tag = "v${version}";
+-    hash = "sha256-7DwLIK3/VCVSt9lq0Q0IRbhfLXOWw1TbPpDgI4jr9cg=";
++    hash = "sha256-iHpbCWJER5TI5XZhcgNeCeK29QMKD46iFqNb/raoOIo=";
+   };
+ 
+   build-system = [
+@@ -36,7 +37,11 @@ buildPythonPackage rec {
+     twine
+   ];
+ 
+-  pythonRelaxDeps = [ "websockets" ];
++  pythonRelaxDeps = [
++    # https://github.com/googleapis/python-genai/issues/1005
++    "tenacity"
++    "websockets"
++  ];
+ 
+   dependencies = [
+     anyio
+@@ -44,6 +49,7 @@ buildPythonPackage rec {
+     httpx
+     pydantic
+     requests
++    tenacity
+     typing-extensions
+     websockets
+   ];

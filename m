@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfid: 0.2.8 -> 0.2.10
-Date: Tue, 15 Jul 2025 12:12:38 +0000
-Message-ID: <425378.rc2207314082@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 12:13:19 +0000
+Message-ID: <425378.rc2207315376@nixpkgs.nixlore.dev>
 In-Reply-To: <425378.rc2207306072@nixpkgs.nixlore.dev>
 References: <425378@nixpkgs.nixlore.dev> <425378.rc2207306072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425378#discussion_r2207314082
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425378#discussion_r2207315376
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "0.2.10";
 > +  _version = builtins.replaceStrings ["."] ["_"] version;
 
-Note: this is totally opinionated and optional, in the end, you do as you prefer, but if you ask my point of view, I prefer to avoid creating unnecessary variables.
+I like your point of view. Let me just to update the file and to squash commits.

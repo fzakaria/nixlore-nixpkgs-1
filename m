@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "geodic" <geodic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfid: 0.2.8 -> 0.2.10
-Date: Tue, 15 Jul 2025 10:54:51 +0000
-Message-ID: <425378.rc2207147308@nixpkgs.nixlore.dev>
-In-Reply-To: <425378.rc2207135999@nixpkgs.nixlore.dev>
-References: <425378@nixpkgs.nixlore.dev> <425378.rc2207135999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tabby-terminal: init at 1.0.233
+Date: Tue, 15 Jul 2025 10:55:31 +0000
+Message-ID: <425256.rc2207148503@nixpkgs.nixlore.dev>
+In-Reply-To: <425256.rc2206471609@nixpkgs.nixlore.dev>
+References: <425256@nixpkgs.nixlore.dev> <425256.rc2206471609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425378#discussion_r2207147308
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425256#discussion_r2207148503
+X-GitHub-Login: geodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdfid/package.nix b/pkgs/by-name/pd/pdfid/package.nix
-> @@ -8,12 +8,12 @@
+> diff --git a/pkgs/by-name/ta/tabby-terminal/package.nix b/pkgs/by-name/ta/tabby-terminal/package.nix
+> @@ -0,0 +1,230 @@
 > [...]
-> -  version = "0.2.8";
-> +  version = "0.2.10";
->    format = "other";
->  
->    src = fetchzip {
-> -    url = "https://didierstevens.com/files/software/pdfid_v0_2_8.zip";
-> -    hash = "sha256-ZLyhBMF2KMX0c1oCvuSCjEjHTnm2gFhJtasaTD9Q1BI=";
-> +    url = "https://didierstevens.com/files/software/pdfid_v0_2_10.zip";
+> +  fetchFromGitHub,
+> +  fetchurl,
+> +  fetchYarnDeps,
+> +  nodejs,
+> +  yarn,
+> +  git,
+> +  patch-package,
+> +  electron_32,
 
-oooh nice catch, indeed, you can use https://noogle.dev/f/builtins/replaceStrings
+Yeah, this is the only major change left before this can be merged. The latest version currently uses Electron 32, so there is nothing we can do about it other than painstakingly patching every single dependency. The better alternative would be to just wait for the next release which has support for Electron 36 (support is currently on main).

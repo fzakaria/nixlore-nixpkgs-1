@@ -1,21 +1,15 @@
-From: "OJII3" <OJII3@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdeconnect-macos: init at master-5196-macos
-Date: Tue, 15 Jul 2025 07:44:24 +0000
-Message-ID: <425048.c3072470873@nixpkgs.nixlore.dev>
-In-Reply-To: <425048@nixpkgs.nixlore.dev>
-References: <425048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deezer-enhanced: init at 1.3.0
+Date: Tue, 15 Jul 2025 07:49:13 +0000
+Message-ID: <424686.c3072487828@nixpkgs.nixlore.dev>
+In-Reply-To: <424686@nixpkgs.nixlore.dev>
+References: <424686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425048#issuecomment-3072470873
-X-GitHub-Login: OJII3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424686#issuecomment-3072487828
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tried reading this? https://community.kde.org/KDEConnect/Build_MacOS
-
-I tried editing the default.nix at
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/kde/gear/kdeconnect-kde/default.nix
-to force a Craft-based build, but Craft fetches its dependencies internally and the SSL verification fails, so it looks like building is impossible.
-
-I'll give up on this for now
+In this case you should have two commits, one that adds you to the maintainer list with commit message `maintainers: add <your handle>`, and then the commit adding your package with the title it has now. Note that the order is important, and the maintainer commit must come first.

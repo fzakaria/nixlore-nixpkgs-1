@@ -1,19 +1,24 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex-mpv-shim: Updated build to follow recent master commit
-Date: Tue, 15 Jul 2025 23:10:49 +0000
-Message-ID: <425508.r3022578894@nixpkgs.nixlore.dev>
-In-Reply-To: <425508@nixpkgs.nixlore.dev>
-References: <425508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
+Date: Tue, 15 Jul 2025 23:16:17 +0000
+Message-ID: <425516.rc2208878282@nixpkgs.nixlore.dev>
+In-Reply-To: <425516.rc2208605550@nixpkgs.nixlore.dev>
+References: <425516@nixpkgs.nixlore.dev> <425516.rc2208605550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425508#pullrequestreview-3022578894
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#discussion_r2208878282
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -18,19 +19,30 @@ For new packages please briefly describe the package or provide a link to its ho
+>  - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+>    - [ ] `sandbox = relaxed`
+>    - [ ] `sandbox = true`
+> +- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+> +
 
-Please update the package `version` consistent with the guidelines for an unreleased version (see [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning)). Thinking it should be something like `1.11.0-unstable-2025-03-17` but please confirm.
-
-Additionally, were you able to test this with a Plex app (web, Android, iOS)? I wasn't able to get it to work, but I also haven't used it in awhile so that may be a _me_ problem.
+ah, please also address the typo in the pr/commit title

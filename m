@@ -1,13 +1,13 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] komikku: 1.80.0 -> 1.81.0
-Date: Tue, 15 Jul 2025 20:32:29 +0000
-Message-ID: <425237.c3075490243@nixpkgs.nixlore.dev>
-In-Reply-To: <425237@nixpkgs.nixlore.dev>
-References: <425237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-facter: 0.4.0 -> 0.4.1
+Date: Tue, 15 Jul 2025 20:32:31 +0000
+Message-ID: <425526.c3075490393@nixpkgs.nixlore.dev>
+In-Reply-To: <425526@nixpkgs.nixlore.dev>
+References: <425526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425237#issuecomment-3075490243
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425526#issuecomment-3075490393
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 425237`
-Commit: `ecf1f149e296d1837087aa875e12736ee96d8d73`
+Command: `nixpkgs-review pr 425526`
+Commit: `ed74f025156f1e4c57664607324dcd58a94d21a4`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- komikku
+- nixos-facter

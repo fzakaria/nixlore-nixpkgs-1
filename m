@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aileot" <aileot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: Add config for powerpc64-linux
-Date: Tue, 15 Jul 2025 14:02:08 +0000
-Message-ID: <422756.merged.1752588128@nixpkgs.nixlore.dev>
-In-Reply-To: <422756@nixpkgs.nixlore.dev>
-References: <422756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gibo: 1.0.6 -> 3.0.14
+Date: Tue, 15 Jul 2025 14:40:26 +0000
+Message-ID: <422670.c3073903336@nixpkgs.nixlore.dev>
+In-Reply-To: <422670@nixpkgs.nixlore.dev>
+References: <422670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422756
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422670#issuecomment-3073903336
+X-GitHub-Login: aileot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d6b5e2984aeb4f7f5f046dbb0073185a8904429.
+The version check issue is due to the combination of `versionCheckHook` and the `gibo version`. Though it's not a fundamental solution, but reverting to `installCheckPhase` no longer causes the error. We don't have any strong reasons to go deep into the `versionCheckHook` unless two or more other packages also reproduce such errors, do we?

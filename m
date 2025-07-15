@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proper channel for requesting new packages?
-Date: Tue, 15 Jul 2025 09:12:27 +0000
-Message-ID: <425040.c3072827059@nixpkgs.nixlore.dev>
-In-Reply-To: <425040@nixpkgs.nixlore.dev>
-References: <425040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.*: enable NUMA in rts if supported
+Date: Tue, 15 Jul 2025 09:16:47 +0000
+Message-ID: <425052.rc2206946382@nixpkgs.nixlore.dev>
+In-Reply-To: <425052.patch.b7b0d102caff@nixpkgs.nixlore.dev>
+References: <425052@nixpkgs.nixlore.dev> <425052.patch.b7b0d102caff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3072827059
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425052#discussion_r2206946382
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also reading some parts of this thread and the previous one (for example), it's hard to not feel that some of the language towards newer people (who may fall short on "quality") comes across as somewhat derogatory.
+> diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+> @@ -565,8 +574,13 @@ stdenv.mkDerivation (
+> [...]
+> -    depsTargetTarget = map lib.getDev (libDeps targetPlatform);
+> -    depsTargetTargetPropagated = map (lib.getOutput "out") (libDeps targetPlatform);
+> +    # stage1 GHC doesn't need to link against libnuma, so it's target specific
+> +    depsTargetTarget = map lib.getDev (
+> +      libDeps targetPlatform ++ lib.optionals enableNuma [ targetLibs.numactl ]
+> +    );
+> +    depsTargetTargetPropagated = map (lib.getOutput "out") (
+> +      libDeps targetPlatform ++ lib.optionals enableNuma [ targetLibs.numactl ]
 
-When I say about checklist-contributed packages that they won't be properly maintained, it fits most the case of a contributor who is actually experienced with Nix, and decides to go fix a bunch of issues, then close and forget. Newcomers might get attached to their first package and actually use it…
+Very frustrating that the formatter collapses this even if you put everything on separate lines…

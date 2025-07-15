@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kernels: 0.6.2 -> 0.7.0
-Date: Tue, 15 Jul 2025 17:46:53 +0000
-Message-ID: <425324.merged.1752601613@nixpkgs.nixlore.dev>
-In-Reply-To: <425324@nixpkgs.nixlore.dev>
-References: <425324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2025-07-03 -> 0-unstable-2025-07-10
+Date: Tue, 15 Jul 2025 17:47:08 +0000
+Message-ID: <425322.r3021561460@nixpkgs.nixlore.dev>
+In-Reply-To: <425322@nixpkgs.nixlore.dev>
+References: <425322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425322#pullrequestreview-3021561460
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11a64ff717b6b993c772c0dcd2097c7ae2db74ab.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

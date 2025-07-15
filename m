@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] instaloader: migrate to by-name
-Date: Tue, 15 Jul 2025 14:07:43 +0000
-Message-ID: <425127.rc2207607026@nixpkgs.nixlore.dev>
-In-Reply-To: <425127.patch.31c1369438d1@nixpkgs.nixlore.dev>
-References: <425127@nixpkgs.nixlore.dev> <425127.patch.31c1369438d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-c-common: Mark big-endian platforms as unsupported
+Date: Tue, 15 Jul 2025 14:07:58 +0000
+Message-ID: <425407.closed.1752588478@nixpkgs.nixlore.dev>
+In-Reply-To: <425407@nixpkgs.nixlore.dev>
+References: <425407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425127#discussion_r2207607026
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425407
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/instaloader/package.nix b/pkgs/by-name/in/instaloader/package.nix
-> @@ -1,43 +1,39 @@
-> [...]
->    };
->  
->    nativeBuildInputs = [
-> -    setuptools
-> +    python3Packages.setuptools
->    ];
->  
->    propagatedBuildInputs = [
-
-```suggestion
-  dependencies = [
-```
+Closed without merging.

@@ -1,27 +1,51 @@
-From: "bloominstrong" <bloominstrong@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] game-music-emu: 0.6.3 -> 0.6.4 | source migration
-Date: Tue, 15 Jul 2025 03:43:33 +0000
-Message-ID: <415836.rc2206216761@nixpkgs.nixlore.dev>
-In-Reply-To: <415836.rc2206149363@nixpkgs.nixlore.dev>
-References: <415836@nixpkgs.nixlore.dev> <415836.rc2206149363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blender: 4.4 -> 4.5
+Date: Tue, 15 Jul 2025 08:13:20 +0000
+Message-ID: <415996.c3072601855@nixpkgs.nixlore.dev>
+In-Reply-To: <415996@nixpkgs.nixlore.dev>
+References: <415996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415836#discussion_r2206216761
-X-GitHub-Login: bloominstrong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415996#issuecomment-3072601855
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/game-music-emu/package.nix b/pkgs/by-name/ga/game-music-emu/package.nix
-> @@ -1,21 +1,22 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "https://bitbucket.org/mpyne/game-music-emu/downloads/${pname}-${version}.tar.xz";
-> -    sha256 = "07857vdkak306d9s5g6fhmjyxk7vijzjhkmqb15s7ihfxx9lx8xb";
-> +  src = fetchFromGitHub {
-> +    owner = "libgme";
-> +    repo = "game-music-emu";
-> +    tag = version;
-> +    hash = "sha256-XmPcFfKsEe07hH7f0xMs9hRJshOO/p58Zm9fYsmCCoA=";
+## `nixpkgs-review` result
 
-This was picked up after merge and merged in #424058
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 415996`
+Commit: `129a9235ee69d22c452610b2d803991150e1d2c9`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- blender
+
+---
+
+Error logs: `x86_64-darwin`
+
+blender
+<pre>Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/p92nzbhynsnrniqg6y3vp3szbdmgzhyd-blender-98a949f
+source root is blender-98a949f
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+applying patch /nix/store/vf3k5srr6xy7am4awrb9nh1v9b303jv9-darwin.patch
+patching file CMakeLists.txt
+Hunk #1 succeeded at 2601 (offset 34 lines).
+patching file build_files/cmake/platform/platform_apple.cmake
+Hunk #5 FAILED at 353.
+Hunk #6 FAILED at 438.
+2 out of 6 hunks FAILED -- saving rejects to file build_files/cmake/platform/platform_apple.cmake.rej
+patching file source/blender/blendthumb/CMakeLists.txt
+Reversed (or previously applied) patch detected!  Assume -R? [n]
+Apply anyway? [n]
+Skipping patch.
+1 out of 1 hunk ignored -- saving rejects to file source/blender/blendthumb/CMakeLists.txt.rej</pre>

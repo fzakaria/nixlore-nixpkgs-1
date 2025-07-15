@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cachix: reduce closure from 166M to 153M
-Date: Tue, 15 Jul 2025 20:10:26 +0000
-Message-ID: <425553.rc2208558147@nixpkgs.nixlore.dev>
-In-Reply-To: <425553.patch.9a9dcb276c18@nixpkgs.nixlore.dev>
-References: <425553@nixpkgs.nixlore.dev> <425553.patch.9a9dcb276c18@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 20:12:33 +0000
+Message-ID: <425553.rc2208562627@nixpkgs.nixlore.dev>
+In-Reply-To: <425553.rc2208558147@nixpkgs.nixlore.dev>
+References: <425553@nixpkgs.nixlore.dev> <425553.rc2208558147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425553#discussion_r2208558147
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425553#discussion_r2208562627
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,6 @@ Content-Transfer-Encoding: 8bit
 >            [
 >              (addBuildTool self.hercules-ci-cnix-store.nixPackage)
 
-Seems like there's two different `nixPackage` (one with override, the other without) here. So for building, this actually increases the closure size, right? So at the minimum, the one in `addBuildTool` should be the same?
+`addBuildTool` is only a build time dependency, it doesn't propagate to runtime.
 
-In general, the most reduction in closure size could be achieved, I guess, if cachix wouldn't pull another nix derivation as dependency at all, but just use the host's? Is that possible?
+We're linking against `nix` to be able to use store operations using Cachix, so we can't use CLI (because it does not expose the api we need).

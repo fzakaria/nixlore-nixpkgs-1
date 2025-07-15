@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [25.05] pnpm.fetchDeps: ensure consistent permissions, add versioning
-Date: Tue, 15 Jul 2025 13:06:30 +0000
-Message-ID: <425419.c3073526138@nixpkgs.nixlore.dev>
-In-Reply-To: <425419@nixpkgs.nixlore.dev>
-References: <425419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.frida-python: 16.7.11 -> 17.2.11
+Date: Tue, 15 Jul 2025 13:07:49 +0000
+Message-ID: <425408.c3073531358@nixpkgs.nixlore.dev>
+In-Reply-To: <425408@nixpkgs.nixlore.dev>
+References: <425408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425419#issuecomment-3073526138
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425408#issuecomment-3073531358
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also planning to (partially) backport https://github.com/NixOS/nixpkgs/pull/425149
+oh hmm do I need to test with #424792 applied?

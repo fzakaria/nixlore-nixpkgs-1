@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: 3.8.9 -> 3.8.10
-Date: Tue, 15 Jul 2025 09:21:49 +0000
-Message-ID: <424095.merged.1752571309@nixpkgs.nixlore.dev>
-In-Reply-To: <424095@nixpkgs.nixlore.dev>
-References: <424095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mkDerivation: Add `env` argument
+Date: Tue, 15 Jul 2025 09:27:22 +0000
+Message-ID: <424368.rc2206969814@nixpkgs.nixlore.dev>
+In-Reply-To: <424368.rc2205776351@nixpkgs.nixlore.dev>
+References: <424368@nixpkgs.nixlore.dev> <424368.rc2205776351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424095
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424368#discussion_r2206969814
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dfbd3568d749fbd1b7715f2fc0664bf7c3bf81e1.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -553,6 +556,17 @@ let
+> [...]
+> +  env' =
+> +    {
+> +      LANG = "en_US.UTF-8"; # GHC needs the locale configured during the Haddock phase.
+> +    }
+> +    # Implicit pointer to integer conversions are errors by default since clang 15.
+> +    # Works around https://gitlab.haskell.org/ghc/ghc/-/issues/23456.
+> +    // optionalAttrs (stdenv.hasCC && stdenv.cc.isClang) {
+> +      NIX_CFLAGS_COMPILE = "-Wno-error=int-conversion";
+
+~~I guess the most generic way to do this is actually~~
+
+```suggestion
+      NIX_CFLAGS_COMPILE = [ "-Wno-error=int-conversion" (env.NIX_CFLAGS_COMPILE or []) ];
+```

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dhcpcd: 10.1.0 -> 10.2.4
-Date: Mon, 14 Jul 2025 07:06:53 +0000
-Message-ID: <398209.c3068087517@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 16:55:02 +0000
+Message-ID: <398209.c3074416852@nixpkgs.nixlore.dev>
 In-Reply-To: <398209@nixpkgs.nixlore.dev>
 References: <398209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398209#issuecomment-3068087517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398209#issuecomment-3074416852
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 398209`
 Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :fast_forward: 6 packages marked as broken and skipped:
 
@@ -35,7 +35,7 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 
 - tests.nixos-functions.nixos-test
 
-  :x: 73 packages failed to build:
+  :x: 69 packages failed to build:
 
 - CuboCore.coretoppings
 - ayatana-indicator-bluetooth
@@ -44,15 +44,12 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - ayatana-indicator-power
 - ayatana-indicator-session
 - ayatana-indicator-sound
+- better-control
 - cinnamon-common
 - cinnamon-gsettings-overrides
 - cinnamon-screensaver
-- deepin.dde-grand-search
-- deepin.dde-gsettings-schemas
-- deepin.dde-network-core
 - firewalld
 - firewalld-gui
-- fractal
 - libayatana-common
 - libsForQt5.kdev-python (plasma5Packages.kdev-python)
 - lomiri.gmenuharness
@@ -104,30 +101,30 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - miriway
 - networkmanager-iodine
 - networkmanager-l2tp
-- pantheon.elementary-greeter
-- python312Packages.qtile-extras
-- python312Packages.qtile-extras.dist
+- power-profiles-daemon
+- power-profiles-daemon.devdoc
 - strongswanNM
 - themechanger
 - ubports-click
 
-  :white_check_mark: 534 packages built:
+  :white_check_mark: 564 packages built:
 
 - adapta-gtk-theme
 - ags_1
 - airgeddon
 - appgate-sdp
+- arma3-unix-launcher
 - astal.network
 - autosuspend
 - autosuspend.dist
 - ayatana-indicator-messages
 - ayatana-indicator-messages.dev
 - ayatana-indicator-messages.devdoc
-- better-control
 - blueman
 - bottles
 - bottles-unwrapped
 - breath-theme
+- bs-manager
 - budgie-analogue-clock-applet
 - budgie-control-center
 - budgie-control-center.debug
@@ -162,7 +159,10 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - dbus-test-runner
 - deepin.dde-daemon
 - deepin.dde-file-manager
+- deepin.dde-grand-search
+- deepin.dde-gsettings-schemas
 - deepin.dde-launchpad
+- deepin.dde-network-core
 - deepin.dde-session-ui
 - deepin.dde-shell
 - deepin.dde-tray-loader
@@ -170,8 +170,11 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - deltatouch
 - deskflow
 - dhcpcd
+- dropbox-cli
+- dropbox-cli.nautilusExtension
 - dwl
 - dwl.man
+- easyroam-connect-desktop
 - eduvpn-client
 - eduvpn-client.dist
 - eiciel
@@ -180,6 +183,8 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - file-roller
 - fprintd-tod
 - fprintd-tod.devdoc
+- fractal
+- game-rs
 - gamescope
 - gdm
 - gdm.debug
@@ -246,6 +251,8 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - hyprshot
 - ifwifi
 - input-leap
+- insync-nautilus
+- itch
 - jami
 - kaffeine
 - kde-rounded-corners
@@ -342,6 +349,7 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - kdePackages.waylib.dev (qt6Packages.waylib.dev)
 - kmplayer
 - kmymoney
+- kodiPackages.steam-launcher
 - labwc
 - labwc.doc
 - labwc.man
@@ -441,6 +449,7 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - lomiri.u1db-qt.dev
 - lomiri.u1db-qt.doc
 - lomiri.u1db-qt.examples
+- lutris
 - magpie
 - magpie.debug
 - magpie.dev
@@ -454,6 +463,8 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - mate.mate-tweak.dist
 - mate.mate-wayland-session
 - matrix-gtk-theme
+- minigalaxy
+- minigalaxy.dist
 - mixxx
 - mojave-gtk-theme
 - monitor
@@ -501,7 +512,9 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - nordic.sddm
 - nwg-panel
 - nwg-panel.dist
+- opengamepadui
 - pantheon-tweaks
+- pantheon.elementary-greeter
 - pantheon.elementary-gsettings-schemas
 - pantheon.elementary-onboarding
 - pantheon.elementary-session-settings
@@ -538,8 +551,10 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - pipework
 - plasma-panel-colorizer
 - plasma-panel-spacer-extended
-- power-profiles-daemon
-- power-profiles-daemon.devdoc
+- plasticity
+- playonlinux
+- protontricks
+- protontricks.dist
 - protonvpn-cli
 - protonvpn-cli.dist
 - protonvpn-gui
@@ -555,6 +570,8 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - python312Packages.qtile
 - python312Packages.qtile-bonsai
 - python312Packages.qtile-bonsai.dist
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
 - python312Packages.qtile.dist
 - python313Packages.proton-vpn-network-manager
 - python313Packages.proton-vpn-network-manager.dist
@@ -580,6 +597,12 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - rofi-vpn
 - scenefx
 - semantik
+- steam
+- steam-fhsenv-without-steam
+- steam-run
+- steam-run-free
+- steam-tui
+- steamcmd
 - sublime-music
 - sublime-music.dist
 - sway
@@ -594,6 +617,8 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - tests.testers.nixosTest-example
 - tests.testers.runNixOSTest-example
 - tests.trivial-builders.references
+- thermald
+- thermald.devdoc
 - tinywl
 - tokyonight-gtk-theme
 - upower
@@ -643,6 +668,7 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 - xfce.xfce4-power-manager.dev
 - xfce.xfce4-systemload-plugin
 - xfce.xfce4-weather-plugin
+- xivlauncher
 - xwayland
 - xwayland-run
 - xwayland-run.man
@@ -650,36 +676,14 @@ Commit: `d4c403493742e8d4a16bea691411b326d2e8b435`
 
 ---
 
-Error logs: `aarch64-linux`
-
-deepin.dde-grand-search
-<pre>                 from /nix/store/gcx5z2dsb35xcw7f9c7jg0mlwyb45hch-qtbase-5.15.17-dev/include/QtCore/QtCore:70:
-/nix/store/gcx5z2dsb35xcw7f9c7jg0mlwyb45hch-qtbase-5.15.17-dev/include/QtCore/qfileinfo.h:139:15: note: declared here
-  139 |     QDateTime created() const;
-      |               ^~~~~~~
-/build/source/src/grand-search/utils/utils.cpp: In static member function 'static void GrandSearch::Utils::packageBestMatch(GrandSearch::MatchedItemMap&, int)':
-/build/source/src/grand-search/utils/utils.cpp:489:15: warning: 'void QTime::start()' is deprecated: Use QElapsedTimer instead [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
-  489 |     time.start();
-      |     ~~~~~~~~~~^~
-/nix/store/gcx5z2dsb35xcw7f9c7jg0mlwyb45hch-qtbase-5.15.17-dev/include/QtCore/qdatetime.h:235:55: note: declared here
-  235 |     QT_DEPRECATED_X("Use QElapsedTimer instead") void start();
-      |                                                       ^~~~~
-/build/source/src/grand-search/utils/utils.cpp:573:105: warning: 'int QTime::elapsed() const' is deprecated: Use QElapsedTimer instead [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
-  573 |     qDebug() << "find best match count:" << bestList.count() << QString(".cost [%1]ms").arg(time.elapsed());
-      |                                                                                             ~~~~~~~~~~~~^~
-/nix/store/gcx5z2dsb35xcw7f9c7jg0mlwyb45hch-qtbase-5.15.17-dev/include/QtCore/qdatetime.h:237:54: note: declared here
-  237 |     QT_DEPRECATED_X("Use QElapsedTimer instead") int elapsed() const;
-      |                                                      ^~~~~~~
-[ 90%] Linking CXX executable dde-grand-search
-[ 90%] Built target dde-grand-search
-make: *** [Makefile:136: all] Error 2</pre>
+Error logs: `x86_64-linux`
 
 firewalld
 <pre>autoreconf: configure.ac: not using Libtool
 autoreconf: running: intltoolize --force
 You should update your 'aclocal.m4' by running aclocal.
 autoreconf: configure.ac: not using Gtkdoc
-autoreconf: running: /nix/store/21rsk4nascgiam2qvd05xnl0g9d64klz-autoconf-2.72/bin/autoconf --force
+autoreconf: running: /nix/store/0qmqybsb86p5g6vqxj992grj9hyh72wa-autoconf-2.72/bin/autoconf --force
 configure.ac:48: warning: The macro 'AC_HELP_STRING' is obsolete.
 configure.ac:48: You should run autoupdate.
 ./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
@@ -694,59 +698,37 @@ configure.ac:156: error: possibly undefined macro: AM_PO_SUBDIRS
       If this token and others are legitimate, please use m4_pattern_allow.
       See the Autoconf documentation.
 configure:4652: error: possibly undefined macro: AM_NLS
-autoreconf: error: /nix/store/21rsk4nascgiam2qvd05xnl0g9d64klz-autoconf-2.72/bin/autoconf failed with exit status: 1</pre>
-
-fractal
-<pre>   Compiling pango v0.20.9
-   Compiling gdk-pixbuf v0.20.9
-   Compiling gstreamer-pbutils v0.23.5
-   Compiling gstreamer-play v0.23.5
-   Compiling gdk4 v0.9.6
-   Compiling ruma v0.12.2
-   Compiling matrix-sdk-crypto v0.11.1
-   Compiling gsk4 v0.9.6
-   Compiling glycin v2.1.1
-   Compiling gtk4 v0.9.6
-   Compiling matrix-sdk-base v0.11.0
-   Compiling matrix-sdk-sqlite v0.11.0
-   Compiling libadwaita v0.7.2
-   Compiling sourceview5 v0.9.1
-   Compiling libshumate v0.6.0
-   Compiling aperture v0.9.2
-   Compiling matrix-sdk-ui v0.11.0
-   Compiling fractal v11.2.0 (/build/source)
-Read from remote host aarch64-build-box.nix-community.org: Connection reset by peer
-client_loop: send disconnect: Broken pipe</pre>
+autoreconf: error: /nix/store/0qmqybsb86p5g6vqxj992grj9hyh72wa-autoconf-2.72/bin/autoconf failed with exit status: 1</pre>
 
 libsForQt5.kdev-python
-<pre>/nix/store/chgczp3c2zsr14bxkx9vfwsywajbgbgg-python3-3.13.5/include/python3.13/pyconfig.h:24:9: warning: "ALIGNOF_MAX_ALIGN_T" redefined
+<pre>/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/include/python3.13/pyconfig.h:24:9: warning: "ALIGNOF_MAX_ALIGN_T" redefined
    24 | #define ALIGNOF_MAX_ALIGN_T 16
       |         ^~~~~~~~~~~~~~~~~~~
-/nix/store/chgczp3c2zsr14bxkx9vfwsywajbgbgg-python3-3.13.5/include/python3.13/pyport.h:602:12: note: this is the location of the previous definition
+/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/include/python3.13/pyport.h:602:12: note: this is the location of the previous definition
   602 | #   define ALIGNOF_MAX_ALIGN_T _Alignof(long double)
       |            ^~~~~~~~~~~~~~~~~~~
+make[2]: *** [parser/CMakeFiles/kdevpythonparser.dir/build.make:183: parser/CMakeFiles/kdevpythonparser.dir/asttransformer.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
 /build/kdev-python-23.08.5/parser/astbuilder.cpp: In member function 'Python::CodeAst::Ptr Python::AstBuilder::parse(const QUrl&, QString&)':
 /build/kdev-python-23.08.5/parser/astbuilder.cpp:96:5: warning: 'Py_NoSiteFlag' is deprecated [8;;https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
    96 |     Py_NoSiteFlag = 1;
       |     ^~~~~~~~~~~~~
-In file included from /nix/store/chgczp3c2zsr14bxkx9vfwsywajbgbgg-python3-3.13.5/include/python3.13/Python.h:76,
+In file included from /nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/include/python3.13/Python.h:76,
                  from /build/kdev-python-23.08.5/parser/python_header.h:21:
-/nix/store/chgczp3c2zsr14bxkx9vfwsywajbgbgg-python3-3.13.5/include/python3.13/cpython/pydebug.h:14:37: note: declared here
+/nix/store/djck7mx6jad1w0yy6zings96dyxanls6-python3-3.13.5/include/python3.13/cpython/pydebug.h:14:37: note: declared here
    14 | Py_DEPRECATED(3.12) PyAPI_DATA(int) Py_NoSiteFlag;
       |                                     ^~~~~~~~~~~~~
 make[2]: *** [parser/CMakeFiles/kdevpythonparser.dir/build.make:169: parser/CMakeFiles/kdevpythonparser.dir/astbuilder.cpp.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[2]: *** [parser/CMakeFiles/kdevpythonparser.dir/build.make:183: parser/CMakeFiles/kdevpythonparser.dir/asttransformer.cpp.o] Error 1
 make[1]: *** [CMakeFiles/Makefile2:732: parser/CMakeFiles/kdevpythonparser.dir/all] Error 2
 make: *** [Makefile:136: all] Error 2</pre>
 
 lomiri.gmenuharness
-<pre>build flags: -j20 SHELL=/nix/store/fkxvlai6grfi6nngzgp0vahi235nhkq3-bash-5.2p37/bin/bash
+<pre>build flags: -j32 SHELL=/nix/store/p79bgyzmmmddi554ckwzbqlavbkw07zh-bash-5.2p37/bin/bash
 [  6%] Building CXX object tests/utils/CMakeFiles/test-main.dir/TestMain.cpp.o
-[ 12%] Building CXX object src/CMakeFiles/gmenuharness.dir/MatchUtils.cpp.o
-[ 18%] Building CXX object src/CMakeFiles/gmenuharness.dir/MenuMatcher.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/gmenuharness.dir/MatchResult.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/gmenuharness.dir/MatchUtils.cpp.o
 [ 25%] Building CXX object src/CMakeFiles/gmenuharness.dir/MenuItemMatcher.cpp.o
-[ 31%] Building CXX object src/CMakeFiles/gmenuharness.dir/MatchResult.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/gmenuharness.dir/MenuMatcher.cpp.o
 In file included from /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gtest-1.17.0-dev/include/gtest/gtest-message.h:57,
                  from /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gtest-1.17.0-dev/include/gtest/gtest-assertion-result.h:46,
                  from /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gtest-1.17.0-dev/include/gtest/gtest.h:63,
@@ -763,21 +745,21 @@ make[1]: *** Waiting for unfinished jobs....
 make: *** [Makefile:146: all] Error 2</pre>
 
 mir
-<pre>[ 84%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_broadcasting_session_event_sink.cpp.o
-[ 84%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_session_manager.cpp.o
-[ 84%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_the_session_container_implementation.cpp.o
-[ 84%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_mediating_display_changer.cpp.o
-[ 85%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_prompt_session_container.cpp.o
-[ 85%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_prompt_session_manager.cpp.o
-[ 85%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_prompt_session_impl.cpp.o
-[ 85%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_abstract_shell.cpp.o
-[ 85%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_surface.cpp.o
-[ 85%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_surface_impl.cpp.o
-[ 85%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_basic_surface.cpp.o
-[ 85%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_surface_stack.cpp.o
-[ 85%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_scene_change_notification.cpp.o
-[ 86%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_rendering_tracker.cpp.o
-[ 86%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_timeout_application_not_responding_detector.cpp.o
+<pre>[ 89%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_timeout_application_not_responding_detector.cpp.o
+[ 89%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_basic_clipboard.cpp.o
+[ 89%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_surface_state_tracker.cpp.o
+[ 89%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_basic_text_input_hub.cpp.o
+[ 89%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_basic_idle_hub.cpp.o
+[ 89%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/shell/test_graphics_display_layout.cpp.o
+[ 89%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/shell/test_persistent_surface_store_id.cpp.o
+[ 90%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/shell/test_default_persistent_surface_store.cpp.o
+[ 90%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/shell/test_basic_idle_handler.cpp.o
+[ 90%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/shell/test_decoration_basic_manager.cpp.o
+[ 90%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/shell/test_decoration_basic_decoration.cpp.o
+[ 90%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/shell/test_token_authority.cpp.o
+[ 90%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/wayland/test_wayland_executor.cpp.o
+[ 90%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/wayland/test_wayland_weak.cpp.o
+[ 90%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/wayland/test_lifetime_tracker.cpp.o
 cc1plus: all warnings being treated as errors
 make[2]: *** [tests/unit-tests/CMakeFiles/mir_unit_tests.dir/build.make:1101: tests/unit-tests/CMakeFiles/mir_unit_tests.dir/input/test_default_input_device_hub.cpp.o] Error 1
 make[2]: *** Waiting for unfinished jobs....
@@ -785,24 +767,24 @@ make[1]: *** [CMakeFiles/Makefile2:6999: tests/unit-tests/CMakeFiles/mir_unit_te
 make: *** [Makefile:146: all] Error 2</pre>
 
 mir_2_15
-<pre>[ 95%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_session_manager.cpp.o
-[ 95%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_the_session_container_implementation.cpp.o
-[ 95%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_mediating_display_changer.cpp.o
-[ 96%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_prompt_session_container.cpp.o
-[ 96%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_prompt_session_manager.cpp.o
-[ 96%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_prompt_session_impl.cpp.o
-[ 96%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_abstract_shell.cpp.o
-[ 96%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_surface.cpp.o
+<pre>[ 96%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_surface.cpp.o
 [ 96%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_surface_impl.cpp.o
 [ 96%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_basic_surface.cpp.o
 [ 96%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_surface_stack.cpp.o
 [ 97%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_scene_change_notification.cpp.o
 [ 97%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_rendering_tracker.cpp.o
 [ 97%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_timeout_application_not_responding_detector.cpp.o
-cc1plus: all warnings being treated as errors
 [ 97%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_basic_clipboard.cpp.o
+[ 97%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_surface_state_tracker.cpp.o
+[ 97%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_basic_text_input_hub.cpp.o
+[ 97%] Building CXX object tests/unit-tests/CMakeFiles/mir_unit_tests.dir/scene/test_basic_idle_hub.cpp.o
+cc1plus: all warnings being treated as errors
 make[2]: *** [tests/unit-tests/CMakeFiles/mir_unit_tests.dir/build.make:1115: tests/unit-tests/CMakeFiles/mir_unit_tests.dir/input/test_default_input_device_hub.cpp.o] Error 1
 make[2]: *** Waiting for unfinished jobs....
+[ 97%] Linking CXX executable ../../bin/miral-test-internal.bin
+/nix/store/x7w0rmkaam7aikclyhwdbn8wmmq29ma6-binutils-2.44/bin/ld: CMakeFiles/miral-test-internal.dir/static_display_config.cpp.o: in function `StaticDisplayConfig_nonexistent_config_file_is_no_error_Test::TestBody()':
+/build/source/tests/miral/static_display_config.cpp:154:(.text+0x112c): warning: the use of `tmpnam' is dangerous, better use `mkstemp'
+[ 97%] Built target miral-test-internal
 make[1]: *** [CMakeFiles/Makefile2:6380: tests/unit-tests/CMakeFiles/mir_unit_tests.dir/all] Error 2
 make: *** [Makefile:146: all] Error 2</pre>
 
@@ -826,29 +808,27 @@ configure.ac:53: the top level
 configure:13822: error: possibly undefined macro: AM_NLS
       If this token and others are legitimate, please use m4_pattern_allow.
       See the Autoconf documentation.
-autoreconf: error: /nix/store/21rsk4nascgiam2qvd05xnl0g9d64klz-autoconf-2.72/bin/autoconf failed with exit status: 1</pre>
+autoreconf: error: /nix/store/0qmqybsb86p5g6vqxj992grj9hyh72wa-autoconf-2.72/bin/autoconf failed with exit status: 1</pre>
 
-python312Packages.qtile-extras
-<pre>  /build/source/test/widget/test_mpris2.py:65: PytestCollectionWarning: cannot collect test class 'TestPlayerControls' because it has a __init__ constructor (from: test/widget/test_mpris2.py)
-    class TestPlayerControls(ServiceInterface):
+power-profiles-daemon
+<pre>  File "/build/source/build/../tests/integration_test.py", line 2210, in test_vanishing_hold
+    self.assertEqual(len(holds), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
 
-test/widget/test_analogueclock.py: 2 warnings
-test/widget/test_animated_image.py: 5 warnings
-test/widget/test_brightness_control.py: 3 warnings
-test/widget/test_currentlayouticon.py: 1 warning
-test/widget/test_githubnotifications.py: 7 warnings
-test/widget/test_groupbox2.py: 7 warnings
-test/widget/test_image.py: 1 warning
-test/widget/test_init_configure.py: 17 warnings
-test/widget/test_syncthing.py: 10 warnings
-test/widget/test_tooltip.py: 5 warnings
-  /nix/store/0psncrl7sy6gsbzcwcxi19nhm987xk1w-python3-3.12.11/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=503) is multi-threaded, use of fork() may lead to deadlocks in the child.
-    self.pid = os.fork()
+----------------------------------------------------------------------
+Ran 1 test in 3605.210s
 
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR test/widget/test_syncthing.py::test_syncthing_not_syncing[1-x11-syncthing_manager0-0-False] - AssertionError: Error launching qtile, traceback:
-= 316 passed, 1 skipped, 80 deselected, 2 xfailed, 60 warnings, 1 error in 137.41s (0:02:17) =</pre>
+FAILED (failures=1)
+
+Summary of Failures:
+
+127/127 Tests.test_vanishing_hold                                                         FAIL           3614.66s   exit status 1
+
+Ok:                126
+Fail:              1
+
+Full log written to /build/source/build/meson-logs/testlog.txt</pre>
 
 strongswanNM
 <pre>autoreconf: configure.ac: not using Gettext
@@ -866,8 +846,8 @@ libtoolize: copying file 'm4/config/lt~obsolete.m4'
 autoreconf: configure.ac: not using Intltool
 autoreconf: configure.ac: not using Gtkdoc
 autoreconf: running: aclocal --force -I m4/config
-autoreconf: running: /nix/store/21rsk4nascgiam2qvd05xnl0g9d64klz-autoconf-2.72/bin/autoconf --force
+autoreconf: running: /nix/store/0qmqybsb86p5g6vqxj992grj9hyh72wa-autoconf-2.72/bin/autoconf --force
 configure.ac:379: error: possibly undefined macro: AC_LIB_PREFIX
       If this token and others are legitimate, please use m4_pattern_allow.
       See the Autoconf documentation.
-autoreconf: error: /nix/store/21rsk4nascgiam2qvd05xnl0g9d64klz-autoconf-2.72/bin/autoconf failed with exit status: 1</pre>
+autoreconf: error: /nix/store/0qmqybsb86p5g6vqxj992grj9hyh72wa-autoconf-2.72/bin/autoconf failed with exit status: 1</pre>

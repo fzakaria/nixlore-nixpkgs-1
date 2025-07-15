@@ -1,48 +1,50 @@
-From: "Orbsa" <Orbsa@users.noreply.github.com>
+From: "Eric Bell" <mail@ericbell.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plex-mpv-shim: Updated build to follow recent master commit
-Date: Tue, 15 Jul 2025 17:12:03 +0000
-Message-ID: <425508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plex-mpv-shim: 1.11.0 -> 1.11.0-unstable-2025-03-17 Updated plex-mpv-shim to follow latest master commit for cafile error patch.
+Date: Tue, 15 Jul 2025 17:12:04 +0000
+Message-ID: <425508.patch.0399770512e3@nixpkgs.nixlore.dev>
+In-Reply-To: <425508@nixpkgs.nixlore.dev>
+References: <425508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425508/commits/0399770512e352f82eec025b484305bb939e5319
 X-GitHub-Login: Orbsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Fixed an issue with Plex-MPV-Shim causing 100% failures due to updated python library.
-It is now following the latest commit from master (posted back in march)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/applications/video/plex-mpv-shim/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425508
-base-commit: d8ec5f7c5143d99b4f49a14976aa73c7f04394d8
+diff --git a/pkgs/applications/video/plex-mpv-shim/default.nix b/pkgs/applications/video/plex-mpv-shim/default.nix
+index fc5d1b0ffbac..71d3750bc574 100644
+--- a/pkgs/applications/video/plex-mpv-shim/default.nix
++++ b/pkgs/applications/video/plex-mpv-shim/default.nix
+@@ -16,24 +16,16 @@
+ 
+ buildPythonApplication rec {
+   pname = "plex-mpv-shim";
+-  version = "1.11.0";
++  version = "1.11.0-unstable-2025-03-17";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "iwalton3";
+     repo = pname;
+-    tag = "v${version}";
+-    sha256 = "sha256-hUGKOJEDZMK5uhHoevFt1ay6QQEcoN4F8cPxln5uMRo=";
++    rev = "fb1f1f3325285e33f9ce3425e9361f5f99277d9a"; # Fetch from this commit to include fixes for python library issues. Should be reverted to release 1.12.0
++    hash = "sha256-tk+bIS93Y726sbrRXEyS7+4ku+g40Z7Aj0++wItjW2s=";
+   };
+ 
+-  patches = [
+-    # pull in upstream commit to fix python-mpv dependency name -- remove when version > 1.11.0
+-    (fetchpatch {
+-      url = "https://github.com/iwalton3/plex-mpv-shim/commit/d8643123a8ec79216e02850b08f63b06e4e0a2ea.diff";
+-      hash = "sha256-nc+vwYnAtMjVzL2fIQeTAqhf3HBseL+2pFEtv8zNUXo=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     wrapGAppsHook3
+     gobject-introspection

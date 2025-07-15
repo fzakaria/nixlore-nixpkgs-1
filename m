@@ -1,27 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencord: 1.12.4 -> 1.12.6
-Date: Tue, 15 Jul 2025 20:50:34 +0000
-Message-ID: <422168.rc2208645625@nixpkgs.nixlore.dev>
-In-Reply-To: <422168.rc2208242859@nixpkgs.nixlore.dev>
-References: <422168@nixpkgs.nixlore.dev> <422168.rc2208242859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2025.6.1 -> 2025.7.0
+Date: Tue, 15 Jul 2025 20:57:10 +0000
+Message-ID: <422338.c3075614793@nixpkgs.nixlore.dev>
+In-Reply-To: <422338@nixpkgs.nixlore.dev>
+References: <422338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422168#discussion_r2208645625
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422338#issuecomment-3075614793
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-> @@ -14,19 +14,23 @@
-> [...]
->      rev = "v${finalAttrs.version}";
-> -    hash = "sha256-x5tbLoNGBT3tS+QXn0piFMM8+uqoQt8gfQJap1TyLmQ=";
-> +    hash = "sha256-7JT8BMKUhIwYMkIwr2mD8IQLDpldcDtAKh6R1tbAKMw=";
->    };
->  
->    pnpmDeps = pnpm_10.fetchDeps {
->      inherit (finalAttrs) pname src;
->      fetcherVersion = 1;
+## `nixpkgs-review` result
 
-Looks like the hashes are identical again with version 2. Thanks for suggesting that!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422338`
+Commit: `5f4f3db7011b30d0f8268f33b6944f6e2dbe3fa3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflared

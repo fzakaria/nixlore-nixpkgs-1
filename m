@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewalld: 2.3.0 -> 2.3.1
-Date: Tue, 15 Jul 2025 13:59:06 +0000
-Message-ID: <415678.c3073719696@nixpkgs.nixlore.dev>
-In-Reply-To: <415678@nixpkgs.nixlore.dev>
-References: <415678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturin: 1.8.6 -> 1.8.7
+Date: Tue, 15 Jul 2025 18:25:47 +0000
+Message-ID: <415955.merged.1752603947@nixpkgs.nixlore.dev>
+In-Reply-To: <415955@nixpkgs.nixlore.dev>
+References: <415955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415678#issuecomment-3073719696
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415955
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425436
+Merged into staging as a6b6b2a6e26c4b215046801f6848f6003099e8db.

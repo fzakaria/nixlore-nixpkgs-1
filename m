@@ -1,25 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixfmt[-rfc-style]: unstable -> 1.0.0
-Date: Tue, 15 Jul 2025 17:49:09 +0000
-Message-ID: <425068.rc2208205701@nixpkgs.nixlore.dev>
-In-Reply-To: <425068.rc2205316498@nixpkgs.nixlore.dev>
-References: <425068@nixpkgs.nixlore.dev> <425068.rc2205316498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piper1-gpl: init at 1.3.0
+Date: Tue, 15 Jul 2025 17:49:50 +0000
+Message-ID: <425484.rc2208208271@nixpkgs.nixlore.dev>
+In-Reply-To: <425484.rc2208030285@nixpkgs.nixlore.dev>
+References: <425484@nixpkgs.nixlore.dev> <425484.rc2208030285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068#discussion_r2208205701
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425484#discussion_r2208208271
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-> @@ -1,5 +1,5 @@
->  #! /usr/bin/env nix-shell
-> -#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt-rfc-style -I nixpkgs=.
-> +#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt -I nixpkgs=.
+> diff --git a/pkgs/by-name/pi/piper1-gpl/package.nix b/pkgs/by-name/pi/piper1-gpl/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    setuptools
+> +    wheel
+> +  ];
+> +
+> +  patches = [ ./patch ];
+> +
+> +  preBuild = ''
+> +    cd /build/source
 
-Without a pinned shell, working with direnv on staging-esque branches would be near impossible, I think. This works really well, I can run treefmt anywhere (and the results always match CI).
-
-Except when I go back to really old branches to rebase them, for example some from r-ryantm. Then it starts downloading a lot. But that's not a problem of the pin, this would be even worse with a non-pinned shell. The pin makes this happen much less often.
-
-That's assuming the alternative to a pinned shell is "take current nixpkgs' HEAD". If the alternative is "take whatever NixOS is currently running on", then... Is this what you'd be after, @sternenseemann?
+/build/source is not the same as $src, I don't know why, something to do with hooks and python, IDK.

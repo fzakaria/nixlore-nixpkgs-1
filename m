@@ -1,42 +1,47 @@
 From: "@norpol" <2230917+norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] stalwart-mail: 0.12.4 -> 0.13.1
-Date: Tue, 15 Jul 2025 16:25:05 +0000
-Message-ID: <425489.patch.5a109032927a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] stalwart-mail-webadmin: 0.1.28 -> 0.1.31
+Date: Tue, 15 Jul 2025 16:25:06 +0000
+Message-ID: <425489.patch.0c5b2b081f40@nixpkgs.nixlore.dev>
 In-Reply-To: <425489@nixpkgs.nixlore.dev>
 References: <425489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425489/commits/5a109032927aa0d378b55feec218b80151147077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425489/commits/0c5b2b081f40fcffdb4a359e4d8d70230a2bdf70
 X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stalwart-mail/package.nix | 6 +++---
+ pkgs/by-name/st/stalwart-mail/webadmin.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index 74392a503eca..efce3a65c4ed 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -20,16 +20,16 @@
+diff --git a/pkgs/by-name/st/stalwart-mail/webadmin.nix b/pkgs/by-name/st/stalwart-mail/webadmin.nix
+index af550fa5b3b8..881942373b62 100644
+--- a/pkgs/by-name/st/stalwart-mail/webadmin.nix
++++ b/pkgs/by-name/st/stalwart-mail/webadmin.nix
+@@ -17,13 +17,13 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stalwart-mail" + (lib.optionalString stalwartEnterprise "-enterprise");
--  version = "0.12.4";
-+  version = "0.13.1";
+   pname = "webadmin";
+-  version = "0.1.28";
++  version = "0.1.31";
  
    src = fetchFromGitHub {
      owner = "stalwartlabs";
-     repo = "stalwart";
+     repo = "webadmin";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-MUbWGBbb8+b5cp+M5w27A/cHHkMcoEtkN13++FyBvbM=";
-+    hash = "sha256-6zoI+yvE1Ep5jh9XthDqphm2zBA4UzhfK7VCKRWIH8g=";
+-    hash = "sha256-OgZ2qs84zVM2zNmBQSPnb9Uy4mahzNC81vbWM9wmrn4=";
++    hash = "sha256-4+R7QQT0cbKYe6WzgvzreOFULBnWdNcbPC27f4r+M0g=";
    };
  
--  cargoHash = "sha256-G1c7hh0nScc4Cx7A1UUXv6slA6pP0fC6h00zR71BJIo=";
-+  cargoHash = "sha256-t4BLko8vIVHZ44yeQoAhss3OxOlxJCErHm9h+FGG+28=";
+   npmDeps = fetchNpmDeps {
+@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-na1HEueX8w7kuDp8LEtJ0nD1Yv39cyk6sEMpS1zix2s=";
+   };
  
-   nativeBuildInputs = [
-     pkg-config
+-  cargoHash = "sha256-rcgeSdCGIRvpz2xZPw0I753+D3zm9AYbtuUdMSp2I94=";
++  cargoHash = "sha256-Q05+wH9+NfkfmEDJFLuWVQ7wuDeEu9h1XmOMN6SYdyU=";
+ 
+   postPatch = ''
+     # Using local tailwindcss for compilation

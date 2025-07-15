@@ -1,19 +1,27 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kryoflux: init at 3.50
-Date: Tue, 15 Jul 2025 16:40:33 +0000
-Message-ID: <423548.r3021227435@nixpkgs.nixlore.dev>
-In-Reply-To: <423548@nixpkgs.nixlore.dev>
-References: <423548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogh: init at 361
+Date: Tue, 15 Jul 2025 17:13:37 +0000
+Message-ID: <423177.rc2208090155@nixpkgs.nixlore.dev>
+In-Reply-To: <423177.rc2204519345@nixpkgs.nixlore.dev>
+References: <423177@nixpkgs.nixlore.dev> <423177.rc2204519345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423548#pullrequestreview-3021227435
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#discussion_r2208090155
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    installPhase = ''
+> +      runHook preInstall
+> +
+> +      mkdir --parents $out/bin/
+> +      cp gogh.sh $out/bin/${finalAttrs.meta.mainProgram}
+> +      cp *.py $out/bin/
+> +      cp apply-colors.sh $out/bin/
+> +      cp -r installs themes $out/bin/
 
-LGTM!
-
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+generally I've seen them put in `$out/libexec`

@@ -1,46 +1,62 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdrangel: 7.22.6 -> 7.22.8
-Date: Tue, 15 Jul 2025 18:42:59 +0000
-Message-ID: <425533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdrangel: 7.22.6 -> 7.22.8
+Date: Tue, 15 Jul 2025 18:43:00 +0000
+Message-ID: <425533.patch.7c53c38827ce@nixpkgs.nixlore.dev>
+In-Reply-To: <425533@nixpkgs.nixlore.dev>
+References: <425533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425533/commits/7c53c38827cea8608e8fab078a198d9842c64f98
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
+ pkgs/by-name/sd/sdrangel/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425533
-base-commit: d77f686cb30c90dc3e6d6122241e0da2c7881971
+diff --git a/pkgs/by-name/sd/sdrangel/package.nix b/pkgs/by-name/sd/sdrangel/package.nix
+index 5e157e279093..95746b05086c 100644
+--- a/pkgs/by-name/sd/sdrangel/package.nix
++++ b/pkgs/by-name/sd/sdrangel/package.nix
+@@ -13,7 +13,6 @@
+   dsdcc,
+   faad2,
+   fetchFromGitHub,
+-  fetchpatch,
+   fftwFloat,
+   flac,
+   glew,
+@@ -44,13 +43,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdrangel";
+-  version = "7.22.6";
++  version = "7.22.8";
+ 
+   src = fetchFromGitHub {
+     owner = "f4exb";
+     repo = "sdrangel";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ymDKHGJNoCOMa1zzFvjTzFa34wP1+iKSfJZZi7Sk/GM=";
++    hash = "sha256-Uj6BzMUhhi/0Jz8jKe/MCiXinoKcyXy4DqC/USdkcpA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -107,14 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_12 ]
+     ++ lib.optionals withSDRplay [ sdrplay ];
+ 
+-  patches = [
+-    # https://github.com/f4exb/sdrangel/pull/2439
+-    (fetchpatch {
+-      url = "https://github.com/f4exb/sdrangel/commit/60869b74f96b26e8a173f3f215c2badeaef9a136.patch";
+-      hash = "sha256-Lq9pyissNmLYavLCISga0EWbRwisGnKiz6UYhzxJatc=";
+-    })
+-  ];
+-
+   cmakeFlags = [
+     "-DAPT_DIR=${aptdec}"
+     "-DDAB_DIR=${dab_lib}"

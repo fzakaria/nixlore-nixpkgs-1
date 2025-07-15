@@ -1,15 +1,15 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.getExe, writeTextFile, makeScriptWriter: allow `lib.getExe` to return the store path of bare scripts
-Date: Tue, 15 Jul 2025 05:17:31 +0000
-Message-ID: <424558.closed.1752556651@nixpkgs.nixlore.dev>
-In-Reply-To: <424558@nixpkgs.nixlore.dev>
-References: <424558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openafs: improve CellServDB options and add test
+Date: Tue, 15 Jul 2025 05:19:07 +0000
+Message-ID: <424753.c3072002170@nixpkgs.nixlore.dev>
+In-Reply-To: <424753@nixpkgs.nixlore.dev>
+References: <424753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424558
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753#issuecomment-3072002170
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've addressed the comments from @emaryn except for a couple of the comments which pertain to existing code that I'm not touching in my PR. It looks like my force push caused the comments to disappear from the PR; sorry about that.

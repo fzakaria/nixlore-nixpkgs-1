@@ -1,75 +1,38 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] qt6.qtwebengine: fix build for gcc
-Date: Tue, 15 Jul 2025 10:59:24 +0000
-Message-ID: <425387.patch.1eb413049476@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] libwebp: 1.5.0 -> 1.6.0
+Date: Tue, 15 Jul 2025 10:59:25 +0000
+Message-ID: <425387.patch.3b687ae656c8@nixpkgs.nixlore.dev>
 In-Reply-To: <425387@nixpkgs.nixlore.dev>
 References: <425387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425387/commits/1eb4130494764f27ca0deaabb68d1325ebf09398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425387/commits/3b687ae656c88507c2c33e34e08989e53b9b356a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../qt-6/modules/qtwebengine/default.nix      | 46 +++++++++----------
- 1 file changed, 22 insertions(+), 24 deletions(-)
+ pkgs/by-name/li/libwebp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-index 44ab5d63eb45..930d76b21280 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine/default.nix
-@@ -101,30 +101,28 @@ qtModule {
-   # which cannot be set at the same time as -Wformat-security
-   hardeningDisable = [ "format" ];
+diff --git a/pkgs/by-name/li/libwebp/package.nix b/pkgs/by-name/li/libwebp/package.nix
+index c47827091eba..9eb826d4061d 100644
+--- a/pkgs/by-name/li/libwebp/package.nix
++++ b/pkgs/by-name/li/libwebp/package.nix
+@@ -33,13 +33,13 @@
  
--  patches =
--    [
--      # Don't assume /usr/share/X11, and also respect the XKB_CONFIG_ROOT
--      # environment variable, since NixOS relies on it working.
--      # See https://github.com/NixOS/nixpkgs/issues/226484 for more context.
--      ./xkb-includes.patch
--
--      ./link-pulseaudio.patch
--
--      # Override locales install path so they go to QtWebEngine's $out
--      ./locales-path.patch
--
--      # Reproducibility QTBUG-136068
--      ./gn-object-sorted.patch
--    ]
--    ++ lib.optionals stdenv.cc.isClang [
--      # https://chromium-review.googlesource.com/c/chromium/src/+/6445471
--      (fetchpatch2 {
--        url = "https://github.com/chromium/chromium/commit/f8f21fb4aa01f75acbb12abf5ea8c263c6817141.patch?full_index=1";
--        stripLen = 1;
--        extraPrefix = "src/3rdparty/chromium/";
--        hash = "sha256-wcby9uD8xb4re9+s+rdl1hcpxDcHxuI68vUNAC7Baas=";
--      })
--    ];
-+  patches = [
-+    # Don't assume /usr/share/X11, and also respect the XKB_CONFIG_ROOT
-+    # environment variable, since NixOS relies on it working.
-+    # See https://github.com/NixOS/nixpkgs/issues/226484 for more context.
-+    ./xkb-includes.patch
-+
-+    ./link-pulseaudio.patch
-+
-+    # Override locales install path so they go to QtWebEngine's $out
-+    ./locales-path.patch
-+
-+    # Reproducibility QTBUG-136068
-+    ./gn-object-sorted.patch
-+
-+    # https://chromium-review.googlesource.com/c/chromium/src/+/6445471
-+    (fetchpatch2 {
-+      url = "https://github.com/chromium/chromium/commit/f8f21fb4aa01f75acbb12abf5ea8c263c6817141.patch?full_index=1";
-+      stripLen = 1;
-+      extraPrefix = "src/3rdparty/chromium/";
-+      hash = "sha256-wcby9uD8xb4re9+s+rdl1hcpxDcHxuI68vUNAC7Baas=";
-+    })
-+  ];
+ stdenv.mkDerivation rec {
+   pname = "libwebp";
+-  version = "1.5.0";
++  version = "1.6.0";
  
-   postPatch =
-     ''
+   src = fetchFromGitHub {
+     owner = "webmproject";
+     repo = "libwebp";
+     rev = "v${version}";
+-    hash = "sha256-DMHP7DVWXrTsqU0m9tc783E6dNO0EQoSXZTn5kZOtTg=";
++    hash = "sha256-7i4fGBTsTjAkBzCjVqXqX4n22j6dLgF/0mz4ajNA45U=";
+   };
+ 
+   cmakeFlags = [

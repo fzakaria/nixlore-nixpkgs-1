@@ -1,27 +1,30 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piper1-gpl: init at 1.3.0
-Date: Tue, 15 Jul 2025 17:03:08 +0000
-Message-ID: <425484.rc2208057334@nixpkgs.nixlore.dev>
-In-Reply-To: <425484.patch.642a77f88ef0@nixpkgs.nixlore.dev>
-References: <425484@nixpkgs.nixlore.dev> <425484.patch.642a77f88ef0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wgpu-py: 0.22.2 -> 0.23.0
+Date: Tue, 15 Jul 2025 17:03:26 +0000
+Message-ID: <425488.c3074454059@nixpkgs.nixlore.dev>
+In-Reply-To: <425488@nixpkgs.nixlore.dev>
+References: <425488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425484#discussion_r2208057334
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425488#issuecomment-3074454059
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/piper1-gpl/package.nix b/pkgs/by-name/pi/piper1-gpl/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  dependencies = [
-> +    sonic
-> +    python3.pkgs.onnxruntime
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "piper"
-> +  ];
+## `nixpkgs-review` result
 
-I'm not 100% sure if `mkPythonApplication` doesen't run this anyways, but it could definitely be. `mkPythonDerivation` does have it, but for `mkPythonApplication` the wiki is not [quite clear](https://nixos.org/manual/nixpkgs/stable/#buildpythonapplication-function).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425488`
+Commit: `0a69a1160b40e5ff40e20da7b80863a1546024c8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.wgpu-py
+- python312Packages.wgpu-py.dist
+- python313Packages.wgpu-py
+- python313Packages.wgpu-py.dist

@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odpic: 5.4.1 -> 5.6.0
-Date: Sat, 12 Jul 2025 11:20:53 +0000
-Message-ID: <385147.merged.1752319253@nixpkgs.nixlore.dev>
-In-Reply-To: <385147@nixpkgs.nixlore.dev>
-References: <385147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: merge previous init pr
+Date: Tue, 15 Jul 2025 01:39:36 +0000
+Message-ID: <385465.c3071617110@nixpkgs.nixlore.dev>
+In-Reply-To: <385465@nixpkgs.nixlore.dev>
+References: <385465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385147
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385465#issuecomment-3071617110
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 560feb5f2a8f1e5aa968f8efb89e04156d7571e8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2461

@@ -1,15 +1,15 @@
-From: "iliayar" <iliayar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyprland: 2.4.5 -> 2.4.6
-Date: Tue, 15 Jul 2025 17:16:21 +0000
-Message-ID: <425475.c3074494298@nixpkgs.nixlore.dev>
-In-Reply-To: <425475@nixpkgs.nixlore.dev>
-References: <425475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] diesel-cli: 2.2.10 -> 2.2.12
+Date: Tue, 15 Jul 2025 17:16:27 +0000
+Message-ID: <425273.merged.1752599787@nixpkgs.nixlore.dev>
+In-Reply-To: <425273@nixpkgs.nixlore.dev>
+References: <425273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425475#issuecomment-3074494298
-X-GitHub-Login: iliayar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425273
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.05 as a72b1b4f2f68fa2dd93f5e4063bc8585ecad73d8.

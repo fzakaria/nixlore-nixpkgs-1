@@ -1,15 +1,24 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diesel-cli: 2.2.11 -> 2.2.12
-Date: Tue, 15 Jul 2025 00:40:13 +0000
-Message-ID: <424762.merged.1752540013@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 00:40:52 +0000
+Message-ID: <424762.c3071528613@nixpkgs.nixlore.dev>
 In-Reply-To: <424762@nixpkgs.nixlore.dev>
 References: <424762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424762
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424762#issuecomment-3071528613
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5f200c8df45055b0c205876dc1a907f9bbd05a3.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-424762-to-release-25.05 origin/release-25.05
+cd .worktree/backport-424762-to-release-25.05
+git switch --create backport-424762-to-release-25.05
+git cherry-pick -x 27d923abbe61dd535932f1d645c5ef902c5d55f0
+```

@@ -1,27 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "srd424" <srd424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gccNGPackages_15: init grust, dedupe flags, better pname in gcc
-Date: Tue, 15 Jul 2025 14:40:34 +0000
-Message-ID: <425294.rc2207707315@nixpkgs.nixlore.dev>
-In-Reply-To: <425294.patch.18bb3a0a6e90@nixpkgs.nixlore.dev>
-References: <425294@nixpkgs.nixlore.dev> <425294.patch.18bb3a0a6e90@nixpkgs.nixlore.dev>
+Subject: libgpiod: please consider adding (optionally?) build of gpio-manager + cli
+Date: Tue, 15 Jul 2025 14:42:10 +0000
+Message-ID: <425457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425294#discussion_r2207707315
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425457
+X-GitHub-Login: srd424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/ng/common/libgrust/default.nix b/pkgs/development/compilers/gcc/ng/common/libgrust/default.nix
-> @@ -0,0 +1,190 @@
-> [...]
-> +      export LD_FOR_TARGET=${lib.getExe' stdenv.cc.bintools "$LD"}
-> +
-> +      export NIX_CFLAGS_COMPILE_FOR_BUILD+=' -DGENERATOR_FILE=1'
-> +
-> +      "$sourceRoot/../gcc/configure" $topLevelConfigureFlags
-> +
-> +      make \
-> +        config.h
+Relatively recent libgpiod includes a dbus-based daemon and cli utility for setting gpios in a persistent way after client process exit - this would be really handy for shell scripting etc., and would replace the functionality that's been lost now the deprecated sysfs gpio driver has been removed from the kernel.
 
-Is the outer configure just for `config.h`? I wonder if we can patch GCC so we don't need that any more.
+Looking at upstream code, it seems `--with-dbus` needs passing to configure, and this is not the default:
+https://github.com/brgl/libgpiod/blob/d76bfcc2932ed9b85d4ec33cb020756a4c7da771/configure.ac#L249-L253
+
+I'm not yet sure what extra build-deps are required or what this would do to the runtime closure size, but I will investigate if/when I get some free time. Alternatively it could at least be made an overrideable option?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425457

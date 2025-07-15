@@ -1,77 +1,81 @@
-From: "secretmango" <secretmango@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: scx_cscheds-1.0.13.drv
-Date: Tue, 15 Jul 2025 16:46:15 +0000
-Message-ID: <425498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libyuv: Apply patch to fix ARGBToRGB565DitherRow_C on big-endian
+Date: Tue, 15 Jul 2025 16:47:31 +0000
+Message-ID: <425499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425498
-X-GitHub-Login: secretmango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425499
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Makes `LibYUVConvertTest.Test{,No}Dither` pass.
 
-- Unstable (25.11)
-
-### Steps to reproduce
-
-I enabled the option for sched-ext, resulting in a failure of nixos-rebuild
-
-### Can Hydra reproduce this build failure?
-
-Please select the Hydra Status.
-
-### Link to Hydra build job
-
-_No response_
-
-### Relevant log output
-
-```console
-building the system configuration...
-error (ignored): error: cannot unlink "/tmp/nix-build-python3.14-3.14.0b4-doc.drv-0/build": Directory not empty
-error (ignored): error: cannot unlink "/tmp/nix-build-openjdk-8u442-b06.drv-0/build/source/build/linux-x86_64-normal-server-release/hotspot/linux_amd64_compiler2/generated/dependencies": Directory not empty
-error: cycle detected in build of '/nix/store/m5yxynzfclwr17kn9wmb664rps2vp7i4-scx_cscheds-1.0.13.drv' in the references of output 'dev' from output 'out'
-Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '/etc/nixos#nixosConfigurations."PC".config.system.build.toplevel' --no-link' returned non-zero exit status 1.
+Before:
 ```
+[ RUN      ] LibYUVConvertTest.TestNoDither
+/build/libyuv-b7a8576/unit_test/convert_argb_test.cc:1189: Failure
+Expected equality of these values:
+  dst_rgb565[i]
+    Which is: 'a' (97, 0x61)
+  dst_rgb565dither[i]
+    Which is: '\x2' (2)
 
-### Additional context
+/build/libyuv-b7a8576/unit_test/convert_argb_test.cc:1189: Failure
+Expected equality of these values:
+  dst_rgb565[i]
+    Which is: '\x2' (2)
+  dst_rgb565dither[i]
+    Which is: 'a' (97, 0x61)
 
-_No response_
+/build/libyuv-b7a8576/unit_test/convert_argb_test.cc:1189: Failure
+Expected equality of these values:
+  dst_rgb565[i]
+    Which is: '\x18' (24)
+  dst_rgb565dither[i]
+    Which is: 'o' (111, 0x6F)
 
-### System metadata
+/build/libyuv-b7a8576/unit_test/convert_argb_test.cc:1189: Failure
+Expected equality of these values:
+  dst_rgb565[i]
+    Which is: 'o' (111, 0x6F)
+  dst_rgb565dither[i]
+    Which is: '\x18' (24)
+[...]
+```
+## Things done
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.36, NixOS, 25.11 (Xantusia), 25.11.20250708.9807714`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.4`
- - channels(root): `""`
- - nixpkgs: `/nix/store/bgl6ldj5ihbwcq8p42z3a0qzgqafgk2b-source`
-
-
-### Notify maintainers
-
-
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] powerpc64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/425498
+GitHub: https://github.com/NixOS/nixpkgs/pull/425499
+base-commit: 77dca5875a4d305ed163ef081d9a9b82a2a99c9f

@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniserve: 0.29.0 -> 0.31.0
-Date: Tue, 15 Jul 2025 13:32:34 +0000
-Message-ID: <424953.c3073620756@nixpkgs.nixlore.dev>
-In-Reply-To: <424953@nixpkgs.nixlore.dev>
-References: <424953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.getExe, writeTextFile, makeScriptWriter: allow `lib.getExe` to return the store path of bare scripts
+Date: Tue, 15 Jul 2025 13:50:34 +0000
+Message-ID: <424558.c3073683512@nixpkgs.nixlore.dev>
+In-Reply-To: <424558@nixpkgs.nixlore.dev>
+References: <424558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424953#issuecomment-3073620756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424558#issuecomment-3073683512
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-424953-to-release-25.05 origin/release-25.05
-cd .worktree/backport-424953-to-release-25.05
-git switch --create backport-424953-to-release-25.05
-git cherry-pick -x 05d0e752e80c75028e548747ddc4ad5c27d0841f
-```
+I don't fully understand your reasoning, but at the moment, it doesn't really matter. I don't have the bandwidth right now to follow this to its conclusion. In hindsight, creating a PR targeting lib (and, as it turned out, stdenv) was something of a tactical mistake given my current personal circumstances. Maybe someone else will propose something similar at some point, but for me, I'm ok with leaving it here.

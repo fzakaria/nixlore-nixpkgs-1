@@ -1,38 +1,20 @@
-From: "Diego" <diego@strebel.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goimapnotify: 2.5.2 -> 2.5.3
-Date: Tue, 15 Jul 2025 15:27:11 +0000
-Message-ID: <425472.patch.5fa7b0683dee@nixpkgs.nixlore.dev>
-In-Reply-To: <425472@nixpkgs.nixlore.dev>
-References: <425472@nixpkgs.nixlore.dev>
+Subject: Re: protonvpn-gui: issues connecting to VPN regardless of protocal.
+Date: Tue, 15 Jul 2025 15:28:16 +0000
+Message-ID: <425431.c3074134408@nixpkgs.nixlore.dev>
+In-Reply-To: <425431@nixpkgs.nixlore.dev>
+References: <425431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425472/commits/5fa7b0683dee398baa3740c324be2d74410853d8
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425431#issuecomment-3074134408
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goimapnotify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for raising this issue!
+For now can you try to see if this issue is still reproducing using the latest version: https://github.com/NixOS/nixpkgs/pull/424815
 
-diff --git a/pkgs/by-name/go/goimapnotify/package.nix b/pkgs/by-name/go/goimapnotify/package.nix
-index 1091247f6ea5..a31b424e539c 100644
---- a/pkgs/by-name/go/goimapnotify/package.nix
-+++ b/pkgs/by-name/go/goimapnotify/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "goimapnotify";
--  version = "2.5.2";
-+  version = "2.5.3";
- 
-   src = fetchFromGitLab {
-     owner = "shackra";
-     repo = "goimapnotify";
-     tag = version;
--    hash = "sha256-ZCcnAwkfU1EoCtbQiR76f8drcYqgxxsz2eJJr5mbr6A=";
-+    hash = "sha256-sA2fXk7/xnPl8ogrF00fiRCZvhFoHWjNlugL6gTGHk0=";
-   };
- 
-   vendorHash = "sha256-5cZzaCoOR1R7iST0q3GaJbYIbKKEigeWqhp87maOL04=";
+EDIT: If you have flake support on, you can test this directly using nix run.
+`nix run github:Steinhagen/nixpkgs/protonvpn-4-9-7#protonvpn-gui`
+Before running it, make sure that you don't have a process up and running of the previous protonvpn version.

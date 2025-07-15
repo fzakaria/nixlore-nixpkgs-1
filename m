@@ -1,24 +1,29 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
-Date: Tue, 15 Jul 2025 22:24:09 +0000
-Message-ID: <425516.rc2208826347@nixpkgs.nixlore.dev>
-In-Reply-To: <425516.rc2208605550@nixpkgs.nixlore.dev>
-References: <425516@nixpkgs.nixlore.dev> <425516.rc2208605550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
+Date: Tue, 15 Jul 2025 22:30:48 +0000
+Message-ID: <425530.rc2208834209@nixpkgs.nixlore.dev>
+In-Reply-To: <425530.rc2208742749@nixpkgs.nixlore.dev>
+References: <425530@nixpkgs.nixlore.dev> <425530.rc2208742749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#discussion_r2208826347
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2208834209
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -18,19 +19,30 @@ For new packages please briefly describe the package or provide a link to its ho
->  - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
->    - [ ] `sandbox = relaxed`
->    - [ ] `sandbox = true`
-> +- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-RCViLK66/NnU/8rAnkjTOJhGw+SuvMnwMk6JRnylGdM=";
+> +    fetchSubmodules = true;
+> +    deepClone = true;
+> +  };
 > +
+> +  build-system = [
+> +    setuptools
 
-Sounds good! I'll amend this tonight.
+> So ultimately, `build-system` and `nativeBuildInputs` map to the same functionalities in the build process. `build-system` is more of a newer variant for Python packages. We can do it this way if you like: Please find at least one more person by the end of the week who sees it the same way you do – @emaryn seems to share your view – and then I'll change it. At this point, I would just like to have a little certainty, as this is the first time that someone wants to have `nativeBuildInputs` in a Python package declaration, that I've written.
+
+I think just using `build-system` is fine.

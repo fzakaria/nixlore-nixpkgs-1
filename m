@@ -1,27 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpkgconf: 2.4.3 -> 2.5.1
-Date: Tue, 15 Jul 2025 19:21:46 +0000
-Message-ID: <424958.rc2208461604@nixpkgs.nixlore.dev>
-In-Reply-To: <424958.rc2208444897@nixpkgs.nixlore.dev>
-References: <424958@nixpkgs.nixlore.dev> <424958.rc2208444897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/postsrd: settings option, hardening, postfix integration
+Date: Tue, 15 Jul 2025 20:00:18 +0000
+Message-ID: <424954.rc2208538479@nixpkgs.nixlore.dev>
+In-Reply-To: <424954.rc2208182509@nixpkgs.nixlore.dev>
+References: <424954@nixpkgs.nixlore.dev> <424954.rc2208182509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424958#discussion_r2208461604
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424954#discussion_r2208538479
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libpkgconf/package.nix b/pkgs/by-name/li/libpkgconf/package.nix
-> @@ -1,18 +1,23 @@
+> diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
+> @@ -93,66 +230,120 @@ in
 > [...]
->    pname = "pkgconf";
-> -  version = "2.4.3";
-> +  version = "2.5.1";
->  
-> -  src = fetchurl {
-> -    url = "https://distfiles.dereferenced.org/pkgconf/pkgconf-${finalAttrs.version}.tar.xz";
-> -    hash = "sha256-USA9me1XP6c0S/B8pibxDHzAlOCEasSqACO9DIPCWkE=";
-> +  src = fetchFromGitHub {
+> +  config = lib.mkMerge [
+> +    (lib.mkIf (cfg.enable && cfg.configurePostfix && config.services.postfix.enable) {
+> +      services.postfix.config = {
+> +        # https://github.com/roehling/postsrsd#configuration
+> +        sender_canonical_maps = "socketmap:${cfg.settings.socketmap}:forward";
+> +        sender_canonical_classes = "envelope_sender";
+> +        recipient_canonical_maps = "socketmap:${cfg.settings.socketmap}:reverse";
+> +        recipient_canonical_classes = [
 
-Sure, either is fine.
+Looks like I duplicated [`84c5f21` (#416840)](https://github.com/NixOS/nixpkgs/pull/416840/commits/84c5f21032e56da0dcaeb7f5ab48cfda0365ff83). :shrug:

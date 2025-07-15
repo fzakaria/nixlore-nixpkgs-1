@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refine: 0.5.9 -> 0.5.10
-Date: Mon, 14 Jul 2025 23:21:21 +0000
-Message-ID: <422298.c3071316593@nixpkgs.nixlore.dev>
-In-Reply-To: <422298@nixpkgs.nixlore.dev>
-References: <422298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 13.6.0 -> 13.7.1
+Date: Tue, 15 Jul 2025 00:43:56 +0000
+Message-ID: <422152.c3071532866@nixpkgs.nixlore.dev>
+In-Reply-To: <422152@nixpkgs.nixlore.dev>
+References: <422152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422298#issuecomment-3071316593
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422152#issuecomment-3071532866
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425243
+Superseded by 13.7.2.

@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: 2.5.0 -> 2.6.2
-Date: Mon, 14 Jul 2025 23:20:24 +0000
-Message-ID: <420798.c3071315307@nixpkgs.nixlore.dev>
-In-Reply-To: <420798@nixpkgs.nixlore.dev>
-References: <420798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalanche-cli: init at 1.9.2
+Date: Tue, 15 Jul 2025 01:39:38 +0000
+Message-ID: <420680.c3071617161@nixpkgs.nixlore.dev>
+In-Reply-To: <420680@nixpkgs.nixlore.dev>
+References: <420680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420798#issuecomment-3071315307
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420680#issuecomment-3071617161
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425241
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2461

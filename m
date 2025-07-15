@@ -1,46 +1,145 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ldap-manager: init at 1.1.4
-Date: Tue, 15 Jul 2025 16:45:05 +0000
-Message-ID: <425497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ldap-manager: init at 1.1.4
+Date: Tue, 15 Jul 2025 16:45:06 +0000
+Message-ID: <425497.patch.a4c3bce35b7f@nixpkgs.nixlore.dev>
+In-Reply-To: <425497@nixpkgs.nixlore.dev>
+References: <425497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425497/commits/a4c3bce35b7f235f09a82e95b2f5fbad67e282aa
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ld/ldap-manager/package.nix | 120 +++++++++++++++++++++++
+ 1 file changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/ld/ldap-manager/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425497
-base-commit: 1b7d46003bd778b94ffe01738ecee87f6c4eb19f
+diff --git a/pkgs/by-name/ld/ldap-manager/package.nix b/pkgs/by-name/ld/ldap-manager/package.nix
+new file mode 100644
+index 000000000000..f79f1b6a6afd
+--- /dev/null
++++ b/pkgs/by-name/ld/ldap-manager/package.nix
+@@ -0,0 +1,120 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  fetchpatch,
++  stdenvNoCC,
++  nodejs,
++  pnpm_10,
++  templ,
++  pnpmConfigHook,
++  fetchPnpmDeps,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++let
++  version = "1.1.4";
++
++  src = fetchFromGitHub {
++    owner = "netresearch";
++    repo = "ldap-manager";
++    tag = "v${version}";
++    hash = "sha256-G4UUgjTbRmVmbLvSv95kwhqnTUCygW8plkdYFGcHBqE=";
++  };
++
++  frontend = stdenvNoCC.mkDerivation {
++    pname = "ldap-manager-frontend";
++    inherit version src;
++
++    nativeBuildInputs = [
++      nodejs
++      pnpmConfigHook
++      pnpm_10
++    ];
++
++    pnpmDeps = fetchPnpmDeps {
++      pname = "ldap-manager";
++      inherit version src;
++      pnpm = pnpm_10;
++      fetcherVersion = 3;
++      hash = "sha256-XFdKb43NxslB60GEDIBbKFYRClq0SeUqPwA81SAZaug=";
++    };
++
++    buildPhase = ''
++      runHook preBuild
++
++      pnpm css:build
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      cp -r internal/web/static $out/static
++
++      runHook postInstall
++    '';
++  };
++in
++
++buildGoModule (finalAttrs: {
++  pname = "ldap-manager";
++  inherit version src;
++
++  vendorHash = "sha256-ekgnjhO9GAml/A8pf9Hj6lseYJkvvf87f7tiwWixyKU=";
++
++  nativeBuildInputs = [
++    templ
++  ];
++
++  patches = [
++    # Add --version support
++    # https://github.com/netresearch/ldap-manager/pull/462
++    (fetchpatch {
++      url = "https://github.com/netresearch/ldap-manager/pull/462.patch";
++      hash = "sha256-OykLep7uGZ79/lqOC4KNnSThCqQsmDo6vDqaoWVX3XI=";
++    })
++  ];
++
++  excludedPackages = [
++    "internal/e2e"
++    "internal/integration"
++  ];
++
++  preBuild = ''
++    cp -r ${frontend}/static/* internal/web/static/
++    templ generate
++  '';
++
++  ldflags = [
++    "-s"
++    "-X github.com/netresearch/ldap-manager/internal/version.Version=${finalAttrs.version}"
++    "-X github.com/netresearch/ldap-manager/internal/version.BuildTimestamp=1970-01-01T00:00:00"
++  ];
++
++  postInstall = ''
++    mv $out/bin/ldap-manager $out/bin/ldap-passwd
++  '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Web frontend that allows users to administrate their LDAP users";
++    homepage = "https://github.com/netresearch/ldap-manager";
++    changelog = "https://github.com/netresearch/ldap-manager/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ liberodark ];
++    platforms = lib.platforms.linux;
++    mainProgram = "ldap-passwd";
++  };
++})

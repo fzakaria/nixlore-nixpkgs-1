@@ -1,17 +1,27 @@
-From: "TomJGooding" <TomJGooding@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: oterm (collateral damage of `textual` being now marked as broken)
-Date: Tue, 15 Jul 2025 21:43:18 +0000
-Message-ID: <425335.c3075825359@nixpkgs.nixlore.dev>
-In-Reply-To: <425335@nixpkgs.nixlore.dev>
-References: <425335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
+Date: Tue, 15 Jul 2025 21:46:19 +0000
+Message-ID: <425530.rc2208773760@nixpkgs.nixlore.dev>
+In-Reply-To: <425530.rc2208742749@nixpkgs.nixlore.dev>
+References: <425530@nixpkgs.nixlore.dev> <425530.rc2208742749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425335#issuecomment-3075825359
-X-GitHub-Login: TomJGooding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2208773760
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All that needs to happen is that textual does a small adjustment to 1-2 lines of their code due to a breaking change in the `py-tree-sitter` API, and then everything _should_ be fine.
+> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-RCViLK66/NnU/8rAnkjTOJhGw+SuvMnwMk6JRnylGdM=";
+> +    fetchSubmodules = true;
+> +    deepClone = true;
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
 
-Nope. You're expecting Python packages install their dependencies from GitHub rather than PyPI. That isn't how this works.
+@emaryn was I wrong suggesting this?

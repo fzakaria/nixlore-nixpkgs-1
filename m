@@ -1,17 +1,27 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghcjs: remove at 8.10.7
-Date: Tue, 15 Jul 2025 16:04:21 +0000
-Message-ID: <422342.c3074268008@nixpkgs.nixlore.dev>
-In-Reply-To: <422342@nixpkgs.nixlore.dev>
-References: <422342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vencord: 1.12.4 -> 1.12.6
+Date: Tue, 15 Jul 2025 18:00:26 +0000
+Message-ID: <422168.rc2208242859@nixpkgs.nixlore.dev>
+In-Reply-To: <422168.patch.9ac1f1812b52@nixpkgs.nixlore.dev>
+References: <422168@nixpkgs.nixlore.dev> <422168.patch.9ac1f1812b52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422342#issuecomment-3074268008
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422168#discussion_r2208242859
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure the GHC JS backend is mature enough to remove GHCJS (at least I couldn't get it to work with my old GHCJS project), but I'm not the one maintaining this, so...
+> diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+> @@ -14,19 +14,23 @@
+> [...]
+>      rev = "v${finalAttrs.version}";
+> -    hash = "sha256-x5tbLoNGBT3tS+QXn0piFMM8+uqoQt8gfQJap1TyLmQ=";
+> +    hash = "sha256-7JT8BMKUhIwYMkIwr2mD8IQLDpldcDtAKh6R1tbAKMw=";
+>    };
+>  
+>    pnpmDeps = pnpm_10.fetchDeps {
+>      inherit (finalAttrs) pname src;
+>      fetcherVersion = 1;
 
-There's pretty major output code size regressions, but `nix-build -A haskell.packages.ghcjs.ghc` has been broken for a while anyway. Don't see anyone using ghcjs 8.x getting it from a recent nixpkgs
+Could you set this to 2 and see if the hashes are identical again?

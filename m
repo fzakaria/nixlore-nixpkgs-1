@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfid: 0.2.8 -> 0.2.10
-Date: Tue, 15 Jul 2025 10:28:07 +0000
-Message-ID: <425378.rc2207096898@nixpkgs.nixlore.dev>
-In-Reply-To: <425378.patch.eed9bd2ce2f9@nixpkgs.nixlore.dev>
-References: <425378@nixpkgs.nixlore.dev> <425378.patch.eed9bd2ce2f9@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jdk8
+Date: Tue, 15 Jul 2025 10:32:33 +0000
+Message-ID: <425323.c3073078832@nixpkgs.nixlore.dev>
+In-Reply-To: <425323@nixpkgs.nixlore.dev>
+References: <425323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425378#discussion_r2207096898
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425323#issuecomment-3073078832
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdfid/package.nix b/pkgs/by-name/pd/pdfid/package.nix
-> @@ -25,7 +25,8 @@ python3Packages.buildPythonApplication rec {
->      runHook preInstall
->      mkdir -p $out/{bin,share/pdfid}
->      cp -a * $out/share/pdfid/
-> -    makeBinaryWrapper ${lib.getExe python3} $out/bin/${meta.mainProgram} \
-> +    makeWrapper ${lib.getExe python3} $out/bin/${meta.mainProgram} \
-> +      --prefix PYTHONPATH : "$PYTHONPATH" \
-
-Is this really required ?
+Not sure if this is related, but the openjdk derivation uses `disallowedReferences` (https://github.com/NixOS/nixpkgs/blob/master/pkgs%2Fdevelopment%2Fcompilers%2Fopenjdk%2Fgeneric.nix#L654-L657), which has no effect when `__structuredAttrs` is set to `true` (https://nix.dev/manual/nix/2.24/language/advanced-attributes.html#adv-attr-structuredAttrs).

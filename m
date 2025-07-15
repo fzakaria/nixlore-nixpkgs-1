@@ -1,45 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: oterm (collateral damage of `textual` being now marked as broken)
-Date: Tue, 15 Jul 2025 21:01:59 +0000
-Message-ID: <425335.c3075649495@nixpkgs.nixlore.dev>
-In-Reply-To: <425335@nixpkgs.nixlore.dev>
-References: <425335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildPythonPackage: default enabledTestPaths = [ "." ]
+Date: Tue, 15 Jul 2025 21:03:13 +0000
+Message-ID: <425191.rc2208674137@nixpkgs.nixlore.dev>
+In-Reply-To: <425191.patch.5bf25dffb601@nixpkgs.nixlore.dev>
+References: <425191@nixpkgs.nixlore.dev> <425191.patch.5bf25dffb601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425335#issuecomment-3075649495
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425191#discussion_r2208674137
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Textual upstream issue: [Textualize/textual#5868 (comment)](https://github.com/Textualize/textual/issues/5868#issuecomment-3073055757)
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -47,6 +47,10 @@
 > 
-> Until that's resolved there's not a lot we can do I think
+> +- `buildPythonPackage` and `buildPythonApplication` now sets `enabledTestPaths = [ "." ]` by default if not specified otherwise.
+> +
+> +  When running install checks with `pytestCheckHook`, such default value resembles `pytest`'s default behaviour of discovering tests in the current working directory. This change makes overriding `enabledTestPaths` easier by making `enabledTestPaths` always specified as a non-empty list.
 
-I'm aware of that issue, but I doubt that caused it. I downgraded tree-sitter-markdown to an older version at https://github.com/NixOS/nixpkgs/pull/424541 to work around it, and the error logs hint at an other cause:
+Nit: docs should be [one sentence per line](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#one-sentence-per-line), unless that affects how the text is rendered.
 
-```console
-textual> FAILED tests/test_widget.py::test_widget_construct - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_languages.py::test_setting_builtin_language_via_attribute - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_languages.py::test_setting_unknown_language - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_languages.py::test_update_highlight_query - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_languages.py::test_setting_builtin_language_via_constructor - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_languages.py::test_setting_language_to_none - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_languages.py::test_register_language - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_setting_themes.py::test_registering_and_setting_theme - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_setting_themes.py::test_default_theme - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_setting_themes.py::test_setting_unknown_theme_raises_exception - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-textual> FAILED tests/text_area/test_setting_themes.py::test_setting_builtin_themes - AttributeError: 'tree_sitter.Query' object has no attribute 'captures'
-```
 
-I was trying to bisect it, but of course every big python update is in staging, these commits were suspicious at first:
-- b0ca5ddc9916
-- 2c0bcc528627 (not so much)
-- cb1217478722
-- 2e433f173c7b
-
-And I cant really test them (or revert and test textual), because most of the time `tree-sitter` itself is broken on the last few days of staging:
-```console
-tree-sitter> FAILED tests/test_lookahead_iterator.py::TestLookaheadIterator::test_lookahead_iterator - ValueError: Incompatible Language version 15. Must be between 13 and 14
-tree-sitter> FAILED tests/test_tree.py::TestTree::test_walk - ValueError: Incompatible Language version 15. Must be between 13 and 14
+```suggestion
+  When running install checks with `pytestCheckHook`, such default value resembles `pytest`'s default behaviour of discovering tests in the current working directory.
+  This change makes overriding `enabledTestPaths` easier by making `enabledTestPaths` always specified as a non-empty list.
 ```

@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixfmt[-rfc-style]: unstable -> 1.0.0
-Date: Tue, 15 Jul 2025 19:59:05 +0000
-Message-ID: <425068.rc2208536390@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 19:59:37 +0000
+Message-ID: <425068.rc2208537289@nixpkgs.nixlore.dev>
 In-Reply-To: <425068.rc2205316498@nixpkgs.nixlore.dev>
 References: <425068@nixpkgs.nixlore.dev> <425068.rc2205316498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068#discussion_r2208536390
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068#discussion_r2208537289
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,16 +18,14 @@ Content-Transfer-Encoding: 8bit
 > -#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt-rfc-style -I nixpkgs=.
 > +#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable git nixfmt -I nixpkgs=.
 
-> > Just assume `nixfmt` is available on PATH. We do the same for `nix` in general.
-> 
-> I don't think an update script should assume any of its dependencies are already available on the PATH; `nix` itself is an exception, because logically it **must** be available to run the update script's shebang in the first place. It is also very unlikely that an update script would require a _specific_ version of nix.
+Turns out `-I nixpkgs=.` also isn't great because it requires running the script from the root. Since that's independent of this discussion, I opened an issue with a proposal to improve that here: https://github.com/NixOS/nixpkgs/issues/425551
 
-While I do agree with that, the logic behind this argument is:
+For this problem here, what we can do to make it easy to get the CI version of Nixpkgs is something like this in `all-packages.nix`:
 
-To be able to work on nixpkgs, you *must* have its `treefmt` available. If you don't have it available, you can't reasonably work on anything, without hitting CI errors all the time. Thus it's also a kind of requirement, similar to `nix` itself. Not as *hard* of a dependency, but nonetheless it is one.
+```nix
+  _ci = import ../../ci {};
+```
 
-Thus, one *could* say: Running any update scripts is only supported *from within the nixpkgs shell* - and thus `treefmt` would be available on PATH.
+This then allows using e.g. `-p foo _ci.pkgs.bar` to get `foo` from HEAD but `bar` from the pinned CI version. If that's a solution that would be appreciated here, I can do it.
 
-I mean... specifying `nixfmt` as a dependency in the shebang for those update scripts only works *by accident*. That is, because `nixfmt` *doesn't require any configuration in treefmt*. Consider an update script which writes `.yaml`. This would need to run `ymlfmt`, which is also part of `treefmt`. But there is specific configuration inside `ci/default.nix` for it. Thus, the only way this will ever work is to make `treefmt` available.
-
-I guess, I just convinced myself that the only sensible way to do this is to *assume that the nixpkgs' provided `treefmt` is available on PATH* - and then encourage users to be inside nixpkgs' shell when they run these update scripts.
+Edit: Upon refreshing I'm seeing the two new comments. I agree that assuming things are available seems like a fine solution too, I'd go for that alternatively.

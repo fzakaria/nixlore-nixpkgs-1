@@ -1,73 +1,38 @@
-From: "Saterfield990" <traysaterfield@outlook.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mdbtools: improve
-Date: Tue, 15 Jul 2025 14:12:29 +0000
-Message-ID: <425444.patch.1c82e688dc81@nixpkgs.nixlore.dev>
-In-Reply-To: <425444@nixpkgs.nixlore.dev>
-References: <425444@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jetbrains.jdk
+Date: Tue, 15 Jul 2025 14:13:40 +0000
+Message-ID: <425328.c3073783807@nixpkgs.nixlore.dev>
+In-Reply-To: <425328@nixpkgs.nixlore.dev>
+References: <425328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425444/commits/1c82e688dc81a11c9d5eeacb65e4b7f24032b45a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425328#issuecomment-3073783807
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdbtools/package.nix | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/md/mdbtools/package.nix b/pkgs/by-name/md/mdbtools/package.nix
-index 77703f590ead..9a581078b72a 100644
---- a/pkgs/by-name/md/mdbtools/package.nix
-+++ b/pkgs/by-name/md/mdbtools/package.nix
-@@ -11,17 +11,19 @@
-   txt2man,
-   which,
-   gettext,
-+  nix-update-script,
-+  versionCheckHook,
- }:
+I have managed to get it building using this ugly hack with help of LLMs. There must be something wrong with passing the variables down.
+```patch
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+--- a/pkgs/development/compilers/jetbrains-jdk/default.nix	(revision dbf31c57edaa762e4461cb3ae68ad84a98af9b12)
++++ b/pkgs/development/compilers/jetbrains-jdk/default.nix	(date 1752584988696)
+@@ -76,14 +76,15 @@
+         -e "s/SOURCE_DATE_EPOCH=.*//" \
+         -e "s/export SOURCE_DATE_EPOCH//" \
+         -i jb/project/tools/common/scripts/common.sh
+-    configureFlags=$(echo $configureFlags | sed 's/--host=[^ ]*//')
+-    sed -i "s|STATIC_CONF_ARGS|STATIC_CONF_ARGS \$configureFlags|" jb/project/tools/linux/scripts/mkimages_${arch}.sh
++    configureFlags=$(echo "${configureFlags:-}" | sed 's/--host=[^ ]*//')
++    sed -i "s|STATIC_CONF_ARGS|STATIC_CONF_ARGS $configureFlags|" jb/project/tools/linux/scripts/mkimages_${arch}.sh
+     sed \
+         -e "s/create_image_bundle \"jb/#/" \
+         -e "s/echo Creating /exit 0 #/" \
+         -i jb/project/tools/linux/scripts/mkimages_${arch}.sh
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "mdbtools";
-   version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "mdbtools";
-     repo = "mdbtools";
--    rev = "v${version}";
--    sha256 = "sha256-XWkFgQZKx9/pjVNEqfp9BwgR7w3fVxQ/bkJEYUvCXPs=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XWkFgQZKx9/pjVNEqfp9BwgR7w3fVxQ/bkJEYUvCXPs=";
-   };
- 
-   configureFlags = [ "--disable-scrollkeeper" ];
-@@ -48,14 +50,21 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgram = "${placeholder "out"}/bin/mdb-ver";
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/mdbtools/mdbtools/releases/tag/v${finalAttrs.version}";
-     description = ".mdb (MS Access) format tools";
--    license = with licenses; [
-+    homepage = "https://mdbtools.github.io/";
-+    license = with lib.licenses; [
-       gpl2Plus
-       lgpl2
-     ];
--    maintainers = [ ];
--    platforms = platforms.unix;
--    inherit (src.meta) homepage;
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+     patchShebangs .
++    export BOOT_JDK
+     ./jb/project/tools/linux/scripts/mkimages_${arch}.sh ${build} ${
+       if debugBuild then "fd" else (if withJcef then "jcef" else "nomod")
+     }
+```

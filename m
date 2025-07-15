@@ -1,27 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/github-script/commits: init from ci/check-cherry-picks
-Date: Tue, 15 Jul 2025 19:10:05 +0000
-Message-ID: <425449.rc2208442365@nixpkgs.nixlore.dev>
-In-Reply-To: <425449.rc2208409426@nixpkgs.nixlore.dev>
-References: <425449@nixpkgs.nixlore.dev> <425449.rc2208409426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
+Date: Tue, 15 Jul 2025 19:10:45 +0000
+Message-ID: <425530.rc2208443803@nixpkgs.nixlore.dev>
+In-Reply-To: <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
+References: <425530@nixpkgs.nixlore.dev> <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425449#discussion_r2208442365
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2208443803
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/run b/ci/github-script/run
-> @@ -33,18 +35,7 @@ async function run(action, owner, repo, pull_number, dry) {
+> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> -        info: console.log,
-> -        notice: console.log,
-> -        setFailed(msg) {
-> -          console.error(msg)
-> -          process.exitCode = 1
-> -        },
-> -      },
-> +      core,
+> +  libXi,
+> +  libXrandr,
+> +  libXinerama,
+> +  libXcursor,
+> +  libGL,
+> +  libXxf86vm,
+> +  pkg-config,
+> +  libxcrypt, # Add this
 
-Ah, I see this is handled in the next commit. I assume there's no issue with not having all env vars stubbed until then?
+```suggestion
+  libxcrypt,
+```

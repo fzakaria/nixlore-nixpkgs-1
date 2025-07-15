@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.05] ollama: 0.9.5 -> 0.9.6
-Date: Tue, 15 Jul 2025 13:20:10 +0000
-Message-ID: <425422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: 0.9.5 -> 0.9.6
+Date: Tue, 15 Jul 2025 13:20:11 +0000
+Message-ID: <425422.patch.6ae88a358f1d@nixpkgs.nixlore.dev>
+In-Reply-To: <425422@nixpkgs.nixlore.dev>
+References: <425422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425422/commits/6ae88a358f1d9184b94d2231277272e33f74d837
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.05`, triggered by a label in #424978.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1bed5128f716fc3e2833e3b7695fd2374bf317f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/425422
-base-commit: ab45eff032207651b2096e7f7c9ab9b2841e7f91
+ pkgs/by-name/ol/ollama/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 1e5d79cdb81b..ee48d94116c3 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -117,13 +117,13 @@ in
+ goBuild (finalAttrs: {
+   pname = "ollama";
+   # don't forget to invalidate all hashes each update
+-  version = "0.9.5";
++  version = "0.9.6";
+ 
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QP70s6gPL1GJv5G4VhYwWpf5raRIcOVsjPq3Jdw89eU=";
++    hash = "sha256-fVbHz/Sa3aSIYBic3lNQl5iUYo+9LHIk52vO9mx6XRE=";
+     fetchSubmodules = true;
+   };
+ 

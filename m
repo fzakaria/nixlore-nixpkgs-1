@@ -1,15 +1,19 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poppler: 25.05.0 -> 25.07.0
-Date: Tue, 15 Jul 2025 12:25:53 +0000
-Message-ID: <424609.c3073401306@nixpkgs.nixlore.dev>
-In-Reply-To: <424609@nixpkgs.nixlore.dev>
-References: <424609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci/github-script: move from ci/labels; allow single PR testing and non-dry mode
+Date: Tue, 15 Jul 2025 12:27:13 +0000
+Message-ID: <424872.r3020071415@nixpkgs.nixlore.dev>
+In-Reply-To: <424872@nixpkgs.nixlore.dev>
+References: <424872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424609#issuecomment-3073401306
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424872#pullrequestreview-3020071415
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LeSuisse can you rebase the scribus change in the latest master? My PR to update scribus to 1.7.0 just got merged and it already has some patches, so it'll cause a merge conflict for sure!
+Approved.
+
+Awesome!
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

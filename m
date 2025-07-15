@@ -1,48 +1,29 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.jdd-nvim: use correct package
-Date: Tue, 15 Jul 2025 18:26:12 +0000
-Message-ID: <425195.c3074915094@nixpkgs.nixlore.dev>
-In-Reply-To: <425195@nixpkgs.nixlore.dev>
-References: <425195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piper1-gpl: init at 1.3.0
+Date: Tue, 15 Jul 2025 18:26:34 +0000
+Message-ID: <425484.rc2208306824@nixpkgs.nixlore.dev>
+In-Reply-To: <425484.patch.642a77f88ef0@nixpkgs.nixlore.dev>
+References: <425484@nixpkgs.nixlore.dev> <425484.patch.642a77f88ef0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425195#issuecomment-3074915094
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425484#discussion_r2208306824
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/piper1-gpl/package.nix b/pkgs/by-name/pi/piper1-gpl/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  pname = "piper1-gpl";
+> +  version = "1.3.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "OHF-Voice";
+> +    repo = "piper1-gpl";
+> +    rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 425195 --package vimPlugins.jdd-nvim`
-Commit: `ff46946d116485245289306937693006eaa5a2fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.jdd-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.jdd-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.jdd-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.jdd-nvim
+```suggestion
+    tag = "v${version}";
+```

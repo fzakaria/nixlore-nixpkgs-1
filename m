@@ -1,20 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs_24.aarch64-darwin
-Date: Tue, 15 Jul 2025 08:06:51 +0000
-Message-ID: <423244.c3072568087@nixpkgs.nixlore.dev>
-In-Reply-To: <423244@nixpkgs.nixlore.dev>
-References: <423244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: 8.1.2 -> 8.1.3
+Date: Tue, 15 Jul 2025 09:20:52 +0000
+Message-ID: <423497.merged.1752571252@nixpkgs.nixlore.dev>
+In-Reply-To: <423497@nixpkgs.nixlore.dev>
+References: <423497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423244#issuecomment-3072568087
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423497
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC Hydra builds with the sandbox disabled on Darwin, so it won't reproduce this failure. I think it's worth keeping this open until the sandbox failures are addressed.
-
-I looked into this a few days ago. I think these patches should do it:
-
-- https://github.com/al3xtjames/nixpkgs/commit/6fec18b41ce83adefe5e364556f7e2c5d1141130
-- https://github.com/al3xtjames/nixpkgs/commit/4fb2f0ed7c611b094cd5d9db2d56e47e11595023
+Merged into staging as 99c95aca8fe8e515ad5df434cf6b0dc2587999a8.

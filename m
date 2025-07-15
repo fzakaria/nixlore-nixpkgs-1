@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pluto: 5.21.8 -> 5.22.0
-Date: Tue, 15 Jul 2025 18:50:26 +0000
-Message-ID: <425539.patch.f7b948a4da24@nixpkgs.nixlore.dev>
-In-Reply-To: <425539@nixpkgs.nixlore.dev>
-References: <425539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] {d,x}avs2: fix build on non-x86
+Date: Tue, 15 Jul 2025 18:50:53 +0000
+Message-ID: <425520.r3021868226@nixpkgs.nixlore.dev>
+In-Reply-To: <425520@nixpkgs.nixlore.dev>
+References: <425520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425539/commits/f7b948a4da244c8083a725f4e3bcf63b1ff3767a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425520#pullrequestreview-3021868226
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/pluto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pl/pluto/package.nix b/pkgs/by-name/pl/pluto/package.nix
-index 7867e3af7a6b..ce3398e80c31 100644
---- a/pkgs/by-name/pl/pluto/package.nix
-+++ b/pkgs/by-name/pl/pluto/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "pluto";
--  version = "5.21.8";
-+  version = "5.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "pluto";
-     rev = "v${version}";
--    hash = "sha256-41ud7SRaivhmtBY6ekKIpRijTuLqJ/tLi0dTHDsGAps=";
-+    hash = "sha256-fqN6uj/YL/sch16mmB/smJtbzCFlUa9yvCLa8sXJ/u4=";
-   };
- 
--  vendorHash = "sha256-4kiLgwr8wr/L4anxgZVAE6IFdbBvTgcUlf5KIcT+lRk=";
-+  vendorHash = "sha256-59mRVfQ2rduTvIJE1l/j3K+PY3OEMfNpjjYg3hqNUhs=";
- 
-   ldflags = [
-     "-w"
+Thanks
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

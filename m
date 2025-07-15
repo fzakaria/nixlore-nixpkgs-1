@@ -1,15 +1,15 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tt-rss-plugin-markasread: init at 2022-07-05
-Date: Tue, 15 Jul 2025 22:39:14 +0000
-Message-ID: <425189.r3022237332@nixpkgs.nixlore.dev>
-In-Reply-To: <425189@nixpkgs.nixlore.dev>
-References: <425189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 25.01.1 -> 25.07
+Date: Tue, 15 Jul 2025 22:39:46 +0000
+Message-ID: <425545.merged.1752619186@nixpkgs.nixlore.dev>
+In-Reply-To: <425545@nixpkgs.nixlore.dev>
+References: <425545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425189#pullrequestreview-3022237332
-X-GitHub-Login: gileri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425545
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as fa3633a6a184ad4bb9873082b9a5d40280d68f02.

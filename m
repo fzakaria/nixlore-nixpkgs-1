@@ -1,48 +1,66 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.wgpu-py: 0.22.2 -> 0.23.0
-Date: Tue, 15 Jul 2025 16:23:34 +0000
-Message-ID: <425488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.wgpu-py: 0.22.2 -> 0.23.0
+Date: Tue, 15 Jul 2025 16:23:35 +0000
+Message-ID: <425488.patch.0a69a1160b40@nixpkgs.nixlore.dev>
+In-Reply-To: <425488@nixpkgs.nixlore.dev>
+References: <425488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425488/commits/0a69a1160b40e5ff40e20da7b80863a1546024c8
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails in sandbox currently, perhaps there is a way to provide the required libraries at test time.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ .../development/python-modules/wgpu-py/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425488
-base-commit: dab3a6e781554f965bde3def0aa2fda4eb8f1708
+diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
+index e951f5a30933..40f79174fdfd 100644
+--- a/pkgs/development/python-modules/wgpu-py/default.nix
++++ b/pkgs/development/python-modules/wgpu-py/default.nix
+@@ -38,14 +38,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "wgpu-py";
+-  version = "0.22.2";
++  version = "0.23.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pygfx";
+     repo = "wgpu-py";
+     tag = "v${version}";
+-    hash = "sha256-HGpOEsTj4t57z38qKF6i1oUj7R7aFl8Xgk5y0TtgyMg=";
++    hash = "sha256-z9MRnhPSI+9lGS0UQ5VnSwdCGdYdNnqlDQmb8JAqmyc=";
+   };
+ 
+   postPatch =
+@@ -63,11 +63,6 @@ buildPythonPackage rec {
+     + ''
+       substituteInPlace examples/compute_textures.py \
+         --replace-fail 'import wgpu' 'import wgpu # run_example = false'
+-    ''
+-    # Tweak tests that fail due to a dependency of `wgpu-native`, `naga`, adding an `ir` module
+-    + ''
+-      substituteInPlace tests/test_wgpu_native_errors.py \
+-        --replace-fail 'naga::' 'naga::ir::'
+     '';
+ 
+   # wgpu-py expects to have an appropriately named wgpu-native library in wgpu/resources
+@@ -122,10 +117,13 @@ buildPythonPackage rec {
+   # as there is no "script" to wrap.
+   doCheck = stdenv.hostPlatform.isDarwin;
+ 
++  # Usually, we would run the `examples` suite as well, however the examples
++  # now require py-gfx's `rendercanvas`, which is not only not in nixpkgs, but also is
++  # pinned to a version lower than the current one.
+   installCheckPhase = ''
+     runHook preInstallCheck
+ 
+-    for suite in tests examples codegen tests_mem; do
++    for suite in tests codegen tests_mem; do
+       pytest -vvv $suite
+     done
+ 

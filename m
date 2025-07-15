@@ -1,20 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixfmt[-rfc-style]: unstable -> 1.0.0
-Date: Tue, 15 Jul 2025 21:28:22 +0000
-Message-ID: <425068.rc2208733232@nixpkgs.nixlore.dev>
-In-Reply-To: <425068.rc2208723763@nixpkgs.nixlore.dev>
-References: <425068@nixpkgs.nixlore.dev> <425068.rc2208723763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
+Date: Tue, 15 Jul 2025 21:30:19 +0000
+Message-ID: <425530.rc2208740523@nixpkgs.nixlore.dev>
+In-Reply-To: <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
+References: <425530@nixpkgs.nixlore.dev> <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068#discussion_r2208733232
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2208740523
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/river/update.sh b/pkgs/by-name/ri/river/update.sh
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i bash -p bash common-updater-scripts gnused nixfmt-rfc-style zon2nix
+> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  build-system = [
+> +    setuptools
+> +    cmake
+> +    ninja
+> +    pkg-config
+> +  ];
+> +
+> +  dependencies = [
 
-Oh my, good catch, fixed!
+I'm pretty sure you shouldn't do that.

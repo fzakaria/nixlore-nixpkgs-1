@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: meson (on NixOS-WSL)
-Date: Tue, 15 Jul 2025 05:26:28 +0000
-Message-ID: <423932.closed.1752557188@nixpkgs.nixlore.dev>
-In-Reply-To: <423932@nixpkgs.nixlore.dev>
-References: <423932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.3.0 -> 24.4.0
+Date: Tue, 15 Jul 2025 07:19:43 +0000
+Message-ID: <423780.c3072370389@nixpkgs.nixlore.dev>
+In-Reply-To: <423780@nixpkgs.nixlore.dev>
+References: <423780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423932
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423780#issuecomment-3072370389
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Pinging some committers so this can land: @dasJ @FliegendeWurst @drupol

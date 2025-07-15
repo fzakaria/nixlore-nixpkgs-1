@@ -1,31 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.withPackages: propagate out from dev output
-Date: Tue, 15 Jul 2025 11:18:15 +0000
-Message-ID: <425384.c3073208341@nixpkgs.nixlore.dev>
-In-Reply-To: <425384@nixpkgs.nixlore.dev>
-References: <425384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.05] melange-json: init at version 2.0.0
+Date: Tue, 15 Jul 2025 11:19:53 +0000
+Message-ID: <425393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425384#issuecomment-3073208341
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425393
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, when I build `postgresql_jit` (which uses `withPackages`), I get this:
+Bot-based backport to `release-25.05`, triggered by a label in #411337.
 
-(Edit: nvm, that was a different derivation's build log there in my earlier version...)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```
-building '/nix/store/q6dqswkjrfdy8zgg25yjdfzpa8spxpki-postgresql-and-plugins-17.5.drv'...
-created 370 symlinks in user environment
-/nix/store/nxkilcrxklffnakjipryq3zyvsl6938h-postgresql-and-plugins-17.5-dev
-```
-
-Which doesn't run the fixupPhase, indeed.
-
-I can't find any code to verify this claim:
-
-> The used buildEnv helper doesn't run the regular postFixupHook
-
-Where does this happen? I think the phases should normally be run, but I can't find where they are disabled.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425393
+base-commit: 5285d0a89cf784731acbad133a94ae4c5f8a6cfc

@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncspot: 1.2.2 -> 1.3.0
-Date: Mon, 14 Jul 2025 23:27:47 +0000
-Message-ID: <423452.c3071328060@nixpkgs.nixlore.dev>
-In-Reply-To: <423452@nixpkgs.nixlore.dev>
-References: <423452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woomer: 0.1.0 -> 0.2.0
+Date: Tue, 15 Jul 2025 00:31:36 +0000
+Message-ID: <423167.r3018155937@nixpkgs.nixlore.dev>
+In-Reply-To: <423167@nixpkgs.nixlore.dev>
+References: <423167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423452#issuecomment-3071328060
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423167#pullrequestreview-3018155937
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-423452-to-release-25.05 origin/release-25.05
-cd .worktree/backport-423452-to-release-25.05
-git switch --create backport-423452-to-release-25.05
-git cherry-pick -x e615182da27b07e7f4685aeb7d01e55134f55d5f
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423167`
+Commit: `7cd7a16d7a8dc6b0c3b305200d13a89c540f76ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- woomer
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

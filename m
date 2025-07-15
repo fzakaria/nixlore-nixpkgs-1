@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: 1.52.0 -> 1.52.1
-Date: Tue, 15 Jul 2025 19:14:28 +0000
-Message-ID: <423504.c3075159384@nixpkgs.nixlore.dev>
-In-Reply-To: <423504@nixpkgs.nixlore.dev>
-References: <423504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] teleport_17: 17.5.3 -> 17.5.4; teleport_16: 16.5.11 -> 16.5.13
+Date: Tue, 15 Jul 2025 19:17:16 +0000
+Message-ID: <423289.r3021981340@nixpkgs.nixlore.dev>
+In-Reply-To: <423289@nixpkgs.nixlore.dev>
+References: <423289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423504#issuecomment-3075159384
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423289#pullrequestreview-3021981340
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425542
+Approved.
+
+Let's do the merge.
+
+Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>

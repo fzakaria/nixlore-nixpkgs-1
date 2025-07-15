@@ -1,25 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tree-sitter-markdown: disable automatic updates
-Date: Tue, 15 Jul 2025 10:20:34 +0000
-Message-ID: <425177.c3073045004@nixpkgs.nixlore.dev>
-In-Reply-To: <425177@nixpkgs.nixlore.dev>
-References: <425177@nixpkgs.nixlore.dev>
+Subject: Re: envoy: with `wasmRuntime` set to v8 (upstream default) or wasmtime fails to build
+Date: Tue, 15 Jul 2025 10:25:05 +0000
+Message-ID: <425065.c3073058034@nixpkgs.nixlore.dev>
+In-Reply-To: <425065@nixpkgs.nixlore.dev>
+References: <425065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425177#issuecomment-3073045004
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425065#issuecomment-3073058034
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A better solution would be to use `fetchPypi` to download it from [here](https://pypi.org/project/tree-sitter-markdown/), but this didn't work for me:
-> 
-> ```nix
->   src = fetchPypi {
->     pname = "tree-sitter-markdown";
->     version = "0.3.2";
->     hash = "";
->   };
-> ```
+Yeah, officially I only bother to build with wamr because that's what works. I did contemplate not shipping a WASM runtime at all because they're kind of a pain to support.
 
-The correct name is `tree_sitter_markdown`, see https://pypi.org/project/tree-sitter-markdown/#files
+The main problem is going to be the depsHash changes based on which runtime has been selected, but you're likely to bump into other problems as well - the logic in the envoy derivation is not for the faint of heart.
+
+I'll try and take a look and see if there's anything that can be easily done to support wasmtime or v8, but my recollection is that it was somewhat hellish to get things to build smoothly, and building v8 inflates the build time even more

@@ -1,51 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 138.0.7204.92 -> 138.0.7204.100
-Date: Tue, 15 Jul 2025 13:47:45 +0000
-Message-ID: <425433.patch.ca166dbf30d3@nixpkgs.nixlore.dev>
-In-Reply-To: <425433@nixpkgs.nixlore.dev>
-References: <425433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildPythonPackage: default enabledTestPaths = [ "." ]
+Date: Tue, 15 Jul 2025 13:48:23 +0000
+Message-ID: <425191.c3073674158@nixpkgs.nixlore.dev>
+In-Reply-To: <425191@nixpkgs.nixlore.dev>
+References: <425191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425433/commits/ca166dbf30d333a4b1c3695c29697815186f27c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425191#issuecomment-3073674158
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> > One issue with this proposal is it makes it impossible for the override to explicitly _not_ include `"."` in the list.
+> 
+> I thought about this, too, but consider:
+> - you can always set `enableTestPaths = [ something ]` without refering to `prev` for a full override without considering previous layers.
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 6b997ece78f5..27dd1eab9d8c 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -171,11 +171,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "138.0.7204.92";
-+    version = "138.0.7204.100";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-9HaUIvJEw6PqinEnpam/Dh5+6XPJ2ou+j8Jfhc7nd/E=";
-+      hash = "sha256-H22aDTMvbUsbBWasGjCP1dUKmYzD9/6TIzfBpahAnA8=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -276,11 +276,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "138.0.7204.93";
-+    version = "138.0.7204.101";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/k3cs4pgesvh4zq3jml7x52esia_138.0.7204.93/GoogleChrome-138.0.7204.93.dmg";
--      hash = "sha256-IEcwjrtNMMSjwNCrINjXRbnSI0Uf2JKtA+KwvQc5Fhc=";
-+      url = "http://dl.google.com/release2/chrome/h7v73czgelyzwk2xfcs2gkpkwm_138.0.7204.101/GoogleChrome-138.0.7204.101.dmg";
-+      hash = "sha256-gG20H5QsVmnfRi+Zo+OiLTLlPP2cLp6W+JaJoRE0QtI=";
-     };
- 
-     dontPatch = true;
+
+I was wrong to say "impossible"... Somehow I momentarily forgot that the prev value must be **explicitly** included in the new value, using `++`.
+
+So if one wanted part of the old value, they could use standard list manipulation tools like `lib.remove`.
+
+The only confusing thing they'd need to know is that `"."` is implicitly added to the actual list, if it was missing or empty.

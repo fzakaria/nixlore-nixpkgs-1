@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanche-cli: init at 1.9.2
-Date: Tue, 15 Jul 2025 01:39:38 +0000
-Message-ID: <420680.c3071617161@nixpkgs.nixlore.dev>
-In-Reply-To: <420680@nixpkgs.nixlore.dev>
-References: <420680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-fast-build: added bashInteractive as runtime dependency
+Date: Tue, 15 Jul 2025 05:48:11 +0000
+Message-ID: <420988.rc2206453290@nixpkgs.nixlore.dev>
+In-Reply-To: <420988.rc2175738352@nixpkgs.nixlore.dev>
+References: <420988@nixpkgs.nixlore.dev> <420988.rc2175738352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420680#issuecomment-3071617161
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420988#discussion_r2206453290
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ni/nix-fast-build/package.nix b/pkgs/by-name/ni/nix-fast-build/package.nix
+> @@ -22,6 +23,8 @@ python3Packages.buildPythonApplication rec {
+>  
+>    build-system = [ python3Packages.setuptools ];
+>  
+> +  propagatedBuildInputs = [ bashInteractive ];
+> +
+>    makeWrapperArgs = [
+>      "--prefix PATH : ${
+>        lib.makeBinPath (
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2461
+propagatedBuildInputs have side-effects. It will trigger adding nix-fast-build to a buildInputs to also add bashInteractive to the same.

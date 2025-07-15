@@ -1,22 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdbtools: fix build failure; improve
-Date: Tue, 15 Jul 2025 21:56:12 +0000
-Message-ID: <425444.rc2208787503@nixpkgs.nixlore.dev>
-In-Reply-To: <425444.patch.1c82e688dc81@nixpkgs.nixlore.dev>
-References: <425444@nixpkgs.nixlore.dev> <425444.patch.1c82e688dc81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rxvt-unicode: cherry-pick upstream bug fix affecting tmux
+Date: Tue, 15 Jul 2025 22:00:49 +0000
+Message-ID: <425291.merged.1752616849@nixpkgs.nixlore.dev>
+In-Reply-To: <425291@nixpkgs.nixlore.dev>
+References: <425291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425444#discussion_r2208787503
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425291
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/mdbtools/package.nix b/pkgs/by-name/md/mdbtools/package.nix
-> @@ -41,16 +44,29 @@ stdenv.mkDerivation rec {
->      readline
->    ];
->  
-> +  postUnpack = ''
-
-It seems that the other changes are not relevant to the title? I guess it would be better to separate them into a second commit.
+Merged into master as e179397aa16844813f14e85c0a9c41eadff268d0.

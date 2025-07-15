@@ -1,27 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] xwayland-satellite: 0.5.1 -> 0.6
-Date: Tue, 15 Jul 2025 20:33:20 +0000
-Message-ID: <425223.c3075499010@nixpkgs.nixlore.dev>
-In-Reply-To: <425223@nixpkgs.nixlore.dev>
-References: <425223@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus:_3.4.2_=E2=86=92_3.5.0?=
+Date: Tue, 15 Jul 2025 20:33:35 +0000
+Message-ID: <425340.merged.1752611615@nixpkgs.nixlore.dev>
+In-Reply-To: <425340@nixpkgs.nixlore.dev>
+References: <425340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425223#issuecomment-3075499010
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425340
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 425223`
-Commit: `1bec616df8d82ea55ca09ba6a2e3513ab8ab7db5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xwayland-satellite
+Merged into master as 0859bc6aa284ca492cf882f10a52ccb883cc58ed.

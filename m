@@ -1,30 +1,38 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openafs: improve CellServDB options and add test
-Date: Tue, 15 Jul 2025 21:00:54 +0000
-Message-ID: <424753.rc2208669229@nixpkgs.nixlore.dev>
-In-Reply-To: <424753.rc2207151840@nixpkgs.nixlore.dev>
-References: <424753@nixpkgs.nixlore.dev> <424753.rc2207151840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vlagent: init at 1.25.0
+Date: Tue, 15 Jul 2025 21:02:04 +0000
+Message-ID: <424934.rc2208671843@nixpkgs.nixlore.dev>
+In-Reply-To: <424934.rc2203548495@nixpkgs.nixlore.dev>
+References: <424934@nixpkgs.nixlore.dev> <424934.rc2203548495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753#discussion_r2208669229
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424934#discussion_r2208671843
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/openafs/server.nix b/nixos/modules/services/network-filesystems/openafs/server.nix
-> @@ -128,9 +128,22 @@ in
->        };
+> diff --git a/nixos/modules/services/databases/victorialogs.nix b/nixos/modules/services/databases/victorialogs.nix
+> @@ -61,15 +74,34 @@ in
+> [...]
+>        description = "VictoriaLogs logs database";
+>        wantedBy = [ "multi-user.target" ];
+>        after = [ "network.target" ];
+>        startLimitBurst = 5;
 >  
->        cellServDB = mkOption {
-> -        default = [ ];
-> -        type = with types; listOf (submodule [ { options = cellServDBConfig; } ]);
-> -        description = "Definition of all cell-local database server machines.";
-> +        default = { };
-> +        type = cellServDBType cfg.cellName;
+>        serviceConfig = {
+> -        ExecStart = escapeShellArgs startCLIList;
+> +        ExecStart = escapeShellArgs (
 
-I'm not advocating for putting multiple cells in the server CSDB; I just don't think there's any point to artificially limiting it in NixOS configuration when a file with multiple cells is syntactically valid.
+okay, interestingly this breaks loading the secrets, not yet 100% sure why, but using `escapeSystemdExecArgs` results in failing 
 
-Even as far back as OpenAFS 1.0, the [same code](https://github.com/openafs/openafs/blob/openafs-ibm-1_0/src/auth/cellconfig.c#L516) is used to parse both the client and server CSDBs, and it correctly filters to ThisCell when [passed NULL by the admin servers](https://github.com/openafs/openafs/blob/openafs-ibm-1_0/src/bozo/bosoprocs.c#L396).
+edit:
+So after acutally checking what `escapeSystemdExecArgs`  does i am disagreeing in using it.
 
-If you really want I guess I can add an assert to check that the final config value only contains an entry for `cfg.cellName`, but I would rather not artificially limit the configs that NixOS can generate.
+It does add `"` around pathes, which is fine, keeps strings and ints as it is and if it finds any `%` or `$` it replaces it with the corresponding escape character. 
+
+That results in the situation that `-remoteWrite.tmpDataPath=%C/vlagent/remote_write_tmp` gets escaped to `-remoteWrite.tmpDataPath=%%C/vlagent/remote_write_tmp` breaking the total logic of passing arguments to systemd in that case.
+
+As i am not 100% aware what the actual use case scenario of that helper is, i can not really tell if that is a bad  implementation, I think it should at least leave the placeholder dirs as they are (as they are magic words for systemd).
+So i will revert to something back that is not using   `escapeSystemdExecArgs`
+But ill create an issue for that. --> #425577

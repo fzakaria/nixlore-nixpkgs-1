@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "axelf4" <axelf4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2025-06-16 -> 0-unstable-2025-07-10
-Date: Tue, 15 Jul 2025 16:56:26 +0000
-Message-ID: <425379.c3074422853@nixpkgs.nixlore.dev>
-In-Reply-To: <425379@nixpkgs.nixlore.dev>
-References: <425379@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: msmtp
+Date: Tue, 15 Jul 2025 16:58:02 +0000
+Message-ID: <425490.c3074432059@nixpkgs.nixlore.dev>
+In-Reply-To: <425490@nixpkgs.nixlore.dev>
+References: <425490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425379#issuecomment-3074422853
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425490#issuecomment-3074432059
+X-GitHub-Login: axelf4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+See #425312

@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cddlc: init at 0.4.2
-Date: Mon, 14 Jul 2025 18:23:17 +0000
-Message-ID: <394873.c3070549242@nixpkgs.nixlore.dev>
-In-Reply-To: <394873@nixpkgs.nixlore.dev>
-References: <394873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] separateDebugInfo: add symlinks to executable and source for debuginfod support
+Date: Tue, 15 Jul 2025 12:16:28 +0000
+Message-ID: <394674.c3073374056@nixpkgs.nixlore.dev>
+In-Reply-To: <394674@nixpkgs.nixlore.dev>
+References: <394674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394873#issuecomment-3070549242
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394674#issuecomment-3073374056
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Did this break jetbrain jdk?
+It now fails with `BOOT_JDK: unbound variable` ([hydra](https://hydra.nixos.org/build/302055595/nixlog/3))
+But BOOT_JDK is clearly defined:
+https://github.com/NixOS/nixpkgs/blob/62e0f05ede1da0d54515d4ea8ce9c733f12d9f08/pkgs/development/compilers/jetbrains-jdk/default.nix#L61
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5645
+EDIT: yep, setting
+```
+  separateDebugInfo = false;
+  __structuredAttrs = false;
+  ```
+  fixes jetbrains.jdk build for me

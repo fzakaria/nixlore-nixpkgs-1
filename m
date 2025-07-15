@@ -1,40 +1,81 @@
-From: "Anton Plotnikov" <plotnikovanton@gmail.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aerospace: 0.18.5-Beta -> 0.19.0-Beta
-Date: Tue, 15 Jul 2025 14:52:35 +0000
-Message-ID: <425461.patch.2260c0de9fc8@nixpkgs.nixlore.dev>
-In-Reply-To: <425461@nixpkgs.nixlore.dev>
-References: <425461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.difftastic: fix build
+Date: Tue, 15 Jul 2025 14:53:35 +0000
+Message-ID: <425450.c3073956316@nixpkgs.nixlore.dev>
+In-Reply-To: <425450@nixpkgs.nixlore.dev>
+References: <425450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425461/commits/2260c0de9fc88459e28a5f1a132c3f4fe98be721
-X-GitHub-Login: pltanton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425450#issuecomment-3073956316
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ae/aerospace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ae/aerospace/package.nix b/pkgs/by-name/ae/aerospace/package.nix
-index 1731a4a66d9a..b4f69227957f 100644
---- a/pkgs/by-name/ae/aerospace/package.nix
-+++ b/pkgs/by-name/ae/aerospace/package.nix
-@@ -9,7 +9,7 @@
- 
- let
-   appName = "AeroSpace.app";
--  version = "0.18.5-Beta";
-+  version = "0.19.0-Beta";
- in
- stdenv.mkDerivation {
-   pname = "aerospace";
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://github.com/nikitabobko/AeroSpace/releases/download/v${version}/AeroSpace-v${version}.zip";
--    sha256 = "sha256-rF4emnLNVE1fFlxExliN7clSBocBrPwQOwBqRtX9Q4o=";
-+    sha256 = "sha256-Sq9Y/g3pR/G4546PXX9ROOi+m6zSNkl9VEU0pY9ykEc=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 425450`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16296301085
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-425450-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/429q4z37133zr448fg4hkvny94xa5d6n-difftastic-static-x86_64-unknown-linux-musl-0.64.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-425450-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/zwnkahibnakdzjkzcvmq37lj1km8hj2c-difftastic-static-aarch64-unknown-linux-musl-0.64.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-425450-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/mwaws3had975v2pmvagrl8km5jsz0z3a-difftastic-static-arm64-apple-darwin-0.64.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.difftastic
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.difftastic
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.difftastic
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- pkgsStatic.difftastic

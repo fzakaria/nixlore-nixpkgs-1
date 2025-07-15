@@ -1,49 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dvclive: 3.48.2 -> 3.48.3
-Date: Tue, 15 Jul 2025 15:13:30 +0000
-Message-ID: <425463.patch.7881e1458bb9@nixpkgs.nixlore.dev>
-In-Reply-To: <425463@nixpkgs.nixlore.dev>
-References: <425463@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_session-desktop:_1.15.2_=E2=86=92_1.16.3?=
+Date: Tue, 15 Jul 2025 15:14:09 +0000
+Message-ID: <425464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425463/commits/7881e1458bb948cb54ee3fa4b867ba590d066849
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425464
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dvclive/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update the session desktop package
+https://github.com/session-foundation/session-desktop/releases/tag/v1.16.3
 
-diff --git a/pkgs/development/python-modules/dvclive/default.nix b/pkgs/development/python-modules/dvclive/default.nix
-index 90c541c09e8b..def78905451a 100644
---- a/pkgs/development/python-modules/dvclive/default.nix
-+++ b/pkgs/development/python-modules/dvclive/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvclive";
--  version = "3.48.2";
-+  version = "3.48.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = "dvclive";
-     tag = version;
--    hash = "sha256-KwS5426EU0vym2fDbtIH4bmlSLKWLfZRRxXE+bEmGfc=";
-+    hash = "sha256-peT7L4SpCtjOVr4qaLyFtqEIiqAnEaTMfYxu02L9q2s=";
-   };
- 
-   build-system = [ setuptools-scm ];
-@@ -115,7 +115,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for logging machine learning metrics and other metadata in simple file formats";
-     homepage = "https://github.com/iterative/dvclive";
--    changelog = "https://github.com/iterative/dvclive/releases/tag/${version}";
-+    changelog = "https://github.com/iterative/dvclive/releases/tag/${src.tag}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
+Closes  #425380
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425464
+base-commit: db99a95bbd5239adab6f147d52c721405d697d34

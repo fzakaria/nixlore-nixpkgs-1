@@ -1,15 +1,17 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.18.5-Beta -> 0.19.0-Beta
-Date: Tue, 15 Jul 2025 15:06:15 +0000
-Message-ID: <425461.closed.1752591975@nixpkgs.nixlore.dev>
-In-Reply-To: <425461@nixpkgs.nixlore.dev>
-References: <425461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2025.06.30.00 -> 2025.07.14.00
+Date: Tue, 15 Jul 2025 15:10:20 +0000
+Message-ID: <425215.r3020886686@nixpkgs.nixlore.dev>
+In-Reply-To: <425215@nixpkgs.nixlore.dev>
+References: <425215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425461
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425215#pullrequestreview-3020886686
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: nickgerace <nickgerace@users.noreply.github.com>

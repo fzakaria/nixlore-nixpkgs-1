@@ -1,15 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogh: init at 361
-Date: Tue, 15 Jul 2025 02:18:34 +0000
-Message-ID: <423177.c3071672582@nixpkgs.nixlore.dev>
-In-Reply-To: <423177@nixpkgs.nixlore.dev>
-References: <423177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-rdm: 1.2.3 -> 1.2.4
+Date: Tue, 15 Jul 2025 02:45:47 +0000
+Message-ID: <423305.merged.1752547547@nixpkgs.nixlore.dev>
+In-Reply-To: <423305@nixpkgs.nixlore.dev>
+References: <423305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#issuecomment-3071672582
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423305
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the tests failing would indicate this is not ready for review, seems like you need to run the formatter (`nix fmt`).
+Merged into master as 7246bb2e36745839a78736ea4acfa83c9ccd89df.

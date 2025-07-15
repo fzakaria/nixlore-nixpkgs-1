@@ -1,31 +1,28 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] xfox: init at 1.0.0
-Date: Tue, 15 Jul 2025 18:48:13 +0000
-Message-ID: <425528.rc2208361420@nixpkgs.nixlore.dev>
-In-Reply-To: <425528.patch.daacf34ef32d@nixpkgs.nixlore.dev>
-References: <425528@nixpkgs.nixlore.dev> <425528.patch.daacf34ef32d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glitchtip: 5.0.5 -> 5.0.9
+Date: Tue, 15 Jul 2025 18:48:28 +0000
+Message-ID: <425514.c3075017186@nixpkgs.nixlore.dev>
+In-Reply-To: <425514@nixpkgs.nixlore.dev>
+References: <425514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425528#discussion_r2208361420
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425514#issuecomment-3075017186
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xf/xfox/default.nix b/pkgs/by-name/xf/xfox/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  version = "1.0.0";
-> +  pyproject = true;
-> +  src = fetchFromGitHub rec {
-> +    owner = "pxlman";
-> +    repo = "xfox";
-> +    rev = "v1.0.0";
-> +    sha256 = "sha256-gbcJ02ZaPqiCo0VHnVOYzrWR00dQXgKavFTgP+6rS34=";
-> +  };
+## `nixpkgs-review` result
 
-```suggestion
-  };
-  
- build-system = with python3Packages; [ setuptools ];
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 425514 -p glitchtip.tests`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16301595393
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glitchtip.tests.glitchtip

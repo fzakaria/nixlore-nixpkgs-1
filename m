@@ -1,38 +1,30 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.buildPythonPackage: default enabledTestPaths = [ "." ]
-Date: Tue, 15 Jul 2025 21:04:24 +0000
-Message-ID: <425191.rc2208676011@nixpkgs.nixlore.dev>
-In-Reply-To: <425191.rc2207147158@nixpkgs.nixlore.dev>
-References: <425191@nixpkgs.nixlore.dev> <425191.rc2207147158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
+Date: Tue, 15 Jul 2025 21:04:25 +0000
+Message-ID: <425530.rc2208676022@nixpkgs.nixlore.dev>
+In-Reply-To: <425530.rc2208455762@nixpkgs.nixlore.dev>
+References: <425530@nixpkgs.nixlore.dev> <425530.rc2208455762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425191#discussion_r2208676011
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2208676022
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1319,6 +1319,7 @@ Adding `pytest` is not required, since it is included with `pytestCheckHook`.
->  `enabledTestPaths` and `disabledTestPaths`
->  
->  :   To specify path globs (files or directories) or test items.
-> +:   As `pytest` find tests in the current working directory by default, `enabledTestPaths` defaults to `[ "." ]` to simplify overriding.
+> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    ls -la source/thirdparty/implot/ || echo "No implot files"
+> +    find source/thirdparty -name "*.cpp" | head -5 || echo "No cpp files in thirdparty"
+> +  '';
+> +
+> +  # The project uses cmake internally for building the C++ parts
+> +  dontUseCmakeConfigure = true;
+> +
+> +  pythonImportsCheck = [ "dearpygui" ];
 
-1. I don't think the [definition list](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#definition-lists) syntax is correct:
+Not a complatint, just a note. 
+> I want to leave it in.
 
-
-```suggestion
-    As `pytest` find tests in the current working directory by default, `enabledTestPaths` defaults to `[ "." ]` to simplify overriding.
-```
-
-?
-
----
-
-2. I agree with @wolfgangwalther; no need to explain _why_ here, just document the behaviour:
-
-
-```suggestion
-    `enabledTestPaths` defaults to `[ "." ]`.
-```
+Totally fine with me :)

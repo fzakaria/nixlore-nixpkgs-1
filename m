@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pubs: depend on standard-pipes
-Date: Tue, 15 Jul 2025 14:19:45 +0000
-Message-ID: <425250.merged.1752589185@nixpkgs.nixlore.dev>
-In-Reply-To: <425250@nixpkgs.nixlore.dev>
-References: <425250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 64tass: init at 1.60.3243
+Date: Tue, 15 Jul 2025 14:20:08 +0000
+Message-ID: <425210.rc2207650577@nixpkgs.nixlore.dev>
+In-Reply-To: <425210.rc2206523981@nixpkgs.nixlore.dev>
+References: <425210@nixpkgs.nixlore.dev> <425210.rc2206523981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425250
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425210#discussion_r2207650577
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef063ea1a2fc6a9ce981b188561098876043bc2.
+> diff --git a/pkgs/by-name/64/64tass/package.nix b/pkgs/by-name/64/64tass/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  installFlags = [ "prefix=$(out)" ];
+> +
+> +  meta = {
+> +    homepage = "https://tass64.sourceforge.net/";
+> +    description = "multi pass optimizing macro assembler for the 65xx series of processors";
+> +    license = lib.licenses.gpl2;
+
+What you said would be good for some nixpkgs docs

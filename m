@@ -1,143 +1,101 @@
-From: "@norpol" <2230917+norpol@users.noreply.github.com>
+From: "emenel" <emenel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] stalwart-mail: chore DRY code a bit
-Date: Tue, 15 Jul 2025 16:25:09 +0000
-Message-ID: <425489.patch.bf2c573a869f@nixpkgs.nixlore.dev>
-In-Reply-To: <425489@nixpkgs.nixlore.dev>
-References: <425489@nixpkgs.nixlore.dev>
+Subject: Build failure: msmtp
+Date: Tue, 15 Jul 2025 16:25:18 +0000
+Message-ID: <425490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425489/commits/bf2c573a869f0c4fb2a0aa7587a1b2b44a47a80d
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425490
+X-GitHub-Login: emenel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-mail/package.nix | 68 +++++++++++------------
- 1 file changed, 34 insertions(+), 34 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-index d91548954927..f22a683eefc3 100644
---- a/pkgs/by-name/st/stalwart-mail/package.nix
-+++ b/pkgs/by-name/st/stalwart-mail/package.nix
-@@ -75,86 +75,86 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace "__PATH__" "$out"
-   '';
- 
--  checkFlags = [
-+  checkFlags = lib.forEach [
-     # Require running mysql, postgresql daemon
--    "--skip=directory::imap::imap_directory"
--    "--skip=directory::internal::internal_directory"
--    "--skip=directory::ldap::ldap_directory"
--    "--skip=directory::sql::sql_directory"
--    "--skip=directory::oidc::oidc_directory"
--    "--skip=store::blob::blob_tests"
--    "--skip=store::lookup::lookup_tests"
--    "--skip=smtp::lookup::sql::lookup_sql"
-+    "directory::imap::imap_directory"
-+    "directory::internal::internal_directory"
-+    "directory::ldap::ldap_directory"
-+    "directory::sql::sql_directory"
-+    "directory::oidc::oidc_directory"
-+    "store::blob::blob_tests"
-+    "store::lookup::lookup_tests"
-+    "smtp::lookup::sql::lookup_sql"
-     # thread 'directory::smtp::lmtp_directory' panicked at tests/src/store/mod.rs:122:44:
-     # called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
--    "--skip=directory::smtp::lmtp_directory"
-+    "directory::smtp::lmtp_directory"
-     # thread 'imap::imap_tests' panicked at tests/src/imap/mod.rs:436:14:
-     # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
--    "--skip=imap::imap_tests"
-+    "imap::imap_tests"
-     # thread 'jmap::jmap_tests' panicked at tests/src/jmap/mod.rs:303:14:
-     # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
--    "--skip=jmap::jmap_tests"
-+    "jmap::jmap_tests"
-     # Failed to read system DNS config: io error: No such file or directory (os error 2)
--    "--skip=smtp::inbound::data::data"
-+    "smtp::inbound::data::data"
-     # Expected "X-My-Header: true" but got Received: from foobar.net (unknown [10.0.0.123])
--    "--skip=smtp::inbound::scripts::sieve_scripts"
-+    "smtp::inbound::scripts::sieve_scripts"
-     # thread 'smtp::outbound::lmtp::lmtp_delivery' panicked at tests/src/smtp/session.rs:313:13:
-     # Expected "<invalid@domain.org> (failed to lookup" but got From: "Mail Delivery Subsystem" <MAILER-DAEMON@localhost>
--    "--skip=smtp::outbound::lmtp::lmtp_delivery"
-+    "smtp::outbound::lmtp::lmtp_delivery"
-     # thread 'smtp::outbound::extensions::extensions' panicked at tests/src/smtp/inbound/mod.rs:45:23:
-     # No queue event received.
--    "--skip=smtp::outbound::extensions::extensions"
-+    "smtp::outbound::extensions::extensions"
-     # panicked at tests/src/smtp/outbound/smtp.rs:173:5:
--    "--skip=smtp::outbound::smtp::smtp_delivery"
-+    "smtp::outbound::smtp::smtp_delivery"
-     # panicked at tests/src/smtp/outbound/lmtp.rs
--    "--skip=smtp::outbound::lmtp::lmtp_delivery"
-+    "smtp::outbound::lmtp::lmtp_delivery"
-     # thread 'smtp::queue::retry::queue_retry' panicked at tests/src/smtp/queue/retry.rs:119:5:
-     # assertion `left == right` failed
-     #   left: [1, 2, 2]
-     #  right: [1, 2, 3]
--    "--skip=smtp::queue::retry::queue_retry"
-+    "smtp::queue::retry::queue_retry"
-     # thread 'smtp::queue::virtualq::virtual_queue' panicked at /build/source/crates/store/src/dispatch/store.rs:548:14:
-     # called `Result::unwrap()` on an `Err` value: Error(Event { inner: Store(MysqlError), keys: [(Reason, String("Input/output error: Input/output error: Connection refused (os error 111)")), (CausedBy, String("crates/store/src/dispatch/store.rs:301"))] })
--    "--skip=smtp::queue::virtualq::virtual_queue"
-+    "smtp::queue::virtualq::virtual_queue"
-     # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
--    "--skip=store::store_tests"
-+    "store::store_tests"
-     # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
--    "--skip=cluster::cluster_tests"
-+    "cluster::cluster_tests"
-     # Missing store type. Try running `STORE=<store_type> cargo test`: NotPresent
--    "--skip=webdav::webdav_tests"
-+    "webdav::webdav_tests"
-     # thread 'config::parser::tests::toml_parse' panicked at crates/utils/src/config/parser.rs:463:58:
-     # called `Result::unwrap()` on an `Err` value: "Expected ['\\n'] but found '!' in value at line 70."
--    "--skip=config::parser::tests::toml_parse"
-+    "config::parser::tests::toml_parse"
-     # error[E0432]: unresolved import `r2d2_sqlite`
-     # use of undeclared crate or module `r2d2_sqlite`
--    "--skip=backend::sqlite::pool::SqliteConnectionManager::with_init"
-+    "backend::sqlite::pool::SqliteConnectionManager::with_init"
-     # thread 'smtp::reporting::analyze::report_analyze' panicked at tests/src/smtp/reporting/analyze.rs:88:5:
-     # assertion `left == right` failed
-     #   left: 0
-     #  right: 12
--    "--skip=smtp::reporting::analyze::report_analyze"
-+    "smtp::reporting::analyze::report_analyze"
-     # thread 'smtp::inbound::dmarc::dmarc' panicked at tests/src/smtp/inbound/mod.rs:59:26:
-     # Expected empty queue but got Reload
--    "--skip=smtp::inbound::dmarc::dmarc"
-+    "smtp::inbound::dmarc::dmarc"
-     # thread 'smtp::queue::concurrent::concurrent_queue' panicked at tests/src/smtp/inbound/mod.rs:65:9:
-     # assertion `left == right` failed
--    "--skip=smtp::queue::concurrent::concurrent_queue"
-+    "smtp::queue::concurrent::concurrent_queue"
-     # Failed to read system DNS config: io error: No such file or directory (os error 2)
--    "--skip=smtp::inbound::auth::auth"
-+    "smtp::inbound::auth::auth"
-     # Failed to read system DNS config: io error: No such file or directory (os error 2)
--    "--skip=smtp::inbound::antispam::antispam"
-+    "smtp::inbound::antispam::antispam"
-     # Failed to read system DNS config: io error: No such file or directory (os error 2)
--    "--skip=smtp::inbound::vrfy::vrfy_expn"
-+    "smtp::inbound::vrfy::vrfy_expn"
-     # thread 'smtp::management::queue::manage_queue' panicked at tests/src/smtp/inbound/mod.rs:45:23:
-     # No queue event received.
-     # NOTE: Test unreliable on high load systems
--    "--skip=smtp::management::queue::manage_queue"
-+    "smtp::management::queue::manage_queue"
-     # thread 'responses::tests::parse_responses' panicked at crates/dav-proto/src/responses/mod.rs:671:17:
-     # assertion `left == right` failed: failed for 008.xml
-     #   left: ElementEnd
-     #  right: Bytes([...])
--    "--skip=responses::tests::parse_responses"
--  ];
-+    "responses::tests::parse_responses"
-+  ] (test: "--skip=${test}");
- 
-   doCheck = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
- 
+- Unstable (25.11)
+
+### Steps to reproduce
+
+Build system with msmtp
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/302608279
+
+### Relevant log output
+
+```console
+error: builder for '/nix/store/7mn2fbdww34kbkfi9pn43i9if0d0f8wz-msmtp-binaries-1.8.26.drv' failed with exit code 1;
+       last 16 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/l125sqrkvd74hkzdpjjv8m2jp6mqllrk-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: autoreconfPhase
+       > autoreconf: Entering directory `.'
+       > autoreconf: configure.ac: not using Gettext
+       > autoreconf: running: aclocal --force
+       > configure.ac:46: warning: macro 'AM_GNU_GETTEXT' not found in library
+       > autoreconf: configure.ac: tracing
+       > autoreconf: configure.ac: not using Libtool
+       > autoreconf: running: /nix/store/1ans1hyrvyqpkbddqbifdfym7v0kpyra-autoconf-2.69/bin/autoconf --force
+       > configure.ac:46: error: possibly undefined macro: AM_GNU_GETTEXT
+       >       If this token and others are legitimate, please use m4_pattern_allow.
+       >       See the Autoconf documentation.
+       > autoreconf: /nix/store/1ans1hyrvyqpkbddqbifdfym7v0kpyra-autoconf-2.69/bin/autoconf failed with exit status: 1
+       For full logs, run:
+         nix log /nix/store/7mn2fbdww34kbkfi9pn43i9if0d0f8wz-msmtp-binaries-1.8.26.drv
+copying path '/nix/store/pvd2sqlm0l1rgf4l14cwblp7ax4612gi-python3.13-pycparser-2.22' from 'https://cache.nixos.org'
+copying path '/nix/store/5rsrzx4j4pzkzm1a3dyvxk0arg70cly3-python3.13-pycairo-1.27.0' from 'https://cache.nixos.org'
+copying path '/nix/store/s8l9qy4h8bcxlgkca6660bax048yh16q-python3.13-pydantic-core-2.33.2' from 'https://cache.nixos.org'
+copying path '/nix/store/cahcj4b1za7m2xxm3181b21772f1kfgz-python3.13-pycryptodomex-3.23.0' from 'https://cache.nixos.org'
+copying path '/nix/store/ka3hvg5yi4a4326g6ji3dk3bzgpxcrhh-python3.13-pyelftools-0.32' from 'https://cache.nixos.org'
+copying path '/nix/store/9ralz19nb2vxii8flnpz0j2nqaddlk77-python3.13-pycodestyle-2.14.0' from 'https://cache.nixos.org'
+error: 1 dependencies of derivation '/nix/store/9qinc3xwqqnzbnjwjv13nvn0gk9rvyn3-msmtp-1.8.26.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/dfp3xcynckaz0nyrzsnlv3wrgh17naai-hm_gitconfig.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/c444y9vd8j70dl6b4gbvkbzjiaqc5mxv-home-manager-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/fra79fj8yc2636zz95qqxl3gn7297wc8-man-paths.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/2lapbl3233pmqg5rid2drzyfg5ch6a5q-msmtp-1.8.26-fish-completions.drv' failed to build
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.15.5, NixOS, 25.11 (Xantusia), 25.11.20250708.9807714`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - nixpkgs: `/nix/store/bgl6ldj5ihbwcq8p42z3a0qzgqafgk2b-source`
+
+### Notify maintainers
+
+@peterhoeg 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/425490

@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: 1.1.53 -> 1.1.57
-Date: Tue, 15 Jul 2025 10:47:40 +0000
-Message-ID: <425115.c3073123054@nixpkgs.nixlore.dev>
-In-Reply-To: <425115@nixpkgs.nixlore.dev>
-References: <425115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfid: 0.2.8 -> 0.2.10
+Date: Tue, 15 Jul 2025 10:48:08 +0000
+Message-ID: <425378.r3019762525@nixpkgs.nixlore.dev>
+In-Reply-To: <425378@nixpkgs.nixlore.dev>
+References: <425378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425115#issuecomment-3073123054
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425378#pullrequestreview-3019762525
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

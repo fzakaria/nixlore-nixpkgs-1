@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] code-cursor: 1.2.1 -> 1.2.2
-Date: Tue, 15 Jul 2025 16:08:44 +0000
-Message-ID: <425042.merged.1752595724@nixpkgs.nixlore.dev>
-In-Reply-To: <425042@nixpkgs.nixlore.dev>
-References: <425042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servo: 0-unstable-2025-07-08 -> 0-unstable-2025-07-13
+Date: Tue, 15 Jul 2025 16:13:45 +0000
+Message-ID: <424865.merged.1752596025@nixpkgs.nixlore.dev>
+In-Reply-To: <424865@nixpkgs.nixlore.dev>
+References: <424865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425042
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424865
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as a35ac09425b9f6e29dcde4ae53223066144f66fa.
+Merged into master as 000a8f13958e5b12b3142f4883e641882fbaaa40.

@@ -1,32 +1,17 @@
-From: "Moritz Vogel" <moritzv7@gmail.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxmoxer: disable flaky test
-Date: Tue, 15 Jul 2025 12:52:06 +0000
-Message-ID: <425411.patch.2423327073c1@nixpkgs.nixlore.dev>
-In-Reply-To: <425411@nixpkgs.nixlore.dev>
-References: <425411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfid: 0.2.8 -> 0.2.10
+Date: Tue, 15 Jul 2025 12:52:57 +0000
+Message-ID: <425378.r3020157020@nixpkgs.nixlore.dev>
+In-Reply-To: <425378@nixpkgs.nixlore.dev>
+References: <425378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425411/commits/2423327073c1659f96029f2c38f564044b673c4b
-X-GitHub-Login: Birdy2014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425378#pullrequestreview-3020157020
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/proxmoxer/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/proxmoxer/default.nix b/pkgs/development/python-modules/proxmoxer/default.nix
-index 2b3abbe28352..8bd6804fd9ce 100644
---- a/pkgs/development/python-modules/proxmoxer/default.nix
-+++ b/pkgs/development/python-modules/proxmoxer/default.nix
-@@ -46,6 +46,9 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Tests require openssh_wrapper which is outdated and not available
-     "test_repr_openssh"
-+
-+    # Test fails randomly
-+    "test_timeout"
-   ];
- 
-   pythonImportsCheck = [ "proxmoxer" ];
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>

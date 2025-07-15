@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bootc: 1.1.2 -> 1.4.0; follow upstream redirect
-Date: Tue, 15 Jul 2025 11:54:51 +0000
-Message-ID: <424643.merged.1752580491@nixpkgs.nixlore.dev>
-In-Reply-To: <424643@nixpkgs.nixlore.dev>
-References: <424643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frida-tools: 14.4.0 -> 14.4.1
+Date: Tue, 15 Jul 2025 12:25:42 +0000
+Message-ID: <424792.c3073400755@nixpkgs.nixlore.dev>
+In-Reply-To: <424792@nixpkgs.nixlore.dev>
+References: <424792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424643
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424792#issuecomment-3073400755
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1bdb17d00d772ffe08b78e9912d13b5700ae170.
+Works fine, tested this in relation to PR #425408 , should be good to merge :)

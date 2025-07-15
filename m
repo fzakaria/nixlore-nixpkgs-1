@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs_24.aarch64-darwin
-Date: Tue, 15 Jul 2025 09:56:40 +0000
-Message-ID: <423244.reopened.1752573400@nixpkgs.nixlore.dev>
-In-Reply-To: <423244@nixpkgs.nixlore.dev>
-References: <423244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2025-06-28 -> 0-unstable-2025-07-08
+Date: Tue, 15 Jul 2025 13:45:44 +0000
+Message-ID: <423512.r3020390933@nixpkgs.nixlore.dev>
+In-Reply-To: <423512@nixpkgs.nixlore.dev>
+References: <423512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423244
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423512#pullrequestreview-3020390933
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>

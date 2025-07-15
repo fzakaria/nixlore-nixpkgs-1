@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voicevox: 0.24.1 -> 0.24.2; voicevox-engine: 0.24.0 -> 0.24.1; voicevox-core: 0.15.8 -> 0.15.9
-Date: Tue, 15 Jul 2025 02:06:30 +0000
-Message-ID: <423965.c3071653817@nixpkgs.nixlore.dev>
-In-Reply-To: <423965@nixpkgs.nixlore.dev>
-References: <423965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: 2.03.32 -> 2.03.33
+Date: Tue, 15 Jul 2025 03:24:40 +0000
+Message-ID: <423948.c3071762001@nixpkgs.nixlore.dev>
+In-Reply-To: <423948@nixpkgs.nixlore.dev>
+References: <423948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423965#issuecomment-3071653817
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423948#issuecomment-3071762001
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425261
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423948 --package nixosTests.lvm2.lvm-vdo-sd-stage-1-linux-latest`
+Commit: `8589f095bf194c44fde743cc273299dd31c421de`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.lvm2.lvm-vdo-sd-stage-1-linux-latest

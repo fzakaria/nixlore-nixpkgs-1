@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ozwaldorf" <ozwaldorf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.05] teleport_17: 17.5.3 -> 17.5.4; teleport_16: 16.5.11 -> 16.5.13
-Date: Tue, 15 Jul 2025 19:44:20 +0000
-Message-ID: <423289.merged.1752608660@nixpkgs.nixlore.dev>
-In-Reply-To: <423289@nixpkgs.nixlore.dev>
-References: <423289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Lutgen studio 0.1.1
+Date: Tue, 15 Jul 2025 22:43:10 +0000
+Message-ID: <423502.closed.1752619390@nixpkgs.nixlore.dev>
+In-Reply-To: <423502@nixpkgs.nixlore.dev>
+References: <423502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423289
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423502
+X-GitHub-Login: ozwaldorf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 2ef493b6a02e63a61307d2ca0fae0d18b6a6b6ba.
+Closed without merging.

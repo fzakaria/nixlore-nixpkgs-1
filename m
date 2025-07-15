@@ -1,28 +1,15 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "dudymas" <dudymas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openafs: improve CellServDB options and add test
-Date: Tue, 15 Jul 2025 15:25:29 +0000
-Message-ID: <424753.rc2207831842@nixpkgs.nixlore.dev>
-In-Reply-To: <424753.rc2207151840@nixpkgs.nixlore.dev>
-References: <424753@nixpkgs.nixlore.dev> <424753.rc2207151840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.180.0 -> 1.182.0
+Date: Tue, 15 Jul 2025 15:46:24 +0000
+Message-ID: <424766.c3074214152@nixpkgs.nixlore.dev>
+In-Reply-To: <424766@nixpkgs.nixlore.dev>
+References: <424766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753#discussion_r2207831842
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424766#issuecomment-3074214152
+X-GitHub-Login: dudymas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/openafs/server.nix b/nixos/modules/services/network-filesystems/openafs/server.nix
-> @@ -128,9 +128,22 @@ in
->        };
->  
->        cellServDB = mkOption {
-> -        default = [ ];
-> -        type = with types; listOf (submodule [ { options = cellServDBConfig; } ]);
-> -        description = "Definition of all cell-local database server machines.";
-> +        default = { };
-> +        type = cellServDBType cfg.cellName;
-
-https://docs.openafs.org/AdminGuide/HDRWQ118.html
-
-This file is very sensitive on servers and should not be filled with needless information.
+@NixOS/nixpkgs-merge-bot merge

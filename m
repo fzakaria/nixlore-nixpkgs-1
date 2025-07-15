@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg-tool-unwrapped: 2025-05-19 -> 2025-07-21
-Date: Mon, 14 Jul 2025 18:40:47 +0000
-Message-ID: <413467.c3070594250@nixpkgs.nixlore.dev>
-In-Reply-To: <413467@nixpkgs.nixlore.dev>
-References: <413467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: remove with lib usage
+Date: Tue, 15 Jul 2025 19:34:06 +0000
+Message-ID: <413393.c3075233976@nixpkgs.nixlore.dev>
+In-Reply-To: <413393@nixpkgs.nixlore.dev>
+References: <413393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413467#issuecomment-3070594250
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413393#issuecomment-3075233976
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/running-and-diagnosing-package-passthru-tests/66542/1
+Commit message has a typo.

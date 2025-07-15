@@ -1,62 +1,20 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teams-for-linux: electron_35 -> electron_37
-Date: Tue, 15 Jul 2025 14:34:14 +0000
-Message-ID: <425452.patch.023913eb2afa@nixpkgs.nixlore.dev>
-In-Reply-To: <425452@nixpkgs.nixlore.dev>
-References: <425452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.05] python3Packages.tidalapi: 0.8.3 -> 0.8.4
+Date: Tue, 15 Jul 2025 14:34:40 +0000
+Message-ID: <425453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425452/commits/023913eb2afa3414a4bfcec7987de6d25a6d45b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was bumped to 36 in 2.0.16, but also bumped to 37 in most recent
-release.
+Bot-based backport to `release-25.05`, triggered by a label in #424524.
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/te/teams-for-linux/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index ed2565320017..e085cfb1220a 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
-   alsa-utils,
-   copyDesktopItems,
--  electron_35,
-+  electron_37,
-   makeDesktopItem,
-   makeWrapper,
-   nix-update-script,
-@@ -46,7 +46,7 @@ buildNpmPackage rec {
-     ''
-       runHook preBuild
- 
--      cp -r ${electron_35.dist} electron-dist
-+      cp -r ${electron_37.dist} electron-dist
-       chmod -R u+w electron-dist
-     ''
-     # Electron builder complains about symlink in electron-dist
-@@ -61,7 +61,7 @@ buildNpmPackage rec {
-           -c.npmRebuild=true \
-           -c.asarUnpack="**/*.node" \
-           -c.electronDist=electron-dist \
--          -c.electronVersion=${electron_35.version}
-+          -c.electronVersion=${electron_37.version}
- 
-       runHook postBuild
-     '';
-@@ -83,7 +83,7 @@ buildNpmPackage rec {
-       popd
- 
-       # Linux needs 'aplay' for notification sounds
--      makeWrapper '${lib.getExe electron_35}' "$out/bin/teams-for-linux" \
-+      makeWrapper '${lib.getExe electron_37}' "$out/bin/teams-for-linux" \
-         --prefix PATH : ${
-           lib.makeBinPath [
-             alsa-utils
+GitHub: https://github.com/NixOS/nixpkgs/pull/425453
+base-commit: 807985b69b09b944bc1dd4aef7cac6016ac015ad

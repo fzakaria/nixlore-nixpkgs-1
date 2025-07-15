@@ -1,17 +1,27 @@
-From: "opdavies" <opdavies@users.noreply.github.com>
+From: "shokerplz" <shokerplz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passmenu-otp: init at 0-unstable-2019-04-21
-Date: Tue, 15 Jul 2025 19:44:51 +0000
-Message-ID: <395028.c3075281171@nixpkgs.nixlore.dev>
-In-Reply-To: <395028@nixpkgs.nixlore.dev>
-References: <395028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cloudflare-ddns: init at 1.15.1
+Date: Tue, 15 Jul 2025 22:57:17 +0000
+Message-ID: <394668.rc2208860961@nixpkgs.nixlore.dev>
+In-Reply-To: <394668.rc2115199490@nixpkgs.nixlore.dev>
+References: <394668@nixpkgs.nixlore.dev> <394668.rc2115199490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395028#issuecomment-3075281171
-X-GitHub-Login: opdavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394668#discussion_r2208860961
+X-GitHub-Login: shokerplz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, update "init at master...", to "init at 0-unstable-2019-04-21" in both PR title and commit message
+> diff --git a/nixos/modules/services/networking/cloudflare-ddns.nix b/nixos/modules/services/networking/cloudflare-ddns.nix
+> @@ -0,0 +1,332 @@
+> [...]
+> +  boolToString = b: if b then "true" else "false";
+> +  formatList = l: concatStringsSep "," l;
+> +  formatDuration = d: d.String;
+> +
+> +in
+> +{
+> +  options.services.cloudflare-ddns = {
+> +    enable = mkEnableOption (mdDoc "Cloudflare Dynamic DNS service");
 
-This has been done.
+done

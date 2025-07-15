@@ -1,27 +1,19 @@
-From: "svistoi" <svistoi@users.noreply.github.com>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: 0.2.11 -> 0.2.12
-Date: Tue, 15 Jul 2025 04:22:42 +0000
-Message-ID: <423059.c3071838875@nixpkgs.nixlore.dev>
-In-Reply-To: <423059@nixpkgs.nixlore.dev>
-References: <423059@nixpkgs.nixlore.dev>
+Subject: Re: openmpi: cuda-aware MPI not working
+Date: Tue, 15 Jul 2025 08:21:40 +0000
+Message-ID: <423154.c3072630122@nixpkgs.nixlore.dev>
+In-Reply-To: <423154@nixpkgs.nixlore.dev>
+References: <423154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423059#issuecomment-3071838875
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423154#issuecomment-3072630122
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks a lot for your quick responses and your pointers. I will keep you posted when I figure out how to enable CUDA-support properly in openmpi.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> You can also try to ask your question in the NixOS CUDA matrix room.
 
-Command: `nixpkgs-review pr 423059`
-Commit: `d48f3a2948ef6070524ef31f88deca16c918a05c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitea-actions-runner
+Do you refer to this room https://matrix.to/#/#cuda:nixos.org ?

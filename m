@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigtop: 0.20.0 -> 0.21.0
-Date: Tue, 15 Jul 2025 17:42:08 +0000
-Message-ID: <425286.merged.1752601328@nixpkgs.nixlore.dev>
-In-Reply-To: <425286@nixpkgs.nixlore.dev>
-References: <425286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-drawer: 0.7.1 -> 0.7.3
+Date: Tue, 15 Jul 2025 17:42:39 +0000
+Message-ID: <425283.r3021534785@nixpkgs.nixlore.dev>
+In-Reply-To: <425283@nixpkgs.nixlore.dev>
+References: <425283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425283#pullrequestreview-3021534785
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3ed4832ce926ed9f262f5d1398f3c8495187ab1.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

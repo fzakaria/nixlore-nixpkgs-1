@@ -1,29 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] resumed: update to 6.0.0, add update script, fix "---version" and add version test, use finalAttrs
-Date: Tue, 15 Jul 2025 15:48:59 +0000
-Message-ID: <425386.rc2207896872@nixpkgs.nixlore.dev>
-In-Reply-To: <425386.rc2207414833@nixpkgs.nixlore.dev>
-References: <425386@nixpkgs.nixlore.dev> <425386.rc2207414833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: Clarify library dependent incluson criterion
+Date: Tue, 15 Jul 2025 15:49:21 +0000
+Message-ID: <425473.r3021061367@nixpkgs.nixlore.dev>
+In-Reply-To: <425473@nixpkgs.nixlore.dev>
+References: <425473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425386#discussion_r2207896872
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425473#pullrequestreview-3021061367
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resumed/package.nix b/pkgs/by-name/re/resumed/package.nix
-> @@ -18,11 +21,21 @@ buildNpmPackage (finalAttrs: {
->  
->    npmDepsHash = "sha256-UElS1pEzPv0FnvMGCnqEFBi7JzE8QWRFynkAPHy35FY=";
->  
-> +  postPatch = ''
-> +    ${lib.getExe jq} '.version = "${finalAttrs.version}"' package.json | ${lib.getExe' moreutils "sponge"} package.json
+Approved.
 
-> If someone uses `"` in `version`, they can fix it in their override.
+LGTM. When the upstream library comes with an example program, or a test suite that can similarly serve as an example, are there reasons for why we should run this via `passthru.tests` as opposed to during the `checkPhase`?
 
-sed's wildcards are greedy by default, they already reach the farthest limit, so even values with `\"` will be safe:
-```console
-$ echo '"oi\"there"' | sed 's/".*"/"shite"/'
-"shite"
-```
+Reviewed-by: jherland <jherland@users.noreply.github.com>

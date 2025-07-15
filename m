@@ -1,13 +1,13 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] openafs: improve CellServDB options and add test
-Date: Tue, 15 Jul 2025 14:58:13 +0000
-Message-ID: <424753.rc2207751695@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 15:24:48 +0000
+Message-ID: <424753.rc2207830143@nixpkgs.nixlore.dev>
 In-Reply-To: <424753.rc2207146842@nixpkgs.nixlore.dev>
 References: <424753@nixpkgs.nixlore.dev> <424753.rc2207146842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753#discussion_r2207751695
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753#discussion_r2207830143
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +        example = [
 
-Why is it no longer accurate? The new `cellServDBType` still accepts a list of servers, so this example will work.
+True, I misinterpreted how it works now.

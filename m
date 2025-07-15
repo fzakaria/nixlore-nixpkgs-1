@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 138.0.3351.77 -> 138.0.3351.83
-Date: Tue, 15 Jul 2025 14:42:22 +0000
-Message-ID: <424165.c3073910663@nixpkgs.nixlore.dev>
-In-Reply-To: <424165@nixpkgs.nixlore.dev>
-References: <424165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] claude-squad: init at 1.0.10
+Date: Tue, 15 Jul 2025 14:43:03 +0000
+Message-ID: <424155.rc2207713333@nixpkgs.nixlore.dev>
+In-Reply-To: <424155.patch.58e5cb37746e@nixpkgs.nixlore.dev>
+References: <424155@nixpkgs.nixlore.dev> <424155.patch.58e5cb37746e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424165#issuecomment-3073910663
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424155#discussion_r2207713333
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425458
+> diff --git a/pkgs/by-name/cl/claude-squad/package.nix b/pkgs/by-name/cl/claude-squad/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    "-s"
+> +    "-w"
+> +    "-X main.version=${finalAttrs.version}"
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    tmux
+> +    gh
+
+What are these two used for?

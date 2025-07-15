@@ -1,19 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hunspellDictsChromium: add sv_SE
-Date: Mon, 14 Jul 2025 22:41:29 +0000
-Message-ID: <414357.r3018006778@nixpkgs.nixlore.dev>
-In-Reply-To: <414357@nixpkgs.nixlore.dev>
-References: <414357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.4.10.2027 -> 6.4.13.2309
+Date: Tue, 15 Jul 2025 13:10:37 +0000
+Message-ID: <414415.c3073539597@nixpkgs.nixlore.dev>
+In-Reply-To: <414415@nixpkgs.nixlore.dev>
+References: <414415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414357#pullrequestreview-3018006778
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414415#issuecomment-3073539597
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@philiptaron @ryan4yin
 
-lgtm, needs rebase
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+[I've prepared a pull request to make us three maintainers](https://github.com/NixOS/nixpkgs/pull/425420)

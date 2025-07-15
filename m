@@ -1,81 +1,48 @@
-From: "alexyao2015" <33379584+alexyao2015@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-desktop: Build desktop proxy
-Date: Tue, 15 Jul 2025 15:41:03 +0000
-Message-ID: <425477.patch.875383a0e559@nixpkgs.nixlore.dev>
-In-Reply-To: <425477@nixpkgs.nixlore.dev>
-References: <425477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/README: Add meta.sourceProvenance requirement
+Date: Tue, 15 Jul 2025 15:41:37 +0000
+Message-ID: <425478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425477/commits/875383a0e559c59182dbfbf0cc6c2784060b517c
-X-GitHub-Login: alexyao2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425478
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwarden-desktop/package.nix       | 10 ++++++++++
- .../bitwarden-desktop/set-desktop-proxy-path.patch  | 13 +++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/bi/bitwarden-desktop/set-desktop-proxy-path.patch
+I was somewhat surprised to see this was not already a requirement. This seems like a no-brainer to me.
 
-diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index 373d3daa31c9..14fc7979d94a 100644
---- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -49,6 +49,8 @@ buildNpmPackage' rec {
- 
-     # ensures `app.getPath("exe")` returns our wrapper, not ${electron}/bin/electron
-     ./set-exe-path.patch
-+    # ensure that the desktop proxy is correctly located in libexec
-+    ./set-desktop-proxy-path.patch
-     # on linux: don't flip fuses, don't create wrapper script, on darwin: don't try copying safari extensions, don't try re-signing app
-     ./skip-afterpack-and-aftersign.patch
-     # since out arch doesn't match upstream, we'll generate and use desktop_napi.node instead of desktop_napi.${platform}-${arch}.node
-@@ -60,6 +62,8 @@ buildNpmPackage' rec {
-     rm -r bitwarden_license
- 
-     substituteInPlace apps/desktop/src/main.ts --replace-fail '%%exePath%%' "$out/bin/bitwarden"
-+    substituteInPlace apps/desktop/src/main/native-messaging.main.ts \
-+      --replace-fail '%%desktopProxyPath%%' "$out/libexec/desktop_proxy"
- 
-     # force canUpdate to false
-     # will open releases page instead of trying to update files
-@@ -133,6 +137,10 @@ buildNpmPackage' rec {
-     pushd apps/desktop/desktop_native/napi
-     npm run build
-     popd
-+
-+    pushd apps/desktop/desktop_native/proxy
-+    cargo build --bin desktop_proxy --release -j $NIX_BUILD_CORES --offline
-+    popd
-   '';
- 
-   postBuild = ''
-@@ -176,6 +184,8 @@ buildNpmPackage' rec {
- 
-   installPhase = ''
-     runHook preInstall
-+
-+    install -Dm755 -t $out/libexec apps/desktop/desktop_native/target/release/desktop_proxy
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     mkdir -p $out/Applications
-diff --git a/pkgs/by-name/bi/bitwarden-desktop/set-desktop-proxy-path.patch b/pkgs/by-name/bi/bitwarden-desktop/set-desktop-proxy-path.patch
-new file mode 100644
-index 000000000000..ecdbd3e83f5f
---- /dev/null
-+++ b/pkgs/by-name/bi/bitwarden-desktop/set-desktop-proxy-path.patch
-@@ -0,0 +1,13 @@
-+diff --git a/apps/desktop/src/main/native-messaging.main.ts b/apps/desktop/src/main/native-messaging.main.ts
-+index 30f3e03..6bbf96f 100644
-+--- a/apps/desktop/src/main/native-messaging.main.ts
-++++ b/apps/desktop/src/main/native-messaging.main.ts
-+@@ -500,7 +500,7 @@ export class NativeMessagingMain {
-+       }
-+     }
-+ 
-+-    return path.join(path.dirname(this.exePath), `desktop_proxy${ext}`);
-++    return "%%desktopProxyPath%%";
-+   }
-+ 
-+   private homedir() {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425478
+base-commit: 209a0a025a726f62d9da6b998e28b90c7ef1d9ae

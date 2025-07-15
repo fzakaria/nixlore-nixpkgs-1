@@ -1,15 +1,24 @@
-From: "mlen" <mlen@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: 25.01.1 -> 25.07
-Date: Tue, 15 Jul 2025 22:19:35 +0000
-Message-ID: <425545.c3075922377@nixpkgs.nixlore.dev>
-In-Reply-To: <425545@nixpkgs.nixlore.dev>
-References: <425545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
+Date: Tue, 15 Jul 2025 22:24:09 +0000
+Message-ID: <425516.rc2208826347@nixpkgs.nixlore.dev>
+In-Reply-To: <425516.rc2208605550@nixpkgs.nixlore.dev>
+References: <425516@nixpkgs.nixlore.dev> <425516.rc2208605550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425545#issuecomment-3075922377
-X-GitHub-Login: mlen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#discussion_r2208826347
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once this gets submitted, would you mind backporting to 25.05 too?
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -18,19 +19,30 @@ For new packages please briefly describe the package or provide a link to its ho
+>  - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+>    - [ ] `sandbox = relaxed`
+>    - [ ] `sandbox = true`
+> +- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+> +
+
+Sounds good! I'll amend this tonight.

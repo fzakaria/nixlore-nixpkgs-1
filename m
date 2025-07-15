@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: drop Firefox and Thunderbird from checklist
-Date: Tue, 15 Jul 2025 10:05:26 +0000
-Message-ID: <421017.merged.1752573926@nixpkgs.nixlore.dev>
-In-Reply-To: <421017@nixpkgs.nixlore.dev>
-References: <421017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-tuwunel: init at 1.2.0
+Date: Tue, 15 Jul 2025 13:50:30 +0000
+Message-ID: <420740.c3073683227@nixpkgs.nixlore.dev>
+In-Reply-To: <420740@nixpkgs.nixlore.dev>
+References: <420740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421017
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420740#issuecomment-3073683227
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62a8751672e6fc4e514e2d5dc367404e43dd5a73.
+I would prefer if a module was added alongside with this PR tbh

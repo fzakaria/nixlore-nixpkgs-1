@@ -1,28 +1,17 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sheep_net: init
-Date: Tue, 15 Jul 2025 18:07:22 +0000
-Message-ID: <423744.rc2208261686@nixpkgs.nixlore.dev>
-In-Reply-To: <423744.rc2208010798@nixpkgs.nixlore.dev>
-References: <423744@nixpkgs.nixlore.dev> <423744.rc2208010798@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 18:11:01 +0000
+Message-ID: <423744.rc2208270800@nixpkgs.nixlore.dev>
+In-Reply-To: <423744.rc2208013514@nixpkgs.nixlore.dev>
+References: <423744@nixpkgs.nixlore.dev> <423744.rc2208013514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423744#discussion_r2208261686
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423744#discussion_r2208270800
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sheep-net/default.nix b/pkgs/os-specific/linux/sheep-net/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-> +  ];
-> +
-> +  patches = [
-> +    ./module_init.patch
-> +  ];
-> +
-> +  installPhase = ''
+> diff --git a/pkgs/os-specific/linux/sheep-net/module_init.patch b/pkgs/os-specific/linux/sheep-net/module_init.patch
 
-This exists, not sure how well it works:
-https://github.com/jtojnar/nixpkgs-hammering
+Oh derp yeah, nice thank you

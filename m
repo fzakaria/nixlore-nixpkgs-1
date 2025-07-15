@@ -1,29 +1,17 @@
 From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sheep_net: init
-Date: Tue, 15 Jul 2025 16:44:11 +0000
-Message-ID: <423744.rc2208011984@nixpkgs.nixlore.dev>
-In-Reply-To: <423744.patch.c58a266a1eaf@nixpkgs.nixlore.dev>
-References: <423744@nixpkgs.nixlore.dev> <423744.patch.c58a266a1eaf@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 16:45:04 +0000
+Message-ID: <423744.rc2208013514@nixpkgs.nixlore.dev>
+In-Reply-To: <423744@nixpkgs.nixlore.dev>
+References: <423744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423744#discussion_r2208011984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423744#discussion_r2208013514
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sheep-net/default.nix b/pkgs/os-specific/linux/sheep-net/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    mkdir -p $out/lib/modules/${kernel.modDirVersion}/drivers/net
-> +    install -Dm444 sheep_net.ko $out/lib/modules/${kernel.modDirVersion}/drivers/net/sheep_net.ko
-> +  '';
-> +
-> +  meta = with lib; {
-> +    license = licenses.gpl2;
-> +    maintainers = with maintainers; [ matthewcroughan ];
-> +    platforms = platforms.linux;
+> diff --git a/pkgs/os-specific/linux/sheep-net/module_init.patch b/pkgs/os-specific/linux/sheep-net/module_init.patch
 
-```suggestion
-    platforms = lib.platforms.linux;
-```
+This patch looks a bit messed up.

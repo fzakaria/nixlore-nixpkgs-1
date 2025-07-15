@@ -1,53 +1,47 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix: Only enable AWS when aws-c-common is available on the platform
-Date: Tue, 15 Jul 2025 12:23:02 +0000
-Message-ID: <425407.patch.c7801e49b128@nixpkgs.nixlore.dev>
-In-Reply-To: <425407@nixpkgs.nixlore.dev>
-References: <425407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.frida-python: 16.7.11 -> 17.2.11
+Date: Tue, 15 Jul 2025 12:25:02 +0000
+Message-ID: <425408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425407/commits/c7801e49b128a5b004a9363134c8b201a58ed2f5
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425408
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/common-autoconf.nix | 6 +++++-
- pkgs/tools/package-management/nix/common-meson.nix    | 6 +++++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
+## Things done
+Bumped to latest, tested on Android + ios, works. Tested with this PR https://github.com/NixOS/nixpkgs/pull/424792 :)
 
-diff --git a/pkgs/tools/package-management/nix/common-autoconf.nix b/pkgs/tools/package-management/nix/common-autoconf.nix
-index 4ad05d61d01b..a6e758467596 100644
---- a/pkgs/tools/package-management/nix/common-autoconf.nix
-+++ b/pkgs/tools/package-management/nix/common-autoconf.nix
-@@ -72,7 +72,11 @@ in
-   xz,
-   enableDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-   enableStatic ? stdenv.hostPlatform.isStatic,
--  withAWS ? !enableStatic && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
-+  withAWS ?
-+    lib.meta.availableOn stdenv.hostPlatform aws-c-common
-+    && !enableStatic
-+    && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
-+  aws-c-common,
-   aws-sdk-cpp,
-   withLibseccomp ? lib.meta.availableOn stdenv.hostPlatform libseccomp,
-   libseccomp,
-diff --git a/pkgs/tools/package-management/nix/common-meson.nix b/pkgs/tools/package-management/nix/common-meson.nix
-index 1e2bb73aef41..50e5c9fd060d 100644
---- a/pkgs/tools/package-management/nix/common-meson.nix
-+++ b/pkgs/tools/package-management/nix/common-meson.nix
-@@ -63,7 +63,11 @@ assert (hash == null) -> (src != null);
-   xz,
-   enableDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
-   enableStatic ? stdenv.hostPlatform.isStatic,
--  withAWS ? !enableStatic && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
-+  withAWS ?
-+    lib.meta.availableOn stdenv.hostPlatform aws-c-common
-+    && !enableStatic
-+    && (stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isDarwin),
-+  aws-c-common,
-   aws-sdk-cpp,
-   withLibseccomp ? lib.meta.availableOn stdenv.hostPlatform libseccomp,
-   libseccomp,
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/425408
+base-commit: c1bdb17d00d772ffe08b78e9912d13b5700ae170

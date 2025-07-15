@@ -1,38 +1,27 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jetbrains.jdk
-Date: Tue, 15 Jul 2025 14:13:40 +0000
-Message-ID: <425328.c3073783807@nixpkgs.nixlore.dev>
-In-Reply-To: <425328@nixpkgs.nixlore.dev>
-References: <425328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxengine: init at unstable-2025-04-14
+Date: Tue, 15 Jul 2025 14:14:57 +0000
+Message-ID: <425174.rc2207633176@nixpkgs.nixlore.dev>
+In-Reply-To: <425174.rc2206599661@nixpkgs.nixlore.dev>
+References: <425174@nixpkgs.nixlore.dev> <425174.rc2206599661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425328#issuecomment-3073783807
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425174#discussion_r2207633176
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have managed to get it building using this ugly hack with help of LLMs. There must be something wrong with passing the variables down.
-```patch
-diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
---- a/pkgs/development/compilers/jetbrains-jdk/default.nix	(revision dbf31c57edaa762e4461cb3ae68ad84a98af9b12)
-+++ b/pkgs/development/compilers/jetbrains-jdk/default.nix	(date 1752584988696)
-@@ -76,14 +76,15 @@
-         -e "s/SOURCE_DATE_EPOCH=.*//" \
-         -e "s/export SOURCE_DATE_EPOCH//" \
-         -i jb/project/tools/common/scripts/common.sh
--    configureFlags=$(echo $configureFlags | sed 's/--host=[^ ]*//')
--    sed -i "s|STATIC_CONF_ARGS|STATIC_CONF_ARGS \$configureFlags|" jb/project/tools/linux/scripts/mkimages_${arch}.sh
-+    configureFlags=$(echo "${configureFlags:-}" | sed 's/--host=[^ ]*//')
-+    sed -i "s|STATIC_CONF_ARGS|STATIC_CONF_ARGS $configureFlags|" jb/project/tools/linux/scripts/mkimages_${arch}.sh
-     sed \
-         -e "s/create_image_bundle \"jb/#/" \
-         -e "s/echo Creating /exit 0 #/" \
-         -i jb/project/tools/linux/scripts/mkimages_${arch}.sh
- 
-     patchShebangs .
-+    export BOOT_JDK
-     ./jb/project/tools/linux/scripts/mkimages_${arch}.sh ${build} ${
-       if debugBuild then "fd" else (if withJcef then "jcef" else "nomod")
-     }
-```
+> diff --git a/pkgs/by-name/fl/fluxengine/package.nix b/pkgs/by-name/fl/fluxengine/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "fluxengine";
+> +  version = "unstable-2025-04-14";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "davidgiven";
+> +    repo = "fluxengine";
+> +    rev = version;
+
+Thanks again ;D

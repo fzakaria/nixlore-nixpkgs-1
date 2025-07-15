@@ -1,22 +1,15 @@
-From: "satabin" <satabin@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/peertube: constant crashes on random features
-Date: Mon, 14 Jul 2025 18:15:18 +0000
-Message-ID: <411519.c3070522607@nixpkgs.nixlore.dev>
-In-Reply-To: <411519@nixpkgs.nixlore.dev>
-References: <411519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-pkg-config: init at 0.1.0
+Date: Tue, 15 Jul 2025 06:56:37 +0000
+Message-ID: <411341.c3072275253@nixpkgs.nixlore.dev>
+In-Reply-To: <411341@nixpkgs.nixlore.dev>
+References: <411341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411519#issuecomment-3070522607
-X-GitHub-Login: satabin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411341#issuecomment-3072275253
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also confirm it happens with 7.2.1.
-Looking into the unit status, I see that the last logged line is:
-
-```
-peertube.service: bpf-firewall: Attaching egress BPF program to cgroup /sys/fs/cgroup/system.slice/peertube.service failed: Invalid argument
-```
-
-I am not sure yet what could cause this as I have not investigated further but it makes my instance unusable.
+What else is missing from this package?

@@ -1,36 +1,23 @@
-From: "archevel" <archevel@users.noreply.github.com>
+From: "wulpine" <wulpine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jetbrains.jdk
-Date: Tue, 15 Jul 2025 14:00:46 +0000
-Message-ID: <425328.c3073728060@nixpkgs.nixlore.dev>
-In-Reply-To: <425328@nixpkgs.nixlore.dev>
-References: <425328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cashews: 7.4.0 -> 7.4.1
+Date: Tue, 15 Jul 2025 14:02:04 +0000
+Message-ID: <425398.rc2207588745@nixpkgs.nixlore.dev>
+In-Reply-To: <425398.patch.aea493fed3f4@nixpkgs.nixlore.dev>
+References: <425398@nixpkgs.nixlore.dev> <425398.patch.aea493fed3f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425328#issuecomment-3073728060
-X-GitHub-Login: archevel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425398#discussion_r2207588745
+X-GitHub-Login: wulpine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also ran into this issue when updating jetbrains.rider. I managed to work around it with an override:
+> diff --git a/pkgs/development/python-modules/cashews/default.nix b/pkgs/development/python-modules/cashews/default.nix
+> @@ -60,10 +61,12 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "cashews" ];
+>  
+> +  passthru.updateScript = nix-update-script { };
+> +
 
-```
-{ config, pkgs, lib, ... }:
-
-let
-  
-  myAlternateRiderJdk = pkgs.jdk;
-
-  riderOverridden = pkgs.jetbrains.rider.override {
-    jdk = myAlternateRiderJdk;
-  };
-in
-{
-  # ... my other config
-  environment.systemPackages = with pkgs; [
-    riderOverridden 
-  ];
-}
-```
-
-Probably some more elegant way to structure that :) But in case it helps someone get unstuck!
+`buildPythonPackage` already includes an update script [by default](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/mk-python-derivation.nix#L404-L411) so adding `nix-update-script` seems unnecessary to me.

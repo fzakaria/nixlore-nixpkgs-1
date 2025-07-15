@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/picom: refactor
-Date: Tue, 15 Jul 2025 11:38:45 +0000
-Message-ID: <391600.rc2207249227@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jul 2025 11:40:21 +0000
+Message-ID: <391600.rc2207252191@nixpkgs.nixlore.dev>
 In-Reply-To: <391600.rc2203177900@nixpkgs.nixlore.dev>
 References: <391600@nixpkgs.nixlore.dev> <391600.rc2203177900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391600#discussion_r2207249227
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391600#discussion_r2207252191
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    # This serializes a Nix expression to the libconfig format.
 >    mkValueString =
 
-Why did you remove all the options under `services.picom`? If you really want to, you could move them under `services.picom.settings` with the original names and keep the documentation/type checking, but removing the entirely is a net negative in term of usability.
+I thought it would've been nicer to let the user take care of it, but I'll add those again, gimme a few mins

@@ -1,28 +1,17 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piper1-gpl: init at 1.3.0
-Date: Tue, 15 Jul 2025 18:20:14 +0000
-Message-ID: <425484.c3074880101@nixpkgs.nixlore.dev>
-In-Reply-To: <425484@nixpkgs.nixlore.dev>
-References: <425484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dvclive: 3.48.2 -> 3.48.3
+Date: Tue, 15 Jul 2025 18:20:26 +0000
+Message-ID: <425463.r3021752292@nixpkgs.nixlore.dev>
+In-Reply-To: <425463@nixpkgs.nixlore.dev>
+References: <425463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425484#issuecomment-3074880101
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425463#pullrequestreview-3021752292
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 425484`
-Commit: `a5946e772fabb27868f92e450a373b0dcf32e907`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- piper1-gpl
-- piper1-gpl.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,50 +1,109 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oxidized: fix ssh support
-Date: Tue, 15 Jul 2025 10:40:50 +0000
-Message-ID: <425381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] oxidized: fix ssh support
+Date: Tue, 15 Jul 2025 10:40:51 +0000
+Message-ID: <425381.patch.6f861517a99e@nixpkgs.nixlore.dev>
+In-Reply-To: <425381@nixpkgs.nixlore.dev>
+References: <425381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425381/commits/6f861517a99ef18c3367104919061f6c69abc278
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to validate this change on my end.
-The .bundle isn't suitable because it applies this locally.
-So I took a more radical solution that fixes the SSH support issue, using Git.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
 ---
+ pkgs/by-name/ox/oxidized/.bundle/config |  1 -
+ pkgs/by-name/ox/oxidized/package.nix    | 58 ++++++++++++++++++++++---
+ 2 files changed, 53 insertions(+), 6 deletions(-)
+ delete mode 100644 pkgs/by-name/ox/oxidized/.bundle/config
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425381
-base-commit: ad9c4be1bad45f80343d4bffe22c6fd352d3fcae
+diff --git a/pkgs/by-name/ox/oxidized/.bundle/config b/pkgs/by-name/ox/oxidized/.bundle/config
+deleted file mode 100644
+index ccff7eafdc14..000000000000
+--- a/pkgs/by-name/ox/oxidized/.bundle/config
++++ /dev/null
+@@ -1 +0,0 @@
+-BUNDLE_BUILD__RUGGED: --with-ssh
+diff --git a/pkgs/by-name/ox/oxidized/package.nix b/pkgs/by-name/ox/oxidized/package.nix
+index 9dbfd3502fa9..eb86fece73cc 100644
+--- a/pkgs/by-name/ox/oxidized/package.nix
++++ b/pkgs/by-name/ox/oxidized/package.nix
+@@ -4,6 +4,16 @@
+   bundlerApp,
+   bundlerUpdateScript,
+   nixosTests,
++  libssh2,
++  pkg-config,
++  openssl,
++  cmake,
++  libgit2,
++  icu,
++  which,
++  file,
++  zlib,
++  libyaml,
+ }:
+ 
+ bundlerApp {
+@@ -17,17 +27,55 @@ bundlerApp {
+     "oxs"
+   ];
+ 
++  gemConfig = {
++    rugged = attrs: {
++      buildInputs = [
++        pkg-config
++        cmake
++      ];
++      nativeBuildInputs = [
++        pkg-config
++        cmake
++      ];
++      propagatedBuildInputs = [
++        libssh2
++        openssl
++        libgit2
++      ];
++
++      dontUseCmakeConfigure = true;
++      buildFlags = [ "--with-ssh" ];
++    };
++
++    charlock_holmes = attrs: {
++      buildInputs = [
++        icu
++        zlib
++      ];
++      nativeBuildInputs = [
++        which
++        pkg-config
++        file
++      ];
++    };
++
++    psych = attrs: {
++      buildInputs = [ libyaml ];
++      nativeBuildInputs = [ pkg-config ];
++    };
++  };
++
+   passthru = {
+     tests = nixosTests.oxidized;
+     updateScript = bundlerUpdateScript "oxidized";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Network device configuration backup tool. It's a RANCID replacement";
+     homepage = "https://github.com/ytti/oxidized";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ nicknovitski ];
+-    teams = [ teams.wdz ];
+-    platforms = platforms.linux;
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ nicknovitski ];
++    teams = with lib.teams; [ wdz ];
++    platforms = lib.platforms.linux;
+   };
+ }

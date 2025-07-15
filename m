@@ -1,48 +1,172 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kcollectd: migrate to by-name
-Date: Tue, 15 Jul 2025 19:40:19 +0000
-Message-ID: <425546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kcollectd: migrate to by-name
+Date: Tue, 15 Jul 2025 19:40:20 +0000
+Message-ID: <425546.patch.beeaae4d2058@nixpkgs.nixlore.dev>
+In-Reply-To: <425546@nixpkgs.nixlore.dev>
+References: <425546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425546/commits/beeaae4d20587aa6dbf246d390d8f7b8f3daf304
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate kcollectd to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [Nixpkgs 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/doc/manual/release-notes/rl-2505.section.md) Nixpkgs Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [NixOS 25.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md) (or backporting [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) NixOS Release notes)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-
+kcollectd: treefmt
 ---
+ pkgs/by-name/kc/kcollectd/package.nix | 60 +++++++++++++++++++++++++
+ pkgs/tools/misc/kcollectd/default.nix | 64 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 -
+ 3 files changed, 60 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/kc/kcollectd/package.nix
+ delete mode 100644 pkgs/tools/misc/kcollectd/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/425546
-base-commit: 1e13373d93a9df4f2d7f302727b3b30551f0c1e7
+diff --git a/pkgs/by-name/kc/kcollectd/package.nix b/pkgs/by-name/kc/kcollectd/package.nix
+new file mode 100644
+index 000000000000..edcfc716e802
+--- /dev/null
++++ b/pkgs/by-name/kc/kcollectd/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  fetchFromGitLab,
++  stdenv,
++  cmake,
++  boost,
++  shared-mime-info,
++  rrdtool,
++  kdePackages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kcollectd";
++  version = "0.12.2";
++  src = fetchFromGitLab {
++    owner = "aerusso";
++    repo = "kcollectd";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-35zb5Kx0tRP5l0hILdomCu2YSQfng02mbyyAClm4uZs=";
++  };
++
++  postPatch = lib.optional (!lib.versionOlder rrdtool.version "1.9.0") ''
++    substituteInPlace kcollectd/rrd_interface.cc --replace-fail 'char *arg[] =' 'const char *arg[] ='
++  '';
++
++  nativeBuildInputs =
++    [
++      shared-mime-info
++      cmake
++    ]
++    ++ (with kdePackages; [
++      wrapQtAppsHook
++      extra-cmake-modules
++    ]);
++
++  buildInputs =
++    [
++      boost
++      rrdtool
++    ]
++    ++ (with kdePackages; [
++      qtbase
++      kconfig
++      kio
++      kxmlgui
++      kiconthemes
++      ki18n
++      kguiaddons
++      breeze-icons
++    ]);
++
++  meta = with lib; {
++    description = "Graphical frontend to collectd";
++    homepage = "https://www.antonioerusso.com/projects/kcollectd/";
++    maintainers = [ maintainers.symphorien ];
++    license = [ lib.licenses.gpl3Plus ];
++    platforms = lib.platforms.linux;
++    mainProgram = "kcollectd";
++  };
++})
+diff --git a/pkgs/tools/misc/kcollectd/default.nix b/pkgs/tools/misc/kcollectd/default.nix
+deleted file mode 100644
+index a730185d2e4d..000000000000
+--- a/pkgs/tools/misc/kcollectd/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitLab,
+-  stdenv,
+-  wrapQtAppsHook,
+-  qtbase,
+-  cmake,
+-  kconfig,
+-  kio,
+-  kiconthemes,
+-  kxmlgui,
+-  ki18n,
+-  kguiaddons,
+-  extra-cmake-modules,
+-  boost,
+-  shared-mime-info,
+-  rrdtool,
+-  breeze-icons,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "kcollectd";
+-  version = "0.12.2";
+-  src = fetchFromGitLab {
+-    owner = "aerusso";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-35zb5Kx0tRP5l0hILdomCu2YSQfng02mbyyAClm4uZs=";
+-  };
+-
+-  postPatch = lib.optional (!lib.versionOlder rrdtool.version "1.9.0") ''
+-    substituteInPlace kcollectd/rrd_interface.cc --replace-fail 'char *arg[] =' 'const char *arg[] ='
+-  '';
+-
+-  nativeBuildInputs = [
+-    wrapQtAppsHook
+-    cmake
+-    extra-cmake-modules
+-    shared-mime-info
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-    kconfig
+-    kio
+-    kxmlgui
+-    kiconthemes
+-    ki18n
+-    kguiaddons
+-    boost
+-    rrdtool
+-    # otherwise some buttons are blank
+-    breeze-icons
+-  ];
+-
+-  meta = with lib; {
+-    description = "Graphical frontend to collectd";
+-    homepage = "https://www.antonioerusso.com/projects/kcollectd/";
+-    maintainers = [ maintainers.symphorien ];
+-    license = [ lib.licenses.gpl3Plus ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "kcollectd";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b9b1e511533c..2ba325d0030a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3580,8 +3580,6 @@ with pkgs;
+ 
+   node2nix = nodePackages.node2nix;
+ 
+-  kcollectd = kdePackages.callPackage ../tools/misc/kcollectd { };
+-
+   ktailctl = kdePackages.callPackage ../applications/networking/ktailctl { };
+ 
+   ldapdomaindump = with python3Packages; toPythonApplication ldapdomaindump;

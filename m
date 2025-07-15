@@ -1,27 +1,20 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogh: init at 361
-Date: Tue, 15 Jul 2025 07:15:53 +0000
-Message-ID: <423177.rc2206616912@nixpkgs.nixlore.dev>
-In-Reply-To: <423177.rc2204519345@nixpkgs.nixlore.dev>
-References: <423177@nixpkgs.nixlore.dev> <423177.rc2204519345@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs_24.aarch64-darwin
+Date: Tue, 15 Jul 2025 08:06:51 +0000
+Message-ID: <423244.c3072568087@nixpkgs.nixlore.dev>
+In-Reply-To: <423244@nixpkgs.nixlore.dev>
+References: <423244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#discussion_r2206616912
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423244#issuecomment-3072568087
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    installPhase = ''
-> +      runHook preInstall
-> +
-> +      mkdir --parents $out/bin/
-> +      cp gogh.sh $out/bin/${finalAttrs.meta.mainProgram}
-> +      cp *.py $out/bin/
-> +      cp apply-colors.sh $out/bin/
-> +      cp -r installs themes $out/bin/
+IIRC Hydra builds with the sandbox disabled on Darwin, so it won't reproduce this failure. I think it's worth keeping this open until the sandbox failures are addressed.
 
-Is the conventional way to put them in `$out/lib/`?
+I looked into this a few days ago. I think these patches should do it:
+
+- https://github.com/al3xtjames/nixpkgs/commit/6fec18b41ce83adefe5e364556f7e2c5d1141130
+- https://github.com/al3xtjames/nixpkgs/commit/4fb2f0ed7c611b094cd5d9db2d56e47e11595023

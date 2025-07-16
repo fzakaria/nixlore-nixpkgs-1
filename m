@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: 6.0.5 -> 6.0.6
-Date: Wed, 16 Jul 2025 19:06:02 +0000
-Message-ID: <424253.c3079939884@nixpkgs.nixlore.dev>
-In-Reply-To: <424253@nixpkgs.nixlore.dev>
-References: <424253@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: plausible (staging-next)
+Date: Wed, 16 Jul 2025 19:29:54 +0000
+Message-ID: <424513.c3080009806@nixpkgs.nixlore.dev>
+In-Reply-To: <424513@nixpkgs.nixlore.dev>
+References: <424513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424253#issuecomment-3079939884
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424513#issuecomment-3080009806
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Redmine only supports specific Ruby versions. So in order to not get any surprises because the pointer of the Ruby package gets changed to something unsupported, pin Redmine to the latest supported version (3.3).
+@K900 should really get the credit for catching it and reporting on the original change.
 
-I'm not 100% sure about this. Don't we normally only pin when the default doesn't work? Aka I would expect to pin ruby 3.3, when the default attribute has advanced, but not before. Who knows.. maybe by then, redmine will support the new version, too?
+I'm going to close this since there's nothing left to do but wait. If you need a workaround, use a commit from prior to the last staging merge to master, or use 25.05 which is unaffected.

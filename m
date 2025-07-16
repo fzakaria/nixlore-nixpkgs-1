@@ -1,45 +1,182 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: temporarily disable libavif support due to broken cmake files
-Date: Wed, 16 Jul 2025 19:39:47 +0000
-Message-ID: <425447.c3080035185@nixpkgs.nixlore.dev>
-In-Reply-To: <425447@nixpkgs.nixlore.dev>
-References: <425447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-jdk: fix with structured attrs
+Date: Wed, 16 Jul 2025 19:57:48 +0000
+Message-ID: <425529.c3080126722@nixpkgs.nixlore.dev>
+In-Reply-To: <425529@nixpkgs.nixlore.dev>
+References: <425529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425447#issuecomment-3080035185
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425529#issuecomment-3080126722
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There seems to be another issue, too:
-```
-darktable> warning: Skipping impure flag -march=native because NIX_ENFORCE_NO_NATIVE is set
-darktable> [449/938] Building C object nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin/CMakeFiles/lib_darktable.dir/gui/preferences.c.o
-darktable> FAILED: nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin/CMakeFiles/lib_darktable.dir/gui/preferences.c.o
-darktable> /nix/store/7nlf5v84s4p2yhx327j8495yik60qnzh-gcc-wrapper-14.3.0/bin/gcc -DDT_HAVE_SIGNAL_TRACE -DGDK_DISABLE_DEPRECATED -DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_3_24 -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_MIN_REQUIRED -DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_56 -DGTK_DISABLE_DEPRECATED -DGTK_DISABLE_SINGLE_INCLUDES -DHAVE_BUILTIN_CPU_SUPPORTS -DHAVE_CONFIG_H -DHAVE_GMIC -DHAVE_GPHOTO2 -DHAVE_GRAPHICSMAGICK -DHAVE_ICU -DHAVE_IMATH -DHAVE_ISO_CODES -DHAVE_KWALLET -DHAVE_LIBHEIF=1 -DHAVE_LIBJXL -DHAVE_LIBRAW=1 -DHAVE_LIBSECRET -DHAVE_LIBSHARPYUV=1 -DHAVE_MAP -DHAVE_OPENCL -DHAVE_OPENEXR -DHAVE_OPENJPEG -DHAVE_OSMGPSMAP_110_OR_NEWER -DHAVE_OSMGPSMAP_NEWER_THAN_110 -DHAVE_PRINT -DHAVE_VISIBILITY -DHAVE_WEBP -DLIBHEIF_EXPORTS -DLIBRAW_NODLL -DNATIVE_ARCH -DSQLITE_CORE -DSQLITE_ENABLE_ICU -DUSE_COLORDGTK -DUSE_LUA -D_RELEASE -D_XOPEN_SOURCE=700 -Dlib_darktable_EXPORTS -I/build/darktable-5.2.0/build/nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin -I/build/darktable-5.2.0/src -I/build/darktable-5.2.0/src/external/LuaAutoC -I/build/darktable-5.2.0/src/external/whereami/src -I/build/darktable-5.2.0/src/external/LibRaw -isystem /build/darktable-5.2.0/src/external -isystem /build/darktable-5.2.0/src/external/OpenCL -isystem /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0 -isystem /nix/store/syzi2bpl8j599spgvs20xjkjzcw758as-glib-2.84.3/lib/glib-2.0/include -isystem /nix/store/09050l3isnxqyjbsn4qfbq190i6a85bx-gtk+3-3.24.49-dev/include/gtk-3.0 -isystem /nix/store/q3m95l0ifz2k41m6wvl65b6jm731nmcl-at-spi2-core-2.56.2-dev/include/atk-1.0 -isystem /nix/store/x6jyhpliqlaargpkmsrxp3k4fyzchhv5-cairo-1.18.4-dev/include/cairo -isystem /nix/store/sn4ric994isvp1ndp7cpv9zbzwacf2hi-freetype-2.13.3-dev/include/freetype2 -isystem /nix/store/0y0z99w8jjw8s8nw0xxm830jdx6zw3l1-gdk-pixbuf-2.42.12-dev/include/gdk-pixbuf-2.0 -isystem /nix/store/wg83sgg3260ykdydvmqrmn3k6n6qfvqq-pango-1.56.3-dev/include/pango-1.0 -isystem /nix/store/czcbagnihf1f0fgh1jknw1kawjyswa3w-harfbuzz-11.2.1-dev/include/harfbuzz -isystem /nix/store/j2gi38k4h3hr2mrqaqisv774p2kypyqm-libxml2-2.14.4-unstable-2025-06-20-dev/include/libxml2 -isystem /nix/store/pvfn6qvlr1y5yv7ncmm2iflf0pbb460g-lensfun-0.3.4/include/lensfun -isystem /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/gio-unix-2.0 -isystem /nix/store/gl3lkvlsraagawlvmapn310w2cknrwcv-librsvg-2.60.0-dev/include/librsvg-2.0 -isystem /nix/store/zz73nj96wmlgxjj31qbh72j1nw1r3ibs-json-glib-1.10.6-dev/include/json-glib-1.0 -isystem /nix/store/f4c7qzni13hq507qra8ji4wi3kdsm15w-openjpeg-2.5.2-dev/include/openjpeg-2.5 -isystem /nix/store/wca4ypf12y0iga3haaqnbnj66cjdq3pv-libsecret-0.21.7-dev/include/libsecret-1 -isystem /nix/store/9jlw7vww5h9siwxc67s98m5kqblfzpbn-graphicsmagick-1.3.45/include/GraphicsMagick -isystem /nix/store/irabwncbjba1js6fz22gpi01gdkq7ddy-osm-gps-map-1.2.0-dev/include/osmgpsmap-1.0 -isystem /nix/store/d1qy511v3hrwhiizkd8dh0b4sagxc2w8-colord-1.4.6-dev/include/colord-1 -isystem /nix/store/ww346dxb216ldv71bm9106mrrmn4dmmb-colord-gtk-0.3.1-dev/include/colord-1 -isystem /nix/store/jgzsvijls1pvz3gfzkgn2m1wms8878k6-imath-3.1.12/include/Imath -isystem /nix/store/4vfdvyilmhx6i4i688q9qx1cg2qr5kws-openexr-3.3.4-dev/include/OpenEXR -Wall -Wformat -Wformat-security -Wshadow -Wtype-limits -Wvla -Wold-style-declaration -Wmaybe-uninitialized -Wno-unknown-pragmas -Wno-error=varargs -Wno-format-truncation -Wno-error=address-of-packed-member -fopenmp -march=native -msse2 -g -mfpmath=sse -O3 -DNDEBUG -O3 -ffast-math -fno-finite-math-only -fexpensive-optimizations -std=c99 -fPIC -MD -MT nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin/CMakeFiles/lib_darktable.dir/gui/preferences.c.o -MF nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin/CMakeFiles/lib_darktable.dir/gui/preferences.c.o.d -o nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin/CMakeFiles/lib_darktable.dir/gui/preferences.c.o -c /build/darktable-5.2.0/src/gui/preferences.c
-darktable> warning: Skipping impure flag -march=native because NIX_ENFORCE_NO_NATIVE is set
-darktable> In file included from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gobject/gobject.h:30,
-darktable>                  from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gobject/gbinding.h:31,
-darktable>                  from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/glib-object.h:24,
-darktable>                  from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gio/gioenums.h:30,
-darktable>                  from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gio/giotypes.h:30,
-darktable>                  from /nix/store/g9py24z458m8pxfhdzcyx15yyj26idfa-glib-2.84.3-dev/include/glib-2.0/gio/gio.h:28,
-darktable>                  from /nix/store/09050l3isnxqyjbsn4qfbq190i6a85bx-gtk+3-3.24.49-dev/include/gtk-3.0/gdk/gdkapplaunchcontext.h:28,
-darktable>                  from /nix/store/09050l3isnxqyjbsn4qfbq190i6a85bx-gtk+3-3.24.49-dev/include/gtk-3.0/gdk/gdk.h:32,
-darktable>                  from /nix/store/09050l3isnxqyjbsn4qfbq190i6a85bx-gtk+3-3.24.49-dev/include/gtk-3.0/gtk/gtk.h:30,
-darktable>                  from /build/darktable-5.2.0/src/common/utility.h:21,
-darktable>                  from /build/darktable-5.2.0/src/common/darktable.h:46,
-darktable>                  from /build/darktable-5.2.0/src/common/colorlabels.h:21,
-darktable>                  from /build/darktable-5.2.0/src/bauhaus/bauhaus.h:23,
-darktable>                  from /build/darktable-5.2.0/src/gui/preferences.c:22:
-darktable> /build/darktable-5.2.0/build/nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin/preferences_gen.h: In function 'init_tab_generated':
-darktable> /build/darktable-5.2.0/build/nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin/preferences_gen.h:4365:62: error: 'preferences_changed_callback_id325' undeclared (first use in this function); did you mean 'preferences_changed_callback_id324'?
-darktable>  4365 |     g_signal_connect(G_OBJECT(widget), "changed", G_CALLBACK(preferences_changed_callback_id325), labdef);
-darktable>       |                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-darktable> /build/darktable-5.2.0/build/nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin/preferences_gen.h:4365:62: note: each undeclared identifier is reported only once for each function it appears in
-darktable> /build/darktable-5.2.0/build/nix/store/qdpwg745nkih5gvvhjlrqj7q38nyy65a-darktable-5.2.0/bin/preferences_gen.h:4366:63: error: 'preferences_response_callback_id326' undeclared (first use in this function); did you mean 'preferences_response_callback_id126'?
-darktable>  4366 |     g_signal_connect(G_OBJECT(dialog), "response", G_CALLBACK(preferences_response_callback_id326), widget);
-d
-[...]
-```
+## `nixpkgs-review` result for [#425529](https://github.com/NixOS/nixpkgs/pull/425529)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 425529`
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/16327438719
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- animeko
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+
+  :white_check_mark: 21 packages built:
+
+- jetbrains.aqua
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.jdk-no-jcef
+- jetbrains.jdk-no-jcef.debug
+- jetbrains.jdk.debug
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+- jetbrains.writerside
+
+---
+
+Error logs: `x86_64-linux`
+
+animeko
+<pre>setting RPATH to: /nix/store/6vzcxjxa2wlh3p9f5nhbk62bl3q313ri-gcc-14.3.0-lib/lib:/nix/store/fxwmabprl1nyxskbrygqlaps5kwg3fjv-gcc-14.3.0-libgcc/lib
+auto-patchelf: 16 dependencies could not be satisfied
+warn: auto-patchelf ignoring missing libsrt-gnutls.so.1.5 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/access/libaccess_srt_plugin.so
+warn: auto-patchelf ignoring missing libdc1394.so.25 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/access/libdc1394_plugin.so
+warn: auto-patchelf ignoring missing libsrt-gnutls.so.1.5 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/access_output/libaccess_output_srt_plugin.so
+warn: auto-patchelf ignoring missing libspatialaudio.so.0 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/audio_filter/libspatialaudio_plugin.so
+warn: auto-patchelf ignoring missing liba52-0.7.4.so wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/codec/liba52_plugin.so
+warn: auto-patchelf ignoring missing libdca.so.0 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/codec/libdca_plugin.so
+warn: auto-patchelf ignoring missing libFLAC.so.12 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/codec/libflac_plugin.so
+warn: auto-patchelf ignoring missing libtheoraenc.so.1 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/codec/libtheora_plugin.so
+warn: auto-patchelf ignoring missing libtheoradec.so.1 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/codec/libtheora_plugin.so
+warn: auto-patchelf ignoring missing libx265.so.199 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/codec/libx265_plugin.so
+warn: auto-patchelf ignoring missing libmpcdec.so.6 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/demux/libmpc_plugin.so
+warn: auto-patchelf ignoring missing libsidplay2.so.1 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/demux/libsid_plugin.so
+warn: auto-patchelf ignoring missing libresid-builder.so.0 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/demux/libsid_plugin.so
+warn: auto-patchelf ignoring missing liblua5.2.so.0 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/lua/liblua_plugin.so
+warn: auto-patchelf ignoring missing libxml2.so.2 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/app/resources/lib/vlc/plugins/misc/libxml_plugin.so
+error: auto-patchelf could not satisfy dependency libXxf86vm.so.1 wanted by /nix/store/y1y2l8an6hs504j3yd8gc26cszcyd8cc-animeko-4.11.1/lib/runtime/lib/libnativewindow_x11.so
+auto-patchelf failed to find all the required dependencies.
+Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- jetbrains.clion
+- jetbrains.idea-community-src
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+- jetbrains.rider
+- jetbrains.rust-rover
+
+  :white_check_mark: 18 packages built:
+
+- jetbrains.aqua
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-bin)
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.jdk-no-jcef
+- jetbrains.jdk-no-jcef.debug
+- jetbrains.jdk.debug
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.ruby-mine
+- jetbrains.webstorm
+- jetbrains.writerside
+
+---
+
+Error logs: `aarch64-linux`
+
+jetbrains.clion
+<pre>skipping /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/plugins/gateway-plugin/lib/remote-dev-workers/remote-dev-worker-linux-amd64 because it is statically linked
+searching for dependencies of /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/plugins/clion-cwm-plugin/quiche-native/linux-aarch64/libquiche.so
+    libgcc_s.so.1 -> found: /nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+setting RPATH to: /nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+searching for dependencies of /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/plugins/python-ce/helpers/pydev/pydevd_attach_to_process/attach_linux_aarch64.so
+    libstdc++.so.6 -> found: /nix/store/kx9nkhikj7ylvjv0jq1c71i2q1jlwbkr-gcc-14.3.0-lib/lib
+    libgcc_s.so.1 -> found: /nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+setting RPATH to: /nix/store/kx9nkhikj7ylvjv0jq1c71i2q1jlwbkr-gcc-14.3.0-lib/lib:/nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+skipping /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/plugins/python-ce/helpers/pydev/pydevd_attach_to_process/attach_linux_amd64.so because its architecture (x64) differs from target (AArch64)
+skipping /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/plugins/python-ce/helpers/pydev/pydevd_attach_to_process/attach_linux_x86.so because its architecture (x86) differs from target (AArch64)
+skipping /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/plugins/python-ce/helpers/coveragepy_old/coverage/tracer.cpython-310-x86_64-linux-gnu.so because its architecture (x64) differs from target (AArch64)
+searching for dependencies of /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/lib/native/linux-aarch64/libsqliteij.so
+searching for dependencies of /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/lib/pty4j/linux/aarch64/libpty.so
+skipping /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/lib/async-profiler/amd64/libasyncProfiler.so because its architecture (x64) differs from target (AArch64)
+searching for dependencies of /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/lib/async-profiler/aarch64/libasyncProfiler.so
+searching for dependencies of /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/lib/jna/aarch64/libjnidispatch.so
+auto-patchelf: 1 dependencies could not be satisfied
+error: auto-patchelf could not satisfy dependency libxml2.so.2 wanted by /nix/store/zdrcgjp4q7qbmg9agn6zf72r43xklyhm-clion-2025.1.2/clion/bin/lldb/linux/aarch64/lib/liblldb.so
+auto-patchelf failed to find all the required dependencies.
+Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.</pre>
+
+jetbrains.rider
+<pre>searching for dependencies of /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/dotCommon/DotFiles/linux-arm64/libJetBrains.Dpa.CollectorApi.so
+    libgcc_s.so.1 -> found: /nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+setting RPATH to: /nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+skipping /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/gateway-plugin/lib/remote-dev-workers/remote-dev-worker-linux-arm64 because it is statically linked
+skipping /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/gateway-plugin/lib/remote-dev-workers/remote-dev-worker-linux-amd64 because it is statically linked
+skipping /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/dotTrace.dotMemory/DotFiles/linux-x64/JetBrains.Profilers because its architecture (x64) differs from target (AArch64)
+setting interpreter of /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/dotTrace.dotMemory/DotFiles/linux-arm64/JetBrains.Profilers
+searching for dependencies of /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/dotTrace.dotMemory/DotFiles/linux-arm64/JetBrains.Profilers
+    libstdc++.so.6 -> found: /nix/store/kx9nkhikj7ylvjv0jq1c71i2q1jlwbkr-gcc-14.3.0-lib/lib
+    libgcc_s.so.1 -> found: /nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+setting RPATH to: /nix/store/kx9nkhikj7ylvjv0jq1c71i2q1jlwbkr-gcc-14.3.0-lib/lib:/nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+searching for dependencies of /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/dotTrace.dotMemory/DotFiles/linux-arm64/libSkiaSharp.so
+    libfontconfig.so.1 -> found: /nix/store/yvf050d8iah3m8c4ygjxd7jjbclm34wb-fontconfig-2.16.2-lib/lib
+setting RPATH to: /nix/store/yvf050d8iah3m8c4ygjxd7jjbclm34wb-fontconfig-2.16.2-lib/lib
+searching for dependencies of /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/dotTrace.dotMemory/DotFiles/linux-arm64/libHarfBuzzSharp.so
+skipping /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/aspire-plugin/aspire-session-host/aspire-session-host because its architecture (x64) differs from target (AArch64)
+auto-patchelf: 1 dependencies could not be satisfied
+error: auto-patchelf could not satisfy dependency libxml2.so.2 wanted by /nix/store/98c3c49qq235d5jlvny842hngrpa5mjp-rider-2025.1.2/rider/plugins/cidr-debugger-plugin/bin/lldb/linux/aarch64/lib/liblldb.so
+auto-patchelf failed to find all the required dependencies.
+Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.</pre>
+
+jetbrains.rust-rover
+<pre>searching for dependencies of /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/bin/gdb/linux/aarch64/lib/python3.8/lib-dynload/ossaudiodev.cpython-38-aarch64-linux-gnu.so
+searching for dependencies of /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/bin/gdb/linux/aarch64/lib/python3.8/lib-dynload/xxlimited.cpython-38-aarch64-linux-gnu.so
+searching for dependencies of /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/bin/gdb/linux/aarch64/lib/python3.8/lib-dynload/unicodedata.cpython-38-aarch64-linux-gnu.so
+searching for dependencies of /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/bin/gdb/linux/aarch64/lib/python3.8/lib-dynload/_struct.cpython-38-aarch64-linux-gnu.so
+searching for dependencies of /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/lib/native/linux-aarch64/libsqliteij.so
+searching for dependencies of /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/lib/jna/aarch64/libjnidispatch.so
+skipping /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/lib/async-profiler/amd64/libasyncProfiler.so because its architecture (x64) differs from target (AArch64)
+searching for dependencies of /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/lib/async-profiler/aarch64/libasyncProfiler.so
+searching for dependencies of /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/lib/pty4j/linux/aarch64/libpty.so
+skipping /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/plugins/platform-ijent-impl/ijent-aarch64-unknown-linux-musl-release because it is statically linked
+skipping /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/plugins/platform-ijent-impl/ijent-x86_64-unknown-linux-musl-release because its architecture (x64) differs from target (AArch64)
+searching for dependencies of /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/plugins/cwm-plugin/quiche-native/linux-aarch64/libquiche.so
+    libgcc_s.so.1 -> found: /nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+setting RPATH to: /nix/store/fvbzii8fprdizzjrxwh2nhs4jl1b9rfb-gcc-14.3.0-libgcc/lib
+skipping /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/plugins/gateway-plugin/lib/remote-dev-workers/remote-dev-worker-linux-arm64 because it is statically linked
+skipping /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/plugins/gateway-plugin/lib/remote-dev-workers/remote-dev-worker-linux-amd64 because it is statically linked
+auto-patchelf: 1 dependencies could not be satisfied
+error: auto-patchelf could not satisfy dependency libxml2.so.2 wanted by /nix/store/0jb7i88csn999x4d25xfrw4aw8vskjbp-rust-rover-2025.1.3/rust-rover/bin/lldb/linux/aarch64/lib/liblldb.so
+auto-patchelf failed to find all the required dependencies.
+Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.</pre>

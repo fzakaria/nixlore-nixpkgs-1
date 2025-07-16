@@ -1,17 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: make aliases supported for 2 years/4 releases
-Date: Tue, 15 Jul 2025 21:23:14 +0000
-Message-ID: <414656.c3075732800@nixpkgs.nixlore.dev>
-In-Reply-To: <414656@nixpkgs.nixlore.dev>
-References: <414656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdenlive and octave: add to release-cuda
+Date: Wed, 16 Jul 2025 00:42:21 +0000
+Message-ID: <414778.rc2208961395@nixpkgs.nixlore.dev>
+In-Reply-To: <414778.rc2155360320@nixpkgs.nixlore.dev>
+References: <414778@nixpkgs.nixlore.dev> <414778.rc2155360320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414656#issuecomment-3075732800
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414778#discussion_r2208961395
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm definitely in favor of a more clear-cut timeline for this. Ideally there would also be a corresponding timeline to remove throws too but that would expand the scope of this PR.
+> diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+> @@ -90,13 +90,15 @@ let
+> [...]
+>        lightgbm = linux;
+>        llama-cpp = linux;
+>        meshlab = linux;
+>        mistral-rs = linux;
+>        monado = linux; # Failed in https://github.com/NixOS/nixpkgs/pull/233581
+>        noisetorch = linux;
+>        obs-studio-plugins.obs-backgroundremoval = linux;
+> +      octave = linux; # because depend on SuiteSparse which need rebuild when cuda enabled
 
-I propose we keep throws for an additional two years, to prevent the case where someone bumps nixpkgs ahead by two+ years then running into horrible to diagnose issues due to some package having been dropped then replaced by something different using the same name.
+I think using `octave` is fine.

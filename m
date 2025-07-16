@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tsm-client: 8.1.25.0 -> 8.1.27.0, drop old migration code
-Date: Mon, 14 Jul 2025 18:26:28 +0000
-Message-ID: <387363.c3070558529@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 20:19:54 +0000
+Message-ID: <387363.c3080305863@nixpkgs.nixlore.dev>
 In-Reply-To: <387363@nixpkgs.nixlore.dev>
 References: <387363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363#issuecomment-3070558529
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387363#issuecomment-3080305863
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/115
+I'm not familiar with the changes in the 1st commit, but it doesn't look too bad, so I'll take the risk and merge this :).

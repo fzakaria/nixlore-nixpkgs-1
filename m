@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gibo: 1.0.6 -> 3.0.14
-Date: Wed, 16 Jul 2025 14:53:13 +0000
-Message-ID: <422670.rc2210667106@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 14:54:34 +0000
+Message-ID: <422670.rc2210670469@nixpkgs.nixlore.dev>
 In-Reply-To: <422670.rc2210666047@nixpkgs.nixlore.dev>
 References: <422670@nixpkgs.nixlore.dev> <422670.rc2210666047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422670#discussion_r2210667106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422670#discussion_r2210670469
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''
 > +  );
 
-Emulator is good though, keep that if it works!
+just wanted to make sure you understand why this is a thing

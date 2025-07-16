@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "alexstaeding" <alexstaeding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdenlive and octave: add to release-cuda
-Date: Wed, 16 Jul 2025 00:42:32 +0000
-Message-ID: <414778.r3022715818@nixpkgs.nixlore.dev>
-In-Reply-To: <414778@nixpkgs.nixlore.dev>
-References: <414778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 0.12.6 -> 0.17.0
+Date: Wed, 16 Jul 2025 13:44:23 +0000
+Message-ID: <414929.c3078703074@nixpkgs.nixlore.dev>
+In-Reply-To: <414929@nixpkgs.nixlore.dev>
+References: <414929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414778#pullrequestreview-3022715818
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414929#issuecomment-3078703074
+X-GitHub-Login: alexstaeding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+@onny @jlbribeiro is there anything missing for this to be merged?

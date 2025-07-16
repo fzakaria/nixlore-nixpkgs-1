@@ -1,27 +1,16 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-container-toolkit: reintroduce nvidia runtime wrappers
-Date: Wed, 16 Jul 2025 20:16:45 +0000
-Message-ID: <421088.rc2211499877@nixpkgs.nixlore.dev>
-In-Reply-To: <421088.rc2211451540@nixpkgs.nixlore.dev>
-References: <421088@nixpkgs.nixlore.dev> <421088.rc2211451540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 6.3.1 -> 6.4.0
+Date: Wed, 16 Jul 2025 22:48:30 +0000
+Message-ID: <421307.c3081600451@nixpkgs.nixlore.dev>
+In-Reply-To: <421307@nixpkgs.nixlore.dev>
+References: <421307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421088#discussion_r2211499877
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421307#issuecomment-3081600451
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-> @@ -286,11 +286,7 @@ in
-> [...]
->          };
->  
-> -        path =
-> -          [ pkgs.kmod ]
-> -          ++ optional (cfg.storageDriver == "zfs") pkgs.zfs
-> -          ++ optional cfg.enableNvidia pkgs.nvidia-docker
-> -          ++ cfg.extraPackages;
-> +        path = [ pkgs.kmod ] ++ optional (cfg.storageDriver == "zfs") pkgs.zfs ++ cfg.extraPackages;
-
-Updated!
+Successfully created backport PR for `release-25.05`:
+- #425944

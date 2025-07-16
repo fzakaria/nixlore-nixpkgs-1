@@ -1,21 +1,22 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: replace use of system mkdir, ln, and sh binaries
-Date: Wed, 16 Jul 2025 18:18:39 +0000
-Message-ID: <421414.c3079759526@nixpkgs.nixlore.dev>
-In-Reply-To: <421414@nixpkgs.nixlore.dev>
-References: <421414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librenms-agent: init, nixos/librenms-agent: init
+Date: Wed, 16 Jul 2025 18:45:12 +0000
+Message-ID: <421228.rc2211286378@nixpkgs.nixlore.dev>
+In-Reply-To: <421228.rc2196218045@nixpkgs.nixlore.dev>
+References: <421228@nixpkgs.nixlore.dev> <421228.rc2196218045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421414#issuecomment-3079759526
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421228#discussion_r2211286378
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's another reference to `/bin/mkdir` in xcformatter: https://github.com/facebookarchive/xcbuild/blob/dbaee552d2f13640773eb1ad3c79c0d2aca7229c/Libraries/xcformatter/Sources/DefaultFormatter.cpp#L176
-> 
-> 
-> 
-> Should we replace it too? Otherwise this looks good to me.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -754,6 +754,7 @@ in
+>    lemmy = runTest ./lemmy.nix;
+>    libinput = runTest ./libinput.nix;
+>    librenms = runTest ./librenms.nix;
+> +  librenms-agent = handleTest ./librenms-agent.nix { };
 
-No, that's just a string printed to stdout to represent the job. It doesn't actually run that.
+I will try to implement your suggestions but don't know yet when I will find time for it.

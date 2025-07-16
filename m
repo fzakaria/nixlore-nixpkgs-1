@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "drako-esoteric" <drako-esoteric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.jdd-nvim: use correct package
-Date: Wed, 16 Jul 2025 17:14:23 +0000
-Message-ID: <425195.merged.1752686063@nixpkgs.nixlore.dev>
-In-Reply-To: <425195@nixpkgs.nixlore.dev>
-References: <425195@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: scanmem
+Date: Wed, 16 Jul 2025 17:29:42 +0000
+Message-ID: <425430.c3079568054@nixpkgs.nixlore.dev>
+In-Reply-To: <425430@nixpkgs.nixlore.dev>
+References: <425430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425195
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425430#issuecomment-3079568054
+X-GitHub-Login: drako-esoteric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aee423c03484af101105b7b789b4233a3206d65.
+@christo-auer @Vazgen005 For the time being, you could use the `gimp3` package instead of the `gimp` package. This worked for me.

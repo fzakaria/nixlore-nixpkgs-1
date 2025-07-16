@@ -1,27 +1,23 @@
 From: "ahbrosha" <ahbrosha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Enable Virtualbox guest additions for AARCH64
-Date: Wed, 16 Jul 2025 14:53:22 +0000
-Message-ID: <420556.rc2210667432@nixpkgs.nixlore.dev>
-In-Reply-To: <420556.rc2209178100@nixpkgs.nixlore.dev>
-References: <420556@nixpkgs.nixlore.dev> <420556.rc2209178100@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 14:53:54 +0000
+Message-ID: <420556.rc2210668704@nixpkgs.nixlore.dev>
+In-Reply-To: <420556.rc2209225154@nixpkgs.nixlore.dev>
+References: <420556@nixpkgs.nixlore.dev> <420556.rc2209225154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420556#discussion_r2210667432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420556#discussion_r2210668704
 X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
-> @@ -76,13 +77,17 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  patches = [ ./guest-additions-aarch64-fix.patch ];
-> +
->    postPatch = ''
->      set -x
->      sed -e 's@MKISOFS --version@MKISOFS -version@' \
->          -e 's@CXX_FLAGS="\(.*\)"@CXX_FLAGS="-std=c++17 \1"@' \
->          -i configure
->      ls kBuild/bin/linux.x86/k* tools/linux.x86/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2
+> @@ -142,7 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      sed -e 's@PKG_CONFIG_PATH=.*@PKG_CONFIG_PATH=${glib.dev}/lib/pkgconfig @' \
+>        -i AutoConfig.kmk
+> -    sed -e 's@arch/x86/@@' \
+> +    sed -e 's@arch/${if stdenv.hostPlatform.isAarch64 then "arm64" else "x86"}/@@' \
 
-Good point, changed it.
+I thought it was necessary, but I double checked and it works without it. Reverted it.

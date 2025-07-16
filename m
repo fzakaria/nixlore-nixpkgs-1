@@ -1,19 +1,335 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 138.0.7204.100 -> 138.0.7204.157
-Date: Wed, 16 Jul 2025 08:46:27 +0000
-Message-ID: <425548.c3077585336@nixpkgs.nixlore.dev>
-In-Reply-To: <425548@nixpkgs.nixlore.dev>
-References: <425548@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: playwright-driver.browsers
+Date: Wed, 16 Jul 2025 08:58:52 +0000
+Message-ID: <425505.c3077625894@nixpkgs.nixlore.dev>
+In-Reply-To: <425505@nixpkgs.nixlore.dev>
+References: <425505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425548#issuecomment-3077585336
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425505#issuecomment-3077625894
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chromium-unwrapped fails build:
+@kalekseev is it just because you rely on the pre-build version that is build with libjxl, or due to a fundamental issue is recent versions of libjxl?
 
-`FAILED: gen/v8/embedded.S snapshot_blob.bin 
-python3 ../../v8/tools/run.py ./mksnapshot --turbo_instruction_scheduling --stress-turbo-late-spilling --target_os=linux --target_arch=arm64 --embedded_src gen/v8/embedded.S --predictable --no-use-ic --turbo-elide-frames --embedded_variant Default --random-seed 314159265 --startup_blob snapshot_blob.bin --no-native-code-counters --concurrent-builtin-generation --concurrent-turbo>
-Return code is -5`
+So I tried to copy the definition of libjxl that was existing in the latest upgrade https://github.com/NixOS/nixpkgs/commit/a09e851dc4f6327d847c8a6a2f34e82317b534d6, giving:
+```
+{
+  lib,
+  stdenv,
+  fetchzip,
+  fetchFromGitHub,
+  makeWrapper,
+  autoPatchelfHook,
+  patchelfUnstable,
+  fetchpatch,
+  libjxl,
+  brotli,
+  asciidoc,
+  at-spi2-atk,
+  cmake,
+  cairo,
+  doxygen,
+  flite,
+  fontconfig,
+  freetype,
+  gdk-pixbuf,
+  giflib,
+  glib,
+  glib-networking,
+  gperftools,
+  graphviz,
+  gst_all_1,
+  gtest,
+  harfbuzz,
+  harfbuzzFull,
+  icu70,
+  lcms,
+  lcms2,
+  libavif,
+  libdrm,
+  libepoxy,
+  libevent,
+  libgcc,
+  libgcrypt,
+  libgpg-error,
+  libhwy,
+  libjpeg,
+  libjpeg8,
+  libopus,
+  libpng,
+  libsoup_3,
+  libtasn1,
+  libvpx,
+  libwebp,
+  libwpe,
+  libwpe-fdo,
+  libxkbcommon,
+  libxml2,
+  libxslt,
+  libgbm,
+  openexr_3,
+  pkg-config,
+  python3,
+  sqlite,
+  systemdLibs,
+  wayland-scanner,
+  woff2,
+  zlib,
+  suffix,
+  revision,
+  system,
+  throwSystem,
+}:
+let
+  suffix' =
+    if lib.hasPrefix "linux" suffix then
+      "ubuntu-22.04" + (lib.removePrefix "linux" suffix)
+    else if lib.hasPrefix "mac" suffix then
+      "mac-14" + (lib.removePrefix "mac" suffix)
+    else
+      suffix;
+  libvpx' = libvpx.overrideAttrs (
+    finalAttrs: previousAttrs: {
+      version = "1.12.0";
+      src = fetchFromGitHub {
+        owner = "webmproject";
+        repo = finalAttrs.pname;
+        rev = "v${finalAttrs.version}";
+        sha256 = "sha256-9SFFE2GfYYMgxp1dpmL3STTU2ea1R5vFKA1L0pZwIvQ=";
+      };
+    }
+  );
+  libavif' = libavif.overrideAttrs (
+    finalAttrs: previousAttrs: {
+      version = "0.9.3";
+      src = fetchFromGitHub {
+        owner = "AOMediaCodec";
+        repo = finalAttrs.pname;
+        rev = "v${finalAttrs.version}";
+        hash = "sha256-ME/mkaHhFeHajTbc7zhg9vtf/8XgkgSRu9I/mlQXnds=";
+      };
+      postPatch = "";
+      patches = [ ];
+    }
+  );
+
+  libjxl' = stdenv.mkDerivation rec {
+    pname = "libjxl";
+    version = "0.8.2";
+
+    outputs = [
+      "out"
+      "dev"
+    ];
+
+    src = fetchFromGitHub {
+      owner = "libjxl";
+      repo = "libjxl";
+      rev = "v${version}";
+      hash = "sha256-I3PGgh0XqRkCFz7lUZ3Q4eU0+0GwaQcVb6t4Pru1kKo=";
+      fetchSubmodules = true;
+    };
+
+    strictDeps = true;
+
+    patches = [
+      # Add missing <atomic> content to fix gcc compilation for RISCV architecture
+      # https://github.com/libjxl/libjxl/pull/2211
+      (fetchpatch {
+        url = "https://github.com/libjxl/libjxl/commit/22d12d74e7bc56b09cfb1973aa89ec8d714fa3fc.patch";
+        hash = "sha256-X4fbYTMS+kHfZRbeGzSdBW5jQKw8UN44FEyFRUtw0qo=";
+      })
+    ];
+
+
+    nativeBuildInputs = [
+      cmake
+      pkg-config
+      gdk-pixbuf
+      makeWrapper
+      asciidoc
+      doxygen
+      python3
+    ];
+
+    depsBuildBuild = [
+      graphviz
+    ];
+
+    # Functionality not currently provided by this package
+    # that the cmake build can apparently use:
+    #     OpenGL/GLUT (for Examples -> comparison with sjpeg)
+    #     viewer (see `cmakeFlags`)
+    #     plugins like for GDK and GIMP (see `cmakeFlags`)
+
+    # Vendored libraries:
+    # `libjxl` currently vendors many libraries as git submodules that they
+    # might patch often (e.g. test/gmock, see
+    # https://github.com/NixOS/nixpkgs/pull/103160#discussion_r519487734).
+    # When it has stabilised in the future, we may want to tell the build
+    # to use use nixpkgs system libraries.
+
+    # As of writing, libjxl does not point out all its dependencies
+    # conclusively in its README or otherwise; they can best be determined
+    # by checking the CMake output for "Could NOT find".
+    buildInputs = [
+      lcms2
+      giflib
+      gperftools # provides `libtcmalloc`
+      gtest
+      libjpeg
+      libpng
+      libwebp
+      gdk-pixbuf
+      openexr_3
+      zlib
+    ];
+
+    propagatedBuildInputs = [
+      brotli
+      libhwy
+    ];
+
+    cmakeFlags =
+      [
+        # For C dependencies like brotli, which are dynamically linked,
+        # we want to use the system libraries, so that we don't have to care about
+        # installing their .so files generated by this build.
+        # The other C++ dependencies are statically linked in, so there
+        # using the vendorered ones is easier.
+        "-DJPEGXL_FORCE_SYSTEM_BROTLI=ON"
+
+        # Use our version of highway, though it is still statically linked in
+        "-DJPEGXL_FORCE_SYSTEM_HWY=ON"
+
+        # Use our version of gtest
+        "-DJPEGXL_FORCE_SYSTEM_GTEST=ON"
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isStatic [
+        "-DJPEGXL_STATIC=ON"
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isAarch32 [
+        "-DJPEGXL_FORCE_NEON=ON"
+      ];
+
+    CXXFLAGS = lib.optionalString stdenv.hostPlatform.isAarch32 "-mfp16-format=ieee";
+
+    # FIXME x86_64-darwin:
+    # https://github.com/NixOS/nixpkgs/pull/204030#issuecomment-1352768690
+    doCheck = with stdenv; !(hostPlatform.isi686 || isDarwin && isx86_64);
+
+    meta = with lib; {
+      homepage = "https://github.com/libjxl/libjxl";
+      description = "JPEG XL image format reference implementation";
+      license = licenses.bsd3;
+      maintainers = with maintainers; [ nh2 ];
+      platforms = platforms.all;
+    };
+  };
+
+  webkit-linux = stdenv.mkDerivation {
+    name = "playwright-webkit";
+    src = fetchzip {
+      url = "https://playwright.azureedge.net/builds/webkit/${revision}/webkit-${suffix'}.zip";
+      stripRoot = false;
+      hash =
+        {
+          x86_64-linux = "sha256-lwH783B3/laqw0IdGBnVzvySRoF0AwZsSolaqUKmsM4=";
+          aarch64-linux = "sha256-qtvP0bc5rcZcz6SqigfdrjhTWEmvT4k11I1GW1Eoj/Q=";
+        }
+        .${system} or throwSystem;
+    };
+
+    nativeBuildInputs = [
+      autoPatchelfHook
+      patchelfUnstable
+      makeWrapper
+    ];
+    buildInputs = [
+      at-spi2-atk
+      cairo
+      flite
+      fontconfig.lib
+      freetype
+      glib
+      brotli
+      libjxl'
+      gst_all_1.gst-plugins-bad
+      gst_all_1.gst-plugins-base
+      gst_all_1.gstreamer
+      harfbuzz
+      harfbuzzFull
+      icu70
+      lcms
+      libavif'
+      libdrm
+      libepoxy
+      libevent
+      libgcc.lib
+      libgcrypt
+      libgpg-error
+      libjpeg8
+      libopus
+      libpng
+      libsoup_3
+      libtasn1
+      libwebp
+      libwpe
+      libwpe-fdo
+      libvpx'
+      libxml2
+      libxslt
+      libgbm
+      sqlite
+      systemdLibs
+      wayland-scanner
+      woff2.lib
+      libxkbcommon
+      zlib
+    ];
+
+    patchelfFlags = [ "--no-clobber-old-sections" ];
+    buildPhase = ''
+      cp -R . $out
+
+      # remove unused gtk browser
+      rm -rf $out/minibrowser-gtk
+      # remove bundled libs
+      rm -rf $out/minibrowser-wpe/sys
+
+      # TODO: still fails on ubuntu trying to find libEGL_mesa.so.0
+      wrapProgram $out/minibrowser-wpe/bin/MiniBrowser \
+        --prefix GIO_EXTRA_MODULES ":" "${glib-networking}/lib/gio/modules/" \
+        --prefix LD_LIBRARY_PATH ":" $out/minibrowser-wpe/lib
+
+    '';
+
+    preFixup = ''
+      # Fix libxml2 breakage. See https://github.com/NixOS/nixpkgs/pull/396195#issuecomment-2881757108
+      mkdir -p "$out/lib"
+      ln -s "${lib.getLib libxml2}/lib/libxml2.so" "$out/lib/libxml2.so.2"
+    '';
+  };
+  webkit-darwin = fetchzip {
+    url = "https://playwright.azureedge.net/builds/webkit/${revision}/webkit-${suffix'}.zip";
+    stripRoot = false;
+    hash =
+      {
+        x86_64-darwin = "sha256-p1+Pk+Zhf2OPEmEWCEd0tA7CdoMcOgYp69SnQXufFJ0=";
+        aarch64-darwin = "sha256-tEfKvJuGe4htZLSOn94eKeBtWXYkjl73iJSY4BWJMKo=";
+      }
+      .${system} or throwSystem;
+  };
+in
+{
+  x86_64-linux = webkit-linux;
+  aarch64-linux = webkit-linux;
+  x86_64-darwin = webkit-darwin;
+  aarch64-darwin = webkit-darwin;
+}
+.${system} or throwSystem
+```
+but I still get the exact same error… So maybe it has to do with a change in  more fundamental level, e.g. gcc/ld/…

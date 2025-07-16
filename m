@@ -1,15 +1,15 @@
-From: "hey2022" <hey2022@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbutler: 0.14.19 -> 0.15.2
-Date: Wed, 16 Jul 2025 14:42:44 +0000
-Message-ID: <424156.c3078925807@nixpkgs.nixlore.dev>
-In-Reply-To: <424156@nixpkgs.nixlore.dev>
-References: <424156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop d-xo
+Date: Wed, 16 Jul 2025 14:44:37 +0000
+Message-ID: <424419.c3078935598@nixpkgs.nixlore.dev>
+In-Reply-To: <424419@nixpkgs.nixlore.dev>
+References: <424419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424156#issuecomment-3078925807
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424419#issuecomment-3078935598
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict caused by #425149
+I unfortunately no longer have time to actively maintain in nixpkgs. Agree to please remove me. Apologies for the inactivity.

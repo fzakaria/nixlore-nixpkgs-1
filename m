@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odoorpc: init at 0.10.1
-Date: Sun, 06 Jul 2025 17:41:33 +0000
-Message-ID: <375506.r2991534180@nixpkgs.nixlore.dev>
-In-Reply-To: <375506@nixpkgs.nixlore.dev>
-References: <375506@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Betterbird
+Date: Wed, 16 Jul 2025 17:36:58 +0000
+Message-ID: <375417.closed.1752687418@nixpkgs.nixlore.dev>
+In-Reply-To: <375417@nixpkgs.nixlore.dev>
+References: <375417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375506#pullrequestreview-2991534180
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375417
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed as not planned.

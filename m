@@ -1,15 +1,27 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "ahbrosha" <ahbrosha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-tuwunel: init at 1.2.0
-Date: Wed, 16 Jul 2025 13:01:53 +0000
-Message-ID: <420740.c3078495980@nixpkgs.nixlore.dev>
-In-Reply-To: <420740@nixpkgs.nixlore.dev>
-References: <420740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Enable Virtualbox guest additions for AARCH64
+Date: Wed, 16 Jul 2025 14:53:22 +0000
+Message-ID: <420556.rc2210667432@nixpkgs.nixlore.dev>
+In-Reply-To: <420556.rc2209178100@nixpkgs.nixlore.dev>
+References: <420556@nixpkgs.nixlore.dev> <420556.rc2209178100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420740#issuecomment-3078495980
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420556#discussion_r2210667432
+X-GitHub-Login: ahbrosha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not blocking, but I'm not going to spend any time reviewing jzk software
+> diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
+> @@ -76,13 +77,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  patches = [ ./guest-additions-aarch64-fix.patch ];
+> +
+>    postPatch = ''
+>      set -x
+>      sed -e 's@MKISOFS --version@MKISOFS -version@' \
+>          -e 's@CXX_FLAGS="\(.*\)"@CXX_FLAGS="-std=c++17 \1"@' \
+>          -i configure
+>      ls kBuild/bin/linux.x86/k* tools/linux.x86/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2
+
+Good point, changed it.

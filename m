@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/searx: use envsubst instead of sed for reading environment variables
-Date: Wed, 16 Jul 2025 14:34:01 +0000
-Message-ID: <419149.c3078883874@nixpkgs.nixlore.dev>
-In-Reply-To: <419149@nixpkgs.nixlore.dev>
-References: <419149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.1.21 -> 2.2.0
+Date: Wed, 16 Jul 2025 15:59:52 +0000
+Message-ID: <419277.r3025716339@nixpkgs.nixlore.dev>
+In-Reply-To: <419277@nixpkgs.nixlore.dev>
+References: <419277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419149#issuecomment-3078883874
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419277#pullrequestreview-3025716339
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please only merge this after #346777 got merged. I do not really want to rebase that again 😅
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419277`
+Commit: `6a77abb2c75551f77432a46be07ab57e75a4876a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- kotlin
+- pkl
+
+Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>

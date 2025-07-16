@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1750924878-gfee7d7 -> 0.0.1752566512-ga67426
-Date: Wed, 16 Jul 2025 09:07:50 +0000
-Message-ID: <425372.c3077656302@nixpkgs.nixlore.dev>
-In-Reply-To: <425372@nixpkgs.nixlore.dev>
-References: <425372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfid: 0.2.8 -> 0.2.10
+Date: Wed, 16 Jul 2025 09:08:05 +0000
+Message-ID: <425378.merged.1752656885@nixpkgs.nixlore.dev>
+In-Reply-To: <425378@nixpkgs.nixlore.dev>
+References: <425378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425372#issuecomment-3077656302
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425378
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 1488f01d1b47aad0ce08abfb37345b72067a0a7b.

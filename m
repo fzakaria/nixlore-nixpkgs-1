@@ -1,19 +1,21 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
-Date: Wed, 16 Jul 2025 16:31:44 +0000
-Message-ID: <425516.c3079386758@nixpkgs.nixlore.dev>
-In-Reply-To: <425516@nixpkgs.nixlore.dev>
-References: <425516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/REVIEWING: Init nixpkgs review checklist
+Date: Wed, 16 Jul 2025 16:43:01 +0000
+Message-ID: <425491.rc2210946750@nixpkgs.nixlore.dev>
+In-Reply-To: <425491.patch.42616b305966@nixpkgs.nixlore.dev>
+References: <425491@nixpkgs.nixlore.dev> <425491.patch.42616b305966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#issuecomment-3079386758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425491#discussion_r2210946750
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW (Darwin team hat on) I think we could get rid of the `sandbox` question at least.
+> diff --git a/pkgs/REVIEWING.md b/pkgs/REVIEWING.md
+> @@ -0,0 +1,7 @@
+> +# Nixpkgs Review Checklist
+> +
+> +This is a list of things to look out for when reviewing PRs. A PR satisfying all of these points doesn't mean it's suitable to be merged, nor does failing a point mean it's unsuitable, rather this is meant to help centralize the list that every nixpkgs reviewer eventually starts to make. More important entries should be towards the top, even if they are only relevant to very few PRs (use your best judgment). This is not to duplicate the various contributing guidelines, although items such as "If the PR touches files in `pkgs/development/python-modules`, review `doc/languages-frameworks/python.section.md`" are useful, as these files change over time and reminders to review them are useful.
 
-Already part of my PR that I just opened: #425831
-
-To be clear - I don't intend to replace *this* PR. I think we should shorten the template drastically first and *then* go in the direction of this PR and put even more structure and priority into the TODO list.
+Please use "one sentence per line" rule, this will make *reviewing* :) much easier. Also it's somewhere in the contribution guidelines (doc/README.md, I think).

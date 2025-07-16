@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.nicegui: 2.20.0 -> 2.21.1
-Date: Wed, 16 Jul 2025 21:15:28 +0000
-Message-ID: <425504.r3026926620@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 21:15:39 +0000
+Message-ID: <425504.merged.1752700539@nixpkgs.nixlore.dev>
 In-Reply-To: <425504@nixpkgs.nixlore.dev>
 References: <425504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425504#pullrequestreview-3026926620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425504
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 29ce02a09860943c79b25510cb80697a296444cb.

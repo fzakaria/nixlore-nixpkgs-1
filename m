@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcollectd: migrate to by-name
-Date: Wed, 16 Jul 2025 17:50:32 +0000
-Message-ID: <425546.merged.1752688232@nixpkgs.nixlore.dev>
-In-Reply-To: <425546@nixpkgs.nixlore.dev>
-References: <425546@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jetbrains.jdk
+Date: Wed, 16 Jul 2025 18:01:44 +0000
+Message-ID: <425328.c3079698199@nixpkgs.nixlore.dev>
+In-Reply-To: <425328@nixpkgs.nixlore.dev>
+References: <425328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425328#issuecomment-3079698199
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9363d6cab53f5b5a214500eda05b5071e5ba23cc.
+see https://github.com/NixOS/nixpkgs/pull/425529#issuecomment-3077082175 and https://github.com/NixOS/nixpkgs/pull/394674#issuecomment-3073374056

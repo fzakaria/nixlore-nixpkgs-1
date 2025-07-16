@@ -1,29 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
-Date: Wed, 16 Jul 2025 15:37:09 +0000
-Message-ID: <425516.c3079184819@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 15:45:40 +0000
+Message-ID: <425516.c3079218501@nixpkgs.nixlore.dev>
 In-Reply-To: <425516@nixpkgs.nixlore.dev>
 References: <425516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#issuecomment-3079184819
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#issuecomment-3079218501
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This boils down to "the template is too long and I would like to focus some parts more".
+> And this PR is a net-plus of 13 lines. Nobody reads through this right now, and even fewer people will read through it afterwards.
 
-Your answer is: Let's add more stuff to it, so that what you consider more important is more visible.
+It really does not add anything, except a comment. The goal of this PR is to make the most important stuff visible at the top, so that it's less overwhelming to newer maintainers. 
 
-But I say: If there's other stuff that is not as important, let's remove that instead. This also creates focus.
+I completely agree with this idea as the nixpkgs PR template can be scary if it's your first time, and a lot of these checkboxes (ie. 80% of them) are so highly specific that they only matter if you update a module, documentation etc. While sure, we can cut down the amount of checks in the PR, I think this is really solid, and makes the most important stuff easily accessible by maintainers.
 
-I absolutely understand your frustration about bikeshedding things to death. But what happens here is exactly what happens all the time, in the contribution docs, everywhere: To make everyone happy, these docs tend to be written in a way that tries to include as many different scenarios, viewpoints, considerations etc. - then filled with a few more relativizations like "most of the time", "sometimes", "not always"... and we end up with something that makes every bikeshedder a bit happy so that they are OK with it - but leaves those who actually have to read it behind. It just ends up being way too long!
+The current PR template has no hierarchy, and everything is shoved in an overly complex bullet points list that barely anybody ever uses. Cutting down would be orthogonal to this PR, and I think this needs to be done ASAP so that we can stop scaring away newcomers.
 
-I mean.. just consider a very basic visual thing. This is how it looks like when creating a PR:
+> Many authors just don't even bother to scroll down. 
 
-https://github.com/user-attachments/assets/e1d263c1-8c18-442b-882c-f518b36bc410
+Hence why it makes sense to move the important checkboxes at the top..? I don't understand your point. This goes in your direction if anything.
 
-Many authors just don't even bother to scroll down. They won't even be able to tell that you re-ordered some things there. They wouldn't care. There are sooo many PRs where no boxes are checked, no text is written, nothing.
+> There are sooo many PRs where no boxes are checked, no text is written, nothing
 
-Imho, before we can add new stuff, we really need to cut down on the existing things. No worries, I'm not just complaining, I am currently preparing a PR to remove as much stuff as possible - I want this to progress, too.
+Again, another reason why we **need** to put the important checkboxes at the top. Most of your concerns would actually be solved by @llakala's proposal.

@@ -1,17 +1,29 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/msmtp: add package option
-Date: Wed, 16 Jul 2025 05:59:57 +0000
-Message-ID: <425532.r3023248186@nixpkgs.nixlore.dev>
-In-Reply-To: <425532@nixpkgs.nixlore.dev>
-References: <425532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toml2nix-py: init at 1.0.0
+Date: Wed, 16 Jul 2025 06:02:25 +0000
+Message-ID: <425515.rc2209328558@nixpkgs.nixlore.dev>
+In-Reply-To: <425515.patch.296b2f31f9ae@nixpkgs.nixlore.dev>
+References: <425515@nixpkgs.nixlore.dev> <425515.patch.296b2f31f9ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425532#pullrequestreview-3023248186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425515#discussion_r2209328558
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/to/toml2nix-py/package.nix b/pkgs/by-name/to/toml2nix-py/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  pname = "toml2nix-py";
+> +  version = "1.0.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "erooke";
+> +    repo = "toml2nix";
+> +    rev = "v${version}";
 
-Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
+```suggestion
+    tag = "v${version}";
+```

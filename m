@@ -1,27 +1,15 @@
-From: "ilsubyeega" <ilsubyeega@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] figma-agent: 0.3.2 -> 0.3.2-unstable-2024-11-16
-Date: Wed, 16 Jul 2025 00:03:12 +0000
-Message-ID: <423149.rc2208928639@nixpkgs.nixlore.dev>
-In-Reply-To: <423149.rc2208899060@nixpkgs.nixlore.dev>
-References: <423149@nixpkgs.nixlore.dev> <423149.rc2208899060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: disable flaky test_non_unicode_filename test
+Date: Wed, 16 Jul 2025 06:43:23 +0000
+Message-ID: <423094.c3077108793@nixpkgs.nixlore.dev>
+In-Reply-To: <423094@nixpkgs.nixlore.dev>
+References: <423094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423149#discussion_r2208928639
-X-GitHub-Login: ilsubyeega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423094#issuecomment-3077108793
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/figma-agent/package.nix b/pkgs/by-name/fi/figma-agent/package.nix
-> @@ -6,23 +6,19 @@
-> [...]
-> +  version = "0.3.2-unstable-2024-11-16";
->  
->    src = fetchFromGitHub {
->      owner = "neetly";
->      repo = "figma-agent-linux";
-> -    tag = version;
-> -    sha256 = "sha256-iXLQOc8gomOik+HIIoviw19II5MD6FM0W5DT3aqtIcM=";
-> +    rev = "main";
-
-checked, fixed.
+Ping @danielfullmer @dezgeg @RaitoBezarius any chance you'd be able to take a look at this change?

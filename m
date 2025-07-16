@@ -1,19 +1,27 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.99 -> 0.9.100
-Date: Wed, 16 Jul 2025 09:25:46 +0000
-Message-ID: <424222.r3023965127@nixpkgs.nixlore.dev>
-In-Reply-To: <424222@nixpkgs.nixlore.dev>
-References: <424222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.65 -> 1.0.66
+Date: Wed, 16 Jul 2025 09:29:20 +0000
+Message-ID: <424238.c3077740339@nixpkgs.nixlore.dev>
+In-Reply-To: <424238@nixpkgs.nixlore.dev>
+References: <424238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424222#pullrequestreview-3023965127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424238#issuecomment-3077740339
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Command: `nixpkgs-review pr 424238`
+Commit: `55b7eea21aff422a42e76cb44b0926d715623303`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-tally

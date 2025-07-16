@@ -1,27 +1,33 @@
-From: "kilisei" <kilisei@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jdk8
-Date: Tue, 15 Jul 2025 23:39:49 +0000
-Message-ID: <425323.c3076076484@nixpkgs.nixlore.dev>
-In-Reply-To: <425323@nixpkgs.nixlore.dev>
-References: <425323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
+Date: Wed, 16 Jul 2025 00:03:04 +0000
+Message-ID: <425530.rc2208928543@nixpkgs.nixlore.dev>
+In-Reply-To: <425530.rc2208742749@nixpkgs.nixlore.dev>
+References: <425530@nixpkgs.nixlore.dev> <425530.rc2208742749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425323#issuecomment-3076076484
-X-GitHub-Login: kilisei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2208928543
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> thanks a lot for your help! [@limwa](https://github.com/limwa) i ended up settling on replacing jdk8 with openjdk8-bootstrap (temurin-bin) with
-> 
-> nixpkgs.overlays = [
->   (final: prev: {
->     jdk8 = final.openjdk8-bootstrap;
->   })
-> ];
-> 
-> as that seems to get minecraft beta to launch and work fine afaict and nix didn't complain. btw you actually missed a } before ) so using just your snippet failed with a syntax error otherwise it's perfect
-> 
-> and thanks for explaining [@magneticflux-](https://github.com/magneticflux-) and sorry about my silliness
+> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-RCViLK66/NnU/8rAnkjTOJhGw+SuvMnwMk6JRnylGdM=";
+> +    fetchSubmodules = true;
+> +    deepClone = true;
+> +  };
+> +
+> +  build-system = [
+> +    setuptools
 
-Thanks this worked for me
+> It's challenging to feel respected when I dedicate over five hours to a package declaration, only to receive feedback in a review that dismisses it as 'you can change it. But it's also just a matter of interpretation.
+
+I'm sorry, it wasn't my intention at all to come across disrespectful. 
+
+> only to receive feedback in a review that dismisses it as 'you can change it. But it's also just a matter of interpretation.'
+
+The problem is that there is no one way to do things; I'm not that experienced of a maintainer and therefore do not dare having too strong of an opinion on things like this.

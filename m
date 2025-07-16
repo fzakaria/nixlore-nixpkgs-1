@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kraken2: init at 2.1.5
-Date: Wed, 16 Jul 2025 11:25:19 +0000
-Message-ID: <402555.c3078138691@nixpkgs.nixlore.dev>
-In-Reply-To: <402555@nixpkgs.nixlore.dev>
-References: <402555@nixpkgs.nixlore.dev>
+Subject: Re: yt-dlp: impersonation with curl-cffi not working (again?)
+Date: Wed, 16 Jul 2025 15:27:14 +0000
+Message-ID: <402179.c3079146928@nixpkgs.nixlore.dev>
+In-Reply-To: <402179@nixpkgs.nixlore.dev>
+References: <402179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402555#issuecomment-3078138691
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402179#issuecomment-3079146928
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainers commit needs to come first, so that they can be referenced in the second commit without causing eval errors.
+in case others run into this, ad hoc use with the workaround on https://github.com/NixOS/nixpkgs/pull/413385https://github.com/NixOS/nixpkgs/pull/413385 could also be
+
+```sh
+$ nix run github:nmouha/nixpkgs/patch-1#yt-dlp
+```

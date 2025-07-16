@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dmayle" <dmayle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] duckdb: 1.2.2 -> 1.3.2
-Date: Tue, 15 Jul 2025 20:21:48 +0000
-Message-ID: <409698.c3075429327@nixpkgs.nixlore.dev>
-In-Reply-To: <409698@nixpkgs.nixlore.dev>
-References: <409698@nixpkgs.nixlore.dev>
+Subject: Re: whisper-cpp: segfault on initializing (any?) backend due to no backends being present
+Date: Wed, 16 Jul 2025 13:10:29 +0000
+Message-ID: <409684.c3078546223@nixpkgs.nixlore.dev>
+In-Reply-To: <409684@nixpkgs.nixlore.dev>
+References: <409684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409698#issuecomment-3075429327
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409684#issuecomment-3078546223
+X-GitHub-Login: dmayle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`aider-chat` is broken on Hydra. #425560
-
-Update: Fixed!
+Is there a fix for this in nixpkgs?  This has been marked as resolved upstream.  I've tried both a cuda version and a non-cuda version, and they both exhibit the same behavior.

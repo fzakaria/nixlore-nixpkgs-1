@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] resumed: update to 6.0.0, add update script, fix "---version" and add version test, use finalAttrs
-Date: Wed, 16 Jul 2025 17:11:04 +0000
-Message-ID: <425386.rc2211025632@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 17:11:54 +0000
+Message-ID: <425386.rc2211028257@nixpkgs.nixlore.dev>
 In-Reply-To: <425386.rc2210694057@nixpkgs.nixlore.dev>
 References: <425386@nixpkgs.nixlore.dev> <425386.rc2210694057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425386#discussion_r2211025632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425386#discussion_r2211028257
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  dontNpmPrune = true;
 
-About 30 seconds of searching on the repo, but could [this](https://github.com/NixOS/nixpkgs/blob/620dda239e68e2b06c59dffb64f6893b25ede959/pkgs/by-name/sh/sharedown/package.nix#L119) be the solution?
+Maybe with `PUPPETEER_SKIP_DOWNLOAD` as well.
+
+I'm shooting in the dark here, haven't researched what those do, but they look useful.

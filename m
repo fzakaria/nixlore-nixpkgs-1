@@ -1,23 +1,17 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable Virtualbox guest additions for AARCH64
-Date: Wed, 16 Jul 2025 05:01:54 +0000
-Message-ID: <420556.rc2209225154@nixpkgs.nixlore.dev>
-In-Reply-To: <420556.patch.081fb2099338@nixpkgs.nixlore.dev>
-References: <420556@nixpkgs.nixlore.dev> <420556.patch.081fb2099338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-tuwunel: init at 1.2.0
+Date: Wed, 16 Jul 2025 10:51:47 +0000
+Message-ID: <420740.c3078015392@nixpkgs.nixlore.dev>
+In-Reply-To: <420740@nixpkgs.nixlore.dev>
+References: <420740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420556#discussion_r2209225154
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420740#issuecomment-3078015392
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
-> @@ -142,7 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      sed -e 's@PKG_CONFIG_PATH=.*@PKG_CONFIG_PATH=${glib.dev}/lib/pkgconfig @' \
->        -i AutoConfig.kmk
-> -    sed -e 's@arch/x86/@@' \
-> +    sed -e 's@arch/${if stdenv.hostPlatform.isAarch64 then "arm64" else "x86"}/@@' \
+> I would prefer if a module was added alongside with this PR tbh
 
-Why is this change required? What line in Config.kmk does it change?
+Done.

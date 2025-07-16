@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] home-assistant: 2025.7.1 -> 2025.7.2
-Date: Wed, 16 Jul 2025 01:13:50 +0000
-Message-ID: <425268.c3076409566@nixpkgs.nixlore.dev>
-In-Reply-To: <425268@nixpkgs.nixlore.dev>
-References: <425268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {,python3Packages.}kuzu: 0.10.1 -> 0.11.0
+Date: Wed, 16 Jul 2025 01:21:34 +0000
+Message-ID: <425077.c3076419397@nixpkgs.nixlore.dev>
+In-Reply-To: <425077@nixpkgs.nixlore.dev>
+References: <425077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425268#issuecomment-3076409566
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425077#issuecomment-3076419397
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests fail even after applying that patch.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2463

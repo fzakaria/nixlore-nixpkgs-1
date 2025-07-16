@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] discord: update all
-Date: Wed, 16 Jul 2025 16:51:39 +0000
-Message-ID: <424354.c3079441906@nixpkgs.nixlore.dev>
-In-Reply-To: <424354@nixpkgs.nixlore.dev>
-References: <424354@nixpkgs.nixlore.dev>
+Subject: Re: buildComposerProject: Fails to cross compile
+Date: Wed, 16 Jul 2025 16:51:41 +0000
+Message-ID: <424426.c3079441999@nixpkgs.nixlore.dev>
+In-Reply-To: <424426@nixpkgs.nixlore.dev>
+References: <424426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424354#issuecomment-3079441906
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424426#issuecomment-3079441999
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425837
+Is this issue fixed now ?

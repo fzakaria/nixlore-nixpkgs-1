@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phntxx" <phntxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: 2.4.124 -> 2.4.125
-Date: Tue, 15 Jul 2025 18:25:02 +0000
-Message-ID: <415197.merged.1752603902@nixpkgs.nixlore.dev>
-In-Reply-To: <415197@nixpkgs.nixlore.dev>
-References: <415197@nixpkgs.nixlore.dev>
+Subject: Re: invidious: Stopped working with inv-sig-helper?
+Date: Wed, 16 Jul 2025 05:01:41 +0000
+Message-ID: <415116.c3076752536@nixpkgs.nixlore.dev>
+In-Reply-To: <415116@nixpkgs.nixlore.dev>
+References: <415116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415197
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415116#issuecomment-3076752536
+X-GitHub-Login: phntxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cb4e8e33faa6d1b766d6ed0c2c4c71f5ffbc940f.
+Hi 👋
+
+I'm having the same problem that you're describing here, but I don't quite understand your fix. Could you explain what exactly I'd have to do to get Invidious running again?
+
+Kind regards

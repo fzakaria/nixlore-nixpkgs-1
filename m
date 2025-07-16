@@ -1,27 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.*: fix Coq shims
-Date: Wed, 16 Jul 2025 10:57:27 +0000
-Message-ID: <425023.rc2209998259@nixpkgs.nixlore.dev>
-In-Reply-To: <425023.rc2209990897@nixpkgs.nixlore.dev>
-References: <425023@nixpkgs.nixlore.dev> <425023.rc2209990897@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_2.3.0.20250519_=E2=86=92_2.3.0.20250717?=
+Date: Wed, 16 Jul 2025 11:04:06 +0000
+Message-ID: <424618.c3078055260@nixpkgs.nixlore.dev>
+In-Reply-To: <424618@nixpkgs.nixlore.dev>
+References: <424618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425023#discussion_r2209998259
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424618#issuecomment-3078055260
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/bignums/default.nix b/pkgs/development/coq-modules/bignums/default.nix
-> @@ -2,85 +2,62 @@
-> [...]
-> +# this is just a wrapper for rocPackages.bignums for Rocq >= 9.0
-> +let
-> +  p = coq.rocqPackages.stdlib or derivation;
-> +in
-> +p
-> +// {
-> +  override = a: (if a ? coq then a.coq.rocqPackages.stdlib or derivation else p).override a;
-> +}
-
-?
+Where it seems we had another merge for picotls which _is_ a bigger deal & relevant.

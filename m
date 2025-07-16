@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetchMinimal: 2.47.0 -> 2.48.0
-Date: Wed, 16 Jul 2025 14:55:35 +0000
-Message-ID: <421989.r3025433238@nixpkgs.nixlore.dev>
-In-Reply-To: <421989@nixpkgs.nixlore.dev>
-References: <421989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: refactor json.load() logic for better error message
+Date: Wed, 16 Jul 2025 15:29:01 +0000
+Message-ID: <421916.c3079154795@nixpkgs.nixlore.dev>
+In-Reply-To: <421916@nixpkgs.nixlore.dev>
+References: <421916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421989#pullrequestreview-3025433238
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421916#issuecomment-3079154795
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+@JulienMalka @emilazy @ElvishJerricco , anything more that needs to happen?

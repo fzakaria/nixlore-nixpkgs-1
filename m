@@ -1,16 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 138.0.7204.100 -> 138.0.7204.157
-Date: Wed, 16 Jul 2025 01:26:22 +0000
-Message-ID: <425548.c3076425563@nixpkgs.nixlore.dev>
-In-Reply-To: <425548@nixpkgs.nixlore.dev>
-References: <425548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
+Date: Wed, 16 Jul 2025 02:07:39 +0000
+Message-ID: <425516.rc2209053776@nixpkgs.nixlore.dev>
+In-Reply-To: <425516.rc2208605550@nixpkgs.nixlore.dev>
+References: <425516@nixpkgs.nixlore.dev> <425516.rc2208605550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425548#issuecomment-3076425563
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#discussion_r2209053776
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #425645
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -18,19 +19,30 @@ For new packages please briefly describe the package or provide a link to its ho
+>  - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+>    - [ ] `sandbox = relaxed`
+>    - [ ] `sandbox = true`
+> +- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+> +
+
+Oops! Will do that too

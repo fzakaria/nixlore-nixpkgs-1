@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ploomber-core: 0.2.25 -> 0.2.26
-Date: Wed, 16 Jul 2025 21:13:39 +0000
-Message-ID: <425536.r3026922323@nixpkgs.nixlore.dev>
-In-Reply-To: <425536@nixpkgs.nixlore.dev>
-References: <425536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nicegui: 2.20.0 -> 2.21.1
+Date: Wed, 16 Jul 2025 21:15:28 +0000
+Message-ID: <425504.r3026926620@nixpkgs.nixlore.dev>
+In-Reply-To: <425504@nixpkgs.nixlore.dev>
+References: <425504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425536#pullrequestreview-3026922323
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425504#pullrequestreview-3026926620
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

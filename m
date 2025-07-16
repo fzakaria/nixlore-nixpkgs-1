@@ -1,22 +1,22 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aqbanking: 6.5.12beta -> 6.6.0; gwenhywfar: 5.11.2beta -> 5.12.0
-Date: Sun, 13 Jul 2025 22:56:05 +0000
-Message-ID: <373153.r3014383274@nixpkgs.nixlore.dev>
-In-Reply-To: <373153@nixpkgs.nixlore.dev>
-References: <373153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aider-chat: refactor (make it available as both a python package and an application)
+Date: Wed, 16 Jul 2025 03:24:26 +0000
+Message-ID: <373160.rc2209127821@nixpkgs.nixlore.dev>
+In-Reply-To: <373160.patch.152d84824001@nixpkgs.nixlore.dev>
+References: <373160@nixpkgs.nixlore.dev> <373160.patch.152d84824001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373153#pullrequestreview-3014383274
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373160#discussion_r2209127821
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately, I was unable to find a change log or release notes for either of them.
+> diff --git a/pkgs/development/python-modules/aider-chat/default.nix b/pkgs/development/python-modules/aider-chat/default.nix
+> @@ -0,0 +1,199 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  python312,
 
-Yeah, I guess it's probably expected to use Git as the changelog (GitHub URLs because upstream Redmine was timing out):
-
-  * https://github.com/aqbanking/aqbanking/compare/6.5.12beta...6.6.0
-  * https://github.com/aqbanking/gwenhywfar/compare/5.11.2beta...5.12.0
-
-Btw. version [5.12.1](https://aquamaniac.de/rdm/attachments/533/gwenhywfar-5.12.1.tar.gz) of Gwenhywfar was released last week, so it might be a good idea to directly update to 5.12.1.
+Not okay inside `python3Packages`!

@@ -1,42 +1,17 @@
-From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: axel
-Date: Wed, 16 Jul 2025 20:53:52 +0000
-Message-ID: <425275.c3080622637@nixpkgs.nixlore.dev>
-In-Reply-To: <425275@nixpkgs.nixlore.dev>
-References: <425275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ploomber-core: 0.2.25 -> 0.2.26
+Date: Wed, 16 Jul 2025 21:08:57 +0000
+Message-ID: <425536.c3080786587@nixpkgs.nixlore.dev>
+In-Reply-To: <425536@nixpkgs.nixlore.dev>
+References: <425536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425275#issuecomment-3080622637
-X-GitHub-Login: denisfalqueto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425536#issuecomment-3080786587
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having the same problem and tried to solve it. Using the following on the axel derivation goes further:
+> There are 2 identical commits, perhaps you could squash them together?
 
-```
-  autoreconfFlags = ''-fvi -I ${gettext}/share/gettext/m4'';
-```
-
-To build, I've used this:
-
-```
-nix-shell -I nixpkgs=. -p axel
-```
-
-But there is still an error when building:
-
-```
-...
-make  all-recursive
-make[1]: Entering directory '/build/source'
-Making all in po
-make[2]: Entering directory '/build/source/po'
-make[2]: *** No rule to make target '/config.status', needed by 'Makefile'.  Stop.
-make[2]: Leaving directory '/build/source/po'
-make[1]: *** [Makefile:921: all-recursive] Error 1
-make[1]: Leaving directory '/build/source'
-make: *** [Makefile:471: all] Error 2
-```
-
-I don't have time to work on this right now, but if someone can, please share.
+Well that was embarrassing. Fixed.

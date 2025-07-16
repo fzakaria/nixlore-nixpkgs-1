@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jf-uu" <jf-uu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] overseerr: init at 1.34.0
-Date: Wed, 16 Jul 2025 12:39:00 +0000
-Message-ID: <399266.rc2210272831@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 14:21:40 +0000
+Message-ID: <399266.rc2210584890@nixpkgs.nixlore.dev>
 In-Reply-To: <399266.rc2210252156@nixpkgs.nixlore.dev>
 References: <399266@nixpkgs.nixlore.dev> <399266.rc2210252156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399266#discussion_r2210272831
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399266#discussion_r2210584890
+X-GitHub-Login: jf-uu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    machine.succeed("curl --fail http://localhost:5055/api/v1/status | jq")
 
-good idea :) lets do this
+Done :+1:

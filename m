@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild` and `nix build` use different TMPDIR for builddirs
-Date: Thu, 10 Jul 2025 11:17:15 +0000
-Message-ID: <293114.c3057012088@nixpkgs.nixlore.dev>
-In-Reply-To: <293114@nixpkgs.nixlore.dev>
-References: <293114@nixpkgs.nixlore.dev>
+Subject: Re: `services.localtimed.enable = true` by itself fails
+Date: Wed, 16 Jul 2025 13:26:06 +0000
+Message-ID: <293212.c3078615974@nixpkgs.nixlore.dev>
+In-Reply-To: <293212@nixpkgs.nixlore.dev>
+References: <293212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293114#issuecomment-3057012088
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293212#issuecomment-3078615974
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schmittlauch the solution proposed by @9ary seems good to me. I think this issue can be closed.
+It doesn't seem this will progress further for the time being, I'll close it for now.

@@ -1,17 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib60870: update mbedtls
-Date: Wed, 16 Jul 2025 09:55:59 +0000
-Message-ID: <425512.r3024072905@nixpkgs.nixlore.dev>
-In-Reply-To: <425512@nixpkgs.nixlore.dev>
-References: <425512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/github-script/commits: init from ci/check-cherry-picks
+Date: Wed, 16 Jul 2025 10:25:30 +0000
+Message-ID: <425449.merged.1752661530@nixpkgs.nixlore.dev>
+In-Reply-To: <425449@nixpkgs.nixlore.dev>
+References: <425449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425512#pullrequestreview-3024072905
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425449
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stv0g <stv0g@users.noreply.github.com>
+Merged into master as 182184a00f18d6d79e0e6013cc2b47bb84f1e5ec.

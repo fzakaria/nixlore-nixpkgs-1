@@ -1,17 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/deluge: fix null coercion when using `delugePassword`
-Date: Wed, 16 Jul 2025 22:19:05 +0000
-Message-ID: <424537.r3027065743@nixpkgs.nixlore.dev>
-In-Reply-To: <424537@nixpkgs.nixlore.dev>
-References: <424537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [Backport release-25.05] electron{-source,-bin,-chromedriver}: updates
+Date: Wed, 16 Jul 2025 23:25:35 +0000
+Message-ID: <424286.c3081750972@nixpkgs.nixlore.dev>
+In-Reply-To: <424286@nixpkgs.nixlore.dev>
+References: <424286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424537#pullrequestreview-3027065743
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424286#issuecomment-3081750972
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Majiir <Majiir@users.noreply.github.com>
+Successfully built `electron_37` on `x86_64-linux` :white_check_mark:

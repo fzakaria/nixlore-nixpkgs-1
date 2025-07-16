@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-llvm-lines: 0.4.42 -> 0.4.43
-Date: Wed, 16 Jul 2025 11:44:49 +0000
-Message-ID: <424616.merged.1752666289@nixpkgs.nixlore.dev>
-In-Reply-To: <424616@nixpkgs.nixlore.dev>
-References: <424616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skeditor: 2.9.0 -> 2.9.3
+Date: Wed, 16 Jul 2025 12:19:54 +0000
+Message-ID: <424668.c3078329616@nixpkgs.nixlore.dev>
+In-Reply-To: <424668@nixpkgs.nixlore.dev>
+References: <424668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424616
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424668#issuecomment-3078329616
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 769960666cd45b4cafbd00ca1ccd75200164e5f7.
+F**k it I will be bothered by this pr testing on darwin now!

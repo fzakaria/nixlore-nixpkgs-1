@@ -1,15 +1,15 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darktable: Incomplete photo export in darktable-cli without OpenCL
-Date: Sun, 13 Jul 2025 20:08:15 +0000
-Message-ID: <403954.c3067275688@nixpkgs.nixlore.dev>
-In-Reply-To: <403954@nixpkgs.nixlore.dev>
-References: <403954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garble: 0.14.1 -> 0.14.2
+Date: Wed, 16 Jul 2025 09:11:58 +0000
+Message-ID: <403866.closed.1752657118@nixpkgs.nixlore.dev>
+In-Reply-To: <403866@nixpkgs.nixlore.dev>
+References: <403866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403954#issuecomment-3067275688
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403866
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/418798 has been merged. Closing.
+Closed without merging.

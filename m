@@ -1,17 +1,39 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protozero: 1.8.0 -> 1.8.1
-Date: Wed, 16 Jul 2025 07:48:55 +0000
-Message-ID: <425544.c3077408562@nixpkgs.nixlore.dev>
-In-Reply-To: <425544@nixpkgs.nixlore.dev>
-References: <425544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fabric: fix build
+Date: Wed, 16 Jul 2025 08:01:28 +0000
+Message-ID: <425543.c3077451662@nixpkgs.nixlore.dev>
+In-Reply-To: <425543@nixpkgs.nixlore.dev>
+References: <425543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425544#issuecomment-3077408562
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425543#issuecomment-3077451662
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[upstream diff](https://github.com/mapbox/protozero/compare/v1.8.0...v1.8.1)
+## `nixpkgs-review` result
 
-There seem to have been some changes (https://github.com/mapbox/protozero/commit/6cae9e9ef179493bb50779db5e06dbdb6f713297) about the dependencies (doxygen, graphviz, `DOXYGEN_DOT_FOUND`). Should we reflect them in any way?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425543`
+Commit: `3ef5cc311650f366cfa59904e5f672621f4d0db1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- Fabric (python313Packages.fabric)
+- Fabric.dist (python313Packages.fabric.dist)
+- awsebcli
+- awsebcli.dist
+- azure-cli
+- azure-cli.dist
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python312Packages.fabric
+- python312Packages.fabric.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+- vscode-extensions.ms-azuretools.vscode-bicep

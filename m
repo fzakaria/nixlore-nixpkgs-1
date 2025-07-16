@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeditor: 2.9.0 -> 2.9.3
-Date: Wed, 16 Jul 2025 04:19:43 +0000
-Message-ID: <424668.c3076673360@nixpkgs.nixlore.dev>
-In-Reply-To: <424668@nixpkgs.nixlore.dev>
-References: <424668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-47 -> 7.1.2-0
+Date: Wed, 16 Jul 2025 04:57:17 +0000
+Message-ID: <424889.merged.1752641837@nixpkgs.nixlore.dev>
+In-Reply-To: <424889@nixpkgs.nixlore.dev>
+References: <424889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424668#issuecomment-3076673360
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424889
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well I am [taking a break](https://eveeifyeve.pages.dev), could someone handle this pr please.
+Merged into master as 6f446dab562dd859f1cdd75522879653b712cbca.

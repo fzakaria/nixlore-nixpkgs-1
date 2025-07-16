@@ -1,17 +1,21 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regclient: 0.8.3 -> 0.9.0
-Date: Tue, 15 Jul 2025 18:37:58 +0000
-Message-ID: <421320.r3021808653@nixpkgs.nixlore.dev>
-In-Reply-To: <421320@nixpkgs.nixlore.dev>
-References: <421320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: replace use of system mkdir, ln, and sh binaries
+Date: Wed, 16 Jul 2025 07:02:42 +0000
+Message-ID: <421414.r3023460422@nixpkgs.nixlore.dev>
+In-Reply-To: <421414@nixpkgs.nixlore.dev>
+References: <421414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421320#pullrequestreview-3021808653
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421414#pullrequestreview-3023460422
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: maxbrunet <maxbrunet@users.noreply.github.com>
+There's another reference to `/bin/mkdir` in xcformatter: https://github.com/facebookarchive/xcbuild/blob/dbaee552d2f13640773eb1ad3c79c0d2aca7229c/Libraries/xcformatter/Sources/DefaultFormatter.cpp#L176
+
+Should we replace it too? Otherwise this looks good to me.
+
+Reviewed-by: al3xtjames <al3xtjames@users.noreply.github.com>

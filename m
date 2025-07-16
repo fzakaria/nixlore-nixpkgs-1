@@ -1,15 +1,15 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.djangosaml2: 1.11.0 -> 1.11.1-1
-Date: Wed, 16 Jul 2025 07:01:58 +0000
-Message-ID: <424751.merged.1752649318@nixpkgs.nixlore.dev>
-In-Reply-To: <424751@nixpkgs.nixlore.dev>
-References: <424751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ares: 144 -> 145
+Date: Wed, 16 Jul 2025 07:03:35 +0000
+Message-ID: <424706.merged.1752649415@nixpkgs.nixlore.dev>
+In-Reply-To: <424706@nixpkgs.nixlore.dev>
+References: <424706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424706
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fd3e256d5dbfaabcc7cec2ee56d0d050a84abb3.
+Merged into master as e26962fddc11a6c39634e40d15e30fadc9958527.

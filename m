@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xapian, xapian-omega, python3Packages.xapian: 1.4.27 -> 1.4.28
-Date: Wed, 16 Jul 2025 13:11:10 +0000
-Message-ID: <400106.closed.1752671470@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 13:11:12 +0000
+Message-ID: <400106.reopened.1752671472@nixpkgs.nixlore.dev>
 In-Reply-To: <400106@nixpkgs.nixlore.dev>
 References: <400106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

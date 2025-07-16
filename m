@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildComposerProject: Fails to cross compile
-Date: Wed, 16 Jul 2025 16:52:17 +0000
-Message-ID: <424426.c3079443465@nixpkgs.nixlore.dev>
-In-Reply-To: <424426@nixpkgs.nixlore.dev>
-References: <424426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
+Date: Wed, 16 Jul 2025 17:26:26 +0000
+Message-ID: <424177.c3079558429@nixpkgs.nixlore.dev>
+In-Reply-To: <424177@nixpkgs.nixlore.dev>
+References: <424177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424426#issuecomment-3079443465
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#issuecomment-3079558429
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For my use-case yes :)
+@ferrine can you make @Aleksanaa's requested change? I need to land the update to xgrammar.

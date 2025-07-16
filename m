@@ -1,18 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.20.0 -> 1.25.0
-Date: Wed, 16 Jul 2025 16:00:30 +0000
-Message-ID: <425455.c3079269573@nixpkgs.nixlore.dev>
-In-Reply-To: <425455@nixpkgs.nixlore.dev>
-References: <425455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
+Date: Wed, 16 Jul 2025 16:25:42 +0000
+Message-ID: <425516.c3079369085@nixpkgs.nixlore.dev>
+In-Reply-To: <425516@nixpkgs.nixlore.dev>
+References: <425516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425455#issuecomment-3079269573
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#issuecomment-3079369085
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> tenacity<9.0.0,>=8.2.3 not satisfied by version 9.1.2
+> Exactly. And those comments are _only_ relevant on creation (afterwards they are hidden), but yet they are almost _invisible_ at creation. And that's what I am opposed to. It doesn't improve things, imho.
 
-You might want to add `pythonRelaxDeps = [ "tenacity" ]`.
-And maybe link to the upstream issue: https://github.com/googleapis/python-genai/issues/1005
+And this could be solved with simply mentioning that there are more checks at the bottom that will be applicable to more specific processes on the top comment.

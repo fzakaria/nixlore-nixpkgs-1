@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kargo: 1.5.3 -> 1.6.1
-Date: Wed, 16 Jul 2025 07:11:08 +0000
-Message-ID: <424461.merged.1752649868@nixpkgs.nixlore.dev>
-In-Reply-To: <424461@nixpkgs.nixlore.dev>
-References: <424461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qscintilla: build packages for both Qt 5 and Qt 6
+Date: Wed, 16 Jul 2025 07:26:07 +0000
+Message-ID: <424399.c3077307250@nixpkgs.nixlore.dev>
+In-Reply-To: <424399@nixpkgs.nixlore.dev>
+References: <424399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424461
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424399#issuecomment-3077307250
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c04711a91b372c6712e50febbef932d1670a4e4.
+Code looks good!
+
+the qt5 version is not built by nixpkgs-review, but I guess it's because the derivation didn't actually change... Thanks!

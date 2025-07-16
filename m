@@ -1,29 +1,19 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
-Date: Wed, 16 Jul 2025 15:45:40 +0000
-Message-ID: <425516.c3079218501@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jul 2025 15:49:04 +0000
+Message-ID: <425516.c3079231565@nixpkgs.nixlore.dev>
 In-Reply-To: <425516@nixpkgs.nixlore.dev>
 References: <425516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#issuecomment-3079218501
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#issuecomment-3079231565
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And this PR is a net-plus of 13 lines. Nobody reads through this right now, and even fewer people will read through it afterwards.
+> Imho, before we can add new stuff, we really need to cut down on the existing things. No worries, I'm not just complaining, I am currently preparing a PR to remove as much stuff as possible - I want this to progress, too.
 
-It really does not add anything, except a comment. The goal of this PR is to make the most important stuff visible at the top, so that it's less overwhelming to newer maintainers. 
+I'm fine if that's the one that gets merged. I just want *some* form of improvement, and I felt this was the least controversial way of doing it, and the most likely to actually get merged.
 
-I completely agree with this idea as the nixpkgs PR template can be scary if it's your first time, and a lot of these checkboxes (ie. 80% of them) are so highly specific that they only matter if you update a module, documentation etc. While sure, we can cut down the amount of checks in the PR, I think this is really solid, and makes the most important stuff easily accessible by maintainers.
-
-The current PR template has no hierarchy, and everything is shoved in an overly complex bullet points list that barely anybody ever uses. Cutting down would be orthogonal to this PR, and I think this needs to be done ASAP so that we can stop scaring away newcomers.
-
-> Many authors just don't even bother to scroll down. 
-
-Hence why it makes sense to move the important checkboxes at the top..? I don't understand your point. This goes in your direction if anything.
-
-> There are sooo many PRs where no boxes are checked, no text is written, nothing
-
-Again, another reason why we **need** to put the important checkboxes at the top. Most of your concerns would actually be solved by @llakala's proposal.
+Personally, I think this is a good temporary improvement - and we can work on getting rid of the niche checkboxes in a future PR. I'd like feedback from others on this plan.

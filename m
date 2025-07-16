@@ -1,19 +1,16 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-git-sh: 0-unstable-2025-05-08 -> 0-unstable-2025-07-10
-Date: Wed, 16 Jul 2025 11:08:07 +0000
-Message-ID: <424231.r3024345887@nixpkgs.nixlore.dev>
-In-Reply-To: <424231@nixpkgs.nixlore.dev>
-References: <424231@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: plausible (staging-next)
+Date: Wed, 16 Jul 2025 11:28:52 +0000
+Message-ID: <424513.c3078150618@nixpkgs.nixlore.dev>
+In-Reply-To: <424513@nixpkgs.nixlore.dev>
+References: <424513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424231#pullrequestreview-3024345887
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424513#issuecomment-3078150618
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested on x86_64-linux
-
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+@adamcstephens found the solution to this in:  
+https://github.com/NixOS/nixpkgs/pull/423588#issuecomment-3075643951

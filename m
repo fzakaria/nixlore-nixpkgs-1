@@ -1,39 +1,31 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonvpn-gui: issues connecting to VPN regardless of protocal.
-Date: Wed, 16 Jul 2025 06:22:49 +0000
-Message-ID: <425431.c3077049338@nixpkgs.nixlore.dev>
-In-Reply-To: <425431@nixpkgs.nixlore.dev>
-References: <425431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] xfox: init at 1.0.0
+Date: Wed, 16 Jul 2025 06:23:01 +0000
+Message-ID: <425528.rc2209377670@nixpkgs.nixlore.dev>
+In-Reply-To: <425528.patch.46a04bef6bce@nixpkgs.nixlore.dev>
+References: <425528@nixpkgs.nixlore.dev> <425528.patch.46a04bef6bce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425431#issuecomment-3077049338
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425528#discussion_r2209377670
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The logs output is fairly interesting. Can you share your application settings? For example, the configuration that I'm using is:
+> diff --git a/pkgs/by-name/xf/xfox/package.nix b/pkgs/by-name/xf/xfox/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  meta = {
+> +    description = "Tool to remap gamepads to act as a virtual xbox gamepad.";
+> +    homepage = "https://github.com/pxlman/xfox";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [
+> +      pxlman
+> +    ];
+> +  };
 
+And mainProgram should be there too, as `xfox` is the only executable
+```suggestion
+    mainProgram = "xfox";
+  };
 ```
-Features:
-  NetShield: Off
-  Kill switch: On
-    [x] Standard
-    [ ] Advanced
-  Port forwarding: Off
-
-Connection:
-  Protocol: WireGuard
-  VPN Accelerator: On
-  Moderate NAT: Off
-  IPv6: On
-  Custom DNS servers: Off
-
-General:
-  Auto connect: Off
-  Start app minimized: Off
-  Pinned tray connections: None  # Left the field empty
-  Share anonymous crash reports: On
-```
-
-Also, can you share your nix configuration (and the application connection settings / configuration)?

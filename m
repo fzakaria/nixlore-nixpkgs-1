@@ -1,27 +1,34 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.*: fix Coq shims
-Date: Wed, 16 Jul 2025 13:08:09 +0000
-Message-ID: <425023.rc2210379143@nixpkgs.nixlore.dev>
-In-Reply-To: <425023.rc2210374022@nixpkgs.nixlore.dev>
-References: <425023@nixpkgs.nixlore.dev> <425023.rc2210374022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skeditor: 2.9.0 -> 2.9.3
+Date: Wed, 16 Jul 2025 13:12:20 +0000
+Message-ID: <424668.c3078555111@nixpkgs.nixlore.dev>
+In-Reply-To: <424668@nixpkgs.nixlore.dev>
+References: <424668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425023#discussion_r2210379143
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424668#issuecomment-3078555111
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/bignums/default.nix b/pkgs/development/coq-modules/bignums/default.nix
-> @@ -2,85 +2,56 @@
-> [...]
-> -          '';
-> -          propagatedBuildInputs = o.propagatedBuildInputs ++ [ rp.bignums ];
-> -        }
-> -      )
-> -  )
-> +in
-> +# this is just a wrapper for rocqPackages.bignums for Rocq >= 9.0
-> +(coq.rocqPackages.bignums or derivation).override { inherit version; }
+## `nixpkgs-review` result
 
-and does `derivation` have an override? I thought the `override` "method" was created by `callPackage` at toplevel :thinking:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424668`
+Commit: `0bf901f19a0ab22e84322d9c3c70f0322f5b63d8`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- skeditor
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- skeditor

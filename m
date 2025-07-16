@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron{,-chromedriver}_35-bin: revert to existing release 35.7.0
-Date: Wed, 16 Jul 2025 10:36:05 +0000
-Message-ID: <425329.closed.1752662165@nixpkgs.nixlore.dev>
-In-Reply-To: <425329@nixpkgs.nixlore.dev>
-References: <425329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tree-sitter-language-pack: 0.8.0 -> 0.9.0
+Date: Wed, 16 Jul 2025 11:16:32 +0000
+Message-ID: <425467.r3024387768@nixpkgs.nixlore.dev>
+In-Reply-To: <425467@nixpkgs.nixlore.dev>
+References: <425467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425329
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425467#pullrequestreview-3024387768
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: yzx9 <yzx9@users.noreply.github.com>

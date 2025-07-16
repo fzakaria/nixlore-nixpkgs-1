@@ -1,27 +1,17 @@
-From: "shokerplz" <shokerplz@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cloudflare-ddns: init at 1.15.1
-Date: Tue, 15 Jul 2025 22:57:34 +0000
-Message-ID: <394668.rc2208861188@nixpkgs.nixlore.dev>
-In-Reply-To: <394668.rc2115199749@nixpkgs.nixlore.dev>
-References: <394668@nixpkgs.nixlore.dev> <394668.rc2115199749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] separateDebugInfo: add symlinks to executable and source for debuginfod support
+Date: Wed, 16 Jul 2025 07:26:42 +0000
+Message-ID: <394674.c3077311222@nixpkgs.nixlore.dev>
+In-Reply-To: <394674@nixpkgs.nixlore.dev>
+References: <394674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394668#discussion_r2208861188
-X-GitHub-Login: shokerplz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394674#issuecomment-3077311222
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cloudflare-ddns.nix b/nixos/modules/services/networking/cloudflare-ddns.nix
-> @@ -0,0 +1,332 @@
-> [...]
-> +    enable = mkEnableOption (mdDoc "Cloudflare Dynamic DNS service");
-> +
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.cloudflare-ddns;
-> +      defaultText = literalExpression "pkgs.cloudflare-ddns";
-> +      description = mdDoc "The cloudflare-ddns package to use.";
-> +    };
+FYI this caused some regressions in Lix that are quite hard for us to fix because `overrideAttrs` can't touch the inputs to this check: https://git.lix.systems/lix-project/lix/issues/917#issuecomment-13264
 
-done
+Now, we could just backport it and roll some releases, but that's kind of annoying, so I'm just going to point out that this has some annoying out-of-tree effects here in case there's a desire to fix it another way :)

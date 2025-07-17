@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: scanmem
-Date: Thu, 17 Jul 2025 01:59:47 +0000
-Message-ID: <425430.closed.1752717587@nixpkgs.nixlore.dev>
-In-Reply-To: <425430@nixpkgs.nixlore.dev>
-References: <425430@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: symbola
+Date: Thu, 17 Jul 2025 02:32:38 +0000
+Message-ID: <425166.closed.1752719558@nixpkgs.nixlore.dev>
+In-Reply-To: <425166@nixpkgs.nixlore.dev>
+References: <425166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425166
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

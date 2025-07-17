@@ -1,28 +1,25 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-jdk: fix with structured attrs
-Date: Thu, 17 Jul 2025 18:53:41 +0000
-Message-ID: <425529.c3085095326@nixpkgs.nixlore.dev>
-In-Reply-To: <425529@nixpkgs.nixlore.dev>
-References: <425529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
+Date: Thu, 17 Jul 2025 18:54:09 +0000
+Message-ID: <425516.rc2214063019@nixpkgs.nixlore.dev>
+In-Reply-To: <425516.rc2213773561@nixpkgs.nixlore.dev>
+References: <425516@nixpkgs.nixlore.dev> <425516.rc2213773561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425529#issuecomment-3085095326
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#discussion_r2214063019
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jys1670 sorry I'm a bit unfamiliar with the matters so maybe all this should be obvious, but please be more precise in your comments.
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -18,19 +19,31 @@ For new packages please briefly describe the package or provide a link to its ho
+>  - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+>    - [ ] `sandbox = relaxed`
+>    - [ ] `sandbox = true`
+> +- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
 
-> PyCharm builds and works, and jcef does not segfault in markdown! (unlike the fix from the alternative PR)
+> The fact that nixpkgs-review RAM-wise is not possible to run for a large chunk of our contributors is a good argument to put it in the second optional section.
 
-what alternative PR. What steps do you use to trigger the segfault ?
-
-> (no theme)
-
-what does that mean ? steps to reproduce ? Screenshot ?
-
-> I think it's better to wait until the __structuredAttrs fix (from https://github.com/NixOS/nixpkgs/pull/425773) gets applied to all JDKs and reaches master.
-
-
-why ? `jetbrains.jdk` does not build on current master and given the warning I had to disable in `jetbrains.jdk-no-jcef-17` for it to build It's unlikely https://github.com/NixOS/nixpkgs/pull/425773 would be enough for it to build.
+You can always run it with CI Eval results (the default) and `-j1`. This should work for most contributions.

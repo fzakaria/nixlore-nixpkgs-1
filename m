@@ -1,15 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: 10.1.0 -> 10.2.4
-Date: Tue, 15 Jul 2025 17:14:12 +0000
-Message-ID: <398209.merged.1752599652@nixpkgs.nixlore.dev>
-In-Reply-To: <398209@nixpkgs.nixlore.dev>
-References: <398209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sledtool: init at 0.1.3
+Date: Thu, 17 Jul 2025 02:10:37 +0000
+Message-ID: <398402.rc2212000895@nixpkgs.nixlore.dev>
+In-Reply-To: <398402.patch.902a72c6b398@nixpkgs.nixlore.dev>
+References: <398402@nixpkgs.nixlore.dev> <398402.patch.902a72c6b398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398209
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398402#discussion_r2212000895
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ac822fbf3b130028ed66597276361e06d012deb.
+> diff --git a/pkgs/by-name/sl/sledtool/package.nix b/pkgs/by-name/sl/sledtool/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  meta = {
+> +    mainProgram = "sledtool";
+> +    description = "CLI tool to work with Sled key-value databases";
+> +    homepage = "https://github.com/vi/sledtool";
+> +    changelog = "https://github.com/vi/sledtool/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.unix;
+
+```suggestion
+```

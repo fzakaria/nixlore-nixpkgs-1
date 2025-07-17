@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbm: 1.4.4 -> 1.4.5
-Date: Thu, 17 Jul 2025 12:16:58 +0000
-Message-ID: <425482.c3083847805@nixpkgs.nixlore.dev>
-In-Reply-To: <425482@nixpkgs.nixlore.dev>
-References: <425482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.133.0 -> 1.134.0
+Date: Thu, 17 Jul 2025 12:19:53 +0000
+Message-ID: <425448.r3029285329@nixpkgs.nixlore.dev>
+In-Reply-To: <425448@nixpkgs.nixlore.dev>
+References: <425448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425482#issuecomment-3083847805
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425448#pullrequestreview-3029285329
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Changes requested.
+
+the optional user-search feature needs to be updated

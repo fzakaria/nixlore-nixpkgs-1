@@ -1,17 +1,23 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.133.0 -> 1.134.0
-Date: Thu, 17 Jul 2025 15:29:16 +0000
-Message-ID: <425448.c3084510691@nixpkgs.nixlore.dev>
-In-Reply-To: <425448@nixpkgs.nixlore.dev>
-References: <425448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
+Date: Thu, 17 Jul 2025 15:51:08 +0000
+Message-ID: <425516.r3030109071@nixpkgs.nixlore.dev>
+In-Reply-To: <425516@nixpkgs.nixlore.dev>
+References: <425516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425448#issuecomment-3084510691
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#pullrequestreview-3030109071
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the optional user-search feature needs to be updated
+Approved.
 
-If I am reading https://github.com/element-hq/synapse/pull/18553/files#diff-74eb46d64310c0817ed15b2389cf81183c18cdebbaa256a4198057855ecf14d7 correctly, just removing it should be sufficient as it's always present in the Cargo.toml
+I encourage this restricted incremental approach. It's non-intuitively a quicker way of achieving the end goal, and allows the review to focus on each separate change.
+
+I'm also in favor of structuring the checkboxes in a hierarchy of importance. It can be further improved once merged, since it will receive attention. :+1:
+
+w.r.t. the UI/UX concern in https://github.com/NixOS/nixpkgs/pull/425516#issuecomment-3079184819: this is pre-existing problem and should not IMO block this PR. The fix could be to consolidate the template checkboxes, or split the template into multiple and more targeted templates, or to somehow expand the default GH text input height, or convert the template to yaml where a proper form can be defined (this is supported for issues at least, i don't know about PRs) or a CI check which requires you to remove some magic string in a comment at the bottom or tick some checkbox. But this is out of scope for this PR. :+1:
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

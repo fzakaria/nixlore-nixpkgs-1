@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [Backport release-25.05] libxml2: add patch for 5 CVEs
-Date: Thu, 17 Jul 2025 07:43:34 +0000
-Message-ID: <425246.rc2212558223@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 07:45:28 +0000
+Message-ID: <425246.rc2212562531@nixpkgs.nixlore.dev>
 In-Reply-To: <425246.rc2212543150@nixpkgs.nixlore.dev>
 References: <425246@nixpkgs.nixlore.dev> <425246.rc2212543150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425246#discussion_r2212558223
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425246#discussion_r2212562531
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://gitlab.gnome.org/GNOME/libxml2/-/commit/c24909ba2601848825b49a60f988222da3019667.patch
 > +    ./CVE-2025-49795.patch
 
-Thanks, good to know that we can exclude files from the patch
-
-(Probably I should resulve these from the other PR because commit hashes will change and the cherry-pick check will fail)
+Honestly, the split PR is quite different because it acts on the split package. I wouldn't worry too much about the cherry-pick check

@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: points to the wrong package
-Date: Thu, 17 Jul 2025 01:20:09 +0000
-Message-ID: <424533.c3082051981@nixpkgs.nixlore.dev>
-In-Reply-To: <424533@nixpkgs.nixlore.dev>
-References: <424533@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_framac:_30.0_(Zinc)_=E2=86=92_31.0_(Gallium)?=
+Date: Thu, 17 Jul 2025 04:36:59 +0000
+Message-ID: <424137.merged.1752727019@nixpkgs.nixlore.dev>
+In-Reply-To: <424137@nixpkgs.nixlore.dev>
+References: <424137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424533#issuecomment-3082051981
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424137
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/424150
+Merged into master as 1e65ae640ec963e7770dbc902d517a5b822c8ec0.

@@ -1,13 +1,13 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "thomas-zahner" <thomas-zahner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lychee: 0.18.1 -> 0.19.1
-Date: Thu, 17 Jul 2025 15:03:46 +0000
-Message-ID: <423986.rc2213605499@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 15:13:25 +0000
+Message-ID: <423986.rc2213632491@nixpkgs.nixlore.dev>
 In-Reply-To: <423986.rc2213305197@nixpkgs.nixlore.dev>
 References: <423986@nixpkgs.nixlore.dev> <423986.rc2213305197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423986#discussion_r2213605499
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423986#discussion_r2213632491
+X-GitHub-Login: thomas-zahner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,6 +18,4 @@ Content-Transfer-Encoding: 8bit
 >      "--skip=archive::wayback::tests::wayback_suggestion"
 >      "--skip=archive::wayback::tests::wayback_suggestion_unknown_url"
 
-> Might depend on the environment it's run on.
-
-In the nix sandbox, there is no way to resolve DNS requests, so any such try will fail.
+Ah I see

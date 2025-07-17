@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] systemd: add sysupdated
-Date: Thu, 17 Jul 2025 00:04:13 +0000
-Message-ID: <424101.merged.1752710653@nixpkgs.nixlore.dev>
-In-Reply-To: <424101@nixpkgs.nixlore.dev>
-References: <424101@nixpkgs.nixlore.dev>
+Subject: Re: opencode: points to the wrong package
+Date: Thu, 17 Jul 2025 01:20:09 +0000
+Message-ID: <424533.c3082051981@nixpkgs.nixlore.dev>
+In-Reply-To: <424533@nixpkgs.nixlore.dev>
+References: <424533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424101
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424533#issuecomment-3082051981
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 27752d2b392f94f96af34ee585dba7d1c0efe089.
+https://github.com/NixOS/nixpkgs/pull/424150

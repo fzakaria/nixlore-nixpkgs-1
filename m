@@ -1,27 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Swarsel" <Swarsel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpkgconf: 2.4.3 -> 2.5.1
-Date: Thu, 17 Jul 2025 06:58:23 +0000
-Message-ID: <424958.rc2212457115@nixpkgs.nixlore.dev>
-In-Reply-To: <424958.rc2208444897@nixpkgs.nixlore.dev>
-References: <424958@nixpkgs.nixlore.dev> <424958.rc2208444897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.83.0 -> 0.83.1
+Date: Thu, 17 Jul 2025 07:23:20 +0000
+Message-ID: <424920.c3082913224@nixpkgs.nixlore.dev>
+In-Reply-To: <424920@nixpkgs.nixlore.dev>
+References: <424920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424958#discussion_r2212457115
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424920#issuecomment-3082913224
+X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libpkgconf/package.nix b/pkgs/by-name/li/libpkgconf/package.nix
-> @@ -1,18 +1,23 @@
-> [...]
->    pname = "pkgconf";
-> -  version = "2.4.3";
-> +  version = "2.5.1";
->  
-> -  src = fetchurl {
-> -    url = "https://distfiles.dereferenced.org/pkgconf/pkgconf-${finalAttrs.version}.tar.xz";
-> -    hash = "sha256-USA9me1XP6c0S/B8pibxDHzAlOCEasSqACO9DIPCWkE=";
-> +  src = fetchFromGitHub {
-
-You can go with the GitHub tarball since that's the preference of the current nixpkgs maintainer.
+superseeded by #426020

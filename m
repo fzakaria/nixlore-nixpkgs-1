@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: 0.23.0 -> 0.24.1
-Date: Thu, 17 Jul 2025 09:03:51 +0000
-Message-ID: <424770.c3083255751@nixpkgs.nixlore.dev>
-In-Reply-To: <424770@nixpkgs.nixlore.dev>
-References: <424770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vlagent: init at 1.25.0
+Date: Thu, 17 Jul 2025 09:53:32 +0000
+Message-ID: <424934.r3027414476@nixpkgs.nixlore.dev>
+In-Reply-To: <424934@nixpkgs.nixlore.dev>
+References: <424934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424770#issuecomment-3083255751
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424934#pullrequestreview-3027414476
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Looks nice to me, I think maybe one could add maxDiskUsagePerUrl options because it is useful in my opinion but since we have extraArgs, it is just a suggestion
+
+Reviewed-by: sinavir <sinavir@users.noreply.github.com>

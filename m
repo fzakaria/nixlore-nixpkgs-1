@@ -1,26 +1,25 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-jdk: fix with structured attrs
-Date: Thu, 17 Jul 2025 18:44:35 +0000
-Message-ID: <425529.rc2214044641@nixpkgs.nixlore.dev>
-In-Reply-To: <425529.rc2212212113@nixpkgs.nixlore.dev>
-References: <425529@nixpkgs.nixlore.dev> <425529.rc2212212113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
+Date: Thu, 17 Jul 2025 18:53:20 +0000
+Message-ID: <425516.rc2214061543@nixpkgs.nixlore.dev>
+In-Reply-To: <425516.rc2213773561@nixpkgs.nixlore.dev>
+References: <425516@nixpkgs.nixlore.dev> <425516.rc2213773561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425529#discussion_r2214044641
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#discussion_r2214061543
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/jetbrains-jdk/17.nix b/pkgs/development/compilers/jetbrains-jdk/17.nix
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -18,19 +19,31 @@ For new packages please briefly describe the package or provide a link to its ho
+>  - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+>    - [ ] `sandbox = relaxed`
+>    - [ ] `sandbox = true`
+> +- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
+> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
 
-can you check that your checkout of this PR was up to date ? (ie commit 0bfaccdde33f5d7783372fc97d84de915d1d2e75 )
-I get a different derivation from you, and mine builds.
-```
+> This is IMO a priority inversion. It should not be "correct formatting" > "it actually works", it should be the other way around. No one authors their PR commit message first! I think the order of "is it a deal-breaker?" matches the order contributors author their PRs: Does it build? Does it work? Does it break anything? Is it formatted correctly?
 
-$  nix-instantiate -A jetbrains.jdk
-warning: you did not specify '--add-root'; the result might be removed by the garbage collector
-/nix/store/yic5cxf7r71dakfd8c8h3nmirq81sgwd-jetbrains-jdk-jcef-21.0.6-b895.109.drv
-$  nix-build -A jetbrains.jdk
-/nix/store/gl7nsv9a75wzji9g0fd1yc1mbi8pvpln-jetbrains-jdk-jcef-21.0.6-b895.109
- ```
+Uhm, the contributing guide is *so much more* than formatting. Actually not formatting at all, because that's done via treefmt. The point is that *before* creating a PR, the contributor should really go through the contribution guide, so it is the most important thing to do first. This is not about commit messages, but about *everything*: How to go about creating a PR etc. in the first place.

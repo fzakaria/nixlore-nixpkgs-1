@@ -1,31 +1,27 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vlagent: init at 1.25.0
-Date: Thu, 17 Jul 2025 01:34:16 +0000
-Message-ID: <424934.rc2211951519@nixpkgs.nixlore.dev>
-In-Reply-To: <424934.patch.37deae36ba72@nixpkgs.nixlore.dev>
-References: <424934@nixpkgs.nixlore.dev> <424934.patch.37deae36ba72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpkgconf: 2.4.3 -> 2.5.1
+Date: Thu, 17 Jul 2025 06:58:23 +0000
+Message-ID: <424958.rc2212457115@nixpkgs.nixlore.dev>
+In-Reply-To: <424958.rc2208444897@nixpkgs.nixlore.dev>
+References: <424958@nixpkgs.nixlore.dev> <424958.rc2208444897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424934#discussion_r2211951519
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424958#discussion_r2212457115
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/vlagent.nix b/nixos/modules/services/monitoring/vlagent.nix
-> @@ -0,0 +1,113 @@
+> diff --git a/pkgs/by-name/li/libpkgconf/package.nix b/pkgs/by-name/li/libpkgconf/package.nix
+> @@ -1,18 +1,23 @@
 > [...]
-> +  startCLIList =
-> +    [
-> +      (lib.getExe cfg.package)
-> +    ]
-> +    ++ lib.optionals (cfg.remoteWrite.url != null) [
-> +      "-remoteWrite.url=${cfg.remoteWrite.url}"
-> +      "-remoteWrite.tmpDataPath=%C/vlagent/remote_write_tmp"
-> +    ]
+>    pname = "pkgconf";
+> -  version = "2.4.3";
+> +  version = "2.5.1";
+>  
+> -  src = fetchurl {
+> -    url = "https://distfiles.dereferenced.org/pkgconf/pkgconf-${finalAttrs.version}.tar.xz";
+> -    hash = "sha256-USA9me1XP6c0S/B8pibxDHzAlOCEasSqACO9DIPCWkE=";
+> +  src = fetchFromGitHub {
 
-See below
-```suggestion
-    ]
-    ++ lib.optional (cfg.remoteWrite.maxDiskUsagePerUrl != null) "-remoteWrite.maxDiskUsagePerUrl=${cfg.remoteWrite.maxDiskUsagePerUrl}"
-```
+You can go with the GitHub tarball since that's the preference of the current nixpkgs maintainer.

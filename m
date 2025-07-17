@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-25.05 iteration 1 - 2025-06-20
-Date: Tue, 15 Jul 2025 18:50:07 +0000
-Message-ID: <418358.c3075027990@nixpkgs.nixlore.dev>
-In-Reply-To: <418358@nixpkgs.nixlore.dev>
-References: <418358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rimsort: init at 1.0.30
+Date: Thu, 17 Jul 2025 21:29:28 +0000
+Message-ID: <418507.c3085549706@nixpkgs.nixlore.dev>
+In-Reply-To: <418507@nixpkgs.nixlore.dev>
+References: <418507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418358#issuecomment-3075027990
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507#issuecomment-3085549706
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In about 10 days.  In [chat](https://matrix.to/#/#staging:nixos.org) the consensus was to do another `staging-next` first which started today.
+Any progress on the tests? @weirdrock

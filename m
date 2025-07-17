@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/bookstack: Updated to accommodate passwordless login for mysql & Module now creates themes directory; nixosTests.bookstack: Updated to also test passwordless login for mysql; bookstack: Changed to allow themes directory to be writable
-Date: Thu, 17 Jul 2025 07:45:43 +0000
-Message-ID: <422309.merged.1752738343@nixpkgs.nixlore.dev>
-In-Reply-To: <422309@nixpkgs.nixlore.dev>
-References: <422309@nixpkgs.nixlore.dev>
+Subject: Re: nixos/bookstack: new module issues with mandatory DB_PASSWORD_FILE option
+Date: Thu, 17 Jul 2025 08:12:17 +0000
+Message-ID: <422234.c3083079436@nixpkgs.nixlore.dev>
+In-Reply-To: <422234@nixpkgs.nixlore.dev>
+References: <422234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422309
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422234#issuecomment-3083079436
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12614d7b94c65e3df3b41a897f66abec144127fe.
+fixed https://github.com/NixOS/nixpkgs/pull/422309

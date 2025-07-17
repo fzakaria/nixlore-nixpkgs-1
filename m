@@ -1,23 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authentik,authentik.outposts.{ldap,radius,proxy}: 2025.4.1 -> 2024.6.4
-Date: Thu, 17 Jul 2025 12:20:44 +0000
-Message-ID: <424713.rc2213188350@nixpkgs.nixlore.dev>
-In-Reply-To: <424713.rc2213158729@nixpkgs.nixlore.dev>
-References: <424713@nixpkgs.nixlore.dev> <424713.rc2213158729@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_2.3.0.20250519_=E2=86=92_2.3.0.20250717?=
+Date: Thu, 17 Jul 2025 12:27:56 +0000
+Message-ID: <424618.c3083881061@nixpkgs.nixlore.dev>
+In-Reply-To: <424618@nixpkgs.nixlore.dev>
+References: <424618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424713#discussion_r2213188350
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424618#issuecomment-3083881061
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -218,7 +302,7 @@ let
->              --replace-fail '/blueprints' "$out/blueprints" \
->              --replace-fail './media' '/var/lib/authentik/media'
->            substituteInPlace pyproject.toml \
-> -            --replace-fail '"dumb-init",' "" \
-> +            --replace-fail '"dumb-init==1.2.5.post1",' "" \
-
-done
+There are more updates from upstream. For those not in-the-know: H2O switched @ v2.3 to an every-merge-is-considered-stable rolling-release model.

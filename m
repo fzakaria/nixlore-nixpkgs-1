@@ -1,21 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparrow: add arch64-linux support
-Date: Thu, 17 Jul 2025 19:39:05 +0000
-Message-ID: <422060.c3085256946@nixpkgs.nixlore.dev>
-In-Reply-To: <422060@nixpkgs.nixlore.dev>
-References: <422060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viskores: init at 1.0.0
+Date: Thu, 17 Jul 2025 20:19:13 +0000
+Message-ID: <422203.r3030895443@nixpkgs.nixlore.dev>
+In-Reply-To: <422203@nixpkgs.nixlore.dev>
+References: <422203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422060#issuecomment-3085256946
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422203#pullrequestreview-3030895443
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Auto-update doesn't work for this package
+Approved.
 
-Could you please add the `# nixpkgs-update: no auto update` comment somewhere, for example above the version, making sure that r-ryantm doesn't even *try* to update? This would at least prevent half-baked PRs that didn't update all the hashes.
-
-> In regards to testing
-
-I specifically meant the testing of the update script.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

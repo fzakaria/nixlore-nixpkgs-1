@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdcm: 3.0.25 -> 3.0.26
-Date: Wed, 16 Jul 2025 21:52:22 +0000
-Message-ID: <422597.c3081201877@nixpkgs.nixlore.dev>
-In-Reply-To: <422597@nixpkgs.nixlore.dev>
-References: <422597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: remove usage of emulator for shell completions
+Date: Thu, 17 Jul 2025 08:59:13 +0000
+Message-ID: <422712.c3083240795@nixpkgs.nixlore.dev>
+In-Reply-To: <422712@nixpkgs.nixlore.dev>
+References: <422712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422597#issuecomment-3081201877
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422712#issuecomment-3083240795
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of the breakage already exists on Hydra and seems to be nibabel-related; see #423726.
+Generally you get what you get with overrideAttrs — virtually any override is dependent on implementation details of the package that are liable to change.  Nixpkgs changes are liable to require adjustment of overrides at any time.  In this case, you can get what you want by using an overlay, or by additionally overriding the buildPackages passed to the package.

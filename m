@@ -1,15 +1,15 @@
-From: "weiwen99" <weiwen99@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.12.14 -> 1.0.4
-Date: Thu, 17 Jul 2025 12:20:28 +0000
-Message-ID: <425108.c3083858179@nixpkgs.nixlore.dev>
-In-Reply-To: <425108@nixpkgs.nixlore.dev>
-References: <425108@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: galculator
+Date: Thu, 17 Jul 2025 12:34:05 +0000
+Message-ID: <425525.closed.1752755645@nixpkgs.nixlore.dev>
+In-Reply-To: <425525@nixpkgs.nixlore.dev>
+References: <425525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425108#issuecomment-3083858179
-X-GitHub-Login: weiwen99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425525
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should split this package into `mill-jvm` and `mill-graalvm-native`, since I've noticed that some systems (like the Debian 12 docker image) may not support running mill-graalvm-native.
+Closed.

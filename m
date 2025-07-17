@@ -1,17 +1,15 @@
-From: "andrewhamon" <andrewhamon@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lib.hiPrio` gets erased after calling `override` or `overrideAttrs`
-Date: Wed, 09 Jul 2025 04:27:40 +0000
-Message-ID: <323624.c3051073044@nixpkgs.nixlore.dev>
-In-Reply-To: <323624@nixpkgs.nixlore.dev>
-References: <323624@nixpkgs.nixlore.dev>
+Subject: Re: Package request: DSPy (language model framework)
+Date: Thu, 17 Jul 2025 17:46:00 +0000
+Message-ID: <323924.c3084920635@nixpkgs.nixlore.dev>
+In-Reply-To: <323924@nixpkgs.nixlore.dev>
+References: <323924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323624#issuecomment-3051073044
-X-GitHub-Login: andrewhamon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323924#issuecomment-3084920635
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant in the narrow case of setting priorities, i might agree with your take. But this impacts all meta attrs specified with `addMetaAttrs`.
-
-I still think it is very surprising, in all cases, that invoking an override will reset fields that were not specified in the override.
+@ethanniser would you mind trying out https://github.com/NixOS/nixpkgs/pull/403166 to see if it works for you?

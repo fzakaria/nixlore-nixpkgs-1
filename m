@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript: minimize package-lock.json
-Date: Thu, 17 Jul 2025 12:59:11 +0000
-Message-ID: <414404.c3083982878@nixpkgs.nixlore.dev>
-In-Reply-To: <414404@nixpkgs.nixlore.dev>
-References: <414404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add 25.05 release note for use of mkDefault in fileSystems
+Date: Thu, 17 Jul 2025 17:14:57 +0000
+Message-ID: <414467.merged.1752772497@nixpkgs.nixlore.dev>
+In-Reply-To: <414467@nixpkgs.nixlore.dev>
+References: <414467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414404#issuecomment-3083982878
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414467
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your reviews and merging :pray:
+Merged into master as 5f80e84354c082848fdd6face80de409321ebd00.

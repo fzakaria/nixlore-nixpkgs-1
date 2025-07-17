@@ -1,26 +1,22 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pytestCheckHook: prioritise installed modules over source ones in the build directory
-Date: Thu, 17 Jul 2025 08:31:16 +0000
-Message-ID: <417836.rc2212682013@nixpkgs.nixlore.dev>
-In-Reply-To: <417836.patch.f909a4733b40@nixpkgs.nixlore.dev>
-References: <417836@nixpkgs.nixlore.dev> <417836.patch.f909a4733b40@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 08:32:22 +0000
+Message-ID: <417836.rc2212684488@nixpkgs.nixlore.dev>
+In-Reply-To: <417836.r3028498257@nixpkgs.nixlore.dev>
+References: <417836@nixpkgs.nixlore.dev> <417836.r3028498257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417836#discussion_r2212682013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417836#discussion_r2212684488
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1332,6 +1332,10 @@ Adding `pytest` is not required, since it is included with `pytestCheckHook`.
+> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
+> @@ -37,6 +37,9 @@
+>  - `pytestCheckHook` now invokes the `pytest` command directly instead of using `python3 -m pytest`, preventing the current working directory of the `pytestCheckPhase` (usually the build directory) from becoming the first directory to search for modules.
+>    The installed site packages directory now becomes the first directory to search for modules, and Python packages that need to test against the built and installed package no longer need to `cd` to another directory before testing.
 >  
->  :   To append additional command-line arguments to `pytest`.
->  
-> +`dontDisableSourceMoudleTestPaths`
+> +  In addition, `pytestCheckHook` now adds the source module into `disabledTestPaths` if they are right under the current working directory, preventing import mismatch when using the installed modules for testing.
 
-Maybe:
-
-```suggestion
-enableSourceMoudleTestPaths
-```
+I'd couple these 2 changes to a single commit, and also join the paragraphs.

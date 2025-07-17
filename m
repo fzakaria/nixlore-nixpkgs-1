@@ -1,12 +1,12 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.openai: 1.91.0 -> 1.97.0
-Date: Wed, 16 Jul 2025 19:34:16 +0000
-Message-ID: <420345.c3080020219@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 01:00:07 +0000
+Message-ID: <420345.c3082009256@nixpkgs.nixlore.dev>
 In-Reply-To: <420345@nixpkgs.nixlore.dev>
 References: <420345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420345#issuecomment-3080020219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420345#issuecomment-3082009256
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,39 +20,91 @@ Command: `nixpkgs-review pr 420345`
 Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 
 ---
-### `aarch64-darwin`
+### `aarch64-linux`
 
-  :x: 4 packages failed to build:
+  :x: 57 packages failed to build:
 
-- python312Packages.langchain-xai
-- python312Packages.langchain-xai.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-
-  :white_check_mark: 506 packages built:
-
-- aider-chat
 - aider-chat-full
 - aider-chat-full.dist
+- aider-chat-with-playwright
+- aider-chat-with-playwright.dist
+- home-assistant-component-tests.openai_conversation
+- private-gpt
+- private-gpt.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist
+- python312Packages.langchain-xai
+- python312Packages.langchain-xai.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-prebuilt
+- python312Packages.langgraph-prebuilt.dist
+- python312Packages.langgraph.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- vllm (python312Packages.vllm)
+- vllm.dist (python312Packages.vllm.dist)
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-postgres.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.private-gpt
+- python313Packages.private-gpt.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+
+  :white_check_mark: 487 packages built:
+
+- aider-chat
 - aider-chat-with-bedrock
 - aider-chat-with-bedrock.dist
 - aider-chat-with-browser
 - aider-chat-with-browser.dist
 - aider-chat-with-help
 - aider-chat-with-help.dist
-- aider-chat-with-playwright
-- aider-chat-with-playwright.dist
 - aider-chat.dist
-- alpaca
 - chatblade
 - chatblade.dist
 - checkov
 - checkov.dist
+- frigate
+- gnome-frog
 - gpt-cli
 - gpt-cli.dist
 - imaginer
 - lacus
 - lacus.dist
+- lasuite-docs
+- lasuite-docs.dist
 - litellm
 - litellm.dist
 - llm
@@ -60,6 +112,9 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - mealie.dist
 - mlflow-server
 - mlflow-server.dist
+- newelle
+- open-interpreter (python313Packages.open-interpreter)
+- open-interpreter.dist (python313Packages.open-interpreter.dist)
 - openai (python313Packages.openai)
 - openai.dist (python313Packages.openai.dist)
 - pentestgpt
@@ -74,8 +129,6 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - python312Packages.fireworks-ai.dist
 - python312Packages.fnllm
 - python312Packages.fnllm.dist
-- python312Packages.great-tables
-- python312Packages.great-tables.dist
 - python312Packages.instructor
 - python312Packages.instructor.dist
 - python312Packages.jupysql
@@ -122,16 +175,10 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - python312Packages.langchain-text-splitters
 - python312Packages.langchain-text-splitters.dist
 - python312Packages.langchain.dist
-- python312Packages.langgraph
 - python312Packages.langgraph-checkpoint
-- python312Packages.langgraph-checkpoint-postgres
-- python312Packages.langgraph-checkpoint-postgres.dist
 - python312Packages.langgraph-checkpoint-sqlite
 - python312Packages.langgraph-checkpoint-sqlite.dist
 - python312Packages.langgraph-checkpoint.dist
-- python312Packages.langgraph-prebuilt
-- python312Packages.langgraph-prebuilt.dist
-- python312Packages.langgraph.dist
 - python312Packages.langsmith
 - python312Packages.langsmith.dist
 - python312Packages.litellm
@@ -272,10 +319,14 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - python312Packages.llm.dist
 - python312Packages.llmx
 - python312Packages.llmx.dist
-- python312Packages.markitdown
-- python312Packages.markitdown.dist
 - python312Packages.mlflow
 - python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
 - python312Packages.openai
 - python312Packages.openai-agents
 - python312Packages.openai-agents.dist
@@ -288,8 +339,6 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - python312Packages.posthog.dist
 - python312Packages.sagemaker-mlflow
 - python312Packages.sagemaker-mlflow.dist
-- python312Packages.shiny
-- python312Packages.shiny.dist
 - python312Packages.smolagents
 - python312Packages.smolagents.dist
 - python312Packages.speechrecognition
@@ -306,8 +355,6 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - python313Packages.fireworks-ai.dist
 - python313Packages.fnllm
 - python313Packages.fnllm.dist
-- python313Packages.great-tables
-- python313Packages.great-tables.dist
 - python313Packages.instructor
 - python313Packages.instructor.dist
 - python313Packages.jupysql
@@ -354,16 +401,10 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - python313Packages.langchain-text-splitters
 - python313Packages.langchain-text-splitters.dist
 - python313Packages.langchain.dist
-- python313Packages.langgraph
 - python313Packages.langgraph-checkpoint
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-postgres.dist
 - python313Packages.langgraph-checkpoint-sqlite
 - python313Packages.langgraph-checkpoint-sqlite.dist
 - python313Packages.langgraph-checkpoint.dist
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-prebuilt.dist
-- python313Packages.langgraph.dist
 - python313Packages.langsmith
 - python313Packages.langsmith.dist
 - python313Packages.litellm
@@ -502,8 +543,6 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - python313Packages.llm.dist
 - python313Packages.llmx
 - python313Packages.llmx.dist
-- python313Packages.markitdown
-- python313Packages.markitdown.dist
 - python313Packages.mlflow
 - python313Packages.mlflow.dist
 - python313Packages.openai-agents
@@ -516,8 +555,6 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - python313Packages.posthog.dist
 - python313Packages.sagemaker-mlflow
 - python313Packages.sagemaker-mlflow.dist
-- python313Packages.shiny
-- python313Packages.shiny.dist
 - python313Packages.smolagents
 - python313Packages.smolagents.dist
 - python313Packages.speechrecognition
@@ -534,54 +571,116 @@ Commit: `c96fee2602f1abe9d50d5dd35fbd00d48e1ebe7d`
 - sploitscan.dist
 - textlsp
 - textlsp.dist
-- vectorcode
-- vectorcode.dist
-- vimPlugins.vectorcode-nvim
 
 ---
 
-Error logs: `aarch64-darwin`
+Error logs: `aarch64-linux`
+
+home-assistant-component-tests.openai_conversation
+<pre>        __loader__ = <_pytest.assertion.rewrite.AssertionRewritingHook object at 0xfffff6693a10>
+        __name__   = 'tests.components.openai_conversation.test_conversation'
+        __package__ = 'tests.components.openai_conversation'
+        __spec__   = ModuleSpec(name='tests.components.openai_conversation.test_conversation', loader=<_pytest.assertion.rewrite.AssertionRewritingHook object at 0xfffff6693a10>, origin='/build/source/tests/components/openai_conversation/test_conversation.py')
+        async_expose_entity = <function async_expose_entity at 0xffffeeba2160>
+        async_setup_component = <function async_setup_component at 0xfffff2244680>
+        conversation = <module 'homeassistant.components.conversation' from '/build/source/homeassistant/components/conversation/__init__.py'>
+        httpx      = <module 'httpx' from '/nix/store/gx95ap9kzfd6p8j5qx70hl2zhjs3rr86-python3.13-httpx-0.28.1/lib/python3.13/site-packages/httpx/__init__.py'>
+        intent     = <module 'homeassistant.helpers.intent' from '/build/source/homeassistant/helpers/intent.py'>
+        mock_chat_log = <function mock_chat_log at 0xffffed386fc0>
+        mock_create_stream = <function mock_create_stream at 0xffffed386b60>
+        patch      = <function patch at 0xfffff4e89c60>
+        pytest     = <module 'pytest' from '/nix/store/s8019vgflcdhbm1zrz3xrijgwh9q1zqf-python3.13-pytest-8.3.5/lib/python3.13/site-packages/pytest/__init__.py'>
+        test_entity = <function test_entity at 0xffffed3876a0>
+        test_error_handling = <function test_error_handling at 0xffffed387740>
+        test_incomplete_response = <function test_incomplete_response at 0xffffed3877e0>
+=========================== short test summary info ============================
+ERROR tests/components/openai_conversation/test_conversation.py - pydantic_core._pydantic_core.ValidationError: 1 validation error for Respon...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 2.96s ===============================</pre>
 
 python312Packages.langchain-xai
 <pre>1 snapshot failed.
 
------------------------------------------------- benchmark: 1 tests -----------------------------------------------
-Name (time in ms)          Min       Max      Mean  StdDev    Median      IQR  Outliers     OPS  Rounds  Iterations
--------------------------------------------------------------------------------------------------------------------
-test_init_time        447.4316  472.0379  460.0051  9.3985  461.9939  13.3014       2;0  2.1739       5           1
--------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------- benchmark: 1 tests -----------------------------------------------------
+Name (time in ms)          Min         Max        Mean    StdDev      Median         IQR  Outliers     OPS  Rounds  Iterations
+------------------------------------------------------------------------------------------------------------------------------
+test_init_time        870.9605  3,081.8073  1,738.9327  934.8657  1,655.9291  1,533.7654       1;0  0.5751       5           1
+------------------------------------------------------------------------------------------------------------------------------
 
 Legend:
   Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
   OPS: Operations Per Second, computed as 1 / Mean
 ============================= slowest 5 durations ==============================
-4.25s call     tests/unit_tests/test_chat_models_standard.py::TestXAIStandard::test_init_time
-0.30s call     tests/unit_tests/test_chat_models.py::test_initialization
-0.09s call     tests/unit_tests/test_chat_models.py::test_chat_xai_extra_kwargs
-0.09s call     tests/unit_tests/test_chat_models.py::test_xai_model_param
-0.06s call     tests/unit_tests/test_secrets.py::test_chat_xai_secrets
+13.44s call     tests/unit_tests/test_chat_models_standard.py::TestXAIStandard::test_init_time
+0.56s call     tests/unit_tests/test_chat_models.py::test_initialization
+0.12s call     tests/unit_tests/test_chat_models.py::test_chat_xai_extra_kwargs
+0.11s call     tests/unit_tests/test_chat_models.py::test_xai_model_param
+0.10s call     tests/unit_tests/test_secrets.py::test_chat_xai_secrets
 =========================== short test summary info ============================
 FAILED tests/unit_tests/test_chat_models_standard.py::TestXAIStandard::test_serdes - AssertionError: assert [+ received] == [- snapshot]
-=================== 1 failed, 23 passed, 2 warnings in 5.89s ===================</pre>
+================== 1 failed, 23 passed, 2 warnings in 15.76s ===================</pre>
+
+vllm
+<pre>    cmd_obj.run()
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/_distutils/command/build.py", line 135, in run
+    self.run_command(cmd_name)
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/_distutils/cmd.py", line 357, in run_command
+    self.distribution.run_command(command)
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/dist.py", line 1102, in run_command
+    super().run_command(command)
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/_distutils/dist.py", line 1021, in run_command
+    cmd_obj.run()
+  File "<string>", line 278, in run
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/command/build_ext.py", line 96, in run
+    _build_ext.run(self)
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/_distutils/command/build_ext.py", line 368, in run
+    self.build_extensions()
+  File "<string>", line 252, in build_extensions
+  File "/nix/store/0psncrl7sy6gsbzcwcxi19nhm987xk1w-python3-3.12.11/lib/python3.12/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['cmake', '--build', '.', '-j=8', '--target=_C']' returned non-zero exit status 1.
+
+ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
 
 python313Packages.langchain-xai
 <pre>1 snapshot failed.
 
------------------------------------------------- benchmark: 1 tests ------------------------------------------------
-Name (time in ms)          Min       Max      Mean   StdDev    Median      IQR  Outliers     OPS  Rounds  Iterations
---------------------------------------------------------------------------------------------------------------------
-test_init_time        434.9404  473.1104  455.2503  14.9702  452.4847  22.2574       2;0  2.1966       5           1
---------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------- benchmark: 1 tests ----------------------------------------------------
+Name (time in ms)          Min         Max        Mean    StdDev      Median       IQR  Outliers     OPS  Rounds  Iterations
+----------------------------------------------------------------------------------------------------------------------------
+test_init_time        666.8332  1,789.7314  1,319.1095  515.3450  1,582.0255  901.8642       1;0  0.7581       5           1
+----------------------------------------------------------------------------------------------------------------------------
 
 Legend:
   Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
   OPS: Operations Per Second, computed as 1 / Mean
 ============================= slowest 5 durations ==============================
-4.23s call     tests/unit_tests/test_chat_models_standard.py::TestXAIStandard::test_init_time
-0.28s call     tests/unit_tests/test_chat_models.py::test_initialization
-0.09s call     tests/unit_tests/test_chat_models.py::test_xai_model_param
-0.09s call     tests/unit_tests/test_chat_models.py::test_chat_xai_extra_kwargs
-0.05s call     tests/unit_tests/test_chat_models_standard.py::TestXAIStandard::test_standard_params
+11.03s call     tests/unit_tests/test_chat_models_standard.py::TestXAIStandard::test_init_time
+0.59s call     tests/unit_tests/test_chat_models.py::test_initialization
+0.23s call     tests/unit_tests/test_secrets.py::test_chat_xai_secrets
+0.11s call     tests/unit_tests/test_chat_models.py::test_chat_xai_extra_kwargs
+0.11s call     tests/unit_tests/test_chat_models.py::test_xai_model_param
 =========================== short test summary info ============================
 FAILED tests/unit_tests/test_chat_models_standard.py::TestXAIStandard::test_serdes - AssertionError: assert [+ received] == [- snapshot]
-=================== 1 failed, 23 passed, 2 warnings in 5.60s ===================</pre>
+================== 1 failed, 23 passed, 2 warnings in 13.46s ===================</pre>
+
+python313Packages.mmengine
+<pre>  /build/source/mmengine/utils/manager.py:113: UserWarning: <class 'mmengine.visualization.visualizer.Visualizer'> instance named of test_save_dir has been created, the method `get_instance` should not accept any other arguments
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_utils/test_progressbar.py::TestProgressBar::test_update - AssertionError: assert '\r[>>       ..., ETA:    10s' == '\r[>>       ..., ETA:     9s'
+
+  - [>>                  ] 1/10, 1.0 task/s, elapsed: 1s, ETA:     9s
+  ?                              ^ ^                              ^^
+  + [>>                  ] 1/10, 0.9 task/s, elapsed: 1s, ETA:    10s
+  ?                              ^ ^                              ^^
+FAILED tests/test_utils/test_timer.py::test_timer_run - assert 0.11414217948913574 < 0.03
+ +  where 0.11414217948913574 = abs((1.1141421794891357 - 1))
+ +    where 1.1141421794891357 = since_start()
+ +      where since_start = <mmengine.utils.timer.Timer object at 0xffffa6e86620>.since_start
+FAILED tests/test_utils/test_timer.py::test_timer_context - AssertionError: assert 0.14300000000000002 < 0.03
+ +  where 0.14300000000000002 = abs((1.143 - 1))
+ +    where 1.143 = float('1.143\n')
+= 3 failed, 784 passed, 124 skipped, 96 deselected, 255 warnings in 360.75s (0:06:00) =</pre>

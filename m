@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.133.0 -> 1.134.0
-Date: Thu, 17 Jul 2025 15:56:54 +0000
-Message-ID: <425448.c3084594926@nixpkgs.nixlore.dev>
-In-Reply-To: <425448@nixpkgs.nixlore.dev>
-References: <425448@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_swaynotificationcenter_0.12.0_=E2=86=92_0.1?= =?utf-8?q?2.1?=
+Date: Thu, 17 Jul 2025 16:02:26 +0000
+Message-ID: <425480.c3084611694@nixpkgs.nixlore.dev>
+In-Reply-To: <425480@nixpkgs.nixlore.dev>
+References: <425480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425448#issuecomment-3084594926
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425480#issuecomment-3084611694
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and we should also update https://github.com/transcaffeine/nixpkgs/blob/synapse/1.134.0/nixos/modules/services/matrix/synapse.nix#L77-L87 accordingly
+#425896

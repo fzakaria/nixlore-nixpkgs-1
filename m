@@ -1,49 +1,26 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viskores: init at 1.0.0
-Date: Thu, 17 Jul 2025 02:41:22 +0000
-Message-ID: <422203.c3082248566@nixpkgs.nixlore.dev>
-In-Reply-To: <422203@nixpkgs.nixlore.dev>
-References: <422203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bookstack: Updated to accommodate passwordless login for mysql & Module now creates themes directory; nixosTests.bookstack: Updated to also test passwordless login for mysql; bookstack: Changed to allow themes directory to be writable
+Date: Thu, 17 Jul 2025 06:35:26 +0000
+Message-ID: <422309.rc2212405579@nixpkgs.nixlore.dev>
+In-Reply-To: <422309.rc2209399096@nixpkgs.nixlore.dev>
+References: <422309@nixpkgs.nixlore.dev> <422309.rc2209399096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422203#issuecomment-3082248566
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422309#discussion_r2212405579
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/bookstack.nix b/nixos/modules/services/web-apps/bookstack.nix
+> @@ -16,9 +16,12 @@ let
+>  
+>    artisan = "${cfg.package}/artisan";
+>  
+> -  env-file-values = lib.attrsets.mapAttrs' (
+> -    n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v
+> -  ) (lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings);
+> +  env-file-values =
+> +    with lib.attrsets;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 422203`
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/16334027615
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- viskores
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- viskores
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- viskores
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- viskores
+Done

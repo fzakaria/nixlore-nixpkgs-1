@@ -1,22 +1,19 @@
-From: "jgarvin" <jgarvin@users.noreply.github.com>
+From: "nmouha" <nmouha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: yt-dlp: impersonation with curl-cffi not working (again?)
-Date: Wed, 16 Jul 2025 18:40:56 +0000
-Message-ID: <402179.c3079849445@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 04:01:47 +0000
+Message-ID: <402179.c3082398919@nixpkgs.nixlore.dev>
 In-Reply-To: <402179@nixpkgs.nixlore.dev>
 References: <402179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402179#issuecomment-3079849445
-X-GitHub-Login: jgarvin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402179#issuecomment-3082398919
+X-GitHub-Login: nmouha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@jgarvin](https://github.com/jgarvin): The standalone Linux binaries are not expected to work on NixOS. I'm getting the following error: `SSL: CERTIFICATE_VERIFY_FAILED`.
+@jgarvin: I just checked again to make sure...
 
-They're fully statically linked, so I don't see why they shouldn't work
+Both `./yt-dlp_linux -v` and `./yt-dlp_linux --list-impersonate-targets` give the expected outputs. But did you try a download that requires curl-cffi?
 
-```
-$ ldd ~/Downloads/yt-dlp_linux 
-	not a dynamic executable
-```
+I'm getting a `SSL: CERTIFICATE_VERIFY_FAILED` error, and the most likely reason is that `yt-dlp_linux` didn't bundle any TLS certificates...

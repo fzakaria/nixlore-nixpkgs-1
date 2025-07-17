@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.05] podman: apply patch for CVE-2025-6032
-Date: Thu, 17 Jul 2025 12:07:26 +0000
-Message-ID: <424602.r3029242537@nixpkgs.nixlore.dev>
-In-Reply-To: <424602@nixpkgs.nixlore.dev>
-References: <424602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] authentik,authentik.outposts.{ldap,radius,proxy}: 2025.4.1 -> 2024.6.4
+Date: Thu, 17 Jul 2025 12:20:44 +0000
+Message-ID: <424713.rc2213188350@nixpkgs.nixlore.dev>
+In-Reply-To: <424713.rc2213158729@nixpkgs.nixlore.dev>
+References: <424713@nixpkgs.nixlore.dev> <424713.rc2213158729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424602#pullrequestreview-3029242537
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424713#discussion_r2213188350
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -218,7 +302,7 @@ let
+>              --replace-fail '/blueprints' "$out/blueprints" \
+>              --replace-fail './media' '/var/lib/authentik/media'
+>            substituteInPlace pyproject.toml \
+> -            --replace-fail '"dumb-init",' "" \
+> +            --replace-fail '"dumb-init==1.2.5.post1",' "" \
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+done

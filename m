@@ -1,35 +1,23 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] readest: 0.9.63 -> 0.9.64
-Date: Thu, 17 Jul 2025 05:30:20 +0000
-Message-ID: <425534.c3082591552@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 05:32:30 +0000
+Message-ID: <425534.r3027937773@nixpkgs.nixlore.dev>
 In-Reply-To: <425534@nixpkgs.nixlore.dev>
 References: <425534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425534#issuecomment-3082591552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425534#pullrequestreview-3027937773
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Works well from my tests. I especially like that you can edit book metadata, now.
 
-Command: `nixpkgs-review pr 425534`
+> devtools was removed upstream, so I removed the the replacement. Is that correct?
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16336587739
+Yup, should be good.
 
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- readest
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- readest
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

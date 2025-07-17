@@ -1,15 +1,15 @@
-From: "ryan4yin" <ryan4yin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.40.0 -> 1.41.0
-Date: Thu, 17 Jul 2025 09:45:51 +0000
-Message-ID: <424187.closed.1752745551@nixpkgs.nixlore.dev>
-In-Reply-To: <424187@nixpkgs.nixlore.dev>
-References: <424187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redmine: 6.0.5 -> 6.0.6
+Date: Thu, 17 Jul 2025 09:46:28 +0000
+Message-ID: <424253.merged.1752745588@nixpkgs.nixlore.dev>
+In-Reply-To: <424253@nixpkgs.nixlore.dev>
+References: <424253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424187
-X-GitHub-Login: ryan4yin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424253
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as efc3d180cc4ae7969ca2c196982edcf293fbdcd7.

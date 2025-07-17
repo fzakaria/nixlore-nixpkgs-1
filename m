@@ -1,23 +1,36 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
-Date: Wed, 16 Jul 2025 16:22:36 +0000
-Message-ID: <406568.c3079360694@nixpkgs.nixlore.dev>
-In-Reply-To: <406568@nixpkgs.nixlore.dev>
-References: <406568@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 03:43:35 +0000
+Message-ID: <406568.rc2212097965@nixpkgs.nixlore.dev>
+In-Reply-To: <406568.patch.0ff3ee0540ec@nixpkgs.nixlore.dev>
+References: <406568@nixpkgs.nixlore.dev> <406568.patch.0ff3ee0540ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#issuecomment-3079360694
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2212097965
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@djacu if you have the time, would you mind giving the docs a once-over?
+> diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+> @@ -1,71 +1,207 @@
+>  # CUDA {#cuda}
+>  
+> -CUDA-only packages are stored in the `cudaPackages` packages set. This set
+> -includes the `cudatoolkit`, portions of the toolkit in separate derivations,
+> -`cudnn`, `cutensor` and `nccl`.
+> +Compute Unified Device Architecture (CUDA) is a parallel computing platform and application programming interface (API) model created by NVIDIA. It's commonly used to accelerate computationally intensive problems and has been widely adopted for High Performance Computing (HPC) and Machine Learning (ML) applications.
 
-I'd be interested in hearing more about how to best organize the content we have.
+```suggestion
+Compute Unified Device Architecture (CUDA) is a parallel computing platform and application programming interface (API) model created by NVIDIA. It's commonly used to accelerate computationally intensive problems and has been widely adopted for high-performance computing (HPC) and machine learning (ML) applications.
+```
 
-For instance, I know the Python docs split out package set maintenance into its own section (https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#package-set-maintenance-python-package-set-maintenance), whereas I have it under Contributing. I'm leaning towards moving it out as well -- thoughts?
+Capitalization is unnecessary here; “high-performance computing” and “machine learning” are generic terms, not proper nouns.
 
-And I very badly want to include (and, well, find the time to write) an FAQ.
+Reference:
+https://academia.stackexchange.com/questions/109849/capitalising-terms-like-machine-learning-and-natural-language-processing
 
-Also, I suppose including something akin to a Reference section which describes the various hooks we have and how they interact with different package managers would be beneficial.
+IRL examples:
+https://en.wikipedia.org/wiki/High-performance_computing
+https://cloud.google.com/discover/what-is-high-performance-computing
+https://www.ibm.com/think/topics/hpc#:~:text=HPC%20is%20a%20technology%20that%20uses%20clusters,solve%20complex%20problems%20at%20extremely%20high%20speeds.

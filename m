@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anyportal: init at 0.5.31+73
-Date: Wed, 16 Jul 2025 20:49:44 +0000
-Message-ID: <422504.closed.1752698984@nixpkgs.nixlore.dev>
-In-Reply-To: <422504@nixpkgs.nixlore.dev>
-References: <422504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 25.0 -> 25.2
+Date: Thu, 17 Jul 2025 02:28:24 +0000
+Message-ID: <422483.c3082225905@nixpkgs.nixlore.dev>
+In-Reply-To: <422483@nixpkgs.nixlore.dev>
+References: <422483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422504
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422483#issuecomment-3082225905
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5681

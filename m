@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Raroh73" <Raroh73@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: fix cross-compilation
-Date: Thu, 17 Jul 2025 15:07:24 +0000
-Message-ID: <424800.rc2213617365@nixpkgs.nixlore.dev>
-In-Reply-To: <424800.patch.24a2a22af66b@nixpkgs.nixlore.dev>
-References: <424800@nixpkgs.nixlore.dev> <424800.patch.24a2a22af66b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.37.7 -> 0.38.0
+Date: Thu, 17 Jul 2025 16:00:40 +0000
+Message-ID: <424919.r3030140558@nixpkgs.nixlore.dev>
+In-Reply-To: <424919@nixpkgs.nixlore.dev>
+References: <424919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424800#discussion_r2213617365
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424919#pullrequestreview-3030140558
+X-GitHub-Login: Raroh73
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-> @@ -91,12 +91,19 @@ postgresqlBuildExtension (finalAttrs: {
-> [...]
-> +  configureFlags =
-> +    [
-> +      "--with-pgconfig=${postgresql.pg_config}/bin/pg_config"
-> +      "--with-gdalconfig=${gdal}/bin/gdal-config"
-> +      "--with-jsondir=${json_c.dev}"
-> +      "--disable-extension-upgrades-install"
-> +    ]
-> +    ++ lib.optional stdenv.buildPlatform.isRiscV64 [
+Approved.
 
-Is it really RISC specific? I guess it's applicable for any cross compilation.
+Reviewed-by: Raroh73 <Raroh73@users.noreply.github.com>

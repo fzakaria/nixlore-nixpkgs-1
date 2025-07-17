@@ -1,43 +1,38 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Should options mentioned in old release notes have to be up to date?
-Date: Thu, 17 Jul 2025 19:03:35 +0000
-Message-ID: <385073.c3085131101@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 19:34:41 +0000
+Message-ID: <385073.c3085247218@nixpkgs.nixlore.dev>
 In-Reply-To: <385073@nixpkgs.nixlore.dev>
 References: <385073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385073#issuecomment-3085131101
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385073#issuecomment-3085247218
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd argue that old release notes should be purged from master. Each branch should only have the release notes for the current release.
+> They should contain release notes from all versions; effectively a changelog.
 
-This would defragment things, which may be simpler. But there are other complexities to consider:
+I think we should at least consider re-thinking this. Do we *really* need it?
 
----
+One alternative could be to:
+- Keep the manual for older versions up.
+- Automatically link to the release notes section of the older manual.
 
-This would change the workflow for backporting changes that require updating the stable release notes. Previously, it was possible to make changes to the previous release notes on master, and then do a "clean" backport to stable. If we don't have those release notes on master, then the backport PR would additionally need to be the place where release notes are written.
-
-This feels like another place where changes can get missed or forgotten, and adds friction for non-commiters who would not be able to push to an automatically created backport PR; they'd have to manually cherry-pick and create their own backport that additionally updates release notes.
-
----
-
-The other complexity is in how we build the manuals. They should contain release notes from all versions; effectively a changelog.
-
-If the historic release notes are not in tree, then we would need to find another way to fetch them; either some kind of fixed-output derivation that fetches from all the stable branches, or some kind of impure argument that is overridden when deploying production.
+This way, we'd only need a list of the links / versions, but not a full integration of the old release notes into the current docs *build*.
 
 ---
 
-These can all be solved. But we should also consider alternatives.
+> This would change the workflow for backporting changes that require updating the stable release notes. Previously, it was possible to make changes to the previous release notes on master, and then do a "clean" backport to stable. If we don't have those release notes on master, then the backport PR would additionally need to be the place where release notes are written.
 
-One alternative is periodically syncing the two branches, via CI.
+I consider the current situation not a "feature", but a bug! It's not reasonable, imho, having to write the release notes for the backport while creating the PR to master. "PR to master" and "backport" should be entirely decoupled, imho.
 
-Such a periodic sync would inevitably run into conflicts and occasionally need manual intervention.
+We can also have a system that allows backporting release note changes without manual adjustments - and still putting them into the respective release notes for the current branch. One scheme would be to put every entry for release notes in a separate file with unique name. When backporting, the same file in the same folder will be created. The docs build will then assemble all those files into the actual release notes. Also avoids all the annoying merge conflicts.
 
-We'd also have to decide which branch is canonical, or figure out a way to apply patches from both branches to the other.
+What about:
+- One file per change, assemble release notes on stable + unstable.
+- When a release is branched off, all files in the release notes folder are deleted.
+- We keep the docs build for all older versions up and link to those from a central place.
 
----
-
-EDIT: I realise this sounds very negative. That's not my intention. Rather, I'm hoping to highlight potential challenges so we can consider solutions.
+This would prevent all kinds of merge conflicts, would make backporting a breeze (always do the right automatically) and solve this issue (old release notes won't need to be updated).

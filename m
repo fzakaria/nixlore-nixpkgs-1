@@ -1,19 +1,31 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
-Date: Thu, 17 Jul 2025 07:52:24 +0000
-Message-ID: <421740.r3028348597@nixpkgs.nixlore.dev>
-In-Reply-To: <421740@nixpkgs.nixlore.dev>
-References: <421740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray: 5.33.0 -> 5.37.0
+Date: Thu, 17 Jul 2025 09:53:00 +0000
+Message-ID: <421631.r3028803980@nixpkgs.nixlore.dev>
+In-Reply-To: <421631@nixpkgs.nixlore.dev>
+References: <421631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740#pullrequestreview-3028348597
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421631#pullrequestreview-3028803980
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you for updating our patch stack!
+## `nixpkgs-review` result
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421631 --package v2ray.passthru.tests.simple-vmess-proxy-test`
+Commit: `0bb6dd4ce3e4d195ad0f245896073e34c2180147`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- v2ray.passthru.tests.simple-vmess-proxy-test
+
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>

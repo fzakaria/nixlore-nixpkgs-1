@@ -1,17 +1,19 @@
-From: "skykanin" <skykanin@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.12.14 -> 1.0.4
-Date: Thu, 17 Jul 2025 12:45:25 +0000
-Message-ID: <425108.c3083938298@nixpkgs.nixlore.dev>
-In-Reply-To: <425108@nixpkgs.nixlore.dev>
-References: <425108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.05] krita: 5.2.9 -> 5.2.10
+Date: Thu, 17 Jul 2025 12:46:19 +0000
+Message-ID: <425099.r3029389286@nixpkgs.nixlore.dev>
+In-Reply-To: <425099@nixpkgs.nixlore.dev>
+References: <425099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425108#issuecomment-3083938298
-X-GitHub-Login: skykanin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425099#pullrequestreview-3029389286
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should split this package into `mill-jvm` and `mill-graalvm-native`, since I've noticed that some systems (like the Debian 12 docker image) may not support running mill-graalvm-native.
+Approved.
 
-Why wouldn't this work on Debian 12? Have you tested this?
+Approved. Note that we will also need to back port #425865 (5.2.11 update) which fixes  bug introduced in 5.2.10
+
+Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>

@@ -1,19 +1,49 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] krita: 5.2.9 -> 5.2.10
-Date: Thu, 17 Jul 2025 12:46:19 +0000
-Message-ID: <425099.r3029389286@nixpkgs.nixlore.dev>
-In-Reply-To: <425099@nixpkgs.nixlore.dev>
-References: <425099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.7.20 -> 0.7.21
+Date: Thu, 17 Jul 2025 12:48:00 +0000
+Message-ID: <425207.c3083945708@nixpkgs.nixlore.dev>
+In-Reply-To: <425207@nixpkgs.nixlore.dev>
+References: <425207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425099#pullrequestreview-3029389286
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425207#issuecomment-3083945708
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved. Note that we will also need to back port #425865 (5.2.11 update) which fixes  bug introduced in 5.2.10
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>
+Command: `nixpkgs-review pr 425207`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/16344580637
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uv
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- uv
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- uv

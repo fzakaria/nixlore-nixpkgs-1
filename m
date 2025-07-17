@@ -1,27 +1,21 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [Backport release-25.05] libxml2: add patch for 5 CVEs
-Date: Thu, 17 Jul 2025 07:45:28 +0000
-Message-ID: <425246.rc2212562531@nixpkgs.nixlore.dev>
-In-Reply-To: <425246.rc2212543150@nixpkgs.nixlore.dev>
-References: <425246@nixpkgs.nixlore.dev> <425246.rc2212543150@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 07:47:36 +0000
+Message-ID: <425246.r3028334020@nixpkgs.nixlore.dev>
+In-Reply-To: <425246@nixpkgs.nixlore.dev>
+References: <425246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425246#discussion_r2212562531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425246#pullrequestreview-3028334020
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-> @@ -51,6 +52,23 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (fetchpatch2 {
-> +      name = "CVE-2025-49794-49796.patch";
-> +      url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/f7ebc65f05bffded58d1e1b2138eb124c2e44f21.patch";
-> +      hash = "sha256-k+IGq6pbv9EA7o+uDocEAUqIammEjLj27Z+2RF5EMrs=";
-> +    })
-> +    # same as upstream but skipped the tests, they were rewritten from schematron to C
-> +    # https://gitlab.gnome.org/GNOME/libxml2/-/commit/c24909ba2601848825b49a60f988222da3019667.patch
-> +    ./CVE-2025-49795.patch
+Approved.
 
-Honestly, the split PR is quite different because it acts on the split package. I wouldn't worry too much about the cherry-pick check
+`libxml2` does build, all the patches apply (and are the same as upstream with only minor tweaks), and i don't know of any unfixed public CVE not resolved by this. Thank you for the amazing work!
+
+I'll request Alyssas review on this too, hoping to get some insight whether we should try to pick https://github.com/NixOS/nixpkgs/blob/62e0f05ede1da0d54515d4ea8ce9c733f12d9f08/pkgs/development/libraries/libxml2/default.nix#L58-L63 too and what to do about the cherry-pick check.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>

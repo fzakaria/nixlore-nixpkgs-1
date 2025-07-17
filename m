@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kakasi
-Date: Thu, 17 Jul 2025 23:28:51 +0000
-Message-ID: <425352.closed.1752794931@nixpkgs.nixlore.dev>
-In-Reply-To: <425352@nixpkgs.nixlore.dev>
-References: <425352@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: axel
+Date: Thu, 17 Jul 2025 23:31:34 +0000
+Message-ID: <425275.closed.1752795094@nixpkgs.nixlore.dev>
+In-Reply-To: <425275@nixpkgs.nixlore.dev>
+References: <425275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425275
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

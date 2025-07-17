@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.withPackages: propagate out from dev output
-Date: Thu, 17 Jul 2025 09:38:28 +0000
-Message-ID: <425384.c3083364750@nixpkgs.nixlore.dev>
-In-Reply-To: <425384@nixpkgs.nixlore.dev>
-References: <425384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] just: 1.40.0 -> 1.42.2
+Date: Thu, 17 Jul 2025 09:42:35 +0000
+Message-ID: <425319.merged.1752745355@nixpkgs.nixlore.dev>
+In-Reply-To: <425319@nixpkgs.nixlore.dev>
+References: <425319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425384#issuecomment-3083364750
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425319
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is hacky enough that I wouldn't want to merge it without exploring other ideas first.
-
-Note that there is a simple quick fix that can be done immediately, if other packages should be unbroken: Temporarily disable the check phase for `python3Packages.pgvector`: #426048.
+Merged into master as 9e000dfc141de0e7adcea30f85010001e46830ad.

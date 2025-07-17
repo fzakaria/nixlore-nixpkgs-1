@@ -1,17 +1,36 @@
-From: "kenshineto" <kenshineto@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unofficial-homestuck-collection: init at 2.7.2
-Date: Thu, 17 Jul 2025 18:06:44 +0000
-Message-ID: <395534.c3084973998@nixpkgs.nixlore.dev>
-In-Reply-To: <395534@nixpkgs.nixlore.dev>
-References: <395534@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jul 2025 19:02:26 +0000
+Message-ID: <395534.rc2214077060@nixpkgs.nixlore.dev>
+In-Reply-To: <395534.patch.516785e5eeee@nixpkgs.nixlore.dev>
+References: <395534@nixpkgs.nixlore.dev> <395534.patch.516785e5eeee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#issuecomment-3084973998
-X-GitHub-Login: kenshineto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#discussion_r2214077060
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will also note that unlike the AppImage and what is specified in package.json, this is using the newer versions of nodejs and electron (not electron 9 and nodejs 12)
+> diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
+> @@ -0,0 +1,170 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "unofficial-homestuck-collection";
+> +  version = "2.7.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "GiovanH";
+> +    repo = "unofficial-homestuck-collection";
+> +    rev = "v${version}";
 
-Everything seems to work fine
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+  pname = "unofficial-homestuck-collection";
+  version = "2.7.0";
+
+  src = fetchFromGitHub {
+    owner = "GiovanH";
+    repo = "unofficial-homestuck-collection";
+    rev = "v${finalAttrs.version}";
+```

@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-wanxiang: 8.5.2 -> 8.7.7
-Date: Thu, 17 Jul 2025 12:07:23 +0000
-Message-ID: <424937.c3083804912@nixpkgs.nixlore.dev>
-In-Reply-To: <424937@nixpkgs.nixlore.dev>
-References: <424937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.05] podman: apply patch for CVE-2025-6032
+Date: Thu, 17 Jul 2025 12:07:26 +0000
+Message-ID: <424602.r3029242537@nixpkgs.nixlore.dev>
+In-Reply-To: <424602@nixpkgs.nixlore.dev>
+References: <424602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424937#issuecomment-3083804912
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424602#pullrequestreview-3029242537
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

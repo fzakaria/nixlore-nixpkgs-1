@@ -1,20 +1,17 @@
-From: "balintbarna" <balintbarna@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gamescope cannot be used to launch Steam games
-Date: Mon, 14 Jul 2025 11:27:38 +0000
-Message-ID: <351516.c3069129730@nixpkgs.nixlore.dev>
-In-Reply-To: <351516@nixpkgs.nixlore.dev>
-References: <351516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release: build insecure packages
+Date: Thu, 17 Jul 2025 14:44:29 +0000
+Message-ID: <351429.c3084355484@nixpkgs.nixlore.dev>
+In-Reply-To: <351429@nixpkgs.nixlore.dev>
+References: <351429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-3069129730
-X-GitHub-Login: balintbarna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351429#issuecomment-3084355484
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it doesn't work even with capsysnice set to false.
-If it is set to true, I get the permission error. If it is set to false, there are a couple of gamescope log messages and then just `terminate called without an active exception` and it stops running.
+This currently has a label of `needs: community feedback` - and it leads the PRs with the most :-1: at https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen%20is%3Apr%20sort%3Areactions--1-desc.
 
-This happens specifically when I try to launch a game from steam with the launch arguments `gamescope -- %command%`
-
-If I try to use gamescope outside of steam it works, eg `gamescope -- glxgears`
+I'd argue feedback has been given.

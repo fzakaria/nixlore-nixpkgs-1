@@ -1,15 +1,27 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] intel-oneapi.{base,hpc}kit: init at 2025.2.0.592, 2025.2.0.575
-Date: Thu, 17 Jul 2025 20:44:58 +0000
-Message-ID: <424900.c3085418191@nixpkgs.nixlore.dev>
-In-Reply-To: <424900@nixpkgs.nixlore.dev>
-References: <424900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ATLauncher 3.4.38.2 -> 3.4.40.1 (Update fixes bug)
+Date: Thu, 17 Jul 2025 21:09:44 +0000
+Message-ID: <424680.rc2214317375@nixpkgs.nixlore.dev>
+In-Reply-To: <424680.patch.1be3e5484684@nixpkgs.nixlore.dev>
+References: <424680@nixpkgs.nixlore.dev> <424680.patch.1be3e5484684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424900#issuecomment-3085418191
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424680#discussion_r2214317375
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SYCL works as well, you simply have to replace `$(nix build --print-out-paths nixpkgs#clang)/resource-root` with `$(nix build --print-out-paths nixpkgs#intel-oneapi-basekit)/opt/intel/oneapi/compiler/latest/lib/clang/21`.
+> diff --git a/pkgs/by-name/at/atlauncher/deps.json b/pkgs/by-name/at/atlauncher/deps.json
+> @@ -3,8 +3,8 @@
+>   "!version": 1,
+>   "https://jitpack.io/com": {
+>    "github/ATLauncher/gradle-macappbundle#build/d22f8cdb94": {
+> -   "jar": "sha256-rBqYi12MUWdwuNbFSlYO0tREzcDpfXI3VRPVV/DRZ+c=",
+> -   "module": "sha256-JlSHpEtQuOO3/qIdidXBZ21IjieA7PE2b0ui7aimdxc=",
+> +   "jar": "sha256-XGbB0YmVOlFzeMMuiQBUfrVV0jGTBH85Wm21cf8dyYY=",
+
+I'm getting a hash mismatch here when building your PR locally
+```suggestion
+   "jar": "sha256-jH3SXauqKfj/wonbe/jaMPsISthckyuc1ygUSdbsQpE=",
+```

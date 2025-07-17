@@ -1,19 +1,28 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql.withPackages: propagate out from dev output
-Date: Thu, 17 Jul 2025 09:14:18 +0000
-Message-ID: <425384.r3028659013@nixpkgs.nixlore.dev>
-In-Reply-To: <425384@nixpkgs.nixlore.dev>
-References: <425384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.05] docker_28: 28.2.2 -> 28.3.2, docker_25: 25.0.10 -> 25.0.11
+Date: Thu, 17 Jul 2025 09:28:39 +0000
+Message-ID: <425434.c3083333190@nixpkgs.nixlore.dev>
+In-Reply-To: <425434@nixpkgs.nixlore.dev>
+References: <425434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425384#pullrequestreview-3028659013
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425434#issuecomment-3083333190
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this?
+## `nixpkgs-review` result
 
-Just noting here: we should probably run a nixpkgs-review before [merging](https://github.com/NixOS/nixpkgs/pull/422969) to staging-next which is intended for bug fixes, not breaking more things.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`open-webui` along with several other packages on **master** are broken ever since the staging-next merge.
+Command: `nixpkgs-review pr 425434`
+Commit: `9c6470fa1796ddb1d616ad27f914751af4229986`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- docker_25
+- docker_28

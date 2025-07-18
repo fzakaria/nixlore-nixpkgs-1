@@ -1,27 +1,30 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: fix cross-compilation
-Date: Fri, 18 Jul 2025 09:20:37 +0000
-Message-ID: <424800.rc2215549794@nixpkgs.nixlore.dev>
-In-Reply-To: <424800.patch.24a2a22af66b@nixpkgs.nixlore.dev>
-References: <424800@nixpkgs.nixlore.dev> <424800.patch.24a2a22af66b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/chhoto-url: init module
+Date: Fri, 18 Jul 2025 10:08:59 +0000
+Message-ID: <424630.c3088900738@nixpkgs.nixlore.dev>
+In-Reply-To: <424630@nixpkgs.nixlore.dev>
+References: <424630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424800#discussion_r2215549794
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424630#issuecomment-3088900738
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-> @@ -91,12 +91,19 @@ postgresqlBuildExtension (finalAttrs: {
-> [...]
-> +      "--with-gdalconfig=${gdal}/bin/gdal-config"
-> +      "--with-jsondir=${json_c.dev}"
-> +      "--disable-extension-upgrades-install"
-> +    ]
-> +    ++ lib.optional stdenv.buildPlatform.isRiscV64 [
-> +      # Fix RiscV cross compilation
-> +      "--with-xml2config=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
-> +      "--without-json"
+## `nixpkgs-review` result
 
-Surprising: json_c doesn't work on RiscV?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 424630 -p chhoto-url.tests`
+Commit: [`b6ebd3bac96cc9bb55c3ad337a38de49ddec875b`](https://github.com/NixOS/nixpkgs/commit/b6ebd3bac96cc9bb55c3ad337a38de49ddec875b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6ebd3bac96cc9bb55c3ad337a38de49ddec875b..pull/424630/head))
+Merge: [`dde7271fcda75baaac5bbe41648c8c470c1d19b2`](https://github.com/NixOS/nixpkgs/commit/dde7271fcda75baaac5bbe41648c8c470c1d19b2)
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/16367810162
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chhoto-url.tests.chhoto-url

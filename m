@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sukhmel" <sukhmel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages.libunwind: condition doFakeLibgcc on !stdenv.hostPlatform.isStatic
-Date: Thu, 17 Jul 2025 19:44:07 +0000
-Message-ID: <417354.c3085267644@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jul 2025 12:46:03 +0000
+Message-ID: <417354.c3089375103@nixpkgs.nixlore.dev>
 In-Reply-To: <417354@nixpkgs.nixlore.dev>
 References: <417354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417354#issuecomment-3085267644
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417354#issuecomment-3089375103
+X-GitHub-Login: sukhmel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+how is it possible to check if the build is still broken?
 
-https://discourse.nixos.org/t/build-error-llvmpackages-libunwind/66874/3
+`nix build ".#pkgsCross.musl64.pkgsStatic.pkgsLLVM.libunwind"` seems to not build while `nix build ".#pkgsCross.musl64.pkgsStatic.llvmPackages.libunwind"` builds, is that expected?

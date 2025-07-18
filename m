@@ -1,17 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyqt6-sip: 13.8.0 -> 13.10.2
-Date: Fri, 18 Jul 2025 12:15:33 +0000
-Message-ID: <424421.r3033343099@nixpkgs.nixlore.dev>
-In-Reply-To: <424421@nixpkgs.nixlore.dev>
-References: <424421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: 9.0.8 -> 9.0.9
+Date: Fri, 18 Jul 2025 16:44:14 +0000
+Message-ID: <424385.merged.1752857054@nixpkgs.nixlore.dev>
+In-Reply-To: <424385@nixpkgs.nixlore.dev>
+References: <424385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424421#pullrequestreview-3033343099
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424385
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: autra <autra@users.noreply.github.com>
+Merged into master as d2c8423e13aa686f57f5a06706e8a92ef189a90f.

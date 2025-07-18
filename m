@@ -1,16 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-codeautolink: 0.17.4 -> 0.17.5
-Date: Fri, 18 Jul 2025 12:56:04 +0000
-Message-ID: <423862.c3089402308@nixpkgs.nixlore.dev>
-In-Reply-To: <423862@nixpkgs.nixlore.dev>
-References: <423862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbgate: 6.4.2 -> 6.5.6
+Date: Fri, 18 Jul 2025 13:00:45 +0000
+Message-ID: <423785.c3089414931@nixpkgs.nixlore.dev>
+In-Reply-To: <423785@nixpkgs.nixlore.dev>
+References: <423785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423862#issuecomment-3089402308
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423785#issuecomment-3089414931
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KAction merge not permitted (#305350): 
-pkgs/development/python-modules/sphinx-codeautolink/default.nix is not in pkgs/by-name/
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423785`
+Commit: `ed7b035bfde03f649712bde5ca595e5e40290e47`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dbgate

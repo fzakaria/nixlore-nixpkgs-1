@@ -1,35 +1,17 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bongocat: init at 0.6.2
-Date: Fri, 18 Jul 2025 09:17:15 +0000
-Message-ID: <422358.c3088740250@nixpkgs.nixlore.dev>
-In-Reply-To: <422358@nixpkgs.nixlore.dev>
-References: <422358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
+Date: Fri, 18 Jul 2025 11:55:33 +0000
+Message-ID: <422479.c3089239038@nixpkgs.nixlore.dev>
+In-Reply-To: <422479@nixpkgs.nixlore.dev>
+References: <422479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422358#issuecomment-3088740250
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#issuecomment-3089239038
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 422358`
-
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/16366433479
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bongocat
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bongocat
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5683

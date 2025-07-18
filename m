@@ -1,30 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE: split into two sections
-Date: Fri, 18 Jul 2025 15:24:50 +0000
-Message-ID: <425516.rc2216331110@nixpkgs.nixlore.dev>
-In-Reply-To: <425516.rc2216262469@nixpkgs.nixlore.dev>
-References: <425516@nixpkgs.nixlore.dev> <425516.rc2216262469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [25.05] pnpm.fetchDeps: ensure consistent permissions, add versioning
+Date: Fri, 18 Jul 2025 15:26:42 +0000
+Message-ID: <425419.c3089848453@nixpkgs.nixlore.dev>
+In-Reply-To: <425419@nixpkgs.nixlore.dev>
+References: <425419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425516#discussion_r2216331110
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425419#issuecomment-3089848453
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -18,19 +19,31 @@ For new packages please briefly describe the package or provide a link to its ho
->  - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
->    - [ ] `sandbox = relaxed`
->    - [ ] `sandbox = true`
-> +- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other contributing documentation in corresponding paths.
-> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-> +
-> +---
-> +
-
-> > 
-> 
-> But most of these ARE niche. That's just the fact of the matter.
-
-You might mean "doesn't happen as often as pkgs-related PRs". But that doesn't mean these things are "niche". Changes to NixOS (`nixos/`) are not "niche", even though they happen much less frequently compared to "nixpkgs".
+I am kinda debating backporting the treewide commit that added `fetcherVersion = 1` to allow for easier backports in the future. I think treewides are usually not backported, but in this case it wouldn't cause any rebuilds and would only serve to explicitly set a default

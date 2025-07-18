@@ -1,17 +1,27 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerospace: 0.18.5-Beta -> 0.19.0-Beta
-Date: Fri, 18 Jul 2025 09:08:48 +0000
-Message-ID: <424582.c3088685351@nixpkgs.nixlore.dev>
-In-Reply-To: <424582@nixpkgs.nixlore.dev>
-References: <424582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: fix cross-compilation
+Date: Fri, 18 Jul 2025 09:20:37 +0000
+Message-ID: <424800.rc2215549794@nixpkgs.nixlore.dev>
+In-Reply-To: <424800.patch.24a2a22af66b@nixpkgs.nixlore.dev>
+References: <424800@nixpkgs.nixlore.dev> <424800.patch.24a2a22af66b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424582#issuecomment-3088685351
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424800#discussion_r2215549794
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI, there is now a [0.19.1](https://github.com/nikitabobko/AeroSpace/releases/tag/v0.19.1-Beta) version. maybe we should straight up move to this?
+> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+> @@ -91,12 +91,19 @@ postgresqlBuildExtension (finalAttrs: {
+> [...]
+> +      "--with-gdalconfig=${gdal}/bin/gdal-config"
+> +      "--with-jsondir=${json_c.dev}"
+> +      "--disable-extension-upgrades-install"
+> +    ]
+> +    ++ lib.optional stdenv.buildPlatform.isRiscV64 [
+> +      # Fix RiscV cross compilation
+> +      "--with-xml2config=${lib.getExe' (lib.getDev libxml2) "xml2-config"}"
+> +      "--without-json"
 
-Yeah I knew, I didn't have time to make a PR until now, probably this PR is getting superseded by the new PR for the new update
+Surprising: json_c doesn't work on RiscV?

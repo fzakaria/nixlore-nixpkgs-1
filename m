@@ -1,16 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cables: 0.6.0 -> 0.7.0
-Date: Fri, 18 Jul 2025 05:51:07 +0000
-Message-ID: <423229.c3087028730@nixpkgs.nixlore.dev>
-In-Reply-To: <423229@nixpkgs.nixlore.dev>
-References: <423229@nixpkgs.nixlore.dev>
+Subject: Re: Doc: Address huge size of nixpkgs repo & `.git/` & how to offset that
+Date: Fri, 18 Jul 2025 16:39:56 +0000
+Message-ID: <423262.c3090035250@nixpkgs.nixlore.dev>
+In-Reply-To: <423262@nixpkgs.nixlore.dev>
+References: <423262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423229#issuecomment-3087028730
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423262#issuecomment-3090035250
+X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RubikCubed merge not permitted (#305350): 
-pr is not open, state is closed
+_self hiding as resolved_
+
+----
+closing as i do not have enough time at the moment.
+
+feel free to reopen.

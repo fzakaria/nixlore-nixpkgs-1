@@ -1,21 +1,35 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "last-genius" <last-genius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/traefik: Update and revamp module
-Date: Sat, 12 Jul 2025 20:13:33 +0000
-Message-ID: <363074.c3066016519@nixpkgs.nixlore.dev>
-In-Reply-To: <363074@nixpkgs.nixlore.dev>
-References: <363074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/xen: declarative `libxenlight`, part I
+Date: Fri, 18 Jul 2025 10:43:15 +0000
+Message-ID: <363388.rc2215727657@nixpkgs.nixlore.dev>
+In-Reply-To: <363388.patch.685d07918980@nixpkgs.nixlore.dev>
+References: <363388@nixpkgs.nixlore.dev> <363388.patch.685d07918980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363074#issuecomment-3066016519
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363388#discussion_r2215727657
+X-GitHub-Login: last-genius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just a thought from a nixos n00b.  `extraFiles` at the root doesn't seem right to me since it's part of the dynamic config.  Also the name is odd, maybe it fits into the standard though.
+> diff --git a/nixos/modules/virtualisation/xen/oxenstored.nix b/nixos/modules/virtualisation/xen/oxenstored.nix
+> @@ -0,0 +1,142 @@
+> +# Xen Project Hypervisor OCaml-based Xen Store Daemon configuration.
+> +# Used in dom0 by default, but can also be used in a stubdomain.
 
-Good point, I'll take a look at that. It can be kinda hard to keep track of what options end up where, so thanks for pointing that out
+This comment slightly confused me.
 
-> P.S. in the section "And when defining an extraFile" it says `services.cone` when I think you mean `services.traefik`.
-
-Good catch! `services.cone` is what I'm using in my personal config for testing, so it doesn't overlap with the upstream traefik module. Must have missed that with the find and replace.
+Only C-xenstored can run as a stubdomain at the moment, hence this language in `sysconfig/xencommons`:
+```
+## Type: string
+## Default: xenstored
+#
+# Select xenstore implementation, this can be either
+# of these below.
+# Only evaluated if XENSTORETYPE is "daemon". <------ (i.e. if "domain", then only cxenstored)
+#
+# This can be either of:
+#  * /usr/sbin/oxenstored
+#  * /usr/sbin/xenstored
+```
+I don't think the current config allows choosing XENSTORETYPE either, unless I'm missing something (I hope you'll excuse me, I'm coming at this from the xen side, and not terribly familiar with nix. This is a great and much appreciated effort, eventually being able to declaratively declare domains in nix would be great!)

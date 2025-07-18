@@ -1,19 +1,28 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zulu24_24.0.0_=E2=86=92_24.0.1?=
-Date: Fri, 18 Jul 2025 16:37:56 +0000
-Message-ID: <420014.c3090030755@nixpkgs.nixlore.dev>
-In-Reply-To: <420014@nixpkgs.nixlore.dev>
-References: <420014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cocotb: Ensure the required dynamic libraries are stated
+Date: Fri, 18 Jul 2025 21:13:22 +0000
+Message-ID: <419599.rc2216929071@nixpkgs.nixlore.dev>
+In-Reply-To: <419599.patch.794348a645f2@nixpkgs.nixlore.dev>
+References: <419599@nixpkgs.nixlore.dev> <419599.patch.794348a645f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420014#issuecomment-3090030755
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419599#discussion_r2216929071
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan wrote: 
+> diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
+> @@ -46,6 +47,14 @@ buildPythonPackage rec {
+>      substituteInPlace setup.py --replace "'cocotb-bus<1.0'" ""
+>    '';
+> 
+> +  # cocotb uses dlopen so that it's dynamic libraries are python version agnostic.
+> +  # Here we patch its dynamic libraries to make sure the correct libpython is found and used.
+> +  preFixup = ''
 
-> Alright. Sounds good. Looking forward to the implementation then 👍
+`.so` does not apply to darwin
 
-I had a long chat with some of the Nix JDK maintainers and they expressed a strong desire to do this sort of thing in Python. If we want to improve Nix JDK updaters we should be working in Python.
+```suggestion
+  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+```

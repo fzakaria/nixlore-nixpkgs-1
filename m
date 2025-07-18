@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: prefer `/dev/mapper` paths for mounts
-Date: Fri, 18 Jul 2025 02:47:44 +0000
-Message-ID: <424814.merged.1752806864@nixpkgs.nixlore.dev>
-In-Reply-To: <424814@nixpkgs.nixlore.dev>
-References: <424814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] authentik,authentik.outposts.{ldap,radius,proxy}: 2025.4.1 -> 2024.6.4
+Date: Fri, 18 Jul 2025 03:33:35 +0000
+Message-ID: <424713.c3086585777@nixpkgs.nixlore.dev>
+In-Reply-To: <424713@nixpkgs.nixlore.dev>
+References: <424713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424814
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424713#issuecomment-3086585777
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf51b44a522eab65717cb4e2e493d313e66a42a8.
+FYI we're releasing 2024.6.4 on Tuesday with a security fix

@@ -1,57 +1,19 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] naja: 0.1.16 -> 0.1.24
-Date: Fri, 18 Jul 2025 07:40:14 +0000
-Message-ID: <423638.c3087913474@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jul 2025 07:42:34 +0000
+Message-ID: <423638.r3032386283@nixpkgs.nixlore.dev>
 In-Reply-To: <423638@nixpkgs.nixlore.dev>
 References: <423638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423638#issuecomment-3087913474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423638#pullrequestreview-3032386283
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+`x86_64-darwin` only builds with the sandbox disabled, but `aarch64-darwin` is fine with it on (see my [previous review](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16363569520)). This should be fine since the sandbox is disabled by default on non-Linux platforms.
 
-Command: `nixpkgs-review pr 423638`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/16364751142
-
----
-### `x86_64-linux` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
----
-### `aarch64-linux` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

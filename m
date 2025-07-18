@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ungoogled-chromium: Freezes on startup
-Date: Fri, 18 Jul 2025 16:01:55 +0000
-Message-ID: <422005.c3089945695@nixpkgs.nixlore.dev>
-In-Reply-To: <422005@nixpkgs.nixlore.dev>
-References: <422005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] libxml2: split to multiple versions, init libxml2_13, add patch for 5 CVEs
+Date: Fri, 18 Jul 2025 21:43:14 +0000
+Message-ID: <421740.c3090786083@nixpkgs.nixlore.dev>
+In-Reply-To: <421740@nixpkgs.nixlore.dev>
+References: <421740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422005#issuecomment-3089945695
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421740#issuecomment-3090786083
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For completeness’ sake: This issue is being tracked upstream in https://github.com/ungoogled-software/ungoogled-chromium/issues/3385
+merge conflict against https://github.com/NixOS/nixpkgs/pull/425863 (sorry)

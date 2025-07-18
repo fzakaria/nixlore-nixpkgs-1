@@ -1,13 +1,13 @@
-From: "hendrikheil" <hendrikheil@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.20.0 -> 1.25.0
-Date: Fri, 18 Jul 2025 07:59:39 +0000
-Message-ID: <425455.c3088139429@nixpkgs.nixlore.dev>
-In-Reply-To: <425455@nixpkgs.nixlore.dev>
-References: <425455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.6.15 -> 0.6.16
+Date: Fri, 18 Jul 2025 08:03:01 +0000
+Message-ID: <425382.c3088177451@nixpkgs.nixlore.dev>
+In-Reply-To: <425382@nixpkgs.nixlore.dev>
+References: <425382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425455#issuecomment-3088139429
-X-GitHub-Login: hendrikheil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425382#issuecomment-3088177451
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 425455`
-Commit: `2c0f0b06820f8986204e80519a4dbe8fcca8f351`
+Command: `nixpkgs-review pr 425382`
+Commit: `e63467437ce61d8d9a36e09254e8d07b472da0c6`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- home-assistant-component-tests.google_generative_ai_conversation
-- newelle
 - open-webui
 - open-webui.dist
-- python312Packages.google-genai
-- python312Packages.google-genai.dist
-- python313Packages.google-genai
-- python313Packages.google-genai.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- open-webui
+- open-webui.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- open-webui
+- open-webui.dist

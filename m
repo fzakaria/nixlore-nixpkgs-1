@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [25.05] pnpm.fetchDeps: ensure consistent permissions, add versioning
-Date: Fri, 18 Jul 2025 17:47:32 +0000
-Message-ID: <425419.c3090218793@nixpkgs.nixlore.dev>
-In-Reply-To: <425419@nixpkgs.nixlore.dev>
-References: <425419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deviceTree.applyOverlays: Copy through other files
+Date: Fri, 18 Jul 2025 18:31:49 +0000
+Message-ID: <425161.c3090322552@nixpkgs.nixlore.dev>
+In-Reply-To: <425161@nixpkgs.nixlore.dev>
+References: <425161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425419#issuecomment-3090218793
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425161#issuecomment-3090322552
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was using Mergiraf and it seems like it did an incorrect merge for pkgs/by-name/ov/overlayed/package.nix
+Added @jmbaur as a reviewer since he's familiar with this area.

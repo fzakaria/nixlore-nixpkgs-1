@@ -1,17 +1,17 @@
-From: "weirdrock" <weirdrock@users.noreply.github.com>
+From: "HannahMR" <HannahMR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rimsort: init at 1.0.30
-Date: Fri, 18 Jul 2025 02:28:22 +0000
-Message-ID: <418507.c3086456522@nixpkgs.nixlore.dev>
-In-Reply-To: <418507@nixpkgs.nixlore.dev>
-References: <418507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightning-terminal: fixed building frontend and embedding it into backend
+Date: Fri, 18 Jul 2025 19:46:17 +0000
+Message-ID: <418337.r3034679588@nixpkgs.nixlore.dev>
+In-Reply-To: <418337@nixpkgs.nixlore.dev>
+References: <418337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507#issuecomment-3086456522
-X-GitHub-Login: weirdrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418337#pullrequestreview-3034679588
+X-GitHub-Login: HannahMR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any progress on the tests? @weirdrock
+Approved.
 
-All packages added by this PR other than python3Packages.steam (outdated) and python3Packages.steamworkspy (require a running steam client) have working tests. This PR is ready to be merged.
+Reviewed-by: HannahMR <HannahMR@users.noreply.github.com>

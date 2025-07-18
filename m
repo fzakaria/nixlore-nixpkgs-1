@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _7zz: 24.09 -> 25.00
-Date: Fri, 18 Jul 2025 21:31:01 +0000
-Message-ID: <423616.c3090766161@nixpkgs.nixlore.dev>
-In-Reply-To: <423616@nixpkgs.nixlore.dev>
-References: <423616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima, lima-additional-guestagents: 1.1.1 -> 1.2.0
+Date: Fri, 18 Jul 2025 22:00:56 +0000
+Message-ID: <423960.c3090819280@nixpkgs.nixlore.dev>
+In-Reply-To: <423960@nixpkgs.nixlore.dev>
+References: <423960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423616#issuecomment-3090766161
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423960#issuecomment-3090819280
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #426499
+Thank you for merging! :pray:

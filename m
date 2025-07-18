@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-pgrx_0_12_0_alpha_1: 0.12.0-alpha.1 -> 0.15.0
-Date: Fri, 18 Jul 2025 17:44:54 +0000
-Message-ID: <425316.c3090211459@nixpkgs.nixlore.dev>
-In-Reply-To: <425316@nixpkgs.nixlore.dev>
-References: <425316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [25.05] pnpm.fetchDeps: ensure consistent permissions, add versioning
+Date: Fri, 18 Jul 2025 17:47:32 +0000
+Message-ID: <425419.c3090218793@nixpkgs.nixlore.dev>
+In-Reply-To: <425419@nixpkgs.nixlore.dev>
+References: <425419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425316#issuecomment-3090211459
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425419#issuecomment-3090218793
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Split these into different files and add the # nixpkgs-update: no auto update comment to the one with the pins.
-
-TIL, didn't know thi swas even possible.
-
-I guess I'd prefer that, that's the least "fighting the automation"-thing IMHO.
+I was using Mergiraf and it seems like it did an incorrect merge for pkgs/by-name/ov/overlayed/package.nix

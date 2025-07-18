@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-blueprint: 0.10.10 -> 0.10.11
-Date: Fri, 18 Jul 2025 06:08:59 +0000
-Message-ID: <424201.c3087113680@nixpkgs.nixlore.dev>
-In-Reply-To: <424201@nixpkgs.nixlore.dev>
-References: <424201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] e-search: init at 15.0.1
+Date: Fri, 18 Jul 2025 07:31:17 +0000
+Message-ID: <424210.closed.1752823877@nixpkgs.nixlore.dev>
+In-Reply-To: <424210@nixpkgs.nixlore.dev>
+References: <424210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424201#issuecomment-3087113680
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424210
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Closed without merging.

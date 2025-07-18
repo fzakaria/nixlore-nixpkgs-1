@@ -1,25 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "aecay" <aecay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Modular services
-Date: Sun, 13 Jul 2025 08:46:37 +0000
-Message-ID: <372170.c3066727678@nixpkgs.nixlore.dev>
-In-Reply-To: <372170@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps: 4.0.4 -> 4.0.5
+Date: Fri, 18 Jul 2025 19:59:47 +0000
+Message-ID: <372199.c3090579354@nixpkgs.nixlore.dev>
+In-Reply-To: <372199@nixpkgs.nixlore.dev>
+References: <372199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-3066727678
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372199#issuecomment-3090579354
+X-GitHub-Login: aecay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> get this back up and running?
+> we should consider updating and fetching the patch
 
-I can't spend much time on this rn, but this is an upstream branch which is writable by all committers.
-
-It's barely blocked.
-
-~Currently~ was stalled on where to put the systemd escaping stuff. We could probably just do anything and worry later.
- - [x] https://github.com/NixOS/nixpkgs/pull/401680
-
-I like the `argv` change
- - [x] https://github.com/NixOS/nixpkgs/pull/372170#discussion_r2202823587
++1; the update to 4.0.5 fixes another bug (comment 4 from https://bugs.launchpad.net/ubuntu/+source/procps/+bug/2067250)

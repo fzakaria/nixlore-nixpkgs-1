@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: Fix libGL.so.1 access for 3d acceleration
-Date: Fri, 18 Jul 2025 12:06:12 +0000
-Message-ID: <409005.c3089265522@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jul 2025 17:04:51 +0000
+Message-ID: <409005.r3034238422@nixpkgs.nixlore.dev>
 In-Reply-To: <409005@nixpkgs.nixlore.dev>
 References: <409005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409005#issuecomment-3089265522
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409005#pullrequestreview-3034238422
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2467
+Please patch the path to libGL in postPatch. It does not seem right, that virtualbox with hardening should break, if it is patched in postPatch. Please check in a clean setup if hardening works at all on your system.

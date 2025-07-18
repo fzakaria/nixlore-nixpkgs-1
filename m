@@ -1,21 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unofficial-homestuck-collection: init at 2.7.2
-Date: Fri, 18 Jul 2025 23:32:18 +0000
-Message-ID: <395534.c3091250094@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jul 2025 23:35:00 +0000
+Message-ID: <395534.rc2217038433@nixpkgs.nixlore.dev>
 In-Reply-To: <395534@nixpkgs.nixlore.dev>
 References: <395534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#issuecomment-3091250094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#discussion_r2217038433
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, yeah, I totally missed the explicit `electron` dependency here. Very cool that it works. I think we should probably check with upstream whether they consider this a reasonable configuration to ship the thing in, though. I think there might still be some issues with the Flashes, and Electron updates often break things even when they’re not going half a decade at once.
+> diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/0001-fix-source.patch b/pkgs/by-name/un/unofficial-homestuck-collection/0001-fix-source.patch
+> @@ -0,0 +1,40 @@
+> [...]
+> ++++ b/src/background.js
+> +@@ -747,7 +747,8 @@ async function createWindow () {
+> +     titleBarStyle: 'hidden',
+> +     autoHideMenuBar: true,
+> +     webPreferences: {
+> +-      nodeIntegration: process.env.ELECTRON_NODE_INTEGRATION,
+> ++      nodeIntegration: true,
+> ++      contextIsolation: false,
 
-A few additional thoughts:
-* Do we need explicit `gtk3` etc. dependencies if we’re using our Electron package?
-* `gpl3` is deprecated, it should be `gpl3Only` or `gpl3Plus`. But IIRC the collection also includes some non‐Free fonts and so on, so we should probably mark it as `unfree` anyway.
-* `leaveDotGit` is bad for reproducibility, can we get rid of it?
-* What’s PhantomJS used for? It’s EOL and I *believe* it also ships a web browser engine, so… that might also be a problem. (I suspect there may be fractal CVEs here from pinning old versions of dependencies to keep them working with the old Electron.)
+FWIW this is also a pretty bad security hole, I think. I don’t know if the collection loads any web content anywhere other than the Bandcamp pages, but Electron is really not great security‐wise as a browser engine for untrusted web content, and disabling their baseline security features like this makes it a lot worse.

@@ -1,177 +1,46 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdcm: 3.0.25 -> 3.0.26
-Date: Fri, 18 Jul 2025 00:19:31 +0000
-Message-ID: <422597.c3086039694@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jul 2025 01:12:53 +0000
+Message-ID: <422597.c3086219738@nixpkgs.nixlore.dev>
 In-Reply-To: <422597@nixpkgs.nixlore.dev>
 References: <422597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422597#issuecomment-3086039694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422597#issuecomment-3086219738
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 422597`
-Commit: `b43b36e1fcbb2ace67788c9605ebbc8905d8fba3`
-
----
-### `x86_64-linux`
-
-  :x: 14 packages failed to build:
-
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-- python312Packages.nipype
-- python312Packages.nipype.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
-- python312Packages.pybids
-- python312Packages.pybids.dist
-- python312Packages.templateflow
-- python312Packages.templateflow.dist
-- python313Packages.pybids
-- python313Packages.pybids.dist
-- python313Packages.templateflow
-- python313Packages.templateflow.dist
-
-  :white_check_mark: 134 packages built:
-
-- ants
-- c3d
-- elastix
-- expliot
-- expliot.dist
-- ezminc
-- gdcm
-- intensity-normalization (python313Packages.intensity-normalization)
-- intensity-normalization.dist (python313Packages.intensity-normalization.dist)
-- itk (itk_5)
-- itk_5_2
-- mirtk
-- mrtrix
-- octavePackages.dicom
-- otb
-- python312Packages.dcmstack
-- python312Packages.dcmstack.dist
-- python312Packages.deid
-- python312Packages.deid.dist
-- python312Packages.dicom-numpy
-- python312Packages.dicom-numpy.dist
-- python312Packages.dicom2nifti
-- python312Packages.dicom2nifti.dist
-- python312Packages.dicomweb-client
-- python312Packages.dicomweb-client.dist
-- python312Packages.dipy
-- python312Packages.dipy.dist
-- python312Packages.fslpy
-- python312Packages.fslpy.dist
-- python312Packages.gdcm
-- python312Packages.highdicom
-- python312Packages.highdicom.dist
-- python312Packages.intensity-normalization
-- python312Packages.intensity-normalization.dist
-- python312Packages.itk
-- python312Packages.medpy
-- python312Packages.medpy.dist
-- python312Packages.medvol
-- python312Packages.medvol.dist
-- python312Packages.napari-nifti
-- python312Packages.napari-nifti.dist
-- python312Packages.nibabel
-- python312Packages.nibabel.dist
-- python312Packages.nilearn
-- python312Packages.nilearn.dist
-- python312Packages.nipy
-- python312Packages.nipy.dist
-- python312Packages.nitime
-- python312Packages.nitime.dist
-- python312Packages.nitransforms
-- python312Packages.nitransforms.dist
-- python312Packages.pydicom
-- python312Packages.pydicom.dist
-- python312Packages.pylibjpeg
-- python312Packages.pylibjpeg-openjpeg
-- python312Packages.pylibjpeg-openjpeg.dist
-- python312Packages.pylibjpeg.dist
-- python312Packages.pymedio
-- python312Packages.pymedio.dist
-- python312Packages.pynetdicom
-- python312Packages.pynetdicom.dist
-- python312Packages.pyorthanc
-- python312Packages.pyorthanc.dist
-- python312Packages.pyotb
-- python312Packages.pyotb.dist
-- python312Packages.pyradiomics
-- python312Packages.pyradiomics.dist
-- python312Packages.simpleitk
-- python312Packages.simpleitk.dist
-- python312Packages.torchio
-- python312Packages.torchio.dist
-- python312Packages.trx-python
-- python312Packages.trx-python.dist
-- python312Packages.xnatpy
-- python312Packages.xnatpy.dist
-- python313Packages.dcmstack
-- python313Packages.dcmstack.dist
-- python313Packages.deid
-- python313Packages.deid.dist
-- python313Packages.dicom-numpy
-- python313Packages.dicom-numpy.dist
-- python313Packages.dicom2nifti
-- python313Packages.dicom2nifti.dist
-- python313Packages.dicomweb-client
-- python313Packages.dicomweb-client.dist
-- python313Packages.dipy
-- python313Packages.dipy.dist
-- python313Packages.fslpy
-- python313Packages.fslpy.dist
-- python313Packages.gdcm
-- python313Packages.highdicom
-- python313Packages.highdicom.dist
-- python313Packages.itk
-- python313Packages.medpy
-- python313Packages.medpy.dist
-- python313Packages.medvol
-- python313Packages.medvol.dist
-- python313Packages.napari-nifti
-- python313Packages.napari-nifti.dist
-- python313Packages.nibabel
-- python313Packages.nibabel.dist
-- python313Packages.nilearn
-- python313Packages.nilearn.dist
-- python313Packages.nipy
-- python313Packages.nipy.dist
-- python313Packages.nitime
-- python313Packages.nitime.dist
-- python313Packages.nitransforms
-- python313Packages.nitransforms.dist
-- python313Packages.pydicom
-- python313Packages.pydicom.dist
-- python313Packages.pylibjpeg
-- python313Packages.pylibjpeg-openjpeg
-- python313Packages.pylibjpeg-openjpeg.dist
-- python313Packages.pylibjpeg.dist
-- python313Packages.pymedio
-- python313Packages.pymedio.dist
-- python313Packages.pynetdicom
-- python313Packages.pynetdicom.dist
-- python313Packages.pyorthanc
-- python313Packages.pyorthanc.dist
-- python313Packages.pyotb
-- python313Packages.pyotb.dist
-- python313Packages.pyradiomics
-- python313Packages.pyradiomics.dist
-- python313Packages.simpleitk
-- python313Packages.simpleitk.dist
-- python313Packages.torchio
-- python313Packages.torchio.dist
-- python313Packages.trx-python
-- python313Packages.trx-python.dist
-- python313Packages.xnatpy
-- python313Packages.xnatpy.dist
-- simpleitk
+dependency failure of python3Packages.formulaic
+```
+error: builder for '/nix/store/i490wc3gv769hcm57ykgpx92mnyg09fp-python3.13-formulaic-1.1.1.drv' failed with exit code 1;
+       last 25 log lines:
+       >
+       >     @pytest.mark.parametrize("formula,tests", PANDAS_TESTS.items())
+       >     @pytest.mark.parametrize("output", ["pandas", "numpy", "sparse"])
+       >     def test_na_handling(self, data_with_nulls, formula, tests, output):
+       >         mm = PandasMaterializer(data_with_nulls).get_model_matrix(
+       >             formula, output=output
+       >         )
+       >         if output == "pandas":
+       >             assert isinstance(mm, pandas.DataFrame)
+       >             assert list(mm.columns) == tests[2]
+       >         elif output == "numpy":
+       >             assert isinstance(mm, numpy.ndarray)
+       >
+       >         else:
+       > >           assert isinstance(mm, spsparse.csc_matrix)
+       > E           AssertionError: assert False
+       > E            +  where False = isinstance(<COOrdinate sparse matrix of dtype 'float64'\n  with 2 stored elements and shape (1, 2)>, <class 'scipy.sparse._csc.csc_matrix'>)
+       > E            +    where <class 'scipy.sparse._csc.csc_matrix'> = spsparse.csc_matrix
+       >
+       > tests/materializers/test_pandas.py:215: AssertionError
+       > =========================== short test summary info ============================
+       > FAILED tests/materializers/test_pandas.py::TestPandasMaterializer::test_get_model_matrix_sparse[A:a-tests3] - AssertionError: assert False
+       > FAILED tests/materializers/test_pandas.py::TestPandasMaterializer::test_get_model_matrix_sparse[A:B-tests4] - AssertionError: assert False
+       > FAILED tests/materializers/test_pandas.py::TestPandasMaterializer::test_na_handling[sparse-A:a-tests3] - AssertionError: assert False
+       > ================== 3 failed, 488 passed, 11 skipped in 4.90s ===================
+       For full logs, run:
+         nix log /nix/store/i490wc3gv769hcm57ykgpx92mnyg09fp-python3.13-formulaic-1.1.1.drv
+```

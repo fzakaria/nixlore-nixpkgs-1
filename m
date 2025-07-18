@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/searx: use envsubst instead of sed for reading environment variables
-Date: Fri, 18 Jul 2025 16:53:34 +0000
-Message-ID: <419149.r3034202309@nixpkgs.nixlore.dev>
-In-Reply-To: <419149@nixpkgs.nixlore.dev>
-References: <419149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nhentai: 0.5.3 -> 0.5.25
+Date: Fri, 18 Jul 2025 20:05:51 +0000
+Message-ID: <419395.merged.1752869151@nixpkgs.nixlore.dev>
+In-Reply-To: <419395@nixpkgs.nixlore.dev>
+References: <419395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419149#pullrequestreview-3034202309
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419395
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 8a1ed31dc52aca4e012aab85a166378e09cdf4fc.

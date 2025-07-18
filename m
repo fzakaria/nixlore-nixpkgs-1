@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jruby: 9.4.12.0 -> 10.0.0.0
-Date: Sat, 12 Jul 2025 18:58:49 +0000
-Message-ID: <399675.c3065965786@nixpkgs.nixlore.dev>
-In-Reply-To: <399675@nixpkgs.nixlore.dev>
-References: <399675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-7_0: 7.0.16 -> 7.0.21
+Date: Fri, 18 Jul 2025 20:35:54 +0000
+Message-ID: <399594.r3034778481@nixpkgs.nixlore.dev>
+In-Reply-To: <399594@nixpkgs.nixlore.dev>
+References: <399594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399675#issuecomment-3065965786
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399594#pullrequestreview-3034778481
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Given that this is a leaf-package without any in-tree dependencies (at least according to the rebuild numbers), I'd say no, don't support multiple majors. User who want to stick with 9.x can stay on 25.05 for now - or should be able to override the package downstream with the old version without much complications.
+Approved.
 
-@fzakaria are you OK with that reasoning?
+Built on Linux x86_64 (this is quite annoying to build...), it looks fine.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

@@ -1,19 +1,177 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: remove usage of emulator for shell completions
-Date: Thu, 17 Jul 2025 21:47:52 +0000
-Message-ID: <422712.c3085627739@nixpkgs.nixlore.dev>
-In-Reply-To: <422712@nixpkgs.nixlore.dev>
-References: <422712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdcm: 3.0.25 -> 3.0.26
+Date: Fri, 18 Jul 2025 00:19:31 +0000
+Message-ID: <422597.c3086039694@nixpkgs.nixlore.dev>
+In-Reply-To: <422597@nixpkgs.nixlore.dev>
+References: <422597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422712#issuecomment-3085627739
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422597#issuecomment-3086039694
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Generally you get what you get with overrideAttrs — virtually any override is dependent on implementation details of the package that are liable to change. Nixpkgs changes are liable to require adjustment of overrides at any time. In this case, you can get what you want by using an overlay, or by additionally overriding the buildPackages passed to the package.
+## `nixpkgs-review` result
 
-yes, this is a problem which could be worked around on my side. i'd still consider it a regression. like if a nix package had an `installPhase` which didn't `callHook preInstall` and that disrupted a user's override, i'd fix that by adding the `callHook` in nixpkgs. i wouldn't be so dismissive as to say that nixpkgs owes _no_ consistency to downstream users.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-i won't block this change, as i don't have any sense of how many non-emulator users there are v.s. override users, but i would hope solutions which don't disrupt the latter are at least considered before moving ahead with this. like only copy the build package completions if the emulator _isn't_ available.
+Command: `nixpkgs-review pr 422597`
+Commit: `b43b36e1fcbb2ace67788c9605ebbc8905d8fba3`
+
+---
+### `x86_64-linux`
+
+  :x: 14 packages failed to build:
+
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python312Packages.nipype
+- python312Packages.nipype.dist
+- python312Packages.niworkflows
+- python312Packages.niworkflows.dist
+- python312Packages.pybids
+- python312Packages.pybids.dist
+- python312Packages.templateflow
+- python312Packages.templateflow.dist
+- python313Packages.pybids
+- python313Packages.pybids.dist
+- python313Packages.templateflow
+- python313Packages.templateflow.dist
+
+  :white_check_mark: 134 packages built:
+
+- ants
+- c3d
+- elastix
+- expliot
+- expliot.dist
+- ezminc
+- gdcm
+- intensity-normalization (python313Packages.intensity-normalization)
+- intensity-normalization.dist (python313Packages.intensity-normalization.dist)
+- itk (itk_5)
+- itk_5_2
+- mirtk
+- mrtrix
+- octavePackages.dicom
+- otb
+- python312Packages.dcmstack
+- python312Packages.dcmstack.dist
+- python312Packages.deid
+- python312Packages.deid.dist
+- python312Packages.dicom-numpy
+- python312Packages.dicom-numpy.dist
+- python312Packages.dicom2nifti
+- python312Packages.dicom2nifti.dist
+- python312Packages.dicomweb-client
+- python312Packages.dicomweb-client.dist
+- python312Packages.dipy
+- python312Packages.dipy.dist
+- python312Packages.fslpy
+- python312Packages.fslpy.dist
+- python312Packages.gdcm
+- python312Packages.highdicom
+- python312Packages.highdicom.dist
+- python312Packages.intensity-normalization
+- python312Packages.intensity-normalization.dist
+- python312Packages.itk
+- python312Packages.medpy
+- python312Packages.medpy.dist
+- python312Packages.medvol
+- python312Packages.medvol.dist
+- python312Packages.napari-nifti
+- python312Packages.napari-nifti.dist
+- python312Packages.nibabel
+- python312Packages.nibabel.dist
+- python312Packages.nilearn
+- python312Packages.nilearn.dist
+- python312Packages.nipy
+- python312Packages.nipy.dist
+- python312Packages.nitime
+- python312Packages.nitime.dist
+- python312Packages.nitransforms
+- python312Packages.nitransforms.dist
+- python312Packages.pydicom
+- python312Packages.pydicom.dist
+- python312Packages.pylibjpeg
+- python312Packages.pylibjpeg-openjpeg
+- python312Packages.pylibjpeg-openjpeg.dist
+- python312Packages.pylibjpeg.dist
+- python312Packages.pymedio
+- python312Packages.pymedio.dist
+- python312Packages.pynetdicom
+- python312Packages.pynetdicom.dist
+- python312Packages.pyorthanc
+- python312Packages.pyorthanc.dist
+- python312Packages.pyotb
+- python312Packages.pyotb.dist
+- python312Packages.pyradiomics
+- python312Packages.pyradiomics.dist
+- python312Packages.simpleitk
+- python312Packages.simpleitk.dist
+- python312Packages.torchio
+- python312Packages.torchio.dist
+- python312Packages.trx-python
+- python312Packages.trx-python.dist
+- python312Packages.xnatpy
+- python312Packages.xnatpy.dist
+- python313Packages.dcmstack
+- python313Packages.dcmstack.dist
+- python313Packages.deid
+- python313Packages.deid.dist
+- python313Packages.dicom-numpy
+- python313Packages.dicom-numpy.dist
+- python313Packages.dicom2nifti
+- python313Packages.dicom2nifti.dist
+- python313Packages.dicomweb-client
+- python313Packages.dicomweb-client.dist
+- python313Packages.dipy
+- python313Packages.dipy.dist
+- python313Packages.fslpy
+- python313Packages.fslpy.dist
+- python313Packages.gdcm
+- python313Packages.highdicom
+- python313Packages.highdicom.dist
+- python313Packages.itk
+- python313Packages.medpy
+- python313Packages.medpy.dist
+- python313Packages.medvol
+- python313Packages.medvol.dist
+- python313Packages.napari-nifti
+- python313Packages.napari-nifti.dist
+- python313Packages.nibabel
+- python313Packages.nibabel.dist
+- python313Packages.nilearn
+- python313Packages.nilearn.dist
+- python313Packages.nipy
+- python313Packages.nipy.dist
+- python313Packages.nitime
+- python313Packages.nitime.dist
+- python313Packages.nitransforms
+- python313Packages.nitransforms.dist
+- python313Packages.pydicom
+- python313Packages.pydicom.dist
+- python313Packages.pylibjpeg
+- python313Packages.pylibjpeg-openjpeg
+- python313Packages.pylibjpeg-openjpeg.dist
+- python313Packages.pylibjpeg.dist
+- python313Packages.pymedio
+- python313Packages.pymedio.dist
+- python313Packages.pynetdicom
+- python313Packages.pynetdicom.dist
+- python313Packages.pyorthanc
+- python313Packages.pyorthanc.dist
+- python313Packages.pyotb
+- python313Packages.pyotb.dist
+- python313Packages.pyradiomics
+- python313Packages.pyradiomics.dist
+- python313Packages.simpleitk
+- python313Packages.simpleitk.dist
+- python313Packages.torchio
+- python313Packages.torchio.dist
+- python313Packages.trx-python
+- python313Packages.trx-python.dist
+- python313Packages.xnatpy
+- python313Packages.xnatpy.dist
+- simpleitk

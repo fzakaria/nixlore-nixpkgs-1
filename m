@@ -1,17 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixfmt[-rfc-style]: unstable -> 1.0.0
-Date: Fri, 18 Jul 2025 12:11:52 +0000
-Message-ID: <425068.r3033332990@nixpkgs.nixlore.dev>
-In-Reply-To: <425068@nixpkgs.nixlore.dev>
-References: <425068@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zeek
+Date: Fri, 18 Jul 2025 13:01:09 +0000
+Message-ID: <425374.c3089416008@nixpkgs.nixlore.dev>
+In-Reply-To: <425374@nixpkgs.nixlore.dev>
+References: <425374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068#pullrequestreview-3033332990
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425374#issuecomment-3089416008
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+Closed by #388394.

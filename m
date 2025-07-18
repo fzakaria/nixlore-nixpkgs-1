@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle_8: 8.14.2 -> 8.14.3
-Date: Fri, 18 Jul 2025 16:01:16 +0000
-Message-ID: <422444.c3089944129@nixpkgs.nixlore.dev>
-In-Reply-To: <422444@nixpkgs.nixlore.dev>
-References: <422444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: add arch64-linux support
+Date: Fri, 18 Jul 2025 16:22:05 +0000
+Message-ID: <422060.rc2216436490@nixpkgs.nixlore.dev>
+In-Reply-To: <422060.patch.815ad2015eaa@nixpkgs.nixlore.dev>
+References: <422060@nixpkgs.nixlore.dev> <422060.patch.815ad2015eaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422444#issuecomment-3089944129
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422060#discussion_r2216436490
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #426425
+> diff --git a/pkgs/by-name/sp/sparrow/package.nix b/pkgs/by-name/sp/sparrow/package.nix
+> @@ -165,7 +178,6 @@ let
+>  
+>        rm -fR com.sparrowwallet.merged.module/com/sun/jna/freebsd-x86-64
+>        rm -fR com.sparrowwallet.merged.module/com/sun/jna/freebsd-x86
+> -      rm -fR com.sparrowwallet.merged.module/com/sun/jna/linux-aarch64
+
+Shouldn't the removal of these be conditional on the target platform? Aka for x86_64, keep removing `linux-aarch64`. For aarch64, now start removing `linux-x86-64`?

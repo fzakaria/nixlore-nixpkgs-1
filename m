@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.180.0 -> 3.183.0
-Date: Fri, 18 Jul 2025 00:56:24 +0000
-Message-ID: <420637.merged.1752800184@nixpkgs.nixlore.dev>
-In-Reply-To: <420637@nixpkgs.nixlore.dev>
-References: <420637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Enable Virtualbox guest additions for AARCH64
+Date: Fri, 18 Jul 2025 05:53:21 +0000
+Message-ID: <420556.rc2214998013@nixpkgs.nixlore.dev>
+In-Reply-To: <420556.rc2209178100@nixpkgs.nixlore.dev>
+References: <420556@nixpkgs.nixlore.dev> <420556.rc2209178100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420637
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420556#discussion_r2214998013
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f757298c6b3ead8a6c8bff9528d64fd6b35b577d.
+> diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/builder.nix
+> @@ -76,13 +77,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  patches = [ ./guest-additions-aarch64-fix.patch ];
+> +
+>    postPatch = ''
+>      set -x
+>      sed -e 's@MKISOFS --version@MKISOFS -version@' \
+>          -e 's@CXX_FLAGS="\(.*\)"@CXX_FLAGS="-std=c++17 \1"@' \
+>          -i configure
+>      ls kBuild/bin/linux.x86/k* tools/linux.x86/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.cc.libc}/lib/ld-linux.so.2
+
+I still do not see the if-statement. Please add it

@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
-Date: Fri, 18 Jul 2025 11:55:33 +0000
-Message-ID: <422479.c3089239038@nixpkgs.nixlore.dev>
-In-Reply-To: <422479@nixpkgs.nixlore.dev>
-References: <422479@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jul 2025 12:02:31 +0000
+Message-ID: <422479.rc2215881078@nixpkgs.nixlore.dev>
+In-Reply-To: <422479.patch.fee4d7aa5fcf@nixpkgs.nixlore.dev>
+References: <422479@nixpkgs.nixlore.dev> <422479.patch.fee4d7aa5fcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#issuecomment-3089239038
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#discussion_r2215881078
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/miraie-ac/default.nix b/pkgs/development/python-modules/miraie-ac/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  build-system = [ poetry-core ];
+> +
+> +  dependencies = [
+> +    aiomqtt
+> +    aiohttp
+> +    certifi
+> +  ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5683
+```suggestion
+  ];
+
+	doCheck = false; # no tests
+```

@@ -1,17 +1,17 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] discord: add commandLineArgs
-Date: Fri, 18 Jul 2025 21:12:23 +0000
-Message-ID: <424096.r3034839804@nixpkgs.nixlore.dev>
-In-Reply-To: <424096@nixpkgs.nixlore.dev>
-References: <424096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.torchio: 0.20.17 -> 0.20.21
+Date: Fri, 18 Jul 2025 22:41:04 +0000
+Message-ID: <424196.c3091092050@nixpkgs.nixlore.dev>
+In-Reply-To: <424196@nixpkgs.nixlore.dev>
+References: <424196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424096#pullrequestreview-3034839804
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424196#issuecomment-3091092050
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It seems ofborg may have revealed some flakyness, could you look into it?
 
-Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
+Looks like it was the nibabel breakage fixed in #423726, not `torchio` test flakiness.

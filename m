@@ -1,19 +1,17 @@
-From: "saziton" <saziton@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 4.5.2 -> 4.5.2-unstable-2025-07-03
-Date: Fri, 18 Jul 2025 21:33:45 +0000
-Message-ID: <422159.c3090771403@nixpkgs.nixlore.dev>
-In-Reply-To: <422159@nixpkgs.nixlore.dev>
-References: <422159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.firedrake: 2025.4.1->2025.4.2
+Date: Fri, 18 Jul 2025 23:41:44 +0000
+Message-ID: <422129.r3034993812@nixpkgs.nixlore.dev>
+In-Reply-To: <422129@nixpkgs.nixlore.dev>
+References: <422129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422159#issuecomment-3090771403
-X-GitHub-Login: saziton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422129#pullrequestreview-3034993812
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for bringing back the menus !
+Approved.
 
-but without even loading a score, it eats up all my ram in seconds, seems too make my sound driver loop crash  (so no playback).
-
-perhaps it's the upgrade to 25.05, hard to know why it's so bad.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

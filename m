@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "svistoi" <svistoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] agda: fixes for 2.8.0
-Date: Thu, 17 Jul 2025 21:56:34 +0000
-Message-ID: <424180.merged.1752789394@nixpkgs.nixlore.dev>
-In-Reply-To: <424180@nixpkgs.nixlore.dev>
-References: <424180@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ejabberd:_25.04_=E2=86=92_25.07;_add_toastal_to?= =?utf-8?q?_maintainers?=
+Date: Fri, 18 Jul 2025 01:50:06 +0000
+Message-ID: <424529.c3086391456@nixpkgs.nixlore.dev>
+In-Reply-To: <424529@nixpkgs.nixlore.dev>
+References: <424529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424180
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424529#issuecomment-3086391456
+X-GitHub-Login: svistoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 1d2cfef5e965ca6933a8aa696eadfa556d90fab3.
+I've been running this on very small personal server for a few days as well, with sqlite plugin.

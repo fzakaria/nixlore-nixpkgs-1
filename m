@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Soliprem" <Soliprem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fend: 1.5.6 -> 1.5.7
-Date: Sat, 19 Jul 2025 03:50:06 +0000
-Message-ID: <425074.c3091475756@nixpkgs.nixlore.dev>
-In-Reply-To: <425074@nixpkgs.nixlore.dev>
-References: <425074@nixpkgs.nixlore.dev>
+Subject: Re: protonvpn-gui: issues connecting to VPN regardless of protocal.
+Date: Sat, 19 Jul 2025 05:34:30 +0000
+Message-ID: <425431.c3091889834@nixpkgs.nixlore.dev>
+In-Reply-To: <425431@nixpkgs.nixlore.dev>
+References: <425431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425074#issuecomment-3091475756
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425431#issuecomment-3091889834
+X-GitHub-Login: Soliprem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+same problem, same error. Also present in the latest version

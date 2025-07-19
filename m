@@ -1,17 +1,17 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deviceTree.applyOverlays: Copy through other files
-Date: Sat, 19 Jul 2025 01:04:44 +0000
-Message-ID: <425161.r3035036077@nixpkgs.nixlore.dev>
-In-Reply-To: <425161@nixpkgs.nixlore.dev>
-References: <425161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.35.2 -> 3.36.0
+Date: Sat, 19 Jul 2025 01:14:23 +0000
+Message-ID: <425451.r3035042903@nixpkgs.nixlore.dev>
+In-Reply-To: <425451@nixpkgs.nixlore.dev>
+References: <425451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425161#pullrequestreview-3035036077
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425451#pullrequestreview-3035042903
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jmbaur <jmbaur@users.noreply.github.com>
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: add guiPasswordFile option
-Date: Mon, 14 Jul 2025 17:30:17 +0000
-Message-ID: <290485.r3017187465@nixpkgs.nixlore.dev>
-In-Reply-To: <290485@nixpkgs.nixlore.dev>
-References: <290485@nixpkgs.nixlore.dev>
+Subject: Re: flutter develop always hard on nixos , help please
+Date: Sat, 19 Jul 2025 01:10:18 +0000
+Message-ID: <290354.closed.1752887418@nixpkgs.nixlore.dev>
+In-Reply-To: <290354@nixpkgs.nixlore.dev>
+References: <290354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290485#pullrequestreview-3017187465
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290354
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed as not planned.

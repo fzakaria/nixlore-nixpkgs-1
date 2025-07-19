@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/msmtp: add package option
-Date: Sat, 19 Jul 2025 17:02:22 +0000
-Message-ID: <425532.merged.1752944542@nixpkgs.nixlore.dev>
-In-Reply-To: <425532@nixpkgs.nixlore.dev>
-References: <425532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openutau-beta: init at 0.1.564
+Date: Sat, 19 Jul 2025 17:18:17 +0000
+Message-ID: <425527.r3035443553@nixpkgs.nixlore.dev>
+In-Reply-To: <425527@nixpkgs.nixlore.dev>
+References: <425527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425532
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425527#pullrequestreview-3035443553
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12094020ba573f9f55549ac406911059678f92d8.
+Won't explicitly approve (not a NET fella), but what I understand looks good

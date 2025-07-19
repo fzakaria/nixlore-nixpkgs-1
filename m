@@ -1,28 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arsenal: 1.1.0 -> 1.2.7
-Date: Sat, 19 Jul 2025 19:53:49 +0000
-Message-ID: <424108.c3092541015@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 19:54:48 +0000
+Message-ID: <424108.r3035526524@nixpkgs.nixlore.dev>
 In-Reply-To: <424108@nixpkgs.nixlore.dev>
 References: <424108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424108#issuecomment-3092541015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424108#pullrequestreview-3035526524
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 424108`
-Commit: `ce17acbab3d51cde3d5bd184efa604c5e5730dab`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- arsenal
-- arsenal.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

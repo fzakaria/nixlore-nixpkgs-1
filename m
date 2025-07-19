@@ -1,15 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: temporarily disable libavif support due to broken cmake files
-Date: Sat, 19 Jul 2025 09:09:25 +0000
-Message-ID: <425447.closed.1752916165@nixpkgs.nixlore.dev>
-In-Reply-To: <425447@nixpkgs.nixlore.dev>
-References: <425447@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: darktable
+Date: Sat, 19 Jul 2025 09:11:32 +0000
+Message-ID: <425306.c3092199747@nixpkgs.nixlore.dev>
+In-Reply-To: <425306@nixpkgs.nixlore.dev>
+References: <425306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425306#issuecomment-3092199747
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The error is now changed, see https://github.com/NixOS/nixpkgs/pull/425447#issuecomment-3080035185

@@ -1,15 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ejabberd:_25.04_=E2=86=92_25.07;_add_toastal_to?= =?utf-8?q?_maintainers?=
-Date: Sat, 19 Jul 2025 05:06:02 +0000
-Message-ID: <424529.c3091782119@nixpkgs.nixlore.dev>
-In-Reply-To: <424529@nixpkgs.nixlore.dev>
-References: <424529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
+Date: Sat, 19 Jul 2025 06:50:07 +0000
+Message-ID: <424177.c3091958456@nixpkgs.nixlore.dev>
+In-Reply-To: <424177@nixpkgs.nixlore.dev>
+References: <424177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424529#issuecomment-3091782119
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#issuecomment-3091958456
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svistoi do you mind ‘reviewing’ this so I/we have a better chance of getting merged? The folks on “Nixpkgs Review Requests” did not look. The Ejabberd maintainers @svanderburg & @abbradar haven’t been responsive in ages either. Hopefully @chuangzhu will drop by. Maybe I should consider adding myself as a maintainer since I did the last few version bumps… not super qualified to address anything related to the Erlang / Elixir code, but I do follow the releases.
+Building `mlx-lm` fails at `checkPhase` with errors like this:
+```
+mlx-lm> E           requests.exceptions.ConnectionError: (MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /api/models/mlx-community/Qwen1.5-0.5B-Chat-4bit/revision/main (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x10519e350>: Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 129c8f00-6194-4a89-9170-89268528a7ab)')
+```
+I have `sandbox = relaxed`

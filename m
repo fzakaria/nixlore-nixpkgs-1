@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "imol-ai" <imol-ai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: remove duplicate use of the tempAddresses parameter
-Date: Mon, 14 Jul 2025 15:14:00 +0000
-Message-ID: <348517.c3069974418@nixpkgs.nixlore.dev>
-In-Reply-To: <348517@nixpkgs.nixlore.dev>
-References: <348517@nixpkgs.nixlore.dev>
+Subject: Re: Package request: illuminanced
+Date: Sat, 19 Jul 2025 05:41:34 +0000
+Message-ID: <348320.c3091894496@nixpkgs.nixlore.dev>
+In-Reply-To: <348320@nixpkgs.nixlore.dev>
+References: <348320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348517#issuecomment-3069974418
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348320#issuecomment-3091894496
+X-GitHub-Login: imol-ai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it can be considered a cosmetic solution. But when to fix the problem in Upstream is unknown.
+Not stale, still would be great to have

@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "hgl" <hgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services: openvpn: servers: authUserPass: allow to be a path
-Date: Mon, 16 Jun 2025 00:04:13 +0000
-Message-ID: <395982.merged.1750032253@nixpkgs.nixlore.dev>
-In-Reply-To: <395982@nixpkgs.nixlore.dev>
-References: <395982@nixpkgs.nixlore.dev>
+Subject: Re: lib.types.addCheck is broken
+Date: Sat, 19 Jul 2025 02:08:16 +0000
+Message-ID: <396021.c3091388868@nixpkgs.nixlore.dev>
+In-Reply-To: <396021@nixpkgs.nixlore.dev>
+References: <396021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395982
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396021#issuecomment-3091388868
+X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41ace8639329b3f18e0a6e595e42bb74f1297db4.
+I wonder if [my question asked in the forum](https://discourse.nixos.org/t/lib-types-addcheck-lib-types-submodule-doesnt-seem-to-work/66898/2) relates to this.
+
+I expect Integrity checking for a submodule to be a pretty common thing to do, but I haven't been able to find an example in the code base. What's the proper way if not `addCheck`? Using assertions doesn't feel right, since they live outside the type system, and every call site needs to know to how to check the value.

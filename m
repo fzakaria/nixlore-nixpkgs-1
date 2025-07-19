@@ -1,45 +1,109 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: fix cross-compilation
-Date: Sat, 19 Jul 2025 15:02:27 +0000
-Message-ID: <424800.rc2217342371@nixpkgs.nixlore.dev>
-In-Reply-To: <424800.rc2217309917@nixpkgs.nixlore.dev>
-References: <424800@nixpkgs.nixlore.dev> <424800.rc2217309917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipdeptree: 2.26.1 -> 2.28.0
+Date: Sat, 19 Jul 2025 15:19:58 +0000
+Message-ID: <425022.c3092406185@nixpkgs.nixlore.dev>
+In-Reply-To: <425022@nixpkgs.nixlore.dev>
+References: <425022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424800#discussion_r2217342371
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425022#issuecomment-3092406185
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-> @@ -91,12 +91,19 @@ postgresqlBuildExtension (finalAttrs: {
-> [...]
-> -    "--with-pgconfig=${postgresql.pg_config}/bin/pg_config"
-> -    "--with-gdalconfig=${gdal}/bin/gdal-config"
-> -    "--with-jsondir=${json_c.dev}"
-> -    "--disable-extension-upgrades-install"
-> -  ] ++ lib.optional withSfcgal "--with-sfcgal=${sfcgal}/bin/sfcgal-config";
-> +  configureFlags =
-> +    let
-> +      isCross = stdenv.hostPlatform != stdenv.buildPlatform;
+## `nixpkgs-review` result for [#425022](https://github.com/NixOS/nixpkgs/pull/425022)
 
-Seems like this error comes from the `AC_CHECK_FILE` macro in:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/postgis/postgis/blob/f987b7316de4b047c99a08a1765dd47045cf90e4/configure.ac#L1103-L1140
+Command: `nixpkgs-review pr 425022 `
 
-The macro is defined upstream here:
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16389400202
 
-https://github.com/autotools-mirror/autoconf/blob/1f38316f6af7bf63e5e7dd187ff6456e07ad743e/lib/autoconf/general.m4#L3052-L3070
+---
+### `x86_64-linux`
 
-The `cross_compiling` thing is set here:
+  :white_check_mark: 16 packages built:
 
-https://github.com/autotools-mirror/autoconf/blob/1f38316f6af7bf63e5e7dd187ff6456e07ad743e/lib/autoconf/general.m4#L974-L981
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python313Packages.pipdeptree
+- python313Packages.pipdeptree.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist
 
-It looks like autoconf compares the triples it gets passed for that case.
+---
+### `aarch64-linux`
 
-Thus, I suggest this:
+  :white_check_mark: 16 packages built:
 
-```suggestion
-      isCross = stdenv.hostPlatform.config != stdenv.buildPlatform.config;
-```
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python313Packages.pipdeptree
+- python313Packages.pipdeptree.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python313Packages.pipdeptree
+- python313Packages.pipdeptree.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex-hosting-cli
+- python312Packages.reflex-hosting-cli.dist
+- python312Packages.reflex.dist
+- python313Packages.pipdeptree
+- python313Packages.pipdeptree.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex-hosting-cli
+- python313Packages.reflex-hosting-cli.dist
+- python313Packages.reflex.dist

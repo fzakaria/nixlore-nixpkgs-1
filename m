@@ -1,15 +1,15 @@
-From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Refactor nixos/bash prompt using bash function
-Date: Fri, 18 Jul 2025 16:44:42 +0000
-Message-ID: <389305.closed.1752857082@nixpkgs.nixlore.dev>
-In-Reply-To: <389305@nixpkgs.nixlore.dev>
-References: <389305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesta-viewer: init at 3.5.8
+Date: Sat, 19 Jul 2025 04:11:39 +0000
+Message-ID: <389345.c3091505635@nixpkgs.nixlore.dev>
+In-Reply-To: <389345@nixpkgs.nixlore.dev>
+References: <389345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389305
-X-GitHub-Login: goyalyashpal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389345#issuecomment-3091505635
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Package name `vesta` conflict with #422678. What is the naming convention here? I cannot find an answer in `pkgs/README.md`.

@@ -1,15 +1,15 @@
-From: "dmayle" <dmayle@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: whisper-cpp: segfault on initializing (any?) backend due to no backends being present
-Date: Sat, 19 Jul 2025 14:15:41 +0000
-Message-ID: <409684.c3092374261@nixpkgs.nixlore.dev>
-In-Reply-To: <409684@nixpkgs.nixlore.dev>
-References: <409684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckdb: 1.2.2 -> 1.3.2
+Date: Sat, 19 Jul 2025 20:20:06 +0000
+Message-ID: <409698.c3092552747@nixpkgs.nixlore.dev>
+In-Reply-To: <409698@nixpkgs.nixlore.dev>
+References: <409698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409684#issuecomment-3092374261
-X-GitHub-Login: dmayle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409698#issuecomment-3092552747
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aviallon I think it makes more sense to move it forward.  I've sent a pull request for the update.
+It seems the aarch64-linux build failed

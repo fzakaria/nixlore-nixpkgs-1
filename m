@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.05] discord: add commandLineArgs
-Date: Sat, 19 Jul 2025 14:58:39 +0000
-Message-ID: <424096.merged.1752937119@nixpkgs.nixlore.dev>
-In-Reply-To: <424096@nixpkgs.nixlore.dev>
-References: <424096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
+Date: Sat, 19 Jul 2025 15:38:23 +0000
+Message-ID: <424177.c3092415920@nixpkgs.nixlore.dev>
+In-Reply-To: <424177@nixpkgs.nixlore.dev>
+References: <424177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424096
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#issuecomment-3092415920
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.05 as 45d2368899f43f9795c9f2ce97e725cfb6782123.
+I am having the same errors and agree that it should be disabled

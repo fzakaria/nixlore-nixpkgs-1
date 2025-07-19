@@ -1,15 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mbedtls: 3.6.3 -> 3.6.4
-Date: Sat, 19 Jul 2025 08:55:11 +0000
-Message-ID: <422290.c3092186798@nixpkgs.nixlore.dev>
-In-Reply-To: <422290@nixpkgs.nixlore.dev>
-References: <422290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iscc: Fix running windows installers
+Date: Sat, 19 Jul 2025 11:58:05 +0000
+Message-ID: <422488.c3092311873@nixpkgs.nixlore.dev>
+In-Reply-To: <422488@nixpkgs.nixlore.dev>
+References: <422488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422290#issuecomment-3092186798
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422488#issuecomment-3092311873
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flagging as security related due to CVE-2025-49601, CVE-2025-49600,  CVE-2025-52496, CVE-2025-47917, CVE-2025-48965,  CVE-2025-52497 and CVE-2025-49087.
+Successfully created backport PR for `release-25.05`:
+- #426651

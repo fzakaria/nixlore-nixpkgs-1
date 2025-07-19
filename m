@@ -1,26 +1,42 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
-Date: Sat, 19 Jul 2025 17:16:38 +0000
-Message-ID: <424177.c3092463622@nixpkgs.nixlore.dev>
-In-Reply-To: <424177@nixpkgs.nixlore.dev>
-References: <424177@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 17:36:14 +0000
+Message-ID: <424177.rc2217386441@nixpkgs.nixlore.dev>
+In-Reply-To: <424177.patch.33b8a8046550@nixpkgs.nixlore.dev>
+References: <424177@nixpkgs.nixlore.dev> <424177.patch.33b8a8046550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#issuecomment-3092463622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#discussion_r2217386441
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am having the same errors and agree that it should be disabled
+> diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    "mlx_lm"
+> +  ];
+> +
+> +  disabledTestPaths = [
+> +    # ModuleNotFoundError: No module named 'datasets'
+> +    "tests/test_datsets.py::TestDatasets::test_hf"
+> +    # RuntimeError: [metal_kernel] No GPU back-end.
+> +    "tests/test_models.py::TestModels::test_bitnet"
 
-Can any of you point to the specific tests that are failing? ~~It's not reproducing here for any sandbox level {false,relaxed,true}. I saw it happen only once and never again.~~ I had to run `nix-collect-garbage` to clear out the built copies.
+```suggestion
+    # Requires network access to huggingface.co
+    "tests/test_datsets.py"
+    "tests/test_generate.py"
+    "tests/test_server.py"
+    "tests/test_tokenizers.py"
+    "tests/test_utils.py::TestUtils::test_convert"
+    "tests/test_utils.py::TestUtils::test_load"
+    "tests/test_utils_load_model.py"
+    "tests/test_prompt_cache.py::TestPromptCache::test_cache_to_quantized"
+    "tests/test_prompt_cache.py::TestPromptCache::test_cache_with_generate"
+    "tests/test_prompt_cache.py::TestPromptCache::test_trim_cache_with_generate"
 
-This error:
-> requests.exceptions.ConnectionError: (MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /api/models/mlx-community/Qwen1.5-0.5B-Chat-4bit/revision/main (**Caused by NameResolutionError**("<urllib3.connection.HTTPSConnection object at 0x10519e350>: Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 129c8f00-6194-4a89-9170-89268528a7ab)')
-
-indicates a DNS issue.
-
-~~P.S. Looks like we're not the only ones to encounter this: https://discuss.huggingface.co/t/persistent-dns-resolution-errors/153827/13~~
-
-~~P.P.S. Huggingface appears to have been up all that time. Could it have been your DNS?  (I recently had to switch off AT&T's DNS to Google @ 8.8.8.{4,8}) https://www.isitdownrightnow.com/huggingface.co.html~~
+    # RuntimeError: [metal_kernel] No GPU back-end.
+    "tests/test_models.py::TestModels::test_bitnet"
+```

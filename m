@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_Grayjay_7_=E2=86=92_8?=
-Date: Fri, 18 Jul 2025 21:52:30 +0000
-Message-ID: <415800.closed.1752875550@nixpkgs.nixlore.dev>
-In-Reply-To: <415800@nixpkgs.nixlore.dev>
-References: <415800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blender: 4.4 -> 4.5
+Date: Sat, 19 Jul 2025 06:43:08 +0000
+Message-ID: <415996.c3091950313@nixpkgs.nixlore.dev>
+In-Reply-To: <415996@nixpkgs.nixlore.dev>
+References: <415996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415800
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415996#issuecomment-3091950313
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm wondering if we should just mark OSX packages as broken till someone can fix it.
+
+I also wonder, since 4.5 is an LTS release if we should have both, an LTS package, and the more standard latest release in the future.

@@ -1,28 +1,29 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lemurs: init
-Date: Fri, 18 Jul 2025 12:26:55 +0000
-Message-ID: <329496.c3089322992@nixpkgs.nixlore.dev>
-In-Reply-To: <329496@nixpkgs.nixlore.dev>
-References: <329496@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 10:35:06 +0000
+Message-ID: <329496.rc2217273491@nixpkgs.nixlore.dev>
+In-Reply-To: <329496.patch.62c1e97c35a7@nixpkgs.nixlore.dev>
+References: <329496@nixpkgs.nixlore.dev> <329496.patch.62c1e97c35a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329496#issuecomment-3089322992
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329496#discussion_r2217273491
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/lemurs/lemurs-wayland-script.nix b/nixos/tests/lemurs/lemurs-wayland-script.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      stunkymonkey
+> +    ];
+> +  };
+> +
+> +  nodes.machine =
+> +    { lib, config, ... }:
+> +    {
+> +      imports = [ ./common/user-account.nix ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 329496`
-Commit: `2db6cae86fd088ba5f18502fccfc31727d8c1787`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+```suggestion
+      imports = [ ../common/user-account.nix ];
+```

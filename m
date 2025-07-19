@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_rpi: stable_2024100 -> stable_20250702
-Date: Sat, 19 Jul 2025 11:43:04 +0000
-Message-ID: <424330.merged.1752925384@nixpkgs.nixlore.dev>
-In-Reply-To: <424330@nixpkgs.nixlore.dev>
-References: <424330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop kanielrkirby
+Date: Sat, 19 Jul 2025 11:56:02 +0000
+Message-ID: <424390.merged.1752926162@nixpkgs.nixlore.dev>
+In-Reply-To: <424390@nixpkgs.nixlore.dev>
+References: <424390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424330
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424390
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e7393b58ef287f71065f087b37afa21ddee18f6.
+Merged into master as e575e1ab3d4dbbe878523998ecd5f32df58c7044.

@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jack2: Don't use special libs for NetJack
-Date: Fri, 27 Jun 2025 20:41:29 +0000
-Message-ID: <400004.merged.1751056889@nixpkgs.nixlore.dev>
-In-Reply-To: <400004@nixpkgs.nixlore.dev>
-References: <400004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] juliaup: init at v1.17.13
+Date: Sat, 19 Jul 2025 08:49:39 +0000
+Message-ID: <399988.rc2217244961@nixpkgs.nixlore.dev>
+In-Reply-To: <399988.patch.03fbcc26eda4@nixpkgs.nixlore.dev>
+References: <399988@nixpkgs.nixlore.dev> <399988.patch.03fbcc26eda4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400004
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399988#discussion_r2217244961
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c3e53537e0e95d484db907f04785e8972c779f27.
+> diff --git a/pkgs/by-name/ju/juliaup/package.nix b/pkgs/by-name/ju/juliaup/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    "--skip=command_remove"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Julia installer and version multiplexer";
+> +    homepage = "https://github.com/JuliaLang/juliaup";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [reubenj];
+
+nah, get those spaces back

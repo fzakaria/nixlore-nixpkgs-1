@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: warnUndeclaredOptions warns about packageOverrides
-Date: Fri, 18 Jul 2025 16:57:02 +0000
-Message-ID: <330627.c3090076996@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 11:11:02 +0000
+Message-ID: <330627.c3092284588@nixpkgs.nixlore.dev>
 In-Reply-To: <330627@nixpkgs.nixlore.dev>
 References: <330627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330627#issuecomment-3090076996
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330627#issuecomment-3092284588
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also warns about `allowUnfreePredicate` and `allowlistedLicenses`. I'll add this to my backlog.
+> It also warns about `allowUnfreePredicate` and `allowlistedLicenses`. I'll add this to my backlog.
+
+Wasn't it fixed by https://github.com/NixOS/nixpkgs/pull/330753?

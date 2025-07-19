@@ -1,27 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openutau-beta: init at 0.1.564
-Date: Sat, 19 Jul 2025 14:48:03 +0000
-Message-ID: <425527.rc2217338232@nixpkgs.nixlore.dev>
-In-Reply-To: <425527.patch.6033906755e9@nixpkgs.nixlore.dev>
-References: <425527@nixpkgs.nixlore.dev> <425527.patch.6033906755e9@nixpkgs.nixlore.dev>
+Subject: Re: protonvpn-gui: issues connecting to VPN regardless of protocal.
+Date: Sat, 19 Jul 2025 14:48:08 +0000
+Message-ID: <425431.c3092389700@nixpkgs.nixlore.dev>
+In-Reply-To: <425431@nixpkgs.nixlore.dev>
+References: <425431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425527#discussion_r2217338232
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425431#issuecomment-3092389700
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openutau-beta/package.nix b/pkgs/by-name/op/openutau-beta/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  runtimeDeps = [
-> +    dbus
-> +    portaudio
-> +  ];
-> +
-> +  passthru.updateScript = ./update.sh;
-> +  postPatch = ''
-> +    substituteInPlace OpenUtau/Program.cs --replace-quiet \
+@npousette You are correct. Currently, you can enable the openvpn plugin in networkmanager to fix this issue.
 
-May I ask why `replace-quiet` instead of `replace-fail`?
+`networking.networkmanager.plugins = with pkgs; [ networkmanager-openvpn ];`
+
+That being said, I wonder if there is a method to fix directly when installing the application... I currently have no idea how to do that.

@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sokai" <sokai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add a reference to review threads in PR template
-Date: Sun, 29 Jun 2025 15:47:54 +0000
-Message-ID: <357528.closed.1751212074@nixpkgs.nixlore.dev>
-In-Reply-To: <357528@nixpkgs.nixlore.dev>
-References: <357528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuned: init at 2.25.1
+Date: Sat, 19 Jul 2025 14:28:38 +0000
+Message-ID: <357480.c3092380118@nixpkgs.nixlore.dev>
+In-Reply-To: <357480@nixpkgs.nixlore.dev>
+References: <357480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357528
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357480#issuecomment-3092380118
+X-GitHub-Login: sokai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+FYI (if overseen): @Bright-Shard [made](https://github.com/NixOS/nixpkgs/issues/305919#issuecomment-2924345970) all _puzzle pieces_ (in the _original_ issue #305919)
+BR

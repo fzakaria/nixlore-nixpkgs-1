@@ -1,17 +1,17 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix build with gcc-15 for some core software
-Date: Sat, 19 Jul 2025 08:16:54 +0000
-Message-ID: <421115.r3035284514@nixpkgs.nixlore.dev>
-In-Reply-To: <421115@nixpkgs.nixlore.dev>
-References: <421115@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/nextcloud-notify=5Fpush:_delay_restart_an?= =?utf-8?q?d_add_same_dependences_f=E2=80=A6?=
+Date: Sat, 19 Jul 2025 10:59:41 +0000
+Message-ID: <421552.r3035342570@nixpkgs.nixlore.dev>
+In-Reply-To: <421552@nixpkgs.nixlore.dev>
+References: <421552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421115#pullrequestreview-3035284514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421552#pullrequestreview-3035342570
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good, just a small question/remark.
+Approved.
 
-Thanks!
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

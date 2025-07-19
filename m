@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire-pulse gets killed whenever something tries to use it
-Date: Thu, 17 Jul 2025 12:35:50 +0000
-Message-ID: <334140.closed.1752755750@nixpkgs.nixlore.dev>
-In-Reply-To: <334140@nixpkgs.nixlore.dev>
-References: <334140@nixpkgs.nixlore.dev>
+Subject: Re: flutter package (or build) not linked to libgl properly
+Date: Sat, 19 Jul 2025 01:10:47 +0000
+Message-ID: <334430.closed.1752887447@nixpkgs.nixlore.dev>
+In-Reply-To: <334430@nixpkgs.nixlore.dev>
+References: <334430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334140
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334430
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as a duplicate.

@@ -1,17 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixfmt[-rfc-style]: unstable -> 1.0.0
-Date: Sat, 19 Jul 2025 10:05:24 +0000
-Message-ID: <425068.c3092232655@nixpkgs.nixlore.dev>
-In-Reply-To: <425068@nixpkgs.nixlore.dev>
-References: <425068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix: Correct podman systemd service name
+Date: Sat, 19 Jul 2025 10:28:05 +0000
+Message-ID: <425170.r3035323057@nixpkgs.nixlore.dev>
+In-Reply-To: <425170@nixpkgs.nixlore.dev>
+References: <425170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068#issuecomment-3092232655
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425170#pullrequestreview-3035323057
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a couple days I'll make the PR to update CI to use the stable version by updating the pinned Nixpkgs. That will be backported to ensure every Nixpkgs user uses the same version.
+Thanks!
 
-But I don't see a reason for that to go beyond Nixpkgs formatting.
+Would you mind making use of `serviceName` in a few (not all) of the VM tests affecting podman containers? That way we'd make sure to not regress on this again.

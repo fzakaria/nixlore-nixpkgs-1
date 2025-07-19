@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixfmt[-rfc-style]: unstable -> 1.0.0
-Date: Fri, 18 Jul 2025 23:28:18 +0000
-Message-ID: <425068.c3091243887@nixpkgs.nixlore.dev>
-In-Reply-To: <425068@nixpkgs.nixlore.dev>
-References: <425068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goimapnotify: 2.5.2 -> 2.5.3
+Date: Sat, 19 Jul 2025 00:34:00 +0000
+Message-ID: <425472.c3091310018@nixpkgs.nixlore.dev>
+In-Reply-To: <425472@nixpkgs.nixlore.dev>
+References: <425472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425068#issuecomment-3091243887
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425472#issuecomment-3091310018
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right. I guess this is a rare case where it's not needed :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425472`
+Commit: `5fa7b0683dee398baa3740c324be2d74410853d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- goimapnotify

@@ -1,31 +1,49 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] crates-lsp: init at version 0.4.3
-Date: Sat, 19 Jul 2025 13:29:21 +0000
-Message-ID: <380675.rc2217319405@nixpkgs.nixlore.dev>
-In-Reply-To: <380675.patch.f2dc774b222b@nixpkgs.nixlore.dev>
-References: <380675@nixpkgs.nixlore.dev> <380675.patch.f2dc774b222b@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 13:38:52 +0000
+Message-ID: <380675.c3092356954@nixpkgs.nixlore.dev>
+In-Reply-To: <380675@nixpkgs.nixlore.dev>
+References: <380675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380675#discussion_r2217319405
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380675#issuecomment-3092356954
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crates-lsp/package.nix b/pkgs/by-name/cr/crates-lsp/package.nix
-> @@ -0,0 +1,39 @@
-> +{
-> +  fetchFromGitHub,
-> +  lib,
-> +  nix-update-script,
-> +  rustPlatform,
+## `nixpkgs-review` result
 
-```suggestion
-  lib,
-  stdenv,
-  rustPlatform,
-  fetchFromGitHub,
-  nix-update-script,
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Just adding `stdenv`. Feel free to keep the order as you prefer.
+Command: `nixpkgs-review pr 380675`
+
+Logs: https://github.com/timon-schelling/run-nixpkgs-review/actions/runs/16389169195
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crates-lsp
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crates-lsp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crates-lsp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- crates-lsp

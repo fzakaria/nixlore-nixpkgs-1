@@ -1,19 +1,25 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optolith: init at 1.5.2
-Date: Sat, 19 Jul 2025 18:44:57 +0000
-Message-ID: <423788.c3092508932@nixpkgs.nixlore.dev>
-In-Reply-To: <423788@nixpkgs.nixlore.dev>
-References: <423788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rundeck-cli: fix missing `java.logging` module
+Date: Sat, 19 Jul 2025 21:10:44 +0000
+Message-ID: <423987.c3092574016@nixpkgs.nixlore.dev>
+In-Reply-To: <423987@nixpkgs.nixlore.dev>
+References: <423987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423788#issuecomment-3092508932
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423987#issuecomment-3092574016
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, I haven't even tried that one yet. Please let me know if you get it running :)
+After playing around with `java --list-modules` I found that the temurin JRE almost has every module that the original JDK has except those that are almost certainly not used during runtime.
 
-Welp, I got it … [sorta running](https://github.com/NixOS/nixpkgs/pull/426727), with no error message, no GUI, and no clue :grin:. Might look into it further at some later point.
+I copied the list of modules that the temurin JRE used a put them into the module list for our minimal (well, not that minimal anymore) openjdk-based JRE and found that it takes up around the same space (136M) as the temurin JRE (125M).
 
-Technically it's not ready for review, but if you have any tips, they would be welcome.
+I don't know if this was relevant at all, but I guess I still wanted to share my findings.
+
+---
+
+If you want to avoid any issues with the package, you could just revert back to using the full jdk and let consumers `.override` that if they want to risk chopping off some modules.
+
+I do *not* use java in production or anywhere, really, so take anything I say with a grain of salt.

@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.05] libxml2: add patch for 5 CVEs
-Date: Sat, 19 Jul 2025 08:13:26 +0000
-Message-ID: <425246.c3092146122@nixpkgs.nixlore.dev>
-In-Reply-To: <425246@nixpkgs.nixlore.dev>
-References: <425246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: temporarily disable libavif support due to broken cmake files
+Date: Sat, 19 Jul 2025 08:48:38 +0000
+Message-ID: <425447.c3092178538@nixpkgs.nixlore.dev>
+In-Reply-To: <425447@nixpkgs.nixlore.dev>
+References: <425447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425246#issuecomment-3092146122
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425447#issuecomment-3092178538
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the rebase in https://github.com/NixOS/nixpkgs/pull/421740, the cherry-picks need adjusting (the hashes changed).
+Although #424658 fixes the cmake issue for libavif, the error in https://github.com/NixOS/nixpkgs/pull/425447#issuecomment-3080035185 still exists

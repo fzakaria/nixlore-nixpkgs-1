@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-grs: refactor
-Date: Sat, 12 Jul 2025 18:34:44 +0000
-Message-ID: <350889.closed.1752345284@nixpkgs.nixlore.dev>
-In-Reply-To: <350889@nixpkgs.nixlore.dev>
-References: <350889@nixpkgs.nixlore.dev>
+Subject: Re: Issue: dart run build_runner Cannot Find Flutter SDK in Nixpkgs
+Date: Sat, 19 Jul 2025 01:08:38 +0000
+Message-ID: <350726.closed.1752887318@nixpkgs.nixlore.dev>
+In-Reply-To: <350726@nixpkgs.nixlore.dev>
+References: <350726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350889
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350726
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as a duplicate.

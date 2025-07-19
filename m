@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] automake: 1.16 -> 1.18.1
-Date: Fri, 18 Jul 2025 08:45:05 +0000
-Message-ID: <340373.c3088574720@nixpkgs.nixlore.dev>
-In-Reply-To: <340373@nixpkgs.nixlore.dev>
-References: <340373@nixpkgs.nixlore.dev>
+Subject: Re: VS Code 1.92.2 doesn't start in nix-shell
+Date: Sat, 19 Jul 2025 01:44:32 +0000
+Message-ID: <340553.closed.1752889472@nixpkgs.nixlore.dev>
+In-Reply-To: <340553@nixpkgs.nixlore.dev>
+References: <340553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340373#issuecomment-3088574720
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340553
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gnutls` was updates separately meanwhile and works fine with latest `automake`.
+Closed.

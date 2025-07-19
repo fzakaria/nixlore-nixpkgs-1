@@ -1,15 +1,17 @@
 From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] util-linux: 2.41 -> 2.41.1
-Date: Sat, 19 Jul 2025 08:44:44 +0000
-Message-ID: <422015.c3092171219@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 08:45:06 +0000
+Message-ID: <422015.r3035294154@nixpkgs.nixlore.dev>
 In-Reply-To: <422015@nixpkgs.nixlore.dev>
 References: <422015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422015#issuecomment-3092171219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422015#pullrequestreview-3035294154
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/421985 merged @numinit
+Approved.
+
+Reviewed-by: MisileLab <MisileLab@users.noreply.github.com>

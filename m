@@ -1,18 +1,15 @@
-From: "alper-han" <alper-han@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brisk: init at 2.3.0
-Date: Sat, 19 Jul 2025 02:51:15 +0000
-Message-ID: <367627.r3035090692@nixpkgs.nixlore.dev>
+Date: Sat, 19 Jul 2025 02:53:26 +0000
+Message-ID: <367627.c3091441080@nixpkgs.nixlore.dev>
 In-Reply-To: <367627@nixpkgs.nixlore.dev>
 References: <367627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367627#pullrequestreview-3035090692
-X-GitHub-Login: alper-han
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367627#issuecomment-3091441080
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@pluiedev
-Old version has many problems, new version required
+Please have some patience and stop pinging me so incessantly, either here or on Discord. I'm currently on vacation and I'm not obliged to immediately update this PR just because of you. You will be blocked if this happens again.

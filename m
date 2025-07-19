@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chime: init at 0.7-unstable-2023-03-06
-Date: Sun, 06 Jul 2025 21:24:11 +0000
-Message-ID: <367491.r2991697444@nixpkgs.nixlore.dev>
-In-Reply-To: <367491@nixpkgs.nixlore.dev>
-References: <367491@nixpkgs.nixlore.dev>
+Subject: Re: perlPackages.ImageExifTool: missing Brotli support
+Date: Sat, 19 Jul 2025 13:07:26 +0000
+Message-ID: <367350.c3092342678@nixpkgs.nixlore.dev>
+In-Reply-To: <367350@nixpkgs.nixlore.dev>
+References: <367350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367491#pullrequestreview-2991697444
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367350#issuecomment-3092342678
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Not stale.

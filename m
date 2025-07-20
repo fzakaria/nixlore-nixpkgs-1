@@ -1,17 +1,167 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llm-github-copilot: init at 0.3.1
-Date: Sun, 20 Jul 2025 22:25:56 +0000
-Message-ID: <423311.r3036203171@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 22:38:11 +0000
+Message-ID: <423311.c3094836135@nixpkgs.nixlore.dev>
 In-Reply-To: <423311@nixpkgs.nixlore.dev>
 References: <423311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423311#pullrequestreview-3036203171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423311#issuecomment-3094836135
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423311`
+Commit: `9522316d4f3d1a0fcbb3ac1ca482f7ad8e63003b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 141 packages built:
+
+- llm
+- python312Packages.llm
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python312Packages.llm-cmd
+- python312Packages.llm-cmd.dist
+- python312Packages.llm-command-r
+- python312Packages.llm-command-r.dist
+- python312Packages.llm-deepseek
+- python312Packages.llm-deepseek.dist
+- python312Packages.llm-docs
+- python312Packages.llm-docs.dist
+- python312Packages.llm-echo
+- python312Packages.llm-echo.dist
+- python312Packages.llm-fragments-github
+- python312Packages.llm-fragments-github.dist
+- python312Packages.llm-fragments-pypi
+- python312Packages.llm-fragments-pypi.dist
+- python312Packages.llm-fragments-reader
+- python312Packages.llm-fragments-reader.dist
+- python312Packages.llm-fragments-symbex
+- python312Packages.llm-fragments-symbex.dist
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python312Packages.llm-git
+- python312Packages.llm-git.dist
+- python312Packages.llm-github-copilot
+- python312Packages.llm-github-copilot.dist
+- python312Packages.llm-grok
+- python312Packages.llm-grok.dist
+- python312Packages.llm-groq
+- python312Packages.llm-groq.dist
+- python312Packages.llm-hacker-news
+- python312Packages.llm-hacker-news.dist
+- python312Packages.llm-jq
+- python312Packages.llm-jq.dist
+- python312Packages.llm-llama-server
+- python312Packages.llm-llama-server.dist
+- python312Packages.llm-mistral
+- python312Packages.llm-mistral.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python312Packages.llm-openai-plugin
+- python312Packages.llm-openai-plugin.dist
+- python312Packages.llm-openrouter
+- python312Packages.llm-openrouter.dist
+- python312Packages.llm-pdf-to-images
+- python312Packages.llm-pdf-to-images.dist
+- python312Packages.llm-perplexity
+- python312Packages.llm-perplexity.dist
+- python312Packages.llm-sentence-transformers
+- python312Packages.llm-sentence-transformers.dist
+- python312Packages.llm-templates-fabric
+- python312Packages.llm-templates-fabric.dist
+- python312Packages.llm-templates-github
+- python312Packages.llm-templates-github.dist
+- python312Packages.llm-tools-datasette
+- python312Packages.llm-tools-datasette.dist
+- python312Packages.llm-tools-quickjs
+- python312Packages.llm-tools-quickjs.dist
+- python312Packages.llm-tools-simpleeval
+- python312Packages.llm-tools-simpleeval.dist
+- python312Packages.llm-tools-sqlite
+- python312Packages.llm-tools-sqlite.dist
+- python312Packages.llm-venice
+- python312Packages.llm-venice.dist
+- python312Packages.llm-video-frames
+- python312Packages.llm-video-frames.dist
+- python312Packages.llm.dist
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist
+- python313Packages.llm-cmd
+- python313Packages.llm-cmd.dist
+- python313Packages.llm-command-r
+- python313Packages.llm-command-r.dist
+- python313Packages.llm-deepseek
+- python313Packages.llm-deepseek.dist
+- python313Packages.llm-docs
+- python313Packages.llm-docs.dist
+- python313Packages.llm-echo
+- python313Packages.llm-echo.dist
+- python313Packages.llm-fragments-github
+- python313Packages.llm-fragments-github.dist
+- python313Packages.llm-fragments-pypi
+- python313Packages.llm-fragments-pypi.dist
+- python313Packages.llm-fragments-reader
+- python313Packages.llm-fragments-reader.dist
+- python313Packages.llm-fragments-symbex
+- python313Packages.llm-fragments-symbex.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+- python313Packages.llm-git
+- python313Packages.llm-git.dist
+- python313Packages.llm-github-copilot
+- python313Packages.llm-github-copilot.dist
+- python313Packages.llm-grok
+- python313Packages.llm-grok.dist
+- python313Packages.llm-groq
+- python313Packages.llm-groq.dist
+- python313Packages.llm-hacker-news
+- python313Packages.llm-hacker-news.dist
+- python313Packages.llm-jq
+- python313Packages.llm-jq.dist
+- python313Packages.llm-llama-server
+- python313Packages.llm-llama-server.dist
+- python313Packages.llm-mistral
+- python313Packages.llm-mistral.dist
+- python313Packages.llm-ollama
+- python313Packages.llm-ollama.dist
+- python313Packages.llm-openai-plugin
+- python313Packages.llm-openai-plugin.dist
+- python313Packages.llm-openrouter
+- python313Packages.llm-openrouter.dist
+- python313Packages.llm-pdf-to-images
+- python313Packages.llm-pdf-to-images.dist
+- python313Packages.llm-perplexity
+- python313Packages.llm-perplexity.dist
+- python313Packages.llm-sentence-transformers
+- python313Packages.llm-sentence-transformers.dist
+- python313Packages.llm-templates-fabric
+- python313Packages.llm-templates-fabric.dist
+- python313Packages.llm-templates-github
+- python313Packages.llm-templates-github.dist
+- python313Packages.llm-tools-datasette
+- python313Packages.llm-tools-datasette.dist
+- python313Packages.llm-tools-quickjs
+- python313Packages.llm-tools-quickjs.dist
+- python313Packages.llm-tools-simpleeval
+- python313Packages.llm-tools-simpleeval.dist
+- python313Packages.llm-tools-sqlite
+- python313Packages.llm-tools-sqlite.dist
+- python313Packages.llm-venice
+- python313Packages.llm-venice.dist
+- python313Packages.llm-video-frames
+- python313Packages.llm-video-frames.dist
+- python313Packages.llm.dist

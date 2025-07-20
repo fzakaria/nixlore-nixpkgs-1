@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: remove recommendedZstdSettings, add experimental option
-Date: Wed, 16 Jul 2025 12:22:08 +0000
-Message-ID: <381678.rc2210222776@nixpkgs.nixlore.dev>
-In-Reply-To: <381678.rc2210058639@nixpkgs.nixlore.dev>
-References: <381678@nixpkgs.nixlore.dev> <381678.rc2210058639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrgb: 0.9 -> 1.0rc1
+Date: Sun, 20 Jul 2025 12:17:01 +0000
+Message-ID: <381881.c3094483684@nixpkgs.nixlore.dev>
+In-Reply-To: <381881@nixpkgs.nixlore.dev>
+References: <381881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381678#discussion_r2210222776
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381881#issuecomment-3094483684
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -171,6 +171,14 @@ let
->            quic_bpf on;
->          ''}
->  
-> +        ${optionalString cfg.experimentalZstdSettings ''
+> Sorry, but as the maintainer I'm making the decision to wait for the imminent release. It's been two years, we can wait a few more weeks.
 
-https://github.com/NixOS/nixpkgs/pull/425772
+According to https://search.nixos.org/ the maintainer is now @johnrtitor ?  What's left to do to get this merged?

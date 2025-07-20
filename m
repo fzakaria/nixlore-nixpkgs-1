@@ -1,15 +1,15 @@
-From: "fionera" <fionera@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uptrace: init at 1.6.0-rc.3
-Date: Sun, 29 Jun 2025 09:36:08 +0000
-Message-ID: <272958.closed.1751189768@nixpkgs.nixlore.dev>
-In-Reply-To: <272958@nixpkgs.nixlore.dev>
-References: <272958@nixpkgs.nixlore.dev>
+Subject: Re: firefox: stuck in "Preparing Preview" when opening the print dialog
+Date: Sun, 20 Jul 2025 14:43:46 +0000
+Message-ID: <272907.c3094578113@nixpkgs.nixlore.dev>
+In-Reply-To: <272907@nixpkgs.nixlore.dev>
+References: <272907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272958
-X-GitHub-Login: fionera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272907#issuecomment-3094578113
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I also had this issue, and stopping `cups` and `cups.socket` immediately fixed it. I don't see anything unusual in the service logs. I have snapshots of `/var/lib/cups` and `/var/spool/cups` if anyone has ideas on how to debug this.

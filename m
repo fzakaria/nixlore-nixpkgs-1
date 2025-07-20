@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.gitlab.gitlab-workflow: 6.32.2 -> 6.33.2
-Date: Sun, 20 Jul 2025 05:56:47 +0000
-Message-ID: <425076.merged.1752991007@nixpkgs.nixlore.dev>
-In-Reply-To: <425076@nixpkgs.nixlore.dev>
-References: <425076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 25.02.5 -> 25.07.5
+Date: Sun, 20 Jul 2025 06:34:09 +0000
+Message-ID: <425219.c3093565912@nixpkgs.nixlore.dev>
+In-Reply-To: <425219@nixpkgs.nixlore.dev>
+References: <425219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425076
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425219#issuecomment-3093565912
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d58ff66f4f3bf0241c07a001aab3252578c9cc3f.
+The uv offline cache thing looks like something we should support in Nixpkgs if there are enough similar packages.

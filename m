@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ananthb" <ananthb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 4.5.2 -> 4.5.2-unstable-2025-07-03
-Date: Sun, 20 Jul 2025 09:28:20 +0000
-Message-ID: <422159.c3094390858@nixpkgs.nixlore.dev>
-In-Reply-To: <422159@nixpkgs.nixlore.dev>
-References: <422159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
+Date: Sun, 20 Jul 2025 09:58:04 +0000
+Message-ID: <422479.c3094407871@nixpkgs.nixlore.dev>
+In-Reply-To: <422479@nixpkgs.nixlore.dev>
+References: <422479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422159#issuecomment-3094390858
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#issuecomment-3094407871
+X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally don't experience this, but discussing such issues with upstream would be valuabel for them and for us.
+I've added the custom component. How do I build it? I still have to put in the right hash and check if it works.

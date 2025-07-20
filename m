@@ -1,15 +1,17 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Accessibility: Enable Text-to-Speech by default
-Date: Fri, 04 Jul 2025 21:21:44 +0000
-Message-ID: <282189.c3037256960@nixpkgs.nixlore.dev>
-In-Reply-To: <282189@nixpkgs.nixlore.dev>
-References: <282189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: autologin unlocks keyring when possible
+Date: Sun, 20 Jul 2025 19:04:12 +0000
+Message-ID: <282317.c3094711273@nixpkgs.nixlore.dev>
+In-Reply-To: <282317@nixpkgs.nixlore.dev>
+References: <282317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282189#issuecomment-3037256960
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282317#issuecomment-3094711273
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #357634.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-automatically-unlock-gnome-keyring-with-luks-passphrase/47288/10

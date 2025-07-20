@@ -1,17 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.2.0 -> 1.8.0
-Date: Sun, 20 Jul 2025 10:12:02 +0000
-Message-ID: <419533.r3035958580@nixpkgs.nixlore.dev>
-In-Reply-To: <419533@nixpkgs.nixlore.dev>
-References: <419533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.1.21 -> 2.2.0
+Date: Sun, 20 Jul 2025 11:10:05 +0000
+Message-ID: <419277.merged.1753009805@nixpkgs.nixlore.dev>
+In-Reply-To: <419277@nixpkgs.nixlore.dev>
+References: <419277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419533#pullrequestreview-3035958580
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419277
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Revoked approval since nixos/pangolin needs to be updated at the same time as updating to 1.6 and above.
+Merged into master as 5f196e77f5038fc3b14c4a041b2d1350c3609a44.

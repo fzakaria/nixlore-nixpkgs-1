@@ -1,15 +1,15 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
-Date: Sun, 20 Jul 2025 19:44:33 +0000
-Message-ID: <424177.c3094731059@nixpkgs.nixlore.dev>
-In-Reply-To: <424177@nixpkgs.nixlore.dev>
-References: <424177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_111{,-bin}: 1.11.5 -> 1.11.6
+Date: Sun, 20 Jul 2025 21:40:29 +0000
+Message-ID: <424505.c3094809673@nixpkgs.nixlore.dev>
+In-Reply-To: <424505@nixpkgs.nixlore.dev>
+References: <424505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#issuecomment-3094731059
-X-GitHub-Login: ferrine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424505#issuecomment-3094809673
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not able to fail the nixpkgs-review, what is the error log for python312? @ethancedwards8
+I tried `NEHALEM` and it does _compile_, but fail due to a test failure: [julia.log](https://github.com/user-attachments/files/21338011/julia.log)

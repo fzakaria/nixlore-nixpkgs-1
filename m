@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.4.0 -> 2.4.2
-Date: Sun, 20 Jul 2025 11:28:52 +0000
-Message-ID: <424181.c3094458993@nixpkgs.nixlore.dev>
-In-Reply-To: <424181@nixpkgs.nixlore.dev>
-References: <424181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ejabberd:_25.04_=E2=86=92_25.07;_add_toastal_to?= =?utf-8?q?_maintainers?=
+Date: Sun, 20 Jul 2025 13:18:36 +0000
+Message-ID: <424529.c3094515349@nixpkgs.nixlore.dev>
+In-Reply-To: <424529@nixpkgs.nixlore.dev>
+References: <424529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424181#issuecomment-3094458993
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424529#issuecomment-3094515349
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Rebased

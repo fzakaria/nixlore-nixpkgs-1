@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python312Packages.zarr: 2.18.7 -> 3.1.0
-Date: Fri, 18 Jul 2025 15:58:11 +0000
-Message-ID: <373248.c3089936610@nixpkgs.nixlore.dev>
-In-Reply-To: <373248@nixpkgs.nixlore.dev>
-References: <373248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aqbanking: 6.5.12beta -> 6.6.0; gwenhywfar: 5.11.2beta -> 5.12.0
+Date: Sun, 20 Jul 2025 17:03:17 +0000
+Message-ID: <373153.c3094651619@nixpkgs.nixlore.dev>
+In-Reply-To: <373153@nixpkgs.nixlore.dev>
+References: <373153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248#issuecomment-3089936610
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373153#issuecomment-3094651619
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like these PRs are active and will likely be merged before the next NixOS release cycle, so I'd be fine with merging.
-
-OK, I see you are the maintainer also of `ome-zarr` and `multiscale-spatial-image` - so if this is fine with you I committed these changes and I'm marking this PR as ready for review.
+Just wanted to try and merge this, but for some reason https://www.aquamaniac.de/rdm/attachments/download/531/aqbanking-6.6.0.tar.gz gives a HTTP 500 for me, will re-try tomorrow.

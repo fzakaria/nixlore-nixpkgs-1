@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfium-binaries: 7363 -> 7643
-Date: Sat, 12 Jul 2025 14:01:28 +0000
-Message-ID: <397006.c3065546761@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 15:00:51 +0000
+Message-ID: <397006.c3094587096@nixpkgs.nixlore.dev>
 In-Reply-To: <397006@nixpkgs.nixlore.dev>
 References: <397006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3065546761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3094587096
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7087...chromium%2F7281)
+- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7087...chromium%2F7295)
 
 ###### Impact
 
@@ -33,16 +33,16 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7281 with grep in /nix/store/n9y5pscyli4axli9318samy3fpy699ip-pdfium-binaries-7281
-- found 7281 in filename of file in /nix/store/n9y5pscyli4axli9318samy3fpy699ip-pdfium-binaries-7281
+- found 7295 with grep in /nix/store/nvbnhlq2f1gps9z34973sk7zajr47adj-pdfium-binaries-7295
+- found 7295 in filename of file in /nix/store/nvbnhlq2f1gps9z34973sk7zajr47adj-pdfium-binaries-7295
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-24 total rebuild path(s)
+26 total rebuild path(s)
 
-24 package rebuild(s)
+26 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -53,6 +53,7 @@ docling-serve
 pdfium-binaries
 pdfium-binaries-v8
 python312Packages.docling
+python312Packages.docling-jobkit
 python312Packages.docling-serve
 python312Packages.layoutparser
 python312Packages.pdfplumber
@@ -60,6 +61,7 @@ python312Packages.pypdfium2
 python312Packages.unstructured-inference
 python312Packages.zebrafy
 python313Packages.docling
+python313Packages.docling-jobkit
 python313Packages.docling-serve
 python313Packages.layoutparser
 python313Packages.pdfplumber
@@ -75,7 +77,7 @@ unstructured-api
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/n9y5pscyli4axli9318samy3fpy699ip-pdfium-binaries-7281 \
+nix-store -r /nix/store/nvbnhlq2f1gps9z34973sk7zajr47adj-pdfium-binaries-7295 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -87,16 +89,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/c7e1176bac106596ace11b61ed4fc0041db8d7fe.tar.gz
+nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/dffe8906fa47c36303d8abc35f90b0826e0697f2.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/c7e1176bac106596ace11b61ed4fc0041db8d7fe#pdfium-binaries
+nix build github:r-ryantm/nixpkgs/dffe8906fa47c36303d8abc35f90b0826e0697f2#pdfium-binaries
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/n9y5pscyli4axli9318samy3fpy699ip-pdfium-binaries-7281
-ls -la /nix/store/n9y5pscyli4axli9318samy3fpy699ip-pdfium-binaries-7281/bin
+ls -la /nix/store/nvbnhlq2f1gps9z34973sk7zajr47adj-pdfium-binaries-7295
+ls -la /nix/store/nvbnhlq2f1gps9z34973sk7zajr47adj-pdfium-binaries-7295/bin
 ```
 ---
 
@@ -118,7 +120,7 @@ Command: `nixpkgs-review`
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 42 packages built:
+  :white_check_mark: 46 packages built:
 
 - bluebubbles
 - bluebubbles.debug
@@ -133,6 +135,8 @@ Command: `nixpkgs-review`
 - pdfium-binaries
 - pdfium-binaries-v8
 - python312Packages.docling
+- python312Packages.docling-jobkit
+- python312Packages.docling-jobkit.dist
 - python312Packages.docling-serve
 - python312Packages.docling-serve.dist
 - python312Packages.docling.dist
@@ -146,6 +150,8 @@ Command: `nixpkgs-review`
 - python312Packages.unstructured-inference.dist
 - python312Packages.zebrafy
 - python312Packages.zebrafy.dist
+- python313Packages.docling-jobkit
+- python313Packages.docling-jobkit.dist
 - python313Packages.layoutparser
 - python313Packages.layoutparser.dist
 - python313Packages.pdfplumber

@@ -1,21 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mobid" <mobid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] pkgs/top-level/stage.nix: add crossStdenv
-Date: Sun, 20 Jul 2025 11:35:13 +0000
-Message-ID: <410056.r3035980595@nixpkgs.nixlore.dev>
-In-Reply-To: <410056@nixpkgs.nixlore.dev>
-References: <410056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
+Date: Sun, 20 Jul 2025 19:29:04 +0000
+Message-ID: <410234.rc2217929170@nixpkgs.nixlore.dev>
+In-Reply-To: <410234.rc2217447648@nixpkgs.nixlore.dev>
+References: <410234@nixpkgs.nixlore.dev> <410234.rc2217447648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410056#pullrequestreview-3035980595
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#discussion_r2217929170
+X-GitHub-Login: mobid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why call this `crossStdenv` and not provide these nice attributes on `stdenv` directly?
+> diff --git a/pkgs/by-name/g-/g-golf/package.nix b/pkgs/by-name/g-/g-golf/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  buildInputs = [
+> +    gobject-introspection
+> +  ];
+> +
+> +  postPatch = ''
+> +    sed -i 's|libgirepository-1.0|${gobject-introspection}/lib/libgirepository-1.0.so|' g-golf/init.scm
+> +    sed -i "s|libglib-2.0|${glib.out}/lib/libglib-2.0.so|" g-golf/init.scm
+> +    sed -i "s|libgobject-2.0|${glib.out}/lib/libgobject-2.0.so|" g-golf/init.scm
 
-```
-stdenv.for.config.wasi32-unknown-wasi
-```
-
-Avoids the term "cross".
+If I do this, the examples stop working.

@@ -1,15 +1,15 @@
-From: "Green-Sky" <Green-Sky@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: polkit-kde-agent-1: failed to run on `pkexec`
-Date: Sun, 20 Jul 2025 11:26:45 +0000
-Message-ID: <411040.c3094457964@nixpkgs.nixlore.dev>
-In-Reply-To: <411040@nixpkgs.nixlore.dev>
-References: <411040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtracefs: remove unused valgrind
+Date: Sun, 20 Jul 2025 17:45:19 +0000
+Message-ID: <410769.c3094671910@nixpkgs.nixlore.dev>
+In-Reply-To: <410769@nixpkgs.nixlore.dev>
+References: <410769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411040#issuecomment-3094457964
-X-GitHub-Login: Green-Sky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410769#issuecomment-3094671910
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me the issue persists, so I switched to hyperland polkit agent.
+Any news on this? Perhaps we can disable the tests for now, since they're not really working?

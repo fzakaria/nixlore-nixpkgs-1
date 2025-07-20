@@ -1,15 +1,23 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: floorp sometimes crashes when navigating youtube
-Date: Sun, 20 Jul 2025 00:09:51 +0000
-Message-ID: <418473.c3092644087@nixpkgs.nixlore.dev>
-In-Reply-To: <418473@nixpkgs.nixlore.dev>
-References: <418473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x2goserver: 4.1.0.3 -> 4.1.0.5
+Date: Sun, 20 Jul 2025 01:42:36 +0000
+Message-ID: <418311.c3092684905@nixpkgs.nixlore.dev>
+In-Reply-To: <418311@nixpkgs.nixlore.dev>
+References: <418311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418473#issuecomment-3092644087
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418311#issuecomment-3092684905
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or if you don't want to build it from source, there's always the [flatpak](https://flathub.org/apps/one.ablaze.floorp) and if you know how to manage a [distrobox](https://distrobox.it/), there's a well-maintained [`floorp-bin`](https://aur.archlinux.org/packages/floorp-bin) on the AUR, and a normal floorp package which is built by chaotic.
+> The PR builds, but it doesn't work.
+> 
+> Errors received via X2Go Client indicate that the paths are broken - they are all nested inside x2goserver-4.1.0.5.
+> 
+> For example, it's using `/nix/store/322yxfm52cylb3czwfg8j2x04d5jmgba-x2goserver-4.1.0.5nix/store/g0f6kj9lb0nmcahpr4gl1lvnxkwkpljh-nx-libs-3.5.99.26/lib/nx/X11` instead of `/nix/store/g0f6kj9lb0nmcahpr4gl1lvnxkwkpljh-nx-libs-3.5.99.26/lib/nx/X11`.
+
+This is a classical symptom of having `DESTDIR` in the install flags, see #65718.
+
+I propose #426799 which focuses only on fixing the build, the package bump can be done later here.

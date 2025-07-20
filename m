@@ -1,15 +1,15 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Crossfire updates and new packages
-Date: Sat, 19 Apr 2025 15:34:48 +0000
-Message-ID: <263261.closed.1745076888@nixpkgs.nixlore.dev>
-In-Reply-To: <263261@nixpkgs.nixlore.dev>
-References: <263261@nixpkgs.nixlore.dev>
+Subject: Re: Kernel panic when boot.initrd.compressorArgs = [ "-9" ]; for "lz4" compressor
+Date: Sun, 20 Jul 2025 20:11:49 +0000
+Message-ID: <263215.closed.1753042309@nixpkgs.nixlore.dev>
+In-Reply-To: <263215@nixpkgs.nixlore.dev>
+References: <263215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263261
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263215
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

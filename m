@@ -1,15 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tabnine.tabnine-vscode: 3.293.0 -> 3.296.0
-Date: Sun, 20 Jul 2025 06:03:21 +0000
-Message-ID: <424645.merged.1752991401@nixpkgs.nixlore.dev>
-In-Reply-To: <424645@nixpkgs.nixlore.dev>
-References: <424645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invoiceplane: Fix cross-compilation
+Date: Sun, 20 Jul 2025 09:02:43 +0000
+Message-ID: <424698.rc2217709736@nixpkgs.nixlore.dev>
+In-Reply-To: <424698.rc2210965492@nixpkgs.nixlore.dev>
+References: <424698@nixpkgs.nixlore.dev> <424698.rc2210965492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424645
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424698#discussion_r2217709736
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a5d793ba2d3254e5ef5ff96e77ddb6e59f25050.
+> diff --git a/pkgs/by-name/in/invoiceplane/node_switch_to_sass.patch b/pkgs/by-name/in/invoiceplane/node_switch_to_sass.patch
+> @@ -0,0 +1,3022 @@
+> [...]
+> +         "js-cookie": "2.2",
+> +         "load-grunt-tasks": "5.1",
+> +-        "node-sass": "9.0",
+> +         "postcss": "8.4",
+> ++        "sass": "^1.89.2",
+> +         "select2": "4.1.0-rc.0",
+> +         "zxcvbn": "4.4"
+> +     },
+
+Upstream merged the PR https://github.com/InvoicePlane/InvoicePlane/pull/1277
+Can we merge this here as a workaround until a new InvoicePlane version gets released?

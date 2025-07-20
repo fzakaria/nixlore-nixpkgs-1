@@ -1,28 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invoiceplane: Fix cross-compilation
-Date: Sun, 20 Jul 2025 09:02:43 +0000
-Message-ID: <424698.rc2217709736@nixpkgs.nixlore.dev>
-In-Reply-To: <424698.rc2210965492@nixpkgs.nixlore.dev>
-References: <424698@nixpkgs.nixlore.dev> <424698.rc2210965492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.wireguard: handleTest -> runTest
+Date: Sun, 20 Jul 2025 12:20:38 +0000
+Message-ID: <424856.rc2217788145@nixpkgs.nixlore.dev>
+In-Reply-To: <424856.rc2216426988@nixpkgs.nixlore.dev>
+References: <424856@nixpkgs.nixlore.dev> <424856.rc2216426988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424698#discussion_r2217709736
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424856#discussion_r2217788145
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/invoiceplane/node_switch_to_sass.patch b/pkgs/by-name/in/invoiceplane/node_switch_to_sass.patch
-> @@ -0,0 +1,3022 @@
+> diff --git a/nixos/tests/wireguard/wg-quick.nix b/nixos/tests/wireguard/wg-quick.nix
+> @@ -1,107 +1,102 @@
 > [...]
-> +         "js-cookie": "2.2",
-> +         "load-grunt-tasks": "5.1",
-> +-        "node-sass": "9.0",
-> +         "postcss": "8.4",
-> ++        "sass": "^1.89.2",
-> +         "select2": "4.1.0-rc.0",
-> +         "zxcvbn": "4.4"
-> +     },
+> +        };
+>        };
+> +    };
+> +
+> +    peer1 = peer {
+> +      ip4 = "192.168.0.2";
+> +      ip6 = "fd00::2";
+> +      extraConfig = {
 
-Upstream merged the PR https://github.com/InvoicePlane/InvoicePlane/pull/1277
-Can we merge this here as a workaround until a new InvoicePlane version gets released?
+Sorry about that.  I'll bear this in mind.

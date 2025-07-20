@@ -1,33 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] n8n: 1.100.1 -> 1.103.0
-Date: Sun, 20 Jul 2025 20:54:22 +0000
-Message-ID: <425104.r3036178141@nixpkgs.nixlore.dev>
-In-Reply-To: <425104@nixpkgs.nixlore.dev>
-References: <425104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atalkd: init
+Date: Sun, 20 Jul 2025 21:19:15 +0000
+Message-ID: <425554.rc2217965951@nixpkgs.nixlore.dev>
+In-Reply-To: <425554.patch.75929b461294@nixpkgs.nixlore.dev>
+References: <425554@nixpkgs.nixlore.dev> <425554.patch.75929b461294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425104#pullrequestreview-3036178141
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425554#discussion_r2217965951
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/atalkd.nix b/nixos/modules/services/networking/atalkd.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +      );
+> +      default = { };
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    system.requiredKernelConfig = [
+> +      (config.lib.kernelConfig.isEnabled "APPLETALK")
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 425104`
-Commit: `56262f8461e1f077ec462f08ad43c60ab59932eb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n8n
-
-cc @pbsds for previously merging an `n8n` PR
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Didnt know about this check, very cool!

@@ -1,29 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m1n1: init at 1.4.21
-Date: Sun, 20 Jul 2025 17:36:09 +0000
-Message-ID: <420888.rc2217897479@nixpkgs.nixlore.dev>
-In-Reply-To: <420888.rc2217871868@nixpkgs.nixlore.dev>
-References: <420888@nixpkgs.nixlore.dev> <420888.rc2217871868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-tuwunel: init at 1.2.0
+Date: Sun, 20 Jul 2025 17:51:14 +0000
+Message-ID: <420740.rc2217901528@nixpkgs.nixlore.dev>
+In-Reply-To: <420740.rc2217872936@nixpkgs.nixlore.dev>
+References: <420740@nixpkgs.nixlore.dev> <420740.rc2217872936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888#discussion_r2217897479
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420740#discussion_r2217901528
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
-> @@ -0,0 +1,81 @@
+> diff --git a/nixos/modules/services/matrix/tuwunel.nix b/nixos/modules/services/matrix/tuwunel.nix
+> @@ -0,0 +1,268 @@
 > [...]
-> +    changelog = "https://github.com/AsahiLinux/m1n1/releases/tag/${finalAttrs.src.tag}";
-> +    license = with lib.licenses; [
-> +      # m1n1 embeds several libraries, all of which cannot be
-> +      # unvendored easily.
+> +      description = "Extra Environment variables to pass to the tuwunel server.";
+> +      default = { };
+> +      example = {
+> +        RUST_BACKTRACE = "yes";
+> +      };
+> +    };
 > +
-> +      # m1n1, minlzma, musl-libc
-> +      mit
-> +      # libfdt: dual BSD2 and GPL-2-or-later
+> +    package = lib.mkPackageOption pkgs "matrix-tuwunel" { };
 
-Package sources aren't guaranteed to be present on Nix store are they? Correct me if I'm wrong but the source's derivation only has the instructions to create the source, and the derivation for the package itself as the source derivation as a `inputDrvs`
-
-The final binary uses these libraries, so they need to have attribution in some form because Nix's typical mechanisms don't apply here.
+Done.

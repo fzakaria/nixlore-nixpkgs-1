@@ -1,19 +1,17 @@
-From: "fmoda3" <fmoda3@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] homebridge: init at 1.11.0; homebridge-config-ui-x: init at 5.1.0; nixos/homebridge: init
-Date: Tue, 08 Jul 2025 19:43:08 +0000
-Message-ID: <262427.c3050109284@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 10:33:24 +0000
+Message-ID: <262427.c3094429445@nixpkgs.nixlore.dev>
 In-Reply-To: <262427@nixpkgs.nixlore.dev>
 References: <262427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262427#issuecomment-3050109284
-X-GitHub-Login: fmoda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262427#issuecomment-3094429445
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you perhaps have sandboxing disabled?
+> @JohnRTitor Made the changes you requested (description, removing with lib, and using default nodejs). I see in the nixpkgs-review, that the config ui package is failing on darwin, which is odd though since it builds on my aarch64-darwin machine.
 
-I tested it with `sudo nix build --sandbox ".#homebridge-config-ui-x"` which i believe builds it with `sandbox = true`
-
-The error in the logs above makes it seem like the writeable cache isnt working?  The node-pty-multiarch library usually succeeds by downloading a pre-built binary (hence needing writeable cache), and falls back to trying to compile it if it can't.
+Didn't it used to work on darwin at some point. Could you do a `git blame`?

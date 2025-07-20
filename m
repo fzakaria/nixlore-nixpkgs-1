@@ -1,15 +1,35 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] museeks: 0.22.2 -> 0.22.3
-Date: Sun, 20 Jul 2025 02:59:16 +0000
-Message-ID: <423173.c3092716186@nixpkgs.nixlore.dev>
-In-Reply-To: <423173@nixpkgs.nixlore.dev>
-References: <423173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-for-mac: rename to whatsapp
+Date: Sun, 20 Jul 2025 03:56:47 +0000
+Message-ID: <423314.c3093179454@nixpkgs.nixlore.dev>
+In-Reply-To: <423314@nixpkgs.nixlore.dev>
+References: <423314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423173#issuecomment-3092716186
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423314#issuecomment-3093179454
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423314 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16395738311
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- whatsapp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- whatsapp

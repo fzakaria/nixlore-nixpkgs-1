@@ -1,15 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_graalvm-ce_23.0.2_=E2=86=92_24.0.1?=
-Date: Fri, 18 Jul 2025 16:57:19 +0000
-Message-ID: <402477.closed.1752857839@nixpkgs.nixlore.dev>
-In-Reply-To: <402477@nixpkgs.nixlore.dev>
-References: <402477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libx{dmcp,au,cb,11,ext}: refactor and move to pkgs/by-name from xorg namespace
+Date: Sun, 20 Jul 2025 08:46:31 +0000
+Message-ID: <402103.c3094363047@nixpkgs.nixlore.dev>
+In-Reply-To: <402103@nixpkgs.nixlore.dev>
+References: <402103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402477
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103#issuecomment-3094363047
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'd love to get this merged when you have the time :)

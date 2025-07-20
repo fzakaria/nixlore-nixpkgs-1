@@ -1,27 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/atalkd: init
-Date: Sun, 20 Jul 2025 21:19:59 +0000
-Message-ID: <425554.r3036183782@nixpkgs.nixlore.dev>
-In-Reply-To: <425554@nixpkgs.nixlore.dev>
-References: <425554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papis: Include optional dependencies and a switch
+Date: Sun, 20 Jul 2025 22:15:29 +0000
+Message-ID: <425492.merged.1753049729@nixpkgs.nixlore.dev>
+In-Reply-To: <425492@nixpkgs.nixlore.dev>
+References: <425492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425554#pullrequestreview-3036183782
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425492
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-this new module needs to be added to `nixos/modules/module-list.nix`
-
-Additionally, what happens if theres no interface specific config and the config file is empty? The daemon seems to run ok from my testing but should this raise a warning? Example:
-
-```
-{
-  services.atalkd = {
-    enable = true;
-  };
-}
-```
+Merged into master as 31d3d6638d0986216ec459408eb4ad305f55410c.

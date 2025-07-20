@@ -1,13 +1,13 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arrayUtilities: init
-Date: Sun, 20 Jul 2025 03:24:29 +0000
-Message-ID: <385960.rc2217547853@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 12:39:40 +0000
+Message-ID: <385960.rc2217793885@nixpkgs.nixlore.dev>
 In-Reply-To: <385960.rc2094198547@nixpkgs.nixlore.dev>
 References: <385960@nixpkgs.nixlore.dev> <385960.rc2094198547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2217547853
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2217793885
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +  local -nr inputArrayRef="$1" && [[ ${!inputArrayRef@a} =~ a ]]
 > +}
 
-I really like that these functions are separate so I can use them outside of things providing `setup.sh` and have an easy way to test them. I'm not opposed to the ol' copy/paste or including the files in `mkDerivation`'s `nativeBuildInputs`... what are your thoughts? Although maybe copy-pasting would be better so any changes to these functions don't cause a rebuild of `stdenv`.
+> I'm not opposed to the ol' copy/paste or including the files in `mkDerivation`'s `nativeBuildInputs`... what are your thoughts?
+
+I don't think we can (or should) use something from `mkDerivation.nativeBuildInputs` in `setup.sh`, aka in core stdenv.
+
+I don't like copy&paste either.
+
+I think this was still a good idea:
+
+> This sounds a bit like we'd maybe want a separation of something like stdenv and stdlib? (where stdenv can make use of stdlib!)

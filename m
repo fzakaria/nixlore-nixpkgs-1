@@ -1,35 +1,19 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] whatsapp-for-mac: rename to whatsapp
-Date: Sun, 20 Jul 2025 03:56:47 +0000
-Message-ID: <423314.c3093179454@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jul 2025 03:56:48 +0000
+Message-ID: <423314.r3035695878@nixpkgs.nixlore.dev>
 In-Reply-To: <423314@nixpkgs.nixlore.dev>
 References: <423314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423314#issuecomment-3093179454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423314#pullrequestreview-3035695878
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 423314 `
-
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16395738311
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- whatsapp
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- whatsapp
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.11.9 -> 0.13.2
-Date: Sun, 20 Jul 2025 19:54:37 +0000
-Message-ID: <423662.c3094735663@nixpkgs.nixlore.dev>
-In-Reply-To: <423662@nixpkgs.nixlore.dev>
-References: <423662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] materialx: 1.38.10 -> 1.39.3, openimageio_2: unpin and drop, robin-map: 1.3.0 -> 1.4.0
+Date: Mon, 21 Jul 2025 06:21:34 +0000
+Message-ID: <423590.c3095372409@nixpkgs.nixlore.dev>
+In-Reply-To: <423590@nixpkgs.nixlore.dev>
+References: <423590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423662#issuecomment-3094735663
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423590#issuecomment-3095372409
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,37 +16,147 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 423662`
-Commit: `c28b8ebca6cd4643ca8729f4cc25de78a58d5248`
+Command: `nixpkgs-review pr 423590`
+Commit: `2fd012413714b647e92eaa4c953166b861bb9b1b`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :x: 11 packages failed to build:
 
-- television
+- datalad (python313Packages.datalad)
+- datalad-gooey (python313Packages.datalad-gooey)
+- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
+- datalad.dist (python313Packages.datalad.dist)
+- olive-editor
+- python312Packages.datalad-gooey
+- python312Packages.datalad-gooey.dist
+- python312Packages.datalad-next
+- python312Packages.datalad-next.dist
+- python313Packages.datalad-next
+- python313Packages.datalad-next.dist
+
+  :white_check_mark: 74 packages built:
+
+- bazarr
+- blender
+- blendfarm
+- bookworm
+- bottles
+- bottles-unwrapped
+- embree
+- exhibit
+- f3d
+- f3d.man
+- f3d_egl
+- f3d_egl.man
+- gnustep-back
+- gnustep-base
+- gnustep-base.dev
+- gnustep-base.lib
+- gnustep-gui
+- gnustep-libobjc
+- gnustep-make
+- gnustep-systempreferences
+- gorm
+- gpupad
+- gworkspace
+- hopper
+- libsForQt5.ark
+- libsForQt5.ark.dev
+- materialx (python313Packages.materialx)
+- meshlab
+- meshlab-unstable
+- openimageio
+- openimageio.bin
+- openimageio.dev
+- openimageio.doc
+- openusd
+- openvpn-auth-ldap
+- osl
+- owl-compositor
+- patool (python313Packages.patool)
+- patool.dist (python313Packages.patool.dist)
+- pikopixel
+- portmod
+- portmod.dist
+- projectcenter
+- python312Packages.datalad
+- python312Packages.datalad.dist
+- python312Packages.f3d
+- python312Packages.f3d.man
+- python312Packages.f3d_egl
+- python312Packages.f3d_egl.man
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python312Packages.materialx
+- python312Packages.openusd
+- python312Packages.patool
+- python312Packages.patool.dist
+- python312Packages.pymeshlab (python313Packages.pymeshlab)
+- python312Packages.pyunpack
+- python312Packages.pyunpack.dist
+- python313Packages.f3d
+- python313Packages.f3d.man
+- python313Packages.f3d_egl
+- python313Packages.f3d_egl.man
+- python313Packages.openusd
+- python313Packages.pyunpack
+- python313Packages.pyunpack.dist
+- robin-map
+- sogo
+- sope
+- unar
+- unblob
+- unblob.dist
+- unrar-wrapper
+- unrar-wrapper.dist
+- xarchiver
 
 ---
 
-Error logs: `x86_64-linux`
+Error logs: `aarch64-linux`
 
-television
-<pre>
-thread 'tv_ctrl_c' panicked at tests/common/mod.rs:125:60:
-called `Result::unwrap()` on an `Err` value: Unable to spawn x86_64-unknown-linux-gnu/tv because:
-No viable candidates found in PATH "/nix/store/bcv2nzjldz3swhjdn07zmd897kl6y1xf-cargo-1.88.0/bin:/nix/store/ipjksldzmw00pwndfc8v4wy99q83k8z2-cargo-auditable-0.6.5/bin:/nix/store/lh5jw4did740ll47529is436991sawis-auditable-cargo-1.88.0/bin:/nix/store/55xkmcp7rhryyllgdnd63xk3xsmlqacq-rustc-wrapper-1.88.0/bin:/nix/store/bcv2nzjldz3swhjdn07zmd897kl6y1xf-cargo-1.88.0/bin:/nix/store/3971v240cnz6z2ijm77jprx9nc92baxj-patchelf-0.15.0/bin:/nix/store/7nlf5v84s4p2yhx327j8495yik60qnzh-gcc-wrapper-14.3.0/bin:/nix/store/xvqbvva4djgyascjsnki6354422n4msk-gcc-14.3.0/bin:/nix/store/hmgdq159x7ds6dfg1qybziwwfcpjb3n6-glibc-2.40-66-bin/bin:/nix/store/0qrgvvnnvw55xnk7bn8pbz2rqy6m8x15-coreutils-9.7/bin:/nix/store/svk6gmy4wbf0y2v8j3g8fw0jx6zhixqf-binutils-wrapper-2.44/bin:/nix/store/x7w0rmkaam7aikclyhwdbn8wmmq29ma6-binutils-2.44/bin:/nix/store/0qrgvvnnvw55xnk7bn8pbz2rqy6m8x15-coreutils-9.7/bin:/nix/store/zmxciylqkkfmdf2h218na01v3pxwsb95-findutils-4.10.0/bin:/nix/store/gfpz48bx9c8wahip9bp690y96gah39lf-diffutils-3.12/bin:/nix/store/140daj0gckxd1v5gws3rlva8vkji6inp-gnused-4.9/bin:/nix/store/949qw4342ffgiblqqj8cd9s9jhmiwj4r-gnugrep-3.12/bin:/nix/store/waj9yn803d245zn9pn59y4r8w0ih63v0-gawk-5.3.2/bin:/nix/store/r8d70l24x06f4fgq246wz2s8zvmj6vxb-gnutar-1.35/bin:/nix/store/31h4wbbp0yvsrciyw46iij6r4c0wc8fp-gzip-1.14/bin:/nix/store/l27d5inaj8rjdpc1y5s7rmaciak2gpb7-bzip2-1.0.8-bin/bin:/nix/store/naq2h5b3rbdmgi14r4sqfikc52j6axsw-gnumake-4.4.1/bin:/nix/store/p79bgyzmmmddi554ckwzbqlavbkw07zh-bash-5.2p37/bin:/nix/store/x4v5sxm2ja6k6srg37hbqp3pxbi7nq8a-patch-2.8/bin:/nix/store/8avg418ydn50ha9wlyrv2f5pj4qccldg-xz-5.8.1-bin/bin:/nix/store/9hngr9k2164g59hcw8f3xs6vwzqlk240-file-5.45/bin"
+datalad
+<pre>             ~~~~~~~~~~~~~~~~~~~~~^^
+    File "/build/source/datalad/runner/nonasyncrunner.py", line 566, in _update_timeouts
+      self._handle_source_timeout(source)
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+    File "/build/source/datalad/runner/nonasyncrunner.py", line 554, in _handle_source_timeout
+      self._handle_process_timeout()
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+    File "/build/source/datalad/runner/nonasyncrunner.py", line 546, in _handle_process_timeout
+      if self.protocol.timeout(None) is True:
+         ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+    File "/build/source/datalad/cmd.py", line 181, in timeout
+      raise timeout_error
+  subprocess.TimeoutExpired: Command '['/nix/store/chgczp3c2zsr14bxkx9vfwsywajbgbgg-python3-3.13.5/bin/python3.13', '-i', '-u', '-q', '-']' timed out after 0.5 seconds
 
-failures:
-    test_channel_diff
-    test_channel_dirs
-    test_channel_env
-    test_channel_files
-    test_channel_git_branch
-    test_channel_git_log
-    test_channel_git_reflog
-    test_channel_text
-    tv_ctrl_c
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
 
-test result: FAILED. 0 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED datalad/support/tests/test_parallel.py::test_producer_future_key[10] - assert [0, 2, 1] == [0, 1, 2]
+= 1 failed, 945 passed, 64 skipped, 2 xfailed, 1 xpassed, 1 warning in 667.06s (0:11:07) =</pre>
 
-error: test failed, to rerun pass `--test channels`</pre>
+python312Packages.datalad-next
+<pre>    json_out["return_val"] = hook(**hook_input["kwargs"])
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/apj4jsi83qlqrzyas2ha6yygs2gv7ymg-python3.12-pyproject-hooks-1.2.0/lib/python3.12/site-packages/pyproject_hooks/_in_process/_in_process.py", line 143, in get_requires_for_build_wheel
+    return hook(config_settings)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/build_meta.py", line 331, in get_requires_for_build_wheel
+    return self._get_build_requires(config_settings, requirements=[])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+    self.run_setup()
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/build_meta.py", line 512, in run_setup
+    super().run_setup(setup_script=setup_script)
+  File "/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/build_meta.py", line 317, in run_setup
+    exec(code, locals())
+  File "<string>", line 7, in <module>
+  File "/build/source/_datalad_buildsupport/setup.py", line 16, in <module>
+    from setuptools import Command, DistutilsOptionError
+ImportError: cannot import name 'DistutilsOptionError' from 'setuptools' (/nix/store/86kba1sqlbk777mz3ss7lzind0k93pcs-python3.12-setuptools-80.7.1/lib/python3.12/site-packages/setuptools/__init__.py)
+
+ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>

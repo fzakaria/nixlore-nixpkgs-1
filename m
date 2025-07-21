@@ -1,15 +1,15 @@
-From: "x-zvf" <x-zvf@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zerotier: add zerotier-systemd-manager AND corresponding service option
-Date: Sun, 20 Jul 2025 11:30:32 +0000
-Message-ID: <417102.c3094459810@nixpkgs.nixlore.dev>
-In-Reply-To: <417102@nixpkgs.nixlore.dev>
-References: <417102@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ums_13.2.1_=E2=86=92_14.12.1?=
+Date: Mon, 21 Jul 2025 00:43:52 +0000
+Message-ID: <417130.closed.1753058632@nixpkgs.nixlore.dev>
+In-Reply-To: <417130@nixpkgs.nixlore.dev>
+References: <417130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417102#issuecomment-3094459810
-X-GitHub-Login: x-zvf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417130
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm What should it be?
+Closed as not planned.

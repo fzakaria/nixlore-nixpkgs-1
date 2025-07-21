@@ -1,17 +1,17 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/rustical: init module
-Date: Mon, 21 Jul 2025 00:55:59 +0000
-Message-ID: <424188.c3094970048@nixpkgs.nixlore.dev>
-In-Reply-To: <424188@nixpkgs.nixlore.dev>
-References: <424188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {cpm-cmake, gpredict, intel-undervolt, qgroundcontrol}: add nix-update-script
+Date: Mon, 21 Jul 2025 01:24:45 +0000
+Message-ID: <424087.c3094994773@nixpkgs.nixlore.dev>
+In-Reply-To: <424087@nixpkgs.nixlore.dev>
+References: <424087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424188#issuecomment-3094970048
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424087#issuecomment-3094994773
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it is worth the effort to add a nixosTest if possible for this service (or any service for that matter)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Is there documentation for setting up a nixosTest for a service? I couldn't find any.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2473

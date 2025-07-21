@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
-Date: Mon, 21 Jul 2025 13:31:54 +0000
-Message-ID: <417018.rc2219228922@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 13:33:46 +0000
+Message-ID: <417018.rc2219233948@nixpkgs.nixlore.dev>
 In-Reply-To: <417018.patch.b5586570626e@nixpkgs.nixlore.dev>
 References: <417018@nixpkgs.nixlore.dev> <417018.patch.b5586570626e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2219228922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2219233948
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,13 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/lm/lmath/package.nix b/pkgs/by-name/lm/lmath/package.nix
 > @@ -0,0 +1,61 @@
-> +{
-> +  lib,
-> +  nix-update-script,
-> +  fetchurl,
-> +  appimageTools,
-> +  makeWrapper,
+> [...]
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [
+> +      "--version-regex"
+> +      "^r([0-9\.]*)"
+> +    ];
+> +  };
+> +
+> +  meta = {
 
-```suggestion
-  makeBinaryWrapper,
-```
+No `meta.mainProgram` ?

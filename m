@@ -1,15 +1,271 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mfaktc: init at 0.23.5
-Date: Mon, 21 Jul 2025 15:40:29 +0000
-Message-ID: <420832.c3097289192@nixpkgs.nixlore.dev>
-In-Reply-To: <420832@nixpkgs.nixlore.dev>
-References: <420832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytools: 2025.1.6 -> 2025.2.2
+Date: Mon, 21 Jul 2025 21:20:58 +0000
+Message-ID: <420895.c3099087930@nixpkgs.nixlore.dev>
+In-Reply-To: <420895@nixpkgs.nixlore.dev>
+References: <420895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420832#issuecomment-3097289192
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420895#issuecomment-3099087930
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Could you take a look at this?
+## `nixpkgs-review` result for [#420895](https://github.com/NixOS/nixpkgs/pull/420895)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420895 `
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/16406915985
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- xpraWithNvenc
+- xpraWithNvenc.dist
+
+  :white_check_mark: 44 packages built:
+
+- python312Packages.cgen
+- python312Packages.cgen.dist
+- python312Packages.codepy
+- python312Packages.codepy.dist
+- python312Packages.devito
+- python312Packages.devito.dist
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.genpy
+- python312Packages.genpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pycuda
+- python312Packages.pycuda.dist
+- python312Packages.pymbolic
+- python312Packages.pymbolic.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.pytools
+- python312Packages.pytools.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.cgen
+- python313Packages.cgen.dist
+- python313Packages.codepy
+- python313Packages.codepy.dist
+- python313Packages.devito
+- python313Packages.devito.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.genpy
+- python313Packages.genpy.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pycuda
+- python313Packages.pycuda.dist
+- python313Packages.pymbolic
+- python313Packages.pymbolic.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.pytools
+- python313Packages.pytools.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+xpraWithNvenc
+<pre>
+/nix/store/vm10zh43xgfxvgrqs8brz6v6xyrq9qin-glibc-2.40-66-dev/include/bits/stdio2.h(305): error: linkage specification is incompatible with previous "fgets" (declared at line 654 of /nix/store/vm10zh43xgfxvgrqs8brz6v6xyrq9qin-glibc-2.40-66-dev/include/stdio.h)
+  fgets (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s, int __n,
+  ^
+
+/nix/store/vm10zh43xgfxvgrqs8brz6v6xyrq9qin-glibc-2.40-66-dev/include/bits/stdio2.h(322): error: linkage specification is incompatible with previous "fread" (declared at line 728 of /nix/store/vm10zh43xgfxvgrqs8brz6v6xyrq9qin-glibc-2.40-66-dev/include/stdio.h)
+  fread (void * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __ptr,
+  ^
+
+/nix/store/vm10zh43xgfxvgrqs8brz6v6xyrq9qin-glibc-2.40-66-dev/include/bits/stdio2.h(342): error: linkage specification is incompatible with previous "fgets_unlocked" (declared at line 677 of /nix/store/vm10zh43xgfxvgrqs8brz6v6xyrq9qin-glibc-2.40-66-dev/include/stdio.h)
+  fgets_unlocked (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s,
+  ^
+
+/nix/store/vm10zh43xgfxvgrqs8brz6v6xyrq9qin-glibc-2.40-66-dev/include/bits/stdio2.h(362): error: linkage specification is incompatible with previous "fread_unlocked" (declared at line 756 of /nix/store/vm10zh43xgfxvgrqs8brz6v6xyrq9qin-glibc-2.40-66-dev/include/stdio.h)
+  fread_unlocked (void * __restrict const __attribute__ ((__pass_object_size__ (0))) __ptr,
+  ^
+
+21 errors detected in the compilation of "fs/share/xpra/cuda/XRGB_to_NV12.cu".
+
+failed to rebuild the cuda kernels ['XRGB_to_NV12', 'XRGB_to_YUV444', 'BGRX_to_NV12', 'BGRX_to_YUV444', 'BGRX_to_RGB', 'RGBX_to_RGB', 'RGBA_to_RGBAP', 'BGRA_to_RGBAP']</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- xpraWithNvenc
+- xpraWithNvenc.dist
+
+  :white_check_mark: 44 packages built:
+
+- python312Packages.cgen
+- python312Packages.cgen.dist
+- python312Packages.codepy
+- python312Packages.codepy.dist
+- python312Packages.devito
+- python312Packages.devito.dist
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.genpy
+- python312Packages.genpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pycuda
+- python312Packages.pycuda.dist
+- python312Packages.pymbolic
+- python312Packages.pymbolic.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.pytools
+- python312Packages.pytools.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.cgen
+- python313Packages.cgen.dist
+- python313Packages.codepy
+- python313Packages.codepy.dist
+- python313Packages.devito
+- python313Packages.devito.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.genpy
+- python313Packages.genpy.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pycuda
+- python313Packages.pycuda.dist
+- python313Packages.pymbolic
+- python313Packages.pymbolic.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.pytools
+- python313Packages.pytools.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+xpraWithNvenc
+<pre>
+/nix/store/7bck1p2mfy7i6khwrkb9cx9gw9im8l9g-glibc-2.40-66-dev/include/bits/stdio2.h(305): error: linkage specification is incompatible with previous "fgets" (declared at line 654 of /nix/store/7bck1p2mfy7i6khwrkb9cx9gw9im8l9g-glibc-2.40-66-dev/include/stdio.h)
+  fgets (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s, int __n,
+  ^
+
+/nix/store/7bck1p2mfy7i6khwrkb9cx9gw9im8l9g-glibc-2.40-66-dev/include/bits/stdio2.h(322): error: linkage specification is incompatible with previous "fread" (declared at line 728 of /nix/store/7bck1p2mfy7i6khwrkb9cx9gw9im8l9g-glibc-2.40-66-dev/include/stdio.h)
+  fread (void * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __ptr,
+  ^
+
+/nix/store/7bck1p2mfy7i6khwrkb9cx9gw9im8l9g-glibc-2.40-66-dev/include/bits/stdio2.h(342): error: linkage specification is incompatible with previous "fgets_unlocked" (declared at line 677 of /nix/store/7bck1p2mfy7i6khwrkb9cx9gw9im8l9g-glibc-2.40-66-dev/include/stdio.h)
+  fgets_unlocked (char * __restrict const __attribute__ ((__pass_object_size__ (2 > 1))) __s,
+  ^
+
+/nix/store/7bck1p2mfy7i6khwrkb9cx9gw9im8l9g-glibc-2.40-66-dev/include/bits/stdio2.h(362): error: linkage specification is incompatible with previous "fread_unlocked" (declared at line 756 of /nix/store/7bck1p2mfy7i6khwrkb9cx9gw9im8l9g-glibc-2.40-66-dev/include/stdio.h)
+  fread_unlocked (void * __restrict const __attribute__ ((__pass_object_size__ (0))) __ptr,
+  ^
+
+21 errors detected in the compilation of "fs/share/xpra/cuda/BGRX_to_NV12.cu".
+
+failed to rebuild the cuda kernels ['XRGB_to_NV12', 'XRGB_to_YUV444', 'BGRX_to_NV12', 'BGRX_to_YUV444', 'BGRX_to_RGB', 'RGBX_to_RGB', 'RGBA_to_RGBAP', 'BGRA_to_RGBAP']</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 36 packages built:
+
+- python312Packages.cgen
+- python312Packages.cgen.dist
+- python312Packages.codepy
+- python312Packages.codepy.dist
+- python312Packages.devito
+- python312Packages.devito.dist
+- python312Packages.genpy
+- python312Packages.genpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pymbolic
+- python312Packages.pymbolic.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.pytools
+- python312Packages.pytools.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.cgen
+- python313Packages.cgen.dist
+- python313Packages.codepy
+- python313Packages.codepy.dist
+- python313Packages.devito
+- python313Packages.devito.dist
+- python313Packages.genpy
+- python313Packages.genpy.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pymbolic
+- python313Packages.pymbolic.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.pytools
+- python313Packages.pytools.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 40 packages built:
+
+- python312Packages.cgen
+- python312Packages.cgen.dist
+- python312Packages.codepy
+- python312Packages.codepy.dist
+- python312Packages.devito
+- python312Packages.devito.dist
+- python312Packages.firedrake
+- python312Packages.firedrake.dist
+- python312Packages.genpy
+- python312Packages.genpy.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pymbolic
+- python312Packages.pymbolic.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.pytools
+- python312Packages.pytools.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.cgen
+- python313Packages.cgen.dist
+- python313Packages.codepy
+- python313Packages.codepy.dist
+- python313Packages.devito
+- python313Packages.devito.dist
+- python313Packages.firedrake
+- python313Packages.firedrake.dist
+- python313Packages.genpy
+- python313Packages.genpy.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pymbolic
+- python313Packages.pymbolic.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.pytools
+- python313Packages.pytools.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist

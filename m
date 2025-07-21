@@ -1,27 +1,30 @@
-From: "shimunn" <shimunn@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synochat: init at 1.2.3-0232
-Date: Tue, 15 Jul 2025 17:18:36 +0000
-Message-ID: <378881.rc2208099856@nixpkgs.nixlore.dev>
-In-Reply-To: <378881.patch.8ceec95a5528@nixpkgs.nixlore.dev>
-References: <378881@nixpkgs.nixlore.dev> <378881.patch.8ceec95a5528@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop: mic and cam not working on element call
+Date: Mon, 21 Jul 2025 21:37:06 +0000
+Message-ID: <378794.c3099226692@nixpkgs.nixlore.dev>
+In-Reply-To: <378794@nixpkgs.nixlore.dev>
+References: <378794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378881#discussion_r2208099856
-X-GitHub-Login: shimunn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378794#issuecomment-3099226692
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/synochat/package.nix b/pkgs/by-name/sy/synochat/package.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +    autoPatchelfHook
-> +  ];
-> +
-> +  runtimeInputs = [
-> +    lsb-release
-> +    xdg-utils
-> +    xdg-user-dirs
-> +  ];
+An other way to test the bug : 
 
-Using a variable allows those to be overridden, hence the usage of `finalAttrs`
+- activate experimental feature in Element
+- Go to experimental settings
+- activate "Element call video room"
+- create a new video room
+- go to the new video room
+- check that camera and mic are set
+- camera seems working
+- click on "join the call"
+- camera isn't working anymore and you appear as mute
+- if you play with switching off and on your mic or cam, you might end with an error screen saying : 
+```
+Something went wrong
+could not establish pc connection
+```

@@ -1,56 +1,36 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_18: init at 18.1.1
-Date: Tue, 15 Jul 2025 20:14:06 +0000
-Message-ID: <411095.c3075392926@nixpkgs.nixlore.dev>
-In-Reply-To: <411095@nixpkgs.nixlore.dev>
-References: <411095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-library-path: init at 0.2.1
+Date: Mon, 21 Jul 2025 13:51:48 +0000
+Message-ID: <411072.r3038212600@nixpkgs.nixlore.dev>
+In-Reply-To: <411072@nixpkgs.nixlore.dev>
+References: <411072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411095#issuecomment-3075392926
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411072#pullrequestreview-3038212600
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 411095`
-Commit: `86c61acc2b5637d3d78a3c241d2c30e469d91058`
+Command: `nixpkgs-review pr 411072`
+Commit: `596c6120223754cd885b50208d6bf8429525481d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 4 packages built:
 
-- teleport_18
-- teleport_18.client
-- wasm-bindgen-cli_0_2_99
+- python312Packages.colcon-library-path
+- python312Packages.colcon-library-path.dist
+- python313Packages.colcon-library-path
+- python313Packages.colcon-library-path.dist
 
----
-### `aarch64-linux`
+Approved automatically following the successful run of `nixpkgs-review`.
 
-  :white_check_mark: 3 packages built:
-
-- teleport_18
-- teleport_18.client
-- wasm-bindgen-cli_0_2_99
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- teleport_18
-- teleport_18.client
-- wasm-bindgen-cli_0_2_99
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- teleport_18
-- teleport_18.client
-- wasm-bindgen-cli_0_2_99
+Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>

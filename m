@@ -1,24 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: Workaround gnuabielfv{1,2} support deficiency on Clang
-Date: Sun, 20 Jul 2025 13:21:30 +0000
-Message-ID: <297425.c3094516958@nixpkgs.nixlore.dev>
-In-Reply-To: <297425@nixpkgs.nixlore.dev>
-References: <297425@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 08:33:36 +0000
+Message-ID: <297425.rc2218524604@nixpkgs.nixlore.dev>
+In-Reply-To: <297425.patch.07bce58d9c4c@nixpkgs.nixlore.dev>
+References: <297425@nixpkgs.nixlore.dev> <297425.patch.07bce58d9c4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297425#issuecomment-3094516958
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297425#discussion_r2218524604
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reviving this, as it is still necessary for both ABI versions.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -900,12 +901,24 @@ stdenvNoCC.mkDerivation {
+> [...]
+> -      substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
+> -    ''
+> +    + optionalString isClang (
+> +      let
+> +        hasUnsupportedGnuSuffix = hasPrefix "gnuabielfv" targetPlatform.parsed.abi.name;
+> +        clangCompatibleConfig =
+> +          if hasUnsupportedGnuSuffix then
+> +            replaceStrings [ targetPlatform.parsed.abi.name ] [ "gnu" ] targetPlatform.config
 
-Support for understanding such triplets in Clang has since gotten worse:
+Should we do `removeSuffix` instead, so it's not even possible to accidentally replace something not at the end of the string?
 
+```nix
+removeSuffix (removePrefix "gnu" targetPlatform.parsed.abi.name) targetPlatform.config
 ```
-puna@HC /d/shm> /nix/store/igsdrfi994cn9bhrw1vhpwminw3la8ri-clang-wrapper-19.1.7/bin/clang -target powerpc64-unknown-linux-gnuabielfv1 -mabi=elfv1 bla.c -o bla
-clang: error: version 'abielfv1' in target triple 'powerpc64-unknown-linux-gnuabielfv1' is invalid
-```
-
-So in addition to passing the ABI via `-mabi`, we need to simplify `gnuabielfv*` in the target triplet to just `gnu`.

@@ -1,17 +1,15 @@
-From: "hxtmdev" <hxtmdev@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.21.6 -> 1.21.7
-Date: Mon, 21 Jul 2025 11:37:24 +0000
-Message-ID: <421474.c3096340118@nixpkgs.nixlore.dev>
-In-Reply-To: <421474@nixpkgs.nixlore.dev>
-References: <421474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: fix autorotation when IIO module is enabled
+Date: Mon, 21 Jul 2025 18:42:18 +0000
+Message-ID: <421532.merged.1753123338@nixpkgs.nixlore.dev>
+In-Reply-To: <421532@nixpkgs.nixlore.dev>
+References: <421532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421474#issuecomment-3096340118
-X-GitHub-Login: hxtmdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421532
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The latest is now [1.21.8](https://feedback.minecraft.net/hc/en-us/articles/38129892058893-Minecraft-Java-Edition-1-21-8).
-
-@r-ryantm skipped creating a PR for it because this one is still open https://nixpkgs-update-logs.nix-community.org/minecraft-server/2025-07-19.log
+Merged into master as 93df00865737a52550c177a9a1e6700380ff0f5e.

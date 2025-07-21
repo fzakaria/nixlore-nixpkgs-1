@@ -1,52 +1,17 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-jdk: fix with structured attrs
-Date: Mon, 21 Jul 2025 08:42:26 +0000
-Message-ID: <425529.c3095751199@nixpkgs.nixlore.dev>
-In-Reply-To: <425529@nixpkgs.nixlore.dev>
-References: <425529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atalkd: init
+Date: Mon, 21 Jul 2025 09:31:29 +0000
+Message-ID: <425554.r3037251102@nixpkgs.nixlore.dev>
+In-Reply-To: <425554@nixpkgs.nixlore.dev>
+References: <425554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425529#issuecomment-3095751199
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425554#pullrequestreview-3037251102
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 425529`
-Commit: `0bfaccdde33f5d7783372fc97d84de915d1d2e75`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- animeko
-- jetbrains.aqua
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea-community (jetbrains.idea-community-src)
-- jetbrains.idea-community-bin
-- jetbrains.idea-ultimate
-- jetbrains.jdk
-- jetbrains.jdk-no-jcef
-- jetbrains.jdk-no-jcef-17
-- jetbrains.jdk-no-jcef-17.debug
-- jetbrains.jdk-no-jcef.debug
-- jetbrains.jdk.debug
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
-- jetbrains.pycharm-community-bin
-- jetbrains.pycharm-professional
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-- jetbrains.writerside
+Reviewed-by: phaer <phaer@users.noreply.github.com>

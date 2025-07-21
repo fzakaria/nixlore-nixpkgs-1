@@ -1,15 +1,17 @@
-From: "K4R7IK" <K4R7IK@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma-desktop/kwin: kwin crashing on login
-Date: Mon, 21 Jul 2025 12:17:43 +0000
-Message-ID: <420137.c3096504060@nixpkgs.nixlore.dev>
-In-Reply-To: <420137@nixpkgs.nixlore.dev>
-References: <420137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: 1.65.0 -> 1.66.0
+Date: Mon, 21 Jul 2025 20:36:19 +0000
+Message-ID: <420117.c3098680925@nixpkgs.nixlore.dev>
+In-Reply-To: <420117@nixpkgs.nixlore.dev>
+References: <420117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420137#issuecomment-3096504060
-X-GitHub-Login: K4R7IK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420117#issuecomment-3098680925
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I recently did a clean installation. Switch from stable to unstable branch. I can't see any crashing issue for now. Rebooted multiple times.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5694

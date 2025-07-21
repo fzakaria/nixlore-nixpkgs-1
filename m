@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asahi-fwextract: init at 0.7.9
-Date: Mon, 21 Jul 2025 02:58:28 +0000
-Message-ID: <420893.r3036376666@nixpkgs.nixlore.dev>
-In-Reply-To: <420893@nixpkgs.nixlore.dev>
-References: <420893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1n1: init at 1.4.21
+Date: Mon, 21 Jul 2025 09:13:00 +0000
+Message-ID: <420888.rc2218603460@nixpkgs.nixlore.dev>
+In-Reply-To: <420888.rc2217871868@nixpkgs.nixlore.dev>
+References: <420888@nixpkgs.nixlore.dev> <420888.rc2217871868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420893#pullrequestreview-3036376666
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420888#discussion_r2218603460
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    changelog = "https://github.com/AsahiLinux/m1n1/releases/tag/${finalAttrs.src.tag}";
+> +    license = with lib.licenses; [
+> +      # m1n1 embeds several libraries, all of which cannot be
+> +      # unvendored easily.
+> +
+> +      # m1n1, minlzma, musl-libc
+> +      mit
+> +      # libfdt: dual BSD2 and GPL-2-or-later
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+This is basically an unsolved problem in Nixpkgs, as you've discovered.  There's not really a right answer, so I think we can do whatever you think is right.

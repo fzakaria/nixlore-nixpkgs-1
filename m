@@ -1,15 +1,30 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teamviewer: updated meta.platforms to match package outputs and fixed updateScript
-Date: Mon, 21 Jul 2025 03:16:43 +0000
-Message-ID: <425550.merged.1753067803@nixpkgs.nixlore.dev>
-In-Reply-To: <425550@nixpkgs.nixlore.dev>
-References: <425550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwin: init at 0.6.6
+Date: Mon, 21 Jul 2025 04:00:42 +0000
+Message-ID: <425205.rc2218140195@nixpkgs.nixlore.dev>
+In-Reply-To: <425205.patch.0fedde966c92@nixpkgs.nixlore.dev>
+References: <425205@nixpkgs.nixlore.dev> <425205.patch.0fedde966c92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425550
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425205#discussion_r2218140195
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 445c10a27e76bef3f5af59cedb5075295fb01dfe.
+> diff --git a/pkgs/by-name/xw/xwin/package.nix b/pkgs/by-name/xw/xwin/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = placeholder "out" + "/bin/xwin";
+> +
+> +  meta = {
+> +    description = "utility for downloading the Microsoft CRT & Windows SDK libraries";
+
+capitalize
+```suggestion
+    description = "Utility for downloading the Microsoft CRT & Windows SDK libraries";
+```

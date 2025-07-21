@@ -1,27 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
-Date: Mon, 21 Jul 2025 13:59:09 +0000
-Message-ID: <417018.rc2219300573@nixpkgs.nixlore.dev>
-In-Reply-To: <417018.rc2219228472@nixpkgs.nixlore.dev>
-References: <417018@nixpkgs.nixlore.dev> <417018.rc2219228472@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 13:59:18 +0000
+Message-ID: <417018.rc2219300947@nixpkgs.nixlore.dev>
+In-Reply-To: <417018.rc2219228922@nixpkgs.nixlore.dev>
+References: <417018@nixpkgs.nixlore.dev> <417018.rc2219228922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2219300573
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2219300947
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/lm/lmath/package.nix b/pkgs/by-name/lm/lmath/package.nix
 > @@ -0,0 +1,61 @@
-> [...]
-> +  meta = {
-> +    description = "Simple notebook app with LaTeX capabilities";
-> +    homepage = "https://lehtodigital.fi/lmath/";
-> +    mainProgram = "lmath";
-> +
-> +    license = {
-> +      fullName = "L'Math software license";
-> +      url = "https://lehtodigital.fi/lmath/license/";
+> +{
+> +  lib,
+> +  nix-update-script,
+> +  fetchurl,
+> +  appimageTools,
+> +  makeWrapper,
 
-If one exists, use an Archive.org link
+Added, thanks!

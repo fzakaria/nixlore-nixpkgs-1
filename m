@@ -1,15 +1,17 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbutler: 0.14.19 -> 0.15.2
-Date: Sun, 20 Jul 2025 23:23:11 +0000
-Message-ID: <424156.c3094856533@nixpkgs.nixlore.dev>
-In-Reply-To: <424156@nixpkgs.nixlore.dev>
-References: <424156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/rustical: init module
+Date: Mon, 21 Jul 2025 00:55:59 +0000
+Message-ID: <424188.c3094970048@nixpkgs.nixlore.dev>
+In-Reply-To: <424188@nixpkgs.nixlore.dev>
+References: <424188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424156#issuecomment-3094856533
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424188#issuecomment-3094970048
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, should've seen that coming. Let me push this.
+> I think it is worth the effort to add a nixosTest if possible for this service (or any service for that matter)
+
+Is there documentation for setting up a nixosTest for a service? I couldn't find any.

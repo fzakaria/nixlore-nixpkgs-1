@@ -1,15 +1,52 @@
-From: "arobertn" <arobertn@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make update script shebangs independent of the current working directory
-Date: Mon, 21 Jul 2025 08:38:28 +0000
-Message-ID: <425551.c3095741205@nixpkgs.nixlore.dev>
-In-Reply-To: <425551@nixpkgs.nixlore.dev>
-References: <425551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-jdk: fix with structured attrs
+Date: Mon, 21 Jul 2025 08:42:26 +0000
+Message-ID: <425529.c3095751199@nixpkgs.nixlore.dev>
+In-Reply-To: <425529@nixpkgs.nixlore.dev>
+References: <425529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425551#issuecomment-3095741205
-X-GitHub-Login: arobertn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425529#issuecomment-3095751199
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My perspective is that of a non-expert, "casual" Nix user focused on its use as an aid to setting up consistent development environments. I don't even know what an "update script" is in this context. The `-E` expression above looks like a rather complicated convention, but if these update scripts are specific to Nix internals and maintained by the core team, then that can be tolerated in order to not make a wider-impacting change to the `-I` behavior. In any case the latter should be judged in a broader context where being consistent (both within Nix argument handling and with script include path conventions for other languages) and convenient for the most common use cases would be the factors to weigh. It seems to me given the scant attention to #5088 and the `-I` comment in particular everything is likely as it should be already.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 425529`
+Commit: `0bfaccdde33f5d7783372fc97d84de915d1d2e75`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- animeko
+- jetbrains.aqua
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.jdk-no-jcef
+- jetbrains.jdk-no-jcef-17
+- jetbrains.jdk-no-jcef-17.debug
+- jetbrains.jdk-no-jcef.debug
+- jetbrains.jdk.debug
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+- jetbrains.writerside

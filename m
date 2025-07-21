@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/87] haskellPackages: stackage LTS 23.24 -> LTS 23.27
-Date: Mon, 21 Jul 2025 13:25:39 +0000
-Message-ID: <424162.c3096786925@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 13:30:37 +0000
+Message-ID: <424162.c3096804144@nixpkgs.nixlore.dev>
 In-Reply-To: <424162@nixpkgs.nixlore.dev>
 References: <424162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162#issuecomment-3096786925
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424162#issuecomment-3096804144
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, `llvmPackages_21` exists on `staging`. So we can either:
-- Keep it as is and have the `pull_request_target` Eval fail.
-- Change it here already and have the `push` Eval fail. Edit: This would also fail builds on hydra for this branch, so not an option.
+I mean we also need to test the build. I am sceptical whether llvm-ffi == 21.0 would work (which is available on this branch) since it thinks LLVM 21 is a git version still.
 
-gnah...
+Probably the usage of a warning is too much since it fails CI, but there may be any number of reasons to backpin llvm-ffi.

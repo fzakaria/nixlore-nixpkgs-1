@@ -1,15 +1,16 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/LANraragi: Add `openFirewall` option
-Date: Mon, 21 Jul 2025 14:49:01 +0000
-Message-ID: <421882.merged.1753109341@nixpkgs.nixlore.dev>
-In-Reply-To: <421882@nixpkgs.nixlore.dev>
-References: <421882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: 0.1.7 -> 0.1.9
+Date: Mon, 21 Jul 2025 16:26:22 +0000
+Message-ID: <421992.c3097448770@nixpkgs.nixlore.dev>
+In-Reply-To: <421992@nixpkgs.nixlore.dev>
+References: <421992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421882
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421992#issuecomment-3097448770
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c623ad67bee321c1cb2c38e221ad3bdfc19b2aac.
+I've packaged this based on a merged PR.
+@Ramblurr @ljxfstorm  You can find it here: https://nur.nix-community.org/repos/lonerorz

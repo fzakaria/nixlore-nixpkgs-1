@@ -1,15 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpydoc: 1.8.0 -> 1.9.0
-Date: Mon, 21 Jul 2025 02:53:37 +0000
-Message-ID: <421032.merged.1753066417@nixpkgs.nixlore.dev>
-In-Reply-To: <421032@nixpkgs.nixlore.dev>
-References: <421032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asahi-fwextract: init at 0.7.9
+Date: Mon, 21 Jul 2025 02:58:28 +0000
+Message-ID: <420893.r3036376666@nixpkgs.nixlore.dev>
+In-Reply-To: <420893@nixpkgs.nixlore.dev>
+References: <420893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420893#pullrequestreview-3036376666
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28d02d6270f3ef29367b067f6793395e68466306.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

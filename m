@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: Workaround gnuabielfv{1,2} support deficiency on Clang
-Date: Mon, 21 Jul 2025 08:33:36 +0000
-Message-ID: <297425.rc2218524604@nixpkgs.nixlore.dev>
-In-Reply-To: <297425.patch.07bce58d9c4c@nixpkgs.nixlore.dev>
-References: <297425@nixpkgs.nixlore.dev> <297425.patch.07bce58d9c4c@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 12:07:36 +0000
+Message-ID: <297425.rc2219002701@nixpkgs.nixlore.dev>
+In-Reply-To: <297425.rc2218524604@nixpkgs.nixlore.dev>
+References: <297425@nixpkgs.nixlore.dev> <297425.rc2218524604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297425#discussion_r2218524604
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297425#discussion_r2219002701
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          if hasUnsupportedGnuSuffix then
 > +            replaceStrings [ targetPlatform.parsed.abi.name ] [ "gnu" ] targetPlatform.config
 
-Should we do `removeSuffix` instead, so it's not even possible to accidentally replace something not at the end of the string?
-
-```nix
-removeSuffix (removePrefix "gnu" targetPlatform.parsed.abi.name) targetPlatform.config
-```
+Can do! I don't think it's likely that `gnuabielfv{1,2}` ever appears anywhere else in the triple, but no harm in making sure that it won't break on that.

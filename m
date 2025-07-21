@@ -1,13 +1,13 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
-Date: Mon, 21 Jul 2025 13:57:02 +0000
-Message-ID: <417018.rc2219295164@nixpkgs.nixlore.dev>
-In-Reply-To: <417018.rc2219233948@nixpkgs.nixlore.dev>
-References: <417018@nixpkgs.nixlore.dev> <417018.rc2219233948@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jul 2025 13:59:09 +0000
+Message-ID: <417018.rc2219300573@nixpkgs.nixlore.dev>
+In-Reply-To: <417018.rc2219228472@nixpkgs.nixlore.dev>
+References: <417018@nixpkgs.nixlore.dev> <417018.rc2219228472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2219295164
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2219300573
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/lm/lmath/package.nix b/pkgs/by-name/lm/lmath/package.nix
 > @@ -0,0 +1,61 @@
 > [...]
-> +  passthru.updateScript = nix-update-script {
-> +    extraArgs = [
-> +      "--version-regex"
-> +      "^r([0-9\.]*)"
-> +    ];
-> +  };
-> +
 > +  meta = {
+> +    description = "Simple notebook app with LaTeX capabilities";
+> +    homepage = "https://lehtodigital.fi/lmath/";
+> +    mainProgram = "lmath";
+> +
+> +    license = {
+> +      fullName = "L'Math software license";
+> +      url = "https://lehtodigital.fi/lmath/license/";
 
-Defined on L49
+If one exists, use an Archive.org link

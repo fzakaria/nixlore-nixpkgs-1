@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: 1.12.1 -> 1.13.1
-Date: Mon, 21 Jul 2025 20:36:18 +0000
-Message-ID: <418073.c3098680746@nixpkgs.nixlore.dev>
-In-Reply-To: <418073@nixpkgs.nixlore.dev>
-References: <418073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcp: fix build on darwin
+Date: Tue, 22 Jul 2025 07:03:57 +0000
+Message-ID: <418144.rc2221435575@nixpkgs.nixlore.dev>
+In-Reply-To: <418144.patch.257439de746a@nixpkgs.nixlore.dev>
+References: <418144@nixpkgs.nixlore.dev> <418144.patch.257439de746a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418073#issuecomment-3098680746
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418144#discussion_r2221435575
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/xc/xcp/package.nix b/pkgs/by-name/xc/xcp/package.nix
+> @@ -32,6 +33,33 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "test_no_xattr"
+>      "test_no_perms"
+>    ];
+> +  checkFlags =
+> +    [
+> +      # had concurrency issues on 64 cores, also tests is quiet fast compared to build
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5694
+```suggestion
+      # had concurrency issues on 64 cores, also tests are quite fast compared to build
+```

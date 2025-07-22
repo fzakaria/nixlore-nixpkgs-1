@@ -1,15 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: remove with lib usage
-Date: Tue, 22 Jul 2025 12:33:06 +0000
-Message-ID: <413393.c3102521392@nixpkgs.nixlore.dev>
-In-Reply-To: <413393@nixpkgs.nixlore.dev>
-References: <413393@nixpkgs.nixlore.dev>
+Subject: Re: chromium,google-chrome: download view on non-NixOS Linux causes crash
+Date: Tue, 22 Jul 2025 20:32:09 +0000
+Message-ID: <413500.c3104745323@nixpkgs.nixlore.dev>
+In-Reply-To: <413500@nixpkgs.nixlore.dev>
+References: <413500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413393#issuecomment-3102521392
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413500#issuecomment-3104745323
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not afk anymore ... addressed it :)
+After updating chrome from 135 to 138, when click on the "download" button on the top right, I get the same crash with same stacktrace, . I'm on NixOS (nixos-unstable channel) with wayland (hyprland)

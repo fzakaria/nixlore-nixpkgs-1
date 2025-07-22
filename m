@@ -1,15 +1,15 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-server-runner: init at 1.0.0
-Date: Mon, 21 Jul 2025 19:28:38 +0000
-Message-ID: <400146.c3098111876@nixpkgs.nixlore.dev>
-In-Reply-To: <400146@nixpkgs.nixlore.dev>
-References: <400146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-logs-drilldown: init at 1.0.10
+Date: Tue, 22 Jul 2025 11:03:14 +0000
+Message-ID: <400195.c3102243527@nixpkgs.nixlore.dev>
+In-Reply-To: <400195@nixpkgs.nixlore.dev>
+References: <400195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400146#issuecomment-3098111876
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400195#issuecomment-3102243527
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Halp anyone Q.Q
+Closing as no longer needed. Please comment if I'm missing something.

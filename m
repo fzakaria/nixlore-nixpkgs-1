@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stalwart-mail: Fix spam-filter missing from `/etc`
-Date: Tue, 22 Jul 2025 01:14:24 +0000
-Message-ID: <422909.merged.1753146864@nixpkgs.nixlore.dev>
-In-Reply-To: <422909@nixpkgs.nixlore.dev>
-References: <422909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve-studio: 20.0 -> 20.0.1
+Date: Tue, 22 Jul 2025 03:21:03 +0000
+Message-ID: <422828.c3100665970@nixpkgs.nixlore.dev>
+In-Reply-To: <422828@nixpkgs.nixlore.dev>
+References: <422828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422909
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422828#issuecomment-3100665970
+X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f9fe92184a54ec8380a1a0d15525ec63401ddc1.
+I cleaned up the commit message in #427309, closing.

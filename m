@@ -1,12 +1,12 @@
 From: "ananthb" <ananthb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
-Date: Tue, 22 Jul 2025 10:38:01 +0000
-Message-ID: <422479.rc2222127905@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2025 10:39:47 +0000
+Message-ID: <422479.rc2222131537@nixpkgs.nixlore.dev>
 In-Reply-To: <422479.rc2221910342@nixpkgs.nixlore.dev>
 References: <422479@nixpkgs.nixlore.dev> <422479.rc2221910342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#discussion_r2222127905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#discussion_r2222131537
 X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    tag = "v${version}";
 > +    hash = lib.fakeHash;
 
-I'm still not sure how to build this package.
+I built the python package using `nix build -L -v .#python3Packages.miraie-ac`.

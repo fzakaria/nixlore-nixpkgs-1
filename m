@@ -1,15 +1,16 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron{,-bin,-chromedriver}: 35 -> 37
-Date: Tue, 22 Jul 2025 11:16:01 +0000
-Message-ID: <422425.merged.1753182961@nixpkgs.nixlore.dev>
-In-Reply-To: <422425@nixpkgs.nixlore.dev>
-References: <422425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio-core: add missing dependencies and adjust path environment variable
+Date: Tue, 22 Jul 2025 12:50:40 +0000
+Message-ID: <422153.c3102584985@nixpkgs.nixlore.dev>
+In-Reply-To: <422153@nixpkgs.nixlore.dev>
+References: <422153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422425
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422153#issuecomment-3102584985
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39bb74e8e19ac19f16fbcf99d91418ca886cde90.
+I can confirm that these changes fixed my esphome setup. Thanks!
+I hope it gets merged. :pray:

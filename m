@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mahmoodsh36" <mahmoodsh36@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-tippy: init at 0.4.3
-Date: Tue, 22 Jul 2025 16:05:38 +0000
-Message-ID: <406963.c3103595010@nixpkgs.nixlore.dev>
-In-Reply-To: <406963@nixpkgs.nixlore.dev>
-References: <406963@nixpkgs.nixlore.dev>
+Subject: Re: vllm: cannot serve models using CUDA + NVIDIA 5090
+Date: Tue, 22 Jul 2025 17:27:23 +0000
+Message-ID: <406675.c3103984103@nixpkgs.nixlore.dev>
+In-Reply-To: <406675@nixpkgs.nixlore.dev>
+References: <406675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406963#issuecomment-3103595010
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406675#issuecomment-3103984103
+X-GitHub-Login: mahmoodsh36
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> > any news on this? its preventing me from running `vllm` on nixos (ive been using it in a container for the longest time, but it would be awesome to have it in nixpkgs).
+> > thanks!
+> 
+> The branch I made has the required changes and works. Just requires building locally.
+> 
+> I am hoping to put a PR in the next few days.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2474
+which branch is that? i cant find it

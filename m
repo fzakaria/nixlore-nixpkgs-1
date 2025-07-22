@@ -1,29 +1,21 @@
 From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/outline: add discord auth
-Date: Tue, 22 Jul 2025 16:26:29 +0000
-Message-ID: <422943.rc2223112700@nixpkgs.nixlore.dev>
-In-Reply-To: <422943.patch.fe16ed6e3bf0@nixpkgs.nixlore.dev>
-References: <422943@nixpkgs.nixlore.dev> <422943.patch.fe16ed6e3bf0@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2025 16:33:45 +0000
+Message-ID: <422943.r3043835214@nixpkgs.nixlore.dev>
+In-Reply-To: <422943@nixpkgs.nixlore.dev>
+References: <422943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422943#discussion_r2223112700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422943#pullrequestreview-3043835214
 X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
-> @@ -287,6 +287,45 @@ in
-> [...]
-> +              description = "File path containing the authentication secret.";
-> +            };
-> +            serverId = lib.mkOption {
-> +              type = lib.types.str;
-> +              default = "";
-> +              description = ''
-> +                Restrict logins to a specific server (optional, but recommended).
-> +                You can find a Discord server's  by right-clicking the server icon,
+Approved.
 
-```suggestion
-                You can find a Discord server's ID by right-clicking the server icon,
-```
+Thanks for the contribution. The code looks good and matches the linked documentation. I don't use Discord, so I haven't tested it, but I have no concerns with these changes.
+
+@xanderio can you take a look? I suppose this can also be backported to 25.05?
+
+Reviewed-by: snue <snue@users.noreply.github.com>

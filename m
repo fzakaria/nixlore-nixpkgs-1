@@ -1,30 +1,29 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] genei-fonts: init
-Date: Tue, 22 Jul 2025 11:28:15 +0000
-Message-ID: <424306.c3102318050@nixpkgs.nixlore.dev>
-In-Reply-To: <424306@nixpkgs.nixlore.dev>
-References: <424306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
+Date: Tue, 22 Jul 2025 15:29:01 +0000
+Message-ID: <424177.rc2222943639@nixpkgs.nixlore.dev>
+In-Reply-To: <424177.patch.33b8a8046550@nixpkgs.nixlore.dev>
+References: <424177@nixpkgs.nixlore.dev> <424177.patch.33b8a8046550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424306#issuecomment-3102318050
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#discussion_r2222943639
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    "tests/test_prompt_cache.py::TestPromptCache::test_trim_cache_with_generate"
+> +    # RuntimeError: [metal_kernel] No GPU back-end.
+> +    "tests/test_models.py::TestModels::test_bitnet"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Run LLMs with MLX";
+> +    homepage = "https://github.com/ml-explore/mlx-lm.git";
 
-What is your OS ?
-Because i think is issue from darwin. : 
-look at https://github.com/NixOS/nixpkgs/issues/107768#issuecomment-753538892
-Also check you hash is not OK.
-
+```suggestion
+    homepage = "https://github.com/ml-explore/mlx-lm";
 ```
-koburimin = {
-      version = "6.1a";
-      url = "https://okoneya.jp/font/GenEiKoburiMin_v6.1.zip";
-      hash = "sha256-tbUSxev+1BmQnM4rHsnUByJgK7xIXmT164rjBA/2hBI=";
-    };
-```
-
-Best Regards

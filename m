@@ -1,15 +1,29 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dynarmic: init at 6.7.0-unstable-2025-03-16; azahar: use system dynarmic, fix darwin build
-Date: Tue, 22 Jul 2025 12:10:34 +0000
-Message-ID: <422983.c3102443894@nixpkgs.nixlore.dev>
-In-Reply-To: <422983@nixpkgs.nixlore.dev>
-References: <422983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/outline: add discord auth
+Date: Tue, 22 Jul 2025 16:26:29 +0000
+Message-ID: <422943.rc2223112700@nixpkgs.nixlore.dev>
+In-Reply-To: <422943.patch.fe16ed6e3bf0@nixpkgs.nixlore.dev>
+References: <422943@nixpkgs.nixlore.dev> <422943.patch.fe16ed6e3bf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422983#issuecomment-3102443894
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422943#discussion_r2223112700
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/420353
+> diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
+> @@ -287,6 +287,45 @@ in
+> [...]
+> +              description = "File path containing the authentication secret.";
+> +            };
+> +            serverId = lib.mkOption {
+> +              type = lib.types.str;
+> +              default = "";
+> +              description = ''
+> +                Restrict logins to a specific server (optional, but recommended).
+> +                You can find a Discord server's  by right-clicking the server icon,
+
+```suggestion
+                You can find a Discord server's ID by right-clicking the server icon,
+```

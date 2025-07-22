@@ -1,15 +1,15 @@
 From: "jonhermansen" <jonhermansen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve-studio: 20.0 -> 20.0.1
-Date: Tue, 22 Jul 2025 03:21:03 +0000
-Message-ID: <422828.closed.1753154463@nixpkgs.nixlore.dev>
-In-Reply-To: <422828@nixpkgs.nixlore.dev>
-References: <422828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonring: init at 0.0.950
+Date: Tue, 22 Jul 2025 03:40:52 +0000
+Message-ID: <422840.c3100696625@nixpkgs.nixlore.dev>
+In-Reply-To: <422840@nixpkgs.nixlore.dev>
+References: <422840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422840#issuecomment-3100696625
 X-GitHub-Login: jonhermansen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+moved to `nur.repos.jonhermansen.moonring`, closing

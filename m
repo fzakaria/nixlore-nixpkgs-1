@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
-Date: Tue, 22 Jul 2025 03:15:33 +0000
-Message-ID: <406568.rc2220923464@nixpkgs.nixlore.dev>
-In-Reply-To: <406568.patch.fc2c3507992c@nixpkgs.nixlore.dev>
-References: <406568@nixpkgs.nixlore.dev> <406568.patch.fc2c3507992c@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jul 2025 03:25:01 +0000
+Message-ID: <406568.rc2220937041@nixpkgs.nixlore.dev>
+In-Reply-To: <406568.rc2220923464@nixpkgs.nixlore.dev>
+References: <406568@nixpkgs.nixlore.dev> <406568.rc2220923464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2220923464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2220937041
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    let
 > +      cudaPackagesUnversionedName = "cudaPackages";
 
-Not obvious from the title, but the biggest and most important change of the PR is probably this: the re-instantiation of nixpkgs from inside various `cudaPackages_XX_Y` package sets. An obvious layering violation and a very unfortunate situation, but there doesn't seem to be any (affordable) way around this. This is mostly needed because of a handful of fairly exceptional packages like mpi and ucc (circular dependencies in the "coarsened" graph where cudaPackages are a single super-node), but... really is needed?
+Hmmm on the (hundred and) second thought... the bug here was that when we (`cudaPackages`) consumed `ucc`/`ucx` which we knew depended, in turn, on "us" we hadn't configured them with the appropriate overrides. Now we are doing this, but we pass the overrides using a "sledgehammer", i.e. via overlays. We could, in fact, just do the explicit local overrides. I'd argue it would be more in the current spirit of Nixpkgs to do that.
+
+The proposed overalys-based approach is more systemic (ensures we don't forget local overrides again, ensures transitive dependencies are handled correctly) at the cost of introducing (another) layering violation

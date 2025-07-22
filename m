@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "roastiek" <roastiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aliases: warnOnInstantiate all aliases if `config.warnAliases=true`
-Date: Mon, 21 Jul 2025 06:32:37 +0000
-Message-ID: <414658.c3095419459@nixpkgs.nixlore.dev>
-In-Reply-To: <414658@nixpkgs.nixlore.dev>
-References: <414658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_alsa-ucm-conf:_1.2.12_=E2=86=92_1.2.14?=
+Date: Tue, 22 Jul 2025 05:50:09 +0000
+Message-ID: <414818.c3101163599@nixpkgs.nixlore.dev>
+In-Reply-To: <414818@nixpkgs.nixlore.dev>
+References: <414818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414658#issuecomment-3095419459
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414818#issuecomment-3101163599
+X-GitHub-Login: roastiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a very welcome change in behavior, but I think it needs to be a bit bolder, so that it can avoid complicated workarounds.
-What if an alias definition looked like this?
+> If @roastiek doesn’t mind, I’d like to offer myself as co‐maintainer of this package.
 
-```nix
-let inherit (pkgs) handleAlias;
-#...
-
-foo = handleAlias { old = "foo"; new = "bar"; value = bar; release = 2511; };
-```
-
-Then `handleAlias` is defined in a scope where it can access the required context like `config` to make a decision, and the call contains all the info in an explicit way, without having to smuggle or override anything.
-
-Speaking of smuggling ;), I've snuck a `release` attr in there that you could use to control when warnings are activated, perhaps using `lib.oldestSupportedReleaseIsAtLeast`.
+I'm ok with it.

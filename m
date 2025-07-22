@@ -1,49 +1,30 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foks: init at 0.1.7
-Date: Tue, 22 Jul 2025 11:21:18 +0000
-Message-ID: <424406.c3102296483@nixpkgs.nixlore.dev>
-In-Reply-To: <424406@nixpkgs.nixlore.dev>
-References: <424406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] genei-fonts: init
+Date: Tue, 22 Jul 2025 11:28:15 +0000
+Message-ID: <424306.c3102318050@nixpkgs.nixlore.dev>
+In-Reply-To: <424306@nixpkgs.nixlore.dev>
+References: <424306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424406#issuecomment-3102296483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424306#issuecomment-3102318050
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+What is your OS ?
+Because i think is issue from darwin. : 
+look at https://github.com/NixOS/nixpkgs/issues/107768#issuecomment-753538892
+Also check you hash is not OK.
 
-Command: `nixpkgs-review pr 424406`
+```
+koburimin = {
+      version = "6.1a";
+      url = "https://okoneya.jp/font/GenEiKoburiMin_v6.1.zip";
+      hash = "sha256-tbUSxev+1BmQnM4rHsnUByJgK7xIXmT164rjBA/2hBI=";
+    };
+```
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/16442588754
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- foks
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- foks
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- foks
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- foks
+Best Regards

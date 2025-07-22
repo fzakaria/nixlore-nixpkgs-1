@@ -1,15 +1,15 @@
-From: "ShooTeX" <ShooTeX@users.noreply.github.com>
+From: "vaisriv" <vaisriv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acl: unavailable for arm64-apple-darwin, breaking darwin-system build
-Date: Tue, 22 Jul 2025 17:46:26 +0000
-Message-ID: <425180.closed.1753206386@nixpkgs.nixlore.dev>
-In-Reply-To: <425180@nixpkgs.nixlore.dev>
-References: <425180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mac-mpd-control: init at 1.1.0
+Date: Tue, 22 Jul 2025 18:21:12 +0000
+Message-ID: <425258.c3104226798@nixpkgs.nixlore.dev>
+In-Reply-To: <425258@nixpkgs.nixlore.dev>
+References: <425258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425180
-X-GitHub-Login: ShooTeX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425258#issuecomment-3104226798
+X-GitHub-Login: vaisriv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+installation step broken

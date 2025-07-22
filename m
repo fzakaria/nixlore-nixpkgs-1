@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add prependConfig options
-Date: Tue, 22 Jul 2025 18:00:26 +0000
-Message-ID: <416411.c3104132723@nixpkgs.nixlore.dev>
-In-Reply-To: <416411@nixpkgs.nixlore.dev>
-References: <416411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pangolin: init
+Date: Tue, 22 Jul 2025 22:11:31 +0000
+Message-ID: <416148.rc2223923551@nixpkgs.nixlore.dev>
+In-Reply-To: <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
+References: <416148@nixpkgs.nixlore.dev> <416148.patch.35a25c4bd2a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416411#issuecomment-3104132723
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2223923551
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
+> @@ -0,0 +1,593 @@
+> [...]
+> +      password = "Password123!"; # this is a dummy password and is overwritten by the environment variable USERS_SERVERADMIN_PASSWORD declared in pangolinEnvironmentFile
+> +    };
+> +  };
+> +in
+> +{
+> +  options = {
+> +    services.pangolin = {
+> +      enable = lib.mkEnableOption "Pangolin";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2475
+```suggestion
+      enable = lib.mkEnableOption "Pangolin reverse proxy server";
+```

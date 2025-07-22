@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mocket: fix __darwinAllowLocalNetworking attr name
-Date: Sat, 12 Jul 2025 17:11:51 +0000
-Message-ID: <402825.c3065880960@nixpkgs.nixlore.dev>
-In-Reply-To: <402825@nixpkgs.nixlore.dev>
-References: <402825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-fiddle: 0.36.6 -> 0.36.6-unstable-2025-07-17, bump electron
+Date: Tue, 22 Jul 2025 11:38:32 +0000
+Message-ID: <402588.c3102346849@nixpkgs.nixlore.dev>
+In-Reply-To: <402588@nixpkgs.nixlore.dev>
+References: <402588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402825#issuecomment-3065880960
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402588#issuecomment-3102346849
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note: unclear if we shouldn't just remove it since apparently it never worked and we still were able to build.
+Upstream did bump their electron version to 36 recently, but no release yet. https://github.com/electron/fiddle/pull/1713
 
-Maybe some of the explicitly disabled tests can be re-enabled when fixing it?
+EDIT: Motivation: `electron-fiddle` is the last package preventing us from dropping EOL `electron_33-bin` from nixpkgs.

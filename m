@@ -1,16 +1,27 @@
-From: "hey2022" <hey2022@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/cloudflared-service: Add support for token based tunnels
-Date: Sun, 20 Jul 2025 02:58:06 +0000
-Message-ID: <404337.c3092715790@nixpkgs.nixlore.dev>
-In-Reply-To: <404337@nixpkgs.nixlore.dev>
-References: <404337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix(regreet): missing username attribute
+Date: Tue, 22 Jul 2025 18:03:36 +0000
+Message-ID: <404116.rc2223406659@nixpkgs.nixlore.dev>
+In-Reply-To: <404116.patch.5253b1484f7c@nixpkgs.nixlore.dev>
+References: <404116@nixpkgs.nixlore.dev> <404116.patch.5253b1484f7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404337#issuecomment-3092715790
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404116#discussion_r2223406659
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @bn-c, thanks a lot for your work so far, I'm currently using my own [branch](https://github.com/hey2022/nixpkgs/tree/cloudflared) based on yours and I would like to upstream it.
-There doesn't seem to be much activity here, do you still want to work on this? If not, could I open another pr based on your work? Thank you.
+> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
+> @@ -155,27 +155,47 @@ in
+> [...]
+> +        if lib.isPath cfg.extraCss then
+> +          {
+> +            source = cfg.extraCss;
+> +          }
+> +        else
+> +          {
+> +            text = cfg.extraCss;
+> +          };
+
+All that formatting is unnecessary and only distracts from the actual change. Revert and use `nixfmt-rfc-style` instead

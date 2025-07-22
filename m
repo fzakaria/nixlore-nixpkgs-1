@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.localtimed.enable = true` by itself fails
-Date: Wed, 16 Jul 2025 13:26:06 +0000
-Message-ID: <293212.closed.1752672366@nixpkgs.nixlore.dev>
-In-Reply-To: <293212@nixpkgs.nixlore.dev>
-References: <293212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: Construct derivation on unsupported systems
+Date: Tue, 22 Jul 2025 17:55:13 +0000
+Message-ID: <293422.closed.1753206913@nixpkgs.nixlore.dev>
+In-Reply-To: <293422@nixpkgs.nixlore.dev>
+References: <293422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293212
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293422
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.

@@ -1,15 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ananthb" <ananthb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghcjs: remove at 8.10.7
-Date: Tue, 22 Jul 2025 10:00:44 +0000
-Message-ID: <422342.c3101979238@nixpkgs.nixlore.dev>
-In-Reply-To: <422342@nixpkgs.nixlore.dev>
-References: <422342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
+Date: Tue, 22 Jul 2025 10:38:01 +0000
+Message-ID: <422479.rc2222127905@nixpkgs.nixlore.dev>
+In-Reply-To: <422479.rc2221910342@nixpkgs.nixlore.dev>
+References: <422479@nixpkgs.nixlore.dev> <422479.rc2221910342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422342#issuecomment-3101979238
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#discussion_r2222127905
+X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet. I haven’t yet confirmed that the actually fix the problem.
+> diff --git a/pkgs/servers/home-assistant/custom-components/miraie/package.nix b/pkgs/servers/home-assistant/custom-components/miraie/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  domain = "miraie";
+> +  version = "1.1.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "rkzofficial";
+> +    repo = "ha-miraie-ac";
+> +    tag = "v${version}";
+> +    hash = lib.fakeHash;
+
+I'm still not sure how to build this package.

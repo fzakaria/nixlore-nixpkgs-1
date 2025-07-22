@@ -1,15 +1,15 @@
-From: "permezel" <permezel@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.kubo: state-related "cannot connect to the api" error
-Date: Tue, 10 Jun 2025 05:58:00 +0000
-Message-ID: <265048.c2957773363@nixpkgs.nixlore.dev>
-In-Reply-To: <265048@nixpkgs.nixlore.dev>
-References: <265048@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: `version` depends on `system`
+Date: Tue, 22 Jul 2025 19:18:32 +0000
+Message-ID: <264612.closed.1753211912@nixpkgs.nixlore.dev>
+In-Reply-To: <264612@nixpkgs.nixlore.dev>
+References: <264612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265048#issuecomment-2957773363
-X-GitHub-Login: permezel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264612
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem for me, even after reboot.  Turns out I needed to `chmod 666 /run/ipfs.sock` and then it started to work.
+Closed.

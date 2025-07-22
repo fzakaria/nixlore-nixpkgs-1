@@ -1,19 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3sup: 0.13.9 -> 0.13.10
-Date: Tue, 22 Jul 2025 08:15:28 +0000
-Message-ID: <420322.c3101583742@nixpkgs.nixlore.dev>
-In-Reply-To: <420322@nixpkgs.nixlore.dev>
-References: <420322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.tensorpotential: init at 0.5.1
+Date: Tue, 22 Jul 2025 08:26:46 +0000
+Message-ID: <420514.c3101630218@nixpkgs.nixlore.dev>
+In-Reply-To: <420514@nixpkgs.nixlore.dev>
+References: <420514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420322#issuecomment-3101583742
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420514#issuecomment-3101630218
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@welteki merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/python3packages-tensorpotential-reviewer-wanted/67044/1

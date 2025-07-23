@@ -1,17 +1,17 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "mhutter" <mhutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Omnissa Horizon Client
-Date: Tue, 22 Jul 2025 18:17:52 +0000
-Message-ID: <370931.c3104216040@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 06:38:09 +0000
+Message-ID: <370931.c3106048611@nixpkgs.nixlore.dev>
 In-Reply-To: <370931@nixpkgs.nixlore.dev>
 References: <370931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370931#issuecomment-3104216040
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370931#issuecomment-3106048611
+X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, will this be packported to 25.05 ?
+If I'm not mistaken it should work in 25.05 without the libxml workaround, but it should for sure work WITH it. I'll check that tonight.
 
-Not sure. There is a specific libxml dependency, not sure if it gives issues in 25.05. Any thoughts @mhutter?
+Also from what I understand, it would be fine to backport the NEW package, but not the deprecation of the old one, correct?

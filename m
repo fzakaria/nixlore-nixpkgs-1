@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.wireguard: handleTest -> runTest
-Date: Wed, 23 Jul 2025 09:22:14 +0000
-Message-ID: <424856.merged.1753262534@nixpkgs.nixlore.dev>
-In-Reply-To: <424856@nixpkgs.nixlore.dev>
-References: <424856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sope: add missing libpq.so dependency
+Date: Wed, 23 Jul 2025 09:24:10 +0000
+Message-ID: <424804.r3046485748@nixpkgs.nixlore.dev>
+In-Reply-To: <424804@nixpkgs.nixlore.dev>
+References: <424804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424856
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424804#pullrequestreview-3046485748
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abfc98e2ad8eb28428fcf4c7bdd3ee18eff2f9b1.
+The issue is related to #408785. We need to add `libpq.pg_config` as dependency due to a change in NixOS 25.05 and unstable. I fixed the issue as part of #427687.
+
+This PR can be closed.

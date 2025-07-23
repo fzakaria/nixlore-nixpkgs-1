@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oslo-db: 17.2.1 -> 17.3.0
-Date: Wed, 23 Jul 2025 19:12:26 +0000
-Message-ID: <424660.c3109824325@nixpkgs.nixlore.dev>
-In-Reply-To: <424660@nixpkgs.nixlore.dev>
-References: <424660@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_2.3.0.20250519_=E2=86=92_2.3.0.20250717?=
+Date: Wed, 23 Jul 2025 23:58:06 +0000
+Message-ID: <424618.r3049463955@nixpkgs.nixlore.dev>
+In-Reply-To: <424618@nixpkgs.nixlore.dev>
+References: <424618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424660#issuecomment-3109824325
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424618#pullrequestreview-3049463955
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/oslo.db/compare/17.2.1...17.3.0
+Approved.
+
+Reviewed-by: marijanp <marijanp@users.noreply.github.com>

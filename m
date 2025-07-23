@@ -1,27 +1,36 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Wed, 23 Jul 2025 13:02:17 +0000
-Message-ID: <416148.rc2225536587@nixpkgs.nixlore.dev>
-In-Reply-To: <416148.rc2223934660@nixpkgs.nixlore.dev>
-References: <416148@nixpkgs.nixlore.dev> <416148.rc2223934660@nixpkgs.nixlore.dev>
+Subject: Re: Make CI fail when existing attributes are redefined as aliases
+Date: Wed, 23 Jul 2025 13:06:24 +0000
+Message-ID: <416240.c3108181040@nixpkgs.nixlore.dev>
+In-Reply-To: <416240@nixpkgs.nixlore.dev>
+References: <416240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2225536587
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416240#issuecomment-3108181040
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pangolin.nix b/nixos/modules/services/networking/pangolin.nix
-> @@ -0,0 +1,593 @@
-> [...]
-> +            NODE_OPTIONS = "enable-source-maps";
-> +            NODE_ENV = "development";
-> +            ENVIRONMENT = "prod";
-> +          };
-> +
-> +          preStart = ''
-> +            mkdir -p ${cfg.dataDir}/config
-> +            touch ${cfg.dataDir}/config/config.yml
+It seems this only came to light because:
+- once merged, this ran from the target branch in other jobs as well
+- these jobs, by chance, accessed this attribute during evaluation, thus triggering the error in `alias.nix`
 
-Is there a cleaner alternative?
+The only job *before* merge that evaluates new aliases is "Eval / misc", which does this:
+
+```yaml
+      - name: Query nixpkgs with aliases enabled to check for basic syntax errors
+        run: |
+          time nix-env -I ./untrusted -f ./untrusted -qa '*' --option restrict-eval true --option allow-import-from-derivation false >/dev/null
+```
+
+Now, by definition this ignores all errors (I'm not exactly sure how it does that, but it does), because `aliases.nix` is **full** of errors. Expected errors. That means the "non-expected error" that this is:
+
+```nix
+  # Make sure that we are not shadowing something from all-packages.nix.
+  checkInPkgs =
+    n: alias:
+    if builtins.hasAttr n super then throw "Alias ${n} is still in all-packages.nix" else alias;
+```
+
+... will also be ignored!

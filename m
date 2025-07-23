@@ -1,21 +1,27 @@
-From: "jcouyang" <jcouyang@users.noreply.github.com>
+From: "biscanli" <biscanli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: synology-drive-client: libdbus-1.so.3 error
-Date: Wed, 23 Jul 2025 13:39:49 +0000
-Message-ID: <408444.c3108559331@nixpkgs.nixlore.dev>
-In-Reply-To: <408444@nixpkgs.nixlore.dev>
-References: <408444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pied: add and update dependencies
+Date: Wed, 23 Jul 2025 15:10:57 +0000
+Message-ID: <408544.rc2225908460@nixpkgs.nixlore.dev>
+In-Reply-To: <408544.rc2225411289@nixpkgs.nixlore.dev>
+References: <408544@nixpkgs.nixlore.dev> <408544.rc2225411289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408444#issuecomment-3108559331
-X-GitHub-Login: jcouyang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408544#discussion_r2225908460
+X-GitHub-Login: biscanli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no issue from my side as well, libdbus is correctly referred
-```
-λ ~/ ldd ~/.SynologyDrive/SynologyDrive.app/bin/cloud-drive-ui | grep libdbus
-        libdbus-1.so.3 => /nix/store/yi0knhi2qccafj49a8yd76rizllzx7bd-dbus-1.14.10-lib/lib/libdbus-1.so.3 (0x00007f5a207a7000)
-λ ~/ nix-store --query --referers /nix/store/yi0knhi2qccafj49a8yd76rizllzx7bd-dbus-1.14.10-lib/lib/libdbus-1.so.3 | grep synology
-/nix/store/16gjbv91j4lhsy8jxbw075nn2q0ynslv-synology-drive-client-3.5.1-16101
-```
+> diff --git a/pkgs/by-name/pi/pied/package.nix b/pkgs/by-name/pi/pied/package.nix
+> @@ -25,11 +27,14 @@ flutter327.buildFlutterApplication rec {
+> [...]
+> +    killall
+> +    piper-tts
+>    ];
+>  
+>    postInstall = ''
+>      install -D flatpak/com.mikeasoft.pied.desktop -t $out/share/applications
+>      install -D flatpak/com.mikeasoft.pied.png -t $out/share/pixmaps
+> +    ln -s ${piper-tts}/bin/piper $out/bin/piper
+
+I am not familiar with `wrapProgram`, what is the difference between that and using a symlink?

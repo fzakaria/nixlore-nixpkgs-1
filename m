@@ -1,15 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310Packages.pip from `master` fails due to `tomli` missing for `sphinx`
-Date: Thu, 05 Jun 2025 13:11:17 +0000
-Message-ID: <308864.closed.1749129077@nixpkgs.nixlore.dev>
-In-Reply-To: <308864@nixpkgs.nixlore.dev>
-References: <308864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: add new implementation
+Date: Wed, 23 Jul 2025 01:16:21 +0000
+Message-ID: <308801.c3105305966@nixpkgs.nixlore.dev>
+In-Reply-To: <308801@nixpkgs.nixlore.dev>
+References: <308801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308864
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308801#issuecomment-3105305966
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/transforming-global-software-distribution-with-nixpkgs/64989/19

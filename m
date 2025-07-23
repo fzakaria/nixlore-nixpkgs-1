@@ -1,15 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmage: to by-name, 1.4.51-dev_2024-01-30_19-35 -> 1.4.51-dev_2024-06-06_19-55
-Date: Fri, 27 Jun 2025 21:10:35 +0000
-Message-ID: <333894.closed.1751058635@nixpkgs.nixlore.dev>
-In-Reply-To: <333894@nixpkgs.nixlore.dev>
-References: <333894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srcOnly: make the `-source` suffix optional
+Date: Wed, 23 Jul 2025 17:34:46 +0000
+Message-ID: <333900.r3048406259@nixpkgs.nixlore.dev>
+In-Reply-To: <333900@nixpkgs.nixlore.dev>
+References: <333900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333894
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333900#pullrequestreview-3048406259
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+With @sternenseemann's PR https://github.com/NixOS/nixpkgs/pull/425937 (currently in staging) this PR is no longer needed:
+
+```nix
+(srcOnly hello).overrideAttrs { name = "whatever-you-would-like"; }
+```

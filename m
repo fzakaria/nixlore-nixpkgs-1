@@ -1,17 +1,25 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pied: add and update dependencies
-Date: Wed, 23 Jul 2025 11:43:53 +0000
-Message-ID: <408544.r3046983418@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 12:23:12 +0000
+Message-ID: <408544.rc2225410267@nixpkgs.nixlore.dev>
 In-Reply-To: <408544@nixpkgs.nixlore.dev>
 References: <408544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408544#pullrequestreview-3046983418
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408544#discussion_r2225410267
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pied/package.nix b/pkgs/by-name/pi/pied/package.nix
+> @@ -25,11 +27,14 @@ flutter327.buildFlutterApplication rec {
+>      gst_all_1.gst-plugins-base
+>      gst_all_1.gst-plugins-good
+>      gst_all_1.gst-plugins-bad
+> +    killall
+> +    piper-tts
 
-Reviewed-by: genga898 <genga898@users.noreply.github.com>
+```suggestion
+```
+We need those at runtime, right? Then this is the wrong place for them. buildInputs is used for libraries we need at compile them.

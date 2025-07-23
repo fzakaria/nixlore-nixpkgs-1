@@ -1,17 +1,29 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nextcloud-spreed-signaling: init at 2.0.3
-Date: Tue, 22 Jul 2025 16:59:31 +0000
-Message-ID: <392811.r3044002911@nixpkgs.nixlore.dev>
-In-Reply-To: <392811@nixpkgs.nixlore.dev>
-References: <392811@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 11:51:16 +0000
+Message-ID: <392811.rc2225316857@nixpkgs.nixlore.dev>
+In-Reply-To: <392811.patch.49464e01a18f@nixpkgs.nixlore.dev>
+References: <392811@nixpkgs.nixlore.dev> <392811.patch.49464e01a18f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392811#pullrequestreview-3044002911
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392811#discussion_r2225316857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix b/pkgs/by-name/ne/nextcloud-spreed-signaling/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  name = "nextcloud-spreed-signaling";
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+```suggestion
+  pname = "nextcloud-spreed-signaling";
+```

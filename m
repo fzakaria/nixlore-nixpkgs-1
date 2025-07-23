@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
-Date: Wed, 23 Jul 2025 16:13:31 +0000
-Message-ID: <424177.rc2226075392@nixpkgs.nixlore.dev>
-In-Reply-To: <424177.rc2225457637@nixpkgs.nixlore.dev>
-References: <424177@nixpkgs.nixlore.dev> <424177.rc2225457637@nixpkgs.nixlore.dev>
+Subject: Re: Required status checks and merge queues
+Date: Wed, 23 Jul 2025 17:09:23 +0000
+Message-ID: <424273.c3109456741@nixpkgs.nixlore.dev>
+In-Reply-To: <424273@nixpkgs.nixlore.dev>
+References: <424273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#discussion_r2226075392
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424273#issuecomment-3109456741
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +  disabledTestPaths = [
-> +    # Requires network access to huggingface.co
-> +    "tests/test_datsets.py"
-> +    "tests/test_generate.py"
-> +    "tests/test_server.py"
-> +    "tests/test_tokenizers.py"
-> +    "tests/test_utils.py::TestUtils::test_convert"
-> +    "tests/test_utils.py::TestUtils::test_load"
+I'd kindly ask not to remove people from commit access until this rule is clearly communicated and gradually enforced.
 
-Ok, I thought only actual file paths could be provided to `disabledTestPaths`. TIL!
+See how we did [similar transition in 2021 that took over two years](https://github.com/NixOS/nixpkgs/issues/118661) without getting personal :)

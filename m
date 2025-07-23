@@ -1,19 +1,31 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu-vm: create erofs with hard-dereference flag
-Date: Wed, 23 Jul 2025 19:24:58 +0000
-Message-ID: <395494.c3109856961@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 19:59:03 +0000
+Message-ID: <395494.c3109958257@nixpkgs.nixlore.dev>
 In-Reply-To: <395494@nixpkgs.nixlore.dev>
 References: <395494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395494#issuecomment-3109856961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395494#issuecomment-3109958257
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm just looking for one that can exercise this code path at all, not one that would fail prior to this PR and pass afterwards.
+> Never mind, we need a tests that uses erofs, so something with `virtualisation.useNixStoreImage = true;`
 
-~~If I understand it correctly, this is used nearly everywhere in nixpkgs where VMs are started with qemu, say, nixos vm tests etc.~~
+```
+nix-build --attr nixosTests.qemu-vm-store
+```
 
-Never mind, we need a tests that uses erofs, so something with `virtualisation.useNixStoreImage = true;`
+uses that option, grep on the build log returns
+
+```
+❯ nix log /nix/store/a7h4m0kinklq8s2rb4s209icxpy53gdn-vm-test-run-qemu-vm-store | grep -i "Creating Nix Store"
+imageReadOnly # Creating Nix store image...
+imageWritable # Creating Nix store image...
+
+❯ nix log /nix/store/a7h4m0kinklq8s2rb4s209icxpy53gdn-vm-test-run-qemu-vm-store | grep -i erofs
+imageReadOnly # [    9.468154] erofs: (device vdb): mounted with root inode @ nid 36.
+imageWritable # [   10.304783] erofs: (device vdb): mounted with root inode @ nid 36.
+```

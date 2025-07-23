@@ -1,27 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wamr: 2.2.0 -> 2.4.1
-Date: Fri, 18 Jul 2025 06:53:44 +0000
-Message-ID: <407403.rc2215159919@nixpkgs.nixlore.dev>
-In-Reply-To: <407403.rc2214702520@nixpkgs.nixlore.dev>
-References: <407403@nixpkgs.nixlore.dev> <407403.rc2214702520@nixpkgs.nixlore.dev>
+Subject: Re: Eval stats comparisons are sometimes incorrect
+Date: Wed, 23 Jul 2025 13:15:21 +0000
+Message-ID: <407474.c3108281829@nixpkgs.nixlore.dev>
+In-Reply-To: <407474@nixpkgs.nixlore.dev>
+References: <407474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407403#discussion_r2215159919
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407474#issuecomment-3108281829
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wamr/package.nix b/pkgs/by-name/wa/wamr/package.nix
-> @@ -7,32 +7,45 @@
-> [...]
->    pname = "wamr";
-> -  version = "2.2.0";
-> +  version = "2.3.1";
->  
->    src = fetchFromGitHub {
->      owner = "bytecodealliance";
->      repo = "wasm-micro-runtime";
->      rev = "WAMR-${finalAttrs.version}";
-
-Applied and added you as co-author. Thanks!
+Is there anything actionable here or is it just "it is what it is"?

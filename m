@@ -1,15 +1,15 @@
-From: "mkannwischer" <mkannwischer@users.noreply.github.com>
+From: "leonardrua" <leonardrua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_bitwuzla_0.7.0_=E2=86=92_0.8.1?=
-Date: Wed, 23 Jul 2025 01:54:59 +0000
-Message-ID: <412357.c3105369399@nixpkgs.nixlore.dev>
-In-Reply-To: <412357@nixpkgs.nixlore.dev>
-References: <412357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_apx-gui:_Failed_to_execute_child_process_=E2=80=9Capx?= =?utf-8?q?=E2=80=9D:_Failed_to_execve:_No_such_file_or_directory_(1)?=
+Date: Wed, 23 Jul 2025 03:33:34 +0000
+Message-ID: <412294.c3105548640@nixpkgs.nixlore.dev>
+In-Reply-To: <412294@nixpkgs.nixlore.dev>
+References: <412294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412357#issuecomment-3105369399
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412294#issuecomment-3105548640
+X-GitHub-Login: leonardrua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @symphorien!
+any update?

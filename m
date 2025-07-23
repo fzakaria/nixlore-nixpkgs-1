@@ -1,19 +1,20 @@
-From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
-Date: Fri, 11 Jul 2025 10:23:50 +0000
-Message-ID: <264454.c3061689720@nixpkgs.nixlore.dev>
-In-Reply-To: <264454@nixpkgs.nixlore.dev>
-References: <264454@nixpkgs.nixlore.dev>
+Subject: Re: Errormessage in CI is not very helpful when trying to use an alias
+Date: Wed, 23 Jul 2025 13:28:23 +0000
+Message-ID: <264453.c3108425294@nixpkgs.nixlore.dev>
+In-Reply-To: <264453@nixpkgs.nixlore.dev>
+References: <264453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#issuecomment-3061689720
-X-GitHub-Login: WitteShadovv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264453#issuecomment-3108425294
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Exeteres Yeah I only got it working with devmode turned on, I should've mentioned that. 
+I see multiple angles from which this can be taken:
+- We could add a warning / error to `callPackage` when it encounters a function arg that is an attr in `aliases.nix`. Probably too much cost for evaluation.
+- We could add a warning to *every* alias, when it is used. This might be annoying, because some aliases are really that - aliases to still be used (?).
+- We could try to `//` the aliases onto the `pkgs` returned as the top-level package set at the end, before returning it to the caller. What I mean is, that these aliases would **never** be available in `pkgs` *from within nixpkgs*, but only from the CLI / importing `nixpkgs`. This is potentially problematic, because the `pkgs` returned by `import <nixpkgs>` and the `pkgs` *inside* it (for example passed via `callPackage` wouldn't be the same anymore. This approach would result in errors at an earlier stage, aka when writing these expressions - even when you evaluate them with aliases turned on, they'd still fail.
 
-> There is also an interesting thing called NixOS ... where the binary files have no stable path. My point is that we also have to add something like [rules](https://search.nixos.org/options?channel=unstable&show=services.opensnitch.rules&from=0&size=50&sort=relevance&type=packages&query=opensnitch) property to configure the rules for NixOS-managed binaries.
-
-We should probably point this out to the developers as they're trying to add support for more Linux distributions.
+Any other ideas?

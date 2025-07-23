@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: 6.9.0 -> 6.9.1
-Date: Wed, 23 Jul 2025 08:47:35 +0000
-Message-ID: <415926.c3106573540@nixpkgs.nixlore.dev>
-In-Reply-To: <415926@nixpkgs.nixlore.dev>
-References: <415926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedify: init at 15.6.4-12495
+Date: Wed, 23 Jul 2025 12:01:08 +0000
+Message-ID: <415937.c3107567603@nixpkgs.nixlore.dev>
+In-Reply-To: <415937@nixpkgs.nixlore.dev>
+References: <415937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415926#issuecomment-3106573540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415937#issuecomment-3107567603
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has, the issue is likely somewhere else.
+> The only ci checks which fail are related to NixOS manual. I only added text there, so I don't think that is relevant.
 
-What channel/branch are you using?
+I cannot merge it as long as that one is failing 😅

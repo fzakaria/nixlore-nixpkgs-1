@@ -1,27 +1,21 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/picom: refactor
-Date: Wed, 23 Jul 2025 20:59:45 +0000
-Message-ID: <391600.rc2226678509@nixpkgs.nixlore.dev>
-In-Reply-To: <391600.patch.fe1c5412479a@nixpkgs.nixlore.dev>
-References: <391600@nixpkgs.nixlore.dev> <391600.patch.fe1c5412479a@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 21:07:33 +0000
+Message-ID: <391600.r3049037584@nixpkgs.nixlore.dev>
+In-Reply-To: <391600@nixpkgs.nixlore.dev>
+References: <391600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391600#discussion_r2226678509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391600#pullrequestreview-3049037584
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
-> @@ -1,385 +1,237 @@
-> [...]
-> +    shadowRadius = mkOption {
-> +      type = types.int;
-> +      default = 12;
-> +      description = "Blur radius for shadows.";
->      };
->  
-> -    package = mkPackageOption pkgs "picom" { };
-> +    shadowOffsetX = mkOption {
+Changes requested.
 
-I asked you to not remove these options to avoid unnecessary breackages, but it's pointless if you rename them.
+I'm having a hard time reviewing these changes. Can you please start again
+
+1. without removing or changing the implementation (`picom.settings = mkDefaultAttrs { ... }`) of the top-level options, so we don't have any breaking changes
+
+2. using `nix-shell --run treefmt` to format the file, so the diff is readable

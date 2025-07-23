@@ -1,19 +1,21 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: remove with lib usage
-Date: Wed, 23 Jul 2025 14:14:10 +0000
-Message-ID: <413393.r3047656023@nixpkgs.nixlore.dev>
-In-Reply-To: <413393@nixpkgs.nixlore.dev>
-References: <413393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpa_supplicant: Add upstream patch that suppresses some log messages
+Date: Wed, 23 Jul 2025 14:36:05 +0000
+Message-ID: <413125.r3047750737@nixpkgs.nixlore.dev>
+In-Reply-To: <413125@nixpkgs.nixlore.dev>
+References: <413125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413393#pullrequestreview-3047656023
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413125#pullrequestreview-3047750737
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Sure :)
+Thank you for making the PR. I think backporting is warranted considering the amount of noise wpa_supplicant is filling the syslog with. 
 
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+I tested with `nixosTests.wpa_supplicant` and checked on my machine that the `CTRL-EVENT-SIGNAL-CHANGE above=1` are gone.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

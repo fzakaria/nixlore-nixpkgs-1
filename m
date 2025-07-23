@@ -1,19 +1,56 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 6.1.7 -> 7.7.5
-Date: Tue, 22 Jul 2025 15:11:04 +0000
-Message-ID: <420698.c3103286320@nixpkgs.nixlore.dev>
-In-Reply-To: <420698@nixpkgs.nixlore.dev>
-References: <420698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chawan: 0.2.0 -> 0.2.1
+Date: Wed, 23 Jul 2025 05:27:27 +0000
+Message-ID: <420754.r3045656195@nixpkgs.nixlore.dev>
+In-Reply-To: <420754@nixpkgs.nixlore.dev>
+References: <420754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420698#issuecomment-3103286320
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420754#pullrequestreview-3045656195
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to `7.5.1` (changelogs: [7.5.0](https://github.com/Jeffser/Alpaca/releases/tag/7.5.0) and [7.5.1](https://github.com/Jeffser/Alpaca/releases/tag/7.5.1)) and added `libportal` as a new required runtime dependency.
-I tested the new features aside from the `spotify` controller tool (I do not use spotify).
+Approved.
 
-The audio problem is still present and I haven't figured out why (works fine with the flatpak package).
-Considering that the current package we have on nixpkgs doesn't even have working TTS, should we consider this a blocker for this PR?
+LGTM 👍
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 420754`
+Commit: `008b7a455ff2baec196439edb76113fb5e040f6f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chawan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chawan
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- chawan
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- chawan
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

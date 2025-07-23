@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminal-toys: init at 0.5.0
-Date: Tue, 22 Jul 2025 04:14:21 +0000
-Message-ID: <391139.c3100833465@nixpkgs.nixlore.dev>
-In-Reply-To: <391139@nixpkgs.nixlore.dev>
-References: <391139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octodns-ovh: init at 0.0.2
+Date: Wed, 23 Jul 2025 19:42:29 +0000
+Message-ID: <391397.c3109910469@nixpkgs.nixlore.dev>
+In-Reply-To: <391397@nixpkgs.nixlore.dev>
+References: <391397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391139#issuecomment-3100833465
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391397#issuecomment-3109910469
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acid-bong @Aleksanaa Could you please review this?  Thank you!
+Updated to v1.1.0 and solved merge conflicts, here: https://github.com/NixOS/nixpkgs/pull/427843

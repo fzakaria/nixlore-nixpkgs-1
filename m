@@ -1,15 +1,23 @@
-From: "x71c9" <x71c9@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] atar: init at 0.1.25
-Date: Wed, 23 Jul 2025 16:17:11 +0000
-Message-ID: <420955.c3109291012@nixpkgs.nixlore.dev>
-In-Reply-To: <420955@nixpkgs.nixlore.dev>
-References: <420955@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 16:18:18 +0000
+Message-ID: <420955.rc2226084666@nixpkgs.nixlore.dev>
+In-Reply-To: <420955.patch.f1f5aea77499@nixpkgs.nixlore.dev>
+References: <420955@nixpkgs.nixlore.dev> <420955.patch.f1f5aea77499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420955#issuecomment-3109291012
-X-GitHub-Login: x71c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420955#discussion_r2226084666
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 Thanks for taking the time. It should be good now. Otherwise let me know!
+> diff --git a/pkgs/by-name/at/atar/package.nix b/pkgs/by-name/at/atar/package.nix
+> @@ -0,0 +1,35 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  installShellFiles,
+
+This is not needed

@@ -1,15 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: remove with lib usage
-Date: Wed, 23 Jul 2025 12:30:23 +0000
-Message-ID: <413393.c3107823105@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 13:44:54 +0000
+Message-ID: <413393.c3108622786@nixpkgs.nixlore.dev>
 In-Reply-To: <413393@nixpkgs.nixlore.dev>
 References: <413393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413393#issuecomment-3107823105
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413393#issuecomment-3108622786
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fine by me, although I would prefer if `inherit (lib) mkIf mkMerge;` was removed as well, even though it will cause many formatting changes.
+@provokateurin can we do this in another pull ... I have to resolve conflicts again and again ...
+
+having this also in this pull would just produce more work for me ... having it in an extra pull is easy for me to rebase ... :)

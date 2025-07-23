@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.langchain-experimental: Init at 0.3.4
-Date: Wed, 23 Jul 2025 11:42:03 +0000
-Message-ID: <421742.merged.1753270923@nixpkgs.nixlore.dev>
-In-Reply-To: <421742@nixpkgs.nixlore.dev>
-References: <421742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Correctly force Java font anti-aliasing to gasp mode
+Date: Wed, 23 Jul 2025 18:11:44 +0000
+Message-ID: <422045.r3048503126@nixpkgs.nixlore.dev>
+In-Reply-To: <422045@nixpkgs.nixlore.dev>
+References: <422045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421742
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422045#pullrequestreview-3048503126
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3657a459bfa8af18e11d224d769faa08a0cd14c6.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

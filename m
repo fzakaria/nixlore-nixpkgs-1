@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
-Date: Wed, 23 Jul 2025 16:08:36 +0000
-Message-ID: <424177.rc2226065206@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 16:13:31 +0000
+Message-ID: <424177.rc2226075392@nixpkgs.nixlore.dev>
 In-Reply-To: <424177.rc2225457637@nixpkgs.nixlore.dev>
 References: <424177@nixpkgs.nixlore.dev> <424177.rc2225457637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#discussion_r2226065206
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#discussion_r2226075392
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "tests/test_utils.py::TestUtils::test_convert"
 > +    "tests/test_utils.py::TestUtils::test_load"
 
-@GaetanLepage it's handled and is useful when the same test name is used in multiple places.
+Ok, I thought only actual file paths could be provided to `disabledTestPaths`. TIL!

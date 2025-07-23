@@ -1,13 +1,13 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.2.0 -> 1.8.0
-Date: Wed, 23 Jul 2025 15:51:29 +0000
-Message-ID: <419533.c3109206596@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jul 2025 15:56:20 +0000
+Message-ID: <419533.c3109225432@nixpkgs.nixlore.dev>
 In-Reply-To: <419533@nixpkgs.nixlore.dev>
 References: <419533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419533#issuecomment-3109206596
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419533#issuecomment-3109225432
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

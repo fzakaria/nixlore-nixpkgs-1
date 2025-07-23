@@ -1,17 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "quentinmit" <quentinmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipdeptree: 2.26.1 -> 2.28.0
-Date: Tue, 22 Jul 2025 23:56:53 +0000
-Message-ID: <425022.r3045175527@nixpkgs.nixlore.dev>
-In-Reply-To: <425022@nixpkgs.nixlore.dev>
-References: <425022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openafs: improve CellServDB options and add test
+Date: Wed, 23 Jul 2025 04:32:30 +0000
+Message-ID: <424753.c3105653037@nixpkgs.nixlore.dev>
+In-Reply-To: <424753@nixpkgs.nixlore.dev>
+References: <424753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425022#pullrequestreview-3045175527
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753#issuecomment-3105653037
+X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Good to go from my side. Thanks!
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Apologies for the delay. I've squashed the commits and I think this is ready for merging!

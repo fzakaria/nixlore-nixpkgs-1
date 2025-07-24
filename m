@@ -1,15 +1,19 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goimapnotify: 2.5.2 -> 2.5.3
-Date: Thu, 24 Jul 2025 09:51:42 +0000
-Message-ID: <425472.c3112814717@nixpkgs.nixlore.dev>
-In-Reply-To: <425472@nixpkgs.nixlore.dev>
-References: <425472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.129.0 -> 0.131.0
+Date: Thu, 24 Jul 2025 09:52:27 +0000
+Message-ID: <425188.r3050949240@nixpkgs.nixlore.dev>
+In-Reply-To: <425188@nixpkgs.nixlore.dev>
+References: <425188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425472#issuecomment-3112814717
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425188#pullrequestreview-3050949240
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to 25.05 https://github.com/NixOS/nixpkgs/pull/428007
+Approved.
+
+Builds and runs on `aarch64-darwin`.
+
+Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jetbrains.jdk
-Date: Thu, 24 Jul 2025 19:39:39 +0000
-Message-ID: <425328.closed.1753385979@nixpkgs.nixlore.dev>
-In-Reply-To: <425328@nixpkgs.nixlore.dev>
-References: <425328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-bgp: 0.15.0 -> 0.16.0
+Date: Thu, 24 Jul 2025 23:22:14 +0000
+Message-ID: <425168.merged.1753399334@nixpkgs.nixlore.dev>
+In-Reply-To: <425168@nixpkgs.nixlore.dev>
+References: <425168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425328
-X-GitHub-Login: aoli-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425168
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 08ea17a8f43ad0243c982367c87a3684d71845e0.

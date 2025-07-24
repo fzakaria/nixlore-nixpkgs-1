@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authentik,authentik.outposts.{ldap,radius,proxy}: 2025.4.1 -> 2024.6.4
-Date: Thu, 24 Jul 2025 13:25:40 +0000
-Message-ID: <424713.c3113475346@nixpkgs.nixlore.dev>
-In-Reply-To: <424713@nixpkgs.nixlore.dev>
-References: <424713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.05] gcc14: 14.2.1.20250322 -> 14.3.0
+Date: Thu, 24 Jul 2025 18:56:09 +0000
+Message-ID: <425034.merged.1753383369@nixpkgs.nixlore.dev>
+In-Reply-To: <425034@nixpkgs.nixlore.dev>
+References: <425034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424713#issuecomment-3113475346
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425034
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea why my aarch64 build machine 1. needed to build psycopg and 2. failed doing so
+Merged into staging-25.05 as a765f5b057e71247eb241d55f15fb21002727bd5.

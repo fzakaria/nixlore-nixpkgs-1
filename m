@@ -1,49 +1,17 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geoipupdate: 7.1.0 -> 7.1.1
-Date: Thu, 24 Jul 2025 09:42:30 +0000
-Message-ID: <423909.c3112783536@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2025 09:43:37 +0000
+Message-ID: <423909.r3050918029@nixpkgs.nixlore.dev>
 In-Reply-To: <423909@nixpkgs.nixlore.dev>
 References: <423909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423909#issuecomment-3112783536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423909#pullrequestreview-3050918029
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 423909`
-
-Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16493250084
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- geoipupdate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- geoipupdate
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- geoipupdate
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- geoipupdate
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage-run: add xdg-user-dirs for flutter apps
-Date: Wed, 23 Jul 2025 15:55:14 +0000
-Message-ID: <350962.merged.1753286114@nixpkgs.nixlore.dev>
-In-Reply-To: <350962@nixpkgs.nixlore.dev>
-References: <350962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: add openFirewall
+Date: Thu, 24 Jul 2025 18:15:13 +0000
+Message-ID: <350700.c3114402152@nixpkgs.nixlore.dev>
+In-Reply-To: <350700@nixpkgs.nixlore.dev>
+References: <350700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350962
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350700#issuecomment-3114402152
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7c58095a80e420cfa57b16e0a95eecacb469282.
+What you mean with "add a default value to settings"? Can't see this in the diff :thinking: If it's just the openFIrewall option this looks good

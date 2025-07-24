@@ -1,29 +1,49 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogh: init at 361
-Date: Wed, 23 Jul 2025 17:56:12 +0000
-Message-ID: <423177.rc2226278137@nixpkgs.nixlore.dev>
-In-Reply-To: <423177.patch.82ec74d15ce4@nixpkgs.nixlore.dev>
-References: <423177@nixpkgs.nixlore.dev> <423177.patch.82ec74d15ce4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hclfmt: 2.23.0 -> 2.24.0
+Date: Thu, 24 Jul 2025 09:30:18 +0000
+Message-ID: <423215.c3112743284@nixpkgs.nixlore.dev>
+In-Reply-To: <423215@nixpkgs.nixlore.dev>
+References: <423215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#discussion_r2226278137
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423215#issuecomment-3112743284
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    install -Dm755 $out/lib/gogh.sh $out/bin/${finalAttrs.meta.mainProgram}
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  postInstall = ''
-> +    substituteInPlace $out/lib/*.sh \
-> +      --replace 'python3' '${rustpython}/bin/rustpython'
+## `nixpkgs-review` result
 
-```suggestion
-      --replace 'python3' '${lib.getExe rustpython}'
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 423215`
+
+Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16493054519
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hclfmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hclfmt
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hclfmt
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- hclfmt

@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-guest-oslogin: 20230831.00 -> 20250821.00
-Date: Tue, 15 Jul 2025 21:27:11 +0000
-Message-ID: <295843.c3075752969@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2025 10:32:41 +0000
+Message-ID: <295843.c3112941629@nixpkgs.nixlore.dev>
 In-Reply-To: <295843@nixpkgs.nixlore.dev>
 References: <295843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295843#issuecomment-3075752969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295843#issuecomment-3112941629
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for google-guest-oslogin is: https://github.com/GoogleCloudPlatfor
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/GoogleCloudPlatform/guest-oslogin/releases/tag/20250710.00)
+- [Release on GitHub](https://github.com/GoogleCloudPlatform/guest-oslogin/releases/tag/20250723.00)
 
-- [Compare changes on GitHub](https://github.com/GoogleCloudPlatform/guest-oslogin/compare/20230831.00...20250710.00)
+- [Compare changes on GitHub](https://github.com/GoogleCloudPlatform/guest-oslogin/compare/20230831.00...20250723.00)
 
 ###### Impact
 
@@ -37,7 +37,7 @@ meta.homepage for google-guest-oslogin is: https://github.com/GoogleCloudPlatfor
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 20250710.00 in filename of file in /nix/store/4b0ji3b3w42islw5p9m09qmd77k5jjmy-google-guest-oslogin-20250710.00
+- found 20250723.00 in filename of file in /nix/store/dsnla0w98vgykip40irzrw36j56k6a2x-google-guest-oslogin-20250723.00
 
 ---
 
@@ -57,7 +57,7 @@ google-guest-oslogin
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/4b0ji3b3w42islw5p9m09qmd77k5jjmy-google-guest-oslogin-20250710.00 \
+nix-store -r /nix/store/dsnla0w98vgykip40irzrw36j56k6a2x-google-guest-oslogin-20250723.00 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -69,16 +69,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A google-guest-oslogin https://github.com/r-ryantm/nixpkgs/archive/9748dcb5da47c6f1ba6b0ae95c1d0fb637a22787.tar.gz
+nix-build -A google-guest-oslogin https://github.com/r-ryantm/nixpkgs/archive/e74c21fbfe41db1627abea8c2fad6545e1e19a80.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/9748dcb5da47c6f1ba6b0ae95c1d0fb637a22787#google-guest-oslogin
+nix build github:r-ryantm/nixpkgs/e74c21fbfe41db1627abea8c2fad6545e1e19a80#google-guest-oslogin
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/4b0ji3b3w42islw5p9m09qmd77k5jjmy-google-guest-oslogin-20250710.00
-ls -la /nix/store/4b0ji3b3w42islw5p9m09qmd77k5jjmy-google-guest-oslogin-20250710.00/bin
+ls -la /nix/store/dsnla0w98vgykip40irzrw36j56k6a2x-google-guest-oslogin-20250723.00
+ls -la /nix/store/dsnla0w98vgykip40irzrw36j56k6a2x-google-guest-oslogin-20250723.00/bin
 ```
 ---
 

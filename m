@@ -1,15 +1,17 @@
-From: "mrphil2105" <mrphil2105@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: playwright-driver.browsers
-Date: Thu, 24 Jul 2025 18:22:52 +0000
-Message-ID: <425505.c3114421656@nixpkgs.nixlore.dev>
-In-Reply-To: <425505@nixpkgs.nixlore.dev>
-References: <425505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-jdk: fix with structured attrs
+Date: Thu, 24 Jul 2025 18:34:02 +0000
+Message-ID: <425529.r3052771689@nixpkgs.nixlore.dev>
+In-Reply-To: <425529@nixpkgs.nixlore.dev>
+References: <425529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425505#issuecomment-3114421656
-X-GitHub-Login: mrphil2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425529#pullrequestreview-3052771689
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How did you solve this? I still cannot install playwright-driver.browsers due to the libjxl build error.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

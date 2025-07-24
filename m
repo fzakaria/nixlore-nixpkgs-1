@@ -1,18 +1,15 @@
-From: "BryceBeagle" <BryceBeagle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Waveforms
-Date: Wed, 23 Jul 2025 19:49:17 +0000
-Message-ID: <394237.c3109926697@nixpkgs.nixlore.dev>
-In-Reply-To: <394237@nixpkgs.nixlore.dev>
-References: <394237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restique: unstable-2022-11-29 -> 0-unstable-2024-10-20; move to pkgs/by-name
+Date: Thu, 24 Jul 2025 10:55:40 +0000
+Message-ID: <394340.merged.1753354540@nixpkgs.nixlore.dev>
+In-Reply-To: <394340@nixpkgs.nixlore.dev>
+References: <394340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237#issuecomment-3109926697
-X-GitHub-Login: BryceBeagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394340
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a demonstration of how I used this PR _with my changes incorporated_ in my local Nixos config
-https://github.com/BryceBeagle/nixos-config/commit/cc6b8b421966fbff5d7766ed1d3837d74d781bb8
-
-Sharing because it took me a lot of fiddling to get things right, and hopefully others can avoid that
+Merged into master as 0918e19254b7db1da8daa7b902f9c06cded617b5.

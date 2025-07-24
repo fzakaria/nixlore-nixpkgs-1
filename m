@@ -1,19 +1,17 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fex: 2506 -> 2507.1
-Date: Thu, 24 Jul 2025 13:59:01 +0000
-Message-ID: <423453.r3051801977@nixpkgs.nixlore.dev>
-In-Reply-To: <423453@nixpkgs.nixlore.dev>
-References: <423453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsPlain.<system>: init
+Date: Thu, 24 Jul 2025 14:57:05 +0000
+Message-ID: <423281.r3052039536@nixpkgs.nixlore.dev>
+In-Reply-To: <423281@nixpkgs.nixlore.dev>
+References: <423281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423453#pullrequestreview-3051801977
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423281#pullrequestreview-3052039536
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't have enough "feel" for writing performance-optimized nix code to tell how much effect this has.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Videl <Videl@users.noreply.github.com>
+I do know that we regret the decision to expose `pkgsXXX` stuff on the top-level, so there would need to be a *very* good justification for it at this stage. Can we do without that?

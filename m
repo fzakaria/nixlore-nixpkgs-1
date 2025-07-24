@@ -1,19 +1,20 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "TeofilC" <TeofilC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Rename autocreate (a no-op) to verify_bucket_exists
-Date: Fri, 18 Apr 2025 01:13:53 +0000
-Message-ID: <275165.c2814288945@nixpkgs.nixlore.dev>
-In-Reply-To: <275165@nixpkgs.nixlore.dev>
-References: <275165@nixpkgs.nixlore.dev>
+Subject: Re: GHC >= 9.6 TemplateHaskell doesn't work in pkgsStatic
+Date: Thu, 24 Jul 2025 10:56:33 +0000
+Message-ID: <275304.c3113011602@nixpkgs.nixlore.dev>
+In-Reply-To: <275304@nixpkgs.nixlore.dev>
+References: <275304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275165#issuecomment-2814288945
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275304#issuecomment-3113011602
+X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like a good change.
+As of https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12306 and https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12479 (included in GHC-9.12), our story for using TH in stage1 is much better. 
 
-@Tom-Hubrecht I guess this was only closed in the context of #321457?
+So I think it should be possible to turn on the internal-interpreter flag all the time: https://gitlab.haskell.org/ghc/ghc/-/merge_requests/12400/diffs
+I parked this MR since there wasn't much reason to pursue it at the time, but this sounds like a good reason.
 
-I've opened #399629 to get these changes merged. I hope that's okay.
+And then we wouldn't need to do this dance around pretending that we are properly cross.

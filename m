@@ -1,15 +1,16 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 3.23.4 -> 3.24.4
-Date: Thu, 24 Jul 2025 13:19:34 +0000
-Message-ID: <424372.c3113455205@nixpkgs.nixlore.dev>
-In-Reply-To: <424372@nixpkgs.nixlore.dev>
-References: <424372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comma: 1.9.0 -> 2.0.0
+Date: Thu, 24 Jul 2025 15:33:29 +0000
+Message-ID: <424287.c3113937045@nixpkgs.nixlore.dev>
+In-Reply-To: <424287@nixpkgs.nixlore.dev>
+References: <424287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424372#issuecomment-3113455205
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424287#issuecomment-3113937045
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Successfully created backport PR for `release-25.05`:
+- #428092

@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jan: 0.5.17 -> 0.6.5
-Date: Thu, 24 Jul 2025 18:08:14 +0000
-Message-ID: <424117.c3114382052@nixpkgs.nixlore.dev>
+Date: Thu, 24 Jul 2025 18:08:43 +0000
+Message-ID: <424117.merged.1753380523@nixpkgs.nixlore.dev>
 In-Reply-To: <424117@nixpkgs.nixlore.dev>
 References: <424117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424117#issuecomment-3114382052
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424117
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 424117`
-Commit: `ef8d81be0469ecee82a5a82a82c86ad6bddaecc3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jan
+Merged into master as 27de43f766c095cf5371d862fa19ebd44a9aaa41.

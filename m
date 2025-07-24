@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.05] gcc14: 14.2.1.20250322 -> 14.3.0
-Date: Thu, 24 Jul 2025 18:56:09 +0000
-Message-ID: <425034.merged.1753383369@nixpkgs.nixlore.dev>
-In-Reply-To: <425034@nixpkgs.nixlore.dev>
-References: <425034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oslo-db: 17.2.1 -> 17.3.0
+Date: Thu, 24 Jul 2025 19:59:27 +0000
+Message-ID: <424660.rc2229458339@nixpkgs.nixlore.dev>
+In-Reply-To: <424660.rc2227771185@nixpkgs.nixlore.dev>
+References: <424660@nixpkgs.nixlore.dev> <424660.rc2227771185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425034
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424660#discussion_r2229458339
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as a765f5b057e71247eb241d55f15fb21002727bd5.
+> diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
+> @@ -51,13 +51,15 @@ buildPythonPackage rec {
+>      oslo-context
+>      oslotest
+>      stestr
+> -    psycopg2
+> +    psycopg2-binary
+
+Indeed, I reverted these changes: we should use `psycopg2` instead.

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnijfilter_2_80: remove gcc13 usage
-Date: Sun, 20 Jul 2025 09:49:46 +0000
-Message-ID: <418658.merged.1753004986@nixpkgs.nixlore.dev>
-In-Reply-To: <418658@nixpkgs.nixlore.dev>
-References: <418658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rotonda: 0.4.1 -> 0.4.2
+Date: Thu, 24 Jul 2025 22:22:43 +0000
+Message-ID: <418813.c3115180536@nixpkgs.nixlore.dev>
+In-Reply-To: <418813@nixpkgs.nixlore.dev>
+References: <418813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418658
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418813#issuecomment-3115180536
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f39c3c151e86ca6b1270423148cacdf492567719.
+Seems they have re-uploaded their tag/release artifacts.

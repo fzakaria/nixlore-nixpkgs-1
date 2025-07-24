@@ -1,23 +1,61 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "nebulorum" <nebulorum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Omnissa Horizon Client
-Date: Wed, 23 Jul 2025 07:19:15 +0000
-Message-ID: <370931.c3106212439@nixpkgs.nixlore.dev>
-In-Reply-To: <370931@nixpkgs.nixlore.dev>
-References: <370931@nixpkgs.nixlore.dev>
+Subject: Re: Package request: automatic-ripping-machine
+Date: Thu, 24 Jul 2025 22:33:47 +0000
+Message-ID: <370710.c3115205768@nixpkgs.nixlore.dev>
+In-Reply-To: <370710@nixpkgs.nixlore.dev>
+References: <370710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370931#issuecomment-3106212439
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370710#issuecomment-3115205768
+X-GitHub-Login: nebulorum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I'm not mistaken it should work in 25.05 without the libxml workaround, but it should for sure work WITH it. I'll check that tonight.
+> Sorry for not posting this earlier, I've got ARM running and ripping and transcoding here: https://github.com/xieve/dotfiles/blob/39fb3d5b2c1fd6e8a04bcebe0d31979045cc82ef/nixos/modules/automatic-ripping-machine.nix
 > 
-> Also from what I understand, it would be fine to backport the NEW package, but not the deprecation of the old one, correct?
+> If you use flakes, you can add `xieve.url = "github:xieve/dotfiles?dir=nixos";` to your inputs and then import `xieve.nixosModules.automatic-ripping-machine`.
+> 
+> This is currently using a heavily modified fork of ARM, because ARM previously had many hardcoded paths. I've been meaning to integrate the nix package and module into my fork and create a PR, but not gotten around to it yet.
 
-Good point, could've though of that. In https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions it says:
+I attempted to you this approach, and copied your module from the dot files. However when I try to build I run into:
+```
+         at /nix/store/xkk3kn0qlpfvbwrizg9da7djqcwphlhk-source/nixos/modules/automatic-ripping-machine.nix:23:9:
+           22|   ini = pkgs.formats.iniWithGlobalSection { };
+           23|   arm = self.packages.${pkgs.stdenv.hostPlatform.system}.automatic-ripping-machine;
+             |         ^
+           24|   cfg = config.services.automatic-ripping-machine;
 
-> The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations. Here are some examples of changes that are okay to backport: (...)
+       … while calling anonymous lambda
+         at /nix/store/hxbzqr7lw1wfjj9havkpjp65031iq10p-source/lib/modules.nix:652:15:
+          651|       extraArgs = mapAttrs (
+          652|         name: _: addErrorContext (context name) (args.${name} or config._module.args.${name})
+             |               ^
+          653|       ) (functionArgs f);
 
-As the PR not only updates but also deprecates the old one I don't think it's fit for backporting.
+       … while evaluating the module argument `self' in "/nix/store/nb3g9wl3cs8qp0adnxxb7js9xwrphm8h-source/hosts/nixos/shire:anon-3:anon-1:anon-1:anon-1":
+
+       error: attribute 'self' missing
+       at /nix/store/hxbzqr7lw1wfjj9havkpjp65031iq10p-source/lib/modules.nix:652:66:
+          651|       extraArgs = mapAttrs (
+          652|         name: _: addErrorContext (context name) (args.${name} or config._module.args.${name})
+             |                                                                  ^
+          653|       ) (functionArgs f);
+```
+
+If I load the Flake using the REPL I see the configuration found in `nixos/thegreatbelow/automatic-ripping-machine.nix`.
+This still happens if I reduce the config to:
+
+```nix
+imports = lib.flatten [
+    ./hardware-configuration.nix
+    ./configuration.nix
+    inputs.xieve.nixosModules.automatic-ripping-machine
+];
+
+services.automatic-ripping-machine = {
+    enable = true;
+  };
+```
+
+Any hint how to make this work? I'm on Nixos 25.05.

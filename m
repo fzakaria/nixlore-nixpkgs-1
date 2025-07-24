@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/searx: use envsubst instead of sed for reading environment variables
-Date: Wed, 23 Jul 2025 20:21:01 +0000
-Message-ID: <419149.merged.1753302061@nixpkgs.nixlore.dev>
-In-Reply-To: <419149@nixpkgs.nixlore.dev>
-References: <419149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.2.0 -> 1.8.0
+Date: Thu, 24 Jul 2025 00:04:22 +0000
+Message-ID: <419533.rc2226981399@nixpkgs.nixlore.dev>
+In-Reply-To: <419533.patch.0e85afdad01e@nixpkgs.nixlore.dev>
+References: <419533@nixpkgs.nixlore.dev> <419533.patch.0e85afdad01e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419149
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419533#discussion_r2226981399
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e7f98d013cebe91c028bcc45eb0b98242726036.
+> diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+> @@ -35,32 +64,99 @@ buildNpmPackage rec {
+> [...]
+> -    cp server/db/names.json $out/dist/names.json
+> -    cp -r public $out/public
+> -    cp -r node_modules $out/
+>      runHook postInstall
+>    '';
+>  
+> +  postInstall = ''
+> +    sed -i '1i #! /usr/bin/env node' $out/share/pangolin/dist/{migrations,server}.mjs
+
+This would be fixed up by patchShebangs or not?

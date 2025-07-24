@@ -1,15 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpng: 1.6.47 -> 1.6.49
-Date: Wed, 23 Jul 2025 18:02:01 +0000
-Message-ID: <422650.c3109594010@nixpkgs.nixlore.dev>
-In-Reply-To: <422650@nixpkgs.nixlore.dev>
-References: <422650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dynarmic: init at 6.7.0-unstable-2025-03-16; azahar: use system dynarmic, fix darwin build
+Date: Thu, 24 Jul 2025 08:44:09 +0000
+Message-ID: <422983.merged.1753346649@nixpkgs.nixlore.dev>
+In-Reply-To: <422983@nixpkgs.nixlore.dev>
+References: <422983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422650#issuecomment-3109594010
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422983
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat
+Merged into master as 8cf96bf5c3356ee5867dd2a2cd771709db9848b2.

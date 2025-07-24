@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saucectl: 0.195.2 -> 0.196.0
-Date: Thu, 24 Jul 2025 10:01:40 +0000
-Message-ID: <424316.merged.1753351300@nixpkgs.nixlore.dev>
-In-Reply-To: <424316@nixpkgs.nixlore.dev>
-References: <424316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: 3.23.4 -> 3.24.4
+Date: Thu, 24 Jul 2025 13:19:12 +0000
+Message-ID: <424372.c3113453950@nixpkgs.nixlore.dev>
+In-Reply-To: <424372@nixpkgs.nixlore.dev>
+References: <424372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424316
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424372#issuecomment-3113453950
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d013b090519af0dd48fc9a85293c534f1ae9e17.
+@NixOS/nixpkgs-merge-bot merge

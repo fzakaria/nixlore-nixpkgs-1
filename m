@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peromage" <peromage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rimsort: init at 1.0.30
-Date: Thu, 24 Jul 2025 23:54:33 +0000
-Message-ID: <418507.c3115354916@nixpkgs.nixlore.dev>
-In-Reply-To: <418507@nixpkgs.nixlore.dev>
-References: <418507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] rime-wanxiang: add data updater
+Date: Fri, 25 Jul 2025 00:40:33 +0000
+Message-ID: <418310.c3115422842@nixpkgs.nixlore.dev>
+In-Reply-To: <418310@nixpkgs.nixlore.dev>
+References: <418310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418507#issuecomment-3115354916
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418310#issuecomment-3115422842
+X-GitHub-Login: peromage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally you would want to use it as an overlay to avoid mixing qt versions.
-
-But since I merged it, give it a couple of days and it is on unstable.
+Closing this PR because I just found that there was a [similar tool](https://github.com/expoli/rime-wanxiang-update-tools) already and it's been referenced in [rime-wanxiang's readme](https://github.com/amzxyz/rime_wanxiang).

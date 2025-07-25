@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-install-tools: enable flakes when using nixos-generate-config --flake
-Date: Fri, 25 Jul 2025 15:11:17 +0000
-Message-ID: <423058.r3055854011@nixpkgs.nixlore.dev>
-In-Reply-To: <423058@nixpkgs.nixlore.dev>
-References: <423058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlscript: 0.1.97 -> 0.2.2
+Date: Fri, 25 Jul 2025 16:10:44 +0000
+Message-ID: <423078.merged.1753459844@nixpkgs.nixlore.dev>
+In-Reply-To: <423078@nixpkgs.nixlore.dev>
+References: <423078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423058#pullrequestreview-3055854011
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423078
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Merged into master as 0a8c37e61ee083ebe6a2789b6cc5f5e04344cbe2.

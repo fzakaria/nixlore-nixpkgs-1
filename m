@@ -1,15 +1,17 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Add CPE fields to meta
-Date: Thu, 24 Jul 2025 10:11:40 +0000
-Message-ID: <409797.c3112878284@nixpkgs.nixlore.dev>
-In-Reply-To: <409797@nixpkgs.nixlore.dev>
-References: <409797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] duckdb: 1.2.2 -> 1.3.2
+Date: Fri, 25 Jul 2025 05:54:49 +0000
+Message-ID: <409698.c3116499682@nixpkgs.nixlore.dev>
+In-Reply-To: <409698@nixpkgs.nixlore.dev>
+References: <409698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#issuecomment-3112878284
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409698#issuecomment-3116499682
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Princemachiavelli Didn't know that the kernel is considered an operating system, good catch. Added `part` field defaulting to `a` and provided CPE for the kernel as an example of setting it to `o`.
+FYI, this seems to have broken `python3Packages.duckdb`:
+https://hydra.nixos.org/eval/1817019?filter=duckdb
+(broke at the same eval as the version got bumped)

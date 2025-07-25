@@ -1,17 +1,49 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.1.7 -> 0.1.9
-Date: Thu, 24 Jul 2025 22:58:58 +0000
-Message-ID: <421992.c3115247357@nixpkgs.nixlore.dev>
-In-Reply-To: <421992@nixpkgs.nixlore.dev>
-References: <421992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litestream: fix CVE-2024-41254 by adding SSH host key verification
+Date: Fri, 25 Jul 2025 03:39:40 +0000
+Message-ID: <421926.c3116277911@nixpkgs.nixlore.dev>
+In-Reply-To: <421926@nixpkgs.nixlore.dev>
+References: <421926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421992#issuecomment-3115247357
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421926#issuecomment-3116277911
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just tested @lonerOrz fix and it seems to work! I needed the new version so I can finally initiate the cli on a headless server and when I ran the version from nixpkgs, the auth was picked up normally.
+## `nixpkgs-review` result
 
-@arunoruto Thank you so much for testing my fix!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421926`
+
+Logs: https://github.com/Aleksanaa/nixpkgs-review-gha/actions/runs/16513111000
+
+---
+### `x86_64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- litestream
+
+---
+### `aarch64-linux` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- litestream
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- litestream
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- litestream

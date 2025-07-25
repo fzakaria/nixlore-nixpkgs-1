@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lixPackageSets.git: 2.94.0-pre-20250704_362bfd827f52 -> 2.94.0-pre-20250711_ae00b1298353
-Date: Fri, 25 Jul 2025 19:16:12 +0000
-Message-ID: <424775.c3120050044@nixpkgs.nixlore.dev>
-In-Reply-To: <424775@nixpkgs.nixlore.dev>
-References: <424775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vlagent: init at 1.25.0
+Date: Fri, 25 Jul 2025 20:34:10 +0000
+Message-ID: <424934.c3120266375@nixpkgs.nixlore.dev>
+In-Reply-To: <424934@nixpkgs.nixlore.dev>
+References: <424934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424775#issuecomment-3120050044
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424934#issuecomment-3120266375
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/428430
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5704

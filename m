@@ -1,12 +1,12 @@
 From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tests/vaultwarden-litestream: init
-Date: Fri, 25 Jul 2025 21:23:05 +0000
-Message-ID: <421944.rc2232032296@nixpkgs.nixlore.dev>
-In-Reply-To: <421944.rc2182050514@nixpkgs.nixlore.dev>
-References: <421944@nixpkgs.nixlore.dev> <421944.rc2182050514@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 21:24:50 +0000
+Message-ID: <421944.rc2232034185@nixpkgs.nixlore.dev>
+In-Reply-To: <421944.rc2182053383@nixpkgs.nixlore.dev>
+References: <421944@nixpkgs.nixlore.dev> <421944.rc2182053383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421944#discussion_r2232032296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421944#discussion_r2232034185
 X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/vaultwarden-litestream.nix b/nixos/tests/vaultwarden-litestream.nix
 > @@ -0,0 +1,181 @@
 > [...]
+> +      machine.succeed("systemctl start litestream.service")
+> +      machine.succeed("systemctl start vaultwarden.service")
+> +      machine.wait_for_open_port(8000)
+> +      
+> +      # Verify the restored database contains our test user
+> +      check_response = machine.succeed("""
 > +        curl -s -X POST http://localhost:8000/identity/accounts/prelogin \
 > +          -H "Content-Type: application/json" \
-> +          -d '{"email": "test@example.com"}'
-> +      """)
-> +      prelogin_data = json.loads(check_response)
-> +      assert prelogin_data["Kdf"] == 0, "Test user should exist in restored database"
-> +      
-> +      print("\n=== Test Results ===")
 
-done
+better, indeed

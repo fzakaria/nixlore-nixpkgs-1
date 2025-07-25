@@ -1,27 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-mobile: update and refactor
-Date: Thu, 24 Jul 2025 23:12:41 +0000
-Message-ID: <418920.c3115285295@nixpkgs.nixlore.dev>
-In-Reply-To: <418920@nixpkgs.nixlore.dev>
-References: <418920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
+Date: Fri, 25 Jul 2025 19:14:50 +0000
+Message-ID: <419026.c3120045892@nixpkgs.nixlore.dev>
+In-Reply-To: <419026@nixpkgs.nixlore.dev>
+References: <419026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418920#issuecomment-3115285295
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3120045892
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH, I'm not that familiar with updateScript myself either .. but don't they usually just bottom out at a sed replace from old version / hash to new? Or maybe sometimes a json file getting replaced?
-
-As long as the `updateScript` is created in scope of the local variable, why wouldn't it be able to access it?
-
-Or is the question about passthru not working with `wrapFirefox`?
-In this case, we can always work around with `... // { updateScript = ...; }`
-
-And bad comes to worse, why not just pass through all relevant attributes? (src?, pname?, version?)
-
-Anywho, no time to dig into this, r/n, but happy to review and learn :-)
-
-https://github.com/NixOS/nixpkgs/tree/master/pkgs/common-updater
-https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+updateScript+%3D&type=code&p=1
+Just a heads up that new versions of IDEs are out (Ultimate 2025.1.4.1) so it'd be great to re-run the update script before this merges.

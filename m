@@ -1,27 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update platform support
-Date: Fri, 25 Jul 2025 14:34:18 +0000
-Message-ID: <401821.rc2231270207@nixpkgs.nixlore.dev>
-In-Reply-To: <401821.rc2174407162@nixpkgs.nixlore.dev>
-References: <401821@nixpkgs.nixlore.dev> <401821.rc2174407162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gren: 0.4.5 -> 0.6.1
+Date: Fri, 25 Jul 2025 17:06:37 +0000
+Message-ID: <401729.c3119531465@nixpkgs.nixlore.dev>
+In-Reply-To: <401729@nixpkgs.nixlore.dev>
+References: <401729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2231270207
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401729#issuecomment-3119531465
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/platform-support.chapter.md b/doc/using/platform-support.chapter.md
-> @@ -1,18 +1,47 @@
-> [...]
-> +
-> +## Breakdown {#sec-platform-breakdown}
-> +
-> +| Triple                        | Support Tier | Channel Blockers | Hydra Support | Ofborg Support | Bootstrap Tarballs | Cross Compiling Support |
-> +| ----------------------------- | ------------ | ---------------- | ------------- | -------------- | ------------------ | ----------------------- |
-> +| `aarch64-apple-darwin`        | [Tier 2](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-2) | Some | ✔️            | ✔️             | ✔️                 | ❌                      |
-> +| `aarch64-linux-gnu`           | [Tier 2](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-2) | Some | ✔️            | ✔️             | ✔️                 | ✔️                      |
-> +| `aarch64-linux-musl`          | [Tier 3](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-3) | None | ❌            | ❌             | ✔️                 | ✔️                      |
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It's just I didn't know that you could build a full system without cross for musl. I don't remember what other thing was changed, what was it?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5703

@@ -1,17 +1,49 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amarok: 3.2.2 -> 3.3.1
-Date: Fri, 25 Jul 2025 14:02:15 +0000
-Message-ID: <424973.c3117937358@nixpkgs.nixlore.dev>
-In-Reply-To: <424973@nixpkgs.nixlore.dev>
-References: <424973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.44.4 -> 1.45.1
+Date: Fri, 25 Jul 2025 14:02:59 +0000
+Message-ID: <425012.c3117939637@nixpkgs.nixlore.dev>
+In-Reply-To: <425012@nixpkgs.nixlore.dev>
+References: <425012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424973#issuecomment-3117937358
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425012#issuecomment-3117939637
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to do `export HOME=/tmp/foo` to avoid to use my own settings, but same error. I'm also surprised, why does the error message mentions qt-5?
+## `nixpkgs-review` result
 
-Try `QT_PLUGIN_PATH=`. This will however break theming and input method
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 425012`
+
+Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16523601168
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spicedb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spicedb
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- spicedb
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- spicedb

@@ -1,15 +1,18 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: add autologin support
-Date: Fri, 25 Jul 2025 02:08:47 +0000
-Message-ID: <395741.c3116078031@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 06:07:23 +0000
+Message-ID: <395741.c3116524173@nixpkgs.nixlore.dev>
 In-Reply-To: <395741@nixpkgs.nixlore.dev>
 References: <395741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395741#issuecomment-3116078031
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395741#issuecomment-3116524173
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Line 41 is hard coded to `cosmic-session` - is there any way to use autologin with Hyprland?
+> Line 41 is hard coded to `cosmic-session` - is there any way to use autologin with Hyprland?
+
+That was later fixed and now it looks like this: 
+https://github.com/NixOS/nixpkgs/blob/e3f752e29d07ad0255ae4c3c8e548bc393cc33b0/nixos/modules/services/display-managers/cosmic-greeter.nix#L36

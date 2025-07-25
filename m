@@ -1,15 +1,25 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "KucharczykL" <KucharczykL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Gwenview does not open AVIF or JXL anymore
-Date: Thu, 24 Jul 2025 16:10:15 +0000
-Message-ID: <351863.c3114050817@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 11:22:18 +0000
+Message-ID: <351863.c3117428819@nixpkgs.nixlore.dev>
 In-Reply-To: <351863@nixpkgs.nixlore.dev>
 References: <351863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351863#issuecomment-3114050817
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351863#issuecomment-3117428819
+X-GitHub-Login: KucharczykL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is your version? I am on `25.11.20250704.5c724ed` and [this file](https://github.com/link-u/avif-sample-images/blob/master/fox.profile0.10bpc.yuv420.avif) opens fine in Gwenview.
+Seems like I'm on a newer version:
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.39, NixOS, 25.11 (Xantusia), 25.11.20250719.c87b95e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.4`
+ - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05"`
+ - nixpkgs: `/nix/store/182c2qj20sfspzxcshd6p051qdx3mx5j-source`
+```

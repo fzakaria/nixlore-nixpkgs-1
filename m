@@ -1,28 +1,32 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] gn: modernize; add marcin-serwin and emilylange to maintainers; 0-unstable-2025-04-28 -> 0-unstable-2025-06-19
-Date: Thu, 24 Jul 2025 19:47:41 +0000
-Message-ID: <419337.rc2229437754@nixpkgs.nixlore.dev>
-In-Reply-To: <419337.rc2228836396@nixpkgs.nixlore.dev>
-References: <419337@nixpkgs.nixlore.dev> <419337.rc2228836396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.2.0 -> 1.8.0
+Date: Fri, 25 Jul 2025 02:41:17 +0000
+Message-ID: <419533.rc2230017807@nixpkgs.nixlore.dev>
+In-Reply-To: <419533.rc2226983021@nixpkgs.nixlore.dev>
+References: <419533@nixpkgs.nixlore.dev> <419533.rc2226983021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419337#discussion_r2229437754
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419533#discussion_r2230017807
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-> @@ -81,6 +81,7 @@ let
->          ;
->        gnChromium = buildPackages.gn.overrideAttrs (oldAttrs: {
->          version = if (upstream-info.deps.gn ? "version") then upstream-info.deps.gn.version else "0";
-> +        revNum = 9999; # override to prevent gn updates from causing chromium rebuilds
+> diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+> @@ -35,32 +64,99 @@ buildNpmPackage rec {
+> [...]
+> +           )
+> +         } && command ${placeholder "out"}/bin/migrate-pangolin-database'";
+> +    in
+> +    lib.concatMapStrings
+> +      (
+> +        attr:
+> +        "makeWrapper $out/share/pangolin/dist/${attr.mjs}.mjs $out/bin/${attr.command} ${
+> +          variablesMapped (attr.mjs == "server")
 
-> I don't like this, because there could be conditionals in pkgs/by-name/gn/gn/package.nix depending on this.
+Actually, some improvements can be made here.
+- We should copy the .next and public folders instead of symlinking them.
+- They should automatically update to the binary version being executed (so you don't run Pangolin 1.7.3 with data from 1.5.1)
+- There should be some way to skip the directory operations.
 
-Not a fan of this approach either but currently the `revNum` is also not accurate since it is not overridden at all, which is why I thought it's acceptable.
-
-> And practically speaking, updating gn on staging will always trigger a rebuild of chromium, because it is staging.
-
-Could you explain? I think that, unless there are some major changes to `pkgs/by-name/gn/gn/package.nix`, updating `src` revision and hash would mean that chromium is unaffected.
+Maybe we should also deploy a basic config and call $EDITOR on it if the config doesn't exist.

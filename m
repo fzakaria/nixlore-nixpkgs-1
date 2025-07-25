@@ -1,17 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anyio: disable unreliable darwin tests
-Date: Fri, 25 Jul 2025 13:24:11 +0000
-Message-ID: <401877.c3117813044@nixpkgs.nixlore.dev>
-In-Reply-To: <401877@nixpkgs.nixlore.dev>
-References: <401877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update platform support
+Date: Fri, 25 Jul 2025 13:45:48 +0000
+Message-ID: <401821.rc2231129415@nixpkgs.nixlore.dev>
+In-Reply-To: <401821.rc2174407162@nixpkgs.nixlore.dev>
+References: <401821@nixpkgs.nixlore.dev> <401821.rc2174407162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401877#issuecomment-3117813044
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401821#discussion_r2231129415
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just had `test_run_sync_from_thread_pooling` and `test_single_thread` failures: `assert threading.active_count() == active_threads_before: assert 3 == 4`, this might be an issue with the thread pool breaking if load is high... Had similar issues previously: https://github.com/NixOS/nixpkgs/pull/403621
+> diff --git a/doc/using/platform-support.chapter.md b/doc/using/platform-support.chapter.md
+> @@ -1,18 +1,47 @@
+> [...]
+> +
+> +## Breakdown {#sec-platform-breakdown}
+> +
+> +| Triple                        | Support Tier | Channel Blockers | Hydra Support | Ofborg Support | Bootstrap Tarballs | Cross Compiling Support |
+> +| ----------------------------- | ------------ | ---------------- | ------------- | -------------- | ------------------ | ----------------------- |
+> +| `aarch64-apple-darwin`        | [Tier 2](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-2) | Some | ✔️            | ✔️             | ✔️                 | ❌                      |
+> +| `aarch64-linux-gnu`           | [Tier 2](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-2) | Some | ✔️            | ✔️             | ✔️                 | ✔️                      |
+> +| `aarch64-linux-musl`          | [Tier 3](https://github.com/NixOS/rfcs/blob/master/rfcs/0046-platform-support-tiers.md#tier-3) | None | ❌            | ❌             | ✔️                 | ✔️                      |
 
-Is it safe to just disable them unconditionally?
+Doesn't look done? The "Hydra support" column is still "❌" for all musl targets.  Did you change the OfBorg column by mistake?  (That does also perhaps make sense to list as something other than "❌", I suppose.)

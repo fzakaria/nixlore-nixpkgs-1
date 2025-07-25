@@ -1,24 +1,15 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "JackKelly-Bellroy" <JackKelly-Bellroy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: init at 0.26.0
-Date: Fri, 25 Jul 2025 06:10:45 +0000
-Message-ID: <424177.rc2230238228@nixpkgs.nixlore.dev>
-In-Reply-To: <424177.rc2225459159@nixpkgs.nixlore.dev>
-References: <424177@nixpkgs.nixlore.dev> <424177.rc2225459159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdkafka: enable SASL GSSAPI support
+Date: Fri, 25 Jul 2025 06:20:59 +0000
+Message-ID: <424300.c3116551701@nixpkgs.nixlore.dev>
+In-Reply-To: <424300@nixpkgs.nixlore.dev>
+References: <424300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424177#discussion_r2230238228
-X-GitHub-Login: ferrine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424300#issuecomment-3116551701
+X-GitHub-Login: JackKelly-Bellroy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlx-lm/default.nix b/pkgs/development/python-modules/mlx-lm/default.nix
-> @@ -0,0 +1,78 @@
-> +{
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  setuptools,
-> +  wheel,
-
-indeed
+@SuperSandro2000 Do you have any suggestions for how to progress this PR?

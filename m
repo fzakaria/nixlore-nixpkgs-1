@@ -1,15 +1,17 @@
-From: "dy0gu" <dy0gu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: Add rememberLastChoice option.
-Date: Wed, 23 Jul 2025 15:45:38 +0000
-Message-ID: <286672.c3109186707@nixpkgs.nixlore.dev>
-In-Reply-To: <286672@nixpkgs.nixlore.dev>
-References: <286672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: enable pam_systemd_loadkey if available
+Date: Fri, 25 Jul 2025 00:56:34 +0000
+Message-ID: <286587.c3115445817@nixpkgs.nixlore.dev>
+In-Reply-To: <286587@nixpkgs.nixlore.dev>
+References: <286587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286672#issuecomment-3109186707
-X-GitHub-Login: dy0gu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286587#issuecomment-3115445817
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this? Would love to have it, even if auto choosing the last generation like in grub can't be done.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/automatically-unlocking-the-gnome-keyring-using-luks-key-with-greetd-and-hyprland/54260/7

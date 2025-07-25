@@ -1,18 +1,34 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-open-6.16-rc1-575.57.08
-Date: Wed, 23 Jul 2025 18:21:34 +0000
-Message-ID: <416023.c3109657947@nixpkgs.nixlore.dev>
-In-Reply-To: <416023@nixpkgs.nixlore.dev>
-References: <416023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedify: init at 15.6.4-12495
+Date: Fri, 25 Jul 2025 05:31:27 +0000
+Message-ID: <415937.rc2230183919@nixpkgs.nixlore.dev>
+In-Reply-To: <415937.rc2223890418@nixpkgs.nixlore.dev>
+References: <415937@nixpkgs.nixlore.dev> <415937.rc2223890418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416023#issuecomment-3109657947
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415937#discussion_r2230183919
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@me-it-is Appears to be https://github.com/NVIDIA/open-gpu-kernel-modules/issues/881
-The drivers available on the latest nixos-unstable should include fixes, if you can't update then you can copy the derivation to your own configuration using `nvidiaPackages.mkDriver`.
+> diff --git a/nixos/modules/services/networking/speedify.nix b/nixos/modules/services/networking/speedify.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      wantedBy = [ "multi-user.target" ];
+> +      wants = [
+> +        "network.target"
+> +        "network-online.target"
+> +      ];
+> +      after = [
+> +        "network-online.target"
+> +        "NetworkManager.service"
 
-@Krutonium That looks like https://github.com/NixOS/nixpkgs/issues/412299, newer driver are compatible, but if you're on stable you either need to stay on an older kernel or like above import the derivation to your own configuration.
+Mullvad has it non-conditional https://github.com/NixOS/nixpkgs/blob/2aa78e24b5bab00270924557648e65380c291644/nixos/modules/services/networking/mullvad-vpn.nix#L58-L62
+
+I guess we can change it to
+```
+after = [
+  "network-online.target"
+] ++ lib.optional config.networking.networkmanager.enable "NetworkManager.service";
+  ```

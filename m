@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python313Packages.pook: 2.1.3 -> 2.1.4
-Date: Fri, 25 Jul 2025 13:56:14 +0000
-Message-ID: <424653.c3117916501@nixpkgs.nixlore.dev>
-In-Reply-To: <424653@nixpkgs.nixlore.dev>
-References: <424653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.15.1 -> 0.15.2
+Date: Fri, 25 Jul 2025 13:59:44 +0000
+Message-ID: <424989.merged.1753451984@nixpkgs.nixlore.dev>
+In-Reply-To: <424989@nixpkgs.nixlore.dev>
+References: <424989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424653#issuecomment-3117916501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424989
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has to be in staging
+Merged into master as 807b8cedf1f5ecdd3eabeac98cd25cd41cdce015.

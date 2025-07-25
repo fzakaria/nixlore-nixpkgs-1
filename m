@@ -1,29 +1,31 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "Anseryde" <Anseryde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nvidia-container-toolkit: broken for podman start [container] and distrobox with both docker and podman backends
-Date: Thu, 24 Jul 2025 19:40:00 +0000
-Message-ID: <412324.c3114699647@nixpkgs.nixlore.dev>
+Date: Fri, 25 Jul 2025 12:03:15 +0000
+Message-ID: <412324.c3117531810@nixpkgs.nixlore.dev>
 In-Reply-To: <412324@nixpkgs.nixlore.dev>
 References: <412324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412324#issuecomment-3114699647
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412324#issuecomment-3117531810
+X-GitHub-Login: Anseryde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Anseryde it is working for me:
+@ereslibre I have disabled virtualisation.docker.enableNvidia, which enabled nvidia-smi to run if I used "--gpus all", but both before and after I did this attempting to use the CDI method still gives this error:
+'❯ distrobox create -n test -i archlinux:latest --additional-flags "-e LD_LIBRARY_PATH=/lib64:/lib --device nvidia.com/gpu=all" --init --additional-packages "systemd"
+Creating 'test' using image archlinux:latest     [ OK ]
+Distrobox 'test' successfully created.
+To enter, run:
 
-```
-❯ distrobox create -n test -i archlinux:latest --additional-flags "-e LD_LIBRARY_PATH=/lib64:/lib --device nvidia.com/gpu=all" --init --additional-packages "systemd"
+distrobox enter test
+
+Successfully copied 2.05kB to /tmp/test.os-release
+
+nix_configs on  main [⇡]
 ❯ distrobox enter test
-📦[ereslibre@test]~/projects/distrobox% /lib64/ld-linux-x86-64.so.2 /usr/bin/nvidia-smi -L
-GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-c475e08b-0cc5-f5aa-4326-99699429b449)
-GPU 1: NVIDIA GeForce RTX 2080 SUPER (UUID: GPU-5cca1a6f-7cee-b649-40f0-2d3ecb0aa207)
-```
+Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error running createContainer hook #0: exit status 1, stdout: , stderr: time="2025-07-25T19:58:05+08:00" level=info msg="Symlinking /var/lib/docker/overlay2/67f1562b0e5bc0ac2cef89db6df50601415732bed24b52d709e2b941b7316665/merged/nix/store/dkskqdbmc59yszxmnmndhi09dp7q3siq-nvidia-x11-575.64.03-6.15.7/lib/gbm/nvidia-drm_gbm.so to ../libnvidia-allocator.so.1"
+time="2025-07-25T19:58:05+08:00" level=error msg="failed to create link [../libnvidia-allocator.so.1 /nix/store/dkskqdbmc59yszxmnmndhi09dp7q3siq-nvidia-x11-575.64.03-6.15.7/lib/gbm/nvidia-drm_gbm.so]: failed to create symlink: failed to remove existing file: remove /var/lib/docker/overlay2/67f1562b0e5bc0ac2cef89db6df50601415732bed24b52d709e2b941b7316665/merged/nix/store/dkskqdbmc59yszxmnmndhi09dp7q3siq-nvidia-x11-575.64.03-6.15.7/lib/gbm/nvidia-drm_gbm.so: read-only file system": unknown
+Error: failed to start containers: test'
 
-Although not related to your error make sure that you don't have anything at `/etc/cdi`.
-
-Regarding your error, you will need to check if you have OCI hooks enabled somehow; maybe you have [virtualisation.podman.enableNvidia](https://search.nixos.org/options?channel=25.05&from=0&size=50&sort=relevance&type=packages&query=enableNvidia) or [virtualisation.docker.enableNvidia](https://search.nixos.org/options?channel=25.05&from=0&size=50&sort=relevance&type=packages&query=enableNvidia). It looks to me that there is some OCI hook doing something invalid, not sure where that is coming from.
-
-You will have to debug from which OCI hook that error is coming from and who is creating that OCI hook. If it's CDI alone it would be great if you could debug a little further what is going on.
+I don't know where to begin with debugging OCI hooks, but I did recall some other people on NixOS Discourse having similar issues under search results for "distrobox nvidia". I think I can't help anymore with this and will just try to use the software I need on my other dual-boot OS.

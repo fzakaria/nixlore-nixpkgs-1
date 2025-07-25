@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redlib: harden systemd service
-Date: Mon, 14 Jul 2025 08:51:46 +0000
-Message-ID: <395856.c3068484684@nixpkgs.nixlore.dev>
-In-Reply-To: <395856@nixpkgs.nixlore.dev>
-References: <395856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: add autologin support
+Date: Fri, 25 Jul 2025 02:08:47 +0000
+Message-ID: <395741.c3116078031@nixpkgs.nixlore.dev>
+In-Reply-To: <395741@nixpkgs.nixlore.dev>
+References: <395741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395856#issuecomment-3068484684
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395741#issuecomment-3116078031
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything still blocking this?
-
-i wasn't commiter back then :p
+Line 41 is hard coded to `cosmic-session` - is there any way to use autologin with Hyprland?

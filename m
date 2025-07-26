@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] robotframework-browser: init at 19.6.2
-Date: Sat, 26 Jul 2025 12:30:22 +0000
-Message-ID: <425503.rc2232887394@nixpkgs.nixlore.dev>
-In-Reply-To: <425503.patch.3dbd22798422@nixpkgs.nixlore.dev>
-References: <425503@nixpkgs.nixlore.dev> <425503.patch.3dbd22798422@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 12:31:56 +0000
+Message-ID: <425503.rc2232888715@nixpkgs.nixlore.dev>
+In-Reply-To: <425503.rc2232887394@nixpkgs.nixlore.dev>
+References: <425503@nixpkgs.nixlore.dev> <425503.rc2232887394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#discussion_r2232887394
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#discussion_r2232888715
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub {
 
-Please try to keep src attribute just after version, like pretty much 99% of the nix files in this repo.
+Fixed in latest push, thanks.

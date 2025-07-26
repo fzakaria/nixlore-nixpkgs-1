@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates 2025-03-03
-Date: Tue, 22 Jul 2025 05:25:31 +0000
-Message-ID: <386892.c3101103631@nixpkgs.nixlore.dev>
-In-Reply-To: <386892@nixpkgs.nixlore.dev>
-References: <386892@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_apache-airflow_2.7.3_=E2=86=92_2.10.5?=
+Date: Sat, 26 Jul 2025 14:38:19 +0000
+Message-ID: <387022.c3122001114@nixpkgs.nixlore.dev>
+In-Reply-To: <387022@nixpkgs.nixlore.dev>
+References: <387022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386892#issuecomment-3101103631
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387022#issuecomment-3122001114
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says 98d5fce8e029a9a6bebad80a2113cf0cb7d07c5b `python313Packages.sphinx: 8.1.3 -> 8.2.3` broke `ablog` as: https://hydra.nixos.org/build/302510551
-
-```
-FAILED src/ablog/tests/test_build.py::test_feed - assert 0 == 2
-```
+Apache Airflow 3.0.3 is out right now and as far as i can see our current version is [hopelessly vulnerable](https://repology.org/project/apache-airflow/cves?version=2.7.3)

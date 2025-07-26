@@ -1,15 +1,21 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ignite-cli: 28.10.0 -> 28.11.0
-Date: Sat, 26 Jul 2025 19:19:47 +0000
-Message-ID: <423849.merged.1753557587@nixpkgs.nixlore.dev>
-In-Reply-To: <423849@nixpkgs.nixlore.dev>
-References: <423849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Move in-tree kernel modules to separate derivation output
+Date: Sat, 26 Jul 2025 20:21:44 +0000
+Message-ID: <423933.r3058506086@nixpkgs.nixlore.dev>
+In-Reply-To: <423933@nixpkgs.nixlore.dev>
+References: <423933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423849
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423933#pullrequestreview-3058506086
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3971962b53ffe0bdfe12ac139bc76fa1cf4af24.
+Approved.
+
+Looks great, just like I’d have written it 😆
+
+I think this will want to target `master` instead and get manually batched up with the other weekly kernel bump PRs – I’m not a kernel maintainer so I’ll leave that part up to the ones who are.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

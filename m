@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 8.4.0 -> 8.6.0
-Date: Sat, 26 Jul 2025 04:28:48 +0000
-Message-ID: <419650.merged.1753504128@nixpkgs.nixlore.dev>
-In-Reply-To: <419650@nixpkgs.nixlore.dev>
-References: <419650@nixpkgs.nixlore.dev>
+Subject: Re: Can't create any project in UnityHub
+Date: Sat, 26 Jul 2025 05:36:34 +0000
+Message-ID: <419634.c3121323217@nixpkgs.nixlore.dev>
+In-Reply-To: <419634@nixpkgs.nixlore.dev>
+References: <419634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419650
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419634#issuecomment-3121323217
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39f7b8f0f57c0c18bc5543c8c271be3a6f760567.
+#358977 would be a nice way to apply the current workaround instead of using another instance of nixpkgs or rewriting the buildFHSEnv expression
+
+The PR seems to be stalled right now due to lack of interest, would be great if people could give it a 👍

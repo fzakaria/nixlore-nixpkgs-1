@@ -1,27 +1,29 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework-browser: init at 19.6.2
-Date: Sat, 26 Jul 2025 13:59:44 +0000
-Message-ID: <425503.rc2232975675@nixpkgs.nixlore.dev>
-In-Reply-To: <425503.rc2232947870@nixpkgs.nixlore.dev>
-References: <425503@nixpkgs.nixlore.dev> <425503.rc2232947870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slushload: init at 3
+Date: Sat, 26 Jul 2025 15:43:25 +0000
+Message-ID: <425229.rc2233050935@nixpkgs.nixlore.dev>
+In-Reply-To: <425229.patch.4261815f5c68@nixpkgs.nixlore.dev>
+References: <425229@nixpkgs.nixlore.dev> <425229.patch.4261815f5c68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#discussion_r2232975675
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425229#discussion_r2233050935
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/robotframework-browser/default.nix b/pkgs/development/python-modules/robotframework-browser/default.nix
-> @@ -0,0 +1,125 @@
+> diff --git a/pkgs/by-name/sl/slushload/package.nix b/pkgs/by-name/sl/slushload/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  playwright-driver,
+> +  wineWowPackages,
 > +}:
-> +buildPythonPackage rec {
-> +  pname = "robotframework-browser";
-> +  version = "19.6.2";
-> +  pyproject = true;
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "slushload";
+> +  version = "3";
 > +
-> +  disabled = pythonOlder "3.9";
+> +  src = fetchzip {
+> +    url = "https://csdb.dk/getinternalfile.php/222989/slushload_v3.zip";
 
-What do you mean? Python 9 is not packaged anymore? In any case isn't it good to keep it for semantic reasons?
+```suggestion
+    url = "https://csdb.dk/getinternalfile.php/222989/slushload_v${finalAttrs.version}.zip";
+```

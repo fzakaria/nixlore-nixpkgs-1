@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ktf" <ktf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vlagent: init at 1.25.0
-Date: Fri, 25 Jul 2025 20:34:10 +0000
-Message-ID: <424934.c3120266375@nixpkgs.nixlore.dev>
-In-Reply-To: <424934@nixpkgs.nixlore.dev>
-References: <424934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alibuild: 1.17.21 -> 1.17.26
+Date: Sat, 26 Jul 2025 03:35:08 +0000
+Message-ID: <424915.c3121125156@nixpkgs.nixlore.dev>
+In-Reply-To: <424915@nixpkgs.nixlore.dev>
+References: <424915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424934#issuecomment-3120266375
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424915#issuecomment-3121125156
+X-GitHub-Login: ktf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5704
+Please use v1.17.26

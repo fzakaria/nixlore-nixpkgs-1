@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] step-ca: 0.28.3 -> 0.28.4
-Date: Sat, 26 Jul 2025 17:05:48 +0000
-Message-ID: <425182.c3122161658@nixpkgs.nixlore.dev>
-In-Reply-To: <425182@nixpkgs.nixlore.dev>
-References: <425182@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: oterm (collateral damage of `textual` being now marked as broken)
+Date: Sat, 26 Jul 2025 17:41:37 +0000
+Message-ID: <425335.c3122179075@nixpkgs.nixlore.dev>
+In-Reply-To: <425335@nixpkgs.nixlore.dev>
+References: <425335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425182#issuecomment-3122161658
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425335#issuecomment-3122179075
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the hash, couldn't figure out why it differed from what r-ryantm saw. Tag and release seem to be older than the update so it likely wasn't moved.
+Bringing attention to [this comment](https://github.com/Textualize/textual/issues/5868#issuecomment-3094865158)

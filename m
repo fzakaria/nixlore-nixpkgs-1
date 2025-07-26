@@ -1,15 +1,17 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 0.17.1 -> 0.20.2; refactor
-Date: Fri, 25 Jul 2025 01:42:32 +0000
-Message-ID: <417968.c3115806612@nixpkgs.nixlore.dev>
-In-Reply-To: <417968@nixpkgs.nixlore.dev>
-References: <417968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-openpgp-card: init at 0.1.1
+Date: Sat, 26 Jul 2025 07:47:55 +0000
+Message-ID: <417923.c3121464304@nixpkgs.nixlore.dev>
+In-Reply-To: <417923@nixpkgs.nixlore.dev>
+References: <417923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417968#issuecomment-3115806612
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417923#issuecomment-3121464304
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Aleksanaa , is there more work to be done here? I think it's ready to be merged now, unless you have any suggestions.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5705

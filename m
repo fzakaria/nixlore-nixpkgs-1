@@ -1,21 +1,21 @@
 From: "xieve" <xieve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: automatic-ripping-machine
-Date: Fri, 25 Jul 2025 18:09:56 +0000
-Message-ID: <370710.c3119854816@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 12:10:26 +0000
+Message-ID: <370710.c3121713922@nixpkgs.nixlore.dev>
 In-Reply-To: <370710@nixpkgs.nixlore.dev>
 References: <370710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370710#issuecomment-3119854816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370710#issuecomment-3121713922
 X-GitHub-Login: xieve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it running with quick sync support by any chance? I didn't get to building handbrake with the intel media SDK.
+I've moved the flake to my ARM fork: https://github.com/xieve/automatic-ripping-machine/tree/main/nixos
 
-Not sure, I'm using `nixpkgs#handbrake` like this:
-```nix
-HANDBRAKE_CLI = "/usr/bin/env \"LD_LIBRARY_PATH=/run/opengl-driver/lib:$LD_LIBRARY_PATH\" '${getExe pkgs.handbrake}'";
+If you want to use it, add the repo as an input like this:
+```nixos
+automatic-ripping-machine.url = "github:xieve/automatic-ripping-machine/main?dir=nixos";
 ```
-which makes it work for Nvidia (I think, I haven't actually tried transcoding, but it offers the option at least).
+and import it by adding `automatic-ripping-machine.nixosModules.default` to your modules.

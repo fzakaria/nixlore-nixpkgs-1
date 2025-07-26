@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: 0.1.7 -> 0.1.9
-Date: Sat, 26 Jul 2025 08:21:09 +0000
-Message-ID: <421992.closed.1753518069@nixpkgs.nixlore.dev>
-In-Reply-To: <421992@nixpkgs.nixlore.dev>
-References: <421992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove useFetchCargoVendor usages
+Date: Sat, 26 Jul 2025 08:43:23 +0000
+Message-ID: <421558.c3121512108@nixpkgs.nixlore.dev>
+In-Reply-To: <421558@nixpkgs.nixlore.dev>
+References: <421558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421992
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421558#issuecomment-3121512108
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased and re-ran rg/sed/nixfmt to ensure any newly added packages are covered.

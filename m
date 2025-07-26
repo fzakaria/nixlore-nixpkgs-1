@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.netbox-documents: 0.7.2 -> 0.7.3
-Date: Thu, 24 Jul 2025 23:24:55 +0000
-Message-ID: <413944.merged.1753399495@nixpkgs.nixlore.dev>
-In-Reply-To: <413944@nixpkgs.nixlore.dev>
-References: <413944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lowdown: 1.3.2 -> 2.0.2, nixVersions.nix_2_24: fix build against lowdown 2.0.2; lix: apply patches for lowdown >= 1.4
+Date: Sat, 26 Jul 2025 20:55:12 +0000
+Message-ID: <413730.r3058514125@nixpkgs.nixlore.dev>
+In-Reply-To: <413730@nixpkgs.nixlore.dev>
+References: <413730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413730#pullrequestreview-3058514125
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d00f23f023b7215b3f1035adb5247c8ec180dbc.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

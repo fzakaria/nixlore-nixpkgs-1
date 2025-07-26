@@ -1,15 +1,15 @@
-From: "ananthb" <ananthb@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
-Date: Sat, 26 Jul 2025 07:24:05 +0000
-Message-ID: <422479.c3121440673@nixpkgs.nixlore.dev>
-In-Reply-To: <422479@nixpkgs.nixlore.dev>
-References: <422479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: 2.2.8 -> 3.0.1
+Date: Sat, 26 Jul 2025 11:03:05 +0000
+Message-ID: <422276.merged.1753527785@nixpkgs.nixlore.dev>
+In-Reply-To: <422276@nixpkgs.nixlore.dev>
+References: <422276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#issuecomment-3121440673
-X-GitHub-Login: ananthb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422276
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt I had `pythonRemoveDeps = [ "asyncio" ];` already. I'm getting the error despite that.
+Merged into master as defaa76373e3edb5b217905f483005ebbdc3003e.

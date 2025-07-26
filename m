@@ -1,27 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] robotframework-browser: init at 19.6.2
-Date: Sat, 26 Jul 2025 12:37:17 +0000
-Message-ID: <425503.rc2232893838@nixpkgs.nixlore.dev>
-In-Reply-To: <425503.rc2232887394@nixpkgs.nixlore.dev>
-References: <425503@nixpkgs.nixlore.dev> <425503.rc2232887394@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 12:50:01 +0000
+Message-ID: <425503.c3121776958@nixpkgs.nixlore.dev>
+In-Reply-To: <425503@nixpkgs.nixlore.dev>
+References: <425503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#discussion_r2232893838
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#issuecomment-3121776958
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/robotframework-browser/default.nix b/pkgs/development/python-modules/robotframework-browser/default.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +  ];
-> +
-> +  npmDeps = fetchNpmDeps {
-> +    inherit src;
-> +    hash = "sha256-zwEheWpvrKQZYqSarKuBvW/YGhayqs9oMU16bqK7Z/A=";
-> +  };
-> +
-> +  src = fetchFromGitHub {
-
-Oups, forgot to add before pushing. Now should be good.
+In overall and even if it is totally optional, try to sort derivation attributes sorted in the natural way, similar to the majority of derivations in this repo.

@@ -1,15 +1,15 @@
-From: "adam248" <adam248@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: AnthemScore
-Date: Sat, 05 Jul 2025 08:53:11 +0000
-Message-ID: <278827.closed.1751705591@nixpkgs.nixlore.dev>
-In-Reply-To: <278827@nixpkgs.nixlore.dev>
-References: <278827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redbean: init at 2.2
+Date: Sat, 26 Jul 2025 17:04:46 +0000
+Message-ID: <278907.c3122161070@nixpkgs.nixlore.dev>
+In-Reply-To: <278907@nixpkgs.nixlore.dev>
+References: <278907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278827
-X-GitHub-Login: adam248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278907#issuecomment-3122161070
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+didn't realise it had conflicts and didn't read the whole discussion till the end, sorry for the eager request for review

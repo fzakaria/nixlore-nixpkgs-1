@@ -1,32 +1,46 @@
 From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] sanitiseHeaderPathsHook: init
-Date: Sat, 26 Jul 2025 06:56:44 +0000
-Message-ID: <418819.c3121405841@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 08:18:12 +0000
+Message-ID: <418819.c3121487648@nixpkgs.nixlore.dev>
 In-Reply-To: <418819@nixpkgs.nixlore.dev>
 References: <418819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418819#issuecomment-3121405841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418819#issuecomment-3121487648
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change has been causing issues in [our project](https://github.com/huggingface/kernel-builder) which uses CMake/Ninja. For some reason it results in CMake + ninja/make thinking objects are not up-to-date anymore, causing them to be built again in the `installPhase`. Since we use our project to build kernels like flash-attention which can take 1-2 hours, with this change they take 2-4 hours.
-
-I have found it quite hard to debug. Ninja logging does not give much information, but `make -debug=b` gives some strange output that eventually led me to this PR. The output is pretty long, so see the gist below. But it consists of lines like this for (seemingly) each C++ standard library header file:
+First example I found in nixpkgs:
 
 ```
-   Must remake target '/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-13.3.0/include/c++/13.3.0/algorithm'.
-   Successfully remade target file '/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-13.3.0/include/c++/13.3.0/algorithm'.
+$ nix-build -E "with import ./. { config = { cudaSupport = true; allowUnfree = true; }; }; magma-cuda-static"
 [...]
-   Prerequisite '/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-13.3.0/include/c++/13.3.0/algorithm' of target 'CMakeFiles/_relu_acf2ddc_dirty.dir/relu_cuda/relu.cu.o' does not exist.
+Running phase: buildPhase
+[...]
+[347/3492] Building CUDA object CMakeFiles/magma.dir/magmablas/zgemv_conj.cu.o
+[...]
+buildPhase completed in 21 minutes 55 seconds
+Running phase: installPhase
+[...]
+[1/1324] Building CUDA object CMakeFiles/magma.dir/magmablas/zgemv_conj.cu.o
+[...]
+installPhase completed in 22 minutes 44 seconds
 ```
 
-Full make output: https://gist.github.com/danieldk/8b445776745bf44721f3de8c28b6cbaf
+Full log: https://gist.github.com/danieldk/97eceeb9568968b0af290c136d5b78e6
 
-If I undo this patch: https://github.com/danieldk/nixpkgs/commit/b8c111896dfa8209c7ea98991b29932d680793e2 , the rebuilds in `installPhase` are gone.
+`nccl`, which is built as a dependency of magma also does not seem to be happy about it (though seems more harmless in the `nccl` case). Outputting a lot of:
 
-I will try to see if I can make a more minimal example or if I can find a package in nixpkgs that has similar rebuilds in `installPhase`.
-
-My current theory is that some CMake script uses the C preprocessor to find the header dependencies of a file and this change trips it up, making it use the fake paths rather than the real header paths.
+```
+Compiling       src/device/common.cu
+realpath: /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-14.3.0/include/c++/14.3.0/bits/memoryfwd.h: No such file or directory
+realpath: /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-14.3.0/include/c++/14.3.0/x86_64-unknown-linux-gnu/bits/gthr-default.h: No such file or directory
+realpath: /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-14.3.0/include/c++/14.3.0/iosfwd: No such file or directory
+realpath: /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-14.3.0/include/c++/14.3.0/bits/postypes.h: No such file or directory
+realpath: /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-14.3.0/include/c++/14.3.0/bits/stringfwd.h: No such file or directory
+realpath: /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-14.3.0/include/c++/14.3.0/cwchar: No such file or directory
+realpath: /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-14.3.0/include/c++/14.3.0/chrono: No such file or directory
+realpath: /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gcc-14.3.0/include/c++/14.3.0/iterator: No such file or directory
+```

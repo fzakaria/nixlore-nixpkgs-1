@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 5.5.0 -> 5.5.4
-Date: Sat, 26 Jul 2025 00:45:38 +0000
-Message-ID: <420078.merged.1753490738@nixpkgs.nixlore.dev>
-In-Reply-To: <420078@nixpkgs.nixlore.dev>
-References: <420078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eddy: 3.7 -> 3.7.1
+Date: Sat, 26 Jul 2025 03:40:08 +0000
+Message-ID: <420336.merged.1753501208@nixpkgs.nixlore.dev>
+In-Reply-To: <420336@nixpkgs.nixlore.dev>
+References: <420336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420336
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be92a3e835b103a52edaa1abfc047ea44d14c3e8.
+Merged into master as 936e704cced629482fb9d5f486347271af33a22a.

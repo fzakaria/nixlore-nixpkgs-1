@@ -1,28 +1,17 @@
 From: "whitequark" <whitequark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] glasgow: 0-unstable-2025-01-26 -> 0-unstable-2025-07-28
-Date: Sat, 26 Jul 2025 12:05:50 +0000
-Message-ID: <382355.c3121710236@nixpkgs.nixlore.dev>
+Date: Sat, 26 Jul 2025 12:09:55 +0000
+Message-ID: <382355.c3121713298@nixpkgs.nixlore.dev>
 In-Reply-To: <382355@nixpkgs.nixlore.dev>
 References: <382355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382355#issuecomment-3121710236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382355#issuecomment-3121713298
 X-GitHub-Login: whitequark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! I wasn't aware that that specific test is load-bearing, considering a few hundred others succeed :-)
+By the way, the Nix derivation should be using the vendored `glasgow.ihex` instead of rebuilding it. We have a [fully reproducible](https://glasgow-embedded.org/latest/develop/firmware.html#deploying-firmware) firmware build and deploy process which is more rigorous than what the derivation does. I have no intention of supporting arbitrary sdcc versions for building the firmware (we have enough variables as it is) and I would like to know exactly which binary code the device is running at any time.
 
-Glasgow has a policy where `main` always passes all tests, therefore packagers should never disable tests as any failure points to a bug *somewhere*. In this particular case, the `pyproject.toml` also contains:
-
-```
-builtin-toolchain = [
-  ...
-  # Most versions of Yosys and nextpnr work; the minimum versions listed here are known good.
-  "yowasp-yosys>=0.31.0.13,!=0.54.*,!=0.55.*",
-  "yowasp-nextpnr-ice40>=0.1",
-]
-```
-
-which indicates incompatibility with Yosys 0.54 and 0.55. (I realize these packages aren't actually used by the Nix derivation but this is the best way to declare incompatibility that I have.)
+If you want to rebuild the blob to verify its provenance you could reproduce the contents of the `deploy-firmware.sh` script to build it and then bytewise compare it with the checked-in version, which should be identical to the freshly built artifact.

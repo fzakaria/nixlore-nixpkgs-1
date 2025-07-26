@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework-browser: init at 19.6.2
-Date: Sat, 26 Jul 2025 19:31:50 +0000
-Message-ID: <425503.r3058457190@nixpkgs.nixlore.dev>
-In-Reply-To: <425503@nixpkgs.nixlore.dev>
-References: <425503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwin: init at 0.6.6
+Date: Sat, 26 Jul 2025 19:47:06 +0000
+Message-ID: <425230.c3122880727@nixpkgs.nixlore.dev>
+In-Reply-To: <425230@nixpkgs.nixlore.dev>
+References: <425230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#pullrequestreview-3058457190
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425230#issuecomment-3122880727
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/418147
+#425205 ?

@@ -1,21 +1,23 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] datalad: 1.2.1 -> 1.2.2, add missing runtime dependency, remove obsolete substitution, add maintainer
-Date: Sat, 26 Jul 2025 20:52:13 +0000
-Message-ID: <387986.c3123373485@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jul 2025 18:20:59 +0000
+Message-ID: <387986.c3124583732@nixpkgs.nixlore.dev>
 In-Reply-To: <387986@nixpkgs.nixlore.dev>
 References: <387986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#issuecomment-3123373485
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#issuecomment-3124583732
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I look into reactivating some
+> Is it not working yet?
 
-Is it not working yet?
+I did some tests with reenabling tests but was not successful, because I was distracted by exams.
 
-> Or was there a reason to exclude git-annex from the dependencies?
+> I think it's not possible that you don't need to add `git-annex` as a dependency
 
-I've been thinking about, and I think it's not possible that you don't need to add `git-annex` as a dependency. This will make it easier to use your own versions (for example, local ones). It would be strange to add `git` too. If you need it for tests, then add it to 'nativeCheckInputs'.
+I am not sure if I understand you correctly but I believe git-annex presence to be obligatory because of the core features of Datalad depending on it. The presence of Git is also obligatory but adding it to dependencies would be redundant since it is already a dependency of git-annex.
+Datalad names only them on their homepage as dependencies.
+https://github.com/user-attachments/assets/36c97b48-38e3-444f-9520-b47b3f9673fe

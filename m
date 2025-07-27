@@ -1,15 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
-Date: Fri, 25 Jul 2025 20:31:35 +0000
-Message-ID: <354755.c3120259600@nixpkgs.nixlore.dev>
-In-Reply-To: <354755@nixpkgs.nixlore.dev>
-References: <354755@nixpkgs.nixlore.dev>
+Subject: Re: Package request: age-plugin-se
+Date: Sun, 27 Jul 2025 04:44:28 +0000
+Message-ID: <354810.c3123905084@nixpkgs.nixlore.dev>
+In-Reply-To: <354810@nixpkgs.nixlore.dev>
+References: <354810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#issuecomment-3120259600
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354810#issuecomment-3123905084
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback, @iniw! I'll take another stab at it.
+Close as age-plugin-se is added.

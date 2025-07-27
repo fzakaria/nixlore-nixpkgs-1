@@ -1,13 +1,13 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snappy: 1.2.1 -> 1.2.2 (take 2)
-Date: Fri, 25 Jul 2025 19:45:15 +0000
-Message-ID: <406663.rc2231891124@nixpkgs.nixlore.dev>
-In-Reply-To: <406663.patch.5240499fb672@nixpkgs.nixlore.dev>
-References: <406663@nixpkgs.nixlore.dev> <406663.patch.5240499fb672@nixpkgs.nixlore.dev>
+Date: Sun, 27 Jul 2025 05:19:18 +0000
+Message-ID: <406663.rc2233698891@nixpkgs.nixlore.dev>
+In-Reply-To: <406663.rc2231891124@nixpkgs.nixlore.dev>
+References: <406663@nixpkgs.nixlore.dev> <406663.rc2231891124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406663#discussion_r2231891124
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406663#discussion_r2233698891
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    # https://tracker.ceph.com/issues/53060
 > -    # https://build.opensuse.org/package/show/openSUSE:Factory/snappy
 
-@trofi coming from
+There is no relation between the patches. `revert-PUBLIC.patch` comes from https://github.com/google/snappy/issues/206#issuecomment-2870032452
 
-* https://github.com/NixOS/nixpkgs/issues/426401#issuecomment-3117744901
-
-should this patch no longer be necessary?
-
-I do not immediately understand the relation between the `revert-PUBLIC.patch` and the previous RTTI patch.
+I think (I don't remember' sorry) I removed the `RTTI` patch because it was rejected upstream https://github.com/google/snappy/pull/144  and was failing to apply downstream.

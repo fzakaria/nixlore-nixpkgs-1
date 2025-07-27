@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "roufpup" <roufpup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: Add arg to allow private deps by using fetchurlBoot
-Date: Thu, 26 Jun 2025 10:19:08 +0000
-Message-ID: <338149.c3007973818@nixpkgs.nixlore.dev>
-In-Reply-To: <338149@nixpkgs.nixlore.dev>
-References: <338149@nixpkgs.nixlore.dev>
+Subject: Re: winetricks: not working on WoW64 wine build, detection mechanism fails due to wrapper scripts
+Date: Sun, 27 Jul 2025 01:35:55 +0000
+Message-ID: <338367.c3123727355@nixpkgs.nixlore.dev>
+In-Reply-To: <338367@nixpkgs.nixlore.dev>
+References: <338367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338149#issuecomment-3007973818
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338367#issuecomment-3123727355
+X-GitHub-Login: roufpup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be obvious to more knowledgeable people, but I don't see how this actually uses `fetchurlBoot`. It seems to use plain `builtins.fetchurl`, right?
+Any updates on this?

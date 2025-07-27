@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hieroglyphic: 1.1.0 -> 2.1.0
-Date: Sat, 26 Jul 2025 07:36:54 +0000
-Message-ID: <357401.merged.1753515414@nixpkgs.nixlore.dev>
-In-Reply-To: <357401@nixpkgs.nixlore.dev>
-References: <357401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuned: init at 2.25.1
+Date: Sun, 27 Jul 2025 18:36:39 +0000
+Message-ID: <357480.c3124624868@nixpkgs.nixlore.dev>
+In-Reply-To: <357480@nixpkgs.nixlore.dev>
+References: <357480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357401
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357480#issuecomment-3124624868
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 566b9d2a9b80710d04e8c7e7148ac51ce4c95b29.
+I'm currently using the tuned package and module from the PR branch and it's working great on my system. Can't wait until this is merged!

@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] figma-agent: 0.3.2 -> 0.3.2-unstable-2024-11-16
-Date: Sun, 27 Jul 2025 21:39:15 +0000
-Message-ID: <423149.r3059691586@nixpkgs.nixlore.dev>
-In-Reply-To: <423149@nixpkgs.nixlore.dev>
-References: <423149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papi: 7.1.0 -> 7.2.0
+Date: Sun, 27 Jul 2025 23:55:40 +0000
+Message-ID: <423111.c3124806184@nixpkgs.nixlore.dev>
+In-Reply-To: <423111@nixpkgs.nixlore.dev>
+References: <423111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423149#pullrequestreview-3059691586
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423111#issuecomment-3124806184
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+I tested rebuilding the `tasty-papi` derivation before this commit which worked on the same machine where it now fails.

@@ -1,15 +1,19 @@
-From: "yangm97" <yangm97@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acl: unavailable for arm64-apple-darwin, breaking darwin-system build
-Date: Sat, 26 Jul 2025 21:36:42 +0000
-Message-ID: <425180.c3123409134@nixpkgs.nixlore.dev>
-In-Reply-To: <425180@nixpkgs.nixlore.dev>
-References: <425180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stalwart-mail: 0.12.4 -> 0.13.1, stalwart-mail-webadmin: 0.1.28 -> 0.1.31
+Date: Sun, 27 Jul 2025 00:28:43 +0000
+Message-ID: <425489.r3058822375@nixpkgs.nixlore.dev>
+In-Reply-To: <425489@nixpkgs.nixlore.dev>
+References: <425489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425180#issuecomment-3123409134
-X-GitHub-Login: yangm97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425489#pullrequestreview-3058822375
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note for future Googlers who may land on this issue: for me, it was `explain` that broke the build, instead of `xcp`, but just like OP's that was buried deep in the stack trace, with `acl` shining on top, so in your case the "mysterious" package could be something else entirely.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

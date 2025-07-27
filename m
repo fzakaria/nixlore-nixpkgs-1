@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-vm: create erofs with hard-dereference flag
-Date: Thu, 24 Jul 2025 12:32:39 +0000
-Message-ID: <395494.merged.1753360359@nixpkgs.nixlore.dev>
-In-Reply-To: <395494@nixpkgs.nixlore.dev>
-References: <395494@nixpkgs.nixlore.dev>
+Subject: Re: Package request: caesura
+Date: Sun, 27 Jul 2025 04:57:49 +0000
+Message-ID: <395062.c3123943213@nixpkgs.nixlore.dev>
+In-Reply-To: <395062@nixpkgs.nixlore.dev>
+References: <395062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395494
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395062#issuecomment-3123943213
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71d8c89d62443177215a4c0f628f0f85006a7b52.
+Close as caesura is packaged.

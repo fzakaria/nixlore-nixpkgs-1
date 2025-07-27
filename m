@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "34j" <34j@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/rustical: init module
-Date: Sun, 27 Jul 2025 04:22:54 +0000
-Message-ID: <424188.c3123878796@nixpkgs.nixlore.dev>
-In-Reply-To: <424188@nixpkgs.nixlore.dev>
-References: <424188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] genei-fonts: init
+Date: Sun, 27 Jul 2025 06:33:52 +0000
+Message-ID: <424306.c3124091118@nixpkgs.nixlore.dev>
+In-Reply-To: <424306@nixpkgs.nixlore.dev>
+References: <424306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424188#issuecomment-3123878796
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424306#issuecomment-3124091118
+X-GitHub-Login: 34j
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure, you can try rebasing to latest master and pushing again.
+@liberodark The hash should be correct, otherwise the build should not succeed. This should be MacOS-specific problem.

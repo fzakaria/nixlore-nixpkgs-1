@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "mkannwischer" <mkannwischer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.filecheck: 0.0.24 -> 1.0.2
-Date: Sun, 27 Jul 2025 19:25:34 +0000
-Message-ID: <423230.merged.1753644334@nixpkgs.nixlore.dev>
-In-Reply-To: <423230@nixpkgs.nixlore.dev>
-References: <423230@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_gcc-arm-embedded_14.2.rel1_=E2=86=92_14.3.R?= =?utf-8?q?el1?=
+Date: Mon, 28 Jul 2025 02:08:05 +0000
+Message-ID: <423428.c3125011702@nixpkgs.nixlore.dev>
+In-Reply-To: <423428@nixpkgs.nixlore.dev>
+References: <423428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423230
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423428#issuecomment-3125011702
+X-GitHub-Login: mkannwischer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a56b14976d469a9f943400698244a4c1a4c1608.
+> [@mkannwischer](https://github.com/mkannwischer) Feel free to test it: [#428874](https://github.com/NixOS/nixpkgs/pull/428874)
+
+Works like a charm on Darwin/AArch64. Thank you!

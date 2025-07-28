@@ -1,17 +1,24 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] glasgow: 0-unstable-2025-01-26 -> 0-unstable-2025-07-28
-Date: Mon, 28 Jul 2025 15:48:54 +0000
-Message-ID: <382355.c3127865247@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 18:53:17 +0000
+Message-ID: <382355.c3128556006@nixpkgs.nixlore.dev>
 In-Reply-To: <382355@nixpkgs.nixlore.dev>
 References: <382355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382355#issuecomment-3127865247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382355#issuecomment-3128556006
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to lots of debugging with @whitequark, this now produces the same firmware binaries!
+https://github.com/GlasgowEmbedded/glasgow/issues/982 got fixed, this PR has been updated and history restructured a bit.
 
-I'm not sure we should however merge this as-is, until we managed to iron out the [libusb timeouts](https://github.com/GlasgowEmbedded/glasgow/issues/982).
+This now:
+
+ - bumps the version to the latest glasgow HEAD
+ - building the same firmware as upstream, bit-by-bit (and verifies it)
+ - updates the package expression a bit more to use current python package style
+ - documents why we cannot use `pytestCheckHook`
+ - Reduces the amount of chores with `pdmVersion`
+ - Removes the update script, as we cannot update automatically (firmware commit ID is needed)

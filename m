@@ -1,15 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd/initrd: mounts too much
-Date: Mon, 28 Jul 2025 11:08:26 +0000
-Message-ID: <423790.c3126721071@nixpkgs.nixlore.dev>
-In-Reply-To: <423790@nixpkgs.nixlore.dev>
-References: <423790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] extract-dtb: init at 1.2.3
+Date: Mon, 28 Jul 2025 15:21:07 +0000
+Message-ID: <423755.rc2236927577@nixpkgs.nixlore.dev>
+In-Reply-To: <423755.rc2197131699@nixpkgs.nixlore.dev>
+References: <423755@nixpkgs.nixlore.dev> <423755.rc2197131699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423790#issuecomment-3126721071
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423755#discussion_r2236927577
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @WilliButz
+> diff --git a/pkgs/by-name/ex/extract-dtb/package.nix b/pkgs/by-name/ex/extract-dtb/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Extract device tree blobs (dtb) from kernel images";
+> +    homepage = "https://github.com/PabloCastellano/extract-dtb";
+> +    changelog = "https://github.com/PabloCastellano/extract-dtb/releases/tag/${version}";
+> +    license = lib.licenses.gpl3;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ ungeskriptet ];
+
+The maintainer list has been updated.

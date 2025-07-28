@@ -1,15 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwin: init at 0.6.6
-Date: Sun, 27 Jul 2025 22:16:22 +0000
-Message-ID: <425230.closed.1753654582@nixpkgs.nixlore.dev>
-In-Reply-To: <425230@nixpkgs.nixlore.dev>
-References: <425230@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mailmap:_add_Martin_H=C3=A4cker?=
+Date: Mon, 28 Jul 2025 05:50:24 +0000
+Message-ID: <425318.rc2234771091@nixpkgs.nixlore.dev>
+In-Reply-To: <425318.rc2233155195@nixpkgs.nixlore.dev>
+References: <425318@nixpkgs.nixlore.dev> <425318.rc2233155195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425230
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425318#discussion_r2234771091
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/.mailmap b/.mailmap
+> @@ -18,6 +18,8 @@ Jörg Thalheim <joerg@thalheim.io> <Mic92@users.noreply.github.com>
+>  Lin Jian <me@linj.tech> <linj.dev@outlook.com>
+>  Lin Jian <me@linj.tech> <75130626+jian-lin@users.noreply.github.com>
+>  Martin Weinelt <hexa@darmstadt.ccc.de> <mweinelt@users.noreply.github.com>
+> +# Remove unicode line direction change character from my name so less tools get confused by those commits
+
+[x] removed

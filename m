@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linux-pam: 1.6.1 -> 1.7.1
-Date: Sun, 27 Jul 2025 19:28:25 +0000
-Message-ID: <418255.c3124679001@nixpkgs.nixlore.dev>
-In-Reply-To: <418255@nixpkgs.nixlore.dev>
-References: <418255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lomiri: remove unneded options, refactor
+Date: Mon, 28 Jul 2025 03:12:37 +0000
+Message-ID: <418138.c3125196100@nixpkgs.nixlore.dev>
+In-Reply-To: <418138@nixpkgs.nixlore.dev>
+References: <418138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255#issuecomment-3124679001
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418138#issuecomment-3125196100
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, nice work! I'll see to getting that patch in here and rebasing to solve the merge conflicts. `docbook` was painful to work with, not super discoverable what is missing. This is very helpful!
+> Retitle commit & PR title to `nixos/lomiri: Remove redundant options, refactor` please. This change is not to the `lomiri` package (which doesn't exist either, `lomiri` is an attrset of all Lomiri packages, `lomiri.lomiri` would be the name of that), but to the Lomiri DE module.
+
+done

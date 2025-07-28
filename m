@@ -1,27 +1,15 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extract-dtb: init at 1.2.3
-Date: Mon, 28 Jul 2025 15:21:07 +0000
-Message-ID: <423755.rc2236927577@nixpkgs.nixlore.dev>
-In-Reply-To: <423755.rc2197131699@nixpkgs.nixlore.dev>
-References: <423755@nixpkgs.nixlore.dev> <423755.rc2197131699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.36.00 -> 6.36.02
+Date: Mon, 28 Jul 2025 17:49:02 +0000
+Message-ID: <424032.c3128345652@nixpkgs.nixlore.dev>
+In-Reply-To: <424032@nixpkgs.nixlore.dev>
+References: <424032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423755#discussion_r2236927577
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424032#issuecomment-3128345652
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/extract-dtb/package.nix b/pkgs/by-name/ex/extract-dtb/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Extract device tree blobs (dtb) from kernel images";
-> +    homepage = "https://github.com/PabloCastellano/extract-dtb";
-> +    changelog = "https://github.com/PabloCastellano/extract-dtb/releases/tag/${version}";
-> +    license = lib.licenses.gpl3;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = with lib.maintainers; [ ungeskriptet ];
-
-The maintainer list has been updated.
+Hi @veprbl! I have addressed your comments and resolved the merge conflicts (with were caused by re-formatting in `master`).

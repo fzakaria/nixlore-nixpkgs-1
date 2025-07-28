@@ -1,27 +1,49 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework-browser: init at 19.6.2
-Date: Mon, 28 Jul 2025 06:47:40 +0000
-Message-ID: <425503.rc2234912849@nixpkgs.nixlore.dev>
-In-Reply-To: <425503.rc2234122555@nixpkgs.nixlore.dev>
-References: <425503@nixpkgs.nixlore.dev> <425503.rc2234122555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] storj-uplink: 1.131.7 -> 1.133.5
+Date: Mon, 28 Jul 2025 06:58:25 +0000
+Message-ID: <425295.c3125807753@nixpkgs.nixlore.dev>
+In-Reply-To: <425295@nixpkgs.nixlore.dev>
+References: <425295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#discussion_r2234912849
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425295#issuecomment-3125807753
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/robotframework-browser/default.nix b/pkgs/development/python-modules/robotframework-browser/default.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +    cat >> $out/lib/python3.13/site-packages/Browser/__init__.py <<EOF
-> +    import os
-> +    if not "PLAYWRIGHT_BROWSERS_PATH" in os.environ:
-> +        os.environ["PLAYWRIGHT_BROWSERS_PATH"] = "${playwright-driver.browsers}"
-> +    if not "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS" in os.environ:
-> +        os.environ["PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS"] = "true"
-> +    EOF
-> +  '';
+## `nixpkgs-review` result
 
-You're adding a file in the Browser package. With a patch you won't need the path at all. Just patch the src and that's it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 425295`
+
+Logs: https://github.com/katexochen/nixpkgs-review-gha/actions/runs/16562107605
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- storj-uplink
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- storj-uplink
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- storj-uplink
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- storj-uplink

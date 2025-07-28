@@ -1,13 +1,13 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] robotframework-browser: init at 19.6.2
-Date: Mon, 28 Jul 2025 06:23:48 +0000
-Message-ID: <425503.rc2234831217@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 06:47:40 +0000
+Message-ID: <425503.rc2234912849@nixpkgs.nixlore.dev>
 In-Reply-To: <425503.rc2234122555@nixpkgs.nixlore.dev>
 References: <425503@nixpkgs.nixlore.dev> <425503.rc2234122555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#discussion_r2234831217
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#discussion_r2234912849
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    EOF
 > +  '';
 
-Thanks. I guess it should be done in patch phase indeed. But why can't I use `cat` instead of patch? Seems like `cat` is more robust than a patch since the patch will fail when the init file changes.
+You're adding a file in the Browser package. With a patch you won't need the path at all. Just patch the src and that's it.

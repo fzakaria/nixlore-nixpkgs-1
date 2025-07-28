@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2c: 4.2 -> 4.3
+Subject: Re: [PATCH 0/1] netpbm: 11.10.5 -> 11.11.0
 Date: Mon, 28 Jul 2025 19:45:42 +0000
-Message-ID: <421297.c3129098347@nixpkgs.nixlore.dev>
-In-Reply-To: <421297@nixpkgs.nixlore.dev>
-References: <421297@nixpkgs.nixlore.dev>
+Message-ID: <421392.c3129098425@nixpkgs.nixlore.dev>
+In-Reply-To: <421392@nixpkgs.nixlore.dev>
+References: <421392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421297#issuecomment-3129098347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421392#issuecomment-3129098425
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,19 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spade: 0.13.0 -> 0.14.0
-Date: Sat, 26 Jul 2025 08:48:30 +0000
-Message-ID: <420405.c3121518731@nixpkgs.nixlore.dev>
-In-Reply-To: <420405@nixpkgs.nixlore.dev>
-References: <420405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] online-judge-verify-helper: init at 5.6.0
+Date: Mon, 28 Jul 2025 01:42:38 +0000
+Message-ID: <420544.c3124944424@nixpkgs.nixlore.dev>
+In-Reply-To: <420544@nixpkgs.nixlore.dev>
+References: <420544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420405#issuecomment-3121518731
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420544#issuecomment-3124944424
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-spade from master builds without issues on aarch64-darwin
+Hi, thank you for adding this nice program.
+
+I have a question: Is this program intended to be used as a library? If not, could you use `buildPythonApplication` instead and define it directly in `pkgs/by-name`? 
+
+Thanks!

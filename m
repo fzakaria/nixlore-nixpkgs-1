@@ -1,12 +1,12 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/spacetimedb: init module
-Date: Mon, 28 Jul 2025 17:49:30 +0000
-Message-ID: <393205.rc2237440136@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 17:50:28 +0000
+Message-ID: <393205.rc2237443583@nixpkgs.nixlore.dev>
 In-Reply-To: <393205.patch.bc447f2c701b@nixpkgs.nixlore.dev>
 References: <393205@nixpkgs.nixlore.dev> <393205.patch.bc447f2c701b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393205#discussion_r2237440136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393205#discussion_r2237443583
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,256 @@
 > [...]
 > +
-> +      forceSSL = lib.mkOption {
+> +      restrictPublish = lib.mkOption {
 > +        type = lib.types.bool;
 > +        default = false;
-> +        description = "Whether or not to force the use of SSL.";
+> +        description = ''
+> +          Whether to restrict the publish database route to local connections.
+> +        '';
 > +      };
-> +
-> +      useACMEHost = lib.mkOption {
 
-This setting is unclear, from the name it feels like it should be a bool. It would be nice to add an example :)
+```suggestion
+      restrictPublish = lib.mkEnableOption // {
+        description = "Whether to restrict the publish database route to local connections.";
+      };
+```

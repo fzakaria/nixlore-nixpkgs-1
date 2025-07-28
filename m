@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kexec-tools: Only force ELFv2 on ppc64 when the platform settings aggree
-Date: Mon, 28 Jul 2025 12:28:46 +0000
-Message-ID: <422007.rc2236204826@nixpkgs.nixlore.dev>
-In-Reply-To: <422007.patch.196eb5312974@nixpkgs.nixlore.dev>
-References: <422007@nixpkgs.nixlore.dev> <422007.patch.196eb5312974@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 12:32:28 +0000
+Message-ID: <422007.rc2236218606@nixpkgs.nixlore.dev>
+In-Reply-To: <422007.rc2236204826@nixpkgs.nixlore.dev>
+References: <422007@nixpkgs.nixlore.dev> <422007.rc2236204826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422007#discussion_r2236204826
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422007#discussion_r2236218606
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    ]
 > +  ++ lib.optionals (stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isAbiElfv2) [
 
-Do we need to make the patch optional? The next person updating the package might easily miss this to the disadvantage of powerpc users.
+With this patch file? Yes, because it breaks building for ELFv1 (which, eventually, I'm planning to make our default ABI on powerpc64, because it's less effort to get it to work properly). Doing this in a way that supports both ABI would require a custom patch, because upstream currently doesn't support different flags for different ABI targets.

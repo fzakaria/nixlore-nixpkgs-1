@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_{20,21,git}.compiler-rt: no fmv on aarch64 without libc
-Date: Mon, 28 Jul 2025 17:14:16 +0000
-Message-ID: <409265.closed.1753722856@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 17:14:20 +0000
+Message-ID: <409265.reopened.1753722860@nixpkgs.nixlore.dev>
 In-Reply-To: <409265@nixpkgs.nixlore.dev>
 References: <409265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,27 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linux-pam: 1.6.1 -> 1.7.1
-Date: Mon, 28 Jul 2025 19:26:08 +0000
-Message-ID: <418255.rc2237660470@nixpkgs.nixlore.dev>
-In-Reply-To: <418255.rc2237580651@nixpkgs.nixlore.dev>
-References: <418255@nixpkgs.nixlore.dev> <418255.rc2237580651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ninja: 1.12.1 -> 1.13.1
+Date: Mon, 28 Jul 2025 19:45:40 +0000
+Message-ID: <418073.c3129098236@nixpkgs.nixlore.dev>
+In-Reply-To: <418073@nixpkgs.nixlore.dev>
+References: <418073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255#discussion_r2237660470
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418073#issuecomment-3129098236
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
-> @@ -2,97 +2,115 @@
-> [...]
-> +    (lib.mesonBool "xtests" false)
-> +    (lib.mesonBool "examples" false)
->    ];
->  
-> -  installFlags = [
-> -    "SCONFIGDIR=${placeholder "out"}/etc/security"
-> -  ];
-> +  dontUseCmakeConfigure = true;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-done
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5714

@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Ilya-JBR" <Ilya-JBR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/attrsets: add `filterAttrsRecursiveCond`
-Date: Fri, 27 Jun 2025 14:59:42 +0000
-Message-ID: <333323.closed.1751036382@nixpkgs.nixlore.dev>
-In-Reply-To: <333323@nixpkgs.nixlore.dev>
-References: <333323@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ab-download-manager
+Date: Mon, 28 Jul 2025 03:50:20 +0000
+Message-ID: <333181.c3125279978@nixpkgs.nixlore.dev>
+In-Reply-To: <333181@nixpkgs.nixlore.dev>
+References: <333181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333323
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333181#issuecomment-3125279978
+X-GitHub-Login: Ilya-JBR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any Progress on This

@@ -1,27 +1,16 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] linux-pam: 1.6.1 -> 1.7.1
-Date: Mon, 28 Jul 2025 18:55:34 +0000
-Message-ID: <418255.rc2237580651@nixpkgs.nixlore.dev>
-In-Reply-To: <418255.patch.868e7c10b9b4@nixpkgs.nixlore.dev>
-References: <418255@nixpkgs.nixlore.dev> <418255.patch.868e7c10b9b4@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 19:25:17 +0000
+Message-ID: <418255.c3128897060@nixpkgs.nixlore.dev>
+In-Reply-To: <418255@nixpkgs.nixlore.dev>
+References: <418255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255#discussion_r2237580651
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255#issuecomment-3128897060
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
-> @@ -2,97 +2,115 @@
-> [...]
-> +    (lib.mesonBool "xtests" false)
-> +    (lib.mesonBool "examples" false)
->    ];
->  
-> -  installFlags = [
-> -    "SCONFIGDIR=${placeholder "out"}/etc/security"
-> -  ];
-> +  dontUseCmakeConfigure = true;
-
-Think this can be removed because you removed cmake
+https://github.com/NixOS/nixpkgs/issues/404169
+indeed seems this was broken before. So yes, we should probably switch to `lastlog2` in hopes of also fixing musl. I suppose lastlog not being built is fine then. We still don't want the inf rec, but disabling lastlog on musl seems reasonable then.

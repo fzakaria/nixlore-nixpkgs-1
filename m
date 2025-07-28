@@ -1,15 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: heroic: seems to try and launch /usr/bin/umu-run
-Date: Mon, 28 Jul 2025 09:54:50 +0000
-Message-ID: <424418.closed.1753696490@nixpkgs.nixlore.dev>
-In-Reply-To: <424418@nixpkgs.nixlore.dev>
-References: <424418@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_python313Packages.fido2_1.2.0_=E2=86=92_2.0?= =?utf-8?q?.0?=
+Date: Mon, 28 Jul 2025 10:17:59 +0000
+Message-ID: <424183.c3126546010@nixpkgs.nixlore.dev>
+In-Reply-To: <424183@nixpkgs.nixlore.dev>
+References: <424183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424418
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424183#issuecomment-3126546010
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+There is another package call python313Packages.fido2_2. See #422026 for detail.

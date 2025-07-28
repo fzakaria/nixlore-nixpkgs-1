@@ -1,22 +1,27 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mailmap:_add_Martin_H=C3=A4cker?=
-Date: Mon, 28 Jul 2025 05:50:24 +0000
-Message-ID: <425318.rc2234771091@nixpkgs.nixlore.dev>
-In-Reply-To: <425318.rc2233155195@nixpkgs.nixlore.dev>
-References: <425318@nixpkgs.nixlore.dev> <425318.rc2233155195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] robotframework-browser: init at 19.6.2
+Date: Mon, 28 Jul 2025 06:23:48 +0000
+Message-ID: <425503.rc2234831217@nixpkgs.nixlore.dev>
+In-Reply-To: <425503.rc2234122555@nixpkgs.nixlore.dev>
+References: <425503@nixpkgs.nixlore.dev> <425503.rc2234122555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425318#discussion_r2234771091
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425503#discussion_r2234831217
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.mailmap b/.mailmap
-> @@ -18,6 +18,8 @@ Jörg Thalheim <joerg@thalheim.io> <Mic92@users.noreply.github.com>
->  Lin Jian <me@linj.tech> <linj.dev@outlook.com>
->  Lin Jian <me@linj.tech> <75130626+jian-lin@users.noreply.github.com>
->  Martin Weinelt <hexa@darmstadt.ccc.de> <mweinelt@users.noreply.github.com>
-> +# Remove unicode line direction change character from my name so less tools get confused by those commits
+> diff --git a/pkgs/development/python-modules/robotframework-browser/default.nix b/pkgs/development/python-modules/robotframework-browser/default.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +    cat >> $out/lib/python3.13/site-packages/Browser/__init__.py <<EOF
+> +    import os
+> +    if not "PLAYWRIGHT_BROWSERS_PATH" in os.environ:
+> +        os.environ["PLAYWRIGHT_BROWSERS_PATH"] = "${playwright-driver.browsers}"
+> +    if not "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS" in os.environ:
+> +        os.environ["PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS"] = "true"
+> +    EOF
+> +  '';
 
-[x] removed
+Thanks. I guess it should be done in patch phase indeed. But why can't I use `cat` instead of patch? Seems like `cat` is more robust than a patch since the patch will fail when the init file changes.

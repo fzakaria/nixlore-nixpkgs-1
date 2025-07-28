@@ -1,21 +1,21 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "Anseryde" <Anseryde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nvidia-container-toolkit: broken for podman start [container] and distrobox with both docker and podman backends
-Date: Fri, 25 Jul 2025 21:41:02 +0000
-Message-ID: <412324.c3120452605@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 07:16:04 +0000
+Message-ID: <412324.c3125861799@nixpkgs.nixlore.dev>
 In-Reply-To: <412324@nixpkgs.nixlore.dev>
 References: <412324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412324#issuecomment-3120452605
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412324#issuecomment-3125861799
+X-GitHub-Login: Anseryde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Anseryde thanks for following up and sorry for not being able to give you a direct answer.
+@ereslibre I can confirm that if I clone the master version of distrobox , install it with its provided "./install" script and recreate my current distroboxes with it, "--additional-flags "--device nvidia.com/gpu=all -e LD_LIBRARY_PATH=lib64:/lib"" works without issues.
 
-All I can tell you right now is that I am using `distrobox` from main (https://github.com/89luca89/distrobox) and it's working for me in the version I was at (commit 71cf8295fb74bb2805904cb3fb497556331ec169).
+Edit: I am now running into an issue after system reboot where distrobox master refuses to start a container:
 
-However, with the distrobox that we have in NixOS (1.8.1.2) I can reproduce your issue.
+'su: symbol lookup error: /nix/store/g2jzxk3s7cnkhh8yq55l4fbvf639zy37-glibc-2.40-66/lib/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE'
 
-I have to check out what is the difference with our version in NixOS and how we can fix that.
+Further edit: It seems a lengthy workaround to the above issue is to recreate the distrobox every time this happens, which may mean the distrobox may not survive a reboot or system update(?) for me, even as it functions when running on the master version of distrobox, I think it may be rocky linux glibc being outdated as mentioned by @ereslibre

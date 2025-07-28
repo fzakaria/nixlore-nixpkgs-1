@@ -1,16 +1,15 @@
-From: "anders130" <anders130@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMDGPU: Weired performance/hanging problem (0.5fps on desktop) since nixos-unstable 1816249
-Date: Mon, 28 Jul 2025 21:04:15 +0000
-Message-ID: <418454.c3129885930@nixpkgs.nixlore.dev>
-In-Reply-To: <418454@nixpkgs.nixlore.dev>
-References: <418454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verso: init at 0-unstable-2025-06-15
+Date: Mon, 28 Jul 2025 23:19:58 +0000
+Message-ID: <418476.c3130108830@nixpkgs.nixlore.dev>
+In-Reply-To: <418476@nixpkgs.nixlore.dev>
+References: <418476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418454#issuecomment-3129885930
-X-GitHub-Login: anders130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418476#issuecomment-3130108830
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a quick update: I ended up switching to the LTS kernel (6.12) as a temporary workaround since 6.14 is now EOL and 6.15 still has the laggy Plymouth animations.
-Still very interested in seeing this fixed in newer kernels, so I’m happy to help test or provide logs if needed.
+Alright, I think this is ready for merging despite the tests not passing. Or at least ready for review. No use in letting it sit here for two weeks without any activity.

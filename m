@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] datalad: 1.2.1 -> 1.2.2, add missing runtime dependency, remove obsolete substitution, add maintainer
-Date: Sun, 27 Jul 2025 18:43:45 +0000
-Message-ID: <387986.rc2234094620@nixpkgs.nixlore.dev>
-In-Reply-To: <387986.patch.3ff9afad433d@nixpkgs.nixlore.dev>
-References: <387986@nixpkgs.nixlore.dev> <387986.patch.3ff9afad433d@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 16:10:04 +0000
+Message-ID: <387986.rc2237116523@nixpkgs.nixlore.dev>
+In-Reply-To: <387986.rc2234094620@nixpkgs.nixlore.dev>
+References: <387986@nixpkgs.nixlore.dev> <387986.rc2234094620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#discussion_r2234094620
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#discussion_r2237116523
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --zsh  <($out/bin/datalad shell-completion)
 > +    wrapProgram $out/bin/datalad \
 
-Are we double wrapping those binaries now?
+I am not sure, are we?

@@ -1,20 +1,28 @@
-From: "chrisheib" <chrisheib@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Removing libsoup 2.4
-Date: Mon, 28 Jul 2025 22:30:47 +0000
-Message-ID: <360897.c3130042553@nixpkgs.nixlore.dev>
+Date: Mon, 28 Jul 2025 23:38:07 +0000
+Message-ID: <360897.c3130131808@nixpkgs.nixlore.dev>
 In-Reply-To: <360897@nixpkgs.nixlore.dev>
 References: <360897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360897#issuecomment-3130042553
-X-GitHub-Login: chrisheib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360897#issuecomment-3130131808
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure where the best place to ask this is. Asked it in the PR as well, later saw that one is already closed.
+@chrisheib yes, add `--show-trace` to the command you built your system with.
 
-I got unexpectedly hit by this today on nixos unstable on rebuilding the config (no flakes, no home manager):
-`error: Package ‘libsoup-2.74.3’ in /nix/store/n8dygvqyyysa9ymvz4fc08d0l3ks7nk6-nixos/nixos/pkgs/development/libraries/libsoup/default.nix:134 is marked as insecure, refusing to evaluate.`
+For testing it, I added `ario` package to my config which depends on `libsoup_2_4`, and I see that in the output:
+```console
+       … while evaluating derivation 'ario-1.6'
+         whose name attribute is located at /nix/store/dr8qabarjnskcjrznp4nc07p5yzwjly5-source/pkgs/stdenv/generic/make-derivation.nix:482:13
 
-I don't include any of the above mentioned packages directly, so I guess its a dependency of something. Is there an easy way to find out which of my included packages depends on it?
+       … while evaluating attribute 'buildInputs' of derivation 'ario-1.6'
+         at /nix/store/dr8qabarjnskcjrznp4nc07p5yzwjly5-source/pkgs/stdenv/generic/make-derivation.nix:537:13:
+
+<40 lines omitted>
+
+       error: Package ‘libsoup-2.74.3’ in /nix/store/dr8qabarjnskcjrznp4nc07p5yzwjly5-source/pkgs/development/libraries/libsoup/default.nix:134 is marked as insecure, refusing to evaluate.
+```

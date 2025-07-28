@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tpm2: check kernel config if TCG_CRB is available
-Date: Mon, 28 Jul 2025 22:17:08 +0000
-Message-ID: <423032.r3064736868@nixpkgs.nixlore.dev>
-In-Reply-To: <423032@nixpkgs.nixlore.dev>
-References: <423032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: 5.2.p37 -> 5.3p0
+Date: Mon, 28 Jul 2025 22:40:39 +0000
+Message-ID: <422619.c3130056679@nixpkgs.nixlore.dev>
+In-Reply-To: <422619@nixpkgs.nixlore.dev>
+References: <422619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423032#pullrequestreview-3064736868
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422619#issuecomment-3130056679
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Regression (or really a misuse from iwctl): https://gitlab.archlinux.org/archlinux/packaging/packages/readline/-/issues/1

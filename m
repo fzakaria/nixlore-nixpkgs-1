@@ -1,15 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "tleydxdy" <tleydxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pandas-stubs
-Date: Sun, 20 Jul 2025 22:52:55 +0000
-Message-ID: <369469.closed.1753051975@nixpkgs.nixlore.dev>
-In-Reply-To: <369469@nixpkgs.nixlore.dev>
-References: <369469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRock64: ship SPI binary
+Date: Tue, 29 Jul 2025 18:08:53 +0000
+Message-ID: <369243.c3133538870@nixpkgs.nixlore.dev>
+In-Reply-To: <369243@nixpkgs.nixlore.dev>
+References: <369243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369469
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369243#issuecomment-3133538870
+X-GitHub-Login: tleydxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What do I need to do to get this merged?

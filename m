@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Greetd PAM service does not include/substack login PAM service
-Date: Fri, 25 Jul 2025 00:56:33 +0000
-Message-ID: <357201.c3115445799@nixpkgs.nixlore.dev>
-In-Reply-To: <357201@nixpkgs.nixlore.dev>
-References: <357201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] android-translation-layer: init at 0-unstable-2025-07-14
+Date: Tue, 29 Jul 2025 14:38:58 +0000
+Message-ID: <357220.c3132861843@nixpkgs.nixlore.dev>
+In-Reply-To: <357220@nixpkgs.nixlore.dev>
+References: <357220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357201#issuecomment-3115445799
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357220#issuecomment-3132861843
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thank you both for the feedback, was really helpful :+1: 
 
-https://discourse.nixos.org/t/automatically-unlocking-the-gnome-keyring-using-luks-key-with-greetd-and-hyprland/54260/7
+Finished the pull request and its now ready for review

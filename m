@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tg-timer: init at 0.7.0
-Date: Mon, 28 Jul 2025 14:35:41 +0000
-Message-ID: <425278.r3063101344@nixpkgs.nixlore.dev>
-In-Reply-To: <425278@nixpkgs.nixlore.dev>
-References: <425278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport staging-25.05] sdl3: 3.2.14 -> 3.2.16; cleanup dependencies; fix cross compilation
+Date: Tue, 29 Jul 2025 05:56:12 +0000
+Message-ID: <425265.c3130802810@nixpkgs.nixlore.dev>
+In-Reply-To: <425265@nixpkgs.nixlore.dev>
+References: <425265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425278#pullrequestreview-3063101344
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425265#issuecomment-3130802810
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+It's mass reformatting again.

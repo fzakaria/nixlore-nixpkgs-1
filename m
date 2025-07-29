@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mailmap:_add_Martin_H=C3=A4cker?=
-Date: Tue, 29 Jul 2025 18:45:04 +0000
-Message-ID: <425318.c3133648434@nixpkgs.nixlore.dev>
-In-Reply-To: <425318@nixpkgs.nixlore.dev>
-References: <425318@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.uncompyle6
+Date: Tue, 29 Jul 2025 22:51:16 +0000
+Message-ID: <425365.c3134297760@nixpkgs.nixlore.dev>
+In-Reply-To: <425365@nixpkgs.nixlore.dev>
+References: <425365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425318#issuecomment-3133648434
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425365#issuecomment-3134297760
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @afh!
+It looks like the build failure was in `xdis`, which was just updated in #428816 and now builds fine. Once the update [hits nixos-unstable](https://nixpk.gs/pr-tracker.html?pr=428816), could you check that it does fix `uncompyle6` for you?

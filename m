@@ -1,45 +1,15 @@
 From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
-Date: Tue, 29 Jul 2025 13:28:21 +0000
-Message-ID: <419026.c3132549749@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jul 2025 13:31:49 +0000
+Message-ID: <419026.c3132561915@nixpkgs.nixlore.dev>
 In-Reply-To: <419026@nixpkgs.nixlore.dev>
 References: <419026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3132549749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3132561915
 X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 419026`
-Commit: `a72819b139388a16b85dcc7b8117c154aec4016b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- jetbrains.aqua
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.goland
-- jetbrains.idea-community (jetbrains.idea-community-src)
-- jetbrains.idea-community-bin
-- jetbrains.idea-ultimate
-- jetbrains.mps
-- jetbrains.phpstorm
-- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
-- jetbrains.pycharm-community-bin
-- jetbrains.pycharm-professional
-- jetbrains.rider
-- jetbrains.ruby-mine
-- jetbrains.rust-rover
-- jetbrains.webstorm
-- jetbrains.writerside
+Also tested `idea-ultimate` and it's working well.

@@ -1,17 +1,17 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] apache-airflow: 2.7.3 -> 2.10.5
-Date: Tue, 29 Jul 2025 14:16:20 +0000
-Message-ID: <396544.r3067787364@nixpkgs.nixlore.dev>
-In-Reply-To: <396544@nixpkgs.nixlore.dev>
-References: <396544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lgogdownloader: disable GUI by default and enable build on darwin
+Date: Tue, 29 Jul 2025 19:55:43 +0000
+Message-ID: <396299.c3133852992@nixpkgs.nixlore.dev>
+In-Reply-To: <396299@nixpkgs.nixlore.dev>
+References: <396299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396544#pullrequestreview-3067787364
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396299#issuecomment-3133852992
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Go for default `enableGui ? false` and maybe provide a `lgogdownloader-gui`.
 
-Reviewed-by: collinarnett <collinarnett@users.noreply.github.com>
+Also builds on `x86_64-darwin` without gui.

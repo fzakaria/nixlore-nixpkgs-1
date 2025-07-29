@@ -1,17 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
-Date: Mon, 28 Jul 2025 14:45:01 +0000
-Message-ID: <419026.r3063150035@nixpkgs.nixlore.dev>
-In-Reply-To: <419026@nixpkgs.nixlore.dev>
-References: <419026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ankiAddons.review-heatmap: init at 1.0.1
+Date: Tue, 29 Jul 2025 07:23:44 +0000
+Message-ID: <419034.c3131045358@nixpkgs.nixlore.dev>
+In-Reply-To: <419034@nixpkgs.nixlore.dev>
+References: <419034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#pullrequestreview-3063150035
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419034#issuecomment-3131045358
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm getting the same build failures unfortunately.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2481

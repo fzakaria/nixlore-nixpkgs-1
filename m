@@ -1,20 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Tue, 29 Jul 2025 07:34:21 +0000
-Message-ID: <406725.c3131082450@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jul 2025 07:34:46 +0000
+Message-ID: <406725.c3131083754@nixpkgs.nixlore.dev>
 In-Reply-To: <406725@nixpkgs.nixlore.dev>
 References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-3131082450
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-3131083754
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~whenever staging-next is merged to master and the channel advances~~
-Edit: This PR first needs to be ready. It was waiting on the `libxml2_13`, which has now reached `master`: https://github.com/NixOS/nixpkgs/pull/425387
+> When can we expect this PR in unstable?
 
-This means @different-error can now use that libxml version:
+Dumb answer: when it will be done and merged?
 
-> I intend to use the libxml2_13 package once that completes
+No, but more seriously, it's difficult to evaluate such questions. At the moment, I think the author is waiting for https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2236911469, and then it will be re-evaluated.
+
+There's also a minor conflict that need work, so, once all of this will be fixed, I guess the review process will continue.

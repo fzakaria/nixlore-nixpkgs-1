@@ -1,23 +1,28 @@
 From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_follow_0.3.7_=E2=86=92_0.6.3?=
-Date: Tue, 29 Jul 2025 10:56:07 +0000
-Message-ID: <408263.c3131911087@nixpkgs.nixlore.dev>
-In-Reply-To: <408263@nixpkgs.nixlore.dev>
-References: <408263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] follow: 0.3.7 -> 0.6.3, folo: renamed from follow
+Date: Tue, 29 Jul 2025 11:06:33 +0000
+Message-ID: <408358.c3131950407@nixpkgs.nixlore.dev>
+In-Reply-To: <408358@nixpkgs.nixlore.dev>
+References: <408358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408263#issuecomment-3131911087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408358#issuecomment-3131950407
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@amadejkastelic](https://github.com/amadejkastelic)
-> 
-> My apologies for the very late reply! I've only recently logged back into GitHub. Thank you so much for your previous work on this PR and for tracking down the upstream bug. I really appreciate it.
-> 
-> I've noticed that Folo has since been updated to version **0.6.3**. Since this PR is still open, would it be possible to update it to the new `0.6.3` version before it gets merged?
-> 
-> Once it's updated, I can immediately log in with my account and test it thoroughly to confirm that everything is working as expected.
+## `nixpkgs-review` result
 
-Bumped to 0.6.3
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 408358`
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/16594125069
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- folo

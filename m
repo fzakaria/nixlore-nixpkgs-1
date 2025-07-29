@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-fiddle: 0.36.6 -> 0.36.6-unstable-2025-07-17, bump electron
-Date: Mon, 28 Jul 2025 21:21:28 +0000
-Message-ID: <402588.merged.1753737688@nixpkgs.nixlore.dev>
-In-Reply-To: <402588@nixpkgs.nixlore.dev>
-References: <402588@nixpkgs.nixlore.dev>
+Subject: Re: Sparodic Hang from nscd.
+Date: Tue, 29 Jul 2025 08:18:01 +0000
+Message-ID: <402693.c3131220634@nixpkgs.nixlore.dev>
+In-Reply-To: <402693@nixpkgs.nixlore.dev>
+References: <402693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402588
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402693#issuecomment-3131220634
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1a6889af138c4b1f1aa1dbaf735a1aa7bf7e510.
+I don't think this is a nixos-specific issue, and it's best to discuss this over in https://github.com/twosigma/nsncd/issues/158.

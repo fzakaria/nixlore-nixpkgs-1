@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport staging-25.05] sdl3: 3.2.14 -> 3.2.16; cleanup dependencies; fix cross compilation
-Date: Tue, 29 Jul 2025 05:56:12 +0000
-Message-ID: <425265.c3130802810@nixpkgs.nixlore.dev>
-In-Reply-To: <425265@nixpkgs.nixlore.dev>
-References: <425265@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mailmap:_add_Martin_H=C3=A4cker?=
+Date: Tue, 29 Jul 2025 08:06:02 +0000
+Message-ID: <425318.merged.1753776362@nixpkgs.nixlore.dev>
+In-Reply-To: <425318@nixpkgs.nixlore.dev>
+References: <425318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425265#issuecomment-3130802810
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425318
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's mass reformatting again.
+Merged into master as c383d4a9b27f72d19c7895ea631f1771afce1302.

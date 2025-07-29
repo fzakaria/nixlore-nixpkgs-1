@@ -1,17 +1,22 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isle-portable: init at 0-unstable-2025-06-23
-Date: Tue, 29 Jul 2025 18:00:22 +0000
-Message-ID: <419421.r3068626538@nixpkgs.nixlore.dev>
-In-Reply-To: <419421@nixpkgs.nixlore.dev>
-References: <419421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosuspend: 7.2.0 -> 8.0.0
+Date: Tue, 29 Jul 2025 20:47:29 +0000
+Message-ID: <419397.rc2240986294@nixpkgs.nixlore.dev>
+In-Reply-To: <419397.patch.bb83bfde3247@nixpkgs.nixlore.dev>
+References: <419397@nixpkgs.nixlore.dev> <419397.patch.bb83bfde3247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419421#pullrequestreview-3068626538
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419397#discussion_r2240986294
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/au/autosuspend/package.nix b/pkgs/by-name/au/autosuspend/package.nix
+> @@ -55,18 +55,16 @@ python3.pkgs.buildPythonApplication rec {
+>      "test_multiple_sessions"
+>    ];
+>  
+> -  doCheck = true;
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Note for reviewers: doCheck is always true here

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impala: 0.2.4 -> 0.3.0
-Date: Mon, 28 Jul 2025 17:19:24 +0000
-Message-ID: <424207.c3128231709@nixpkgs.nixlore.dev>
-In-Reply-To: <424207@nixpkgs.nixlore.dev>
-References: <424207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-mutants: 25.2.0 -> 25.2.2
+Date: Tue, 29 Jul 2025 03:36:42 +0000
+Message-ID: <424268.merged.1753760202@nixpkgs.nixlore.dev>
+In-Reply-To: <424268@nixpkgs.nixlore.dev>
+References: <424268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424207#issuecomment-3128231709
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424268
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 70ec53e8fffa6e7d39db71763f4021da381bf872.

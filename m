@@ -1,27 +1,16 @@
 From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mfaktc: init at 0.23.5
-Date: Tue, 29 Jul 2025 09:06:37 +0000
-Message-ID: <420832.c3131420326@nixpkgs.nixlore.dev>
+Date: Tue, 29 Jul 2025 09:08:42 +0000
+Message-ID: <420832.c3131428882@nixpkgs.nixlore.dev>
 In-Reply-To: <420832@nixpkgs.nixlore.dev>
 References: <420832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420832#issuecomment-3131420326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420832#issuecomment-3131428882
 X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420832`
-Commit: `573183beccc0b76b6daa81cfc39b0f99e770976b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mfaktc
+@NickCao Thank you very much for your review.
+I think I have adopted all of your suggestions.

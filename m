@@ -1,15 +1,26 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
-Date: Tue, 22 Jul 2025 10:33:31 +0000
-Message-ID: <347353.c3102146128@nixpkgs.nixlore.dev>
-In-Reply-To: <347353@nixpkgs.nixlore.dev>
-References: <347353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.plover-lapwing-aio: init at 1.3.4
+Date: Tue, 29 Jul 2025 22:43:41 +0000
+Message-ID: <347354.rc2241159620@nixpkgs.nixlore.dev>
+In-Reply-To: <347354.patch.77bd8f9cb0c9@nixpkgs.nixlore.dev>
+References: <347354@nixpkgs.nixlore.dev> <347354.patch.77bd8f9cb0c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#issuecomment-3102146128
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347354#discussion_r2241159620
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to version `2.11.5`
+> diff --git a/pkgs/development/python-modules/plover-dict-commands/default.nix b/pkgs/development/python-modules/plover-dict-commands/default.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  lib,
+> +  fetchPypi,
+> +  python3Packages,
+
+```suggestion
+  buildPythonPackage,
+```
+
+`python-modules` uses `python3xx.callPackage`. So you should not be passing in `python3Packages` as an arg. Just pass in the python attributes directly.

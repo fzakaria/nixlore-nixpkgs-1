@@ -1,17 +1,15 @@
-From: "ca5ua1" <ca5ua1@users.noreply.github.com>
+From: "Rider128" <Rider128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_`nixos-rebuild_=E2=80=93use-remote-sudo`_prompts_me_for_a_p?= =?utf-8?q?assword_3_times?=
-Date: Sun, 27 Jul 2025 22:47:19 +0000
-Message-ID: <355746.c3124771709@nixpkgs.nixlore.dev>
-In-Reply-To: <355746@nixpkgs.nixlore.dev>
-References: <355746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.nsd.vscode-epics: init at 1.1.0
+Date: Wed, 30 Jul 2025 07:02:25 +0000
+Message-ID: <355941.c3135095925@nixpkgs.nixlore.dev>
+In-Reply-To: <355941@nixpkgs.nixlore.dev>
+References: <355941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355746#issuecomment-3124771709
-X-GitHub-Login: ca5ua1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355941#issuecomment-3135095925
+X-GitHub-Login: Rider128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant. Seems creating a separate wheel user without password but with SSH key auth the most convinient option.
-https://discourse.nixos.org/t/how-to-properly-deploy-to-remote/56227
-`users.deploy.hashedPassword = "*";`
+@NixOS/nixpkgs-vet Hello the CI of my package don't pass because of nixpkgs-vet, and I don't understand why. I tried to run it locally, and I have the same error as on the ci. There is something I did wrong in my package ?

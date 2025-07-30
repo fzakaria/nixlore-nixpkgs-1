@@ -1,15 +1,19 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mumble: Switch to upstream build system: ninja
-Date: Tue, 29 Jul 2025 18:56:30 +0000
-Message-ID: <405384.c3133679625@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 02:37:27 +0000
+Message-ID: <405384.r3069730068@nixpkgs.nixlore.dev>
 In-Reply-To: <405384@nixpkgs.nixlore.dev>
 References: <405384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405384#issuecomment-3133679625
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405384#pullrequestreview-3069730068
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger I hope this does it, to get this mergeable?
+Approved.
+
+Looks good :+1:
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>

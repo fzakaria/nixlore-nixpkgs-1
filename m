@@ -1,27 +1,23 @@
 From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: Add CPE fields to meta
-Date: Wed, 30 Jul 2025 15:14:27 +0000
-Message-ID: <409797.rc2243051927@nixpkgs.nixlore.dev>
-In-Reply-To: <409797.rc2236392050@nixpkgs.nixlore.dev>
-References: <409797@nixpkgs.nixlore.dev> <409797.rc2236392050@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 15:15:13 +0000
+Message-ID: <409797.rc2243053746@nixpkgs.nixlore.dev>
+In-Reply-To: <409797.rc2236465684@nixpkgs.nixlore.dev>
+References: <409797@nixpkgs.nixlore.dev> <409797.rc2236465684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#discussion_r2243051927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#discussion_r2243053746
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -252,3 +252,114 @@ Code to be executed on a peripheral device or embedded controller, built by a th
-> [...]
+> diff --git a/lib/meta.nix b/lib/meta.nix
+> @@ -484,4 +489,38 @@ rec {
+>      assert assertMsg (match ".*/.*" y == null)
+>        "lib.meta.getExe': The second argument \"${y}\" is a nested path with a \"/\" character, but it should just be the name of the executable instead.";
+>      "${getBin x}/bin/${y}";
 > +
-> +## Software identifiers {#sec-meta-identifiers}
-> +
-> +Package's `meta.identifiers` attribute specifies information about software identifiers associated with this package. Software identifiers are used, for example:
-> +* to generate Software Bill of Materials (SBOM) that lists all components used to build the software, which can later be used to perform vulnerability or license analysis of the resulting software;
-> +* to lookup software in different vulnerability databases or report new vulnerabilities to them.
-> +
-> +`meta.identifiers` attribute is optional, and good guesses for some parts of it are generated automatically. It is recommended to fill in missing pieces to help tools mentioned above get precise data. For example, we could get automatic notifications about potential vulnerabilities for users in future. All identifiers specified in `meta.identifiers` are expected to be unambiguous and valid.
+> +  tryCPEFullVersionWithVendor = vendor: version: {
 
-Applied.
+Moved all the docs, added docs for try* functions and reshuffled links.

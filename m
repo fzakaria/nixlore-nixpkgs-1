@@ -1,19 +1,17 @@
-From: "powwu" <powwu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archlinux-logout: init at 24.04-01
-Date: Tue, 29 Jul 2025 17:14:20 +0000
-Message-ID: <412499.c3133382798@nixpkgs.nixlore.dev>
-In-Reply-To: <412499@nixpkgs.nixlore.dev>
-References: <412499@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-container-toolkit: broken for podman start [container] and distrobox with both docker and podman backends
+Date: Wed, 30 Jul 2025 09:22:11 +0000
+Message-ID: <412324.c3135497606@nixpkgs.nixlore.dev>
+In-Reply-To: <412324@nixpkgs.nixlore.dev>
+References: <412324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412499#issuecomment-3133382798
-X-GitHub-Login: powwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412324#issuecomment-3135497606
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 Hello, I hope you are doing well.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It seems like this PR has slipped through the cracks. As I know you are a frequent contributor to nixpkgs for python, I was wondering if you would be so kind as to review this PR. I got one approval, but it looks like the approver has since deleted their GitHub account.
-
-Any help is much appreciated. Thank you!
+https://discourse.nixos.org/t/distrobox-nvidia-container/67369/1

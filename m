@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aws-sam-translator: 1.95.0 -> 1.98.0
-Date: Wed, 30 Jul 2025 06:38:59 +0000
-Message-ID: <414476.merged.1753857539@nixpkgs.nixlore.dev>
-In-Reply-To: <414476@nixpkgs.nixlore.dev>
-References: <414476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspellDictsChromium: add sv_SE
+Date: Wed, 30 Jul 2025 12:41:36 +0000
+Message-ID: <414357.c3136148347@nixpkgs.nixlore.dev>
+In-Reply-To: <414357@nixpkgs.nixlore.dev>
+References: <414357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414476
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414357#issuecomment-3136148347
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d306d32c94865162ed2573c2ac214d42c6b86cc.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2483

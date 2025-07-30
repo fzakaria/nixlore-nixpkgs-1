@@ -1,30 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.torch: Disable duplicate openmp inclusion
-Date: Wed, 30 Jul 2025 02:45:38 +0000
-Message-ID: <424873.c3134688513@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 08:31:34 +0000
+Message-ID: <424873.r3070421748@nixpkgs.nixlore.dev>
 In-Reply-To: <424873@nixpkgs.nixlore.dev>
 References: <424873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424873#issuecomment-3134688513
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424873#pullrequestreview-3070421748
+X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`optuna-dashboard` parts lgtm.
 
-Command: `nixpkgs-review pr 424873`
-Commit: `85038ff6aeb8fee76530ade86e060e5ca0307ccb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.optuna-dashboard
-- python312Packages.optuna-dashboard.dist
-- python313Packages.optuna-dashboard
-- python313Packages.optuna-dashboard.dist
+Reviewed-by: jherland <jherland@users.noreply.github.com>

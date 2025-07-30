@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
-Date: Wed, 30 Jul 2025 17:47:26 +0000
-Message-ID: <419593.rc2243456289@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 18:11:58 +0000
+Message-ID: <419593.rc2243513385@nixpkgs.nixlore.dev>
 In-Reply-To: <419593.rc2243341837@nixpkgs.nixlore.dev>
 References: <419593@nixpkgs.nixlore.dev> <419593.rc2243341837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2243456289
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2243513385
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        exec ${qtbase}/libexec/rcc -g python "$@"
 > +      '')
 
-I'm looking into it; the pyside6 build instructions (i.e. reading the code) are clear as mud. Chances are this will be a separate follow-up PR as pyside6 changes will likely have to target staging
+Right, I gave it a quick go myself and I don't think it necessarily belongs here but a comment would be nice for future readers to clean it up after that's fixed :)

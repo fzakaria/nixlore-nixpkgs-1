@@ -1,17 +1,15 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.universal-pidff: 0.1.1 -> 0.2.0
-Date: Wed, 30 Jul 2025 10:15:57 +0000
-Message-ID: <424818.r3070772289@nixpkgs.nixlore.dev>
-In-Reply-To: <424818@nixpkgs.nixlore.dev>
-References: <424818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renoise: 3.4.4 -> 3.5.0
+Date: Wed, 30 Jul 2025 10:16:08 +0000
+Message-ID: <424837.merged.1753870568@nixpkgs.nixlore.dev>
+In-Reply-To: <424837@nixpkgs.nixlore.dev>
+References: <424837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424818#pullrequestreview-3070772289
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424837
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DaRacci <DaRacci@users.noreply.github.com>
+Merged into master as d4450cc4e884ab0f3d2e545c675b31518feb25bb.

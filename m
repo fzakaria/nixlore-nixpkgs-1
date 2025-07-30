@@ -1,13 +1,13 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
-Date: Wed, 30 Jul 2025 17:17:18 +0000
-Message-ID: <419593.rc2243377719@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 17:47:26 +0000
+Message-ID: <419593.rc2243456289@nixpkgs.nixlore.dev>
 In-Reply-To: <419593.rc2243341837@nixpkgs.nixlore.dev>
 References: <419593@nixpkgs.nixlore.dev> <419593.rc2243341837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2243377719
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2243456289
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        exec ${qtbase}/libexec/rcc -g python "$@"
 > +      '')
 
-That was decided to be preferable to having a separate `pyside6-essentials` package: https://github.com/NixOS/nixpkgs/pull/269569#issuecomment-2105739225
+I'm looking into it; the pyside6 build instructions (i.e. reading the code) are clear as mud. Chances are this will be a separate follow-up PR as pyside6 changes will likely have to target staging

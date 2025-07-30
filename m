@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
-Date: Wed, 30 Jul 2025 03:16:46 +0000
-Message-ID: <419593.rc2241439284@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 03:28:54 +0000
+Message-ID: <419593.rc2241449110@nixpkgs.nixlore.dev>
 In-Reply-To: <419593.rc2241033141@nixpkgs.nixlore.dev>
 References: <419593@nixpkgs.nixlore.dev> <419593.rc2241033141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2241439284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2241449110
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  python3Packages,
 
-Yeah, this arg defaulting for attrs from nested package sets is not something I've seen before in nixpkgs, and it has the risk you mentioned.
+@Pandapip1 This is a really rare pattern:
+
+https://github.com/search?q="%3F+python3Packages"&type=code
+
+
+And none of those are in nixpkgs. I'd suggest removing it for the reason mentioned above.

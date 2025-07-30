@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chart-doc-gen: init at 0.5.0
-Date: Mon, 28 Jul 2025 10:28:08 +0000
-Message-ID: <414240.c3126582197@nixpkgs.nixlore.dev>
-In-Reply-To: <414240@nixpkgs.nixlore.dev>
-References: <414240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aws-sam-translator: 1.95.0 -> 1.98.0
+Date: Wed, 30 Jul 2025 06:38:25 +0000
+Message-ID: <414476.r3070092345@nixpkgs.nixlore.dev>
+In-Reply-To: <414476@nixpkgs.nixlore.dev>
+References: <414476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414240#issuecomment-3126582197
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414476#pullrequestreview-3070092345
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5712
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

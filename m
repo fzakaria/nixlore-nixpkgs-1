@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LocalSend: Failed to load dynamic library 'librhttp.so'
-Date: Sat, 19 Jul 2025 01:22:58 +0000
-Message-ID: <375464.closed.1752888178@nixpkgs.nixlore.dev>
-In-Reply-To: <375464@nixpkgs.nixlore.dev>
-References: <375464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.odoorpc: init at 0.10.1
+Date: Wed, 30 Jul 2025 15:36:49 +0000
+Message-ID: <375506.rc2243109826@nixpkgs.nixlore.dev>
+In-Reply-To: <375506.patch.8e79614af67e@nixpkgs.nixlore.dev>
+References: <375506@nixpkgs.nixlore.dev> <375506.patch.8e79614af67e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375464
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375506#discussion_r2243109826
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/development/python-modules/odoorpc/default.nix b/pkgs/development/python-modules/odoorpc/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    hash = "sha256-59txgRhZ6CWCamv3BVSGDDZ5Q1RDW7wC1TEsen/OD6M=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  pythonImportsCheck = [ "odoorpc" ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+
+nix-update-script isn't necessary in `buildPython*`. Its auto included.

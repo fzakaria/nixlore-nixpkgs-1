@@ -1,124 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapian, xapian-omega, python3Packages.xapian: 1.4.27 -> 1.4.28
-Date: Wed, 16 Jul 2025 14:46:43 +0000
-Message-ID: <400106.c3078951231@nixpkgs.nixlore.dev>
-In-Reply-To: <400106@nixpkgs.nixlore.dev>
-References: <400106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gefyra: init at 2.3.1
+Date: Wed, 30 Jul 2025 12:10:18 +0000
+Message-ID: <400103.rc2242431491@nixpkgs.nixlore.dev>
+In-Reply-To: <400103.patch.b3383412b09e@nixpkgs.nixlore.dev>
+References: <400103@nixpkgs.nixlore.dev> <400103.patch.b3383412b09e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400106#issuecomment-3078951231
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400103#discussion_r2242431491
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ge/gefyra/package.nix b/pkgs/by-name/ge/gefyra/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "gefyra";
+> +  version = "2.3.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "gefyrahq";
+> +    repo = "gefyra";
+> +    rev = version;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400106 --package python312Packages.xapian --package python313Packages.xapian --package xapian --package xapian-omega`
-Commit: `1cea4fb1f6a3c520b38841ef41ffe573005b19cf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.xapian
-- python313Packages.xapian
-- xapian
-- xapian-omega
-- xapian.doc (xapian.doc.doc, xapian.doc.man)
-- xapian.man (xapian.man.doc, xapian.man.man)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.xapian
-- python313Packages.xapian
-- xapian
-- xapian-omega
-- xapian.doc (xapian.doc.doc, xapian.doc.man)
-- xapian.man (xapian.man.doc, xapian.man.man)
-
----
-### `x86_64-darwin`
-
-  :x: 6 packages failed to build:
-
-- python312Packages.xapian
-- python313Packages.xapian
-- xapian
-- xapian-omega
-- xapian.doc (xapian.doc.doc, xapian.doc.man)
-- xapian.man (xapian.man.doc, xapian.man.man)
-
----
-### `aarch64-darwin`
-
-  :x: 6 packages failed to build:
-
-- python312Packages.xapian
-- python313Packages.xapian
-- xapian
-- xapian-omega
-- xapian.doc (xapian.doc.doc, xapian.doc.man)
-- xapian.man (xapian.man.doc, xapian.man.man)
-
----
-
-Error logs: `x86_64-darwin`
-
-xapian
-<pre>Running tests with tamil stemmer...
-Running test: stemdict... SKIPPED
-Running tests with turkish stemmer...
-Running test: stemdict... SKIPPED
-PASS: stemtest
-Running test: ioblock1... SKIPPED
-PASS: unittest
-========================================
-1 of 4 tests failed
-Please report to https://xapian.org/bugs
-========================================
-make[4]: *** [Makefile:1078: check-TESTS] Error 1
-make[4]: Leaving directory '/private/tmp/nix-build-xapian-1.4.28.drv-1/xapian-core-1.4.28/tests'
-make[3]: *** [Makefile:1204: check-am] Error 2
-make[3]: Leaving directory '/private/tmp/nix-build-xapian-1.4.28.drv-1/xapian-core-1.4.28/tests'
-make[2]: *** [Makefile:1206: check] Error 2
-make[2]: Leaving directory '/private/tmp/nix-build-xapian-1.4.28.drv-1/xapian-core-1.4.28/tests'
-make[1]: *** [Makefile:3505: check-recursive] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-xapian-1.4.28.drv-1/xapian-core-1.4.28'
-make: *** [Makefile:3801: check] Error 2</pre>
-
----
-
-Error logs: `aarch64-darwin`
-
-xapian
-<pre>Running tests with tamil stemmer...
-Running test: stemdict... SKIPPED
-Running tests with turkish stemmer...
-Running test: stemdict... SKIPPED
-PASS: stemtest
-Running test: ioblock1... SKIPPED
-PASS: unittest
-========================================
-1 of 4 tests failed
-Please report to https://xapian.org/bugs
-========================================
-make[4]: *** [Makefile:1078: check-TESTS] Error 1
-make[4]: Leaving directory '/private/tmp/nix-build-xapian-1.4.28.drv-0/xapian-core-1.4.28/tests'
-make[3]: *** [Makefile:1204: check-am] Error 2
-make[3]: Leaving directory '/private/tmp/nix-build-xapian-1.4.28.drv-0/xapian-core-1.4.28/tests'
-make[2]: *** [Makefile:1206: check] Error 2
-make[2]: Leaving directory '/private/tmp/nix-build-xapian-1.4.28.drv-0/xapian-core-1.4.28/tests'
-make[1]: *** [Makefile:3505: check-recursive] Error 1
-make[1]: Leaving directory '/private/tmp/nix-build-xapian-1.4.28.drv-0/xapian-core-1.4.28'
-make: *** [Makefile:3801: check] Error 2</pre>
-
----
-
-No clear error for darwin. Could be sandbox related, could not be - I don't know.
+```suggestion
+    tag = version;
+```

@@ -1,29 +1,27 @@
-From: "andreshungbz" <andreshungbz@users.noreply.github.com>
+From: "34j" <34j@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker[-compose]: docker-compose fails to find or use installed docker plugins such as buildx
-Date: Wed, 30 Jul 2025 19:13:54 +0000
-Message-ID: <424333.c3137535340@nixpkgs.nixlore.dev>
-In-Reply-To: <424333@nixpkgs.nixlore.dev>
-References: <424333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] genei-fonts: init
+Date: Wed, 30 Jul 2025 23:59:48 +0000
+Message-ID: <424306.rc2244080023@nixpkgs.nixlore.dev>
+In-Reply-To: <424306.rc2241657664@nixpkgs.nixlore.dev>
+References: <424306@nixpkgs.nixlore.dev> <424306.rc2241657664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424333#issuecomment-3137535340
-X-GitHub-Login: andreshungbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424306#discussion_r2244080023
+X-GitHub-Login: 34j
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this might be somewhat related, but I've noticed that the `docker compose` and `docker buildx` commands are giving an error that they're not Docker commands. I've switched between the current stable and unstable branches to no avail. The plugins do seem to be recognized, given this output in `docker info`:
+> diff --git a/pkgs/data/fonts/genei-fonts/default.nix b/pkgs/data/fonts/genei-fonts/default.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +      version = "1.1a";
+> +      url = "https://okoneya.jp/font/GenEiGothicAll-1.1a.zip";
+> +      hash = "sha256-Vgk3XTHNYxYxtBtuRWqs7t/hGjPGcRUquV4sB/N6JFc=";
+> +    };
+> +    gothickl = {
+> +      version = "1.3";
+> +      url = "https://okoneya.jp/font/GenEiGothicKL-1.3.zip";
+> +      hash = "sha256-1YpFMjd6NFR0lv8GkJv78T+Uxw/sgekyHFCAHBWV10c=";
 
-```
-Client:
- Version:    27.5.1
- Context:    default
- Debug Mode: false
- Plugins:
-  buildx: Docker Buildx (Docker Inc.)
-    Version:  v0.23.0
-    Path:     /nix/store/n1xyy00gjxy4vlmjgfcj64kngz1jz9n4-docker-plugins/libexec/docker/cli-plugins/docker-buildx
-  compose: Docker Compose (Docker Inc.)
-    Version:  2.36.0
-    Path:     /nix/store/n1xyy00gjxy4vlmjgfcj64kngz1jz9n4-docker-plugins/libexec/docker/cli-plugins/docker-compose
-```
+You are right, but the versioning rules are messed up, so I had to right click and copy the link for each font, in which case this is easier. But I can definitely fix this.

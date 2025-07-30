@@ -1,17 +1,27 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-motd: 1.1.0 -> 2.0.0
-Date: Wed, 30 Jul 2025 09:12:36 +0000
-Message-ID: <423901.r3070559549@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 09:15:27 +0000
+Message-ID: <423901.c3135476773@nixpkgs.nixlore.dev>
 In-Reply-To: <423901@nixpkgs.nixlore.dev>
 References: <423901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423901#pullrequestreview-3070559549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423901#issuecomment-3135476773
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423901`
+Commit: `ba7f57ea95f0b74c9abb7adf0515e4e19b998381`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rust-motd

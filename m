@@ -1,15 +1,15 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.uncompyle6
-Date: Tue, 29 Jul 2025 22:51:16 +0000
-Message-ID: <425365.c3134297760@nixpkgs.nixlore.dev>
-In-Reply-To: <425365@nixpkgs.nixlore.dev>
-References: <425365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd_edge: 25.7.1 -> 25.7.4
+Date: Wed, 30 Jul 2025 06:36:51 +0000
+Message-ID: <425297.merged.1753857411@nixpkgs.nixlore.dev>
+In-Reply-To: <425297@nixpkgs.nixlore.dev>
+References: <425297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425365#issuecomment-3134297760
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425297
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the build failure was in `xdis`, which was just updated in #428816 and now builds fine. Once the update [hits nixos-unstable](https://nixpk.gs/pr-tracker.html?pr=428816), could you check that it does fix `uncompyle6` for you?
+Merged into master as 10ceec3c957da468566e5b77d1a85916bf2a4a4f.

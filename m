@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.consul: 1.1.0 -> 1.6.0, use fork from criteo
-Date: Wed, 30 Jul 2025 17:17:15 +0000
-Message-ID: <425021.c3137201702@nixpkgs.nixlore.dev>
-In-Reply-To: <425021@nixpkgs.nixlore.dev>
-References: <425021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: Add conffile to gdm-fingerprint
+Date: Wed, 30 Jul 2025 17:29:09 +0000
+Message-ID: <424733.c3137236827@nixpkgs.nixlore.dev>
+In-Reply-To: <424733@nixpkgs.nixlore.dev>
+References: <424733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425021#issuecomment-3137201702
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424733#issuecomment-3137236827
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5720
+The name is correct now. The commit should match too tho

@@ -1,13 +1,13 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/libvirtd: Make all OVMF images from QEMU package available
-Date: Wed, 30 Jul 2025 17:56:37 +0000
-Message-ID: <421549.rc2243473863@nixpkgs.nixlore.dev>
-In-Reply-To: <421549.patch.e744158bf0d6@nixpkgs.nixlore.dev>
-References: <421549@nixpkgs.nixlore.dev> <421549.patch.e744158bf0d6@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 18:08:06 +0000
+Message-ID: <421549.rc2243499402@nixpkgs.nixlore.dev>
+In-Reply-To: <421549.rc2243473863@nixpkgs.nixlore.dev>
+References: <421549@nixpkgs.nixlore.dev> <421549.rc2243473863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#discussion_r2243473863
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#discussion_r2243499402
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ${cfg.qemu.package}/share/qemu/firmware/* \
 > +        ) /run/${dirName}/nix-ovmf
 
-Previously the firmware had a path like (examples are x86_64) `/run/libvirt/nix-ovmf/OVMF_CODE.fd`, now it is `/run/libvirt/nix-ovmf/edk2-x86_64-code.fd`. This breaks pre-existing old virtual machines, although only once, so maybe it's still less bad than doing nothing?
+good insight and I do agree on it being better than doing nothing,

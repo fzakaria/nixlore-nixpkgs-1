@@ -1,25 +1,43 @@
-From: "aabizri" <aabizri@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't create any project in UnityHub
-Date: Wed, 30 Jul 2025 10:20:11 +0000
-Message-ID: <419634.c3135694811@nixpkgs.nixlore.dev>
-In-Reply-To: <419634@nixpkgs.nixlore.dev>
-References: <419634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
+Date: Wed, 30 Jul 2025 13:21:30 +0000
+Message-ID: <419593.rc2242679132@nixpkgs.nixlore.dev>
+In-Reply-To: <419593.rc2241033141@nixpkgs.nixlore.dev>
+References: <419593@nixpkgs.nixlore.dev> <419593.rc2241033141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419634#issuecomment-3135694811
-X-GitHub-Login: aabizri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2242679132
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Dreamail 
+> diff --git a/pkgs/by-name/pl/plover/package.nix b/pkgs/by-name/pl/plover/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +  rtf-tokenize ? python3Packages.rtf-tokenize,
+> +  setuptools ? python3Packages.setuptools,
+> +  versionCheckHook,
+> +  wcwidth ? python3Packages.wcwidth,
+> +  wheel ? python3Packages.wheel,
+> +  xlib ? python3Packages.xlib,
+> +
+> +  python3Packages,
 
-> > Then, I run my editor of choice like this:
-> > ```
-> > LD_LIBRARY_PATH=/usr/lib unityhub-fhs-env ~/Unity/Hub/Editor/6000.1.9f1/Editor/Unity -projectpath .
-> > ```
-> 
-> hub can not be login if I pass LD_LIBRARY_PATH=/usr/lib to it. Is there any solution to work with it?
+I mean, this is a pattern I'd like to see more of (it makes `.override`-ing specific dependencies significantly easier, as could be seen by the overriding of qt dependencies in `plover-dev`), but since you guys are strongly against it I'll remove it. The risk of a package in the top-level set being introduced with the same name _is_ something I considered, but I deemed it not a huge problem because it can be pretty easily fixed downstream if such a problem does crop up, due to that `.override` behavior previously mentioned.
 
-I have a similar issue (somehow the login on the browser doesn't activate the hub), so I'm not actually using the hub for anything other than the fhs and installing editor versions.
-To login, I do so via the editor command line.
+Also, it makes this look a lot worse:
+
+```nix
+plover.override {
+  inherit wrapQtAppsHook;
+}
+```
+
+to
+
+```nix
+plover.override {
+  libsForQt5 = qt6;
+}
+```

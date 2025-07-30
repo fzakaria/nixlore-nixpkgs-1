@@ -1,12 +1,12 @@
 From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
-Date: Wed, 30 Jul 2025 17:00:40 +0000
-Message-ID: <419593.rc2243341837@nixpkgs.nixlore.dev>
-In-Reply-To: <419593@nixpkgs.nixlore.dev>
-References: <419593@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 17:01:04 +0000
+Message-ID: <419593.rc2243342779@nixpkgs.nixlore.dev>
+In-Reply-To: <419593.rc2243341837@nixpkgs.nixlore.dev>
+References: <419593@nixpkgs.nixlore.dev> <419593.rc2243341837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2243341837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2243342779
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        exec ${qtbase}/libexec/rcc -g python "$@"
 > +      '')
 
-I guess this is a workaround for https://github.com/NixOS/nixpkgs/issues/277849.  It would be nice to fix that, or at least add a comment linking to it.
+(ditto the `postPatch`)

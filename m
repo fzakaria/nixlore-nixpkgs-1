@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] linux-pam: 1.6.1 -> 1.7.1
-Date: Wed, 30 Jul 2025 17:57:17 +0000
-Message-ID: <418255.rc2243475337@nixpkgs.nixlore.dev>
+Date: Wed, 30 Jul 2025 18:58:52 +0000
+Message-ID: <418255.rc2243612339@nixpkgs.nixlore.dev>
 In-Reply-To: <418255.rc2236538455@nixpkgs.nixlore.dev>
 References: <418255@nixpkgs.nixlore.dev> <418255.rc2236538455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255#discussion_r2243475337
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255#discussion_r2243612339
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      excludes = [ "test/fuzz/meson.build" ];
 > +    })
 
-Maybe we just disable the logind support for now in pam on musl on since that wasn't present before either and re-enable it once we have the new systemd version.
+thats not the issue. Even if things don't *work* they should still build. `systemd` is still required on musl, after all.
+The patches exist and seem to work fine, so if the conclusion is not to wait then probably this is ready as-is.

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] amazon-qldb-shell: drop
-Date: Thu, 31 Jul 2025 11:07:28 +0000
-Message-ID: <410413.reopened.1753960048@nixpkgs.nixlore.dev>
-In-Reply-To: <410413@nixpkgs.nixlore.dev>
-References: <410413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] postgis: Fix RiscV cross-compilation
+Date: Thu, 31 Jul 2025 12:25:07 +0000
+Message-ID: <410550.closed.1753964707@nixpkgs.nixlore.dev>
+In-Reply-To: <410550@nixpkgs.nixlore.dev>
+References: <410550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410413
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410550
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

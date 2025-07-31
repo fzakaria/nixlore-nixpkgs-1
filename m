@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] linux-pam: 1.6.1 -> 1.7.1
-Date: Wed, 30 Jul 2025 21:51:22 +0000
-Message-ID: <418255.rc2243929465@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 07:22:16 +0000
+Message-ID: <418255.rc2244566037@nixpkgs.nixlore.dev>
 In-Reply-To: <418255.rc2236538455@nixpkgs.nixlore.dev>
 References: <418255@nixpkgs.nixlore.dev> <418255.rc2236538455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255#discussion_r2243929465
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418255#discussion_r2244566037
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      excludes = [ "test/fuzz/meson.build" ];
 > +    })
 
-I'd say we could even get away with not enabling logind at all (for any hostPlatform) because we didn't enable it before and it wasn't even introduced in this release. It was in linux-pam for a while (at least since 1.5.3, see this [PR](https://github.com/linux-pam/linux-pam/pull/541)). In a way, you enabling logind here has nothing to do with upgrading the package.
-
-I'm happy with waiting to enable logind support until the next systemd version. But we should get this package bumped asap. This would also allow us to avoid the dance with kbd and systemd entirely.
+utmp has to die, and if logind is the replacement, we should enable it. pam was/is unmaintained in nixpkgs, it was long overdue someone actually took a look at it. As it stands, this PR is a full "lets do it properly" PR.
+I also don't see the issue with patching in the nspawn toggle: our `systemdLibs` does not *install* nspawn anyways, so we might as well not build it either. This does not actually change anything in the package output, so i am not sure what the fuss is about.

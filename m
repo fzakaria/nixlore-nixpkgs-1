@@ -1,13 +1,13 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: fix building with llvm
-Date: Thu, 31 Jul 2025 02:52:58 +0000
-Message-ID: <320432.rc2244235010@nixpkgs.nixlore.dev>
-In-Reply-To: <320432.patch.2c03b1023250@nixpkgs.nixlore.dev>
-References: <320432@nixpkgs.nixlore.dev> <320432.patch.2c03b1023250@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 02:54:47 +0000
+Message-ID: <320432.rc2244236662@nixpkgs.nixlore.dev>
+In-Reply-To: <320432.rc2244235010@nixpkgs.nixlore.dev>
+References: <320432@nixpkgs.nixlore.dev> <320432.rc2244235010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#discussion_r2244235010
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#discussion_r2244236662
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ optional (!withBundledLLVM) llvmShared.lib
 > +    ++ optional (useLLVM && !withBundledLLVM) [
 
-Oh, no. Should be `optionals` here.
+It doesn't matter that much since it gets flattened

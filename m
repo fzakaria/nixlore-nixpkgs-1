@@ -1,13 +1,13 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "kevinmehall" <kevinmehall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/libvirtd: Make all OVMF images from QEMU package available
-Date: Thu, 31 Jul 2025 04:31:45 +0000
-Message-ID: <421549.rc2244323930@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 05:06:02 +0000
+Message-ID: <421549.rc2244360200@nixpkgs.nixlore.dev>
 In-Reply-To: <421549.rc2243473863@nixpkgs.nixlore.dev>
 References: <421549@nixpkgs.nixlore.dev> <421549.rc2243473863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#discussion_r2244323930
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#discussion_r2244360200
+X-GitHub-Login: kevinmehall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          ${cfg.qemu.package}/share/qemu/firmware/* \
 > +        ) /run/${dirName}/nix-ovmf
 
-> I would love to see an example setup which successfully uses `virtualisation.libvirtd.qemu.ovmf` submodule, somehow without fixing the firmware descriptor files that hardcode the nix store paths. In my experience and research prior to submitting this PR (previously I tried to salvage the submodule to decrease diff size), it simply wasn't possible to have a setup that wouldn't break if QEMU store path changed. So I'd like to push back on the statement of this PR breaking a working setup.
+Are you saying you have a VM on current NixOS that is configured with `<loader readonly="yes" secure="yes" type="pflash" format="raw">/run/libvirt/nix-ovmf/OVMF_CODE.fd</loader>` and `<nvram template="/run/libvirt/nix-ovmf/OVMF_VARS.fd" templateFormat="raw" format="raw">` and boots successfully? Because while those paths exist on my system, when I attempt to put them in the configuration in virt-manager as a workaround for the issue, it fails to save with `Unable to find 'efi' firmware that is compatible with the current configuration`, the same error as when attempting to boot the VM after the store paths change. It seems that it won't accept any paths other than the ones in the JSON file. As far as I can tell, the only configuration that works is the one with the full store path, currently `/nix/store/k8yrh30af29i0zxh4snkpyw94r2psvx2-qemu-10.0.2/share/qemu/edk2-x86_64-secure-code.fd`, which changes and breaks any time qemu is rebuilt and the store paths in its JSON file change.
 
-At the risk of repeating myself and sounding similarly combative, the issue this tries to fix was only (inadvertedly) introduced by https://github.com/NixOS/nixpkgs/pull/365435 and it was possible to create perfectly working UEFI VMs before, *just not with GNOME Boxes*. For example with virt-manager you could select UEFI firmware in the UI when creating a VM and it would get `/run/libvirt/nix-ovmf/OVMF_CODE.fd` as firmware path.
-
-This is not about the introduction of the breaking changes itself (or the provenance regression), even though the existence of https://github.com/NixOS/nixpkgs/pull/387785 shows that it would have been possible to fix the issue in a less breaking way. The problem here is that the breaking changes are *aggressively denied* (despite being brought up by multiple people) instead of *acknowledged* and *documented*. To be more clear this should:
-
-* Mention in the commit message that it fixes https://github.com/NixOS/nixpkgs/issues/378894 and https://github.com/NixOS/nixpkgs/pull/365435 .
-* Create release notes for the breaking changes (removal of the module options, and change of the firmware paths even for VMs created before December 2024).
-* Be posted in the "Breaking changes announcement for unstable" Discourse thread once merged.
+If there is a way to get it to accept a stable path currently I'd love to know as a workaround in the mean time.

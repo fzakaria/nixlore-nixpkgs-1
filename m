@@ -1,13 +1,13 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "kevinmehall" <kevinmehall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/libvirtd: Make all OVMF images from QEMU package available
-Date: Thu, 31 Jul 2025 05:55:51 +0000
-Message-ID: <421549.rc2244418888@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 06:10:03 +0000
+Message-ID: <421549.rc2244438413@nixpkgs.nixlore.dev>
 In-Reply-To: <421549.rc2243473863@nixpkgs.nixlore.dev>
 References: <421549@nixpkgs.nixlore.dev> <421549.rc2243473863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#discussion_r2244418888
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#discussion_r2244438413
+X-GitHub-Login: kevinmehall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +          ${cfg.qemu.package}/share/qemu/firmware/* \
 > +        ) /run/${dirName}/nix-ovmf
 
-I have `<loader readonly="yes" type="pflash" format="raw">/run/libvirt/nix-ovmf/OVMF_CODE.fd</loader>` and `<nvram template="/run/libvirt/nix-ovmf/OVMF_VARS.fd" format="raw">` in my old VMs as well. I think removing `firmware=efi` attribute from the `<os>` element fixes this error.
+Removing `firmware="efi"` resulted in "Error changing VM configuration: cannot use feature-based firmware autoselection when firmware autoselection is disabled". Also had to remove the
+```
+<firmware>
+  <feature enabled="no" name="enrolled-keys"/>
+  <feature enabled="yes" name="secure-boot"/>
+</firmware>
+```
+block, and that worked (seemingly still booting with EFI). So yes, I've successfully made it so this will be a breaking change for me, but I'll still applaud if it's merged.

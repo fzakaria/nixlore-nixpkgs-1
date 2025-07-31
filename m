@@ -1,15 +1,24 @@
-From: "SergioRibera" <SergioRibera@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplemoji: init at 0.2.0
-Date: Sat, 19 Jul 2025 21:38:07 +0000
-Message-ID: <320146.closed.1752961087@nixpkgs.nixlore.dev>
-In-Reply-To: <320146@nixpkgs.nixlore.dev>
-References: <320146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: fix building with llvm
+Date: Thu, 31 Jul 2025 02:52:58 +0000
+Message-ID: <320432.rc2244235010@nixpkgs.nixlore.dev>
+In-Reply-To: <320432.patch.2c03b1023250@nixpkgs.nixlore.dev>
+References: <320432@nixpkgs.nixlore.dev> <320432.patch.2c03b1023250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146
-X-GitHub-Login: SergioRibera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#discussion_r2244235010
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -248,7 +256,16 @@ in stdenv.mkDerivation (finalAttrs: {
+>  
+>    buildInputs = [ openssl ]
+>      ++ optionals stdenv.isDarwin [ libiconv Security ]
+> -    ++ optional (!withBundledLLVM) llvmShared;
+> +    ++ optional (!withBundledLLVM) llvmShared.lib
+> +    ++ optional (useLLVM && !withBundledLLVM) [
+
+Oh, no. Should be `optionals` here.

@@ -1,20 +1,29 @@
-From: "wjjunyor" <wjjunyor@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/onlyoffice: Fails to Activate Only Office
-Date: Sat, 19 Jul 2025 13:54:43 +0000
-Message-ID: <384842.c3092364046@nixpkgs.nixlore.dev>
-In-Reply-To: <384842@nixpkgs.nixlore.dev>
-References: <384842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpat: init at 1.3.0
+Date: Thu, 31 Jul 2025 06:38:30 +0000
+Message-ID: <384907.rc2244483177@nixpkgs.nixlore.dev>
+In-Reply-To: <384907.patch.ba8ec9a36d0f@nixpkgs.nixlore.dev>
+References: <384907@nixpkgs.nixlore.dev> <384907.patch.ba8ec9a36d0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384842#issuecomment-3092364046
-X-GitHub-Login: wjjunyor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384907#discussion_r2244483177
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- 
-> What fix did you apply locally?
+> diff --git a/pkgs/by-name/mc/mcpat/package.nix b/pkgs/by-name/mc/mcpat/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pname = "mcpat";
+> +  version = "1.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "HewlettPackard";
+> +    repo = "mcpat";
+> +    tag = "v${version}";
+> +    sha256 = "sha256-sr7H2vBOTyI59d3itVNqRVy1fR/83ZrTGl5s4I+g0Tw=";
 
-[Fix](https://github.com/WCBRpar/nixpkgs/commit/edb0191cb7de57b7272e13212faeb15ec6370c8d)
-
---- OnlyOffice module sets headers concurrently - just fixed add_header with more_set_headers:
+```suggestion
+    hash = "sha256-sr7H2vBOTyI59d3itVNqRVy1fR/83ZrTGl5s4I+g0Tw=";
+```

@@ -1,15 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Package_=E2=80=98dpkg-1.22.19=E2=80=99_is_marked_as_broken,?= =?utf-8?q?_refusing_to_evaluate.?=
-Date: Thu, 31 Jul 2025 14:50:46 +0000
-Message-ID: <421057.closed.1753973446@nixpkgs.nixlore.dev>
-In-Reply-To: <421057@nixpkgs.nixlore.dev>
-References: <421057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: enable DNSTAP
+Date: Thu, 31 Jul 2025 15:14:07 +0000
+Message-ID: <421513.merged.1753974847@nixpkgs.nixlore.dev>
+In-Reply-To: <421513@nixpkgs.nixlore.dev>
+References: <421513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421057
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421513
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 48b036d0c6fb3d369ba2d49eb4cb8206c54f0d10.

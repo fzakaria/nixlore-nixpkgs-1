@@ -1,15 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustc: 1.86.0 -> 1.87.0
-Date: Thu, 31 Jul 2025 11:25:41 +0000
-Message-ID: <407444.c3139554125@nixpkgs.nixlore.dev>
-In-Reply-To: <407444@nixpkgs.nixlore.dev>
-References: <407444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nix-prefetch-scripts: add nix-prefetch-fossil
+Date: Thu, 31 Jul 2025 17:49:46 +0000
+Message-ID: <407091.c3140853286@nixpkgs.nixlore.dev>
+In-Reply-To: <407091@nixpkgs.nixlore.dev>
+References: <407091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407444#issuecomment-3139554125
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407091#issuecomment-3140853286
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(When we really need a newer Rust version on stable, e.g. to build browsers, it's added as a new, versioned attribute.)
+```
+pkgs/build-support/fetchfossil/nix-prefetch-fossil:
+        Wrong line endings or no final newline
+        18: Trailing whitespace
+```
+
+Please fix, @siraben.

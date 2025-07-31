@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] amazon-qldb-shell: drop
-Date: Thu, 31 Jul 2025 11:07:25 +0000
-Message-ID: <410413.closed.1753960045@nixpkgs.nixlore.dev>
+Date: Thu, 31 Jul 2025 11:07:28 +0000
+Message-ID: <410413.reopened.1753960048@nixpkgs.nixlore.dev>
 In-Reply-To: <410413@nixpkgs.nixlore.dev>
 References: <410413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

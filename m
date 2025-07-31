@@ -1,15 +1,60 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extract-dtb: init at 1.2.3
-Date: Thu, 31 Jul 2025 08:08:57 +0000
-Message-ID: <423755.c3138966494@nixpkgs.nixlore.dev>
-In-Reply-To: <423755@nixpkgs.nixlore.dev>
-References: <423755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stackprinter: init at 0.2.12
+Date: Thu, 31 Jul 2025 11:04:41 +0000
+Message-ID: <423924.c3139491410@nixpkgs.nixlore.dev>
+In-Reply-To: <423924@nixpkgs.nixlore.dev>
+References: <423924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423755#issuecomment-3138966494
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423924#issuecomment-3139491410
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-one who use extract-dtb must have interests on this pr: a nixos-module that support  out-of-tree boards without patching kernel source, see https://github.com/NixOS/nixpkgs/pull/403746
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423924`
+Commit: `6ee60ec750bd1f331a32d99c463048eaa941dcb3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.stackprinter
+- python312Packages.stackprinter.dist
+- python313Packages.stackprinter
+- python313Packages.stackprinter.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.stackprinter
+- python312Packages.stackprinter.dist
+- python313Packages.stackprinter
+- python313Packages.stackprinter.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.stackprinter
+- python312Packages.stackprinter.dist
+- python313Packages.stackprinter
+- python313Packages.stackprinter.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.stackprinter
+- python312Packages.stackprinter.dist
+- python313Packages.stackprinter
+- python313Packages.stackprinter.dist

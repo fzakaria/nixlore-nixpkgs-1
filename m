@@ -1,55 +1,93 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
-Date: Wed, 30 Jul 2025 15:05:37 +0000
-Message-ID: <419487.c3136758138@nixpkgs.nixlore.dev>
-In-Reply-To: <419487@nixpkgs.nixlore.dev>
-References: <419487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshwifty: init at 0.4.0-beta-release
+Date: Thu, 31 Jul 2025 00:19:27 +0000
+Message-ID: <419484.c3138202318@nixpkgs.nixlore.dev>
+In-Reply-To: <419484@nixpkgs.nixlore.dev>
+References: <419484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#issuecomment-3136758138
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419484#issuecomment-3138202318
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Review 1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- We can remove the use of `let` bindings entirely by just moving the `sshwifty-ui` drv into the main one.
+- `buildGoModule` has support for `finalAttrs` so lets use that.
+- The license is AGPL3+ not AGPL3 only. (from `LICENSE.md`)
+- Please do the integration tests on your end to make sure this didn't cause a regression anywhere.
 
-Command: `nixpkgs-review pr 419487`
+``` diff
+diff --git a/pkgs/by-name/ss/sshwifty/package.nix b/pkgs/by-name/ss/sshwifty/package.nix
+index 4bf22ea6bf57..67773bd184e6 100644
+--- a/pkgs/by-name/ss/sshwifty/package.nix
++++ b/pkgs/by-name/ss/sshwifty/package.nix
+@@ -5,20 +5,20 @@
+   fetchFromGitHub,
+   go,
+ }:
+-
+-let
++buildGoModule (finalAttrs: {
++  pname = "sshwifty";
+   version = "0.3.25-beta-release";
 
-Logs: https://github.com/jwillikers/nixpkgs-review-gha/actions/runs/16626248229
++  src = fetchFromGitHub {
++    owner = "nirui";
++    repo = "sshwifty";
++    tag = finalAttrs.version;
++    hash = "sha256-gcr/l3fV7s1cwoTGrdMiT1JyxxQOGLrY1qHOBt9oy3w=";
++  };
++
+   sshwifty-ui = buildNpmPackage {
+     pname = "sshwifty-ui";
+-    inherit version;
+-
+-    src = fetchFromGitHub {
+-      owner = "nirui";
+-      repo = "sshwifty";
+-      tag = version;
+-      hash = "sha256-gcr/l3fV7s1cwoTGrdMiT1JyxxQOGLrY1qHOBt9oy3w=";
+-    };
++    inherit (finalAttrs) version src;
 
----
-### `x86_64-linux`
+     npmDepsHash = "sha256-Suo678zynlRqcsY5G0LL4hailRjyi7TWwO5Xs3ACKKI=";
 
-  :fast_forward: 2 packages blacklisted:
+@@ -31,17 +31,15 @@ let
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+     nativeBuildInputs = [ go ];
+   };
+-in
+-buildGoModule rec {
+-  pname = "sshwifty";
+-  inherit version;
 
-  :white_check_mark: 2 packages built:
+-  src = sshwifty-ui + "/lib/node_modules/sshwifty-ui";
++  postPatch = ''
++     cp -r ${finalAttrs.sshwifty-ui}/lib/node_modules/sshwifty-ui/* .
++  '';
 
-- timekpr
-- timekpr.dist
+   vendorHash = "sha256-tmbAsN0T1rXGvLWlx7c7AKnq4dquSPmfjaRxn3+ve+k=";
 
----
-### `aarch64-linux`
+   ldflags = [
+-    "-s -w -X github.com/nirui/sshwifty/application.version=${version}"
++    "-s -w -X github.com/nirui/sshwifty/application.version=${finalAttrs.version}"
+   ];
 
-  :fast_forward: 2 packages blacklisted:
+   postInstall = ''
+@@ -51,9 +49,9 @@ buildGoModule rec {
+   meta = {
+     description = "WebSSH & WebTelnet client";
+     homepage = "https://github.com/nirui/sshwifty";
+-    license = lib.licenses.agpl3Only;
++    license = lib.licenses.agpl3Plus;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ ungeskriptet ];
+     mainProgram = "sshwifty";
+   };
+-}
++})
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- timekpr
-- timekpr.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```

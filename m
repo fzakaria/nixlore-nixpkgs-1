@@ -1,15 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] amazon-qldb-shell: drop
-Date: Wed, 30 Jul 2025 12:39:10 +0000
-Message-ID: <410413.c3136135548@nixpkgs.nixlore.dev>
-In-Reply-To: <410413@nixpkgs.nixlore.dev>
-References: <410413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskbook: init at 0.3.0
+Date: Thu, 31 Jul 2025 05:46:06 +0000
+Message-ID: <410126.c3138632460@nixpkgs.nixlore.dev>
+In-Reply-To: <410126@nixpkgs.nixlore.dev>
+References: <410126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410413#issuecomment-3136135548
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410126#issuecomment-3138632460
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank conflicts resolved again
+Maintainer commit should precede the package commit, do a rebase

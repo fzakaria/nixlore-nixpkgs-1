@@ -1,15 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {ico,lib{applewm,dmx,fontenc,fs}}: refactor and move to pkgs/by-name from xorg namespace
-Date: Thu, 31 Jul 2025 19:40:43 +0000
-Message-ID: <415036.c3141140456@nixpkgs.nixlore.dev>
-In-Reply-To: <415036@nixpkgs.nixlore.dev>
-References: <415036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/go-away: init module
+Date: Thu, 31 Jul 2025 23:24:51 +0000
+Message-ID: <414594.rc2246563275@nixpkgs.nixlore.dev>
+In-Reply-To: <414594.patch.48d1e4c31ddb@nixpkgs.nixlore.dev>
+References: <414594@nixpkgs.nixlore.dev> <414594.patch.48d1e4c31ddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415036#issuecomment-3141140456
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414594#discussion_r2246563275
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers can someone check that `libapplewm` works properly?
+> diff --git a/nixos/modules/services/networking/go-away.nix b/nixos/modules/services/networking/go-away.nix
+> @@ -0,0 +1,257 @@
+> [...]
+> +
+> +  config = lib.mkIf (enabledInstances != { }) {
+> +    environment.etc = lib.mapAttrs' (
+> +      name: instance:
+> +      lib.nameValuePair (policyEtcPath name) ({
+> +        source = policyFile name instance;
+> +      })
+> +    ) enabledInstances;
+
+I don't think there's a need to write this to /etc, passing it in ExecStart should be enough. Unless of course go-aways supports service reloading with a full restart, then we can do the same thing as with the Nginx module.

@@ -1,27 +1,45 @@
-From: "ruffsl" <ruffsl@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Wed, 30 Jul 2025 14:36:38 +0000
-Message-ID: <406725.rc2242926347@nixpkgs.nixlore.dev>
-In-Reply-To: <406725.rc2203459723@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev> <406725.rc2203459723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
+Date: Thu, 31 Jul 2025 06:27:32 +0000
+Message-ID: <406568.c3138710579@nixpkgs.nixlore.dev>
+In-Reply-To: <406568@nixpkgs.nixlore.dev>
+References: <406568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2242926347
-X-GitHub-Login: ruffsl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#issuecomment-3138710579
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/nordvpn/package.nix b/pkgs/by-name/no/nordvpn/package.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +        ];
-> +
-> +      });
-> +    })
-> +  ];
-> +
-> +  # libxml2 2.14.[0-4] breaks daemon
-> +  libxml2' = libxml2.overrideAttrs (oldAttrs: {
+Bisect says fc2c3507992c3e5c6d9e260f9a727576e553dd0c `cudaPackages: fix package set leakage` introduced a minor eval failure as missing attribute dereference:
+```
+$ nix eval --impure --expr 'with import ./. {}; cudaPackages_11_0.tests.test-opencv-then-torch.buildCommand'
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+error:
+       … while evaluating the attribute 'tests.test-opencv-then-torch.buildCommand'
+         at /tmp/nb/nixpkgs/pkgs/build-support/trivial-builders/default.nix:80:17:
+           79|         enableParallelBuilding = true;
+           80|         inherit buildCommand name;
+             |                 ^
+           81|         passAsFile = [ "buildCommand" ] ++ (derivationArgs.passAsFile or [ ]);
 
-Looks like we're tracking staging now, so this can be simplified!
+       … while calling the 'getAttr' builtin
+         at <nix/derivation-internal.nix>:50:17:
+           49|     value = commonAttrs // {
+           50|       outPath = builtins.getAttr outputName strict;
+             |                 ^
+           51|       drvPath = strict.drvPath;
+
+       … while calculating requiredPythonModules for python3.13-torch-2.7.1:
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: attribute 'cuda_nvcc' missing
+       at /tmp/nb/nixpkgs/pkgs/development/python-modules/triton/default.nix:144:44:
+          143|       TRITON_NVDISASM_PATH = lib.getExe' cudaPackages.cuda_nvdisasm "nvdisasm";
+          144|       TRITON_CUDACRT_PATH = lib.getInclude cudaPackages.cuda_nvcc;
+             |                                            ^
+          145|       TRITON_CUDART_PATH = lib.getInclude cudaPackages.cuda_cudart;
+```

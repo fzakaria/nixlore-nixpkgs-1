@@ -1,16 +1,30 @@
 From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] claude-usage-monitor: init at 1.0.19-unstable-2024-06-30
-Date: Thu, 31 Jul 2025 04:33:01 +0000
-Message-ID: <421816.c3138529888@nixpkgs.nixlore.dev>
-In-Reply-To: <421816@nixpkgs.nixlore.dev>
-References: <421816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcsmanager: init at 10.7.1; mcsmanager-zip-tools: init at 1.0; mcsmanager-pty: init at 1.5.1
+Date: Thu, 31 Jul 2025 05:19:57 +0000
+Message-ID: <421595.c3138593681@nixpkgs.nixlore.dev>
+In-Reply-To: <421595@nixpkgs.nixlore.dev>
+References: <421595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421816#issuecomment-3138529888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421595#issuecomment-3138593681
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zvictor hope you don't mind, I went and created a new PR to follow guidelines, and clean and update the package a little bit.
-If you agree, we can push efforts towards that one and close this.
+## `nixpkgs-review` result for [#421595](https://github.com/NixOS/nixpkgs/pull/421595)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 421595`
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/16640434913
+
+---
+### `x86_64-linux`
+
+ :white_check_mark: 3 packages built:
+
+- mcsmanager
+- mcsmanager-pty
+- mcsmanager-zip-tools

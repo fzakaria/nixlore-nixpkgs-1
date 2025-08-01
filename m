@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] vtk: 9.2.6 -> 9.4.2
-Date: Tue, 29 Jul 2025 03:11:10 +0000
-Message-ID: <385080.closed.1753758670@nixpkgs.nixlore.dev>
-In-Reply-To: <385080@nixpkgs.nixlore.dev>
-References: <385080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kulala-ls: init at 1.9.0
+Date: Fri, 01 Aug 2025 01:12:53 +0000
+Message-ID: <385105.c3141815648@nixpkgs.nixlore.dev>
+In-Reply-To: <385105@nixpkgs.nixlore.dev>
+References: <385105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385080
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385105#issuecomment-3141815648
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 385105`
+Commit: `061de180a770177047dd1ab7f4fece794018d768`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kulala-ls

@@ -1,27 +1,35 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] honey-home: init at 0-unstable-2022-10-25
-Date: Fri, 01 Aug 2025 11:35:03 +0000
-Message-ID: <410606.rc2247758626@nixpkgs.nixlore.dev>
-In-Reply-To: <410606.rc2247710429@nixpkgs.nixlore.dev>
-References: <410606@nixpkgs.nixlore.dev> <410606.rc2247710429@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 11:40:58 +0000
+Message-ID: <410606.c3144282392@nixpkgs.nixlore.dev>
+In-Reply-To: <410606@nixpkgs.nixlore.dev>
+References: <410606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#discussion_r2247758626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#issuecomment-3144282392
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/honey-home/package.nix b/pkgs/by-name/ho/honey-home/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    }).overrideAttrs
-> +      (_: {
-> +        GIT_CONFIG_COUNT = 1;
-> +        GIT_CONFIG_KEY_0 = "url.https://github.com/.insteadOf";
-> +        GIT_CONFIG_VALUE_0 = "git@github.com:";
-> +      });
-> +
-> +  patches = [ ./fix-build.patch ];
+## `nixpkgs-review` result
 
-Did what you recommended.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 410606`
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16674022863
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- honey-home
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- honey-home

@@ -1,31 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.modules: init `mkAliasDefinitionsWith`; simplify `doRename`; add `withLocation`
-Date: Fri, 01 Aug 2025 12:03:09 +0000
-Message-ID: <405317.rc2247806462@nixpkgs.nixlore.dev>
-In-Reply-To: <405317.rc2247677640@nixpkgs.nixlore.dev>
-References: <405317@nixpkgs.nixlore.dev> <405317.rc2247677640@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3.pkgs.pygobject3:_3.50.0_=E2=86=92_3.52.?= =?utf-8?q?3?=
+Date: Fri, 01 Aug 2025 20:30:57 +0000
+Message-ID: <405204.c3145697045@nixpkgs.nixlore.dev>
+In-Reply-To: <405204@nixpkgs.nixlore.dev>
+References: <405204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405317#discussion_r2247806462
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405204#issuecomment-3145697045
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -1424,20 +1424,118 @@ let
-> [...]
-> +    which preserves the option's _overall_ override priority.
-> +
-> +    :::
-> +
-> +    :::{.caution}
-> +
-> +    Transferring definitions to an option with a different `type` may result in
-> +    the unexpected merge semantics.
-
-> The origin's type is largely or completely ignored, isn't it?
-
-Yes, completely ignored. That's what this documentation is attempting to convey to potentially unaware users.
-
-To users less familiar with the module system, it may not be obvious that copying definitions behaves differently to copying an already merged value.
+It would be nice to land this. Having an out of date version of pygobject is breaking `pympress`. See https://github.com/NixOS/nixpkgs/pull/430211 for details.

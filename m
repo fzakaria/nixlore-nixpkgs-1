@@ -1,17 +1,21 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] {ico,lib{applewm,dmx,fontenc,fs}}: refactor and move to pkgs/by-name from xorg namespace
-Date: Fri, 01 Aug 2025 06:09:17 +0000
-Message-ID: <415036.c3142604903@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 10:33:32 +0000
+Message-ID: <415036.c3144092819@nixpkgs.nixlore.dev>
 In-Reply-To: <415036@nixpkgs.nixlore.dev>
 References: <415036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415036#issuecomment-3142604903
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415036#issuecomment-3144092819
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/darwin-maintainers can someone check that `libapplewm` works properly?
+ok cherry-picked all commits on unstable and:
+- build them again (except libapplewm because i don't have apple hardware or software)
+- checked them with nix-check-deps and nixpgks-hammer
+- ran the test if it had one
+- ran the updatescript
 
-Builds fine on aarch64-darwin with sandbox enabled
+so all should be working

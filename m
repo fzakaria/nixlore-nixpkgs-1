@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] honey-home: init at 0-unstable-2022-10-25
-Date: Fri, 01 Aug 2025 11:26:21 +0000
-Message-ID: <410606.rc2247744035@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 11:35:03 +0000
+Message-ID: <410606.rc2247758626@nixpkgs.nixlore.dev>
 In-Reply-To: <410606.rc2247710429@nixpkgs.nixlore.dev>
 References: <410606@nixpkgs.nixlore.dev> <410606.rc2247710429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#discussion_r2247744035
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#discussion_r2247758626
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patches = [ ./fix-build.patch ];
 
-Fair enough just add a comment explaining what the patch does at least.
+Did what you recommended.

@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: enable DNSTAP
-Date: Thu, 31 Jul 2025 15:14:07 +0000
-Message-ID: <421513.merged.1753974847@nixpkgs.nixlore.dev>
-In-Reply-To: <421513@nixpkgs.nixlore.dev>
-References: <421513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.viser: init at 1.0.0, python3Packages.yourdfpy: init at 0.0.58, python3Packages.plyfile: 1.0.2 -> 1.1.2, python3Packages.robot-descriptions: init at 1.2.0
+Date: Fri, 01 Aug 2025 12:42:13 +0000
+Message-ID: <421548.rc2247881935@nixpkgs.nixlore.dev>
+In-Reply-To: <421548.patch.812639ec00bf@nixpkgs.nixlore.dev>
+References: <421548@nixpkgs.nixlore.dev> <421548.patch.812639ec00bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421513
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421548#discussion_r2247881935
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48b036d0c6fb3d369ba2d49eb4cb8206c54f0d10.
+> diff --git a/pkgs/development/python-modules/robot-descriptions/default.nix b/pkgs/development/python-modules/robot-descriptions/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  pname = "robot-descriptions";
+> +  version = "1.20.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "robot-descriptions";
+> +    repo = "robot_descriptions.py";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```

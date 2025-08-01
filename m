@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.desktop_notifications: init at 0.106.1
-Date: Fri, 01 Aug 2025 08:26:28 +0000
-Message-ID: <419914.c3143706052@nixpkgs.nixlore.dev>
-In-Reply-To: <419914@nixpkgs.nixlore.dev>
-References: <419914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ao3downloader: init at 2025.6.1
+Date: Fri, 01 Aug 2025 15:36:27 +0000
+Message-ID: <419739.merged.1754062587@nixpkgs.nixlore.dev>
+In-Reply-To: <419739@nixpkgs.nixlore.dev>
+References: <419739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419914#issuecomment-3143706052
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419739
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5728
+Merged into master as 224e4e53067e3f09471826c320bb4c3f8e4e71bd.

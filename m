@@ -1,19 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshwifty: init at 0.4.0-beta-release
-Date: Thu, 31 Jul 2025 23:12:20 +0000
-Message-ID: <419484.r3077132420@nixpkgs.nixlore.dev>
-In-Reply-To: <419484@nixpkgs.nixlore.dev>
-References: <419484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
+Date: Fri, 01 Aug 2025 06:03:06 +0000
+Message-ID: <419487.c3142548615@nixpkgs.nixlore.dev>
+In-Reply-To: <419487@nixpkgs.nixlore.dev>
+References: <419487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419484#pullrequestreview-3077132420
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#issuecomment-3142548615
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't think it should be required, given that running as non-root will most likely mean that timekpr will only be able to manage processes running under that specific user.
 
-No further notes from me at this point.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+If it's not required, can we get this PR merged?

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.torch: Disable duplicate openmp inclusion
-Date: Fri, 01 Aug 2025 17:19:46 +0000
-Message-ID: <424873.merged.1754068786@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 17:21:08 +0000
+Message-ID: <424873.c3145263750@nixpkgs.nixlore.dev>
 In-Reply-To: <424873@nixpkgs.nixlore.dev>
 References: <424873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424873
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424873#issuecomment-3145263750
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cedae5a24c985d5ce9e1c52014d27f30a65cd6e4.
+Thank you @NickCao

@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: migrate doc comments
-Date: Fri, 30 May 2025 22:13:32 +0000
-Message-ID: <262987.closed.1748643212@nixpkgs.nixlore.dev>
-In-Reply-To: <262987@nixpkgs.nixlore.dev>
-References: <262987@nixpkgs.nixlore.dev>
+Subject: Re: Django 3 End-of-life
+Date: Fri, 01 Aug 2025 23:25:27 +0000
+Message-ID: <262907.closed.1754090727@nixpkgs.nixlore.dev>
+In-Reply-To: <262907@nixpkgs.nixlore.dev>
+References: <262907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262987
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262907
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

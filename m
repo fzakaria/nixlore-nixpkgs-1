@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib.mkEUI64Suffix: init
-Date: Wed, 30 Jul 2025 23:20:12 +0000
-Message-ID: <416086.c3138088260@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 08:29:33 +0000
+Message-ID: <416086.r3078236803@nixpkgs.nixlore.dev>
 In-Reply-To: <416086@nixpkgs.nixlore.dev>
 References: <416086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416086#issuecomment-3138088260
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416086#pullrequestreview-3078236803
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5724
+The implementation seems correct to me and and doc string is good.
+It could be useful to setup static addresses: flipping a bit in the address is quite annoying to do manually.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

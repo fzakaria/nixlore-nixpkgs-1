@@ -1,21 +1,18 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xw{info,ud}: refactor and migrate to pkgs/by-name from xorg namespace
-Date: Fri, 01 Aug 2025 10:55:51 +0000
-Message-ID: <415160.c3144163480@nixpkgs.nixlore.dev>
-In-Reply-To: <415160@nixpkgs.nixlore.dev>
-References: <415160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-bluetooth: unstable-2023-02-03 -> 0-unstable-2025-04-14
+Date: Fri, 01 Aug 2025 20:11:05 +0000
+Message-ID: <415180.c3145659458@nixpkgs.nixlore.dev>
+In-Reply-To: <415180@nixpkgs.nixlore.dev>
+References: <415180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415160#issuecomment-3144163480
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415180#issuecomment-3145659458
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok cherry-picked the commit on unstable and ran the following rudimentary checks again:
+Hey @MoritzBoehme, hope you're doing well.
+When you have a chance, could you take a look at the PR?
 
-- build it
-- checked it with nix-check-deps and nixpgks-hammer
-- ran the updatescript
-
-so all should be working
+Thanks for your time!

@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sestrella" <sestrella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.viser: init at 1.0.0, python3Packages.yourdfpy: init at 0.0.58, python3Packages.plyfile: 1.0.2 -> 1.1.2, python3Packages.robot-descriptions: init at 1.2.0
-Date: Fri, 01 Aug 2025 19:15:09 +0000
-Message-ID: <421548.r3080319836@nixpkgs.nixlore.dev>
-In-Reply-To: <421548@nixpkgs.nixlore.dev>
-References: <421548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] semantic-release: 24.2.5 -> 24.2.7
+Date: Fri, 01 Aug 2025 19:36:16 +0000
+Message-ID: <421091.c3145580477@nixpkgs.nixlore.dev>
+In-Reply-To: <421091@nixpkgs.nixlore.dev>
+References: <421091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421548#pullrequestreview-3080319836
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421091#issuecomment-3145580477
+X-GitHub-Login: sestrella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot rebase

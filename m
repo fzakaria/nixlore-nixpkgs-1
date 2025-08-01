@@ -1,17 +1,20 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clap-info: init at 1.2.2
-Date: Fri, 01 Aug 2025 00:30:07 +0000
-Message-ID: <423576.r3077238253@nixpkgs.nixlore.dev>
-In-Reply-To: <423576@nixpkgs.nixlore.dev>
-References: <423576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stirling-pdf 0.33.1 -> 1.0.2, license fixes
+Date: Fri, 01 Aug 2025 07:46:46 +0000
+Message-ID: <423606.r3078118266@nixpkgs.nixlore.dev>
+In-Reply-To: <423606@nixpkgs.nixlore.dev>
+References: <423606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423576#pullrequestreview-3077238253
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423606#pullrequestreview-3078118266
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Tested in out in my local install, seems to work flawlessly 👍🏼 
+Nice to see a more up-to-date version of this in nixpkgs 😁
+
+Reviewed-by: charludo <charludo@users.noreply.github.com>

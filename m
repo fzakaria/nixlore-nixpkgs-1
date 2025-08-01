@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargoSetupHook, rustc: Force frame pointers for !isx86_32
-Date: Thu, 31 Jul 2025 10:59:06 +0000
-Message-ID: <420797.c3139476319@nixpkgs.nixlore.dev>
-In-Reply-To: <420797@nixpkgs.nixlore.dev>
-References: <420797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalanche-cli: init at 1.9.2
+Date: Fri, 01 Aug 2025 01:02:45 +0000
+Message-ID: <420680.c3141795120@nixpkgs.nixlore.dev>
+In-Reply-To: <420680@nixpkgs.nixlore.dev>
+References: <420680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420797#issuecomment-3139476319
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420680#issuecomment-3141795120
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result for [#420680](https://github.com/NixOS/nixpkgs/pull/420680)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-420797-to-release-25.05 origin/release-25.05
-cd .worktree/backport-420797-to-release-25.05
-git switch --create backport-420797-to-release-25.05
-git cherry-pick -x e05a1a15ac32c6676e6a6e5e3e0f951d4b3d49b2 30f7a224325124241d2164e077ac83ae2c12cc9a
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420680`
+
+Logs: https://github.com/Iamanaws/nixpkgs-review-gha/actions/runs/16663347104
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- avalanche-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- avalanche-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- avalanche-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- avalanche-cli

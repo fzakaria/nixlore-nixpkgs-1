@@ -1,17 +1,29 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mcpo: init at 0.0.18
-Date: Fri, 01 Aug 2025 11:04:54 +0000
-Message-ID: <410836.c3144185465@nixpkgs.nixlore.dev>
-In-Reply-To: <410836@nixpkgs.nixlore.dev>
-References: <410836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honey-home: init at 0-unstable-2022-10-25
+Date: Fri, 01 Aug 2025 11:10:47 +0000
+Message-ID: <410606.rc2247709221@nixpkgs.nixlore.dev>
+In-Reply-To: <410606.patch.e055c89829cb@nixpkgs.nixlore.dev>
+References: <410606@nixpkgs.nixlore.dev> <410606.patch.e055c89829cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410836#issuecomment-3144185465
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#discussion_r2247709221
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following that up with I've updated this to 0.0.17 in my overlay which can be seen [here](https://github.com/DaRacci/nix-config/blob/4ac7faf90f53d1881e26f6523dcd54e5075b15d3/overlays/default.nix#L74-L83), note that this would depend on #429113 for mcp 1.12.2.
+> diff --git a/pkgs/by-name/ho/honey-home/package.nix b/pkgs/by-name/ho/honey-home/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  zip,
+> +  love,
+> +  imagemagick,
+> +  strip-nondeterminism,
+> +  copyDesktopItems,
+> +  fetchFromGitHub,
+> +  makeDesktopItem,
+> +  makeWrapper,
 
-Initial testing indicates that it works and i haven't had any issues yet
+```suggestion
+  makeBinaryWrapper,
+```

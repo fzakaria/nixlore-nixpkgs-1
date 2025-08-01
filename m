@@ -1,19 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abb-librws: init at 0-unstable-2023-02-22
-Date: Thu, 31 Jul 2025 05:50:55 +0000
-Message-ID: <417825.r3074054928@nixpkgs.nixlore.dev>
-In-Reply-To: <417825@nixpkgs.nixlore.dev>
-References: <417825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: 20250127.1 -> 20250512.1
+Date: Fri, 01 Aug 2025 15:02:20 +0000
+Message-ID: <417600.c3144880338@nixpkgs.nixlore.dev>
+In-Reply-To: <417600@nixpkgs.nixlore.dev>
+References: <417600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417825#pullrequestreview-3074054928
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417600#issuecomment-3144880338
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This should have been a new attribute name - now `abseil-cpp_202501` points to 202505….
 
-lgtm
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Various downstream consumers (like or-tools) are extremely picky about abseil-cpp versions, we shouldn't lie here.

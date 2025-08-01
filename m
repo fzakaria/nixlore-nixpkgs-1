@@ -1,29 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.viser: init at 1.0.0, python3Packages.yourdfpy: init at 0.0.58, python3Packages.plyfile: 1.0.2 -> 1.1.2, python3Packages.robot-descriptions: init at 1.2.0
-Date: Fri, 01 Aug 2025 12:47:29 +0000
-Message-ID: <421548.rc2247892533@nixpkgs.nixlore.dev>
-In-Reply-To: <421548.patch.ce831d3f9368@nixpkgs.nixlore.dev>
-References: <421548@nixpkgs.nixlore.dev> <421548.patch.ce831d3f9368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/trivial: update oldestSupportedRelease to 2505
+Date: Fri, 01 Aug 2025 13:44:42 +0000
+Message-ID: <421510.c3144647529@nixpkgs.nixlore.dev>
+In-Reply-To: <421510@nixpkgs.nixlore.dev>
+References: <421510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421548#discussion_r2247892533
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421510#issuecomment-3144647529
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yourdfpy/default.nix b/pkgs/development/python-modules/yourdfpy/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    trimesh
-> +    numpy
-> +    six
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest-cov
+I tried this pull request out locally, and I was able to reproduce the evaluation failure by running this command: `nix-build ci -A eval.full --argstr chunkSize 8000`. I then tried rebasing this pull request’s branch on the `master` branch. When I ran that same command on the rebased branch, the evaluation failure went away.
 
-```suggestion
-    pytest-cov-stub
-```
+I recommend pushing a new version of this pull request that’s been rebased on the `master` branch so we can check to see if there are any other CI failures.

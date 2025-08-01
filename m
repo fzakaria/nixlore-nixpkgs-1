@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.jjk.jjk: init at 0.8.1
-Date: Fri, 01 Aug 2025 08:26:24 +0000
-Message-ID: <419028.c3143705834@nixpkgs.nixlore.dev>
-In-Reply-To: <419028@nixpkgs.nixlore.dev>
-References: <419028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kardolus-chatgpt-cli: init at 1.8.4
+Date: Fri, 01 Aug 2025 15:33:29 +0000
+Message-ID: <418977.merged.1754062409@nixpkgs.nixlore.dev>
+In-Reply-To: <418977@nixpkgs.nixlore.dev>
+References: <418977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419028#issuecomment-3143705834
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418977
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5728
+Merged into master as 21b5bac91f57e5f0a04d6899522b683f784333b9.

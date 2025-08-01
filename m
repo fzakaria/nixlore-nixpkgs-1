@@ -1,23 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.torch: Disable duplicate openmp inclusion
-Date: Fri, 01 Aug 2025 17:22:03 +0000
-Message-ID: <424873.rc2248491575@nixpkgs.nixlore.dev>
-In-Reply-To: <424873.rc2248486104@nixpkgs.nixlore.dev>
-References: <424873@nixpkgs.nixlore.dev> <424873.rc2248486104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eddie: 2.24.4 -> 2.24.6
+Date: Fri, 01 Aug 2025 22:47:05 +0000
+Message-ID: <424968.c3145942226@nixpkgs.nixlore.dev>
+In-Reply-To: <424968@nixpkgs.nixlore.dev>
+References: <424968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424873#discussion_r2248491575
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424968#issuecomment-3145942226
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/optuna-dashboard/default.nix b/pkgs/development/python-modules/optuna-dashboard/default.nix
-> @@ -58,6 +58,12 @@ buildPythonPackage rec {
->      streamlit
->    ];
->  
-> +  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # AttributeError: module 'numpy' has no attribute 'float128' ==> not available on 64-bit Darwin
+## `nixpkgs-review` result
 
-Ah, I mentioned "64-bit" to make it explicit that 64 != 128
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424968`
+Commit: `cdd1f34595ac443dd1219ec2d32e4f1ccfc8a087`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- eddie

@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers/scripts/haskell: unify pkg set update into single commit
-Date: Thu, 31 Jul 2025 07:30:55 +0000
-Message-ID: <423221.c3138857021@nixpkgs.nixlore.dev>
-In-Reply-To: <423221@nixpkgs.nixlore.dev>
-References: <423221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogh: init at 361
+Date: Fri, 01 Aug 2025 00:38:32 +0000
+Message-ID: <423177.c3141749759@nixpkgs.nixlore.dev>
+In-Reply-To: <423177@nixpkgs.nixlore.dev>
+References: <423177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423221#issuecomment-3138857021
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#issuecomment-3141749759
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This caused an eval failure of `haskell.packages.ghc865Binary.exceptions` in `staging`. Proposed the fix as:
-- https://github.com/NixOS/nixpkgs/pull/429767
+@acid-bong Could you please approve if it looks good?  Thanks!

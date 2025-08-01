@@ -1,17 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "malmeloo" <malmeloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deskthing: init at 0.11.17
-Date: Thu, 31 Jul 2025 06:00:07 +0000
-Message-ID: <406532.r3074067086@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 12:35:05 +0000
+Message-ID: <406532.c3144436767@nixpkgs.nixlore.dev>
 In-Reply-To: <406532@nixpkgs.nixlore.dev>
 References: <406532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406532#pullrequestreview-3074067086
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406532#issuecomment-3144436767
+X-GitHub-Login: malmeloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some changes:
-- avoid using pname on meta
-- please squash/fixup the `deskthing: init` commits, so it only remains the maintainer commit + a simple pkg init commit
+Thanks for the feedback! I've applied your suggestions and bumped to 0.11.14 in the process.

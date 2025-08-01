@@ -1,29 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.viser: init at 1.0.0, python3Packages.yourdfpy: init at 0.0.58, python3Packages.plyfile: 1.0.2 -> 1.1.2, python3Packages.robot-descriptions: init at 1.2.0
-Date: Fri, 01 Aug 2025 19:14:55 +0000
-Message-ID: <421548.rc2248703487@nixpkgs.nixlore.dev>
-In-Reply-To: <421548.patch.812639ec00bf@nixpkgs.nixlore.dev>
-References: <421548@nixpkgs.nixlore.dev> <421548.patch.812639ec00bf@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 19:15:09 +0000
+Message-ID: <421548.r3080319836@nixpkgs.nixlore.dev>
+In-Reply-To: <421548@nixpkgs.nixlore.dev>
+References: <421548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421548#discussion_r2248703487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421548#pullrequestreview-3080319836
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/robot-descriptions/default.nix b/pkgs/development/python-modules/robot-descriptions/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    ];
-> +  };
-> +
-> +  pythonImportsCheck = [
-> +    "robot_descriptions"
-> +  ];
-> +
-> +  # This package need to download a lot of data at runtime
+Approved.
 
-```suggestion
-  # This package needs to download a lot of data at runtime
-```
+LGTM!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

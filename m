@@ -1,13 +1,13 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] honey-home: init at 0-unstable-2022-10-25
-Date: Fri, 01 Aug 2025 11:24:45 +0000
-Message-ID: <410606.rc2247741149@nixpkgs.nixlore.dev>
+Date: Fri, 01 Aug 2025 11:25:49 +0000
+Message-ID: <410606.rc2247743001@nixpkgs.nixlore.dev>
 In-Reply-To: <410606.rc2247709221@nixpkgs.nixlore.dev>
 References: <410606@nixpkgs.nixlore.dev> <410606.rc2247709221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#discussion_r2247741149
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#discussion_r2247743001
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  makeDesktopItem,
 > +  makeWrapper,
 
-How is that better in this case?
+This is the recommended way in the NixOS manual.

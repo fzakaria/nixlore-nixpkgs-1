@@ -1,15 +1,23 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "i-love-lean" <i-love-lean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 0.17.1 -> 0.20.2; refactor
-Date: Thu, 31 Jul 2025 13:45:15 +0000
-Message-ID: <417968.merged.1753969515@nixpkgs.nixlore.dev>
-In-Reply-To: <417968@nixpkgs.nixlore.dev>
-References: <417968@nixpkgs.nixlore.dev>
+Subject: Re: pam: Ability to enable systemd_loadkey
+Date: Sat, 02 Aug 2025 00:03:40 +0000
+Message-ID: <417965.c3146033053@nixpkgs.nixlore.dev>
+In-Reply-To: <417965@nixpkgs.nixlore.dev>
+References: <417965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417968
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417965#issuecomment-3146033053
+X-GitHub-Login: i-love-lean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3d47252552ce3514f0b5ec30b785a6c9dd03add.
+There actually is a fairly easy way to do this, for instance, for SDDM and KDE:
+```nix
+# The default /etc/pam.d/sddm-autologin doesn't invoke auth pam_kwallet5.so
+# Thus we need to manually do it with auth include sddm
+security.pam.services.sddm-autologin.text = pkgs.lib.mkBefore ''
+  auth optional ${pkgs.systemd}/lib/security/pam_systemd_loadkey.so
+  auth include sddm
+'';
+```

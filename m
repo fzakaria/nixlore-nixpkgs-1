@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angie: 1.9.1 -> 1.10.1
-Date: Sat, 02 Aug 2025 16:10:19 +0000
-Message-ID: <422574.c3146587897@nixpkgs.nixlore.dev>
-In-Reply-To: <422574@nixpkgs.nixlore.dev>
-References: <422574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tpm2: check kernel config if TCG_CRB is available
+Date: Sat, 02 Aug 2025 17:30:34 +0000
+Message-ID: <423032.c3146632004@nixpkgs.nixlore.dev>
+In-Reply-To: <423032@nixpkgs.nixlore.dev>
+References: <423032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422574#issuecomment-3146587897
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423032#issuecomment-3146632004
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin merge not permitted (#305350): 
-pkgs/servers/http/angie/default.nix is not in pkgs/by-name/
+@arianvp `boot.initrd.allowMissingModules`

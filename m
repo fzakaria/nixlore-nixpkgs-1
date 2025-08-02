@@ -1,17 +1,35 @@
-From: "JohnTitor" <JohnTitor@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.desktop_notifications: init at 0.106.1
-Date: Sat, 02 Aug 2025 00:02:41 +0000
-Message-ID: <419914.r3080794954@nixpkgs.nixlore.dev>
-In-Reply-To: <419914@nixpkgs.nixlore.dev>
-References: <419914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlux: init at 0.1.8
+Date: Sat, 02 Aug 2025 12:21:48 +0000
+Message-ID: <420004.c3146471259@nixpkgs.nixlore.dev>
+In-Reply-To: <420004@nixpkgs.nixlore.dev>
+References: <420004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419914#pullrequestreview-3080794954
-X-GitHub-Login: JohnTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420004#issuecomment-3146471259
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: JohnTitor <JohnTitor@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 420004`
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/16693491885
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprlux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprlux

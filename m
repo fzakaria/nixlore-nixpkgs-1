@@ -1,73 +1,50 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "goyalyashpal" <goyalyashpal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsolv: 0.7.33 -> 0.7.34
-Date: Sat, 02 Aug 2025 14:13:05 +0000
-Message-ID: <423370.r3081055261@nixpkgs.nixlore.dev>
-In-Reply-To: <423370@nixpkgs.nixlore.dev>
-References: <423370@nixpkgs.nixlore.dev>
+Subject: Re: Doc: Address huge size of nixpkgs repo & `.git/` & how to offset that
+Date: Sat, 02 Aug 2025 19:43:05 +0000
+Message-ID: <423262.c3146690497@nixpkgs.nixlore.dev>
+In-Reply-To: <423262@nixpkgs.nixlore.dev>
+References: <423262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423370#pullrequestreview-3081055261
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423262#issuecomment-3146690497
+X-GitHub-Login: goyalyashpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `git clone --filter=blob:none ...`
+> \- @ eclairevoyant _at https://github.com/NixOS/nixpkgs/issues/423262#issuecomment-3047206216_
+```shell
+git clone --verbose --branch main --filter=blob:none ...
+```
+i just did ran above mentioned command today, and wow, it seems that:
+* it's _just like_ `git clone --depth 1` in the sense that:
+  * it doesn't downloads the patch / diff of the commits, only their metadata.
+  * all the files at head are downloaded (not confirmed):
+    _i thought that the "blob" thing is referring to blob files_
+* it's _much better_ than shallow as it can fetch those diffs when needed.  and quoting others, it avoids its pitfalls.
+* the "fetch diffs" happens automatically when scrolling through the commits panel in lazygit, i didn't figure out how to do it via which command in vanilla CLI git.
 
-The upstream changes appear quite harmless to me. Only 4 commits, adding 1 new feature.
+[single-branch]: https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---no-single-branch "Git - git-clone Documentation"
+[git-clone]: https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---filterfilter-spec "Git - git-clone Documentation"
+[git-rev-list]: https://git-scm.com/docs/git-rev-list#Documentation/git-rev-list.txt---filterfilter-spec "Git - git-rev-list Documentation"
+[remote add]: https://git-scm.com/docs/git-remote#Documentation/git-remote.txt-add "Git - git-remote Documentation"
+[remote set-branches]: https://git-scm.com/docs/git-remote#Documentation/git-remote.txt-set-branches "Git - git-remote Documentation"
 
-## `nixpkgs-review` result
+git official documentation is _VERY DENSE_ in its terminologies sometimes.  _"filter blob"_[git-clone] and [git-rev-list] lol, never specifies what kind of blobs it's talking about.  maybe it was unique back in the day, but nowadays, a git repo contains _all sorts of_ blobs even in its sources.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+the entry in `.git/config` corresponding to the remote added with above command looks like follows:
 
-Command: `nixpkgs-review pr 423370`
-Commit: `01294e0ff50a17adf2d95a41f1be38242aa89bc5`
+* note the `promisor` and `partialclonefilter` keys.
+* ```properties
+  [remote "origin"]
+  	url = https://github.com/***.git
+  	fetch = +refs/heads/***:refs/remotes/origin/***
+  	promisor = true
+  	partialclonefilter = blob:none
+  
+  ```
+----
+p.s.:
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 41 packages built:
-
-- dnf-plugins-core (python313Packages.dnf-plugins-core)
-- dnf-plugins-core.man (python313Packages.dnf-plugins-core.man)
-- dnf4
-- dnf4.man
-- dnf4.py
-- dnf5
-- dnf5.man
-- libdnf
-- libdnf.dev
-- libdnf.py (python313Packages.libdnf, python313Packages.libdnf.dev, python313Packages.libdnf.py)
-- libmamba
-- libsolv
-- mamba-cpp
-- microdnf
-- micromamba
-- python312Packages.conda
-- python312Packages.conda-libmamba-solver
-- python312Packages.conda-libmamba-solver.dist
-- python312Packages.conda.dist
-- python312Packages.dnf-plugins-core
-- python312Packages.dnf-plugins-core.man
-- python312Packages.dnf4
-- python312Packages.dnf4.man
-- python312Packages.dnf4.py
-- python312Packages.libdnf (python312Packages.libdnf.dev, python312Packages.libdnf.py)
-- python312Packages.libmambapy
-- python312Packages.libmambapy.dist
-- python313Packages.conda
-- python313Packages.conda-libmamba-solver
-- python313Packages.conda-libmamba-solver.dist
-- python313Packages.conda.dist
-- python313Packages.dnf4
-- python313Packages.dnf4.man
-- python313Packages.dnf4.py
-- python313Packages.libmambapy
-- python313Packages.libmambapy.dist
-- rpm-ostree
-- rpm-ostree.dev
-- rpm-ostree.devdoc
-- rpm-ostree.man
-- tdnf
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+* it _seems_ that the functionality of  `--track` flag (i.e. setting the `fetch`es correctly) from `git [remote add]` in `git clone` is partially accomplished by `--[single-branch]` flag

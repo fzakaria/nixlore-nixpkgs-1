@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/trivial: update oldestSupportedRelease to 2505
-Date: Sat, 02 Aug 2025 09:10:09 +0000
-Message-ID: <421510.merged.1754125809@nixpkgs.nixlore.dev>
-In-Reply-To: <421510@nixpkgs.nixlore.dev>
-References: <421510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-export: init at 1.0.5
+Date: Sat, 02 Aug 2025 09:13:36 +0000
+Message-ID: <421159.rc2249179060@nixpkgs.nixlore.dev>
+In-Reply-To: <421159.rc2249170264@nixpkgs.nixlore.dev>
+References: <421159@nixpkgs.nixlore.dev> <421159.rc2249170264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421510
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421159#discussion_r2249179060
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59dd2e527d4ccc18fd9f8f773ccd0f2b4f43b980.
+> diff --git a/pkgs/by-name/pr/protonmail-export/package.nix b/pkgs/by-name/pr/protonmail-export/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  buildInputs = [
+> +    fmt
+> +    catch2
+> +    cxxopts
+> +  ];
+> +
+> +  postInstall = ''
+> +    install -Dm644 $out/bin/proton-mail-export${stdenv.hostPlatform.extensions.library} -t $out/lib
+
+~~Yeah, should it go in $out/lib instead?~~ Ah, I know what you mean now.

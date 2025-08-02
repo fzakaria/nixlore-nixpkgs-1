@@ -1,15 +1,17 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] generic-builder: optimize - reduce execve calls when sourcing
-Date: Sat, 02 Aug 2025 14:56:11 +0000
-Message-ID: <417132.c3146551209@nixpkgs.nixlore.dev>
+Date: Sat, 02 Aug 2025 21:21:40 +0000
+Message-ID: <417132.c3146730459@nixpkgs.nixlore.dev>
 In-Reply-To: <417132@nixpkgs.nixlore.dev>
 References: <417132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417132#issuecomment-3146551209
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417132#issuecomment-3146730459
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@terlar I was probably unclear about this, the issue is that the failure hook is called and nix-shell immediately exits, the shell environment isn't entered.
+I proposed a fix for `$NIX_BUILD_TOP` not being a directory in the `dumpVars` function.
+
+- https://github.com/NixOS/nixpkgs/pull/430464

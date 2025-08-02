@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok 3.19.1 -> 3.22.1
-Date: Fri, 01 Aug 2025 05:25:18 +0000
-Message-ID: <409166.c3142217267@nixpkgs.nixlore.dev>
-In-Reply-To: <409166@nixpkgs.nixlore.dev>
-References: <409166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: bind ca-bundle to validate url on provisioning
+Date: Sat, 02 Aug 2025 20:20:46 +0000
+Message-ID: <409184.c3146706430@nixpkgs.nixlore.dev>
+In-Reply-To: <409184@nixpkgs.nixlore.dev>
+References: <409184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409166#issuecomment-3142217267
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409184#issuecomment-3146706430
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #430032
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5733

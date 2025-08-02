@@ -1,15 +1,15 @@
-From: "jzbor" <jzbor@users.noreply.github.com>
+From: "fridtjof" <fridtjof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: polyml
-Date: Tue, 29 Jul 2025 22:45:39 +0000
-Message-ID: <371924.closed.1753829139@nixpkgs.nixlore.dev>
-In-Reply-To: <371924@nixpkgs.nixlore.dev>
-References: <371924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tt-rss: update feed-icons handling
+Date: Sat, 02 Aug 2025 14:30:20 +0000
+Message-ID: <371761.c3146539582@nixpkgs.nixlore.dev>
+In-Reply-To: <371761@nixpkgs.nixlore.dev>
+References: <371761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371924
-X-GitHub-Login: jzbor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371761#issuecomment-3146539582
+X-GitHub-Login: fridtjof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Just bumped this and discovered an issue with the config as currently generated.

@@ -1,23 +1,17 @@
-From: "DavidPesticcio" <DavidPesticcio@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freac: fix codec support
-Date: Fri, 01 Aug 2025 18:32:39 +0000
-Message-ID: <387158.c3145423127@nixpkgs.nixlore.dev>
-In-Reply-To: <387158@nixpkgs.nixlore.dev>
-References: <387158@nixpkgs.nixlore.dev>
+Subject: Re: Unwritten style guides should be written
+Date: Sat, 02 Aug 2025 13:28:26 +0000
+Message-ID: <387072.c3146502276@nixpkgs.nixlore.dev>
+In-Reply-To: <387072@nixpkgs.nixlore.dev>
+References: <387072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387158#issuecomment-3145423127
-X-GitHub-Login: DavidPesticcio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-3146502276
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this makes sense, thanks for the effort!
+There is as with everything else in life a balance to strike: In either extreme you have 10 unrelated changes bunched together in a single PR, where any one of them risks blocking the merge. On the other extreme end is when a change is [salami-sliced](https://en.wikipedia.org/wiki/Salami_slicing_tactics)/split across 10 different PRs which each change a single line. In this extreme the intended overall change as a whole is totally lost for the reviewer.
 
-In it's current state freac does not work in any meaningful way - no codecs available.
-
-With this PR all the codecs listed work - as verified by me using the "meh" feature.
-
-Presently I don't see any reason why this PR should not be merged.
-
-As part of an ongoing process we can address each of the points you have raised - I would appreciate (need) some assistance though, if you are willing/able. :smile: :+1:
+I champion keeping PR scopes narrow as (1) a means to disincentivize nits, and to (2) focus the review and make each change easier to merge. This should result in higher code velocity. Whenever I get a request from a reviewer to fix something unrelated i usually go "sure" and split that of to a second PR.

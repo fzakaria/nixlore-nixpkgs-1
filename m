@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kardolus-chatgpt-cli: init at 1.8.4
-Date: Fri, 01 Aug 2025 15:33:29 +0000
-Message-ID: <418977.merged.1754062409@nixpkgs.nixlore.dev>
-In-Reply-To: <418977@nixpkgs.nixlore.dev>
-References: <418977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jetbrains: 2025.1.1 -> 2025.1.5
+Date: Sat, 02 Aug 2025 20:00:12 +0000
+Message-ID: <419026.c3146697494@nixpkgs.nixlore.dev>
+In-Reply-To: <419026@nixpkgs.nixlore.dev>
+References: <419026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418977
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419026#issuecomment-3146697494
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21b5bac91f57e5f0a04d6899522b683f784333b9.
+The aarch64 build failure should be addressed by #430439

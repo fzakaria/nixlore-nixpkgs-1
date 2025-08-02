@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.*: replace version checks
-Date: Fri, 01 Aug 2025 08:26:26 +0000
-Message-ID: <421842.c3143705934@nixpkgs.nixlore.dev>
-In-Reply-To: <421842@nixpkgs.nixlore.dev>
-References: <421842@nixpkgs.nixlore.dev>
+Subject: Re: nixos/open-webui: open-webui functions do not work if they require any deps outside of what the core app provides
+Date: Sat, 02 Aug 2025 01:43:51 +0000
+Message-ID: <422030.c3146105303@nixpkgs.nixlore.dev>
+In-Reply-To: <422030@nixpkgs.nixlore.dev>
+References: <422030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421842#issuecomment-3143705934
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422030#issuecomment-3146105303
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5728
+For the mean-time, you can use an override like this:
+```nix
+services.open-webui = {
+    ...
+    package = pkgs.open-webui.overrideAttrs (old: {
+      propagatedBuildInputs = old.propagatedBuildInputs ++ (with pkgs.python3Packages; [requests tiktoken...]);
+    });
+    ...
+};
+```

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: fix masked systemd service
-Date: Sun, 03 Aug 2025 22:53:40 +0000
-Message-ID: <396307.closed.1754261620@nixpkgs.nixlore.dev>
-In-Reply-To: <396307@nixpkgs.nixlore.dev>
-References: <396307@nixpkgs.nixlore.dev>
+Subject: Re: Remove CUDA 11?
+Date: Sun, 03 Aug 2025 23:12:57 +0000
+Message-ID: <396522.c3148763976@nixpkgs.nixlore.dev>
+In-Reply-To: <396522@nixpkgs.nixlore.dev>
+References: <396522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396522#issuecomment-3148763976
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yep! Just curious about the work I have ahead of me :)

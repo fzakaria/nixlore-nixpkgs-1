@@ -1,27 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plymouth-tpm2-totp: init
-Date: Sun, 03 Aug 2025 21:05:51 +0000
-Message-ID: <424861.rc2250135856@nixpkgs.nixlore.dev>
-In-Reply-To: <424861.rc2226082127@nixpkgs.nixlore.dev>
-References: <424861@nixpkgs.nixlore.dev> <424861.rc2226082127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 16.3.27 -> 16.3.31
+Date: Sun, 03 Aug 2025 22:38:43 +0000
+Message-ID: <424556.c3148745068@nixpkgs.nixlore.dev>
+In-Reply-To: <424556@nixpkgs.nixlore.dev>
+References: <424556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424861#discussion_r2250135856
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424556#issuecomment-3148745068
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/plymouth-tpm2-totp.nix b/nixos/modules/system/boot/plymouth-tpm2-totp.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    meta.maintainers = with lib.maintainers; [ majiir ];
-> +
-> +    assertions = [
-> +      {
-> +        assertion = cfg.enable -> config.boot.initrd.systemd.enable;
+## `nixpkgs-review` result
 
-Yep, that was redundant. Removed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 424556`
+Commit: `0c0a0e52ceea7e65955a4a26bd29a5c1487f1295`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jmol

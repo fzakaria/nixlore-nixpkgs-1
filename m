@@ -1,17 +1,27 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lixPackageSets.git: 2.94.0-pre-20250704_362bfd827f52 -> 2.94.0-pre-20250711_ae00b1298353
-Date: Sun, 03 Aug 2025 18:55:53 +0000
-Message-ID: <424775.r3082322684@nixpkgs.nixlore.dev>
-In-Reply-To: <424775@nixpkgs.nixlore.dev>
-References: <424775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lean-lsp-mcp: init at 0.6.0
+Date: Sun, 03 Aug 2025 20:18:29 +0000
+Message-ID: <424646.rc2250122085@nixpkgs.nixlore.dev>
+In-Reply-To: <424646.patch.e812b5f80fb7@nixpkgs.nixlore.dev>
+References: <424646@nixpkgs.nixlore.dev> <424646.patch.e812b5f80fb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424775#pullrequestreview-3082322684
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424646#discussion_r2250122085
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/leanclient/default.nix b/pkgs/development/python-modules/leanclient/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  build-system = [ poetry-core ];
+> +
+> +  dependencies = [
+> +    orjson
+> +    tqdm
+> +  ];
+> +
+> +  doCheck = true;
 
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+You're probably missing something here like pytest hooks ? Check other python derivations to get some inspiration!

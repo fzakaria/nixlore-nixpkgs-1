@@ -1,17 +1,30 @@
-From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] legendsviewer-next: init at 1.2.5
-Date: Thu, 31 Jul 2025 19:08:46 +0000
-Message-ID: <405918.c3141062531@nixpkgs.nixlore.dev>
-In-Reply-To: <405918@nixpkgs.nixlore.dev>
-References: <405918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dangerzone: init at 0.9.1
+Date: Sun, 03 Aug 2025 21:49:19 +0000
+Message-ID: <405920.c3148720500@nixpkgs.nixlore.dev>
+In-Reply-To: <405920@nixpkgs.nixlore.dev>
+References: <405920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405918#issuecomment-3141062531
-X-GitHub-Login: donottellmetonottellyou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405920#issuecomment-3148720500
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GGG-KILLER 
+## `nixpkgs-review` result
 
-@emaryn seems to have been deleted off of GitHub and their suggestions removed. Are there any other reviewers you would suggest? Thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 405920`
+Commit: `5bf206de9b65634918e150e8c333ca38058a3f89`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- dangerzone
+- dangerzone.dist
+- mazette
+- mazette.dist

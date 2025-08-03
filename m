@@ -1,8 +1,8 @@
 From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/netdata: fix claiming of instance
-Date: Sun, 03 Aug 2025 15:14:36 +0000
-Message-ID: <424409.closed.1754234076@nixpkgs.nixlore.dev>
+Date: Sun, 03 Aug 2025 15:26:39 +0000
+Message-ID: <424409.reopened.1754234799@nixpkgs.nixlore.dev>
 In-Reply-To: <424409@nixpkgs.nixlore.dev>
 References: <424409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

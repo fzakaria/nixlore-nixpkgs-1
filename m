@@ -1,15 +1,15 @@
-From: "angaz" <angaz@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esphome: riscv-esp needs pip
-Date: Sat, 02 Aug 2025 23:28:50 +0000
-Message-ID: <424905.c3146851463@nixpkgs.nixlore.dev>
-In-Reply-To: <424905@nixpkgs.nixlore.dev>
-References: <424905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amarok: 3.2.2 -> 3.3.1
+Date: Sun, 03 Aug 2025 18:33:04 +0000
+Message-ID: <424973.c3148620611@nixpkgs.nixlore.dev>
+In-Reply-To: <424973@nixpkgs.nixlore.dev>
+References: <424973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424905#issuecomment-3146851463
-X-GitHub-Login: angaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424973#issuecomment-3148620611
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I commented on the PR. I applied that PR to my own setup and I didn't have any issues.
+Alright, now it works. So if somebody would be interesting to take it over, that would be great so we can merge it with an active maintainer.

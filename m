@@ -1,29 +1,27 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
-Date: Sun, 03 Aug 2025 18:48:08 +0000
-Message-ID: <420043.rc2250091485@nixpkgs.nixlore.dev>
-In-Reply-To: <420043.patch.ee774bb6244c@nixpkgs.nixlore.dev>
-References: <420043@nixpkgs.nixlore.dev> <420043.patch.ee774bb6244c@nixpkgs.nixlore.dev>
+Date: Sun, 03 Aug 2025 18:48:57 +0000
+Message-ID: <420043.rc2250091776@nixpkgs.nixlore.dev>
+In-Reply-To: <420043.rc2178705760@nixpkgs.nixlore.dev>
+References: <420043@nixpkgs.nixlore.dev> <420043.rc2178705760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2250091485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2250091776
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -4,16 +4,260 @@
+> @@ -4,15 +4,82 @@
 > [...]
-> +    // (lib.mapAttrs' (
-> +      plugin_name: plugin_specific_config_value:
-> +      lib.nameValuePair "audit/audisp-${plugin_name}.conf" {
-> +        text = prepareConfigText plugin_specific_config_value.config;
-> +      }
-> +    ) (lib.filterAttrs (_: v: v.config != null) cfg.plugins));
-> +
-> +    security.auditd.plugins = {
+> +              bool
+> +              nonEmptyStr
+> +              path
+> +              int
+> +            ])
+> +          );
+> +        options = {
+> +          # space_left needs to be larger than admin_space_left, yet they default to be the same if left open.
 
-Be aware of overriding parts of this config. The way config is merged based on it's priority is no t immediately obvious. See https://github.com/NixOS/nixpkgs/pull/285114
-
-There is no action you can take right now but when this module is used, this might come up in the future.
+I have a gut feeling that this is one of those too complex assertions that will become a maintancen burden but since it's already written I won't ask you to undo it.

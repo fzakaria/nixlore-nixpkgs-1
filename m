@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] unityhub: drop 2019 support to fix build, 3.12.1 -> 3.13.1
-Date: Sun, 03 Aug 2025 21:53:44 +0000
-Message-ID: <422785.r3082370844@nixpkgs.nixlore.dev>
-In-Reply-To: <422785@nixpkgs.nixlore.dev>
-References: <422785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angie: 1.9.1 -> 1.10.1
+Date: Sun, 03 Aug 2025 22:10:30 +0000
+Message-ID: <422574.merged.1754259030@nixpkgs.nixlore.dev>
+In-Reply-To: <422574@nixpkgs.nixlore.dev>
+References: <422574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422785#pullrequestreview-3082370844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422574
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+Merged into master as 0cbce5bea9d63c44941926f038d0f63b1f64a3a6.

@@ -1,19 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix: Correct podman systemd service name
-Date: Sun, 03 Aug 2025 14:46:24 +0000
-Message-ID: <425170.r3082207192@nixpkgs.nixlore.dev>
-In-Reply-To: <425170@nixpkgs.nixlore.dev>
-References: <425170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildPythonPackage: default enabledTestPaths = [ "." ]
+Date: Sun, 03 Aug 2025 15:35:07 +0000
+Message-ID: <425191.c3148499965@nixpkgs.nixlore.dev>
+In-Reply-To: <425191@nixpkgs.nixlore.dev>
+References: <425191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425170#pullrequestreview-3082207192
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425191#issuecomment-3148499965
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Should we backport the backward-compatible part of this change, and enforce the new rule in a separate commit?
 
-Please refrain from updating the branch via the UI and rebase locally with a force-push instead.
+Is there a backwards-compatible part of this change at all? Not having a default causes a certain behavior when overriding, and this behavior is changed now.
 
-This looks like it's reversing parts of a format which makes it unpleasant to review and also hard to squash new changes into the same commit if needed while processing this PR.
+Personally, I'd be more concerned about that default-value-change than a change about disallowing null. Thus, I think we can either backport both or none of these. I don't think we necessarily need to split them into separate commits.

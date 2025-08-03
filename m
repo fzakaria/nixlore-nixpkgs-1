@@ -1,19 +1,17 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] meshlab{,-unstable}: add darwin support
-Date: Fri, 01 Aug 2025 04:36:59 +0000
-Message-ID: <396295.r3077615615@nixpkgs.nixlore.dev>
-In-Reply-To: <396295@nixpkgs.nixlore.dev>
-References: <396295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: interface should be up prior to service finish
+Date: Sun, 03 Aug 2025 04:58:36 +0000
+Message-ID: <396399.c3146983801@nixpkgs.nixlore.dev>
+In-Reply-To: <396399@nixpkgs.nixlore.dev>
+References: <396399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396295#pullrequestreview-3077615615
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396399#issuecomment-3146983801
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+rebased over the nixfmt update.
 
-Not familiar with darwin, but LGTM!
-
-Reviewed-by: pca006132 <pca006132@users.noreply.github.com>
+Should I squash?

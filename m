@@ -1,17 +1,17 @@
-From: "qvalentin" <qvalentin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
-Date: Sat, 02 Aug 2025 11:29:27 +0000
-Message-ID: <394621.c3146448719@nixpkgs.nixlore.dev>
-In-Reply-To: <394621@nixpkgs.nixlore.dev>
-References: <394621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cddlc: init at 0.4.2
+Date: Sun, 03 Aug 2025 15:49:18 +0000
+Message-ID: <394873.c3148507416@nixpkgs.nixlore.dev>
+In-Reply-To: <394873@nixpkgs.nixlore.dev>
+References: <394873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#issuecomment-3146448719
-X-GitHub-Login: qvalentin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394873#issuecomment-3148507416
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like bumping prisma in the upstream is easier, maybe this will get merged: https://github.com/spliit-app/spliit/pull/389.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-For now im referencing a forked version of spliit, I guess this can not be merged like this?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2496

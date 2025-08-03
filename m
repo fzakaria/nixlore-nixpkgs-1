@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amarok: 3.2.2 -> 3.3.1
-Date: Sun, 03 Aug 2025 18:33:04 +0000
-Message-ID: <424973.c3148620611@nixpkgs.nixlore.dev>
-In-Reply-To: <424973@nixpkgs.nixlore.dev>
-References: <424973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lixPackageSets.git: 2.94.0-pre-20250704_362bfd827f52 -> 2.94.0-pre-20250711_ae00b1298353
+Date: Sun, 03 Aug 2025 18:55:53 +0000
+Message-ID: <424775.r3082322684@nixpkgs.nixlore.dev>
+In-Reply-To: <424775@nixpkgs.nixlore.dev>
+References: <424775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424973#issuecomment-3148620611
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424775#pullrequestreview-3082322684
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, now it works. So if somebody would be interesting to take it over, that would be great so we can merge it with an active maintainer.
+Approved.
+
+Reviewed-by: lf- <lf-@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cgit: use alias option for assets
-Date: Fri, 01 Aug 2025 15:24:46 +0000
-Message-ID: <390448.merged.1754061886@nixpkgs.nixlore.dev>
-In-Reply-To: <390448@nixpkgs.nixlore.dev>
-References: <390448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opentelemetry-cpp: version update and extra configurability
+Date: Sun, 03 Aug 2025 02:27:48 +0000
+Message-ID: <390485.c3146924273@nixpkgs.nixlore.dev>
+In-Reply-To: <390485@nixpkgs.nixlore.dev>
+References: <390485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390448
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390485#issuecomment-3146924273
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f4f85bb00a5c180646fa39b194a617388ff03ae.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2494

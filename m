@@ -1,27 +1,33 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vintagestory: modernize
-Date: Sun, 03 Aug 2025 12:10:39 +0000
-Message-ID: <420002.rc2249949289@nixpkgs.nixlore.dev>
-In-Reply-To: <420002.patch.cdfe9595794d@nixpkgs.nixlore.dev>
-References: <420002@nixpkgs.nixlore.dev> <420002.patch.cdfe9595794d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
+Date: Sun, 03 Aug 2025 18:07:06 +0000
+Message-ID: <420043.rc2250079565@nixpkgs.nixlore.dev>
+In-Reply-To: <420043.patch.ee774bb6244c@nixpkgs.nixlore.dev>
+References: <420043@nixpkgs.nixlore.dev> <420043.patch.ee774bb6244c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420002#discussion_r2249949289
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043#discussion_r2250079565
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-> @@ -75,22 +75,27 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
+> @@ -4,16 +4,260 @@
 > [...]
-> -      --set-default mesa_glthread true \
-> -      --add-flags $out/share/vintagestory/Vintagestory.dll
-> +  preFixup =
-> +    let
-> +      wrapperFlags = lib.trim ''
-> +        --prefix LD_LIBRARY_PATH : "${finalAttrs.runtimeLibs}" \
-> +        --set-default mesa_glthread true
-> +      '';
+> +    nullOr (oneOf [
+> +      bool
+> +      nonEmptyStr
+> +      path
+> +      int
+> +    ]);
+> +
+> +  plugin_conf = lib.types.submodule {
 
-Why? this isn't modernization or an improvement.
+Naming is inconsistent and [should follow snakeCase](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#syntax) 
+
+Also, this should probably be named something like the following to be a little more consistent with the rest of Nixpkgs:
+
+```suggestion
+  pluginOptions = lib.types.submodule {
+```

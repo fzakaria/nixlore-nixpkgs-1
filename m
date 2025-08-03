@@ -1,17 +1,15 @@
-From: "nikp123" <nikp123@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql-backup: fix error when db name contains a dot
-Date: Thu, 27 Feb 2025 12:46:00 +0000
-Message-ID: <275594.c2687861394@nixpkgs.nixlore.dev>
-In-Reply-To: <275594@nixpkgs.nixlore.dev>
-References: <275594@nixpkgs.nixlore.dev>
+Subject: Re: Package request: icestudio
+Date: Sun, 03 Aug 2025 20:00:14 +0000
+Message-ID: <275765.c3148664617@nixpkgs.nixlore.dev>
+In-Reply-To: <275765@nixpkgs.nixlore.dev>
+References: <275765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275594#issuecomment-2687861394
-X-GitHub-Login: nikp123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275765#issuecomment-3148664617
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🥳 
-
-Thanks.
+`icestudio` is available in Nixpkgs now.

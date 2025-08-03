@@ -1,12 +1,12 @@
 From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Netdata make package upstream aligned
-Date: Sun, 03 Aug 2025 15:44:00 +0000
-Message-ID: <424414.rc2250025515@nixpkgs.nixlore.dev>
-In-Reply-To: <424414.patch.3a5544302eac@nixpkgs.nixlore.dev>
-References: <424414@nixpkgs.nixlore.dev> <424414.patch.3a5544302eac@nixpkgs.nixlore.dev>
+Date: Sun, 03 Aug 2025 16:01:12 +0000
+Message-ID: <424414.rc2250030890@nixpkgs.nixlore.dev>
+In-Reply-To: <424414.rc2250025515@nixpkgs.nixlore.dev>
+References: <424414@nixpkgs.nixlore.dev> <424414.rc2250025515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424414#discussion_r2250025515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424414#discussion_r2250030890
 X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -        ExecStart = "${cfg.package}/bin/netdata -P /run/netdata/netdata.pid -D -c /etc/netdata/netdata.conf";
 > +        LogNamespace = "netdata";
 
-main controversial part, this would be the only service in nixpkgs using `LogNamespace`, I assume netdata uses this to avoid itself logging into the namespace they're uploading? I'm not sure.
+When using `withSystemdJournal` usage of `LogNamespace` can be encouraged: https://learn.netdata.cloud/docs/logs/systemd-journal-logs/systemd-journal-plugin-reference
+
+Without that there is no benefit in enabling this option.

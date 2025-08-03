@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: network.target depends on netdev service directly
-Date: Sun, 03 Aug 2025 09:31:38 +0000
-Message-ID: <421010.c3148295051@nixpkgs.nixlore.dev>
-In-Reply-To: <421010@nixpkgs.nixlore.dev>
-References: <421010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Enable Virtualbox guest additions for AARCH64
+Date: Sun, 03 Aug 2025 12:19:58 +0000
+Message-ID: <420556.c3148385155@nixpkgs.nixlore.dev>
+In-Reply-To: <420556@nixpkgs.nixlore.dev>
+References: <420556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421010#issuecomment-3148295051
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420556#issuecomment-3148385155
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+Thank you very much for the changes. I will test your PR on amd64 next week.

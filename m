@@ -1,15 +1,16 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micropython: fix cross
-Date: Sun, 03 Aug 2025 09:49:19 +0000
-Message-ID: <407238.c3148305462@nixpkgs.nixlore.dev>
-In-Reply-To: <407238@nixpkgs.nixlore.dev>
-References: <407238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nordic: 2.2.0-unstable-2025-03-21 -> 2.2.0-unstable-2025-05-05
+Date: Sun, 03 Aug 2025 19:57:47 +0000
+Message-ID: <407363.c3148663491@nixpkgs.nixlore.dev>
+In-Reply-To: <407363@nixpkgs.nixlore.dev>
+References: <407363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407238#issuecomment-3148305462
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407363#issuecomment-3148663491
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will merge if @FliegendeWurst gives an ACK
+Successfully created backport PR for `release-25.05`:
+- #430733

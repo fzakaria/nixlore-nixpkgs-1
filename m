@@ -1,23 +1,15 @@
-From: "i-love-lean" <i-love-lean@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pam: Ability to enable systemd_loadkey
-Date: Sat, 02 Aug 2025 00:03:40 +0000
-Message-ID: <417965.c3146033053@nixpkgs.nixlore.dev>
-In-Reply-To: <417965@nixpkgs.nixlore.dev>
-References: <417965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cython: 3.0.12 -> 3.1.2
+Date: Sun, 03 Aug 2025 21:55:22 +0000
+Message-ID: <418035.merged.1754258122@nixpkgs.nixlore.dev>
+In-Reply-To: <418035@nixpkgs.nixlore.dev>
+References: <418035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417965#issuecomment-3146033053
-X-GitHub-Login: i-love-lean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418035
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There actually is a fairly easy way to do this, for instance, for SDDM and KDE:
-```nix
-# The default /etc/pam.d/sddm-autologin doesn't invoke auth pam_kwallet5.so
-# Thus we need to manually do it with auth include sddm
-security.pam.services.sddm-autologin.text = pkgs.lib.mkBefore ''
-  auth optional ${pkgs.systemd}/lib/security/pam_systemd_loadkey.so
-  auth include sddm
-'';
-```
+Merged into python-updates as 08f838488b8f3e9a05e186c6a8b6711c047aa0dd.

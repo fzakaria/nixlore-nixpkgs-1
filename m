@@ -1,35 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honey-home: init at 0-unstable-2022-10-25
-Date: Fri, 01 Aug 2025 11:40:58 +0000
-Message-ID: <410606.c3144282392@nixpkgs.nixlore.dev>
-In-Reply-To: <410606@nixpkgs.nixlore.dev>
-References: <410606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-appraiser: init at 0.2.6, vscode-extensions.washan.cargo-appraiser: init at 0.2.2
+Date: Sun, 03 Aug 2025 00:49:07 +0000
+Message-ID: <410618.c3146885547@nixpkgs.nixlore.dev>
+In-Reply-To: <410618@nixpkgs.nixlore.dev>
+References: <410618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410606#issuecomment-3144282392
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410618#issuecomment-3146885547
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 410606`
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/16674022863
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- honey-home
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- honey-home
+Rebased and updated to latest version

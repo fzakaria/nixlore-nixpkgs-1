@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: enable pam_systemd_loadkey if available
-Date: Fri, 25 Jul 2025 00:56:34 +0000
-Message-ID: <286587.c3115445817@nixpkgs.nixlore.dev>
-In-Reply-To: <286587@nixpkgs.nixlore.dev>
-References: <286587@nixpkgs.nixlore.dev>
+Subject: Re: `patchShebang` gives wrong results for `env -S`
+Date: Sun, 03 Aug 2025 06:36:58 +0000
+Message-ID: <286626.closed.1754203018@nixpkgs.nixlore.dev>
+In-Reply-To: <286626@nixpkgs.nixlore.dev>
+References: <286626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286587#issuecomment-3115445817
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286626
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/automatically-unlocking-the-gnome-keyring-using-luks-key-with-greetd-and-hyprland/54260/7
+Closed as not planned.

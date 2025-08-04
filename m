@@ -1,27 +1,17 @@
-From: "humemm" <humemm@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turborepo-remote-cache: init at 2.7.0
-Date: Mon, 04 Aug 2025 19:34:12 +0000
-Message-ID: <423686.rc2252411167@nixpkgs.nixlore.dev>
-In-Reply-To: <423686.rc2250179916@nixpkgs.nixlore.dev>
-References: <423686@nixpkgs.nixlore.dev> <423686.rc2250179916@nixpkgs.nixlore.dev>
+Subject: Re: heroic: winetricks GUI does not open
+Date: Mon, 04 Aug 2025 20:23:16 +0000
+Message-ID: <423767.c3152246045@nixpkgs.nixlore.dev>
+In-Reply-To: <423767@nixpkgs.nixlore.dev>
+References: <423767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423686#discussion_r2252411167
-X-GitHub-Login: humemm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423767#issuecomment-3152246045
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/turborepo-remote-cache/package.nix b/pkgs/by-name/tu/turborepo-remote-cache/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    repo = "turborepo-remote-cache";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-IBydX1+rPgFfgdov7pjUI7gyHBRXColcDaBOmzNNog8=";
-> +  };
-> +
-> +  pnpmDeps = pnpm_10.fetchDeps {
-> +    inherit (finalAttrs) pname version src;
-> +    hash = "sha256-NlHQ3eJYFvZTGLzfDJPsBVlpMXOTeWdaTUukQQdLA+0=";
+> Somewhat fixed by [#428815](https://github.com/NixOS/nixpkgs/pull/428815) (I'm assuming). Now the opposite happens; with umu disabled, winetricks GUI doesn't show. I see winetricks can't find `cabextract`. Is the expectation to add it to Steam's `extraPkgs`?
 
-@gepbird thanks for taking look at this, issue resolved
+Running Wine without umu isn't really supported by upstream (Heroic) anymore.  Since it's working with umu for you now, I think we can close this.

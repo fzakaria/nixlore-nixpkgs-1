@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] semantic-release: 24.2.5 -> 24.2.7
-Date: Mon, 04 Aug 2025 10:49:54 +0000
-Message-ID: <421091.merged.1754304594@nixpkgs.nixlore.dev>
-In-Reply-To: <421091@nixpkgs.nixlore.dev>
-References: <421091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: 0-unstable-2025-06-24 -> 0-unstable-2025-07-10, fix update script
+Date: Mon, 04 Aug 2025 15:14:48 +0000
+Message-ID: <421460.merged.1754320488@nixpkgs.nixlore.dev>
+In-Reply-To: <421460@nixpkgs.nixlore.dev>
+References: <421460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421091
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b40cdee22f4bb66bae46b0edbe6a16c0ed72b8f.
+Merged into master as 83f1a1b888a336eb4cc281adcd82ae902bf34495.

@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-tidal: 0.3.9 -> 0.3.10
-Date: Mon, 04 Aug 2025 00:21:44 +0000
-Message-ID: <425050.merged.1754266904@nixpkgs.nixlore.dev>
-In-Reply-To: <425050@nixpkgs.nixlore.dev>
-References: <425050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: 1.0-unstable-2025-07-03 -> 1.0-unstable-2025-07-12
+Date: Mon, 04 Aug 2025 00:22:29 +0000
+Message-ID: <424991.merged.1754266949@nixpkgs.nixlore.dev>
+In-Reply-To: <424991@nixpkgs.nixlore.dev>
+References: <424991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424991
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 780381e31dc6b43310429d6c23ddad4cff19824e.
+Merged into master as 035aad89558096009810a0c2af019bfa267340fd.

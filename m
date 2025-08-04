@@ -1,17 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] release.nix: don't use special treatment for more package sets
-Date: Mon, 04 Aug 2025 15:57:20 +0000
-Message-ID: <405039.r3084795841@nixpkgs.nixlore.dev>
-In-Reply-To: <405039@nixpkgs.nixlore.dev>
-References: <405039@nixpkgs.nixlore.dev>
+Date: Mon, 04 Aug 2025 20:30:46 +0000
+Message-ID: <405039.rc2252522987@nixpkgs.nixlore.dev>
+In-Reply-To: <405039.rc2251887743@nixpkgs.nixlore.dev>
+References: <405039@nixpkgs.nixlore.dev> <405039.rc2251887743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#pullrequestreview-3084795841
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2252522987
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not too familiar with `release.nix`, yet, but I think this is the right direction. Hopefully we can do the same for `ocamlPackages` eventually, too...
+> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+> @@ -419,16 +417,8 @@ let
+> [...]
+> -        #rPackages = packagePlatforms pkgs.rPackages;
+> +        # Fails CI in its current state
+>          ocamlPackages = { };
+> -        perlPackages = { };
+> -
+> -        darwin = packagePlatforms pkgs.darwin // {
+> -          xcode = { };
+> -        };
 
-I'd like to understand the "removed packages" before we merge this, though.
+wired is already marked as recurse into.
+
+https://github.com/NixOS/nixpkgs/blob/ab2c6b9618734cdb7000da419dda63c07811ab3e/pkgs/top-level/all-packages.nix#L10796

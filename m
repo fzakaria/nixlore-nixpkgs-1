@@ -1,29 +1,21 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "omares" <omares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: don't use special treatment for more package sets
-Date: Mon, 04 Aug 2025 20:34:02 +0000
-Message-ID: <405039.rc2252528600@nixpkgs.nixlore.dev>
-In-Reply-To: <405039.rc2251895666@nixpkgs.nixlore.dev>
-References: <405039@nixpkgs.nixlore.dev> <405039.rc2251895666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrypted: init at 0.139.0
+Date: Mon, 04 Aug 2025 21:39:31 +0000
+Message-ID: <404971.c3152480001@nixpkgs.nixlore.dev>
+In-Reply-To: <404971@nixpkgs.nixlore.dev>
+References: <404971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2252528600
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404971#issuecomment-3152480001
+X-GitHub-Login: omares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -419,16 +417,8 @@ let
-> [...]
->  
-> -        # Language packages disabled in https://github.com/NixOS/nixpkgs/commit/ccd1029f58a3bb9eca32d81bf3f33cb4be25cc66
-> -
-> -        #emacsPackages = packagePlatforms pkgs.emacsPackages;
-> -        #rPackages = packagePlatforms pkgs.rPackages;
-> +        # Fails CI in its current state
->          ocamlPackages = { };
-> -        perlPackages = { };
+Hey @dtomvan, thanks for trying to revive the Scrypted package! It seems you have resolved the node-pty issue?
 
-perlPackages is just an alias for perl540Packages which is already being built by Hydra, so these will not cause any more packages to be built by Hydra.
+A few things come to mind while using the [full Docker file](https://github.com/koush/scrypted/blob/main/install/docker/Dockerfile.full) as a baseline.
 
-https://github.com/NixOS/nixpkgs/blob/ab2c6b9618734cdb7000da419dda63c07811ab3e/pkgs/top-level/all-packages.nix#L9849
+For all features to work smoothly, Scrypted expects all binaries to be in place. This includes GStreamer for the GStreamer plugin and the Coral package from Google for Coral Edge TPU usage, which is only compatible with Python 3.9. How was this solved in your solution? I was unable to install [Python 3.9 and the coral package](https://github.com/NixOS/nixpkgs/pull/373883#issuecomment-2645840984) in parallel, which made it impossible to meet the NixOS requirements.
+
+I would also expect a few more environment variables to be present, such as `SCRYPTED_CAN_RESTART`, `SCRYPTED_VOLUME`, and `SCRYPTED_INSTALL_PATH`. Aren't these necessary for Scrypted to function without issues?

@@ -1,23 +1,17 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.spotifyd` generates incorrect/incomplete systemd service
-Date: Wed, 30 Jul 2025 07:17:17 +0000
-Message-ID: <354825.c3135134918@nixpkgs.nixlore.dev>
-In-Reply-To: <354825@nixpkgs.nixlore.dev>
-References: <354825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
+Date: Mon, 04 Aug 2025 15:26:31 +0000
+Message-ID: <354755.c3151238590@nixpkgs.nixlore.dev>
+In-Reply-To: <354755@nixpkgs.nixlore.dev>
+References: <354755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354825#issuecomment-3135134918
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#issuecomment-3151238590
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream discussion from the pulse days as to why system-wide mode is discouraged: https://www.freedesktop.org/wiki/Software/PulseAudio/Documentation/User/WhatIsWrongWithSystemWide/
+Ok, I think I've found the culprit, the script was slightly off - could you try again, @iniw?
 
-> System mode is around for usage on thin client or embedded setups, where no real local user exists, where access is exclusively via the network, and where state data is flushed on each session termination.
-
-This describes my use-case, and perhaps others', so maybe requiring (perhaps via assert) system-wide mode makes sense. However, I am a bit concerned by:
-
-> When in system mode, shared memory data transport is disabled for security reasons, which means: much higher memory usage and CPU load in system mode 
-
-I wonder if this is still true for pipewire.
+Pattern-matching for `--query-driver` continues to be a _sooomewhat_ wrong solution I'm afraid, but it also might be the most practical for the time being.

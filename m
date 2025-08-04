@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wuffs: init at 0.4.0-alpha.9
-Date: Mon, 04 Aug 2025 15:37:14 +0000
-Message-ID: <424125.merged.1754321834@nixpkgs.nixlore.dev>
-In-Reply-To: <424125@nixpkgs.nixlore.dev>
-References: <424125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.opensprinkler-card: init at 1.13
+Date: Mon, 04 Aug 2025 17:15:12 +0000
+Message-ID: <424423.rc2252130166@nixpkgs.nixlore.dev>
+In-Reply-To: <424423.rc2201834393@nixpkgs.nixlore.dev>
+References: <424423@nixpkgs.nixlore.dev> <424423.rc2201834393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424125
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424423#discussion_r2252130166
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74f1c64cdc4bb8fcffb9eb73e58bca015a902d7a.
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/opensprinkler-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/opensprinkler-card/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +let
+> +  # Upstream does not version control a lockfile:
+> +  # <https://github.com/rianadon/opensprinkler-card/issues/25>
+> +  # This lockfile comes from <https://github.com/rianadon/opensprinkler-card/pull/26>
+> +  packageLockJson = fetchurl {
+> +    url = "https://raw.githubusercontent.com/rianadon/opensprinkler-card/be4424d92b6edbda2418ecb7462dc4c3fb8b5d13/package-lock.json";
+> +    hash = "sha256-sEH9D5g9WQ6+qDGYGCAXteeylBJLb4XVgTMPCUAY5qo=";
+> +  };
+
+This is dealt with.

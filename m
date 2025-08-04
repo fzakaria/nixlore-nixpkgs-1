@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arc-browser: use `xmlstartlet` for `passthru.updateScript`, 1.101.0-64746 -> 1.106.0-66192
-Date: Mon, 04 Aug 2025 13:40:31 +0000
-Message-ID: <422767.c3150769544@nixpkgs.nixlore.dev>
-In-Reply-To: <422767@nixpkgs.nixlore.dev>
-References: <422767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
+Date: Mon, 04 Aug 2025 13:57:10 +0000
+Message-ID: <422562.c3150829179@nixpkgs.nixlore.dev>
+In-Reply-To: <422562@nixpkgs.nixlore.dev>
+References: <422562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422767#issuecomment-3150769544
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3150829179
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there will be no more updates, drop on master, mark vulnerable ("unmaintained") on stable.
+Sorry for abandoning this, and thank you for the review! All changes should be addressed now, except for the Darwin failures and the portmod transient failure/tes3mp failures. Those seem above my pay grade tbh.

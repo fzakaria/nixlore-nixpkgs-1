@@ -1,65 +1,18 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.streaming-form-data: 1.13.0 -> 1.19.1
-Date: Mon, 04 Aug 2025 12:20:05 +0000
-Message-ID: <415656.c3150393555@nixpkgs.nixlore.dev>
-In-Reply-To: <415656@nixpkgs.nixlore.dev>
-References: <415656@nixpkgs.nixlore.dev>
+Subject: Re: Team request - NixOS/browser-maintainers
+Date: Mon, 04 Aug 2025 13:02:56 +0000
+Message-ID: <415695.c3150619390@nixpkgs.nixlore.dev>
+In-Reply-To: <415695@nixpkgs.nixlore.dev>
+References: <415695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415656#issuecomment-3150393555
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415695#issuecomment-3150619390
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Sorry for necrobumping this thread, but I assume the people subscribed here care for the topic:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 415656`
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/16722863686
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- moonraker
-- python312Packages.streaming-form-data
-- python312Packages.streaming-form-data.dist
-- python313Packages.streaming-form-data
-- python313Packages.streaming-form-data.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- moonraker
-- python312Packages.streaming-form-data
-- python312Packages.streaming-form-data.dist
-- python313Packages.streaming-form-data
-- python313Packages.streaming-form-data.dist
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- moonraker
-- python312Packages.streaming-form-data
-- python312Packages.streaming-form-data.dist
-- python313Packages.streaming-form-data
-- python313Packages.streaming-form-data.dist
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 5 packages built:
-
-- moonraker
-- python312Packages.streaming-form-data
-- python312Packages.streaming-form-data.dist
-- python313Packages.streaming-form-data
-- python313Packages.streaming-form-data.dist
+arc-browser is in need of a committer maintainer, it went for a month without getting a version bump merged. (see https://github.com/NixOS/nixpkgs/pull/422767) 
+If anyone wants to adopt the browser, please do so. (I myself neither own a darwin machine nor use arc-browser.) Otherwise we may likely have to do something about it.

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.4.3 -> 1.4.4
-Date: Mon, 04 Aug 2025 09:22:51 +0000
-Message-ID: <422218.c3149789117@nixpkgs.nixlore.dev>
-In-Reply-To: <422218@nixpkgs.nixlore.dev>
-References: <422218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osl: 1.14.5.1 -> 1.14.6.0
+Date: Mon, 04 Aug 2025 09:24:07 +0000
+Message-ID: <422206.merged.1754299447@nixpkgs.nixlore.dev>
+In-Reply-To: <422206@nixpkgs.nixlore.dev>
+References: <422206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422218#issuecomment-3149789117
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422206
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #430868
+Merged into master as 0809bfb8a65d308ea6e90c1d49d76732c70df21a.

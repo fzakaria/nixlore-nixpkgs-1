@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Siegema" <Siegema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Python supabase
-Date: Sun, 03 Aug 2025 16:57:52 +0000
-Message-ID: <398562.rc2250049764@nixpkgs.nixlore.dev>
-In-Reply-To: <398562.patch.c8e0b7876860@nixpkgs.nixlore.dev>
-References: <398562@nixpkgs.nixlore.dev> <398562.patch.c8e0b7876860@nixpkgs.nixlore.dev>
+Date: Mon, 04 Aug 2025 01:38:57 +0000
+Message-ID: <398562.rc2250243624@nixpkgs.nixlore.dev>
+In-Reply-To: <398562.rc2250049764@nixpkgs.nixlore.dev>
+References: <398562@nixpkgs.nixlore.dev> <398562.rc2250049764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398562#discussion_r2250049764
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398562#discussion_r2250243624
+X-GitHub-Login: Siegema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pythonImportCheck = [ "storage3" ];
 
-typo.
-
-```suggestion
-  pythonImportsCheck = [ "storage3" ];
-```
+thanks I appreciate you catching that. I opened a new PR https://github.com/NixOS/nixpkgs/pull/430804

@@ -1,74 +1,53 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildDotnetModule seems to break when specifying the projectFile and setting packNupkg=true?
-Date: Thu, 19 Jun 2025 17:47:45 +0000
-Message-ID: <283430.c2988798335@nixpkgs.nixlore.dev>
-In-Reply-To: <283430@nixpkgs.nixlore.dev>
-References: <283430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vault-agent: make template value optional
+Date: Mon, 04 Aug 2025 21:47:37 +0000
+Message-ID: <283534.c3152494935@nixpkgs.nixlore.dev>
+In-Reply-To: <283534@nixpkgs.nixlore.dev>
+References: <283534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283430#issuecomment-2988798335
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283534#issuecomment-3152494935
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dug into this a bit, and this does fix it:
+How was this tested, @FliegendeWurst and @pingiun?
+
+Going back in time by checking out this revision (e9ab2de5ed0d1ce725dbc8b6fe6161264f513416) and patching `nixos/tests/vault-agent.nix` to not include `template`, which causes `template = null` in the resulting JSON, literally prevents `vault-agent` from starting:
 
 ```
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-index 8b731b4feab1..0b33bee28e29 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
-@@ -79,6 +79,7 @@ dotnetInstallHook() {
-                    --no-restore \
-                    --no-build \
-                    --runtime "$runtimeId" \
-+                   -p:RuntimeIdentifier="$runtimeId" \
-                    "${dotnetPackFlagsArray[@]}" \
-                    "${dotnetFlagsArray[@]}"
-         done
-diff --git a/pkgs/test/dotnet/project-references/default.nix b/pkgs/test/dotnet/project-references/default.nix
-index 19f111322975..130aa31ea58b 100644
---- a/pkgs/test/dotnet/project-references/default.nix
-+++ b/pkgs/test/dotnet/project-references/default.nix
-@@ -24,6 +24,8 @@ let
-     inherit nugetDeps;
-     env.TargetFramework = TargetFramework;
+vault[869]: error loading configuration from /nix/store/l4l2s8pr95j9hz850v0vqn0l9wly81b7-example.json: error parsing 'template': error converting config
+systemd[1]: vault-agent-example.service: Main process exited, code=exited, status=1/FAILURE
+systemd[1]: vault-agent-example.service: Failed with result 'exit-code'.
+```
+
+Also, @FliegendeWurst, is there a reason why you did not ping https://github.com/NixOS/nixpkgs/blob/e9ab2de5ed0d1ce725dbc8b6fe6161264f513416/nixos/modules/services/security/vault-agent.nix#L126 for this?
+
+Proper fix for this is in #431031.
+
+---
+
+```diff
+diff --git a/nixos/tests/vault-agent.nix b/nixos/tests/vault-agent.nix
+index dc86c829b67a..3aea91dbd2bd 100644
+--- a/nixos/tests/vault-agent.nix
++++ b/nixos/tests/vault-agent.nix
+@@ -11,16 +11,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+           config.token_file_path = pkgs.writeText "vault-token" config.environment.variables.VAULT_TOKEN;
+         }];
+       }];
+-
+-      template = [{
+-        contents = ''
+-          {{- with secret "secret/example" }}
+-          {{ .Data.data.key }}"
+-          {{- end }}
+-        '';
+-        perms = "0600";
+-        destination = "/example";
+-      }];
+     };
  
-+    projectFile = "Library.csproj";
-+
-     packNupkg = true;
-   };
- 
-@@ -33,6 +35,8 @@ let
-     inherit nugetDeps;
-     env.TargetFramework = TargetFramework;
- 
-+    projectFile = "Application.csproj";
-+
-     projectReferences = [ library ];
-   };
- in
+     services.vault = {
 ```
-
-The problem seems to be that `dotnet pack` uses `--runtime` to set `RuntimeIdentifiers` (it inherits this behaviour from `dotnet restore`), while `dotnet build` uses it to set `RuntimeIdentifier`.
-
-Apparently `dotnet restore` is supposed to support multiple `--runtime` flags, but it's been broken since 2019 (https://github.com/dotnet/sdk/issues/3843).
-
-Unfortunately the fix above breaks when you _don't_ set `projectFile`, because of this hack:
-
-```
-            if [[ $projectFile == *.csproj || -n ${dotnetSelfContainedBuild-} ]]; then
-                runtimeIdFlagsArray+=("--runtime" "$runtimeId")
-            fi
-```
-
-I believe that hack was meant to fix the case where there's a solution in the root dir:
-
-```
-Microsoft.NET.Sdk.Solution.targets(27,5): error NETSDK1134: Building a solution with a specific RuntimeIdentifier is not supported. If you would like to publish for a single RID, specify the RID at the individual project level instead. [tmp.sln]
-```
-
-I'll have to think about how to fix this and run some tests on the dotnet packages in nixpkgs.
-
-Edit: I found a 4 year old bug about it: https://github.com/dotnet/sdk/issues/13983.

@@ -1,29 +1,19 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgsStatic.haskellPackages: fix TemplateHaskell
-Date: Mon, 04 Aug 2025 17:02:23 +0000
-Message-ID: <383165.rc2252083466@nixpkgs.nixlore.dev>
-In-Reply-To: <383165.rc2251939150@nixpkgs.nixlore.dev>
-References: <383165@nixpkgs.nixlore.dev> <383165.rc2251939150@nixpkgs.nixlore.dev>
+Date: Mon, 04 Aug 2025 17:17:36 +0000
+Message-ID: <383165.c3151690776@nixpkgs.nixlore.dev>
+In-Reply-To: <383165@nixpkgs.nixlore.dev>
+References: <383165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#discussion_r2252083466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#issuecomment-3151690776
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -232,7 +230,8 @@ let
->    #
->    # Same as our GHC, unless we're cross, in which case it is native GHC with the
->    # same version, or ghcjs, in which case its the ghc used to build ghcjs.
-> -  nativeGhc = buildHaskellPackages.ghc;
-> +  setupGhc =
+> Overall I'm unsure what to do. My inclination is that we can fix Hadrian to a point that it would do what we want in this case without [having to reimplement its installation logic ourselves](https://github.com/input-output-hk/haskell.nix/blob/8164414d493d4e3b95b39b0ec75518101336cac4/compiler/ghc/default.nix#L891-L911), but (even though I did start working on it) I don't know how hard it would be. I'm also concerned that upstream is not very interested in reviewing and merging such patches. Also, maybe [stable-haskell/ghc#34](https://github.com/stable-haskell/ghc/pull/34) will bail us out, but when?
 
-The `setupGhc` situation is already a problem without considering TemplateHaskell at all. Whenever you cross-compile to something that has the same `targetPrefix`, these will collide, no matter whether we don't prefix these two or always prefix both of them. This only doesn't happen because we compile from glibc to musl, but that's just accidental.
+While I appreciate you wanting to have a sane Hadrian build system, we also have to deal with reality. Even if it was possible to fix stuff upstream, this would still not help us with 9.6 and 9.8. To a certain degree, the job of Nixpkgs is to "take whatever upstream gives us and work with/around it". And this is what they gave us, so we have to accept that and deal with it. It's not pretty, but it's a fact.
 
-How do you suggest to solve this problem otherwise?
-
----
-
-btw, this also has practical consequences wrt closure size at build time: When I build stuff for `pkgsStatic.haskellPackages`, for example in CI, I need to download **two copies of GHC**, which is really annoying given the size of that package. **I** really wished that `Setup.hs` would be built with the `build->host` compiler *if at all possible*.
+If we can upstream changes to make this work nicely *down the road*, that would be great. But this should not stop us from proceeding here and now. If we need to implement hacks to make this work, we need to do that - we can't just keep this issue open for 1 1/2 years now and wait for it to magically resolve itself. This will never happen. Maybe for GHC 9.14 or something, but not for all the existing hadrian-based GHC versions.

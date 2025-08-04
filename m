@@ -1,15 +1,15 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: allow duplicated dependencies
-Date: Sun, 03 Aug 2025 15:29:03 +0000
-Message-ID: <387337.c3148496490@nixpkgs.nixlore.dev>
-In-Reply-To: <387337@nixpkgs.nixlore.dev>
-References: <387337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yed: 3.25 -> 3.25.1
+Date: Mon, 04 Aug 2025 09:21:11 +0000
+Message-ID: <387486.c3149784055@nixpkgs.nixlore.dev>
+In-Reply-To: <387486@nixpkgs.nixlore.dev>
+References: <387486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337#issuecomment-3148496490
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387486#issuecomment-3149784055
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt My issue seems to be unrelated. Please don't feel blocked by it
+The URL is not updated.

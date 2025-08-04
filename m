@@ -1,21 +1,32 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgsStatic.haskellPackages: fix TemplateHaskell
-Date: Mon, 04 Aug 2025 16:19:38 +0000
-Message-ID: <383165.r3082241641@nixpkgs.nixlore.dev>
-In-Reply-To: <383165@nixpkgs.nixlore.dev>
-References: <383165@nixpkgs.nixlore.dev>
+Date: Mon, 04 Aug 2025 16:33:07 +0000
+Message-ID: <383165.rc2251999274@nixpkgs.nixlore.dev>
+In-Reply-To: <383165.rc2231694875@nixpkgs.nixlore.dev>
+References: <383165@nixpkgs.nixlore.dev> <383165.rc2231694875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#pullrequestreview-3082241641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#discussion_r2251999274
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the feeling this is the opposite direction of what we should be doing. This just adds onto the pile of dissatisfactory hacks which lets Hadrian dictate us its way of seeing things (just think of all the bits of logic in `common-hadrian.nix` that just try to reimplement what Hadrian decides on without our input). I think we should say that Nixpkgs has the right idea about cross and we should be aiming to make Hadrian see that.
+> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+> @@ -596,6 +598,15 @@ stdenv.mkDerivation (
+>            "-j$NIX_BUILD_CORES"
+>            ${lib.escapeShellArgs hadrianSettings}
+>          )
+> +      ''
+> +      # "native cross", e.g. pkgsStatic & co, should not be treated as "cross" by hadrian / GHC, otherwise
+> +      # the internal interpreter and iserve are not built, and Template Haskell will not be supported.
 
-I accept that there is a level of hackery involved with `pkgsStatic` and TemplateHaskell precisely because we need to execute host code on the build platform from Nixpkgs' point of view. In this sense this isn't that different from what used to happen, *but* this used to just work with GHC < 9.6 without adding a pile of logic that subverts normal Nixpkgs cross logic.
+Seems like I spoke too soon:
 
-From my point of view, `canExecute` should never inform our view of cross or not: This should always be `!=` and we shouldn't start rolling back things with un-prefixed cross compilers. Much rather, `canExecute` reveals extra things we happen to be able to do which don't fundamentally change things, e.g. we can run tests or under these circumstances GHC can do TH.
+```ShellSession
+> nix-build -A pkgsStatic.haskell.packages.native-bignum.ghc910.ghc && ./result/bin/x86_64-unknown-linux-musl-ghc --info | grep Stage
+/nix/store/49hznsgmj4dc9dmx4g19qjja7w985v46-x86_64-unknown-linux-musl-ghc-native-bignum-9.10.2
+ ,("Stage","1")
+```
 
-Overall I'm unsure what to do. My inclination is that we can fix Hadrian to a point that it would do what we want in this case without [having to reimplement its installation logic ourselves](https://github.com/input-output-hk/haskell.nix/blob/8164414d493d4e3b95b39b0ec75518101336cac4/compiler/ghc/default.nix#L891-L911), but (even though I did start working on it) I don't know how hard it would be. I'm also concerned that upstream is not very interested in reviewing and merging such patches. Also, maybe https://github.com/stable-haskell/ghc/pull/34 will bail us out, but when?
+So Hadrian seems to knock finalStage down in this situation silently which sucks very much. I haven't been able to tell how this works exactly yet. Seems like it's time to revert https://github.com/NixOS/nixpkgs/pull/283773.

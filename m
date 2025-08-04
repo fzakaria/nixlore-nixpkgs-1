@@ -1,13 +1,13 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: 0.11.0 -> 0.12.0
-Date: Wed, 18 Jun 2025 12:29:04 +0000
-Message-ID: <348572.closed.1750249744@nixpkgs.nixlore.dev>
-In-Reply-To: <348572@nixpkgs.nixlore.dev>
-References: <348572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/network-interfaces-scripted:_fix_shellche?= =?utf-8?q?ck_findings_with_enabl=E2=80=A6?=
+Date: Mon, 04 Aug 2025 12:54:39 +0000
+Message-ID: <348564.closed.1754312079@nixpkgs.nixlore.dev>
+In-Reply-To: <348564@nixpkgs.nixlore.dev>
+References: <348564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348572
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348564
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

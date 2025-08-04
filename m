@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-asyncio: 0.26.0 -> 1.0.0
-Date: Sun, 03 Aug 2025 21:56:56 +0000
-Message-ID: <411031.closed.1754258216@nixpkgs.nixlore.dev>
-In-Reply-To: <411031@nixpkgs.nixlore.dev>
-References: <411031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mcpo: init at 0.0.18
+Date: Mon, 04 Aug 2025 04:31:59 +0000
+Message-ID: <410836.c3149093019@nixpkgs.nixlore.dev>
+In-Reply-To: <410836@nixpkgs.nixlore.dev>
+References: <410836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411031
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410836#issuecomment-3149093019
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks @DaRacci, I just updated this PR and bumped mcpo to 0.0.17 given mcp 1.12.2 has been merged.

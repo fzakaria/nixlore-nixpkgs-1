@@ -1,22 +1,157 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] command-not-found: disable by default, simplify, document
-Date: Sat, 02 Aug 2025 10:50:46 +0000
-Message-ID: <416425.rc2249207912@nixpkgs.nixlore.dev>
-In-Reply-To: <416425.patch.9f9bd4f36f5c@nixpkgs.nixlore.dev>
-References: <416425@nixpkgs.nixlore.dev> <416425.patch.9f9bd4f36f5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdm: 2.25.5 -> 2.25.9
+Date: Mon, 04 Aug 2025 06:23:08 +0000
+Message-ID: <416496.c3149280565@nixpkgs.nixlore.dev>
+In-Reply-To: <416496@nixpkgs.nixlore.dev>
+References: <416496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416425#discussion_r2249207912
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416496#issuecomment-3149280565
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -18,6 +18,7 @@
->  - `base16-builder` node package has been removed due to lack of upstream maintenance.
->  - `gentium` package now provides `Gentium-*.ttf` files, and not `GentiumPlus-*.ttf` files like before. The font identifiers `Gentium Plus*` are available in the `gentium-plus` package, and if you want to use the more recently updated package `gentium` [by sil](https://software.sil.org/gentium/), you should update your configuration files to use the `Gentium` font identifier.
->  - `space-orbit` package has been removed due to lack of upstream maintenance. Debian upstream stopped tracking it in 2011.
-> +- `command-not-found` package is now disabled by default; it works only for nix-channels based systems, and requires setup for it to work.
+## `nixpkgs-review` result
 
-This should have go into the NixOS release notes `nixos/doc/manual/release-notes`, not the nixpkgs ones. Can you make a follow up change?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 416496`
+
+Logs: https://github.com/MisileLab/nixpkgs-review-gha/actions/runs/16715538022
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- pdm
+- pdm.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+pdm
+<pre> - Adding src/pdm/resolver/python.py -> pdm/resolver/python.py
+ - Adding src/pdm/resolver/reporters.py -> pdm/resolver/reporters.py
+ - Adding src/pdm/resolver/resolvelib.py -> pdm/resolver/resolvelib.py
+ - Adding src/pdm/resolver/uv.py -> pdm/resolver/uv.py
+ - Adding src/pdm/signals.py -> pdm/signals.py
+ - Adding src/pdm/termui.py -> pdm/termui.py
+ - Adding src/pdm/utils.py -> pdm/utils.py
+ - Adding pdm-2.25.5.dist-info/RECORD -> pdm-2.25.5.dist-info/RECORD
+Successfully built pdm-2.25.5-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/pdm-2.25.5...OK
+Repacking wheel as ./pdm-2.25.5-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pdm-2.25.5-py3-none-any.whl
+  - findpython<1.0.0a0,>=0.7.0 not satisfied by version 0.6.3</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- pdm
+- pdm.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+pdm
+<pre> - Adding src/pdm/resolver/python.py -> pdm/resolver/python.py
+ - Adding src/pdm/resolver/reporters.py -> pdm/resolver/reporters.py
+ - Adding src/pdm/resolver/resolvelib.py -> pdm/resolver/resolvelib.py
+ - Adding src/pdm/resolver/uv.py -> pdm/resolver/uv.py
+ - Adding src/pdm/signals.py -> pdm/signals.py
+ - Adding src/pdm/termui.py -> pdm/termui.py
+ - Adding src/pdm/utils.py -> pdm/utils.py
+ - Adding pdm-2.25.5.dist-info/RECORD -> pdm-2.25.5.dist-info/RECORD
+Successfully built pdm-2.25.5-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/pdm-2.25.5...OK
+Repacking wheel as ./pdm-2.25.5-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pdm-2.25.5-py3-none-any.whl
+  - findpython<1.0.0a0,>=0.7.0 not satisfied by version 0.6.3</pre>
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- pdm
+- pdm.dist
+
+---
+
+Error logs: `x86_64-darwin`
+
+pdm
+<pre> - Adding src/pdm/resolver/python.py -> pdm/resolver/python.py
+ - Adding src/pdm/resolver/reporters.py -> pdm/resolver/reporters.py
+ - Adding src/pdm/resolver/resolvelib.py -> pdm/resolver/resolvelib.py
+ - Adding src/pdm/resolver/uv.py -> pdm/resolver/uv.py
+ - Adding src/pdm/signals.py -> pdm/signals.py
+ - Adding src/pdm/termui.py -> pdm/termui.py
+ - Adding src/pdm/utils.py -> pdm/utils.py
+ - Adding pdm-2.25.5.dist-info/RECORD -> pdm-2.25.5.dist-info/RECORD
+Successfully built pdm-2.25.5-py3-none-any.whl
+Finished creating a wheel...
+/nix/build/nix-build-pdm-2.25.5.drv-8228-2211074391/source/dist /nix/build/nix-build-pdm-2.25.5.drv-8228-2211074391/source
+Unpacking to: unpacked/pdm-2.25.5...OK
+Repacking wheel as ./pdm-2.25.5-py3-none-any.whl...OK
+/nix/build/nix-build-pdm-2.25.5.drv-8228-2211074391/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pdm-2.25.5-py3-none-any.whl
+  - findpython<1.0.0a0,>=0.7.0 not satisfied by version 0.6.3</pre>
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- pdm
+- pdm.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+pdm
+<pre> - Adding src/pdm/resolver/python.py -> pdm/resolver/python.py
+ - Adding src/pdm/resolver/reporters.py -> pdm/resolver/reporters.py
+ - Adding src/pdm/resolver/resolvelib.py -> pdm/resolver/resolvelib.py
+ - Adding src/pdm/resolver/uv.py -> pdm/resolver/uv.py
+ - Adding src/pdm/signals.py -> pdm/signals.py
+ - Adding src/pdm/termui.py -> pdm/termui.py
+ - Adding src/pdm/utils.py -> pdm/utils.py
+ - Adding pdm-2.25.5.dist-info/RECORD -> pdm-2.25.5.dist-info/RECORD
+Successfully built pdm-2.25.5-py3-none-any.whl
+Finished creating a wheel...
+/nix/build/nix-build-pdm-2.25.5.drv-4914-3216822564/source/dist /nix/build/nix-build-pdm-2.25.5.drv-4914-3216822564/source
+Unpacking to: unpacked/pdm-2.25.5...OK
+Repacking wheel as ./pdm-2.25.5-py3-none-any.whl...OK
+/nix/build/nix-build-pdm-2.25.5.drv-4914-3216822564/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for pdm-2.25.5-py3-none-any.whl
+  - findpython<1.0.0a0,>=0.7.0 not satisfied by version 0.6.3</pre>

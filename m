@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/auditd: support plugins
-Date: Mon, 04 Aug 2025 09:21:33 +0000
-Message-ID: <420043.merged.1754299293@nixpkgs.nixlore.dev>
-In-Reply-To: <420043@nixpkgs.nixlore.dev>
-References: <420043@nixpkgs.nixlore.dev>
+Subject: Re: Can't create any project in UnityHub
+Date: Mon, 04 Aug 2025 17:55:17 +0000
+Message-ID: <419634.closed.1754330117@nixpkgs.nixlore.dev>
+In-Reply-To: <419634@nixpkgs.nixlore.dev>
+References: <419634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420043
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419634
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4896f8ced04bfa1b7483a229e628c8462354684c.
+Closed.

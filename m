@@ -1,29 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Mon, 04 Aug 2025 05:48:31 +0000
-Message-ID: <380691.rc2250465423@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.rc1995660455@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.rc1995660455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: don't add hostname / FQDN entries to `/etc/hosts`
+Date: Mon, 04 Aug 2025 10:55:11 +0000
+Message-ID: <380987.c3150109802@nixpkgs.nixlore.dev>
+In-Reply-To: <380987@nixpkgs.nixlore.dev>
+References: <380987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2250465423
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380987#issuecomment-3150109802
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/updater.nix b/pkgs/applications/editors/vim/plugins/updater.nix
-> @@ -1,59 +1,8 @@
-> [...]
-> -    ${lib.getExe vimPluginsUpdater} --proc 2 update
-> -  '';
-> -
-> -  meta.mainProgram = "vim-plugins-updater";
-> -}
-> +writers.writePython3Bin "vim-plugins-updater" {
-> +  libraries = [ python3Packages.nixpkgs-updaters-library ];
-> +  doCheck = false;
+The Arch Wiki mentions a similar problem:
 
-It would be, but it is not really necessary when we can just rerun the script, and it will trigger every single line of code
-
-The underlying nupd library has extensive testing
+https://wiki.archlinux.org/title/Systemd-resolved#systemd-resolved_not_searching_the_local_domain

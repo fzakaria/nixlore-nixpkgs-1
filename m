@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.27.2 -> 0.28.2
-Date: Tue, 05 Aug 2025 02:47:56 +0000
-Message-ID: <423375.r3086331244@nixpkgs.nixlore.dev>
-In-Reply-To: <423375@nixpkgs.nixlore.dev>
-References: <423375@nixpkgs.nixlore.dev>
+Subject: Re: rawtherapee: cannot open DNG files
+Date: Tue, 05 Aug 2025 08:32:00 +0000
+Message-ID: <423413.c3154099210@nixpkgs.nixlore.dev>
+In-Reply-To: <423413@nixpkgs.nixlore.dev>
+References: <423413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423375#pullrequestreview-3086331244
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423413#issuecomment-3154099210
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Breaks `quarto` and a lot more.
+Maybe [this](https://github.com/LibRaw/LibRaw/blob/ae32c08bfe2374c651176ecf32e07a3751697488/README.DNGSDK.txt) is the explanation? Do we build LibRaw with Adobe DNG SDK?

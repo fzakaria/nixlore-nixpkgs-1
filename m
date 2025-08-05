@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] release.nix: don't use special treatment for more package sets
-Date: Tue, 05 Aug 2025 20:02:25 +0000
-Message-ID: <405039.rc2255225681@nixpkgs.nixlore.dev>
-In-Reply-To: <405039.rc2251895666@nixpkgs.nixlore.dev>
-References: <405039@nixpkgs.nixlore.dev> <405039.rc2251895666@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 20:37:59 +0000
+Message-ID: <405039.rc2255289496@nixpkgs.nixlore.dev>
+In-Reply-To: <405039.rc2251887743@nixpkgs.nixlore.dev>
+References: <405039@nixpkgs.nixlore.dev> <405039.rc2251887743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2255225681
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2255289496
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
 > @@ -419,16 +417,8 @@ let
 > [...]
->  
-> -        # Language packages disabled in https://github.com/NixOS/nixpkgs/commit/ccd1029f58a3bb9eca32d81bf3f33cb4be25cc66
-> -
-> -        #emacsPackages = packagePlatforms pkgs.emacsPackages;
 > -        #rPackages = packagePlatforms pkgs.rPackages;
 > +        # Fails CI in its current state
 >          ocamlPackages = { };
 > -        perlPackages = { };
+> -
+> -        darwin = packagePlatforms pkgs.darwin // {
+> -          xcode = { };
+> -        };
 
-> Though actually I guess Hydra spends the eval and queue cost of those on every bump anyway
+> My concern here is not about an unfree package showing up here, but rather whether `darwin.xcode` is a thing on linux at all?
 
-That's my assumption, too, but I don't really know.
+Well, no. But it’s normal to have these dummy definitions for platform‐specific packages to make eval happy, right?

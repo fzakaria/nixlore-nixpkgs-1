@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: 1.12.1 -> 1.13.1
-Date: Mon, 04 Aug 2025 21:55:18 +0000
-Message-ID: <418073.c3152512820@nixpkgs.nixlore.dev>
-In-Reply-To: <418073@nixpkgs.nixlore.dev>
-References: <418073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ld-audit-search-mod: init at 0-unstable-2025-06-19
+Date: Tue, 05 Aug 2025 00:40:33 +0000
+Message-ID: <418244.c3152894592@nixpkgs.nixlore.dev>
+In-Reply-To: <418244@nixpkgs.nixlore.dev>
+References: <418244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418073#issuecomment-3152512820
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418244#issuecomment-3152894592
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5739
+@Ma27 I updated the PR according to your suggested changes. Do you think this PR is ready to merge?

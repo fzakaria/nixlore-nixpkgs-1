@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "poseidon-rises" <poseidon-rises@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.transitions: 0.9.2 -> 0.9.3
-Date: Tue, 05 Aug 2025 17:58:22 +0000
-Message-ID: <423800.merged.1754416702@nixpkgs.nixlore.dev>
-In-Reply-To: <423800@nixpkgs.nixlore.dev>
-References: <423800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.11.9 -> 0.13.2
+Date: Tue, 05 Aug 2025 19:20:24 +0000
+Message-ID: <423662.c3156312154@nixpkgs.nixlore.dev>
+In-Reply-To: <423662@nixpkgs.nixlore.dev>
+References: <423662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423800
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423662#issuecomment-3156312154
+X-GitHub-Login: poseidon-rises
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec7cfdd9dedf044068f96439d09de1e58045aebf.
+Are there any updates on this? The home-manager module is currently broken because it was preemptively upgraded to rely on a refactor this update brings, hence it doesn't work until this is pulled.

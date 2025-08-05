@@ -1,50 +1,34 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openutau-beta: init at 0.1.564
-Date: Mon, 04 Aug 2025 19:09:20 +0000
-Message-ID: <425527.c3152025923@nixpkgs.nixlore.dev>
-In-Reply-To: <425527@nixpkgs.nixlore.dev>
-References: <425527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] step-ca: 0.28.3 -> 0.28.4
+Date: Tue, 05 Aug 2025 00:54:49 +0000
+Message-ID: <425182.c3152913005@nixpkgs.nixlore.dev>
+In-Reply-To: <425182@nixpkgs.nixlore.dev>
+References: <425182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425527#issuecomment-3152025923
-X-GitHub-Login: dmkhitaryan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425182#issuecomment-3152913005
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In comparison, setting `sandbox` values to either `relaxed` or `false` works. I will leave it at that given the discussion [here](https://github.com/nix-darwin/nix-darwin/pull/1495) and check the relevant boxes in the original post.
-## `nixpkgs-review` result for [#425527](https://github.com/NixOS/nixpkgs/pull/425527)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 425527`
-
-Logs: https://github.com/dmkhitaryan/nixpkgs-review-gha/actions/runs/16731164864
+Command: `nixpkgs-review pr 425182`
+Commit: `b94c2d8677ba7fee4dde51a6a6eb937ed20a5d6b`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
   :white_check_mark: 1 package built:
 
-- openutau-beta
+- step-ca
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- openutau-beta
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- openutau-beta
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- openutau-beta
+- step-ca

@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] vboot_reference: 135.16209 -> 143.16463; refactor; build with flashrom; rename to vboot-utils
-Date: Tue, 05 Aug 2025 11:59:39 +0000
-Message-ID: <418036.rc2254131057@nixpkgs.nixlore.dev>
-In-Reply-To: <418036.patch.6015511bd9d0@nixpkgs.nixlore.dev>
-References: <418036@nixpkgs.nixlore.dev> <418036.patch.6015511bd9d0@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 12:00:33 +0000
+Message-ID: <418036.rc2254132892@nixpkgs.nixlore.dev>
+In-Reply-To: <418036.patch.e3115a58eefa@nixpkgs.nixlore.dev>
+References: <418036@nixpkgs.nixlore.dev> <418036.patch.e3115a58eefa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418036#discussion_r2254131057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418036#discussion_r2254132892
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2106,6 +2106,7 @@ mapAliases {
->    varnish76 = throw "varnish 7.6 is EOL. Either use the LTS or upgrade."; # Added 2025-05-15
->    varnish76Packages = throw "varnish 7.6 is EOL. Either use the LTS or upgrade."; # Added 2025-05-15
->    vbetool = throw "'vbetool' has been removed as it is broken and not maintained upstream."; # Added 2025-06-11
-> +  vboot_reference = throw "'vboot_reference' has been renamed to 'vboot-utils'";
+> diff --git a/pkgs/by-name/vb/vboot-utils/package.nix b/pkgs/by-name/vb/vboot-utils/package.nix
+> @@ -3,36 +3,62 @@
+> [...]
+>      url = "https://chromium.googlesource.com/chromiumos/platform/vboot_reference";
+> -    rev = "1a1cb5c9a38030a5868e2aaad295c68432c680fd"; # refs/heads/release-R111-15329.B
+> -    sha256 = "sha256-56/hqqFiKHw0/ah0D20U1ueIU2iq8I4Wn5DiEWxB9qA=";
+> +    hash = "sha256-yW4g0bLeRByGv4UMyyd2nGN+x/WdlW8Yz9KZmfwVr4g=";
+>    };
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  flashrom_chromeos = flashrom.overrideAttrs (_prev: {
 
-This should be first only an alias and later converted to a throw.
-
-```suggestion
-  vboot_reference = vboot-utils; # Added 2025-08-05
-```
+We should probably put this into a let in to not add it to the build env

@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] release.nix: don't use special treatment for more package sets
-Date: Tue, 05 Aug 2025 19:19:11 +0000
-Message-ID: <405039.rc2255137365@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 19:20:29 +0000
+Message-ID: <405039.rc2255139541@nixpkgs.nixlore.dev>
 In-Reply-To: <405039.rc2251895666@nixpkgs.nixlore.dev>
 References: <405039@nixpkgs.nixlore.dev> <405039.rc2251895666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2255137365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2255139541
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          ocamlPackages = { };
 > -        perlPackages = { };
 
-Note that queueing jobs is a significant bottleneck for Hydra even if the packages are already built. Adding 1909 NOP builds is not a trivial cost, though it may be a small one. I would still direct this to `staging` even if we’re okay having the jobs long‐term.
+Though actually I guess Hydra spends the eval and queue cost of those on every bump anyway and it’s only new jobsets that could be an issue for? So I might be talking nonsense here.

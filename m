@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
-Date: Mon, 04 Aug 2025 19:08:17 +0000
-Message-ID: <422562.rc2252355717@nixpkgs.nixlore.dev>
-In-Reply-To: <422562.patch.a58b98e968e4@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev> <422562.patch.a58b98e968e4@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 00:25:30 +0000
+Message-ID: <422562.rc2252838298@nixpkgs.nixlore.dev>
+In-Reply-To: <422562.rc2252355717@nixpkgs.nixlore.dev>
+References: <422562@nixpkgs.nixlore.dev> <422562.rc2252355717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#discussion_r2252355717
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#discussion_r2252838298
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ]
 > +  ++ (with qt6Packages; [ qttools ]);
 
-Are you sure qttools shouldn't go into native I instead?
+Nope, I am definitely not sure, but I'm now rebuilding with `strictDeps` enabled, which should iron out these issues.

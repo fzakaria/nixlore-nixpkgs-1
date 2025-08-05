@@ -1,17 +1,33 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ply: 2.1.1+ -> 2.4.0
-Date: Tue, 05 Aug 2025 09:48:14 +0000
-Message-ID: <404981.c3154404177@nixpkgs.nixlore.dev>
-In-Reply-To: <404981@nixpkgs.nixlore.dev>
-References: <404981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: don't use special treatment for more package sets
+Date: Tue, 05 Aug 2025 19:17:38 +0000
+Message-ID: <405039.rc2255134831@nixpkgs.nixlore.dev>
+In-Reply-To: <405039.rc2251887743@nixpkgs.nixlore.dev>
+References: <405039@nixpkgs.nixlore.dev> <405039.rc2251887743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404981#issuecomment-3154404177
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2255134831
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*ping* are there any concerns with the PR? I have not tested `ply` against the 5.4 or older kernels. It builds (as evidenced by the `nixpkgs-review`), but will probably fail at runtime. The minimum supported kernel version is 5.5 since the 2.3.0 release (according to the Changelog).
+> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+> @@ -419,16 +417,8 @@ let
+> [...]
+> -        #rPackages = packagePlatforms pkgs.rPackages;
+> +        # Fails CI in its current state
+>          ocamlPackages = { };
+> -        perlPackages = { };
+> -
+> -        darwin = packagePlatforms pkgs.darwin // {
+> -          xcode = { };
+> -        };
 
-https://github.com/wkz/ply/blob/master/CHANGELOG.md
+> So, this change results in the following:
+> 
+> * `darwin.xcode.aarch64-linux` and `darwin.xcode.x86_64-linux` are added as new packages
+
+Huh. Shouldn’t those be marked as `unfree`? Or does that filtering happen after this stage?
+
+Moving the `recurseForDerivations` sounds sensible to me.

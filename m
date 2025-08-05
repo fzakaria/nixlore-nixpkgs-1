@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.accelerate: 1.7.0 -> 1.9.0
-Date: Tue, 05 Aug 2025 08:41:50 +0000
-Message-ID: <420124.merged.1754383310@nixpkgs.nixlore.dev>
-In-Reply-To: <420124@nixpkgs.nixlore.dev>
-References: <420124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bracex: 2.5.post1 -> 2.6
+Date: Tue, 05 Aug 2025 08:42:43 +0000
+Message-ID: <420131.rc2253581532@nixpkgs.nixlore.dev>
+In-Reply-To: <420131.patch.0b960f70b8d3@nixpkgs.nixlore.dev>
+References: <420131@nixpkgs.nixlore.dev> <420131.patch.0b960f70b8d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420131#discussion_r2253581532
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 421ddf0c034a3669342b65096a96cdfcd02ac1c7.
+> diff --git a/pkgs/development/python-modules/bracex/default.nix b/pkgs/development/python-modules/bracex/default.nix
+> @@ -9,13 +9,13 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "bracex";
+> -  version = "2.5.post1";
+> +  version = "2.6";
+>    format = "pyproject";
+>    disabled = pythonOlder "3.8";
+
+```suggestion
+  disabled = pythonOlder "3.9";
+```

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python3Packages.typing-extensions: 4.13.2 -> 4.14.1
-Date: Tue, 05 Aug 2025 01:33:48 +0000
-Message-ID: <422653.reopened.1754357628@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 01:33:54 +0000
+Message-ID: <422653.merged.1754357634@nixpkgs.nixlore.dev>
 In-Reply-To: <422653@nixpkgs.nixlore.dev>
 References: <422653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422653
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into python-updates as .

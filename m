@@ -1,17 +1,27 @@
-From: "nabijaczleweli" <nabijaczleweli@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: httplz
-Date: Mon, 04 Aug 2025 18:55:10 +0000
-Message-ID: <418860.c3151983870@nixpkgs.nixlore.dev>
-In-Reply-To: <418860@nixpkgs.nixlore.dev>
-References: <418860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitfocus-companion: init at 4.3.4
+Date: Tue, 05 Aug 2025 19:07:25 +0000
+Message-ID: <418848.rc2255116188@nixpkgs.nixlore.dev>
+In-Reply-To: <418848.patch.906bf1dfb571@nixpkgs.nixlore.dev>
+References: <418848@nixpkgs.nixlore.dev> <418848.patch.906bf1dfb571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418860#issuecomment-3151983870
-X-GitHub-Login: nabijaczleweli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#discussion_r2255116188
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well, "heretic" is certainly new
+> diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +
+> +let
+> +  yarn-berry = yarn-berry_4;
+> +in
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "bitfocus-companion";
+> +  version = "4.0.2";
 
-most of these don't deserve dignification through response since your mind is already made up in both content and framing but you will do well to note that AFAICT *every* known vulnerability has been mitigated, does not apply, or is provably not triggerable; I invite you to log .cargo/audit.toml, they seem to all have rationales or be attached to the patches that fix them. Since you asked so nicely, I also re-evaluated #170, and we're now vendoring enough of the dependencies that we can prune time altogether, which I've now done
+Could you update to the latest version? Add an [update script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates) and try running it with [`nix-update`](https://github.com/Mic92/nix-update/)` --use-update-script bitfocus-companion`.

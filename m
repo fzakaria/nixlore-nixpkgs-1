@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oci: 2.154.1 -> 2.157.0
-Date: Tue, 05 Aug 2025 17:28:12 +0000
-Message-ID: <420971.merged.1754414892@nixpkgs.nixlore.dev>
-In-Reply-To: <420971@nixpkgs.nixlore.dev>
-References: <420971@nixpkgs.nixlore.dev>
+Subject: Re: linux: thunderbolt dock doesn't work on kernel 6.12.34
+Date: Tue, 05 Aug 2025 17:44:42 +0000
+Message-ID: <420730.closed.1754415882@nixpkgs.nixlore.dev>
+In-Reply-To: <420730@nixpkgs.nixlore.dev>
+References: <420730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420971
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420730
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fc8ec27551e798adfb77abf4fe47b0569147e9b.
+Closed.

@@ -1,29 +1,46 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: don't use special treatment for more package sets
-Date: Tue, 05 Aug 2025 20:37:59 +0000
-Message-ID: <405039.rc2255289496@nixpkgs.nixlore.dev>
-In-Reply-To: <405039.rc2251887743@nixpkgs.nixlore.dev>
-References: <405039@nixpkgs.nixlore.dev> <405039.rc2251887743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatito: Fix broken package
+Date: Tue, 05 Aug 2025 21:53:04 +0000
+Message-ID: <404970.rc2255421782@nixpkgs.nixlore.dev>
+In-Reply-To: <404970.patch.72b12e7c03bd@nixpkgs.nixlore.dev>
+References: <404970@nixpkgs.nixlore.dev> <404970.patch.72b12e7c03bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2255289496
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404970#discussion_r2255421782
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -419,16 +417,8 @@ let
+> diff --git a/pkgs/by-name/fl/flatito/package.nix b/pkgs/by-name/fl/flatito/package.nix
+> @@ -1,44 +1,25 @@
 > [...]
-> -        #rPackages = packagePlatforms pkgs.rPackages;
-> +        # Fails CI in its current state
->          ocamlPackages = { };
-> -        perlPackages = { };
-> -
-> -        darwin = packagePlatforms pkgs.darwin // {
-> -          xcode = { };
-> -        };
+>      homepage = "https://github.com/ceritium/flatito";
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ rucadi ];
+> -    platforms = platforms.unix;
+> +    license = [ lib.licenses.mit ];
+> +    maintainers = [ lib.maintainers.rucadi ];
+>      mainProgram = "flatito";
+> +    platforms = [ lib.platforms.unix ];
 
-> My concern here is not about an unfree package showing up here, but rather whether `darwin.xcode` is a thing on linux at all?
+This causes the package to be marked as unsupported:
+```
+       error: Package ‘flatito-1.4.5’ in /home/sigmanificient/repos/nixpkgs/pkgs/by-name/fl/flatito/package.nix:18 is not available on the requested hostPlatform:
+         hostPlatform.config = "x86_64-unknown-linux-gnu"
+         package.meta.platforms = [
+           [
+             "i686-cygwin"
+             ...
+             "x86_64-linux"
+             ... (shorten for brevity)
+           ]
+         ]
+         package.meta.badPlatforms = [ ]
+       , refusing to evaluate.
+```
+Notice the nested array!
 
-Well, no. But it’s normal to have these dummy definitions for platform‐specific packages to make eval happy, right?
+```suggestion
+    platforms = lib.platforms.unix;
+```

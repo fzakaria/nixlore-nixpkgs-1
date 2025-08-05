@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] vboot_reference: 135.16209 -> 143.16463; refactor; build with flashrom; rename to vboot-utils
-Date: Tue, 05 Aug 2025 12:01:37 +0000
-Message-ID: <418036.rc2254135649@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 12:01:51 +0000
+Message-ID: <418036.rc2254136146@nixpkgs.nixlore.dev>
 In-Reply-To: <418036.patch.e3115a58eefa@nixpkgs.nixlore.dev>
 References: <418036@nixpkgs.nixlore.dev> <418036.patch.e3115a58eefa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418036#discussion_r2254135649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418036#discussion_r2254136146
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/vb/vboot-utils/package.nix b/pkgs/by-name/vb/vboot-utils/package.nix
 > @@ -3,36 +3,62 @@
 > [...]
-> +  pname = "vboot-utils";
-> +  version = "140.16371";
->  
 > -stdenv.mkDerivation {
 > -  version = "111.15329";
 > -
 > -  pname = "vboot_reference";
 > +  versionFormatted = lib.concatStringsSep "-" (lib.versions.splitVersion finalAttrs.version);
+> +  rev = "refs/heads/release-R${finalAttrs.versionFormatted}.B";
+>  
+>    src = fetchFromGitiles {
 
 ```suggestion
+  src = let
+    versionFormatted = lib.concatStringsSep "-" (lib.versions.splitVersion finalAttrs.version);
+  in fetchFromGitiles {
 ```

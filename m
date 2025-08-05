@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] python313Packages.aiosignal: 1.3.2 -> 1.4.0
-Date: Tue, 05 Aug 2025 01:47:50 +0000
-Message-ID: <423580.closed.1754358470@nixpkgs.nixlore.dev>
+Date: Tue, 05 Aug 2025 01:47:51 +0000
+Message-ID: <423580.reopened.1754358471@nixpkgs.nixlore.dev>
 In-Reply-To: <423580@nixpkgs.nixlore.dev>
 References: <423580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgphoto2: 2.5.31 -> 2.5.32
-Date: Tue, 05 Aug 2025 13:09:40 +0000
-Message-ID: <422972.merged.1754399380@nixpkgs.nixlore.dev>
-In-Reply-To: <422972@nixpkgs.nixlore.dev>
-References: <422972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
+Date: Tue, 05 Aug 2025 23:17:23 +0000
+Message-ID: <422562.c3156899854@nixpkgs.nixlore.dev>
+In-Reply-To: <422562@nixpkgs.nixlore.dev>
+References: <422562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422972
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3156899854
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eafce87e6807ffbd0053d4146bb64014b737903b.
+Ah! I didn't think `null` would set it to anything. Easy enough fix though.

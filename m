@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lixPackageSets.git: 2.94.0-pre-20250704_362bfd827f52 -> 2.94.0-pre-20250711_ae00b1298353
-Date: Tue, 05 Aug 2025 16:19:21 +0000
-Message-ID: <424775.c3155794818@nixpkgs.nixlore.dev>
-In-Reply-To: <424775@nixpkgs.nixlore.dev>
-References: <424775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang: patch like gcc to mangle store path output by __FILE__
+Date: Tue, 05 Aug 2025 19:39:40 +0000
+Message-ID: <424844.c3156376561@nixpkgs.nixlore.dev>
+In-Reply-To: <424844@nixpkgs.nixlore.dev>
+References: <424844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424775#issuecomment-3155794818
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424844#issuecomment-3156376561
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this ready to merge?
+obsoleted by https://github.com/NixOS/nixpkgs/pull/429880

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opentelemetry-cpp: version update and extra configurability
-Date: Sun, 03 Aug 2025 02:27:48 +0000
-Message-ID: <390485.c3146924273@nixpkgs.nixlore.dev>
-In-Reply-To: <390485@nixpkgs.nixlore.dev>
-References: <390485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.typeguard: avoid writing bytecode during tests to make reproducible
+Date: Tue, 05 Aug 2025 01:39:31 +0000
+Message-ID: <390470.closed.1754357971@nixpkgs.nixlore.dev>
+In-Reply-To: <390470@nixpkgs.nixlore.dev>
+References: <390470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390485#issuecomment-3146924273
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2494
+Closed without merging.

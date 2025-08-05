@@ -1,15 +1,15 @@
-From: "lunananananananana" <lunananananananana@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: thunderbolt dock doesn't work on kernel 6.12.34
-Date: Tue, 05 Aug 2025 09:36:40 +0000
-Message-ID: <420730.c3154335322@nixpkgs.nixlore.dev>
-In-Reply-To: <420730@nixpkgs.nixlore.dev>
-References: <420730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytools: 2025.1.6 -> 2025.2.2
+Date: Tue, 05 Aug 2025 09:37:34 +0000
+Message-ID: <420895.merged.1754386654@nixpkgs.nixlore.dev>
+In-Reply-To: <420895@nixpkgs.nixlore.dev>
+References: <420895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420730#issuecomment-3154335322
-X-GitHub-Login: lunananananananana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420895
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, it works without the patch now
+Merged into master as da95d585322336431f03a7af1ee78ead22beedc3.

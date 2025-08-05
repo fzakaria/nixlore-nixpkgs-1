@@ -1,15 +1,23 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "groakat" <groakat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: FurMark
-Date: Fri, 30 May 2025 09:24:20 +0000
-Message-ID: <301760.c2921768705@nixpkgs.nixlore.dev>
-In-Reply-To: <301760@nixpkgs.nixlore.dev>
-References: <301760@nixpkgs.nixlore.dev>
+Subject: Re: vim: vim.customize.vimrcConfig breaks syntax highlighting, completely resets default vim configuration
+Date: Tue, 05 Aug 2025 10:50:19 +0000
+Message-ID: <301790.c3154695149@nixpkgs.nixlore.dev>
+In-Reply-To: <301790@nixpkgs.nixlore.dev>
+References: <301790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301760#issuecomment-2921768705
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301790#issuecomment-3154695149
+X-GitHub-Login: groakat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They have a Discord server https://geeks3d.com/discord/ we could ask
+I had the same issue and the workaround above of adding 
+
+```
+customRC = ''
+            source ${vim}/share/vim/vim*/defaults.vim
+          '';
+```
+
+worked for me

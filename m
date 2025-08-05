@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus: add meta.mainProgram
-Date: Tue, 05 Aug 2025 11:37:13 +0000
-Message-ID: <423754.c3154846725@nixpkgs.nixlore.dev>
-In-Reply-To: <423754@nixpkgs.nixlore.dev>
-References: <423754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transitions: 0.9.2 -> 0.9.3
+Date: Tue, 05 Aug 2025 17:58:22 +0000
+Message-ID: <423800.merged.1754416702@nixpkgs.nixlore.dev>
+In-Reply-To: <423800@nixpkgs.nixlore.dev>
+References: <423800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423754#issuecomment-3154846725
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423800
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the surprising effect only started to apply long after opening this PR, usual rebuild labels wouldn't reflect the problem.  (they do now, as you can see on the revert PR)
+Merged into master as ec7cfdd9dedf044068f96439d09de1e58045aebf.

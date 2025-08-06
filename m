@@ -1,19 +1,49 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicago95-gtk-theme: init at 3.0.1
-Date: Wed, 06 Aug 2025 08:11:24 +0000
-Message-ID: <418440.c3158060480@nixpkgs.nixlore.dev>
-In-Reply-To: <418440@nixpkgs.nixlore.dev>
-References: <418440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/{libeufin,roundcube,immich}: fix postgresql.package regression
+Date: Wed, 06 Aug 2025 11:16:37 +0000
+Message-ID: <418514.c3159735644@nixpkgs.nixlore.dev>
+In-Reply-To: <418514@nixpkgs.nixlore.dev>
+References: <418514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418440#issuecomment-3158060480
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418514#issuecomment-3159735644
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hash mismatch in fixed-output derivation '/nix/store/dj90ljpj13lkhvgaf2r9f1inrajm9b1r-source.drv':
->          specified: sha256-EHcDIct2VeTsjbQWnKB2kwSFNb97dxuydAu+i/VquBA=
->                got: sha256-HPKF7VEcVZWAVmpsX/+okbLlZTveceIqWscajgrUQlY=
+pgadmin is broken because of this. Also a new grep also reveals:
 
-Curious if the release was re-tagged
+
+fixed in this PR:
+- libeufin
+- roundcube
+- immich
+
+previously fixed:
+- mastodon
+- discourse
+
+broken:
+- pgadmin
+
+dont need fix (by OP):
+- taler
+- oddo
+- dependecy-track
+- froide-govplan
+- keycloack
+
+uncertain:
+- peertube
+- onlyoffice
+- hydra
+- akkoma
+- mobilizon
+- gitlab
+- weblate
+- postgresql-backup
+- gammu-smsd
+- borgmatic
+- miniflux
+- part-db

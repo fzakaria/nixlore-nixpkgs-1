@@ -1,23 +1,30 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Wed, 06 Aug 2025 19:18:05 +0000
-Message-ID: <380691.rc2258060869@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.r3093902741@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.r3093902741@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 19:19:53 +0000
+Message-ID: <380691.rc2258064818@nixpkgs.nixlore.dev>
+In-Reply-To: <380691.patch.2f2d097fb63c@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev> <380691.patch.2f2d097fb63c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258060869
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258064818
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix b/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
-> @@ -29,16 +29,16 @@
->  }:
->  buildPythonPackage rec {
->    pname = "nixpkgs-updaters-library";
-> -  version = "1.2.0";
-> +  version = "3.0.0";
+> diff --git a/pkgs/applications/editors/vim/plugins/utils/parse-generated.nix b/pkgs/applications/editors/vim/plugins/utils/parse-generated.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    inherit pname;
+> +    inherit (plugin) version;
+> +
+> +    src =
+> +      assert plugin.nurl_result.fetcher == "fetchFromGitHub";
+> +      fetchFromGitHub plugin.nurl_result.args;
+> +    meta =
+> +      with plugin;
 
-Should just pull this out into its own update PR.
+I'd prefer to avoid using `with` if possible:
+
+```suggestion
+```

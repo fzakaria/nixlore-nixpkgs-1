@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Wed, 06 Aug 2025 20:00:02 +0000
-Message-ID: <380691.rc2258153763@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 20:02:38 +0000
+Message-ID: <380691.rc2258158728@nixpkgs.nixlore.dev>
 In-Reply-To: <380691.rc2258089619@nixpkgs.nixlore.dev>
 References: <380691@nixpkgs.nixlore.dev> <380691.rc2258089619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258153763
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258158728
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "advanced_git_search.fzf.pickers.utils"
 > +    ];
 
-I guess so, will drop from this PR as the fix should probably be applied to fzf-lua, not plugins that use it
+Still would need to skip the modules from the `vimPlugin` if we want the plugin to be buildable so we don't block it from that bug. Would just do similar to the `nvim-notify` PR and link to the issue.

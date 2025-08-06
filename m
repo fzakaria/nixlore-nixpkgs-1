@@ -1,49 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chicago95-gtk-theme: init at 3.0.1
-Date: Wed, 06 Aug 2025 07:12:36 +0000
-Message-ID: <418440.c3157681325@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 08:11:24 +0000
+Message-ID: <418440.c3158060480@nixpkgs.nixlore.dev>
 In-Reply-To: <418440@nixpkgs.nixlore.dev>
 References: <418440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418440#issuecomment-3157681325
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418440#issuecomment-3158060480
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> hash mismatch in fixed-output derivation '/nix/store/dj90ljpj13lkhvgaf2r9f1inrajm9b1r-source.drv':
+>          specified: sha256-EHcDIct2VeTsjbQWnKB2kwSFNb97dxuydAu+i/VquBA=
+>                got: sha256-HPKF7VEcVZWAVmpsX/+okbLlZTveceIqWscajgrUQlY=
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 418440`
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16770029927
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chicago95-gtk-theme
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chicago95-gtk-theme
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- chicago95-gtk-theme
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- chicago95-gtk-theme
+Curious if the release was re-tagged

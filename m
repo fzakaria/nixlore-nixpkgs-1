@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Wed, 06 Aug 2025 13:17:35 +0000
-Message-ID: <380691.c3160144008@nixpkgs.nixlore.dev>
-In-Reply-To: <380691@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvmPackages.compiler-rt-nolibc
+Date: Wed, 06 Aug 2025 13:33:06 +0000
+Message-ID: <380604.c3160200356@nixpkgs.nixlore.dev>
+In-Reply-To: <380604@nixpkgs.nixlore.dev>
+References: <380604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-3160144008
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380604#issuecomment-3160200356
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For me its a big one, https://github.com/NixOS/nixpkgs/commits/master/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix . Doesn't seem like they get updated any other time other than when I do these batch updates.
+Is there a way to fix this by disabling `builtins/os_version_check.c`? We'll need `compiler-rt-nolibc` to work to build Bionic from source.
 
-FWIW this is no longer a blocker since we don't have `nvim-treesitter` updating until we do the `master` -> `main` migration, anyways. The recent treesitter grammar updates are a manual process.
+See also https://github.com/llvm/llvm-project/issues/127227

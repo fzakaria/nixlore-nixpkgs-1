@@ -1,17 +1,17 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvmPackages.compiler-rt-nolibc
-Date: Wed, 06 Aug 2025 11:02:20 +0000
-Message-ID: <380604.c3159659952@nixpkgs.nixlore.dev>
-In-Reply-To: <380604@nixpkgs.nixlore.dev>
-References: <380604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
+Date: Wed, 06 Aug 2025 13:17:35 +0000
+Message-ID: <380691.c3160144008@nixpkgs.nixlore.dev>
+In-Reply-To: <380691@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380604#issuecomment-3159659952
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-3160144008
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `clangNoCompilerRtWithLibc` and disabling sanitizers on `isAndroid` seems to make `pkgsCross.aarch64-android.llvmPackages.compiler-rt-libc` build up to https://github.com/NixOS/nixpkgs/issues/269077
+> For me its a big one, https://github.com/NixOS/nixpkgs/commits/master/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix . Doesn't seem like they get updated any other time other than when I do these batch updates.
 
-Also `pkgsCross.aarch64-android.stdenv.cc` still depends on `pkgsCross.aarch64-android.llvmPackages.compiler-rt-no-libc` for whatever reason.
+FWIW this is no longer a blocker since we don't have `nvim-treesitter` updating until we do the `master` -> `main` migration, anyways. The recent treesitter grammar updates are a manual process.

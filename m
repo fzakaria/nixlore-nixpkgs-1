@@ -1,55 +1,39 @@
 From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: llvmPackages.compiler-rt-nolibc
-Date: Wed, 06 Aug 2025 09:45:20 +0000
-Message-ID: <380604.c3158777576@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 10:29:58 +0000
+Message-ID: <380604.c3159316203@nixpkgs.nixlore.dev>
 In-Reply-To: <380604@nixpkgs.nixlore.dev>
 References: <380604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380604#issuecomment-3158777576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380604#issuecomment-3159316203
 X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems that `compiler-rt` has always required Bionic libc on Android:
+What I just posted in the linked PR:
 
-https://github.com/llvm/llvm-project/blame/04691aae0dd783162919c85aef5b8b143c0ca411/compiler-rt/lib/builtins/os_version_check.c#L313
-
----
-
-Could someone explain what's happening here? Why is the compiler of `compiler-rt` getting `compiler-rt-no-libc`?  Was it always this way? In my mind, it `compiler-rt` shouldn't need a runtime to link to.
-
-Why is `compiler-rt` using `clangWithLibcAndBasicRt` in `llvm/common/default.nix`?
-
-Why not use `stdenvNoLibc` here? (Edit: seems that compiler-rt requires libc... https://github.com/llvm/llvm-project/issues/127227)
-
-https://github.com/NixOS/nixpkgs/blob/e2000273f2bb4ea10724aad6f2c1d27f0a1669a2/pkgs/development/compilers/llvm/common/default.nix#L507-L517
-
----
-
+> I'm pretty sure this caused #380604.
+> ```diff
+> -overrideCC stdenv buildLlvmTools.clangNoCompilerRtWithLibc
+> +overrideCC args.stdenv buildLlvmTools.clangWithLibcAndBasicRtAndLibcxx
+> ```
+> Compare the following. The latter depends on `compiler-rt-no-libc`, `libcxx`, `libunwind` and `glibc`.
+> ```console
+> $ nix-tree --derivation nixpkgs/42acd4b779cae9c379008c9d3fed7b4f3eea955f\#pkgsLLVM.llvmPackages.compiler-rt.stdenv.cc
+> $ nix-tree --derivation nixpkgs/7043e14baac7db2a9cfaf23043ef94501269f42a\#pkgsLLVM.llvmPackages.compiler-rt.stdenv.cc
+> ```
+Though I still can't build due to this error (repeated multiple times):
 ```
-nix-repl> buildPackages.llvmPackages.clang.passthru.nixSupport.cc-cflags
-[
-  "-rtlib=compiler-rt"
-  "-Wno-unused-command-line-argument"
-  "-B/nix/store/r9bdakv45qd6hgi64pkgx4aw64m3wn4x-compiler-rt-libc-aarch64-unknown-linux-android-19.1.7/lib"
-  "--unwindlib=libunwind"
-  "-lunwind"
-]
-
-nix-repl> llvmPackages.compiler-rt.outPath
-"/nix/store/r9bdakv45qd6hgi64pkgx4aw64m3wn4x-compiler-rt-libc-aarch64-unknown-linux-android-19.1.7"
-
-nix-repl> llvmPackages.compiler-rt.stdenv.cc.passthru.nixSupport.cc-cflags
-[
-  "-rtlib=compiler-rt"
-  "-Wno-unused-command-line-argument"
-  "-B/nix/store/hyvhs0yl050n2s8hlwclazcbqsay904s-compiler-rt-aarch64-unknown-linux-android-19.1.7/lib"
-  "--unwindlib=libunwind"
-  "-lunwind"
-]
-
-nix-repl> llvmPackages.compiler-rt-no-libc.outPath
-"/nix/store/hyvhs0yl050n2s8hlwclazcbqsay904s-compiler-rt-aarch64-unknown-linux-android-19.1.7"
+FAILED: lib/hwasan/CMakeFiles/RTHwasan.aarch64.dir/hwasan_linux.cpp.o
+/nix/store/w28jaykhd6rl5aymsmyy545jsaxb80gh-aarch64-unknown-linux-android-clang-wrapper-19.1.7/bin/aarch64-unknown-linux-android-clang++ -DHWASAN_WITH_INTERCEPTORS=1 -I/build/compiler-rt-src-19.1.7/compiler-rt/lib>
+In file included from /build/compiler-rt-src-19.1.7/compiler-rt/lib/hwasan/hwasan_linux.cpp:29:
+In file included from /nix/store/zjmjbh2sax1xcicmmk0ljdxkbj92mqdv-aarch64-bionic-prebuilt-ndk-release-r23-dev/include/unistd.h:322:
+/nix/store/zjmjbh2sax1xcicmmk0ljdxkbj92mqdv-aarch64-bionic-prebuilt-ndk-release-r23-dev/include/bits/fortify/unistd.h:90:9: error: use of undeclared identifier 'SSIZE_MAX'
+   90 |         __error_if_overflows_ssizet(count, pread)
+      |         ^
+/nix/store/zjmjbh2sax1xcicmmk0ljdxkbj92mqdv-aarch64-bionic-prebuilt-ndk-release-r23-dev/include/bits/fortify/unistd.h:62:31: note: expanded from macro '__error_if_overflows_ssizet'
+   62 |     __clang_error_if((what) > SSIZE_MAX, "in call to '" #fn "', '" #what "' must be <= SSIZE_MAX")
+      |
 ```

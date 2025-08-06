@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] noseyparker: fix cross, modernize
-Date: Wed, 06 Aug 2025 09:17:10 +0000
-Message-ID: <422064.rc2256519632@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 09:23:28 +0000
+Message-ID: <422064.rc2256540886@nixpkgs.nixlore.dev>
 In-Reply-To: <422064.rc2187346915@nixpkgs.nixlore.dev>
 References: <422064@nixpkgs.nixlore.dev> <422064.rc2187346915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422064#discussion_r2256519632
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422064#discussion_r2256540886
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Failed to get C++ compiler version: Os { code: 2, kind: NotFound, message: "No such file or directory" }
 > +    buildPackages.stdenv.cc
 
-@Aleksanaa Do you have any suggestions / do you need more info?
+You can substitute that `Command::new("c++")` with `Command::new("${stdenv.cc.targetPrefix}c++")` I guess. That would be cleaner.

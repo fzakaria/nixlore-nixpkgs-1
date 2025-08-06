@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] release.nix: don't use special treatment for more package sets
-Date: Wed, 06 Aug 2025 14:47:04 +0000
-Message-ID: <405039.rc2257446832@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 15:00:49 +0000
+Message-ID: <405039.rc2257486432@nixpkgs.nixlore.dev>
 In-Reply-To: <405039.rc2251895666@nixpkgs.nixlore.dev>
 References: <405039@nixpkgs.nixlore.dev> <405039.rc2251895666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2257446832
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405039#discussion_r2257486432
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,5 @@ Content-Transfer-Encoding: 8bit
 >          ocamlPackages = { };
 > -        perlPackages = { };
 
-> > perlPackages is just an alias for perl540Packages which is already being built by Hydra, so these will not cause any more packages to be built by Hydra.
-> 
-> If that's the case, then we don't need to target `staging`. I'll look into the CI code to see whether we can detect this case and not label these as rebuilds in this case.
-
-Done in #431448. Once that is merged and this PR rebased, we shouldn't have any `perlPackages` related fake rebuilds anymore.
+A related recent PR that reduced duplicate jobs:
+https://github.com/NixOS/nixpkgs/pull/316680

@@ -1,27 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Wed, 06 Aug 2025 19:41:59 +0000
-Message-ID: <380691.rc2258108189@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.rc2258054664@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.rc2258054664@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 19:44:31 +0000
+Message-ID: <380691.rc2258115895@nixpkgs.nixlore.dev>
+In-Reply-To: <380691.rc2258084668@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev> <380691.rc2258084668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258108189
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258115895
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -33,55 +36,51 @@ vim-full.customize {
+> diff --git a/pkgs/applications/editors/vim/plugins/utils/update.py b/pkgs/applications/editors/vim/plugins/utils/update.py
+> @@ -1,170 +1,253 @@
 > [...]
->  for all supported options.
->  
->  
->  ## Managing plugins with Vim packages {#managing-plugins-with-vim-packages}
->  
-> -To store your plugins in Vim packages (the native Vim plugin manager, see `:help packages`) the following example can be used:
-> +To store your plugins in Vim packages (the native Vim plugin manager, see
-> +`:help packages`) the following example can be used:
+> -#
+> -# (or the equivalent file /doc/languages-frameworks/vim.section.md
+> -# from Nixpkgs master tree).
+> +# docs: https://nixos.org/manual/nixpkgs/unstable/#adding-new-plugins-to-nixpkgs
+>  #
+> +# Note that this updater does not support anything but GitHub, because we want
+> +# to support metadata fetching and it is problematic to do automatically for all
+> +# platforms. If you want to package a non-GitHub plugin - place it to non-generated folder
 
-Markdown is always a pain in the ass to work with because of my auto formatting stuff, too..
+It's frustrating that we can't lean on more generic package update tooling, such as https://github.com/NixOS/nixpkgs/tree/master/pkgs/common-updater and https://github.com/Mic92/nix-update

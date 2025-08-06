@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] noseyparker: fix cross, modernize
-Date: Wed, 06 Aug 2025 09:23:28 +0000
-Message-ID: <422064.rc2256540886@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 09:56:55 +0000
+Message-ID: <422064.rc2256643250@nixpkgs.nixlore.dev>
 In-Reply-To: <422064.rc2187346915@nixpkgs.nixlore.dev>
 References: <422064@nixpkgs.nixlore.dev> <422064.rc2187346915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422064#discussion_r2256540886
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422064#discussion_r2256643250
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Failed to get C++ compiler version: Os { code: 2, kind: NotFound, message: "No such file or directory" }
 > +    buildPackages.stdenv.cc
 
-You can substitute that `Command::new("c++")` with `Command::new("${stdenv.cc.targetPrefix}c++")` I guess. That would be cleaner.
+Ok, not sure what the best way is to get the path to the relevant file. The updated code works, but it looks a bit nasty.

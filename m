@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Wed, 06 Aug 2025 19:44:31 +0000
-Message-ID: <380691.rc2258115895@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 19:45:38 +0000
+Message-ID: <380691.rc2258118051@nixpkgs.nixlore.dev>
 In-Reply-To: <380691.rc2258084668@nixpkgs.nixlore.dev>
 References: <380691@nixpkgs.nixlore.dev> <380691.rc2258084668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258115895
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258118051
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# to support metadata fetching and it is problematic to do automatically for all
 > +# platforms. If you want to package a non-GitHub plugin - place it to non-generated folder
 
-It's frustrating that we can't lean on more generic package update tooling, such as https://github.com/NixOS/nixpkgs/tree/master/pkgs/common-updater and https://github.com/Mic92/nix-update
+Yeah.. I really wanted to shift towards `nix-update`... Artturin had started on something https://github.com/Mic92/nix-update/pull/202 to previously help with updating packages not adhering to the standard derivation style.

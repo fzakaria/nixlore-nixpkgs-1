@@ -1,19 +1,15 @@
-From: "Nyxvectar" <Nyxvectar@users.noreply.github.com>
+From: "stusmall" <stusmall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add option for using AMF with handbrake
-Date: Tue, 05 Aug 2025 06:37:47 +0000
-Message-ID: <387650.r3086801286@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 02:42:58 +0000
+Message-ID: <387650.c3157222126@nixpkgs.nixlore.dev>
 In-Reply-To: <387650@nixpkgs.nixlore.dev>
 References: <387650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387650#pullrequestreview-3086801286
-X-GitHub-Login: Nyxvectar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387650#issuecomment-3157222126
+X-GitHub-Login: stusmall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Waiting for merging. It has been half a year, no one responded 🤔
-
-Reviewed-by: Nyxvectar <Nyxvectar@users.noreply.github.com>
+Thank you so much!

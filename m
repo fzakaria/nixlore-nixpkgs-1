@@ -1,15 +1,19 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libimobiledevice-drvs: update all with major rebuilds
-Date: Wed, 16 Jul 2025 20:36:38 +0000
-Message-ID: <342961.closed.1752698198@nixpkgs.nixlore.dev>
-In-Reply-To: <342961@nixpkgs.nixlore.dev>
-References: <342961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer/sd-card: add rootVolumeLabel option
+Date: Wed, 06 Aug 2025 19:28:30 +0000
+Message-ID: <343003.r3093931441@nixpkgs.nixlore.dev>
+In-Reply-To: <343003@nixpkgs.nixlore.dev>
+References: <343003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342961
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343003#pullrequestreview-3093931441
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Seems reasonable
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

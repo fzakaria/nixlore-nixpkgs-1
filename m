@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/sweiglbosker: add gpg key
-Date: Wed, 06 Aug 2025 04:15:16 +0000
-Message-ID: <424879.merged.1754453716@nixpkgs.nixlore.dev>
-In-Reply-To: <424879@nixpkgs.nixlore.dev>
-References: <424879@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_h2o:_2.3.0.20250519_=E2=86=92_2.3.0.20250717?=
+Date: Wed, 06 Aug 2025 08:16:52 +0000
+Message-ID: <424618.merged.1754468212@nixpkgs.nixlore.dev>
+In-Reply-To: <424618@nixpkgs.nixlore.dev>
+References: <424618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424879
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424618
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62bba58cb7a2e6bd07551f17dbffb127360b0e18.
+Merged into master as e836695158b0097f3ef7ea4428e60b40dcee6214.

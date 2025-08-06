@@ -1,27 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Wed, 06 Aug 2025 19:45:38 +0000
-Message-ID: <380691.rc2258118051@nixpkgs.nixlore.dev>
-In-Reply-To: <380691.rc2258084668@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev> <380691.rc2258084668@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 19:46:57 +0000
+Message-ID: <380691.rc2258120647@nixpkgs.nixlore.dev>
+In-Reply-To: <380691.rc2258092495@nixpkgs.nixlore.dev>
+References: <380691@nixpkgs.nixlore.dev> <380691.rc2258092495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258118051
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258120647
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/utils/update.py b/pkgs/applications/editors/vim/plugins/utils/update.py
-> @@ -1,170 +1,253 @@
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -2745,8 +2751,12 @@ in
 > [...]
-> -#
-> -# (or the equivalent file /doc/languages-frameworks/vim.section.md
-> -# from Nixpkgs master tree).
-> +# docs: https://nixos.org/manual/nixpkgs/unstable/#adding-new-plugins-to-nixpkgs
->  #
-> +# Note that this updater does not support anything but GitHub, because we want
-> +# to support metadata fetching and it is problematic to do automatically for all
-> +# platforms. If you want to package a non-GitHub plugin - place it to non-generated folder
+> -    # Attempt rpc socket connection
+> -    nvimSkipModules = "client.client";
+> +    nvimSkipModules = [
+> +      # Attempt rpc socket connection
+> +      "client.client"
+> +      "server.server"
+> +      "unception"
+> +    ];
 
-Yeah.. I really wanted to shift towards `nix-update`... Artturin had started on something https://github.com/Mic92/nix-update/pull/202 to previously help with updating packages not adhering to the standard derivation style.
+That's darwin specific

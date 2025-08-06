@@ -1,15 +1,15 @@
-From: "jbadeau" <jbadeau@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
-Date: Wed, 06 Aug 2025 17:34:21 +0000
-Message-ID: <421200.c3161006267@nixpkgs.nixlore.dev>
-In-Reply-To: <421200@nixpkgs.nixlore.dev>
-References: <421200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netpbm: 11.10.5 -> 11.11.0
+Date: Wed, 06 Aug 2025 17:53:07 +0000
+Message-ID: <421392.merged.1754502787@nixpkgs.nixlore.dev>
+In-Reply-To: <421392@nixpkgs.nixlore.dev>
+References: <421392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#issuecomment-3161006267
-X-GitHub-Login: jbadeau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421392
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What’s the hold up here? This guys been waiting for weeks. Never seen such poor support for new contributors.
+Merged into staging as 3a9ee322d1e00291a6d3ba63b422745c6b2c395c.

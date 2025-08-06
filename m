@@ -1,18 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/{libeufin,roundcube,immich}: fix postgresql.package regression
-Date: Wed, 06 Aug 2025 11:27:58 +0000
-Message-ID: <418514.c3159771914@nixpkgs.nixlore.dev>
-In-Reply-To: <418514@nixpkgs.nixlore.dev>
-References: <418514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/karakeep: expose meilisearch dumpless upgrades
+Date: Wed, 06 Aug 2025 14:09:50 +0000
+Message-ID: <418146.c3160340383@nixpkgs.nixlore.dev>
+In-Reply-To: <418146@nixpkgs.nixlore.dev>
+References: <418146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418514#issuecomment-3159771914
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418146#issuecomment-3160340383
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> uncertain:
-> [...]
+Rebased against master instead of basing on PR https://github.com/NixOS/nixpkgs/pull/412414, making this easier to review hopefully.
 
-Odd. Not sure how I missed them when grepping. Looking at a few random ones of these, these seem like they need to be fixed, too.
+If you were previously replacing the module based on this PR you could use https://github.com/tetov/nixpkgs/tree/karakeep_combined_prs instead which includes #412414, #416531, #418146 & #426982.

@@ -1,13 +1,13 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] equ: init at 1.2.5
-Date: Wed, 06 Aug 2025 03:49:27 +0000
-Message-ID: <401394.rc2255793874@nixpkgs.nixlore.dev>
-In-Reply-To: <401394.patch.75e4d40485a9@nixpkgs.nixlore.dev>
-References: <401394@nixpkgs.nixlore.dev> <401394.patch.75e4d40485a9@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 05:55:53 +0000
+Message-ID: <401394.rc2255937035@nixpkgs.nixlore.dev>
+In-Reply-To: <401394.rc2255793874@nixpkgs.nixlore.dev>
+References: <401394@nixpkgs.nixlore.dev> <401394.rc2255793874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401394#discussion_r2255793874
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401394#discussion_r2255937035
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    wrapProgram "$out/bin/equ" --prefix LD_LIBRARY_PATH ":" ${
 
-If #418244 gets merged, you will be able to use `LD_AUDIT` instead of `LD_LIBRARY_PATH`.
-
-@doronbehar Could you help reviewing #418244, please?
+Thanks for the review @Atry, I fixed the trivial suggestions. Are you sure I cannot use `LD_AUDIT` now? It seems to be part of the `ld.so(8)` manual already. I see the potential benefit of #418244 though - for more sophisticated setup not necessarily needed here - with `LD_AUDIT_SEARCH_MOD_CONFIG`.

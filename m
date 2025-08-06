@@ -1,35 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kamal-proxy: init at 0.9.1
-Date: Sun, 03 Aug 2025 23:40:11 +0000
-Message-ID: <415043.rc2250185603@nixpkgs.nixlore.dev>
-In-Reply-To: <415043.patch.768e7f8d1683@nixpkgs.nixlore.dev>
-References: <415043@nixpkgs.nixlore.dev> <415043.patch.768e7f8d1683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc13: 13.3.0 -> 13.4.0
+Date: Wed, 06 Aug 2025 09:58:37 +0000
+Message-ID: <414678.merged.1754474317@nixpkgs.nixlore.dev>
+In-Reply-To: <414678@nixpkgs.nixlore.dev>
+References: <414678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415043#discussion_r2250185603
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414678
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kamal-proxy/package.nix b/pkgs/by-name/ka/kamal-proxy/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  env.CGO_ENABLED = 0;
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-
-Can you try adding
-
-```nix
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = "--version";
-  doInstallCheck = true;
-```
+Merged into master as c4f99908f3f585bcf70d0151b3fdaefdeb0eb2b2.

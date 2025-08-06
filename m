@@ -1,17 +1,23 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.49.0 -> 0.51.1
-Date: Wed, 06 Aug 2025 07:48:39 +0000
-Message-ID: <423861.c3157877353@nixpkgs.nixlore.dev>
-In-Reply-To: <423861@nixpkgs.nixlore.dev>
-References: <423861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] open-policy-agent: fix opa 1.6.0 build on darwin
+Date: Wed, 06 Aug 2025 09:44:58 +0000
+Message-ID: <423747.r3091749130@nixpkgs.nixlore.dev>
+In-Reply-To: <423747@nixpkgs.nixlore.dev>
+References: <423747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423861#issuecomment-3157877353
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423747#pullrequestreview-3091749130
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> NetBird client will require module adjustments after introduction of profiles in `0.52.0+`
+Changes requested.
 
-We have fixed this with `0.53.0`: we're handling `--config`/`$NB_CONFIG` as the location of the default profile instead of ignoring it. It should be fully backwards compatible, unless user installed `0.52.x` in the meantime.
+`__darwinAllowLocalNetworking = true;`
+
+is probably the correct fix in this case since the error mentions local addresses.
+
+Also if you could rebase rather than using merge commits that'd be ideal, it makes the PR easier to review.
+
+Thanks

@@ -1,27 +1,49 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] equ: init at 1.2.5
-Date: Wed, 06 Aug 2025 05:55:53 +0000
-Message-ID: <401394.rc2255937035@nixpkgs.nixlore.dev>
-In-Reply-To: <401394.rc2255793874@nixpkgs.nixlore.dev>
-References: <401394@nixpkgs.nixlore.dev> <401394.rc2255793874@nixpkgs.nixlore.dev>
+Date: Wed, 06 Aug 2025 06:54:36 +0000
+Message-ID: <401394.c3157627695@nixpkgs.nixlore.dev>
+In-Reply-To: <401394@nixpkgs.nixlore.dev>
+References: <401394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401394#discussion_r2255937035
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401394#issuecomment-3157627695
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eq/equ/package.nix b/pkgs/by-name/eq/equ/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  # From some reason, wrapping is needed for the GUI - the Go package doesn't
-> +  # seem to demand these packages automatically.
-> +  nativeBuildInputs = [
-> +    makeBinaryWrapper
-> +  ];
-> +  postInstall = ''
-> +    wrapProgram "$out/bin/equ" --prefix LD_LIBRARY_PATH ":" ${
+## `nixpkgs-review` result
 
-Thanks for the review @Atry, I fixed the trivial suggestions. Are you sure I cannot use `LD_AUDIT` now? It seems to be part of the `ld.so(8)` manual already. I see the potential benefit of #418244 though - for more sophisticated setup not necessarily needed here - with `LD_AUDIT_SEARCH_MOD_CONFIG`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 401394`
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/16769675519
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- equ
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- equ
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- equ
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- equ

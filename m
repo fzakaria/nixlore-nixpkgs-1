@@ -1,15 +1,16 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
-Date: Tue, 05 Aug 2025 23:17:23 +0000
-Message-ID: <422562.c3156899854@nixpkgs.nixlore.dev>
-In-Reply-To: <422562@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-gui{,-beta}: Re-enable Wayland support
+Date: Wed, 06 Aug 2025 04:06:44 +0000
+Message-ID: <422792.c3157329678@nixpkgs.nixlore.dev>
+In-Reply-To: <422792@nixpkgs.nixlore.dev>
+References: <422792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3156899854
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422792#issuecomment-3157329678
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah! I didn't think `null` would set it to anything. Easy enough fix though.
+8.11.4 update (#431343) adds neat hardware acceleration feature on Wayland.
+I hope to work on this hopefully this weekend to see if I can figure out a way to make it play well under Hyprland.

@@ -1,30 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] television: 0.11.9 -> 0.13.2
-Date: Thu, 07 Aug 2025 18:33:48 +0000
-Message-ID: <423662.rc2261132691@nixpkgs.nixlore.dev>
-In-Reply-To: <423662.patch.b9b371c2e1f6@nixpkgs.nixlore.dev>
-References: <423662@nixpkgs.nixlore.dev> <423662.patch.b9b371c2e1f6@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 18:34:35 +0000
+Message-ID: <423662.r3098347782@nixpkgs.nixlore.dev>
+In-Reply-To: <423662@nixpkgs.nixlore.dev>
+References: <423662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423662#discussion_r2261132691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423662#pullrequestreview-3098347782
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-> @@ -2,22 +2,33 @@
-> [...]
->    };
->  
-> -  cargoHash = "sha256-n417hrDLpBD7LhtHfqHPgr9N+gkdC9nw+iDnNRcTqQQ=";
-> +  cargoHash = "sha256-LfaYRrJ4ZXoNVDsI650t+A7mWB9+2+znATp+mqDwTiE=";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  postInstall = ''
-
-```suggestion
-  postInstall = lib.optionalString (extraPackages != [ ]) ''
-```
-We can avoid making a wrapper if it's not needed
+Otherwise LGTM. Thanks!

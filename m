@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_18: init at 18beta1
-Date: Tue, 05 Aug 2025 09:46:40 +0000
-Message-ID: <411958.c3154394455@nixpkgs.nixlore.dev>
-In-Reply-To: <411958@nixpkgs.nixlore.dev>
-References: <411958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] no-broken-symlinks: fail on links to /build
+Date: Thu, 07 Aug 2025 22:02:37 +0000
+Message-ID: <411775.c3165961781@nixpkgs.nixlore.dev>
+In-Reply-To: <411775@nixpkgs.nixlore.dev>
+References: <411775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411958#issuecomment-3154394455
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411775#issuecomment-3165961781
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 could you try building PostgreSQL 18 on that numa capable machine with disabled sandbox and/or outside the nix builder entirely? Just to confirm the role of Nix (sandbox) playing in all of this.
+This caused a regression where `vagrant` fails to build. Lacking a better solution, can someone please merge #426971? Thanks.

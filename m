@@ -1,17 +1,17 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/karakeep: expose meilisearch dumpless upgrades
-Date: Wed, 06 Aug 2025 14:09:50 +0000
-Message-ID: <418146.c3160340383@nixpkgs.nixlore.dev>
-In-Reply-To: <418146@nixpkgs.nixlore.dev>
-References: <418146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ld-audit-search-mod: init at 0-unstable-2025-06-19
+Date: Thu, 07 Aug 2025 02:54:30 +0000
+Message-ID: <418244.c3162241084@nixpkgs.nixlore.dev>
+In-Reply-To: <418244@nixpkgs.nixlore.dev>
+References: <418244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418146#issuecomment-3160340383
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418244#issuecomment-3162241084
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against master instead of basing on PR https://github.com/NixOS/nixpkgs/pull/412414, making this easier to review hopefully.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-If you were previously replacing the module based on this PR you could use https://github.com/tetov/nixpkgs/tree/karakeep_combined_prs instead which includes #412414, #416531, #418146 & #426982.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2502

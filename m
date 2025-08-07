@@ -1,32 +1,29 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openwebrx: 1.2.2 -> 1.2.82, switch to github.com/luarvique fork
-Date: Wed, 06 Aug 2025 11:47:48 +0000
-Message-ID: <401555.rc2256897366@nixpkgs.nixlore.dev>
-In-Reply-To: <401555.rc2093607448@nixpkgs.nixlore.dev>
-References: <401555@nixpkgs.nixlore.dev> <401555.rc2093607448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] equ: init at 1.2.5
+Date: Thu, 07 Aug 2025 02:59:12 +0000
+Message-ID: <401394.rc2258769590@nixpkgs.nixlore.dev>
+In-Reply-To: <401394.rc2255793874@nixpkgs.nixlore.dev>
+References: <401394@nixpkgs.nixlore.dev> <401394.rc2255793874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401555#discussion_r2256897366
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401394#discussion_r2258769590
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/openwebrx/default.nix b/pkgs/applications/radio/openwebrx/default.nix
-> @@ -82,19 +84,21 @@ let
+> diff --git a/pkgs/by-name/eq/equ/package.nix b/pkgs/by-name/eq/equ/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> -    hash = "sha256-i3Znp5Sxs/KtJazHh2v9/2P+3cEocWB5wIpF7E4pK9s=";
-> +    owner = "luarvique";
-> +    repo = "openwebrx";
-> +    rev = "0e13d5f290430d127cf0accd4e3c29e7435ee645";
-> +    hash = "sha256-fwU1aMsjMMiq3zffFs8tksnR5bhTdeoeDQTaaLM0p7M=";
->    };
->  
->    propagatedBuildInputs = [
+> +
+> +  # From some reason, wrapping is needed for the GUI - the Go package doesn't
+> +  # seem to demand these packages automatically.
+> +  nativeBuildInputs = [
+> +    makeBinaryWrapper
+> +  ];
+> +  postInstall = ''
+> +    wrapProgram "$out/bin/equ" --prefix LD_LIBRARY_PATH ":" ${
 
-The decoders are detected on runtime and called as Unix commands from python.
-They are not needed for the build.
-Some users may want to run `openwebrx`  servers without some of the decoders.
+In order to use `LD_AUDIT`, you will need to build a DSO to handle audit events, and `ld-audit-search-mod` provides such a DSO.
 
-How about removing the optional decoders and utilities from the build
-and moving them to `nixos/modules/services/web-apps/openwebrx.nix` ?
+Currently, nixpkgs does not include such a DSO.

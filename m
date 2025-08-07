@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Wed, 06 Aug 2025 21:20:58 +0000
-Message-ID: <380691.rc2258332684@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 11:23:45 +0000
+Message-ID: <380691.rc2259981305@nixpkgs.nixlore.dev>
 In-Reply-To: <380691.rc2258084668@nixpkgs.nixlore.dev>
 References: <380691@nixpkgs.nixlore.dev> <380691.rc2258084668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2258332684
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#discussion_r2259981305
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +# to support metadata fetching and it is problematic to do automatically for all
 > +# platforms. If you want to package a non-GitHub plugin - place it to non-generated folder
 
-This seems reasonable. However if that's the direction we want to go in, I'd like to see an effort towards:
+> updating packaging documentation to cover adding/maintaining non-github packages
 
-- renaming `generated.json` to indicate it only relates to GitHub packages
-- updating packaging documentation to cover adding/maintaining non-github packages
-- adding an update-script wrapper that runs all vimPlugins update scripts, including this one
+[Already done](https://github.com/NixOS/nixpkgs/pull/380691/commits/c32ed73b72e5e66d17dc468a438e30cf57505742#diff-43ee4511bcdf830291fe52fdac9458f38d12ff4f803d64b9777a74d34e47024aR172)
 
-None of these feel like things that need to be done in this PR, especially not the wrapper script.
+> adding an update-script wrapper that runs all vimPlugins update scripts, including this one
 
-But this PR _could_ pivot from "TODO no GitHub support for now" to "this script only handles GitHub, other sources should define per-package update scripts".
+@r-ryantm handles those updates. Also, such a script would probably be avoided as there is a bunch of Rust plugins in `non-generated` that are costly to build.
+
+> But this PR could pivot from "TODO no GitHub support for now" to "this script only handles GitHub, other sources should define per-package update scripts".
+
+Could you send a link where I have that TODO comment? I could not find it

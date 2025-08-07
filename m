@@ -1,25 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgsStatic.haskellPackages: fix TemplateHaskell
-Date: Thu, 07 Aug 2025 13:07:38 +0000
-Message-ID: <383165.rc2260274863@nixpkgs.nixlore.dev>
-In-Reply-To: <383165.rc2250040493@nixpkgs.nixlore.dev>
-References: <383165@nixpkgs.nixlore.dev> <383165.rc2250040493@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 13:51:38 +0000
+Message-ID: <383165.c3164292485@nixpkgs.nixlore.dev>
+In-Reply-To: <383165@nixpkgs.nixlore.dev>
+References: <383165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#discussion_r2260274863
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#issuecomment-3164292485
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -56,7 +56,7 @@
->    gmp,
->  
->    # If enabled, use -fPIC when compiling static libs.
-> -  enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform,
-> +  enableRelocatedStaticLibs ? !stdenv.targetPlatform.canExecute stdenv.hostPlatform,
+> We expect to need to make changes to GHC via patches, which should be upstreamed later.
 
-W.r.t. cross-compiling, I'm not quite as I wasn't around for the [change](https://github.com/nixos/nixpkgs/commit/398ac54593d1a1300f63d3a6d4869f66126b9e86), maybe @Ericson2314 remembers.
+I think we can avoid patches almost entirely, possibly at the cost of fixing things in hacker ways. Any patching would be down for elegance, not to make things work at all.
 
-In the case of `pkgsStatic` I assume it is crucial for the internal linker of the GHC rts to be able to load statically linked libraries (since that requires relocation). Also later, `-fexternal-dynamic-refs` was added to this conditional which is definitely required for the internal linker to load static libs, see 4884fcc0d2b7581ef670a3cbd71363023a3ee6eb and <https://www.tweag.io/blog/2020-09-30-bazel-static-haskell/>.
+> Will we only be able to implement this for, let's say, GHC 9.14 going forward?
+
+I think it would be good to start with the latest GHC, but then work backwards. I'm a bit more optimistic that supporting multiple versions will not be so bad. For example, we already have GHC-version-specific overlays, and that's a fine way to deal with the way the runtime libs separation of concerns has changed over time.
+
+What was the first release where all CPP variables from the RTS came from the RTS configure script rather than top level configure script? I think we can at least get it working back to that version.
+
+I would like to do the "right thing" for GHCs going forward before any temporary stop gap for Template Haskell today, otherwise I think we'll just be procrastinating more on getting rid of Hadrian. It's important for me to get over the initial "put something together hurdle" so we get to the point of "iterating on the partially working thing in-tres", which is less cognitively taxing.

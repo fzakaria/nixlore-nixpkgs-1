@@ -1,30 +1,21 @@
-From: "CharlesAttend" <CharlesAttend@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qwerty-fr can't be used as kb_layout in hyprland
-Date: Sun, 03 Aug 2025 09:08:56 +0000
-Message-ID: <372753.c3148277801@nixpkgs.nixlore.dev>
-In-Reply-To: <372753@nixpkgs.nixlore.dev>
-References: <372753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg1orig: drop, perlPackages.GnuPG: drop
+Date: Thu, 07 Aug 2025 14:22:27 +0000
+Message-ID: <372786.c3164414391@nixpkgs.nixlore.dev>
+In-Reply-To: <372786@nixpkgs.nixlore.dev>
+References: <372786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372753#issuecomment-3148277801
-X-GitHub-Login: CharlesAttend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372786#issuecomment-3164414391
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using KDE and can't set is to work too, I tried every combinaison of layout and variant but can't nixos-rebuild the config
+GnuPG 1.4 is the only way to decrypt files encrypted with PGP 2.0 style key.  Quoting from https://gnupg.org/faq/whats-new-in-2.1.html#nopgp2 :
 
-EDIT: 
-For anyone looking for a solution I had to do this in `configuration.nix`
-```
-  services.xserver.xkb = {
-    layout = "us_qwerty-fr";
-    extraLayouts = {
-      us_qwerty-fr = {
-        description = "desc";
-        languages = [ "eng" ];
-        symbolsFile = "${pkgs.qwerty-fr}/share/X11/xkb/symbols/us_qwerty-fr";
-      };
-    };
-  };
-```
+> There is one use case where PGP-2 keys may still be required: For existing encrypted data. We suggest to keep a version of GnuPG 1.4 around which still has support for these keys (it might be required to use the --allow-weak-digest-algos option). A better solution is to re-encrypt the data using a modern key. 
+
+Yes I know these keys are obsolete, but if you are pulling data out of an archive, you still want access to the software needed to decrypt it.
+
+I suggest reverting this change.

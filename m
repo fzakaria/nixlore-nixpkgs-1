@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.evalModules: add graph attribute
-Date: Thu, 07 Aug 2025 08:29:51 +0000
-Message-ID: <403839.merged.1754555391@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 16:34:24 +0000
+Message-ID: <403839.c3164947659@nixpkgs.nixlore.dev>
 In-Reply-To: <403839@nixpkgs.nixlore.dev>
 References: <403839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403839
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403839#issuecomment-3164947659
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46343ce1e59536fd2b3800b633aa52a841bd7219.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixpkgs-module-system-config-modules-graph/67722/1

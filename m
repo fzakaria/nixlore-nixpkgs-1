@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/snips-sh: init
-Date: Thu, 07 Aug 2025 10:16:11 +0000
-Message-ID: <390655.merged.1754561771@nixpkgs.nixlore.dev>
-In-Reply-To: <390655@nixpkgs.nixlore.dev>
-References: <390655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: add boot.isVM option
+Date: Thu, 07 Aug 2025 17:23:50 +0000
+Message-ID: <390897.c3165112608@nixpkgs.nixlore.dev>
+In-Reply-To: <390897@nixpkgs.nixlore.dev>
+References: <390897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390655
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390897#issuecomment-3165112608
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 281eb016831409942588cb1b3fbf0eab0a5b2304.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/the-option-virtualisation-usesecureboot-does-not-exist/67718/4

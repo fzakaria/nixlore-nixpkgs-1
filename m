@@ -1,23 +1,23 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "gilest" <gilest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: plexamp: fails to launch (wayland, nvidia)
-Date: Thu, 07 Aug 2025 01:30:47 +0000
-Message-ID: <400425.c3162125427@nixpkgs.nixlore.dev>
+Date: Thu, 07 Aug 2025 02:51:59 +0000
+Message-ID: <400425.c3162237376@nixpkgs.nixlore.dev>
 In-Reply-To: <400425@nixpkgs.nixlore.dev>
 References: <400425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400425#issuecomment-3162125427
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400425#issuecomment-3162237376
+X-GitHub-Login: gilest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Was experiencing the same with `environment.sessionVariables.NIXOS_OZONE_WL = "1";`
-> 
-> Also on Nvidia and with Cosmic DE
-> 
-> Have been using a custom `.desktop` entry with `--disable-gpu` as a workaround
-> 
-> Without `NIXOS_OZONE_WL=1` it launches without issue
+I'm not an expert but I think there might be a matrix of factors, for example the `NIXOS_OZONE_WL` setting and the packaged version of plexamp.
 
-Wait plexamp has a cli arg to disable the gpu? `plexamp --disable-gpu` doesn't do anything for me, I can still see it in nvtop as using my 7900xtx
+I'm pretty certain `--disable-gpu` was having an effect previously.
+
+Here's [a ref](https://github.com/flathub/com.plexamp.Plexamp/issues/117) and [another ref](https://www.reddit.com/r/plexamp/comments/136fj89/470_release_notes/jivy7t0/) to that flag
+
+Can't find any actual docs though 🤔 
+
+Oh I think it might be an Electron/Chromium flag - [ref here](https://www.electronjs.org/docs/latest/api/command-line#class-commandline)

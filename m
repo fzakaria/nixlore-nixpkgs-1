@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "PlushIrony" <PlushIrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Exodus 24.19.4
-Date: Fri, 01 Aug 2025 08:55:32 +0000
-Message-ID: <351628.closed.1754038532@nixpkgs.nixlore.dev>
-In-Reply-To: <351628@nixpkgs.nixlore.dev>
-References: <351628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xppen_{3,4}: init at {3.4.9-240607,4.0.7-250117}; nixos/xppen: init
+Date: Thu, 07 Aug 2025 23:33:40 +0000
+Message-ID: <351647.c3166129300@nixpkgs.nixlore.dev>
+In-Reply-To: <351647@nixpkgs.nixlore.dev>
+References: <351647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351628
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351647#issuecomment-3166129300
+X-GitHub-Login: PlushIrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is progress still being made on getting this merged? I hope I am not being a bother but I am pretty new to NixOS and don't know how to build with a PR so I am hopeful that this can get upstreamed soon.

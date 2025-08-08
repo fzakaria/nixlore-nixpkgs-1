@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zwave-js: allow non-world-readable secrets
-Date: Fri, 08 Aug 2025 17:54:22 +0000
-Message-ID: <411496.c3168861814@nixpkgs.nixlore.dev>
-In-Reply-To: <411496@nixpkgs.nixlore.dev>
-References: <411496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anytype: 0.46.5 -> 0.49.2
+Date: Fri, 08 Aug 2025 19:01:49 +0000
+Message-ID: <411491.c3169026653@nixpkgs.nixlore.dev>
+In-Reply-To: <411491@nixpkgs.nixlore.dev>
+References: <411491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411496#issuecomment-3168861814
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411491#issuecomment-3169026653
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5753
+Updated everything to latest.

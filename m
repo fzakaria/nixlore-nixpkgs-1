@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gtk4_4.16.12_=E2=86=92_4.18.12?=
-Date: Sun, 03 Aug 2025 14:35:53 +0000
-Message-ID: <391242.closed.1754231753@nixpkgs.nixlore.dev>
-In-Reply-To: <391242@nixpkgs.nixlore.dev>
-References: <391242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] embedded-mono-img: init at 0.1.0
+Date: Fri, 08 Aug 2025 06:53:08 +0000
+Message-ID: <391420.rc2262093823@nixpkgs.nixlore.dev>
+In-Reply-To: <391420.patch.fa7ec426b317@nixpkgs.nixlore.dev>
+References: <391420@nixpkgs.nixlore.dev> <391420.patch.fa7ec426b317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391242
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391420#discussion_r2262093823
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/em/embedded-mono-img/package.nix b/pkgs/by-name/em/embedded-mono-img/package.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```

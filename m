@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging 25.05] python313: 3.13.4 -> 3.13.5
-Date: Thu, 07 Aug 2025 11:48:45 +0000
-Message-ID: <416629.merged.1754567325@nixpkgs.nixlore.dev>
-In-Reply-To: <416629@nixpkgs.nixlore.dev>
-References: <416629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fladder: init at 0.7.0
+Date: Fri, 08 Aug 2025 22:46:22 +0000
+Message-ID: <417030.rc2264094948@nixpkgs.nixlore.dev>
+In-Reply-To: <417030.patch.9d279b2551b2@nixpkgs.nixlore.dev>
+References: <417030@nixpkgs.nixlore.dev> <417030.patch.9d279b2551b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416629
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417030#discussion_r2264094948
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.05 as b6aa224cd03792b9d91313a023362dfcbefe3887.
+> diff --git a/pkgs/by-name/fl/fladder/package.nix b/pkgs/by-name/fl/fladder/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  buildInputs = [
+> +    libdisplay-info
+> +    mpv
+> +    xorg.libXpresent
+> +    xorg.libXScrnSaver
+> +  ];
+> +
+> +  fixupPhase =
+
+```suggestion
+  postInstall =
+```
+I think `postInstall` may be better

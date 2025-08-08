@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/espanso: provide required capabilities for espanso-wayland
-Date: Fri, 08 Aug 2025 17:56:56 +0000
-Message-ID: <423931.c3168871357@nixpkgs.nixlore.dev>
-In-Reply-To: <423931@nixpkgs.nixlore.dev>
-References: <423931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cibuildwheel: init at 4.2.0
+Date: Fri, 08 Aug 2025 19:08:25 +0000
+Message-ID: <423815.rc2263810075@nixpkgs.nixlore.dev>
+In-Reply-To: <423815@nixpkgs.nixlore.dev>
+References: <423815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423931#issuecomment-3168871357
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423815#discussion_r2263810075
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/dependency-groups/default.nix b/pkgs/development/python-modules/dependency-groups/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pname = "dependency-groups";
+> +  version = "1.3.1";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "pypa";
+> +    repo = pname;
+> +    rev = version;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2503
+```suggestion
+    tag = version;
+```
+use tag for a tag

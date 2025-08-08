@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makePythonWriter: allow providing function for libraries
-Date: Tue, 24 Jun 2025 22:46:25 +0000
-Message-ID: <305163.merged.1750805185@nixpkgs.nixlore.dev>
-In-Reply-To: <305163@nixpkgs.nixlore.dev>
-References: <305163@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: too many opened pull requests from @r-ryantm
+Date: Fri, 08 Aug 2025 20:22:07 +0000
+Message-ID: <305445.closed.1754684527@nixpkgs.nixlore.dev>
+In-Reply-To: <305445@nixpkgs.nixlore.dev>
+References: <305445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305163
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305445
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6730f8c4b09210b9a28b414137360057f692f0ac.
+Closed as not planned.

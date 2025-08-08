@@ -1,15 +1,15 @@
-From: "kwinz" <kwinz@users.noreply.github.com>
+From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_openssl_3.4.1_=E2=86=92_3.5.0?=
-Date: Wed, 23 Jul 2025 05:00:20 +0000
-Message-ID: <397975.closed.1753246820@nixpkgs.nixlore.dev>
-In-Reply-To: <397975@nixpkgs.nixlore.dev>
-References: <397975@nixpkgs.nixlore.dev>
+Subject: Re: mkosi: can't call ukify with python because it is wrapped
+Date: Fri, 08 Aug 2025 20:58:10 +0000
+Message-ID: <397962.c3169265986@nixpkgs.nixlore.dev>
+In-Reply-To: <397962@nixpkgs.nixlore.dev>
+References: <397962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397975
-X-GitHub-Login: kwinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397962#issuecomment-3169265986
+X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This appears to be fixed for mkosi, thanks!

@@ -1,27 +1,23 @@
 From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/acme: improve scalability - reduce superfluous unit activations
-Date: Fri, 08 Aug 2025 06:50:32 +0000
-Message-ID: <422076.rc2262089434@nixpkgs.nixlore.dev>
-In-Reply-To: <422076.rc2203035165@nixpkgs.nixlore.dev>
-References: <422076@nixpkgs.nixlore.dev> <422076.rc2203035165@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 06:51:08 +0000
+Message-ID: <422076.rc2262090501@nixpkgs.nixlore.dev>
+In-Reply-To: <422076.rc2203035394@nixpkgs.nixlore.dev>
+References: <422076@nixpkgs.nixlore.dev> <422076.rc2203035394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422076#discussion_r2262089434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422076#discussion_r2262090501
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/acme/http01-builtin.nix b/nixos/tests/acme/http01-builtin.nix
-> @@ -202,58 +220,101 @@ in
-> [...]
-> +          check_permissions(builtin, cert, "acme")
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -96,6 +96,9 @@
 >  
->        with subtest("Reuses generated, valid certs from previous configurations"):
->            # Right now, the hash should not match due to the previous test
->            hash = builtin.succeed(f"sha256sum /var/lib/acme/{cert}/cert.pem | tee /dev/stderr")
->            assert hash != old_hash, "Expected certificate to differ"
-> +
-> +          builtin.succeed("systemctl stop renew-triggered.target")
+>  - `services.clamsmtp` is unmaintained and was removed from Nixpkgs.
+>  
+> +- The option `security.acme.preliminarySelfsigned` has been removed to support a more streamlined
+> +  ACME unit dependency configuration.
 
-Well, the renew-triggered shows that the specific web server config has actually been triggered for reload. This is a different question than the certificate-specific "has this certificate been renewed" question.
+Yeah, happy to extend on the dynamics here.

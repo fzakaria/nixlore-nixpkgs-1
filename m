@@ -1,17 +1,17 @@
-From: "vaisriv" <vaisriv@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastf1: init at 3.6.0
-Date: Fri, 08 Aug 2025 19:49:48 +0000
-Message-ID: <418309.c3169125727@nixpkgs.nixlore.dev>
-In-Reply-To: <418309@nixpkgs.nixlore.dev>
-References: <418309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 8.3.3 -> 9.1.0
+Date: Fri, 08 Aug 2025 20:07:09 +0000
+Message-ID: <418459.c3169159859@nixpkgs.nixlore.dev>
+In-Reply-To: <418459@nixpkgs.nixlore.dev>
+References: <418459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418309#issuecomment-3169125727
-X-GitHub-Login: vaisriv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418459#issuecomment-3169159859
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the main issue/blocker for this PR right now is that we have to wait on the the [pythonPackages.timple PR](https://github.com/nixos/nixpkgs/pull/418308) to be merged as:
-1. timple is a dependency of fastf1
-2. the timple pr contains the commit adding me to the maintainers list
+> Do we need to update the nginx paths in the module?
+
+From looking at the module, no.

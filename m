@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Fri, 08 Aug 2025 14:26:35 +0000
-Message-ID: <416148.rc2263142768@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 14:37:32 +0000
+Message-ID: <416148.rc2263167511@nixpkgs.nixlore.dev>
 In-Reply-To: <416148.rc2262831832@nixpkgs.nixlore.dev>
 References: <416148@nixpkgs.nixlore.dev> <416148.rc2262831832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2263142768
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2263167511
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          moduleName = "github.com/fosrl/badger";
 > +          version = "v1.1.0";
 
-I'd love it if this could be sourced from the Nix store instead of downloaded by traefik during runtime. I'm not sure how possible that is, though, and it may require changes to the Traefik module.
+I'll look around to see what other modules do.

@@ -1,30 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gates_of_skeldal: init at 0-unstable-2025-05-02
-Date: Fri, 08 Aug 2025 06:30:22 +0000
-Message-ID: <403586.rc2262051151@nixpkgs.nixlore.dev>
-In-Reply-To: <403586.patch.d8c3572f5549@nixpkgs.nixlore.dev>
-References: <403586@nixpkgs.nixlore.dev> <403586.patch.d8c3572f5549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _7-segment-font: init at 3.0-unstable-2025-06-03
+Date: Fri, 08 Aug 2025 13:18:50 +0000
+Message-ID: <403915.c3167884498@nixpkgs.nixlore.dev>
+In-Reply-To: <403915@nixpkgs.nixlore.dev>
+References: <403915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403586#discussion_r2262051151
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403915#issuecomment-3167884498
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gates_of_skeldal/package.nix b/pkgs/by-name/ga/gates_of_skeldal/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  cmake,
-> +  pkg-config,
-> +  SDL2,
-> +  zlib,
-> +}:
+I saw the font had changed on the website, so I updated this to the latest version. I've also updated the version field to be somewhat more useful, based on the info stored in the font file.
 
-```suggestion
-  nix-update-script,
-}:
-```
+And I changed the source from archive.org to the original website, since cache.nixos.org caches it anyway, I decided that wasn't really necessary.

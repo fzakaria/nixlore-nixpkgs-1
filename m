@@ -1,27 +1,21 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "jpwilliams" <jpwilliams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yodl: 4.03.03 -> 4.05.00
-Date: Mon, 04 Aug 2025 13:50:02 +0000
-Message-ID: <414128.rc2251562702@nixpkgs.nixlore.dev>
-In-Reply-To: <414128.rc2251554632@nixpkgs.nixlore.dev>
-References: <414128@nixpkgs.nixlore.dev> <414128.rc2251554632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
+Date: Fri, 08 Aug 2025 13:27:46 +0000
+Message-ID: <414522.c3167909296@nixpkgs.nixlore.dev>
+In-Reply-To: <414522@nixpkgs.nixlore.dev>
+References: <414522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414128#discussion_r2251562702
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#issuecomment-3167909296
+X-GitHub-Login: jpwilliams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yo/yodl/package.nix b/pkgs/by-name/yo/yodl/package.nix
-> @@ -5,55 +5,87 @@
-> [...]
-> +    changelog = "https://gitlab.com/fbb-git/yodl/-/blob/${finalAttrs.src.tag}/yodl/changelog";
->      description = "Package that implements a pre-document language and tools to process it";
->      homepage = "https://fbb-git.gitlab.io/yodl/";
-> -    license = licenses.gpl3;
-> -    maintainers = with maintainers; [ pSub ];
-> -    platforms = platforms.linux;
-> +    mainProgram = "yodl";
-> +    license = lib.licenses.agpl3Only; # Upstream did not clarify the license used. https://gitlab.com/fbb-git/yodl/-/issues/4
+Thanks for this, @highjeans!
 
-See #430933.
+Following [v1.11.3](https://github.com/inngest/inngest/releases/tag/v1.11.3) (and inngest/inngest#2785), we may no longer need the `prePatch`.
+
+Could I also be added as a maintainer? https://github.com/NixOS/nixpkgs/pull/430097/commits/5fd01e39e5a759626707da31e0526f0bc6a492a1 is the right details. 🙂 
+
+Will this also allow automatic updates like `nix-update-script`?

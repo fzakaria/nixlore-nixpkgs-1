@@ -1,23 +1,27 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: improve scalability - reduce superfluous unit activations
-Date: Fri, 08 Aug 2025 06:51:08 +0000
-Message-ID: <422076.rc2262090501@nixpkgs.nixlore.dev>
-In-Reply-To: <422076.rc2203035394@nixpkgs.nixlore.dev>
-References: <422076@nixpkgs.nixlore.dev> <422076.rc2203035394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] postgresqlPackages: fix update scripts with PG versioning scheme
+Date: Fri, 08 Aug 2025 07:40:14 +0000
+Message-ID: <422133.rc2262181884@nixpkgs.nixlore.dev>
+In-Reply-To: <422133.rc2183426117@nixpkgs.nixlore.dev>
+References: <422133@nixpkgs.nixlore.dev> <422133.rc2183426117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422076#discussion_r2262090501
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422133#discussion_r2262181884
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -96,6 +96,9 @@
+> diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
+> @@ -1,27 +1,29 @@
+> [...]
+>    withUnixODBC ? true,
+>    unixODBC,
+>  }:
 >  
->  - `services.clamsmtp` is unmaintained and was removed from Nixpkgs.
+>  assert lib.xor withLibiodbc withUnixODBC;
 >  
-> +- The option `security.acme.preliminarySelfsigned` has been removed to support a more streamlined
-> +  ACME unit dependency configuration.
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
 
-Yeah, happy to extend on the dynamics here.
+Not sure I need a `let` block for a single use of this function. I did change to `lib.replaceString "." "_"`, though, which is already much more readable.

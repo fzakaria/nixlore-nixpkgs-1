@@ -1,8 +1,8 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: OpenTracing should be dropped
-Date: Fri, 08 Aug 2025 20:21:17 +0000
-Message-ID: <261927.closed.1754684477@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 20:21:19 +0000
+Message-ID: <261927.reopened.1754684479@nixpkgs.nixlore.dev>
 In-Reply-To: <261927@nixpkgs.nixlore.dev>
 References: <261927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

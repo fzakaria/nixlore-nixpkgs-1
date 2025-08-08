@@ -1,18 +1,31 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/console: console font overriden by later boot process
-Date: Fri, 01 Aug 2025 22:32:21 +0000
-Message-ID: <413128.c3145925766@nixpkgs.nixlore.dev>
-In-Reply-To: <413128@nixpkgs.nixlore.dev>
-References: <413128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-user-stars: init at 0-unstable-2021-11-15
+Date: Fri, 08 Aug 2025 05:36:51 +0000
+Message-ID: <413191.rc2261977850@nixpkgs.nixlore.dev>
+In-Reply-To: <413191.patch.edfda0ade02f@nixpkgs.nixlore.dev>
+References: <413191@nixpkgs.nixlore.dev> <413191.patch.edfda0ade02f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413128#issuecomment-3145925766
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413191#discussion_r2261977850
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/by-name/gh/gh-user-stars/package.nix b/pkgs/by-name/gh/gh-user-stars/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  propagatedBuildInput = with pkgs; [
+> +    fzf
+> +    gh
+> +    jq
+> +  ];
+> +
+> +  installPhase = ''
 
-> That issue is about the the systemd initrd, though: I'm seeing this issue on the default one.
-
-While the systemd initrd may exacerbate the issue, this is a kernel bug and it happens with either initrd implementation (the problem being that userspace-defined fonts are lost when the GPU driver is loaded, and they must then be reloaded, but there is no signal from the kernel to do it properly afaik). The title of the original issue only covers systemd but the ensuing discussion is agnostic.
+```suggestion
+  installPhase = ''
+  runHook preInstall
+  
+```

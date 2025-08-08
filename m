@@ -1,31 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymodbustcp: init at 0.3.0
-Date: Fri, 08 Aug 2025 19:07:15 +0000
-Message-ID: <424357.rc2263807916@nixpkgs.nixlore.dev>
-In-Reply-To: <424357.patch.4858fca241bb@nixpkgs.nixlore.dev>
-References: <424357@nixpkgs.nixlore.dev> <424357.patch.4858fca241bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.opensprinkler-card: init at 1.13
+Date: Fri, 08 Aug 2025 19:34:30 +0000
+Message-ID: <424423.r3101970438@nixpkgs.nixlore.dev>
+In-Reply-To: <424423@nixpkgs.nixlore.dev>
+References: <424423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424357#discussion_r2263807916
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424423#pullrequestreview-3101970438
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymodbustcp/default.nix b/pkgs/development/python-modules/pymodbustcp/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  pythonImportsCheck = [ "pyModbusTCP" ];
-> +
-> +  meta = {
-> +    description = "A simple Modbus/TCP client library for Python";
+Approved.
 
-```suggestion
-    description = "Modbus/TCP client library for Python";
-```
-Not start with the definite or an indefinite article.
-Avoid subjective language.
+Built, outpath looks good.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>

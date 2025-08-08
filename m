@@ -1,30 +1,30 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
-Date: Fri, 08 Aug 2025 18:58:45 +0000
-Message-ID: <425530.rc2263794454@nixpkgs.nixlore.dev>
-In-Reply-To: <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
-References: <425530@nixpkgs.nixlore.dev> <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 64tass: init at 1.60.3243
+Date: Fri, 08 Aug 2025 19:02:55 +0000
+Message-ID: <425210.rc2263801029@nixpkgs.nixlore.dev>
+In-Reply-To: <425210.patch.2e5f32fc6326@nixpkgs.nixlore.dev>
+References: <425210@nixpkgs.nixlore.dev> <425210.patch.2e5f32fc6326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2263794454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425210#discussion_r2263801029
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/by-name/64/64tass/package.nix b/pkgs/by-name/64/64tass/package.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  ];
+> +    hash = "sha256-73/MoQqqM966xtN4D8F85HZSw/gEpcFQ2JiH3k6vI+4=";
+> +  };
 > +
-> +  dontUseCmakeConfigure = true;
-> +
-> +  pythonImportsCheck = [ "dearpygui" ];
+> +  installFlags = [ "prefix=$(out)" ];
 > +
 > +  meta = {
-> +    description = "Fast and powerful Graphical User Interface Toolkit for Python with minimal dependencies";
+> +    homepage = "https://tass64.sourceforge.net/";
+> +    description = "multi pass optimizing macro assembler for the 65xx series of processors";
 
 ```suggestion
-    description = "Graphical User Interface Toolkit for Python";
+    description = "Multi pass optimizing macro assembler for the 65xx series of processors";
 ```
-Avoid subjective language.
+Be capitalized.

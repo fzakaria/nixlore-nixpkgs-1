@@ -1,15 +1,15 @@
-From: "XBagon" <XBagon@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: 19.1.4 -> 20 Beta 3
-Date: Wed, 06 Aug 2025 15:28:28 +0000
-Message-ID: <406629.closed.1754494108@nixpkgs.nixlore.dev>
-In-Reply-To: <406629@nixpkgs.nixlore.dev>
-References: <406629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ente: init modules
+Date: Fri, 08 Aug 2025 18:51:10 +0000
+Message-ID: <406847.c3169003036@nixpkgs.nixlore.dev>
+In-Reply-To: <406847@nixpkgs.nixlore.dev>
+References: <406847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406629
-X-GitHub-Login: XBagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#issuecomment-3169003036
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+- Resolved new conflicts

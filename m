@@ -1,15 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke2_1_33: init at 1.33.1+rke2r1
-Date: Tue, 05 Aug 2025 14:30:52 +0000
-Message-ID: <413951.closed.1754404252@nixpkgs.nixlore.dev>
-In-Reply-To: <413951@nixpkgs.nixlore.dev>
-References: <413951@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_recordbox_0.9.3_=E2=86=92_0.10.2?=
+Date: Fri, 08 Aug 2025 08:28:16 +0000
+Message-ID: <413884.closed.1754641696@nixpkgs.nixlore.dev>
+In-Reply-To: <413884@nixpkgs.nixlore.dev>
+References: <413884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413951
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413884
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

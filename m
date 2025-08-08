@@ -1,15 +1,30 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.uncompyle6
-Date: Fri, 08 Aug 2025 16:37:11 +0000
-Message-ID: <425365.closed.1754671031@nixpkgs.nixlore.dev>
-In-Reply-To: <425365@nixpkgs.nixlore.dev>
-References: <425365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.dearpygui: init at 2.1.1
+Date: Fri, 08 Aug 2025 18:58:45 +0000
+Message-ID: <425530.rc2263794454@nixpkgs.nixlore.dev>
+In-Reply-To: <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
+References: <425530@nixpkgs.nixlore.dev> <425530.patch.394922a132d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425365
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425530#discussion_r2263794454
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/dearpygui/default.nix b/pkgs/development/python-modules/dearpygui/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  ];
+> +
+> +  dontUseCmakeConfigure = true;
+> +
+> +  pythonImportsCheck = [ "dearpygui" ];
+> +
+> +  meta = {
+> +    description = "Fast and powerful Graphical User Interface Toolkit for Python with minimal dependencies";
+
+```suggestion
+    description = "Graphical User Interface Toolkit for Python";
+```
+Avoid subjective language.

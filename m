@@ -1,25 +1,31 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: add support nftables backend
-Date: Fri, 08 Aug 2025 18:46:49 +0000
-Message-ID: <424422.c3168993211@nixpkgs.nixlore.dev>
-In-Reply-To: <424422@nixpkgs.nixlore.dev>
-References: <424422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pymodbustcp: init at 0.3.0
+Date: Fri, 08 Aug 2025 19:07:15 +0000
+Message-ID: <424357.rc2263807916@nixpkgs.nixlore.dev>
+In-Reply-To: <424357.patch.4858fca241bb@nixpkgs.nixlore.dev>
+References: <424357@nixpkgs.nixlore.dev> <424357.patch.4858fca241bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424422#issuecomment-3168993211
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424357#discussion_r2263807916
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so I don't do this often, but because it's outside of my expertise, I asked ChatGPT to figure the specific problem out for me and this was its response: https://chatgpt.com/share/68964520-be9c-8000-b497-9567e928d488
+> diff --git a/pkgs/development/python-modules/pymodbustcp/default.nix b/pkgs/development/python-modules/pymodbustcp/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  pythonImportsCheck = [ "pyModbusTCP" ];
+> +
+> +  meta = {
+> +    description = "A simple Modbus/TCP client library for Python";
 
-In fact, after adding the following snippet to my configuration, the guests now have an internet connection.
-```nix
-networking.firewall.interfaces."virbr0" = {
-  allowedTCPPorts = [53];
-  allowedUDPPorts = [53 67];
-};
+```suggestion
+    description = "Modbus/TCP client library for Python";
 ```
-
-The question now is if this should be added by default when libvirt and nftables are enabled. Or if the mismatch should be fixed in the nftables backend. Or if virbr0 should be added to the trusted interfaces set.
+Not start with the definite or an indefinite article.
+Avoid subjective language.

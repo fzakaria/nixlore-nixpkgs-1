@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cibuildwheel: init at 4.2.0
-Date: Fri, 08 Aug 2025 19:08:25 +0000
-Message-ID: <423815.rc2263810075@nixpkgs.nixlore.dev>
+Date: Fri, 08 Aug 2025 19:08:45 +0000
+Message-ID: <423815.rc2263810642@nixpkgs.nixlore.dev>
 In-Reply-To: <423815@nixpkgs.nixlore.dev>
 References: <423815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423815#discussion_r2263810075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423815#discussion_r2263810642
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/dependency-groups/default.nix b/pkgs/development/python-modules/dependency-groups/default.nix
 > @@ -0,0 +1,42 @@
 > [...]
-> +  pname = "dependency-groups";
-> +  version = "1.3.1";
-> +  pyproject = true;
+> +    packaging
+> +  ] ++ lib.optional (pythonOlder "3.11") tomli;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "pypa";
-> +    repo = pname;
-> +    rev = version;
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +  pythonImportsCheck = [ "dependency_groups" ];
+> +
+> +  meta = {
+> +    description = "A standalone implementation of PEP 735 Dependency Groups";
 
 ```suggestion
-    tag = version;
+    description = "Standalone implementation of PEP 735 Dependency Groups";
 ```
-use tag for a tag
+Not start with the definite or an indefinite article.

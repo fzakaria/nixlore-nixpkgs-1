@@ -1,30 +1,30 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cibuildwheel: init at 4.2.0
-Date: Fri, 08 Aug 2025 19:08:45 +0000
-Message-ID: <423815.rc2263810642@nixpkgs.nixlore.dev>
-In-Reply-To: <423815@nixpkgs.nixlore.dev>
-References: <423815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] omenrgb: init at rebase-16.5
+Date: Fri, 08 Aug 2025 19:10:36 +0000
+Message-ID: <423745.rc2263813473@nixpkgs.nixlore.dev>
+In-Reply-To: <423745.patch.4b5146dd8a0f@nixpkgs.nixlore.dev>
+References: <423745@nixpkgs.nixlore.dev> <423745.patch.4b5146dd8a0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423815#discussion_r2263810642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423745#discussion_r2263813473
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dependency-groups/default.nix b/pkgs/development/python-modules/dependency-groups/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/os-specific/linux/hp-omen-wmi/default.nix b/pkgs/os-specific/linux/hp-omen-wmi/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +    packaging
-> +  ] ++ lib.optional (pythonOlder "3.11") tomli;
+> +stdenv.mkDerivation rec {
+> +  pname = "hp-omen-wmi";
+> +  version = "rebase-6.15";
 > +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +  pythonImportsCheck = [ "dependency_groups" ];
-> +
-> +  meta = {
-> +    description = "A standalone implementation of PEP 735 Dependency Groups";
+> +  src = fetchFromGitHub {
+> +    owner = "ranisalt";
+> +    repo = "hp-omen-linux-module";
+> +    rev = "${version}";
 
 ```suggestion
-    description = "Standalone implementation of PEP 735 Dependency Groups";
+    tag = "${version}";
 ```
-Not start with the definite or an indefinite article.
+use tag for a tag

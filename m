@@ -1,15 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (`citrix-workspace`) `selfservice` requests `glib-networking`
-Date: Wed, 25 Jun 2025 14:05:31 +0000
-Message-ID: <319360.closed.1750860331@nixpkgs.nixlore.dev>
-In-Reply-To: <319360@nixpkgs.nixlore.dev>
-References: <319360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] generic-extlinux-compatible: Add option to set extlinux.conf prompt value
+Date: Sat, 09 Aug 2025 19:35:19 +0000
+Message-ID: <319400.rc2264939127@nixpkgs.nixlore.dev>
+In-Reply-To: <319400.patch.cdd32224a357@nixpkgs.nixlore.dev>
+References: <319400@nixpkgs.nixlore.dev> <319400.patch.cdd32224a357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319360
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319400#discussion_r2264939127
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+> @@ -130,6 +132,10 @@ MENU TITLE ------------------------------------------------------------
+>  TIMEOUT $timeout
+>  EOF
+>  
+> +if [ ! -z "$prompt" ]; then
+
+```suggestion
+if [ -n "$prompt" ]; then
+```

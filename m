@@ -1,8 +1,8 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flaresolverr: 3.3.21-unstable-2025-03-04 -> 3.3.24
-Date: Sat, 09 Aug 2025 17:20:44 +0000
-Message-ID: <415448.closed.1754760044@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 17:20:47 +0000
+Message-ID: <415448.reopened.1754760047@nixpkgs.nixlore.dev>
 In-Reply-To: <415448@nixpkgs.nixlore.dev>
 References: <415448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

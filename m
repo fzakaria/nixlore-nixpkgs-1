@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/pangolin: init
-Date: Sat, 09 Aug 2025 11:35:20 +0000
-Message-ID: <416148.rc2264677038@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 13:02:02 +0000
+Message-ID: <416148.rc2264700729@nixpkgs.nixlore.dev>
 In-Reply-To: <416148.rc2262831832@nixpkgs.nixlore.dev>
 References: <416148@nixpkgs.nixlore.dev> <416148.rc2262831832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2264677038
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416148#discussion_r2264700729
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          moduleName = "github.com/fosrl/badger";
 > +          version = "v1.1.0";
 
-While I’d prefer the plugin to come from the store, my more immediate concern is how this version will be managed.
+How is this generally done? I cant seem to find other modules that do this.

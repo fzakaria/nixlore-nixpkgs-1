@@ -1,30 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcpat: init at 1.3.0
-Date: Sat, 09 Aug 2025 21:27:28 +0000
-Message-ID: <384907.rc2264982718@nixpkgs.nixlore.dev>
-In-Reply-To: <384907.patch.ba8ec9a36d0f@nixpkgs.nixlore.dev>
-References: <384907@nixpkgs.nixlore.dev> <384907.patch.ba8ec9a36d0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cproxy: init at 4.2.2
+Date: Sat, 09 Aug 2025 21:28:26 +0000
+Message-ID: <384784.rc2264982933@nixpkgs.nixlore.dev>
+In-Reply-To: <384784.patch.5dff09858ab1@nixpkgs.nixlore.dev>
+References: <384784@nixpkgs.nixlore.dev> <384784.patch.5dff09858ab1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384907#discussion_r2264982718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384784#discussion_r2264982933
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcpat/package.nix b/pkgs/by-name/mc/mcpat/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/by-name/cp/cproxy/package.nix b/pkgs/by-name/cp/cproxy/package.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    repo = "mcpat";
+> +    owner = "NOBLES5E";
+> +    repo = "cproxy";
 > +    tag = "v${version}";
-> +    hash = "sha256-sr7H2vBOTyI59d3itVNqRVy1fR/83ZrTGl5s4I+g0Tw=";
+> +    hash = "sha256-WU2goAiTPE8cTK3dDSX+RHvVBoY5QMBTZc1bu8ZOQn8=";
 > +  };
 > +
-> +  patches = [ ./64bit.patch ];
-> +
-> +  buildPhase = ''
+> +  cargoHash = "sha256-MTBaraHZ60QhgaQn95pmFb23nC6D+KLWAmS186qyaFg=";
+> +  useFetchCargoVendor = true;
 
 ```suggestion
-  buildPhase = ''
 ```
-add preBuild postBuild
+no need

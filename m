@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gh-user-stars: init at 0-unstable-2021-11-15
-Date: Sat, 09 Aug 2025 11:55:45 +0000
-Message-ID: <413191.rc2264682114@nixpkgs.nixlore.dev>
-In-Reply-To: <413191.patch.edfda0ade02f@nixpkgs.nixlore.dev>
-References: <413191@nixpkgs.nixlore.dev> <413191.patch.edfda0ade02f@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 13:51:56 +0000
+Message-ID: <413191.rc2264722005@nixpkgs.nixlore.dev>
+In-Reply-To: <413191.rc2264682114@nixpkgs.nixlore.dev>
+References: <413191@nixpkgs.nixlore.dev> <413191.rc2264682114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413191#discussion_r2264682114
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413191#discussion_r2264722005
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    install -Dm644 $src/libs.sh $out/share/libs.sh
 
-This should be in a subdirectory in share
+@SuperSandro2000 Is there a reason for it to be in a subdir in `$out/share`?  I can't seem to find relevant documentation for that.

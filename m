@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kwinz" <kwinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2025.4.23 -> 2025.5.21
-Date: Fri, 08 Aug 2025 19:27:34 +0000
-Message-ID: <410571.c3169081569@nixpkgs.nixlore.dev>
-In-Reply-To: <410571@nixpkgs.nixlore.dev>
-References: <410571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glabels: fix build by applying custom fix
+Date: Sat, 09 Aug 2025 08:25:31 +0000
+Message-ID: <410804.c3170491653@nixpkgs.nixlore.dev>
+In-Reply-To: <410804@nixpkgs.nixlore.dev>
+References: <410804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410571#issuecomment-3169081569
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410804#issuecomment-3170491653
+X-GitHub-Login: kwinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #432077
+I hit the same build error issue today:
+
+```
+ui-commands.c:1073:38: error: assignment to 'glMergePropertiesDialog
+*' {aka 'struct _glMergePropertiesDialog *'} from incompatible pointer type 'GtkWidget *' {aka 'struct _GtkWidget *'} [->
+ 1073 |                 window->merge_dialog =
+```
+
+Are you trying to get it merged upstream or can we pull this patch?

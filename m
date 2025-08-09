@@ -1,29 +1,30 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cproxy: init at 4.2.2
-Date: Sat, 09 Aug 2025 21:28:26 +0000
-Message-ID: <384784.rc2264982933@nixpkgs.nixlore.dev>
-In-Reply-To: <384784.patch.5dff09858ab1@nixpkgs.nixlore.dev>
-References: <384784@nixpkgs.nixlore.dev> <384784.patch.5dff09858ab1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
+Date: Sat, 09 Aug 2025 21:29:18 +0000
+Message-ID: <384728.rc2264983124@nixpkgs.nixlore.dev>
+In-Reply-To: <384728@nixpkgs.nixlore.dev>
+References: <384728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384784#discussion_r2264982933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#discussion_r2264983124
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cp/cproxy/package.nix b/pkgs/by-name/cp/cproxy/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/xa/xash-sdk/package.nix b/pkgs/by-name/xa/xash-sdk/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    owner = "NOBLES5E";
-> +    repo = "cproxy";
-> +    tag = "v${version}";
-> +    hash = "sha256-WU2goAiTPE8cTK3dDSX+RHvVBoY5QMBTZc1bu8ZOQn8=";
-> +  };
 > +
-> +  cargoHash = "sha256-MTBaraHZ60QhgaQn95pmFb23nC6D+KLWAmS186qyaFg=";
-> +  useFetchCargoVendor = true;
+> +  wafConfigureFlags = [ "-T release" ] ++ lib.optionals stdenv.buildPlatform.is64bit [ "-8" ];
+> +
+> +  wafInstallFlags = [ "--destdir=${placeholder "out"}" ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/FWGS/hlsdk-portable";
+> +    description = "Portable crossplatform Half-Life SDK for GoldSource and Xash3D engines.";
 
 ```suggestion
+    description = "Portable crossplatform Half-Life SDK for GoldSource and Xash3D engines";
 ```
-no need
+Not end with a period (or any punctuation for that matter).

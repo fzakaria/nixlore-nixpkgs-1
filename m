@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] httplib: 0.19.0 -> 0.30.2
-Date: Thu, 31 Jul 2025 00:42:02 +0000
-Message-ID: <392022.c3138230968@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 07:30:53 +0000
+Message-ID: <392022.c3170453645@nixpkgs.nixlore.dev>
 In-Reply-To: <392022@nixpkgs.nixlore.dev>
 References: <392022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392022#issuecomment-3138230968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392022#issuecomment-3170453645
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for httplib is: C++ header-only HTTP/HTTPS server and client li
 
 meta.homepage for httplib is: https://github.com/yhirose/cpp-httplib
 
-meta.changelog for httplib is: https://github.com/yhirose/cpp-httplib/releases/tag/v0.24.0
+meta.changelog for httplib is: https://github.com/yhirose/cpp-httplib/releases/tag/v0.25.0
 
 ###### Updates performed
 - Version update
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/yhirose/cpp-httplib/releases/tag/v0.24.0)
+- [Release on GitHub](https://github.com/yhirose/cpp-httplib/releases/tag/v0.25.0)
 
-- [Compare changes on GitHub](https://github.com/yhirose/cpp-httplib/compare/v0.19.0...v0.24.0)
+- [Compare changes on GitHub](https://github.com/yhirose/cpp-httplib/compare/v0.19.0...v0.25.0)
 
 ###### Impact
 
@@ -37,8 +37,8 @@ meta.changelog for httplib is: https://github.com/yhirose/cpp-httplib/releases/t
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.24.0 with grep in /nix/store/j41fmbydn6wxhnbzlmq6wp7349qy1rsx-httplib-0.24.0
-- found 0.24.0 in filename of file in /nix/store/j41fmbydn6wxhnbzlmq6wp7349qy1rsx-httplib-0.24.0
+- found 0.25.0 with grep in /nix/store/fy6c7iqa0k6lrxvp8lzg1kw9qb521dsi-httplib-0.25.0
+- found 0.25.0 in filename of file in /nix/store/fy6c7iqa0k6lrxvp8lzg1kw9qb521dsi-httplib-0.25.0
 
 ---
 
@@ -63,7 +63,7 @@ zeal-qt6
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/j41fmbydn6wxhnbzlmq6wp7349qy1rsx-httplib-0.24.0 \
+nix-store -r /nix/store/fy6c7iqa0k6lrxvp8lzg1kw9qb521dsi-httplib-0.25.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -75,16 +75,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A httplib https://github.com/r-ryantm/nixpkgs/archive/3b33b1404f41a60d8bc7a946db9796d16c506ae5.tar.gz
+nix-build -A httplib https://github.com/r-ryantm/nixpkgs/archive/d4abec0f91a8587523661a1ed3e901fedd827f4c.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/3b33b1404f41a60d8bc7a946db9796d16c506ae5#httplib
+nix build github:r-ryantm/nixpkgs/d4abec0f91a8587523661a1ed3e901fedd827f4c#httplib
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/j41fmbydn6wxhnbzlmq6wp7349qy1rsx-httplib-0.24.0
-ls -la /nix/store/j41fmbydn6wxhnbzlmq6wp7349qy1rsx-httplib-0.24.0/bin
+ls -la /nix/store/fy6c7iqa0k6lrxvp8lzg1kw9qb521dsi-httplib-0.25.0
+ls -la /nix/store/fy6c7iqa0k6lrxvp8lzg1kw9qb521dsi-httplib-0.25.0/bin
 ```
 ---
 

@@ -1,21 +1,27 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gh-user-stars: init at 0-unstable-2021-11-15
-Date: Fri, 08 Aug 2025 05:40:44 +0000
-Message-ID: <413191.c3166641106@nixpkgs.nixlore.dev>
-In-Reply-To: <413191@nixpkgs.nixlore.dev>
-References: <413191@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 11:55:20 +0000
+Message-ID: <413191.rc2264681977@nixpkgs.nixlore.dev>
+In-Reply-To: <413191.patch.edfda0ade02f@nixpkgs.nixlore.dev>
+References: <413191@nixpkgs.nixlore.dev> <413191.patch.edfda0ade02f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413191#issuecomment-3166641106
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413191#discussion_r2264681977
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This package has not been updated in years
-> 
-> Yes, the date is in the version, so it should be clear for any users. It's simple utility which still works. It doesn't seem to be a blocker to include in nixpkgs unless there is policy I am not aware of
+> diff --git a/pkgs/by-name/gh/gh-user-stars/package.nix b/pkgs/by-name/gh/gh-user-stars/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm644 $src/libs.sh $out/share/libs.sh
+> +    install -Dm755 $src/gh-user-stars $out/bin/gh-user-stars
+> +    sed -i 's|libs.sh|../share/libs.sh|' $out/bin/gh-user-stars
 
-From [Contributing to Nixpkgs packages](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package):
-
-> Is the software actively maintained upstream? Especially packages that are security-critical, rely on fast-moving dependencies, or affect data integrity should see regular maintenance.
+The sed's should be replaced by substituteInPlace with --replace-fail to notice if anything changes in an update.

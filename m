@@ -1,27 +1,30 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.godirect: init at 1.1.4
-Date: Wed, 06 Aug 2025 10:09:00 +0000
-Message-ID: <392793.rc2256674152@nixpkgs.nixlore.dev>
-In-Reply-To: <392793.rc2255617779@nixpkgs.nixlore.dev>
-References: <392793@nixpkgs.nixlore.dev> <392793.rc2255617779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] helm-sops: init at 20250205-1
+Date: Sat, 09 Aug 2025 09:50:24 +0000
+Message-ID: <392643.rc2264636993@nixpkgs.nixlore.dev>
+In-Reply-To: <392643.patch.efca6b2cab78@nixpkgs.nixlore.dev>
+References: <392643@nixpkgs.nixlore.dev> <392643.patch.efca6b2cab78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392793#discussion_r2256674152
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392643#discussion_r2264636993
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/godirect/default.nix b/pkgs/development/python-modules/godirect/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/he/helm-sops/package.nix b/pkgs/by-name/he/helm-sops/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +  pyproject = true;
 > +
-> +  # https://github.com/VernierST/godirect-py/issues/34
-> +  src = fetchgit {
-> +    url = "https://github.com/VernierST/godirect-py.git";
-> +    rev = "e1ce7c512974587840d9081c5ee03dcd246fd2b3";
-> +    hash = "sha256-YIi3U/txlocBTSfxQpvkN1BIc+bLPWoH1FRe85EEMuU=";
-> +  };
+> +  nativeBuildInputs = [
+> +    helm
+> +    sops
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A Helm plugin to encrypt secrets with SOPS";
 
-Seems so.
+```suggestion
+    description = "Helm plugin to encrypt secrets with SOPS";
+```
+Not start with the definite or an indefinite article.

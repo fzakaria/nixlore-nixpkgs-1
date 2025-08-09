@@ -1,15 +1,17 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anytype: 0.46.5 -> 0.49.2
-Date: Sat, 09 Aug 2025 05:57:59 +0000
-Message-ID: <411491.c3170390080@nixpkgs.nixlore.dev>
-In-Reply-To: <411491@nixpkgs.nixlore.dev>
-References: <411491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zwave-js: allow non-world-readable secrets
+Date: Sat, 09 Aug 2025 19:44:07 +0000
+Message-ID: <411496.r3103226766@nixpkgs.nixlore.dev>
+In-Reply-To: <411496@nixpkgs.nixlore.dev>
+References: <411496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411491#issuecomment-3170390080
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411496#pullrequestreview-3103226766
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you need to restart the eval once more, e.g., by force-pushing again? I *think* the error says that eval is trying to run against the overwritten force-pushed commits and fails.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

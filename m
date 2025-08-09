@@ -1,21 +1,32 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: guide for using `let in` vs `rec` vs `finalAttrs`
-Date: Wed, 02 Jul 2025 21:40:00 +0000
-Message-ID: <315337.c3029398258@nixpkgs.nixlore.dev>
-In-Reply-To: <315337@nixpkgs.nixlore.dev>
-References: <315337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] windows11-fonts: init at 10.0.26100.1742-3, windows10-fonts: init at 10.0.19045.2006-1
+Date: Sat, 09 Aug 2025 14:45:24 +0000
+Message-ID: <315274.rc2264786989@nixpkgs.nixlore.dev>
+In-Reply-To: <315274.r3103059472@nixpkgs.nixlore.dev>
+References: <315274@nixpkgs.nixlore.dev> <315274.r3103059472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315337#issuecomment-3029398258
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315274#discussion_r2264786989
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't people already do that?
+> diff --git a/pkgs/data/fonts/windows-fonts/default.nix b/pkgs/data/fonts/windows-fonts/default.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +            in
+> +            (''
+> +              install -Dm644 ${source.${name}} -t ${outHome}/share/fonts/truetype
+> +              ln -s ${outHome}/share/fonts/truetype/*.{ttf,ttc} $out/share/fonts/truetype
+> +              install -Dm644 Windows/System32/Licenses/neutral/*/*/license.rtf -t ${outHome}/share/licenses
+> +            '')
+> +          )
+> +        )
 
-It's not spelled out anywhere explicitly, and it at least took me a bit before it dawned on me. And I was not alone, seeing as every now and then I get as push-back during review to the tune of "we're not using finalAttrs here anyway so it is not needed". _(Rarely do I consider those nits blocking anyway, so I usually just go ahead and merge)_
+I recognize that it is probably subjective which one is more hedious than the other, but I don't like this code generation at all. I would replace this with `__structuredAttrs = true;`. You can use an associative array to get output paths in that case. See another (rather, the only other?) example in Nixpkgs: https://github.com/NixOS/nixpkgs/blob/240db6aa316f1ba7ffcee7cff12de6838e577ec3/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix#L288-L294
 
-> I don't really like the word "migrate" which seems one is superior than another deprecated one,
+However, the language list is still too complicated for bash associative arrays. I can see two options:
 
-I very much agree with the sentiment. "migrate" was worded from the imagined drive-by contributors point of view. That wording communicates what I imaged their state of mind and motivation to be.
+1. `mapAttrs` them into an attrset of space-separated file names, do word split in bash
+2. invert the map, make them `{ "font.ttf" = "language"; ... }` instead

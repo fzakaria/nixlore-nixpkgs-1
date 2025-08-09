@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.cadwyn: init at 5.4.4
-Date: Sat, 09 Aug 2025 15:24:09 +0000
-Message-ID: <393351.r3103104591@nixpkgs.nixlore.dev>
-In-Reply-To: <393351@nixpkgs.nixlore.dev>
-References: <393351@nixpkgs.nixlore.dev>
+Subject: Re: testEqualContents: false positive on directory size
+Date: Sat, 09 Aug 2025 15:53:24 +0000
+Message-ID: <393375.c3171872866@nixpkgs.nixlore.dev>
+In-Reply-To: <393375@nixpkgs.nixlore.dev>
+References: <393375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393351#pullrequestreview-3103104591
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393375#issuecomment-3171872866
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+When Nix 2.31 is released, we'll be able to close this completely; we still could close this today with the fixes from diffoscope.

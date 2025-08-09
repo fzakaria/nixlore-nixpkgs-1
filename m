@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cddlc: init at 0.4.2
-Date: Sun, 03 Aug 2025 15:49:18 +0000
-Message-ID: <394873.c3148507416@nixpkgs.nixlore.dev>
-In-Reply-To: <394873@nixpkgs.nixlore.dev>
-References: <394873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haikuporter: init at 1.3.0
+Date: Sat, 09 Aug 2025 09:41:21 +0000
+Message-ID: <394872.rc2264634572@nixpkgs.nixlore.dev>
+In-Reply-To: <394872.patch.bc1534ea8aec@nixpkgs.nixlore.dev>
+References: <394872@nixpkgs.nixlore.dev> <394872.patch.bc1534ea8aec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394873#issuecomment-3148507416
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394872#discussion_r2264634572
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ha/haikuporter/package.nix b/pkgs/by-name/ha/haikuporter/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  nativeBuildInputs = [ python3.pkgs.pythonRelaxDepsHook ];
+> +
+> +  pythonImportsCheck = [
+> +    "HaikuPorter"
+> +  ];
+> +
+> +  meta = {
+> +    description = "The tool that builds HaikuPorts recipes";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2496
+```suggestion
+    description = "Tool that builds HaikuPorts recipes";
+```
+Not start with the definite or an indefinite article.

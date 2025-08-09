@@ -1,15 +1,17 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cibuildwheel: init at 4.2.0
-Date: Sat, 09 Aug 2025 20:11:07 +0000
-Message-ID: <423815.c3172070904@nixpkgs.nixlore.dev>
-In-Reply-To: <423815@nixpkgs.nixlore.dev>
-References: <423815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyopensprinkler: init at 0.7.15, home-assistant-custom-components.hass-opensprinkler: init at 1.5.1
+Date: Sat, 09 Aug 2025 23:10:29 +0000
+Message-ID: <423969.r3103397904@nixpkgs.nixlore.dev>
+In-Reply-To: <423969@nixpkgs.nixlore.dev>
+References: <423969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423815#issuecomment-3172070904
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423969#pullrequestreview-3103397904
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated to most recent upstream while I'm at it, sorry for all the force pushes - nixfmt+rebasing skill issue
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

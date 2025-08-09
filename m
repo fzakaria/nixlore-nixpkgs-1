@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter develop always hard on nixos , help please
-Date: Sat, 19 Jul 2025 01:10:18 +0000
-Message-ID: <290354.closed.1752887418@nixpkgs.nixlore.dev>
-In-Reply-To: <290354@nixpkgs.nixlore.dev>
-References: <290354@nixpkgs.nixlore.dev>
+Subject: Re: Service configuration for keyd is missing CAP_SETGID
+Date: Sat, 09 Aug 2025 12:15:29 +0000
+Message-ID: <290161.c3170666686@nixpkgs.nixlore.dev>
+In-Reply-To: <290161@nixpkgs.nixlore.dev>
+References: <290161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290354
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290161#issuecomment-3170666686
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I just faced problems with keyd. At first it cannot find keyd group so I created the keyd group in my nixos configuration. Then this issue

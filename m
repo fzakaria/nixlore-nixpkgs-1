@@ -1,15 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_qmplay2_25.01.19_=E2=86=92_25.06.27?=
-Date: Fri, 08 Aug 2025 20:35:27 +0000
-Message-ID: <380869.closed.1754685327@nixpkgs.nixlore.dev>
-In-Reply-To: <380869@nixpkgs.nixlore.dev>
-References: <380869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] age-plugin-xwing: init at 0.2.0
+Date: Sat, 09 Aug 2025 21:36:42 +0000
+Message-ID: <380587.rc2264986352@nixpkgs.nixlore.dev>
+In-Reply-To: <380587@nixpkgs.nixlore.dev>
+References: <380587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380869
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380587#discussion_r2264986352
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ag/age-plugin-xwing/package.nix b/pkgs/by-name/ag/age-plugin-xwing/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Rixxc";
+> +    repo = "age-plugin-xwing";
+> +    tag = "v${version}";
+> +    hash = "sha256-jjIArFXbFjhemBDbJdphhWfqID/UGmOxBUeKTIT+2jU=";
+> +  };
+> +
+> +  useFetchCargoVendor = true;
+
+```suggestion
+```
+no need

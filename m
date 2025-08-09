@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs should do something to stop line endings being converted to CRLF
-Date: Sat, 09 Aug 2025 10:30:02 +0000
-Message-ID: <423762.closed.1754735402@nixpkgs.nixlore.dev>
-In-Reply-To: <423762@nixpkgs.nixlore.dev>
-References: <423762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.11.9 -> 0.13.2
+Date: Sat, 09 Aug 2025 16:06:09 +0000
+Message-ID: <423662.c3171885521@nixpkgs.nixlore.dev>
+In-Reply-To: <423662@nixpkgs.nixlore.dev>
+References: <423662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423762
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423662#issuecomment-3171885521
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.05`:
+- #432294

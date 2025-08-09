@@ -1,25 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add extraSecrets option
-Date: Thu, 07 Aug 2025 15:17:17 +0000
-Message-ID: <394136.c3164639793@nixpkgs.nixlore.dev>
-In-Reply-To: <394136@nixpkgs.nixlore.dev>
-References: <394136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smctemp: init at 0.6.0
+Date: Sat, 09 Aug 2025 09:44:52 +0000
+Message-ID: <394206.rc2264635740@nixpkgs.nixlore.dev>
+In-Reply-To: <394206.patch.6754257b0a35@nixpkgs.nixlore.dev>
+References: <394206@nixpkgs.nixlore.dev> <394206.patch.6754257b0a35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394136#issuecomment-3164639793
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394206#discussion_r2264635740
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently the supported mechanism for using secrets in the config.php is via the secretFile option, which exposes secrets via providing a single JSON file containing secrets in the same form as services.nextcloud.config.
+> diff --git a/pkgs/by-name/sm/smctemp/package.nix b/pkgs/by-name/sm/smctemp/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [
+> +    darwin.IOKit
+> +  ];
+> +
+> +  patchPhase = ''
+> +    substituteInPlace Makefile \
+> +      --replace 'CXX := g++' 'CXX := c++' \
 
-Does that mean that agenix doesn't have a way to template secrets? The other variant (sops-nix) allows to do
-
+```suggestion
+      --replace-fail 'CXX := g++' 'CXX := c++' \
 ```
-{ config, ... }: {
-  sops.templates.nextcloud-config-extra.content = builtins.toJSON {
-    option = config.sops.placeholder.secret_value;
-  };
-}
-```
+--replace is outdate

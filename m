@@ -1,16 +1,30 @@
-From: "CharlesAttend" <CharlesAttend@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwerty-fr: fix xbd support.
-Date: Sun, 03 Aug 2025 09:06:26 +0000
-Message-ID: <381998.c3148275701@nixpkgs.nixlore.dev>
-In-Reply-To: <381998@nixpkgs.nixlore.dev>
-References: <381998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
+Date: Sat, 09 Aug 2025 21:34:40 +0000
+Message-ID: <382019.rc2264985705@nixpkgs.nixlore.dev>
+In-Reply-To: <382019.patch.17d4a603644a@nixpkgs.nixlore.dev>
+References: <382019@nixpkgs.nixlore.dev> <382019.patch.17d4a603644a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381998#issuecomment-3148275701
-X-GitHub-Login: CharlesAttend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r2264985705
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-Is it possible to merge this as the layout still not usable on Nix ?
+> diff --git a/pkgs/by-name/sp/space-grotesk/package.nix b/pkgs/by-name/sp/space-grotesk/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    install -Dm644 SpaceGrotesk-${version}/ttf/static/*.ttf $out/share/fonts/truetype/
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://floriankarsten.github.io/space-grotesk";
+> +    description = "A proportional sans-serif typeface retaining monospace's idiosyncratic details while optimizing for improved readability";
+
+```suggestion
+    description = "Proportional sans-serif typeface retaining monospace's idiosyncratic details while optimizing for improved readability";
+```
+Not start with the definite or an indefinite article.

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lixPackageSets.git: 2.94.0-pre-20250704_362bfd827f52 -> 2.94.0-pre-20250711_ae00b1298353
-Date: Sat, 09 Aug 2025 13:13:46 +0000
-Message-ID: <424775.c3170707649@nixpkgs.nixlore.dev>
-In-Reply-To: <424775@nixpkgs.nixlore.dev>
-References: <424775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.39.4 -> 4.39.6
+Date: Sat, 09 Aug 2025 16:39:24 +0000
+Message-ID: <424767.c3171908856@nixpkgs.nixlore.dev>
+In-Reply-To: <424767@nixpkgs.nixlore.dev>
+References: <424767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424775#issuecomment-3170707649
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424767#issuecomment-3171908856
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #432256
+Same problem after updating to the latest upstream version...

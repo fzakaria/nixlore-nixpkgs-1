@@ -1,30 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-reader: init at 0-unstable-2025-08-29
-Date: Fri, 08 Aug 2025 22:36:51 +0000
-Message-ID: <418857.rc2264087294@nixpkgs.nixlore.dev>
-In-Reply-To: <418857.patch.b66c11dc88aa@nixpkgs.nixlore.dev>
-References: <418857@nixpkgs.nixlore.dev> <418857.patch.b66c11dc88aa@nixpkgs.nixlore.dev>
+Subject: Re: rocmPackages.rocprofiler: Default rocprofiler always fails; hsa-amd-aqlprofile-bin should be incorporated
+Date: Sat, 09 Aug 2025 01:24:22 +0000
+Message-ID: <418825.c3169616158@nixpkgs.nixlore.dev>
+In-Reply-To: <418825@nixpkgs.nixlore.dev>
+References: <418825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418857#discussion_r2264087294
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418825#issuecomment-3169616158
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "pop-os";
-> +    repo = "cosmic-reader";
-> +    rev = "9ea7c8513a06a7f5968db7eaa6273dd3dc411072";
-> +    hash = "sha256-NmpgC0e4igDNV7RtqabR9EE3QNsMksU+Q7m9R0zD1Ic=";
-> +  };
-> +
-> +  useFetchCargoVendor = true;
+confusingly, aqlprofile has the same loading code and when it fails after successfully loading the aqlprofile.so it's the one in it that's erroring.
 
-```suggestion
-```
-
-this no need
+https://github.com/ROCm/aqlprofile/blob/8f7db79a2c719f234fe84b1bf5c5e546ba8bdb13/src/util/hsa_rsrc_factory.cpp#L135

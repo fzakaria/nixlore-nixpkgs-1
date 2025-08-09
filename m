@@ -1,16 +1,30 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dokploy
-Date: Sat, 09 Aug 2025 08:41:41 +0000
-Message-ID: <409321.c3170499233@nixpkgs.nixlore.dev>
-In-Reply-To: <409321@nixpkgs.nixlore.dev>
-References: <409321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.totalsegmentator: init at 2.5.0
+Date: Sat, 09 Aug 2025 09:00:54 +0000
+Message-ID: <409156.rc2264614117@nixpkgs.nixlore.dev>
+In-Reply-To: <409156.patch.57b3c3932b01@nixpkgs.nixlore.dev>
+References: <409156@nixpkgs.nixlore.dev> <409156.patch.57b3c3932b01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409321#issuecomment-3170499233
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409156#discussion_r2264614117
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates. because i have been curious of this but I don't know if I have a use for it. 
-If i find a use at a startup that I am in the process of registering I will implement this.
+> diff --git a/pkgs/development/python-modules/batchgeneratorsv2/default.nix b/pkgs/development/python-modules/batchgeneratorsv2/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "batchgeneratorsv2"
+> +  ];
+> +
+> +  meta = {
+> +    description = "";
+
+```suggestion
+    description = "";
+```
+please add description

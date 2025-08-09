@@ -1,12 +1,12 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-prefetch-pijul: init
-Date: Sat, 09 Aug 2025 16:29:50 +0000
-Message-ID: <405600.rc2264846632@nixpkgs.nixlore.dev>
+Date: Sat, 09 Aug 2025 16:32:03 +0000
+Message-ID: <405600.rc2264847322@nixpkgs.nixlore.dev>
 In-Reply-To: <405600.rc2264834165@nixpkgs.nixlore.dev>
 References: <405600@nixpkgs.nixlore.dev> <405600.rc2264834165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405600#discussion_r2264846632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405600#discussion_r2264847322
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +if [ -n "$change" ]; then cat <<EOF
 > +	"change": "$change",
 
-Probably safe
+It’s just a some hash but why not

@@ -1,30 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.torchio: 0.20.17 -> 0.20.21
-Date: Sun, 10 Aug 2025 15:31:09 +0000
-Message-ID: <424196.c3172714485@nixpkgs.nixlore.dev>
-In-Reply-To: <424196@nixpkgs.nixlore.dev>
-References: <424196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/rustical: init module
+Date: Sun, 10 Aug 2025 18:02:37 +0000
+Message-ID: <424188.rc2265383015@nixpkgs.nixlore.dev>
+In-Reply-To: <424188.rc2234104751@nixpkgs.nixlore.dev>
+References: <424188@nixpkgs.nixlore.dev> <424188.rc2234104751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424196#issuecomment-3172714485
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424188#discussion_r2265383015
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/rustical.nix b/nixos/tests/rustical.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +    };
+> +
+> +  testScript = ''
+> +    start_all()
+> +
+> +    machine.wait_for_unit("rustical.service")
+> +    machine.wait_for_open_port(4000)
+> +    machine.succeed("curl --fail http://localhost:4000")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 424196`
-Commit: `a02bc1dda104106e463eed8eac48954e46b25e74`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.torchio
-- python312Packages.torchio.dist
-- python313Packages.torchio
-- python313Packages.torchio.dist
+I think a http://localhost:4000/version or http://localhost:4000/healthcheck or grep for something in the response that indicates success, other than a simple 200. But I think its fine if such a thing doesn't exist.

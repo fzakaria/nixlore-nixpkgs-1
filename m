@@ -1,30 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubectl-slice: init at 1.4.2
-Date: Sat, 09 Aug 2025 09:25:56 +0000
-Message-ID: <399375.rc2264629906@nixpkgs.nixlore.dev>
-In-Reply-To: <399375.patch.aad059a6f6b9@nixpkgs.nixlore.dev>
-References: <399375@nixpkgs.nixlore.dev> <399375.patch.aad059a6f6b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] overseerr: init at 1.34.0
+Date: Sun, 10 Aug 2025 06:45:54 +0000
+Message-ID: <399266.c3172414940@nixpkgs.nixlore.dev>
+In-Reply-To: <399266@nixpkgs.nixlore.dev>
+References: <399266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399375#discussion_r2264629906
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399266#issuecomment-3172414940
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kubectl-slice/package.nix b/pkgs/by-name/ku/kubectl-slice/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    tag = "v${version}";
-> +    hash = "sha256-C9YxMP9MCKJXh3wQ1JoilpzI3nIH3LnsTeVPMzri5h8=";
-> +  };
-> +
-> +  vendorHash = "sha256-Lly8gGLkpBAT+h1TJNkt39b5CCrn7xuVqrOjl7RWX7w=";
-> +
-> +  meta = {
-> +    description = "Split multiple Kubernetes files into smaller files with ease.";
+hey @jf-uu , I've noticed this PR has stalled. Is everything ok? Just a simple checkup. Maybe you thought this got merged because of the "LGTM" comment above?
 
-```suggestion
-    description = "Split multiple Kubernetes files into smaller files with ease";
-```
-Not end with a period (or any punctuation for that matter).
+The longer we wait the higher the change we get a merge conflict... if we are unlucky.

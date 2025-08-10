@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/hydra-report.hs: migrate to nix-eval-jobs
-Date: Sun, 10 Aug 2025 13:53:53 +0000
-Message-ID: <425216.c3172649116@nixpkgs.nixlore.dev>
-In-Reply-To: <425216@nixpkgs.nixlore.dev>
-References: <425216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_readline_8.2p13_=E2=86=92_8.3?=
+Date: Sun, 10 Aug 2025 14:38:16 +0000
+Message-ID: <425150.c3172678940@nixpkgs.nixlore.dev>
+In-Reply-To: <425150@nixpkgs.nixlore.dev>
+References: <425150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425216#issuecomment-3172649116
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425150#issuecomment-3172678940
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe try https://github.com/NixOS/hydra/blob/79ba8fdd04ba53826aa9aaba6e25fd0d6952b3b3/doc/dev-notes.txt#L106? It's a good question.
+Close as readline is updated to 8.3p1.

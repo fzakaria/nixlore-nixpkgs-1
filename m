@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.whirlpool-sixth-sense: 0.20.0 -> 0.21.1
-Date: Fri, 08 Aug 2025 19:52:21 +0000
-Message-ID: <420844.merged.1754682741@nixpkgs.nixlore.dev>
-In-Reply-To: <420844@nixpkgs.nixlore.dev>
-References: <420844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle_9: init at 9.0.0
+Date: Sun, 10 Aug 2025 18:31:50 +0000
+Message-ID: <421047.c3172816710@nixpkgs.nixlore.dev>
+In-Reply-To: <421047@nixpkgs.nixlore.dev>
+References: <421047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421047#issuecomment-3172816710
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bcc92460a4185c61c64c1a1bab96ccc31819339.
+> I don't know whether other reviewers and committers will respond to the "discouraged pattern" issue. I hope they will grant us an exemption for now.
+
+I spoke to someone at [Nix Vegas](https://nix.vegas) who seems knowledgeable and says this shouldn't be an issue since we are adding a new variant of an existing package.
+
+I just asked for reviews from the Gradle maintainers.
+
+I still need to do more testing, but will work on that when I return from the conference.

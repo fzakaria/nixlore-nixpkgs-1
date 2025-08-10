@@ -1,17 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.tensorpotential: init at 0.5.1
-Date: Sat, 09 Aug 2025 03:49:17 +0000
-Message-ID: <420514.r3102637124@nixpkgs.nixlore.dev>
-In-Reply-To: <420514@nixpkgs.nixlore.dev>
-References: <420514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labymod-launcher: 2.1.10 -> 2.1.12
+Date: Sun, 10 Aug 2025 08:46:23 +0000
+Message-ID: <420552.r3103533261@nixpkgs.nixlore.dev>
+In-Reply-To: <420552@nixpkgs.nixlore.dev>
+References: <420552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420514#pullrequestreview-3102637124
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420552#pullrequestreview-3103533261
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Whoops meant request changes
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

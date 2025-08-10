@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: testEqualContents: false positive on directory size
-Date: Sat, 09 Aug 2025 15:53:24 +0000
-Message-ID: <393375.c3171872866@nixpkgs.nixlore.dev>
-In-Reply-To: <393375@nixpkgs.nixlore.dev>
-References: <393375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tabby: add support for vulkan
+Date: Sun, 10 Aug 2025 21:23:36 +0000
+Message-ID: <393202.c3172902683@nixpkgs.nixlore.dev>
+In-Reply-To: <393202@nixpkgs.nixlore.dev>
+References: <393202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393375#issuecomment-3171872866
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393202#issuecomment-3172902683
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When Nix 2.31 is released, we'll be able to close this completely; we still could close this today with the fixes from diffoscope.
+@LunNova let me know if you can test this.

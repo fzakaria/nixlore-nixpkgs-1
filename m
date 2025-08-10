@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport staging-25.05] sdl3: 3.2.14 -> 3.2.16; cleanup dependencies; fix cross compilation
-Date: Sun, 10 Aug 2025 13:22:04 +0000
-Message-ID: <425265.c3172628863@nixpkgs.nixlore.dev>
-In-Reply-To: <425265@nixpkgs.nixlore.dev>
-References: <425265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/hydra-report.hs: migrate to nix-eval-jobs
+Date: Sun, 10 Aug 2025 13:44:10 +0000
+Message-ID: <425216.c3172642829@nixpkgs.nixlore.dev>
+In-Reply-To: <425216@nixpkgs.nixlore.dev>
+References: <425216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425265#issuecomment-3172628863
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425216#issuecomment-3172642829
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please rebase, the bump commit may likely now be dropped. I have access to a darwin builder again so I can test and merge now. :)
+There are probably multiple approaches. I would probably prefer not to have to parse `JobName`s and make assumptions about how the jobs relate to Nixpkgs attributes (though you can in practice). In theory, just using the jobset is the simplest and most correct solution (see also https://github.com/nix-community/nix-eval-jobs/issues/376).
+
+Currently not sure what approach to take, everything seems a little dissatisfactory at the moment. Also, I'm not really motivated to go down any of these rabbit holes at the moment.

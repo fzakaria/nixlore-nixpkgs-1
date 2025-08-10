@@ -1,49 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxwidgets_3_3: init at 3.3.1
-Date: Fri, 08 Aug 2025 22:34:12 +0000
-Message-ID: <419915.rc2264085267@nixpkgs.nixlore.dev>
-In-Reply-To: <419915.patch.896942e50082@nixpkgs.nixlore.dev>
-References: <419915@nixpkgs.nixlore.dev> <419915.patch.896942e50082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] actions/get-merge-commit: checkout trusted/untrusted as worktrees
+Date: Sun, 10 Aug 2025 14:21:16 +0000
+Message-ID: <419666.rc2265306314@nixpkgs.nixlore.dev>
+In-Reply-To: <419666.patch.9be7a9fd1b9b@nixpkgs.nixlore.dev>
+References: <419666@nixpkgs.nixlore.dev> <419666.patch.9be7a9fd1b9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419915#discussion_r2264085267
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419666#discussion_r2265306314
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wx/wxwidgets_3_3/package.nix b/pkgs/by-name/wx/wxwidgets_3_3/package.nix
-> @@ -0,0 +1,138 @@
+> diff --git a/.github/actions/get-merge-commit/action.yml b/.github/actions/get-merge-commit/action.yml
+> @@ -80,16 +80,15 @@ runs:
 > [...]
-> +    '';
-> +    license = licenses.wxWindows;
-> +    maintainers = with maintainers; [
-> +      tfmoraes
-> +      fliegendewurst
-> +      wegank
-> +    ];
-> +    platforms = platforms.unix;
+> -      with:
+> -        ref: ${{ inputs.targetSha || steps.commits.outputs.targetSha }}
+> -        path: trusted
+> +      shell: bash
+> +      run: |
+> +        git fetch --depth 1 origin ${{ inputs.targetSha || steps.commits.outputs.targetSha }}
+> +        git worktree add trusted ${{ inputs.targetSha || steps.commits.outputs.targetSha }}
+> +        git -C trusted sparse-checkout disable
 
-```suggestion
-  meta = {
-    homepage = "https://www.wxwidgets.org/";
-    description = "Cross-Platform C++ GUI Library";
-    longDescription = ''
-      wxWidgets gives you a single, easy-to-use API for writing GUI applications
-      on multiple platforms that still utilize the native platform's controls
-      and utilities. Link with the appropriate library for your platform and
-      compiler, and your application will adopt the look and feel appropriate to
-      that platform. On top of great GUI functionality, wxWidgets gives you:
-      online help, network programming, streams, clipboard and drag and drop,
-      multithreading, image loading and saving in a variety of popular formats,
-      database support, HTML viewing and printing, and much more.
-    '';
-    license = lib.licenses.wxWindows;
-    maintainers = with lib.maintainers; [
-      tfmoraes
-      fliegendewurst
-      wegank
-    ];
-    platforms = lib.platforms.unix;
-```
-with lib is outdate
+My earlier experiments where without disabling the sparse-checkout. I did some measurements as part of #432516. Turns out that once done correctly, this worktree approach is actually slower than a regular checkout.

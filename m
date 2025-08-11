@@ -1,16 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comaps: init at 2025.08.13-8
-Date: Mon, 11 Aug 2025 01:00:16 +0000
-Message-ID: <419820.c3173031595@nixpkgs.nixlore.dev>
-In-Reply-To: <419820@nixpkgs.nixlore.dev>
-References: <419820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: add `passthru.updateScript`
+Date: Mon, 11 Aug 2025 18:41:03 +0000
+Message-ID: <419919.c3176332489@nixpkgs.nixlore.dev>
+In-Reply-To: <419919@nixpkgs.nixlore.dev>
+References: <419919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419820#issuecomment-3173031595
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419919#issuecomment-3176332489
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fgaz I'm getting the same jansson issue here, https://github.com/NixOS/nixpkgs/pull/432574#discussion_r2265370496
-Apparently, the libs are in jansson.out but it doesn't seem to detect it
+Related PR: https://github.com/NixOS/nixpkgs/pull/426773
+
+It already updated `whisper-cpp` to `1.76` and is merged, so this PR is getting repurposed to only add the `passthru.updateScript`

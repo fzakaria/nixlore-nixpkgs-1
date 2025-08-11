@@ -1,29 +1,23 @@
-From: "afk-mario" <afk-mario@users.noreply.github.com>
+From: "gilest" <gilest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: immich: Wrong flag used for admin-cli (Unknown command: "cli")
-Date: Mon, 11 Aug 2025 18:05:49 +0000
-Message-ID: <400512.c3176227376@nixpkgs.nixlore.dev>
-In-Reply-To: <400512@nixpkgs.nixlore.dev>
-References: <400512@nixpkgs.nixlore.dev>
+Subject: Re: plexamp: fails to launch (wayland, nvidia)
+Date: Mon, 11 Aug 2025 23:07:56 +0000
+Message-ID: <400425.c3177147981@nixpkgs.nixlore.dev>
+In-Reply-To: <400425@nixpkgs.nixlore.dev>
+References: <400425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400512#issuecomment-3176227376
-X-GitHub-Login: afk-mario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400425#issuecomment-3177147981
+X-GitHub-Login: gilest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Managed to make it work by changing the command to 
+> Does this disable for you? Maybe my method is flawed?
 
-```sh
-sudo -u immich \
-  env DB_DATABASE_NAME=immich \
-  DB_USERNAME=immich \
-  DB_HOSTNAME=/run/postgresql/ \
-  DB_SOCKET=/run/postgresql/.s.PGSQL.5432 \
-  REDIS_SOCKET=/run/redis-immich/redis.sock \
-  /nix/store/r1smm331j6crqs02mn986g06f7cpbggh-nodejs-22.17.0/bin/node  \
-  /nix/store/gk8vgvk2iigrmwbaj1bszczb1k46ykvx-immich-1.136.0/dist/main \
-  immich-admin reset-admin-password
-```
+No, you're right.
 
-Also had to add the `immich` user to the `redis-immich` temporarily because I was getting an error connecting to redis
+I tried to repro with and without `NIXOS_OZONE_WL` and `plexamp` launches successfully in both cases now.
+
+It seems that has been resolved sometime since `nixos-unstable` `2025-06-27` 
+
+Apologies - my system was pinned to an older version due to follows, which I wasn't fully aware of 😅

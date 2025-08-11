@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lavafroth" <lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
-Date: Sat, 09 Aug 2025 21:34:40 +0000
-Message-ID: <382019.rc2264985705@nixpkgs.nixlore.dev>
-In-Reply-To: <382019.patch.17d4a603644a@nixpkgs.nixlore.dev>
-References: <382019@nixpkgs.nixlore.dev> <382019.patch.17d4a603644a@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 06:59:03 +0000
+Message-ID: <382019.rc2265846457@nixpkgs.nixlore.dev>
+In-Reply-To: <382019.rc2264985705@nixpkgs.nixlore.dev>
+References: <382019@nixpkgs.nixlore.dev> <382019.rc2264985705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r2264985705
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r2265846457
+X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://floriankarsten.github.io/space-grotesk";
 > +    description = "A proportional sans-serif typeface retaining monospace's idiosyncratic details while optimizing for improved readability";
 
-```suggestion
-    description = "Proportional sans-serif typeface retaining monospace's idiosyncratic details while optimizing for improved readability";
-```
-Not start with the definite or an indefinite article.
+Welp, this person added a suggestion and left github. Could I have somebody else's inputs on this?

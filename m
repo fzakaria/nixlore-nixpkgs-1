@@ -1,17 +1,28 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] renode: use buildDotnetModule
-Date: Mon, 11 Aug 2025 22:14:15 +0000
-Message-ID: <419116.r3107930449@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 22:21:06 +0000
+Message-ID: <419116.c3177066904@nixpkgs.nixlore.dev>
 In-Reply-To: <419116@nixpkgs.nixlore.dev>
 References: <419116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419116#pullrequestreview-3107930449
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419116#issuecomment-3177066904
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 419116`
+Commit: `5bb23b5abbd6e8a9da7d98e2b7f40012c21e9b5d`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- renode
+- renode-unstable

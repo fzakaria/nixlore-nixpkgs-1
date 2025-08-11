@@ -1,27 +1,19 @@
-From: "sxmair" <sxmair@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
-Date: Mon, 11 Aug 2025 16:14:30 +0000
-Message-ID: <421200.c3175677186@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 16:28:04 +0000
+Message-ID: <421200.c3175790154@nixpkgs.nixlore.dev>
 In-Reply-To: <421200@nixpkgs.nixlore.dev>
 References: <421200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#issuecomment-3175677186
-X-GitHub-Login: sxmair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#issuecomment-3175790154
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> What’s the hold up here? This guys been waiting for weeks. Never seen such poor support for new contributors.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Just the amount of open PRs in total. 😅 Please be respectful, most of us do this in our free time.
 
-Command: `nixpkgs-review pr 421200`
-Commit: `bc2146534ec5d5deebee291e3f429418df612087`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jib-cli
+https://github.com/user-attachments/assets/83f8bfe0-8455-4521-9872-ff1475c6afbd

@@ -1,8 +1,8 @@
 From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] renode: use buildDotnetModule
-Date: Mon, 11 Aug 2025 00:06:15 +0000
-Message-ID: <419116.closed.1754870775@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 00:06:22 +0000
+Message-ID: <419116.reopened.1754870782@nixpkgs.nixlore.dev>
 In-Reply-To: <419116@nixpkgs.nixlore.dev>
 References: <419116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

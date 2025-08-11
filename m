@@ -1,15 +1,17 @@
-From: "BeatScherrer" <BeatScherrer@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-container-toolkit: broken for podman start [container] and distrobox with both docker and podman backends
-Date: Mon, 11 Aug 2025 08:07:48 +0000
-Message-ID: <412324.c3173685186@nixpkgs.nixlore.dev>
-In-Reply-To: <412324@nixpkgs.nixlore.dev>
-References: <412324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sanoid: add missing sanoid options regarding script hooks.
+Date: Mon, 11 Aug 2025 13:58:05 +0000
+Message-ID: <412248.r3106035556@nixpkgs.nixlore.dev>
+In-Reply-To: <412248@nixpkgs.nixlore.dev>
+References: <412248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412324#issuecomment-3173685186
-X-GitHub-Login: BeatScherrer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412248#pullrequestreview-3106035556
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested with your proposed versions/changes, nixpkgs distrobox and can confirm nvidia running correctly now even with the nix store mounted in the container. Thank you a lot for your efforts towards solving this issue. This was a huge PITA for me lately.
+Approved.
+
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>

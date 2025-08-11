@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imgw-pib: 1.5.2 -> 1.5.3
-Date: Mon, 11 Aug 2025 02:57:41 +0000
-Message-ID: <425313.merged.1754881061@nixpkgs.nixlore.dev>
-In-Reply-To: <425313@nixpkgs.nixlore.dev>
-References: <425313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/hydra-report.hs: migrate to nix-eval-jobs
+Date: Mon, 11 Aug 2025 07:38:52 +0000
+Message-ID: <425216.c3173594704@nixpkgs.nixlore.dev>
+In-Reply-To: <425216@nixpkgs.nixlore.dev>
+References: <425216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425313
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425216#issuecomment-3173594704
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb6e3c0bf4f5e62943aa92566df347bb82984f9c.
+> Maybe try https://github.com/NixOS/hydra/blob/79ba8fdd04ba53826aa9aaba6e25fd0d6952b3b3/doc/dev-notes.txt#L106?
+
+That command refers to `hydra-eval-jobs`, which is replaced by `nix-eval-jobs`. I already tested the latter, so I'd say "this should work".

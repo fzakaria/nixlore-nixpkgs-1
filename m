@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labymod-launcher: 2.1.10 -> 2.1.12
-Date: Sun, 10 Aug 2025 08:46:23 +0000
-Message-ID: <420552.r3103533261@nixpkgs.nixlore.dev>
-In-Reply-To: <420552@nixpkgs.nixlore.dev>
-References: <420552@nixpkgs.nixlore.dev>
+Subject: Re: nixos/services.vault-agent: Omitting template generates invalid configuration file
+Date: Mon, 11 Aug 2025 17:29:33 +0000
+Message-ID: <420208.closed.1754933373@nixpkgs.nixlore.dev>
+In-Reply-To: <420208@nixpkgs.nixlore.dev>
+References: <420208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420552#pullrequestreview-3103533261
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420208
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Closed.

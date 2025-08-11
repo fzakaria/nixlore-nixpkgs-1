@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "three" <three@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.rosbags: init at 0.10.11
-Date: Sun, 10 Aug 2025 22:13:07 +0000
-Message-ID: <416210.merged.1754863987@nixpkgs.nixlore.dev>
-In-Reply-To: <416210@nixpkgs.nixlore.dev>
-References: <416210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: changing cache dir location away from nix store
+Date: Mon, 11 Aug 2025 11:06:20 +0000
+Message-ID: <416531.r3094210261@nixpkgs.nixlore.dev>
+In-Reply-To: <416531@nixpkgs.nixlore.dev>
+References: <416531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416531#pullrequestreview-3094210261
+X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09a118e3eae891af9512b959b08c4b1f59b520a9.
+Approved.
+
+I've tested this on my own setup and I don't see the cache errors anymore. Thanks for this fix!
+
+Reviewed-by: three <three@users.noreply.github.com>

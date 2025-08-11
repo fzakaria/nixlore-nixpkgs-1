@@ -1,27 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "samos667" <samos667@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] embedded-mono-img: init at 0.1.0
-Date: Fri, 08 Aug 2025 06:58:03 +0000
-Message-ID: <391420.rc2262102615@nixpkgs.nixlore.dev>
-In-Reply-To: <391420.patch.fa7ec426b317@nixpkgs.nixlore.dev>
-References: <391420@nixpkgs.nixlore.dev> <391420.patch.fa7ec426b317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kanidm: fix unixd config v2 support
+Date: Mon, 11 Aug 2025 03:16:41 +0000
+Message-ID: <391085.c3173160756@nixpkgs.nixlore.dev>
+In-Reply-To: <391085@nixpkgs.nixlore.dev>
+References: <391085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391420#discussion_r2262102615
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391085#issuecomment-3173160756
+X-GitHub-Login: samos667
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/embedded-mono-img/package.nix b/pkgs/by-name/em/embedded-mono-img/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  lib,
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "embedded-mono-img";
-> +  version = "0.1.0";
+@PatrickDaG Hi, yes you can if you want, I'm not using Kanidm anymore (at least for the unixd part) [there is](https://github.com/samos667/nixpkgs/commit/89a4bae2f336e9c88940c64d398c31eaa432016d) the last version I used.
 
-Please bump version to [0.2.0](https://github.com/kpcyrd/embedded-mono-img/releases/tag/v0.2.0).
+(I think it would be more practical if a real user of unixd contributed to this. I may reopen a PR in the future if I work on it again.)

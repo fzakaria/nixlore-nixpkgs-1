@@ -1,27 +1,15 @@
-From: "tris203" <tris203@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rzls: 9.0.0-preview.25156.2 -> 10.0.0-preview.25403.1
-Date: Sun, 10 Aug 2025 18:54:29 +0000
-Message-ID: <392200.c3172827698@nixpkgs.nixlore.dev>
-In-Reply-To: <392200@nixpkgs.nixlore.dev>
-References: <392200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdns: init at 1.4.0
+Date: Mon, 11 Aug 2025 16:00:21 +0000
+Message-ID: <392530.c3175563472@nixpkgs.nixlore.dev>
+In-Reply-To: <392530@nixpkgs.nixlore.dev>
+References: <392530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392200#issuecomment-3172827698
-X-GitHub-Login: tris203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392530#issuecomment-3175563472
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392200`
-Commit: `a5cc560bb5569412b508fe656d23874820c3a654`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rzls
+also you need to format your code with `nixfmt`

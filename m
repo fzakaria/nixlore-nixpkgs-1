@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.zarr: 2.18.7 -> 3.1.0
-Date: Thu, 07 Aug 2025 22:20:10 +0000
-Message-ID: <373248.c3166012788@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 15:46:20 +0000
+Message-ID: <373248.c3175453635@nixpkgs.nixlore.dev>
 In-Reply-To: <373248@nixpkgs.nixlore.dev>
 References: <373248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248#issuecomment-3166012788
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248#issuecomment-3175453635
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can wait to the weekend for https://github.com/ome/ome-zarr-py/issues/463 too - it won't be a big deal a few more days after 7 months this PR was open :).
+Updated to the ome-zarr release candidate and dropped the pinned versions of zarr and numcodecs.

@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbutler: 0.14.19 -> 0.15.2
-Date: Mon, 11 Aug 2025 15:03:10 +0000
-Message-ID: <424156.c3175271407@nixpkgs.nixlore.dev>
-In-Reply-To: <424156@nixpkgs.nixlore.dev>
-References: <424156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.torchio: 0.20.17 -> 0.20.21
+Date: Mon, 11 Aug 2025 22:00:03 +0000
+Message-ID: <424196.merged.1754949603@nixpkgs.nixlore.dev>
+In-Reply-To: <424196@nixpkgs.nixlore.dev>
+References: <424196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424156#issuecomment-3175271407
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424196
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [0.15.10](https://github.com/gitbutlerapp/gitbutler/releases/tag/release%2F0.15.10) is out, but maybe @getchoo wants to handle that...
-
-https://github.com/NixOS/nixpkgs/pull/431873 has been bumped
+Merged into master as 9b6c62858bf26fe72fcec505653e550f504e9d48.

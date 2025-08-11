@@ -1,17 +1,34 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrpp: 1.1.0 -> 1.2.1
-Date: Mon, 11 Aug 2025 03:14:32 +0000
-Message-ID: <420930.c3173158740@nixpkgs.nixlore.dev>
-In-Reply-To: <420930@nixpkgs.nixlore.dev>
-References: <420930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle_9: init at 9.0.0
+Date: Mon, 11 Aug 2025 15:05:32 +0000
+Message-ID: <421047.rc2267070738@nixpkgs.nixlore.dev>
+In-Reply-To: <421047.patch.0de77985b71c@nixpkgs.nixlore.dev>
+References: <421047@nixpkgs.nixlore.dev> <421047.patch.0de77985b71c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420930#issuecomment-3173158740
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421047#discussion_r2267070738
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir I found two issues in the upstream repo talking about crashes on MacOS: https://github.com/AlexandreRouma/SDRPlusPlus/issues/1558 https://github.com/AlexandreRouma/SDRPlusPlus/issues/1600 . Both were closed with the dev claiming the issues came from dependencies and not sdrpp itself. I don't know if it is still an issue (I don't have a mac).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7252,10 +7252,12 @@ with pkgs;
+>  
+>    gradle_7-unwrapped = callPackage gradle-packages.gradle_7 { };
+>    gradle_8-unwrapped = callPackage gradle-packages.gradle_8 { };
+> +  gradle_9-unwrapped = callPackage gradle-packages.gradle_9 { };
+>    gradle-unwrapped = gradle_8-unwrapped;
 
-Both show the same `Cocoa: Regular windows do not have icons on macOS` error in the logs, but I also don't know if this is even the relevant error.
+The default version of Gradle should be set to point to 9.0. This was also done on the [7 to 8 bump](https://github.com/NixOS/nixpkgs/pull/216307).
+```suggestion
+  gradle-unwrapped = gradle_9-unwrapped;
+```
+Some dependent packages will break, but those can be pinned to `gradle_8` as needed.
+
+You’ll also need to run ` $(nix-build -A <pname>.mitmCache.updateScript)` on the packages that can work with 9.0, since their `deps.json` files contain dependencies bundled with Gradle.
+
+For list of such packages, try:
+```shell
+$ git grep -l 'Gradle dependency lockfile'
+```

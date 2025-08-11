@@ -1,15 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_readline_8.2p13_=E2=86=92_8.3?=
-Date: Sun, 10 Aug 2025 14:38:16 +0000
-Message-ID: <425150.closed.1754836696@nixpkgs.nixlore.dev>
-In-Reply-To: <425150@nixpkgs.nixlore.dev>
-References: <425150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.20.0 -> 1.25.0
+Date: Mon, 11 Aug 2025 02:14:56 +0000
+Message-ID: <425455.closed.1754878496@nixpkgs.nixlore.dev>
+In-Reply-To: <425455@nixpkgs.nixlore.dev>
+References: <425455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425150
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425455
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

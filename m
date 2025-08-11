@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_111{,-bin}: 1.11.5 -> 1.11.6
-Date: Mon, 11 Aug 2025 07:42:10 +0000
-Message-ID: <424505.c3173602880@nixpkgs.nixlore.dev>
-In-Reply-To: <424505@nixpkgs.nixlore.dev>
-References: <424505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitbutler: 0.14.19 -> 0.15.2
+Date: Mon, 11 Aug 2025 15:03:10 +0000
+Message-ID: <424156.c3175271407@nixpkgs.nixlore.dev>
+In-Reply-To: <424156@nixpkgs.nixlore.dev>
+References: <424156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424505#issuecomment-3173602880
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424156#issuecomment-3175271407
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #432738
+> [0.15.10](https://github.com/gitbutlerapp/gitbutler/releases/tag/release%2F0.15.10) is out, but maybe @getchoo wants to handle that...
+
+https://github.com/NixOS/nixpkgs/pull/431873 has been bumped

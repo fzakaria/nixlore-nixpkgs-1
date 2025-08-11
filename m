@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] satochip-utils: init at 0.4.0-beta
-Date: Sun, 10 Aug 2025 19:51:03 +0000
-Message-ID: <402608.c3172855264@nixpkgs.nixlore.dev>
-In-Reply-To: <402608@nixpkgs.nixlore.dev>
-References: <402608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.mocket: fix __darwinAllowLocalNetworking attr name
+Date: Mon, 11 Aug 2025 00:30:42 +0000
+Message-ID: <402825.c3173005186@nixpkgs.nixlore.dev>
+In-Reply-To: <402825@nixpkgs.nixlore.dev>
+References: <402825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402608#issuecomment-3172855264
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402825#issuecomment-3173005186
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should avoid putting the whole source within `$out/bin` if we can patch it!
+Was merged in fd3203f5da95c0f2ff44ca905d5e4e36fb6a1c18

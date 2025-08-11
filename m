@@ -1,15 +1,15 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amarok: 3.2.2 -> 3.3.1
-Date: Mon, 11 Aug 2025 08:42:31 +0000
-Message-ID: <424973.merged.1754901751@nixpkgs.nixlore.dev>
-In-Reply-To: <424973@nixpkgs.nixlore.dev>
-References: <424973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_amarok_3.2.2_=E2=86=92_3.3.0?=
+Date: Mon, 11 Aug 2025 08:42:32 +0000
+Message-ID: <424740.closed.1754901752@nixpkgs.nixlore.dev>
+In-Reply-To: <424740@nixpkgs.nixlore.dev>
+References: <424740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424740
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3d220e95de765a006f5d0e441841511297750be.
+Closed.

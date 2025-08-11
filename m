@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helix, evil-helix: use lambdas instead of `rec` attrs
-Date: Sat, 09 Aug 2025 03:50:37 +0000
-Message-ID: <413862.merged.1754711437@nixpkgs.nixlore.dev>
-In-Reply-To: <413862@nixpkgs.nixlore.dev>
-References: <413862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abiword: 3.0.6 -> 0-unstable-2024-11-02; enable darwin
+Date: Mon, 11 Aug 2025 00:37:34 +0000
+Message-ID: <413769.c3173011607@nixpkgs.nixlore.dev>
+In-Reply-To: <413769@nixpkgs.nixlore.dev>
+References: <413769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413862
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413769#issuecomment-3173011607
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c46a14ffc14aa4be9c795bb174c34e82ad3ec9b.
+Upstream doesn't consider gtk supported for macos, while cocoa implementation is broken. I am not interested in pursuing it.

@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sxmair" <sxmair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zha-quirks: 0.0.138 -> 0.0.139
-Date: Mon, 11 Aug 2025 08:01:19 +0000
-Message-ID: <421189.closed.1754899279@nixpkgs.nixlore.dev>
-In-Reply-To: <421189@nixpkgs.nixlore.dev>
-References: <421189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jib-cli: init at 0.13.0
+Date: Mon, 11 Aug 2025 16:14:30 +0000
+Message-ID: <421200.c3175677186@nixpkgs.nixlore.dev>
+In-Reply-To: <421200@nixpkgs.nixlore.dev>
+References: <421200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421189
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421200#issuecomment-3175677186
+X-GitHub-Login: sxmair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 421200`
+Commit: `bc2146534ec5d5deebee291e3f429418df612087`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jib-cli

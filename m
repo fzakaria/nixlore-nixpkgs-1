@@ -1,31 +1,43 @@
 From: "aMOPel" <aMOPel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildDenoPackage: init
-Date: Mon, 11 Aug 2025 10:44:17 +0000
-Message-ID: <419255.c3174191088@nixpkgs.nixlore.dev>
+Date: Mon, 11 Aug 2025 17:37:00 +0000
+Message-ID: <419255.c3176049784@nixpkgs.nixlore.dev>
 In-Reply-To: <419255@nixpkgs.nixlore.dev>
 References: <419255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419255#issuecomment-3174191088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419255#issuecomment-3176049784
 X-GitHub-Login: aMOPel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is imported in a `@deno-types` declaration (now called `@ts-types`)
+@aorith
+
+I added the feature now.
+
+with this:
+```nix
+  silver-bullet = buildDenoPackage {
+    pname = "silver-bullet";
+    version = "";
+    denoDepsHash = "sha256-o/maeRY67ddiuErolu3Qq13ZX1s+HQdv2LrQANz0VEY=";
+    src = fetchFromGitHub {
+      owner = "silverbulletmd";
+      repo = "silverbullet";
+      rev = "d77f0286d8eb43c241aba8597d29d7e09d51d7b3";
+      hash = "sha256-h0OEp6oDSqo2pFGlth7piR521o+K/Jl5Ap65qpHBYfI=";
+    };
+    binaryEntrypointPath = "silverbullet.ts";
+    targetSystem = "x86_64-linux";
+  };
 ```
-web/fuse_search.ts
-1:// @deno-types="https://deno.land/x/fuse@v6.4.1/dist/fuse.d.ts"
-```
+the build continues past the type check, which you got the error from. the silver bullet build also needs to do some other pre build steps. those are out of scope for me, though.
 
-This is very frustrating to add as a feature, because these types are only in the source files, not in the lock, but the fetcher already needs to know about them.
+Mind that you could also have achieved that by just adding `denoCompileFlags = ["--no-check"]`.
 
-I could either pass the source files along with the lock file to the fetcher, but this creates problems with the updating of the hash.
+Please tell me if the `denoDepsHash` should be different for you, since that would be a bug.
 
-Right now there is a check that tells you that the lock file has changed and you need to update the hash of the denoDeps, which will then result in a refetch.
+@yacinehmito I guess this is interesting for you too, since this now implemented fetching the `@ts-types` files that would not appear in lockfiles (same for `<reference types=...` and `deno.json compilerOptions.types`. I am going to make an issue for that at the deno repo.
 
-Doing the same thing for the whole source code would mean refetching on every code change while developing.
-
-Instead what I need is another derivation, before the fetching step, that takes the src code as input and returns a json with all the `@ts-types` urls in the source code (just by using grep). this json is passed to the fetcher and the urls in there are also fetched. the json can then be checked every time when building and if it changes, you need to update the deps hash.
-
-As far as I understand this would not create an IFD so this should be fine.
+EDIT: [issue](https://github.com/denoland/deno/issues/30375)

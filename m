@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.logs: 0.8.0 -> 0.9.0
-Date: Tue, 12 Aug 2025 07:20:56 +0000
-Message-ID: <424216.closed.1754983256@nixpkgs.nixlore.dev>
-In-Reply-To: <424216@nixpkgs.nixlore.dev>
-References: <424216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argyllcms: 3.3.0 -> 3.4.0
+Date: Tue, 12 Aug 2025 20:41:44 +0000
+Message-ID: <424510.c3180961170@nixpkgs.nixlore.dev>
+In-Reply-To: <424510@nixpkgs.nixlore.dev>
+References: <424510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424216
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424510#issuecomment-3180961170
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5760

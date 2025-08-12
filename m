@@ -1,15 +1,15 @@
-From: "panurg" <panurg@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnomeExtensions.battery-health-charging: "Please install polkit from extension settings" error
-Date: Wed, 09 Apr 2025 16:24:56 +0000
-Message-ID: <270434.c2790286352@nixpkgs.nixlore.dev>
-In-Reply-To: <270434@nixpkgs.nixlore.dev>
-References: <270434@nixpkgs.nixlore.dev>
+Subject: Re: Bug: zellij not linked against libcurl
+Date: Tue, 12 Aug 2025 13:42:40 +0000
+Message-ID: <270472.c3179403602@nixpkgs.nixlore.dev>
+In-Reply-To: <270472@nixpkgs.nixlore.dev>
+References: <270472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270434#issuecomment-2790286352
-X-GitHub-Login: panurg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270472#issuecomment-3179403602
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me in NixOS 24.11.  However this plugin installs a script into /usr/local/bin, which is obviously goes against NixOS ideas.  It should be patched to conform reproducibility standards.
+The package seems to account for this now, and this is very stale, so I figured I should close it while I was here :)

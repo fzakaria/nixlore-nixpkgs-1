@@ -1,15 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdns: init at 1.4.0
-Date: Mon, 11 Aug 2025 16:00:21 +0000
-Message-ID: <392530.c3175563472@nixpkgs.nixlore.dev>
-In-Reply-To: <392530@nixpkgs.nixlore.dev>
-References: <392530@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_alsa-ucm-conf:_1.2.15.1_=E2=86=92_1.2.15.3-unst?= =?utf-8?q?able-2026-01-29;_validate_in_alsa-lib?=
+Date: Tue, 12 Aug 2025 11:23:35 +0000
+Message-ID: <392058.c3178910125@nixpkgs.nixlore.dev>
+In-Reply-To: <392058@nixpkgs.nixlore.dev>
+References: <392058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392530#issuecomment-3175563472
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392058#issuecomment-3178910125
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also you need to format your code with `nixfmt`
+Rebased onto latest `staging` to include `nhlt-dmic-info` from `alsa-utils-nhlt`.

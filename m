@@ -1,19 +1,28 @@
 From: "kescherCode" <kescherCode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd: Drop kbrequest.target symlink
-Date: Tue, 12 Aug 2025 16:43:40 +0000
-Message-ID: <419015.c3180178424@nixpkgs.nixlore.dev>
-In-Reply-To: <419015@nixpkgs.nixlore.dev>
-References: <419015@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 16:44:29 +0000
+Message-ID: <419015.rc2270538790@nixpkgs.nixlore.dev>
+In-Reply-To: <419015.patch.a1545a073cf5@nixpkgs.nixlore.dev>
+References: <419015@nixpkgs.nixlore.dev> <419015.patch.a1545a073cf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419015#issuecomment-3180178424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419015#discussion_r2270538790
 X-GitHub-Login: kescherCode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy Honestly, a lot of users *will* expect e.g. the `ctrl-alt-del.target` to be set to something by default—for instance, reboot.target. So, perhaps a complete removal without new defaults 
+> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+> @@ -524,7 +524,9 @@ rec {
+>            # Stupid misc. symlinks.
+>            ln -s ${cfg.defaultUnit} $out/default.target
+>            ln -s ${cfg.ctrlAltDelUnit} $out/ctrl-alt-del.target
+> -          ln -s rescue.target $out/kbrequest.target
+> +          ${optionalString (cfg.kbrequestUnit != null) ''
+> +            ln -s ${cfg.kbrequestUnit} $out/kbrequest.target
+> +          ''}
 
-Still, the current symlinks can't easily be overridden, so I agree the approach must change, and I also agree with kbrequest possibly needing to disappear completely.
+possibly remove kbrequest.target in its entirety? see https://github.com/NixOS/nixpkgs/pull/419015#pullrequestreview-3111792107
 
-I'm ready to adjust this PR to whatever is needed, as long as kbrequest.target disappears :D
+```suggestion
+```

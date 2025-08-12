@@ -1,17 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/config/sysfs: init module
-Date: Mon, 11 Aug 2025 07:17:22 +0000
-Message-ID: <391329.c3173530120@nixpkgs.nixlore.dev>
-In-Reply-To: <391329@nixpkgs.nixlore.dev>
-References: <391329@nixpkgs.nixlore.dev>
+Subject: Re: radicale: auth socket connect fails with "Address family not supported by protocol"
+Date: Tue, 12 Aug 2025 08:43:17 +0000
+Message-ID: <391477.c3178337434@nixpkgs.nixlore.dev>
+In-Reply-To: <391477@nixpkgs.nixlore.dev>
+References: <391477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391329#issuecomment-3173530120
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391477#issuecomment-3178337434
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this has broken nixfmt formatting, because the treefmt job ran last before the nixfmt 1.0.0 bump. PRs are failing now.
+You can work around this by doing:
 
-Fix in #432729.
+```nix
+systemd.services.radicale = {
+    serviceConfig = {
+        ReadOnlyPaths = lib.mkAfter [ "/run/dovecot" ];
+        RestrictAddressFamilies = lib.mkAfter [ "AF_UNIX" ];
+    };
+};
+```
+
+But it be nice if it did that automatically, yes!

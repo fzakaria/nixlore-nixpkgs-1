@@ -1,17 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Tue, 12 Aug 2025 13:14:24 +0000
-Message-ID: <371092.rc2269809106@nixpkgs.nixlore.dev>
-In-Reply-To: <371092@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 13:15:28 +0000
+Message-ID: <371092.rc2269811787@nixpkgs.nixlore.dev>
+In-Reply-To: <371092.patch.7c77bfcb2229@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev> <371092.patch.7c77bfcb2229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2269809106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2269811787
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freestnd-c-hdrs/package.nix b/pkgs/by-name/fr/freestnd-c-hdrs/package.nix
+> diff --git a/pkgs/by-name/ml/mlibc/package.nix b/pkgs/by-name/ml/mlibc/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +stdenvNoLibc.mkDerivation {
+> +  pname = "mlibc";
+> +  version = "6.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "managarm";
+> +    repo = "mlibc";
+> +    rev = "f5f6bae6668a8db658563ba7ef6a95cecc2d758d";
 
-The init commit for this should really be two commits 😓
+```suggestion
+    tag = "v${version}";
+```

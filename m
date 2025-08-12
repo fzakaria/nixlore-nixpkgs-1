@@ -1,15 +1,17 @@
-From: "jf-uu" <jf-uu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overseerr: init at 1.34.0
-Date: Sun, 10 Aug 2025 09:42:06 +0000
-Message-ID: <399266.c3172506277@nixpkgs.nixlore.dev>
-In-Reply-To: <399266@nixpkgs.nixlore.dev>
-References: <399266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/checkmk-agent: init module, checkmk-agent: init at 2.5.0
+Date: Tue, 12 Aug 2025 20:43:14 +0000
+Message-ID: <399463.c3180965095@nixpkgs.nixlore.dev>
+In-Reply-To: <399463@nixpkgs.nixlore.dev>
+References: <399463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399266#issuecomment-3172506277
-X-GitHub-Login: jf-uu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#issuecomment-3180965095
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adam248 this isn't stalled - @GaetanLepage said their comments weren't blockers (so I was just waiting for this to be merged), but I've now added replies to them anyway. I don't think anything needs changing.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5765

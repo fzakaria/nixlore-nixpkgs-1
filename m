@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "CyberReaper00" <CyberReaper00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.posthog: 5.4.0 -> 6.0.2
-Date: Sun, 10 Aug 2025 17:41:31 +0000
-Message-ID: <423074.c3172789060@nixpkgs.nixlore.dev>
-In-Reply-To: <423074@nixpkgs.nixlore.dev>
-References: <423074@nixpkgs.nixlore.dev>
+Subject: Re: nixos/chromium: Out of Date Documentation
+Date: Tue, 12 Aug 2025 12:11:16 +0000
+Message-ID: <423124.c3179058849@nixpkgs.nixlore.dev>
+In-Reply-To: <423124@nixpkgs.nixlore.dev>
+References: <423124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423074#issuecomment-3172789060
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423124#issuecomment-3179058849
+X-GitHub-Login: CyberReaper00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got some patching on the package, but i think this could be nice to investigate other that depends on posthog, because it break the package at runtime
+Interesting, i did not know i could just edit the wiki that easily, if that is the case then i will add the new link you suggested to the manual as a PR and then add everything else to the wiki - looking at it now, it does seem like the proper place to dump a bunch of paragraphs while the manual stays a minimal place for only the information that is required

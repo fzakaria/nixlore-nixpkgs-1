@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libre: 3.24.0 -> 4.2.0
-Date: Thu, 17 Jul 2025 21:01:07 +0000
-Message-ID: <302853.c3085456853@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 17:08:06 +0000
+Message-ID: <302853.c3180248727@nixpkgs.nixlore.dev>
 In-Reply-To: <302853@nixpkgs.nixlore.dev>
 References: <302853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302853#issuecomment-3085456853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302853#issuecomment-3180248727
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for libre is: https://github.com/baresip/re
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/baresip/re/releases/tag/v3.24.0)
+- [Release on GitHub](https://github.com/baresip/re/releases/tag/v4.0.0)
 
-- [Compare changes on GitHub](https://github.com/baresip/re/compare/v3.10.0...v3.24.0)
+- [Compare changes on GitHub](https://github.com/baresip/re/compare/v3.24.0...v4.0.0)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for libre is: https://github.com/baresip/re
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.24.0 with grep in /nix/store/w8zi9bxqsf2wnr21ygw56kpazm3hwpfi-libre-3.24.0
-- found 3.24.0 in filename of file in /nix/store/w8zi9bxqsf2wnr21ygw56kpazm3hwpfi-libre-3.24.0
+- found 4.0.0 with grep in /nix/store/x828llik3k1z177i4620livzs2b8jq6r-libre-4.0.0
+- found 4.0.0 in filename of file in /nix/store/x828llik3k1z177i4620livzs2b8jq6r-libre-4.0.0
 
 ---
 
@@ -57,7 +57,7 @@ librem
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/w8zi9bxqsf2wnr21ygw56kpazm3hwpfi-libre-3.24.0 \
+nix-store -r /nix/store/x828llik3k1z177i4620livzs2b8jq6r-libre-4.0.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -69,16 +69,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A libre https://github.com/r-ryantm/nixpkgs/archive/359392f62bbe7468a2b6f848f7628d5ddecbd2bc.tar.gz
+nix-build -A libre https://github.com/r-ryantm/nixpkgs/archive/1ed5c5daf5bc3bb3c13b365d0341c9f95b852b69.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/359392f62bbe7468a2b6f848f7628d5ddecbd2bc#libre
+nix build github:r-ryantm/nixpkgs/1ed5c5daf5bc3bb3c13b365d0341c9f95b852b69#libre
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/w8zi9bxqsf2wnr21ygw56kpazm3hwpfi-libre-3.24.0
-ls -la /nix/store/w8zi9bxqsf2wnr21ygw56kpazm3hwpfi-libre-3.24.0/bin
+ls -la /nix/store/x828llik3k1z177i4620livzs2b8jq6r-libre-4.0.0
+ls -la /nix/store/x828llik3k1z177i4620livzs2b8jq6r-libre-4.0.0/bin
 ```
 ---
 

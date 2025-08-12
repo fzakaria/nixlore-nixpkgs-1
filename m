@@ -1,27 +1,19 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jaxodraw: init at 2.1-0-unstable-2025-01-18
-Date: Fri, 08 Aug 2025 05:37:38 +0000
-Message-ID: <417328.rc2261978646@nixpkgs.nixlore.dev>
-In-Reply-To: <417328.rc2261975485@nixpkgs.nixlore.dev>
-References: <417328@nixpkgs.nixlore.dev> <417328.rc2261975485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tmdbsimple: init at 2.9.2-unstable-2025-01-07
+Date: Tue, 12 Aug 2025 00:41:50 +0000
+Message-ID: <417272.r3108165219@nixpkgs.nixlore.dev>
+In-Reply-To: <417272@nixpkgs.nixlore.dev>
+References: <417272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417328#discussion_r2261978646
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417272#pullrequestreview-3108165219
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ja/jaxodraw/package.nix b/pkgs/by-name/ja/jaxodraw/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  copyDesktopItems,
-> +  jdk,
-> +  jre,
-> +}:
-> +
-> +let
-> +  version = "2.1-0-unstable-2025-01-18";
-> +  description = "Java program for drawing Feynman diagrams";
+Approved.
 
-See #315337.
+Diff lgtm
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

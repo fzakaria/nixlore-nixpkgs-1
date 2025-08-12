@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.packages.linux_rpi{3, 02w}: Module AHCI not found in folder
-Date: Mon, 11 Aug 2025 21:36:59 +0000
-Message-ID: <391617.closed.1754948219@nixpkgs.nixlore.dev>
-In-Reply-To: <391617@nixpkgs.nixlore.dev>
-References: <391617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-of-theseus: init at 0-unstable-2023-02-13
+Date: Tue, 12 Aug 2025 03:43:52 +0000
+Message-ID: <391587.c3177591837@nixpkgs.nixlore.dev>
+In-Reply-To: <391587@nixpkgs.nixlore.dev>
+References: <391587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391617
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391587#issuecomment-3177591837
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+I've posted it .... let's see :pray:

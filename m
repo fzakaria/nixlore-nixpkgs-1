@@ -1,15 +1,15 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fladder: init at 0.7.0
-Date: Sat, 09 Aug 2025 17:35:20 +0000
-Message-ID: <417030.c3171958259@nixpkgs.nixlore.dev>
-In-Reply-To: <417030@nixpkgs.nixlore.dev>
-References: <417030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: build from source
+Date: Tue, 12 Aug 2025 18:46:22 +0000
+Message-ID: <417048.c3180566486@nixpkgs.nixlore.dev>
+In-Reply-To: <417048@nixpkgs.nixlore.dev>
+References: <417048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417030#issuecomment-3171958259
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#issuecomment-3180566486
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR in #432313
+rebased to resolve conflict and formatted again. successfully built and run on x86_64-linux and aarch64-darwin.

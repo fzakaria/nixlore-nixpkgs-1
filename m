@@ -1,27 +1,32 @@
-From: "mdonoughe" <mdonoughe@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omada-software-controller: init at 6.3.0.45
-Date: Wed, 06 Aug 2025 01:04:33 +0000
-Message-ID: <345652.rc2255628686@nixpkgs.nixlore.dev>
-In-Reply-To: <345652.patch.fd8063113788@nixpkgs.nixlore.dev>
-References: <345652@nixpkgs.nixlore.dev> <345652.patch.fd8063113788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/filesystems: fix special file-systems for systemd-nspawn
+Date: Tue, 12 Aug 2025 22:26:34 +0000
+Message-ID: <345899.rc2271429179@nixpkgs.nixlore.dev>
+In-Reply-To: <345899.rc1903353544@nixpkgs.nixlore.dev>
+References: <345899@nixpkgs.nixlore.dev> <345899.rc1903353544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345652#discussion_r2255628686
-X-GitHub-Login: mdonoughe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345899#discussion_r2271429179
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/omada.nix b/nixos/modules/services/networking/omada.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -443,19 +443,19 @@ in
 > [...]
-> +    networking.firewall = lib.mkIf cfg.openFirewall {
-> +      allowedUDPPorts = [
-> +        19810 # discovery port
-> +        29810 # discovery port
-> +      ];
-> +      allowedTCPPorts = [
-> +        8043 # web port
-> +        8088 # web port
+>        # nodes).
+>        "/sys" = { fsType = "sysfs"; options = [ "nosuid" "noexec" "nodev" ]; };
+> +    } // optionalAttrs (!config.boot.isNspawnContainer) {
+> +      "/proc" = { fsType = "proc"; options = [ "nosuid" "noexec" "nodev" ]; };
+> +      "/run" = { fsType = "tmpfs"; options = [ "nosuid" "nodev" "strictatime" "mode=755" "size=${config.boot.runSize}" ]; };
+> +      "/dev" = { fsType = "devtmpfs"; options = [ "nosuid" "strictatime" "mode=755" "size=${config.boot.devSize}" ]; };
+> +      "/dev/shm" = { fsType = "tmpfs"; options = [ "nosuid" "nodev" "strictatime" "mode=1777" "size=${config.boot.devShmSize}" ]; };
+> +      "/dev/pts" = { fsType = "devpts"; options = [ "nosuid" "noexec" "mode=620" "ptmxmode=0666" "gid=${toString config.ids.gids.tty}" ]; };
 
-If somebody is using a reverse proxy, they will want to expose all the ports except for these two. They should probably be behind a separate option.
+> appropriate module
+
+@ElvishJerrico any suggestions?
+The nixos-container module is IMHO not a good fit actually since this is not nixos-container specific, but a general nixos-in-nspawn thing.
+
+I kinda wonder if it'd make sense to move all of this into its own module :thinking:

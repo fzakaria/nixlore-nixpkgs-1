@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/checkmk-agent: init module, checkmk-agent: init at 2.5.0
-Date: Tue, 12 Aug 2025 20:43:14 +0000
-Message-ID: <399463.c3180965095@nixpkgs.nixlore.dev>
-In-Reply-To: <399463@nixpkgs.nixlore.dev>
-References: <399463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] overseerr: init at 1.34.0
+Date: Tue, 12 Aug 2025 21:45:09 +0000
+Message-ID: <399266.rc2271364239@nixpkgs.nixlore.dev>
+In-Reply-To: <399266.rc2222274072@nixpkgs.nixlore.dev>
+References: <399266@nixpkgs.nixlore.dev> <399266.rc2222274072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#issuecomment-3180965095
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399266#discussion_r2271364239
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ov/overseerr/package.nix b/pkgs/by-name/ov/overseerr/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +    makeWrapper "${lib.getExe nodejs}" "$out/bin/overseerr" \
+> +      --set NODE_ENV production \
+> +      --chdir "$out/lib/node_modules/overseerr" \
+> +      --add-flags "dist/index.js" \
+> +      --add-flags "--"
+> +  '';
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5765
+Ok, thanks for checking!

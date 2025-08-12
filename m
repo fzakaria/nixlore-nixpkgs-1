@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Considering Removal of Deepin Desktop Environment (DDE)
-Date: Tue, 12 Aug 2025 17:50:57 +0000
-Message-ID: <422090.c3180393343@nixpkgs.nixlore.dev>
-In-Reply-To: <422090@nixpkgs.nixlore.dev>
-References: <422090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.imap-tools: 1.10.0 -> 1.11.0
+Date: Tue, 12 Aug 2025 21:48:53 +0000
+Message-ID: <422413.c3181139115@nixpkgs.nixlore.dev>
+In-Reply-To: <422413@nixpkgs.nixlore.dev>
+References: <422413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422090#issuecomment-3180393343
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422413#issuecomment-3181139115
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will be removing Deepin in https://github.com/NixOS/nixpkgs/pull/430298 if no one beats me to it.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 422413`
+Commit: `24b4e8ac6410922c8e53d3988eedb171641d3b92`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.deltachat
+- python312Packages.deltachat.dist
+- python312Packages.imap-tools
+- python312Packages.imap-tools.dist
+- python313Packages.deltachat
+- python313Packages.deltachat.dist
+- python313Packages.imap-tools
+- python313Packages.imap-tools.dist

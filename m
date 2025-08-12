@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] age-plugin-openpgp-card: init at 0.1.1
-Date: Tue, 12 Aug 2025 20:36:52 +0000
-Message-ID: <417923.c3180948722@nixpkgs.nixlore.dev>
-In-Reply-To: <417923@nixpkgs.nixlore.dev>
-References: <417923@nixpkgs.nixlore.dev>
+Date: Tue, 12 Aug 2025 23:16:15 +0000
+Message-ID: <417923.rc2271546508@nixpkgs.nixlore.dev>
+In-Reply-To: <417923.patch.6514e0d864b5@nixpkgs.nixlore.dev>
+References: <417923@nixpkgs.nixlore.dev> <417923.patch.6514e0d864b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417923#issuecomment-3180948722
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417923#discussion_r2271546508
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ag/age-plugin-openpgp-card/package.nix b/pkgs/by-name/ag/age-plugin-openpgp-card/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +
+> +  rustPlatform,
+> +
+> +  pcsclite,
+> +  pkg-config,
+> +  ...
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5754
+```suggestion
+```

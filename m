@@ -1,21 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srcOnly: make the `-source` suffix optional
-Date: Wed, 23 Jul 2025 17:34:46 +0000
-Message-ID: <333900.r3048406259@nixpkgs.nixlore.dev>
-In-Reply-To: <333900@nixpkgs.nixlore.dev>
-References: <333900@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Add Limine as boot option
+Date: Tue, 12 Aug 2025 20:38:12 +0000
+Message-ID: <333655.c3180952148@nixpkgs.nixlore.dev>
+In-Reply-To: <333655@nixpkgs.nixlore.dev>
+References: <333655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333900#pullrequestreview-3048406259
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333655#issuecomment-3180952148
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-With @sternenseemann's PR https://github.com/NixOS/nixpkgs/pull/425937 (currently in staging) this PR is no longer needed:
-
-```nix
-(srcOnly hello).overrideAttrs { name = "whatever-you-would-like"; }
-```
+https://discourse.nixos.org/t/bios-non-uefi-hardware-how-to-move-from-grub-to-limine/67849/1

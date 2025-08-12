@@ -1,28 +1,31 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plymouth-tpm2-totp: init
-Date: Tue, 12 Aug 2025 14:45:00 +0000
-Message-ID: <424861.r3111107748@nixpkgs.nixlore.dev>
-In-Reply-To: <424861@nixpkgs.nixlore.dev>
-References: <424861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernix: 0.2.0 -> 0.2.0-unstable-2021-11-16
+Date: Tue, 12 Aug 2025 20:52:44 +0000
+Message-ID: <424638.r3112791653@nixpkgs.nixlore.dev>
+In-Reply-To: <424638@nixpkgs.nixlore.dev>
+References: <424638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424861#pullrequestreview-3111107748
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424638#pullrequestreview-3112791653
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on my laptop like this:
-1 run `nix shell nixpkgs#tpm2-totp -c sudo tpm2-totp generate`
-2 save the secret
-3 run `nix shell nixpkgs#tpm2-totp -c sudo tpm2-totp calculate`
-4 compare the codes
-5 enable `boot.plymouth.tpm2-totp.enable`
-6 reboot
-7 compare the codes
+## `nixpkgs-review` result
 
-A documentation on how to set it up would be great though
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Command: `nixpkgs-review pr 424638`
+Commit: `384fda8e3475e2976715c6fc0b6057c4ae47446b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kubernix
+
+Reviewed-by: dstremur <dstremur@users.noreply.github.com>

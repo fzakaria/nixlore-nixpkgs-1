@@ -1,17 +1,17 @@
-From: "heisfer" <heisfer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptographic-id-rs: init at 0.4.1
-Date: Sun, 10 Aug 2025 10:15:25 +0000
-Message-ID: <394849.r3103565184@nixpkgs.nixlore.dev>
-In-Reply-To: <394849@nixpkgs.nixlore.dev>
-References: <394849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] separateDebugInfo: add symlinks to executable and source for debuginfod support
+Date: Tue, 12 Aug 2025 20:36:16 +0000
+Message-ID: <394674.c3180946918@nixpkgs.nixlore.dev>
+In-Reply-To: <394674@nixpkgs.nixlore.dev>
+References: <394674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394849#pullrequestreview-3103565184
-X-GitHub-Login: heisfer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394674#issuecomment-3180946918
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: heisfer <heisfer@users.noreply.github.com>
+https://discourse.nixos.org/t/unstable-fails-to-build-stable-ok-flakes/67837/2

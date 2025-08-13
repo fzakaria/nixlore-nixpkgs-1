@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everforest-gtk-theme: update source, parameterize build
-Date: Mon, 11 Aug 2025 22:54:48 +0000
-Message-ID: <404294.c3177125450@nixpkgs.nixlore.dev>
-In-Reply-To: <404294@nixpkgs.nixlore.dev>
-References: <404294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suwayomi-server: refactor; suwayomi-webui: init at 20251230.01
+Date: Wed, 13 Aug 2025 21:55:13 +0000
+Message-ID: <404187.c3185960677@nixpkgs.nixlore.dev>
+In-Reply-To: <404187@nixpkgs.nixlore.dev>
+References: <404187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404294#issuecomment-3177125450
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404187#issuecomment-3185960677
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, i'll be waiting then!
+I'll update this once the update PR is merged

@@ -1,13 +1,13 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix: Correct podman systemd service name
-Date: Wed, 13 Aug 2025 19:56:02 +0000
-Message-ID: <425170.rc2274491088@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 20:21:13 +0000
+Message-ID: <425170.rc2274539893@nixpkgs.nixlore.dev>
 In-Reply-To: <425170.rc2274467056@nixpkgs.nixlore.dev>
 References: <425170@nixpkgs.nixlore.dev> <425170.rc2274467056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425170#discussion_r2274491088
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425170#discussion_r2274539893
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ];
 >          };
 
-This was a drive-by fix to https://github.com/NixOS/nixpkgs/pull/430058
+I see, thanks.

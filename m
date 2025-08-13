@@ -1,17 +1,17 @@
-From: "KennethHoff" <KennethHoff@users.noreply.github.com>
+From: "cherryman" <cherryman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: bitwarden-cli
-Date: Tue, 15 Jul 2025 15:26:24 +0000
-Message-ID: <339576.c3074125753@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 16:00:32 +0000
+Message-ID: <339576.c3184506177@nixpkgs.nixlore.dev>
 In-Reply-To: <339576@nixpkgs.nixlore.dev>
 References: <339576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339576#issuecomment-3074125753
-X-GitHub-Login: KennethHoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339576#issuecomment-3184506177
+X-GitHub-Login: cherryman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream issue was closed as completed 5 hours ago, as of writing this comment:
+version bump to `v2025.7.0` should fix this. i haven't been able to get the derivation to work though unfortunately, someone more familiar with `buildNpmPackage` should give it a shot. 
 
-https://github.com/bitwarden/clients/pull/15401
+maybe @dotlambda since they're marked as maintainer?

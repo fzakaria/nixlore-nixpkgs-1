@@ -1,15 +1,27 @@
-From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
-Date: Wed, 13 Aug 2025 13:32:57 +0000
-Message-ID: <347353.c3183948111@nixpkgs.nixlore.dev>
-In-Reply-To: <347353@nixpkgs.nixlore.dev>
-References: <347353@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 13:33:59 +0000
+Message-ID: <347353.rc2273490421@nixpkgs.nixlore.dev>
+In-Reply-To: <347353.patch.0bf693cb0fb9@nixpkgs.nixlore.dev>
+References: <347353@nixpkgs.nixlore.dev> <347353.patch.0bf693cb0fb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#issuecomment-3183948111
-X-GitHub-Login: MatthieuBarthel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r2273490421
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why but I guess the final page is generated from partials. Thanks for the work, I'm running the module for a few months without any issue :+1:
+> diff --git a/nixos/modules/services/web-apps/linkwarden.nix b/nixos/modules/services/web-apps/linkwarden.nix
+> @@ -0,0 +1,295 @@
+> [...]
+> +    Type = "simple";
+> +    Restart = "on-failure";
+> +    RestartSec = 3;
+> +
+> +    EnvironmentFile = cfg.environmentFile;
+> +    StateDirectory = "linkwarden";
+> +    CacheDirectory = "linkwarden";
+> +    User = cfg.user;
+
+Is it mandatory to create a specific user? Can't we use dynamicUser instead?

@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitcoin and bitcoin-knots (gpg) verification
-Date: Wed, 13 Aug 2025 19:55:58 +0000
-Message-ID: <425555.c3185464047@nixpkgs.nixlore.dev>
-In-Reply-To: <425555@nixpkgs.nixlore.dev>
-References: <425555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix: Correct podman systemd service name
+Date: Wed, 13 Aug 2025 19:56:02 +0000
+Message-ID: <425170.rc2274491088@nixpkgs.nixlore.dev>
+In-Reply-To: <425170.rc2274467056@nixpkgs.nixlore.dev>
+References: <425170@nixpkgs.nixlore.dev> <425170.rc2274467056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425555#issuecomment-3185464047
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425170#discussion_r2274491088
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed one extra commit to minimize diff between bitcoin and bitcoin-knots -> usage of finalAttrs - does not cause any rebuilds
+> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+> @@ -185,11 +185,9 @@ let
+> [...]
+> -            [
+> -              "127.0.0.1:8080:9000"
+> -            ]
+> -          '';
+> +          example = [
+> +            "127.0.0.1:8080:9000"
+> +          ];
+>          };
 
-I am fine with the state of the things now and I will merge this tomorrow unless there are any objections.
+This was a drive-by fix to https://github.com/NixOS/nixpkgs/pull/430058

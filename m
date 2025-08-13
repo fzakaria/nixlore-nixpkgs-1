@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neo4j: 5.26.1 -> 2025.10.1
-Date: Mon, 04 Aug 2025 21:38:55 +0000
-Message-ID: <380001.c3152478869@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 23:46:51 +0000
+Message-ID: <380001.c3186209717@nixpkgs.nixlore.dev>
 In-Reply-To: <380001@nixpkgs.nixlore.dev>
 References: <380001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380001#issuecomment-3152478869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380001#issuecomment-3186209717
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,8 +33,8 @@ meta.homepage for neo4j is: https://neo4j.com/
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 2025.07.0 with grep in /nix/store/ca38fh7mqcvl29h8lkfzlwr09bskihpr-neo4j-2025.07.0
-- found 2025.07.0 in filename of file in /nix/store/ca38fh7mqcvl29h8lkfzlwr09bskihpr-neo4j-2025.07.0
+- found 2025.07.1 with grep in /nix/store/g1a4rkq4syqzj1fggf3iy5pkzxq1lqwm-neo4j-2025.07.1
+- found 2025.07.1 in filename of file in /nix/store/g1a4rkq4syqzj1fggf3iy5pkzxq1lqwm-neo4j-2025.07.1
 
 ---
 
@@ -53,7 +53,7 @@ neo4j
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/ca38fh7mqcvl29h8lkfzlwr09bskihpr-neo4j-2025.07.0 \
+nix-store -r /nix/store/g1a4rkq4syqzj1fggf3iy5pkzxq1lqwm-neo4j-2025.07.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A neo4j https://github.com/r-ryantm/nixpkgs/archive/7ea1f779e5deae9a075c2f487cf9a06b255fba1b.tar.gz
+nix-build -A neo4j https://github.com/r-ryantm/nixpkgs/archive/f1e901442710452cad8a00a84baf4a9e8da2df2d.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/7ea1f779e5deae9a075c2f487cf9a06b255fba1b#neo4j
+nix build github:r-ryantm/nixpkgs/f1e901442710452cad8a00a84baf4a9e8da2df2d#neo4j
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/ca38fh7mqcvl29h8lkfzlwr09bskihpr-neo4j-2025.07.0
-ls -la /nix/store/ca38fh7mqcvl29h8lkfzlwr09bskihpr-neo4j-2025.07.0/bin
+ls -la /nix/store/g1a4rkq4syqzj1fggf3iy5pkzxq1lqwm-neo4j-2025.07.1
+ls -la /nix/store/g1a4rkq4syqzj1fggf3iy5pkzxq1lqwm-neo4j-2025.07.1/bin
 ```
 ---
 

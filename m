@@ -1,15 +1,17 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pcffont: 0.0.20 -> 0.0.21
-Date: Wed, 13 Aug 2025 04:39:13 +0000
-Message-ID: <420970.merged.1755059953@nixpkgs.nixlore.dev>
-In-Reply-To: <420970@nixpkgs.nixlore.dev>
-References: <420970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mail-parser: 4.1.3 -> 4.1.4
+Date: Wed, 13 Aug 2025 04:40:07 +0000
+Message-ID: <421026.r3113902814@nixpkgs.nixlore.dev>
+In-Reply-To: <421026@nixpkgs.nixlore.dev>
+References: <421026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421026#pullrequestreview-3113902814
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18d466cf3837f065857f9a789280738b7d662ac7.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

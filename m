@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-cli-extensions: refactor update script of auto-generated extensions
-Date: Fri, 08 Aug 2025 08:31:11 +0000
-Message-ID: <342214.closed.1754641871@nixpkgs.nixlore.dev>
-In-Reply-To: <342214@nixpkgs.nixlore.dev>
-References: <342214@nixpkgs.nixlore.dev>
+Subject: Re: Mission Center does not show GPU stats on NVIDIA GPU
+Date: Wed, 13 Aug 2025 22:51:08 +0000
+Message-ID: <342274.c3186067505@nixpkgs.nixlore.dev>
+In-Reply-To: <342274@nixpkgs.nixlore.dev>
+References: <342274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342214
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342274#issuecomment-3186067505
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still happening currently using nvidia open drivers

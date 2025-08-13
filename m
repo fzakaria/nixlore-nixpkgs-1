@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zoechi" <zoechi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `patchShebangs` fails for paths located in `/nix/store` on sandboxed Darwin
-Date: Sun, 13 Jul 2025 17:33:41 +0000
-Message-ID: <343576.closed.1752428021@nixpkgs.nixlore.dev>
-In-Reply-To: <343576@nixpkgs.nixlore.dev>
-References: <343576@nixpkgs.nixlore.dev>
+Subject: Re: NVIDIA proprietary drivers fail on Wayland with the latest Linux kernel in NixOS unstable (24.11)
+Date: Wed, 13 Aug 2025 16:56:54 +0000
+Message-ID: <343774.c3184709145@nixpkgs.nixlore.dev>
+In-Reply-To: <343774@nixpkgs.nixlore.dev>
+References: <343774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343576
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343774#issuecomment-3184709145
+X-GitHub-Login: zoechi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I just run into this and adding `"nvidia-drm.modeset=1"`
+
+``` nix
+config.boot.kernelParams = [ "nvidia-drm.modeset=1" ];
+```
+
+fixed it

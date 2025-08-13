@@ -1,15 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: init at 2.6.30
-Date: Mon, 11 Aug 2025 17:48:22 +0000
-Message-ID: <353724.c3176099134@nixpkgs.nixlore.dev>
-In-Reply-To: <353724@nixpkgs.nixlore.dev>
-References: <353724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbird: rework server and include new component
+Date: Wed, 13 Aug 2025 06:58:54 +0000
+Message-ID: <354032.c3182424138@nixpkgs.nixlore.dev>
+In-Reply-To: <354032@nixpkgs.nixlore.dev>
+References: <354032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353724#issuecomment-3176099134
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-3182424138
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on the merge?
+@PatrickDaG you might want to review this due to https://github.com/NixOS/nixpkgs/pull/431976

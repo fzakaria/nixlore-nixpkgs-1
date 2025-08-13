@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
-Date: Wed, 13 Aug 2025 08:15:36 +0000
-Message-ID: <347353.rc2272465004@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 08:15:55 +0000
+Message-ID: <347353.rc2272466069@nixpkgs.nixlore.dev>
 In-Reply-To: <347353.patch.5ae9c6959e54@nixpkgs.nixlore.dev>
 References: <347353@nixpkgs.nixlore.dev> <347353.patch.5ae9c6959e54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r2272465004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r2272466069
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,36 +15,49 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
 > @@ -0,0 +1,181 @@
 > [...]
-> +  google-fonts' = google-fonts.override {
-> +    fonts = [
-> +      "Caveat"
-> +      "Bentham"
-> +    ];
+> +    owner = "linkwarden";
+> +    repo = "linkwarden";
+> +    tag = "v${version}";
+> +    hash = "sha256-H2qMntLfLWMsvOYA24V34zhJOA4LhzCiDMGQtD8ceEo=";
 > +  };
-> +in
-> +stdenvNoCC.mkDerivation rec {
+> +
+> +  patches = [
+> +    ./01-localfont.patch
 
-I think we should use the `finalAttrs` pattern here.
+Each patch in nixpkgs applied to the upstream source should be documented. Out-of-tree patches, fetched using `fetchpatch`, are preferred.
 
-The `finalAttrs` pattern will let you remove the `rec` keyword ([see its implementation in Nix](https://github.com/NixOS/nix/blob/2d1d81114d72ace89ce08cd3bc93f4eb27a2975d/src/libexpr/nixexpr.cc#L121)).
+In each patch comment, please explain the purpose of the patch and link to the relevant upstream issue if possible. If the patch has been merged upstream but is not yet part of the released version, please note the version number or date in the comment such that a future maintainer updating the nix expression will know whether the patch has been incorporated upstream and can thus be removed from nixpkgs.
 
-Why is this pattern preferred to `rec` ?
+Furthermore, please use a _stable_ URL for the patch. Rather than, for example, linking to a GitHub pull request of the form `https://github.com/owner/repo/pull/pr_number.patch`, which would change every time a commit is added or the PR is force-pushed, link to a specific commit patch in the form `https://github.com/owner/repo/commit/sha.patch`.
 
-Let's take this simple code example:
+Here are two good examples of patch comments:
 
 ```nix
-mkDerivation rec {
-   foo = 1;
-   bar = foo + 1;
+mkDerivation {
+  …
+
+  patches = [
+    # Ensure RStudio compiles against R 4.0.0.
+    # Should be removed next 1.2.X RStudio update or possibly 1.3.X.
+    (fetchpatch {
+      url = "https://github.com/rstudio/rstudio/commit/3fb2397c2f208bb8ace0bbaf269481ccb96b5b20.patch";
+      sha256 = "0qpgjy6aash0fc0xbns42cwpj3nsw49nkbzwyq8az01xwg81g0f3";
+    })
+  ];
 }
 ```
 
-And then `.overrideAttrs(old: { foo = 2; })`, you'll get `{ foo = 2; bar = 2; }` while with `finalAttrs` pattern, it would work correctly because it's a real fixed point.
+```nix
+mkDerivation {
+  …
 
-Let me share a couple of useful links regarding the `finalAttrs` pattern:
-
-1. History: https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293
-2. Documentation: https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
-3. Recent examples of implementations: https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+finalAttrs+pattern+
-
-Feel free to reach out if you need some assistance.
+  patches = [
+    # Allow building with bison 3.7
+    # PR at https://github.com/GoldenCheetah/GoldenCheetah/pull/3590
+    (fetchpatch {
+      url = "https://github.com/GoldenCheetah/GoldenCheetah/commit/e1f42f8b3340eb4695ad73be764332e75b7bce90.patch";
+      sha256 = "1h0y9vfji5jngqcpzxna5nnawxs77i1lrj44w8a72j0ah0sznivb";
+    })
+  ];
+}
+```

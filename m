@@ -1,15 +1,17 @@
-From: "humemm" <humemm@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turborepo-remote-cache: init at 2.7.0
-Date: Tue, 12 Aug 2025 23:33:38 +0000
-Message-ID: <423686.c3181470323@nixpkgs.nixlore.dev>
-In-Reply-To: <423686@nixpkgs.nixlore.dev>
-References: <423686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cup-docker: drop
+Date: Wed, 13 Aug 2025 00:53:58 +0000
+Message-ID: <424038.r3113604808@nixpkgs.nixlore.dev>
+In-Reply-To: <424038@nixpkgs.nixlore.dev>
+References: <424038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423686#issuecomment-3181470323
-X-GitHub-Login: humemm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424038#pullrequestreview-3113604808
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated to latest master, all suggestions are in place.
+Changes requested.
+
+No, I still think C is just fine

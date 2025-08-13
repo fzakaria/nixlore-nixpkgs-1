@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Wed, 13 Aug 2025 13:15:29 +0000
-Message-ID: <391544.c3183883855@nixpkgs.nixlore.dev>
+Date: Wed, 13 Aug 2025 13:55:09 +0000
+Message-ID: <391544.c3184044685@nixpkgs.nixlore.dev>
 In-Reply-To: <391544@nixpkgs.nixlore.dev>
 References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#issuecomment-3183883855
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#issuecomment-3184044685
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some real-world testing: https://github.com/Mic92/dotfiles/pull/3279
+@infinisil 
+
+nixpkgs ci is failing there is some `unknown package` that emits a warning `buildRustPackage: `useFetchCargoVendor` is non‐optional and enabled by default as of 25.05, remove it` in `chunk 07` in the `eval` job. I don't know how to reproduce or debug this because i cannot build chunk07 locally with the same settings. I added a test commit (suspecting some lazyness breaking) and removed it again because i could not make any progress and was about to call it a day.
+After removing the test commit all of the sudden the CI works again.
+
+It would be nice to figure out what cause this, because it has cost me at least 1hr and it fixed itself, when i gave up ^

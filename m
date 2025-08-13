@@ -1,22 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "schickling" <schickling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm-oracle_24: init at 24.0.2
-Date: Wed, 13 Aug 2025 04:34:37 +0000
-Message-ID: <423224.rc2272043740@nixpkgs.nixlore.dev>
-In-Reply-To: <423224.rc2210896073@nixpkgs.nixlore.dev>
-References: <423224@nixpkgs.nixlore.dev> <423224.rc2210896073@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs_24.aarch64-darwin
+Date: Wed, 13 Aug 2025 09:41:24 +0000
+Message-ID: <423244.c3183018361@nixpkgs.nixlore.dev>
+In-Reply-To: <423244@nixpkgs.nixlore.dev>
+References: <423244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423224#discussion_r2272043740
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423244#issuecomment-3183018361
+X-GitHub-Login: schickling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix b/pkgs/development/compilers/graalvm/graalvm-oracle/default.nix
-> @@ -3,8 +3,9 @@
->    stdenv,
->    fetchurl,
->    graalvmPackages,
-> +  onnxruntime,
-
-@farnoy Can you remove this and force-push?
+Following this issue - experiencing the same build failures with nodejs_24 on Darwin with sandbox enabled.

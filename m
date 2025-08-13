@@ -1,24 +1,15 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Wed, 13 Aug 2025 17:10:41 +0000
-Message-ID: <371092.rc2274125789@nixpkgs.nixlore.dev>
-In-Reply-To: <371092.rc2269813664@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev> <371092.rc2269813664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] archaeology: init at 1.4
+Date: Wed, 13 Aug 2025 22:37:46 +0000
+Message-ID: <371294.c3186044752@nixpkgs.nixlore.dev>
+In-Reply-To: <371294@nixpkgs.nixlore.dev>
+References: <371294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2274125789
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371294#issuecomment-3186044752
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -241,7 +243,8 @@ let
->              (
->                isAndroid
->                || isGnu
-> -              || isMusl # Linux (allows multiple libcs)
-> +              || isMusl
-> +              || isMlibc # Linux (allows multiple libcs)
-
-I've decided to do (isMlibc && isLinux) because other ports of mlibc may or may not have shared libraries.
+Updated for latest version 1.3.

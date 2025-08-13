@@ -1,19 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zoechi" <zoechi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] overseerr: init at 1.34.0
-Date: Wed, 13 Aug 2025 10:51:32 +0000
-Message-ID: <399266.c3183288063@nixpkgs.nixlore.dev>
-In-Reply-To: <399266@nixpkgs.nixlore.dev>
-References: <399266@nixpkgs.nixlore.dev>
+Subject: Re: Couldn't satisfy dependency warnings during upgrade to the newest nixos-24.11 commit 26d499fc9f1d
+Date: Wed, 13 Aug 2025 12:32:16 +0000
+Message-ID: <399281.c3183725041@nixpkgs.nixlore.dev>
+In-Reply-To: <399281@nixpkgs.nixlore.dev>
+References: <399281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399266#issuecomment-3183288063
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399281#issuecomment-3183725041
+X-GitHub-Login: zoechi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @eclairevoyant and @normalcea 's comments are blocking.
-> 
-> What comments? All my requested changes were addressed months ago. I don't have access to dismiss them though.
+Here is a mention with a "solution" https://discourse.nixos.org/t/issues-when-building-an-initrd-derivation-with-a-prepend-option/47781
+but I don't get the solution
 
-It is listed under "Requested changes". But it was actually not blocking. All good!
+A similar error is reported in #231554

@@ -1,19 +1,24 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitcoin and bitcoin-knots (gpg) verification
-Date: Wed, 13 Aug 2025 19:11:35 +0000
-Message-ID: <425555.c3185167720@nixpkgs.nixlore.dev>
-In-Reply-To: <425555@nixpkgs.nixlore.dev>
-References: <425555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 25.02.5 -> 25.07.5
+Date: Wed, 13 Aug 2025 19:12:56 +0000
+Message-ID: <425219.c3185176746@nixpkgs.nixlore.dev>
+In-Reply-To: <425219@nixpkgs.nixlore.dev>
+References: <425219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425555#issuecomment-3185167720
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425219#issuecomment-3185176746
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used signature verifications to build the lists. So if someone didn't sign at least one of the releases I checked, then they would not be on the list.
+Apologies for the delay getting back to this; I wanted to get it updated before I took some vacation, but it ended up having to wait for me to get back.
 
-M-of-N though possible, it'd be tricky.
+Anyway! I've got the approach I was talking about in the previous comment, converting `uv.lock` into `fetchurl`s, working.
 
-Let me push what I've got at this time and then let's go from there. If M-of-N is truly worth it, so be it.
+This PR builds a working anki for me, and since I don't have any FODs anymore, I don't think it should break over time like the last attempt.
+
+I've marked the PR as ready for review since I'm optimistic this one's reasonable, though it's quite plausible there's some extra unneeded steps in there now.
+
+I think the remaining unknowns for me are macOS and arm64.
+I'd appreciate if anyone with a macbook handy can check if this works for them!

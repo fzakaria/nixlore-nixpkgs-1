@@ -1,27 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvme-cli: 2.11 -> 2.15
-Date: Thu, 14 Aug 2025 16:19:15 +0000
-Message-ID: <391309.c3189050519@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 17:45:01 +0000
+Message-ID: <391309.c3189344926@nixpkgs.nixlore.dev>
 In-Reply-To: <391309@nixpkgs.nixlore.dev>
 References: <391309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391309#issuecomment-3189050519
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391309#issuecomment-3189344926
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suggest you look into why r-ryantm didn't open PRs for nvme-cli. Fixing that, would allow you to maintain these on your own.
+Thank you for approving and merging, @wolfgangwalther.
 
-The error log is here: https://r.ryantm.com/log/nvme-cli/2025-08-13.log
+I will add a nixpkgs review invocation even for my own PRs in the future.
+Unfortunately, I do not understand r-ryantm enough. I will try to look into letting it successfully update both in one go, but I'd appreciate pointers.
 
-It reads:
+Please keep in mind that this PR was opened 5 months ago for both libnvme and nvme-cli and had been reviewed before. I kept this PR up to date when new releases where cut. It didn't end up being reviewed again until you did.
+I think it is important that manually bumping derivations is still a valid and working option.
 
-```
-Dependency [1mlibnvme[0m found: [1;31mNO[0m. Found [36m1.11.1[0m but need: [1m'>=1.15'[0m
-```
-
-So I guess you just need to merge the `libnvme` PR first, and then the auto-update for nvme-cli should work again?
-
-You could also look into an update script that updates both together or so.
+Is closing the old PR and creating a new one when new versions happen a better choice?

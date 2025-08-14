@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "IceDBorn" <IceDBorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libx{dmcp,au,cb,11,ext}: refactor and move to pkgs/by-name from xorg namespace
-Date: Wed, 06 Aug 2025 11:07:02 +0000
-Message-ID: <402103.c3159699098@nixpkgs.nixlore.dev>
-In-Reply-To: <402103@nixpkgs.nixlore.dev>
-References: <402103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: init at 1.9.6
+Date: Thu, 14 Aug 2025 21:52:56 +0000
+Message-ID: <402220.c3189965817@nixpkgs.nixlore.dev>
+In-Reply-To: <402220@nixpkgs.nixlore.dev>
+References: <402220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402103#issuecomment-3159699098
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402220#issuecomment-3189965817
+X-GitHub-Login: IceDBorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert is here: https://github.com/NixOS/nixpkgs/pull/431418
+https://github.com/Faugus/faugus-launcher/issues/200

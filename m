@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-extension-layer: 1.4.313.0 -> 1.4.321
-Date: Thu, 14 Aug 2025 13:10:25 +0000
-Message-ID: <423468.merged.1755177025@nixpkgs.nixlore.dev>
-In-Reply-To: <423468@nixpkgs.nixlore.dev>
-References: <423468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm-oracle_24: init at 24.0.2
+Date: Thu, 14 Aug 2025 18:03:34 +0000
+Message-ID: <423224.c3189405453@nixpkgs.nixlore.dev>
+In-Reply-To: <423224@nixpkgs.nixlore.dev>
+References: <423224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423468
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423224#issuecomment-3189405453
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 436013105b537872bf108b86186f1c265949b418.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423224`
+Commit: `70116444439eb6e07b1db85f8e419a1bb3e1aa2f`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graalvmPackages.graalvm-oracle (graalvmPackages.graalvm-oracle_24)

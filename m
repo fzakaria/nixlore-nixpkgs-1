@@ -1,15 +1,15 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "amatacchieri" <amatacchieri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.fasthtml: 0.2.1; python312Packages.fastlite: 0.0.7; python312Packages.sqlite-minutils: init 3.36.0.post4-unstable-2024-07-22
-Date: Thu, 03 Jul 2025 09:22:38 +0000
-Message-ID: <331387.c3031540180@nixpkgs.nixlore.dev>
-In-Reply-To: <331387@nixpkgs.nixlore.dev>
-References: <331387@nixpkgs.nixlore.dev>
+Subject: Re: inetutils ping concurrent usage gives DUP! errors
+Date: Thu, 14 Aug 2025 16:27:38 +0000
+Message-ID: <331182.c3189077114@nixpkgs.nixlore.dev>
+In-Reply-To: <331182@nixpkgs.nixlore.dev>
+References: <331182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331387#issuecomment-3031540180
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331182#issuecomment-3189077114
+X-GitHub-Login: amatacchieri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since uvicorn in nixpkgs is now 0.34.2, I've created an updated PR that adds fasthtml: https://github.com/NixOS/nixpkgs/pull/422035
+After weeks of debugging routers, switches and devices, I've just figured out I'm impacted as well, it happens as soon I start to use the ping command after switching the home-manager switch on OSX latest nix/os. Default OS pings is just fine

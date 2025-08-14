@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.svg-py: 1.6.0 -> 1.7.0
-Date: Thu, 14 Aug 2025 06:53:39 +0000
-Message-ID: <424569.merged.1755154419@nixpkgs.nixlore.dev>
-In-Reply-To: <424569@nixpkgs.nixlore.dev>
-References: <424569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: 3.17.6 -> 3.18.2
+Date: Thu, 14 Aug 2025 13:12:07 +0000
+Message-ID: <424649.merged.1755177127@nixpkgs.nixlore.dev>
+In-Reply-To: <424649@nixpkgs.nixlore.dev>
+References: <424649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424569
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424649
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a58620315b9d6d3c8110ec35ee46bbacb2fe633.
+Merged into master as 9812067e40ceb4903817e01e4c59e2cd2aae1899.

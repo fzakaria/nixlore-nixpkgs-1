@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nethsm: 1.4.0 -> 1.4.1
-Date: Wed, 13 Aug 2025 04:37:09 +0000
-Message-ID: <419900.merged.1755059829@nixpkgs.nixlore.dev>
-In-Reply-To: <419900@nixpkgs.nixlore.dev>
-References: <419900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-keyvault-keys: 4.10.0 -> 4.11.0
+Date: Thu, 14 Aug 2025 09:21:06 +0000
+Message-ID: <420023.c3187722636@nixpkgs.nixlore.dev>
+In-Reply-To: <420023@nixpkgs.nixlore.dev>
+References: <420023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419900
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420023#issuecomment-3187722636
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f0b98a758e30f895c7ad8e5cf9f8ebe3b09de41.
+Done in https://github.com/NixOS/nixpkgs/commit/179091f8093160cbc77f793f3ea30640d8c557ae.

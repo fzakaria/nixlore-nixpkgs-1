@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwjs: 0.100.1 -> 0.102.1
-Date: Thu, 14 Aug 2025 13:01:32 +0000
-Message-ID: <424280.r3120507620@nixpkgs.nixlore.dev>
-In-Reply-To: <424280@nixpkgs.nixlore.dev>
-References: <424280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: 0.10.3 -> 0.10.4.1
+Date: Thu, 14 Aug 2025 13:11:44 +0000
+Message-ID: <424352.merged.1755177104@nixpkgs.nixlore.dev>
+In-Reply-To: <424352@nixpkgs.nixlore.dev>
+References: <424352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424280#pullrequestreview-3120507620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424352
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 37eee5b398ae70ab40aa74470c9ff340d983502a.

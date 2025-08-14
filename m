@@ -1,8 +1,8 @@
 From: "gignsky" <gignsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] nixos/nufetch: init module
-Date: Thu, 14 Aug 2025 07:22:39 +0000
-Message-ID: <411780.reopened.1755156159@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 07:22:52 +0000
+Message-ID: <411780.closed.1755156172@nixpkgs.nixlore.dev>
 In-Reply-To: <411780@nixpkgs.nixlore.dev>
 References: <411780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

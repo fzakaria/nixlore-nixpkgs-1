@@ -1,30 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Thu, 14 Aug 2025 15:56:35 +0000
-Message-ID: <391544.c3188971936@nixpkgs.nixlore.dev>
-In-Reply-To: <391544@nixpkgs.nixlore.dev>
-References: <391544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvme-cli: 2.11 -> 2.15
+Date: Thu, 14 Aug 2025 16:01:23 +0000
+Message-ID: <391309.c3188989022@nixpkgs.nixlore.dev>
+In-Reply-To: <391309@nixpkgs.nixlore.dev>
+References: <391309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#issuecomment-3188971936
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391309#issuecomment-3188989022
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still worried about `check` or `headError` not being called as is needed.
-- It wasn't part of our original draft implementation
-- The test suite needs to cover multiple combinations in a Cartesian product of
-  - outer call is
-    - v1
-    - v2
-  - outer type is
-    - attrsOf
-    - listOf
-    - submodule
-    - ...
-  - inner type supports
-    - v1
-    - both
+@wolfgangwalther Please merge this too.
 
-I can't easily tell whether that's all covered
+I cannot be a maintainer if everything takes months to get merged, even with approvals.

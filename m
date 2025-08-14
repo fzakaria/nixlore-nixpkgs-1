@@ -1,27 +1,17 @@
-From: "lavafroth" <lavafroth@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
-Date: Mon, 11 Aug 2025 06:59:03 +0000
-Message-ID: <382019.rc2265846457@nixpkgs.nixlore.dev>
-In-Reply-To: <382019.rc2264985705@nixpkgs.nixlore.dev>
-References: <382019@nixpkgs.nixlore.dev> <382019.rc2264985705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: Fix timeout from endless loop when provisioning
+Date: Thu, 14 Aug 2025 11:49:57 +0000
+Message-ID: <381954.r3120282006@nixpkgs.nixlore.dev>
+In-Reply-To: <381954@nixpkgs.nixlore.dev>
+References: <381954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382019#discussion_r2265846457
-X-GitHub-Login: lavafroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381954#pullrequestreview-3120282006
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-grotesk/package.nix b/pkgs/by-name/sp/space-grotesk/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    install -Dm644 SpaceGrotesk-${version}/ttf/static/*.ttf $out/share/fonts/truetype/
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://floriankarsten.github.io/space-grotesk";
-> +    description = "A proportional sans-serif typeface retaining monospace's idiosyncratic details while optimizing for improved readability";
+Approved.
 
-Welp, this person added a suggestion and left github. Could I have somebody else's inputs on this?
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

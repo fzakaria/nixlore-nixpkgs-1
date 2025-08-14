@@ -1,13 +1,13 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bitcoin and bitcoin-knots (gpg) verification
-Date: Thu, 14 Aug 2025 13:33:37 +0000
-Message-ID: <425555.rc2276653383@nixpkgs.nixlore.dev>
-In-Reply-To: <425555.patch.de548f7dae1f@nixpkgs.nixlore.dev>
-References: <425555@nixpkgs.nixlore.dev> <425555.patch.de548f7dae1f@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 13:45:38 +0000
+Message-ID: <425555.rc2276687897@nixpkgs.nixlore.dev>
+In-Reply-To: <425555.rc2276640259@nixpkgs.nixlore.dev>
+References: <425555@nixpkgs.nixlore.dev> <425555.rc2276640259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425555#discussion_r2276653383
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425555#discussion_r2276687897
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ln -s $src ./bitcoin-${finalAttrs.version}.tar.gz
 > +      gpg --no-autostart --verify --status-fd 1 SHA256SUMS.asc SHA256SUMS 2>&1 | tee verify.log
 
-I think we ought to add the `--batch` option.
+I'll need that to capture the output into the log. Are you referring to removing the `tee`?

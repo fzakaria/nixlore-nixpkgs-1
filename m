@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python312Packages.zarr: 2.18.7 -> 3.1.0
-Date: Thu, 14 Aug 2025 00:35:44 +0000
-Message-ID: <373248.c3186277029@nixpkgs.nixlore.dev>
+Date: Thu, 14 Aug 2025 08:17:02 +0000
+Message-ID: <373248.c3187430472@nixpkgs.nixlore.dev>
 In-Reply-To: <373248@nixpkgs.nixlore.dev>
 References: <373248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248#issuecomment-3186277029
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248#issuecomment-3187430472
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
+I managed to build locally halide with this PR (rebased upon latest `master`). I admit I haven't checked `tests.devShellTools.nixos` which is sourced in `nixpkgs/nixos/tests/docker-tools-nix-shell.nix` - because I hardly believe this PR will have an effect on it.
 
-Looks like `spectral-cube` and `pvextract` are already broken on master; `halide` seems to have failed with an illegal instruction on my machine (and the build might be flaky on master as well?); and the `devShellTools` test seems to have timed out on my underpowered build?
+Hence, I'm merging :tada:.

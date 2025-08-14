@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libkrun-efi: init at 1.15.1, krunkit: init at 1.0.0 (Supersedes #416870)
-Date: Wed, 13 Aug 2025 20:28:17 +0000
-Message-ID: <417062.c3185638987@nixpkgs.nixlore.dev>
-In-Reply-To: <417062@nixpkgs.nixlore.dev>
-References: <417062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tmdbsimple: init at 2.9.2-unstable-2025-01-07
+Date: Thu, 14 Aug 2025 07:30:45 +0000
+Message-ID: <417272.merged.1755156645@nixpkgs.nixlore.dev>
+In-Reply-To: <417272@nixpkgs.nixlore.dev>
+References: <417272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417062#issuecomment-3185638987
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417272
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and one more thing: please avoid adding commits like "Apply suggestions from code review" or "Delete pkgs/by-name/li/libkrun-efi/virglrenderer-override.nix" Instead, please squash these where they belong logically.
+Merged into master as 547fc8b63c5b12caf7388e3d5b1d74e6b62709ba.

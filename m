@@ -1,23 +1,15 @@
-From: "gilest" <gilest@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plexamp: fails to launch (wayland, nvidia)
-Date: Mon, 11 Aug 2025 23:07:56 +0000
-Message-ID: <400425.c3177147981@nixpkgs.nixlore.dev>
-In-Reply-To: <400425@nixpkgs.nixlore.dev>
-References: <400425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-server-runner: init at 1.0.0
+Date: Thu, 14 Aug 2025 18:47:07 +0000
+Message-ID: <400146.closed.1755197227@nixpkgs.nixlore.dev>
+In-Reply-To: <400146@nixpkgs.nixlore.dev>
+References: <400146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400425#issuecomment-3177147981
-X-GitHub-Login: gilest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400146
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this disable for you? Maybe my method is flawed?
-
-No, you're right.
-
-I tried to repro with and without `NIXOS_OZONE_WL` and `plexamp` launches successfully in both cases now.
-
-It seems that has been resolved sometime since `nixos-unstable` `2025-06-27` 
-
-Apologies - my system was pinned to an older version due to follows, which I wasn't fully aware of 😅
+Closed without merging.

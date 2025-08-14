@@ -1,15 +1,15 @@
-From: "abueide" <abueide@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3drive: init at 1.11.2
-Date: Mon, 11 Aug 2025 08:39:52 +0000
-Message-ID: <376825.closed.1754901592@nixpkgs.nixlore.dev>
-In-Reply-To: <376825@nixpkgs.nixlore.dev>
-References: <376825@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/matrix-authentication-service
+Date: Thu, 14 Aug 2025 10:51:07 +0000
+Message-ID: <376738.c3188007883@nixpkgs.nixlore.dev>
+In-Reply-To: <376738@nixpkgs.nixlore.dev>
+References: <376738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376825
-X-GitHub-Login: abueide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376738#issuecomment-3188007883
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Not stale.

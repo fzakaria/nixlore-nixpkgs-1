@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ivecl7" <ivecl7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.imap-tools: 1.10.0 -> 1.11.0
-Date: Wed, 13 Aug 2025 15:54:28 +0000
-Message-ID: <422413.merged.1755100468@nixpkgs.nixlore.dev>
-In-Reply-To: <422413@nixpkgs.nixlore.dev>
-References: <422413@nixpkgs.nixlore.dev>
+Subject: Re: Considering Removal of Deepin Desktop Environment (DDE)
+Date: Thu, 14 Aug 2025 03:00:58 +0000
+Message-ID: <422090.c3186591221@nixpkgs.nixlore.dev>
+In-Reply-To: <422090@nixpkgs.nixlore.dev>
+References: <422090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422413
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422090#issuecomment-3186591221
+X-GitHub-Login: ivecl7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81f1667ed5845204187dcd46b38ba687c34ba9ca.
+I would be happy to help maintain DDE if I have the time.

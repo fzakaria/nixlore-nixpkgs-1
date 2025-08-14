@@ -1,17 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cup-docker: drop
-Date: Wed, 13 Aug 2025 00:53:58 +0000
-Message-ID: <424038.r3113604808@nixpkgs.nixlore.dev>
-In-Reply-To: <424038@nixpkgs.nixlore.dev>
-References: <424038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afterburn: 5.8.2 -> 5.9.0
+Date: Thu, 14 Aug 2025 13:10:41 +0000
+Message-ID: <423610.merged.1755177041@nixpkgs.nixlore.dev>
+In-Reply-To: <423610@nixpkgs.nixlore.dev>
+References: <423610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424038#pullrequestreview-3113604808
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423610
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-No, I still think C is just fine
+Merged into master as 47711a9af3f81871febe69c2f60879f066949ac2.

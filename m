@@ -1,15 +1,15 @@
-From: "nicolasdumitru" <nicolasdumitru@users.noreply.github.com>
+From: "500InternalError" <500InternalError@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxKernel.kernels.linux_6_14: wifi (hospot) connections fail
-Date: Sun, 10 Aug 2025 09:32:30 +0000
-Message-ID: <409858.c3172501576@nixpkgs.nixlore.dev>
-In-Reply-To: <409858@nixpkgs.nixlore.dev>
-References: <409858@nixpkgs.nixlore.dev>
+Subject: Re: Gnome-shell: Gnome crashes if I lock screen at the activities overview
+Date: Thu, 14 Aug 2025 08:34:21 +0000
+Message-ID: <409692.c3187488488@nixpkgs.nixlore.dev>
+In-Reply-To: <409692@nixpkgs.nixlore.dev>
+References: <409692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409858#issuecomment-3172501576
-X-GitHub-Login: nicolasdumitru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409692#issuecomment-3187488488
+X-GitHub-Login: 500InternalError
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is no longer present in later versions of the Kernel
+@jtojnar Sorry for disturbing you, but can you help?

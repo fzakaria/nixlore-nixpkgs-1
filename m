@@ -1,15 +1,15 @@
-From: "CyberReaper00" <CyberReaper00@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/chromium: Out of Date Documentation
-Date: Tue, 12 Aug 2025 12:11:16 +0000
-Message-ID: <423124.closed.1755000676@nixpkgs.nixlore.dev>
-In-Reply-To: <423124@nixpkgs.nixlore.dev>
-References: <423124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 5.12.0.1 -> 5.14.0.2
+Date: Thu, 14 Aug 2025 13:09:28 +0000
+Message-ID: <423084.merged.1755176968@nixpkgs.nixlore.dev>
+In-Reply-To: <423084@nixpkgs.nixlore.dev>
+References: <423084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423124
-X-GitHub-Login: CyberReaper00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423084
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as fa32887c71790dd625e8e1d316a849f67e14ba97.

@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.partial-json-parser: 0.2.1.1.post5 -> 0.2.1.1.post6
-Date: Wed, 13 Aug 2025 04:37:31 +0000
-Message-ID: <420534.merged.1755059851@nixpkgs.nixlore.dev>
-In-Reply-To: <420534@nixpkgs.nixlore.dev>
-References: <420534@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_thanos:_0.38.0_=E2=86=92_0.39.2?=
+Date: Thu, 14 Aug 2025 20:08:54 +0000
+Message-ID: <420486.r3121983525@nixpkgs.nixlore.dev>
+In-Reply-To: <420486@nixpkgs.nixlore.dev>
+References: <420486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420534
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420486#pullrequestreview-3121983525
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e428799f79f665516646331bada828b1405fdfb.
+Approved.
+
+Tested by building `nixosTests.thanos`
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

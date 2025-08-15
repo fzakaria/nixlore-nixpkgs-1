@@ -1,19 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: minio: nixos module uses deprecated --config-dir
-Date: Fri, 15 Aug 2025 11:44:11 +0000
-Message-ID: <288175.c3191325255@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 11:49:23 +0000
+Message-ID: <288175.c3191333104@nixpkgs.nixlore.dev>
 In-Reply-To: <288175@nixpkgs.nixlore.dev>
 References: <288175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288175#issuecomment-3191325255
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288175#issuecomment-3191333104
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak I don't think this error is caused by the `--config-dir` argument. While the option is deprecated it is still accepted.
+I get the exact same error as OP.
 
-Can you post the exact error you are seeing?
-
-I created a new PR for the removal of deprecated options: https://github.com/NixOS/nixpkgs/pull/433966
+> Aug 14 20:26:16 nas minio[10698]: {"level":"FATAL","time":"2025-08-14T18:26:16.363894521Z","message":"Invalid arguments specified","error":{"message":"Invalid arguments specified","source":["cmd/prepare-storage.go:275:cmd.waitForFormatErasure()"]}}

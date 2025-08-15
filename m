@@ -1,15 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntpd-rs: harden systemd service
-Date: Thu, 07 Aug 2025 17:40:18 +0000
-Message-ID: <372009.closed.1754588418@nixpkgs.nixlore.dev>
-In-Reply-To: <372009@nixpkgs.nixlore.dev>
-References: <372009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] WIP: mkPackage: init
+Date: Fri, 15 Aug 2025 13:27:42 +0000
+Message-ID: <371613.c3191502098@nixpkgs.nixlore.dev>
+In-Reply-To: <371613@nixpkgs.nixlore.dev>
+References: <371613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372009
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371613#issuecomment-3191502098
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing for now, might revisit later, in a more coordinated way

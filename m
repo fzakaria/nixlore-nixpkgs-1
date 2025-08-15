@@ -1,8 +1,8 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] readexpro: init at 1.2
-Date: Fri, 15 Aug 2025 21:25:49 +0000
-Message-ID: <407653.closed.1755293149@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 21:25:56 +0000
+Message-ID: <407653.reopened.1755293156@nixpkgs.nixlore.dev>
 In-Reply-To: <407653@nixpkgs.nixlore.dev>
 References: <407653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taler-exchange: add missing script dependencies
-Date: Tue, 29 Jul 2025 07:13:23 +0000
-Message-ID: <359602.closed.1753773203@nixpkgs.nixlore.dev>
-In-Reply-To: <359602@nixpkgs.nixlore.dev>
-References: <359602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maven.buildMavenPackage: support finalAttrs and overrideAttrs
+Date: Fri, 15 Aug 2025 13:28:03 +0000
+Message-ID: <359573.closed.1755264483@nixpkgs.nixlore.dev>
+In-Reply-To: <359573@nixpkgs.nixlore.dev>
+References: <359573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359602
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359573
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

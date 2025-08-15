@@ -1,15 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mwparserfromhell: 0.6.6 -> 0.7.2
-Date: Wed, 13 Aug 2025 04:41:54 +0000
-Message-ID: <421503.merged.1755060114@nixpkgs.nixlore.dev>
-In-Reply-To: <421503@nixpkgs.nixlore.dev>
-References: <421503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-export: init at 1.0.5
+Date: Fri, 15 Aug 2025 01:31:33 +0000
+Message-ID: <421159.c3190362003@nixpkgs.nixlore.dev>
+In-Reply-To: <421159@nixpkgs.nixlore.dev>
+References: <421159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421503
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421159#issuecomment-3190362003
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49292c83533696f4508f6352ca504a1c113001b8.
+Successfully created backport PR for `release-25.05`:
+- #433866

@@ -1,26 +1,28 @@
-From: "Lillecarl" <Lillecarl@users.noreply.github.com>
+From: "thrix" <thrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/kernel: cannot control the modules load order
-Date: Fri, 15 Aug 2025 12:35:06 +0000
-Message-ID: <420419.c3191403817@nixpkgs.nixlore.dev>
-In-Reply-To: <420419@nixpkgs.nixlore.dev>
-References: <420419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toolhive: init at 0.0.47
+Date: Fri, 15 Aug 2025 15:40:41 +0000
+Message-ID: <420384.rc2279316167@nixpkgs.nixlore.dev>
+In-Reply-To: <420384.rc2236731651@nixpkgs.nixlore.dev>
+References: <420384@nixpkgs.nixlore.dev> <420384.rc2236731651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420419#issuecomment-3191403817
-X-GitHub-Login: Lillecarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420384#discussion_r2279316167
+X-GitHub-Login: thrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Janrupf 
+> diff --git a/pkgs/by-name/to/toolhive/package.nix b/pkgs/by-name/to/toolhive/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-FXJUEEyCw7ChuzmSAzwXd2LoJXT6vpH+j3muXx5TjPI=";
+> +  };
+> +
+> +  vendorHash = "sha256-aP923ezK4/2zTaU9QQLUmNN6KIddOaTlpsYMT2flRaE=";
+> +
+> +  # Allow Go version override
+> +  allowGoReference = false;
 
-```nix
-boot.extraModprobeConfig = ''
-  # Force GPU modules to be loaded after vfio
-  softdep amdgpu pre: vfio vfio_pci
-  softdep i915 pre: vfio vfio_pci
-  softdep nvidia pre: vfio vfio_pci
-'';
+```suggestion
 ```
-
-I bind nvidia to the vfio driver but I had to load i915 before vfio as well to get displays displaying. Added amdgpu in as an example as well, I don't know if it's required for that one.

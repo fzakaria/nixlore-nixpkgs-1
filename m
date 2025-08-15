@@ -1,15 +1,23 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_{20,21,git}.compiler-rt: no fmv on aarch64 without libc
-Date: Fri, 15 Aug 2025 04:32:26 +0000
-Message-ID: <409265.c3190578384@nixpkgs.nixlore.dev>
-In-Reply-To: <409265@nixpkgs.nixlore.dev>
-References: <409265@nixpkgs.nixlore.dev>
+Date: Fri, 15 Aug 2025 07:31:45 +0000
+Message-ID: <409265.rc2278458079@nixpkgs.nixlore.dev>
+In-Reply-To: <409265.patch.ded560caff58@nixpkgs.nixlore.dev>
+References: <409265@nixpkgs.nixlore.dev> <409265.patch.ded560caff58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409265#issuecomment-3190578384
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409265#discussion_r2278458079
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterwaller-arm Thanks for the explanation, I've updated things and this should be gtg now.
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -244,6 +244,10 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
+>      (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
+>    ]
+> +  ++
+> +    lib.optional (useLLVM && stdenv.hostPlatform.isAarch64 && !haveLibc)
+
+Based on the explanation in the commit message, wouldn't this also be required for `!useLLVM`?

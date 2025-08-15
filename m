@@ -1,17 +1,31 @@
-From: "skylarmb" <skylarmb@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dynamicBoost option breaks nixos-rebuild switch when new kernel comes out
-Date: Thu, 14 Aug 2025 03:31:19 +0000
-Message-ID: <364986.c3186661285@nixpkgs.nixlore.dev>
-In-Reply-To: <364986@nixpkgs.nixlore.dev>
-References: <364986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rage: add mount feature
+Date: Fri, 15 Aug 2025 10:25:06 +0000
+Message-ID: <364725.rc2278757972@nixpkgs.nixlore.dev>
+In-Reply-To: <364725.patch.9411f51a06af@nixpkgs.nixlore.dev>
+References: <364725@nixpkgs.nixlore.dev> <364725.patch.9411f51a06af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364986#issuecomment-3186661285
-X-GitHub-Login: skylarmb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364725#discussion_r2278757972
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can also happen when using hybrid graphics (in my case `supergfxctl` on an Asus laptop, but probably similar with Optimus or any other similar tech). If you attempt a `nixos-rebuild` while running on the integrated GPU (the nvidia card is essentially disabled) this is going to happen. 
+> diff --git a/pkgs/by-name/ra/rage/package.nix b/pkgs/by-name/ra/rage/package.nix
+> @@ -20,13 +23,19 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +  ] ++ lib.lists.optional stdenv.hostPlatform.isUnix pkg-config;
+> +
+> +  buildInputs =
+> +    lib.optionals stdenv.hostPlatform.isUnix [
+> +      (if stdenv.hostPlatform.isDarwin then fuse else fuse3)
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      darwin.apple_sdk.frameworks.Foundation
 
-Hope this necropost helps a future googler like me
+```suggestion
+      apple-sdk
+```
+
+Please use the apple sdk.

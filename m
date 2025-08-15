@@ -1,29 +1,59 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvme-cli: 2.11 -> 2.15
-Date: Thu, 14 Aug 2025 18:28:58 +0000
-Message-ID: <391309.c3189473192@nixpkgs.nixlore.dev>
-In-Reply-To: <391309@nixpkgs.nixlore.dev>
-References: <391309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
+Date: Fri, 15 Aug 2025 09:58:07 +0000
+Message-ID: <391544.c3191139661@nixpkgs.nixlore.dev>
+In-Reply-To: <391544@nixpkgs.nixlore.dev>
+References: <391544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391309#issuecomment-3189473192
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#issuecomment-3191139661
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately, I do not understand r-ryantm enough. I will try to look into letting it successfully update both in one go, but I'd appreciate pointers.
+> I'm still worried about `check` or `headError` not being called as is needed.
+> 
+>     * It wasn't part of our original draft implementation
+> 
+>     * The test suite needs to cover multiple combinations in a Cartesian product of
+>       
+>       * outer call is
+>         
+>         * v1
+>         * v2
+>       * outer type is
+>         
+>         * attrsOf
+>         * listOf
+>         * submodule
+>         * ...
+>       * inner type supports
+>         
+>         * v1
+>         * both
+> 
+> 
+> I can't easily tell whether that's all covered
 
-I don't know any examples out of my head either, but you can look into `_experimental-update-script-combinators.sequence` in Nixpkgs. Maybe you find some other packages that needed to do something similar. If you can't make progress, ping me again.
+Hm... we'd need some custom test framework to test these combinations :thinking:
+To eliminate possible breakages i manually run: 
 
-> Please keep in mind that this PR was opened 5 months ago for both libnvme and nvme-cli and had been reviewed before. I kept this PR up to date when new releases where cut. It didn't end up being reviewed again until you did. I think it is important that manually bumping derivations is still a valid and working option.
+```nix
+(old) evalModules;
+(new) types;
+```
 
-Absolutely. It's just the reality of Nixpkgs, that due to the big number of PRs, some *will* fall through the cracks. There is even a whole chapter in the Nixpkgs contribution guide about it: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#i-received-a-review-how-do-i-get-it-over-the-finish-line
+And the other way around as described in the PR description. However i couldn't get this to work with our CI.
+Maybe this would be required to ensure backwards compat to the branch of point? Though it would require a completely new test setup that allows testing lib for cross compatibility in general.
+Say: use a nested type from commit X in a submodule type from commit Y. and the other way around, this might be more common in the wild than we think.
 
-Also have a look at the very last section: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#nothing-helped
+We dont have the testing infrastructure yet to test this. If you prefer i could do either:
+ 
+- A: Test setup to run manually ( i.e. preferably a test suite in nix-unit that you can also execute)
+- B: CI tests to ensure we always stay compatible with the parent of the PR commit. Would be more effort to integrate with nixpkgs ci; not sure if worth it. but maybe required for long term stability ?
 
-There are various Discourse threads where you can post your PR, such as "ready to review" or "already reviewed", IIRC. There are options to go via Matrix channels to get attention. You can ping someone as you did with me here - eventually, that's totally acceptable, too (although taking the whole message into account, this maybe wasn't the "nicest" way of asking for a merge ;) - but I understand the frustration, no worries). It'd also be fine to just request a review of a committer instead of pinging. If the PR is already reviewed and ready-to-go without investing much time in review, there are many committers who'd merge quickly.
+@infinisil @roberth tell me what you prefer or what you think is necessary.
 
-> Is closing the old PR and creating a new one when new versions happen a better choice?
-
-Nope, that's an anti-pattern. Keeping the same PR, updating it, presenting it in the best possible way for drive-by committers to merge immediately without doing another review etc. is the best option. Creating a new PR would be trying to game the system - some people try and its not taken well.
+Thinking for myself i think going for B is the correct thing to do... 
+Though it requires inventing a new way of testing lib

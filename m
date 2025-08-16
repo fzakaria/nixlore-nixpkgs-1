@@ -1,15 +1,18 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "Atemo-C" <Atemo-C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: use default configure script on windows
-Date: Sun, 27 Jul 2025 16:20:44 +0000
-Message-ID: <366922.c3124521235@nixpkgs.nixlore.dev>
-In-Reply-To: <366922@nixpkgs.nixlore.dev>
-References: <366922@nixpkgs.nixlore.dev>
+Subject: Re: [NixOS - Calamares] Various QOL issues (low priority).
+Date: Sat, 16 Aug 2025 23:58:42 +0000
+Message-ID: <366834.c3193974191@nixpkgs.nixlore.dev>
+In-Reply-To: <366834@nixpkgs.nixlore.dev>
+References: <366834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366922#issuecomment-3124521235
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366834#issuecomment-3193974191
+X-GitHub-Login: Atemo-C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict resolution in #428871. @getchoo If you want to grab that version and push over top of this, you're welcome to do so. It's just a formatting change in the resolution.
+I hope this is a joke, this is now where it should be reported again? Oh, well…
+https://github.com/NixOS/calamares-nixos-extensions/issues/50#issuecomment-3193969883
+
+*Sighs,* Reopening here, folks.

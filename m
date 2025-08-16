@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcp-toolbox: init at 1.8.0
-Date: Tue, 12 Aug 2025 20:42:41 +0000
-Message-ID: <417565.c3180963689@nixpkgs.nixlore.dev>
+Date: Sat, 16 Aug 2025 17:13:06 +0000
+Message-ID: <417565.rc2280512104@nixpkgs.nixlore.dev>
 In-Reply-To: <417565@nixpkgs.nixlore.dev>
 References: <417565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#issuecomment-3180963689
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#discussion_r2280512104
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ge/genai-toolbox/package.nix b/pkgs/by-name/ge/genai-toolbox/package.nix
+> @@ -0,0 +1,45 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  versionCheckHook,
+> +}:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5763
+```suggestion
+{
+  lib,
+  buildGoModule,
+  fetchFromGitHub,
+  versionCheckHook,
+  nix-update-script,
+}:
+```

@@ -1,15 +1,15 @@
-From: "Stzx" <Stzx@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.powerdevil: not an optional feature
-Date: Thu, 31 Jul 2025 01:46:43 +0000
-Message-ID: <327070.closed.1753926403@nixpkgs.nixlore.dev>
-In-Reply-To: <327070@nixpkgs.nixlore.dev>
-References: <327070@nixpkgs.nixlore.dev>
+Subject: Re: iso image with systemd stage1 fails to boot due to nonexistent `/dev/root`
+Date: Sat, 16 Aug 2025 19:53:28 +0000
+Message-ID: <327187.c3193875551@nixpkgs.nixlore.dev>
+In-Reply-To: <327187@nixpkgs.nixlore.dev>
+References: <327187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327070
-X-GitHub-Login: Stzx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327187#issuecomment-3193875551
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed by #291750

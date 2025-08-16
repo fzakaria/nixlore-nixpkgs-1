@@ -1,17 +1,29 @@
-From: "quinneden" <quinneden@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libkrun-efi: init at 1.15.1, krunkit: init at 1.0.0 (Supersedes #416870)
-Date: Fri, 15 Aug 2025 08:57:44 +0000
-Message-ID: <417062.c3190996365@nixpkgs.nixlore.dev>
-In-Reply-To: <417062@nixpkgs.nixlore.dev>
-References: <417062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llama-swap: init at v137 & llama-swap: init module
+Date: Sat, 16 Aug 2025 00:37:00 +0000
+Message-ID: <417516.rc2280069275@nixpkgs.nixlore.dev>
+In-Reply-To: <417516.patch.98f49fc09497@nixpkgs.nixlore.dev>
+References: <417516@nixpkgs.nixlore.dev> <417516.patch.98f49fc09497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417062#issuecomment-3190996365
-X-GitHub-Login: quinneden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417516#discussion_r2280069275
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh and one more thing: please avoid adding commits like "Apply suggestions from code review" or "Delete pkgs/by-name/li/libkrun-efi/virglrenderer-override.nix" Instead, please squash these where they belong logically.
+> diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    inherit version src;
+> +
+> +    postPatch = ''
+> +      substituteInPlace vite.config.ts \
+> +        --replace-fail '../proxy/ui_dist' '${placeholder "out"}/ui_dist'
+> +    '';
+> +
+> +    sourceRoot = "source/ui";
 
-Will do, thank you for the feedback.
+```suggestion
+    sourceRoot = "${src.name}/ui";
+```

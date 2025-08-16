@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PR-based workflow for periodic merges
-Date: Fri, 15 Aug 2025 12:00:49 +0000
-Message-ID: <424345.c3191349783@nixpkgs.nixlore.dev>
-In-Reply-To: <424345@nixpkgs.nixlore.dev>
-References: <424345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xmlsec: 1.3.15 -> 1.3.16
+Date: Sat, 16 Aug 2025 00:11:05 +0000
+Message-ID: <424126.c3193041411@nixpkgs.nixlore.dev>
+In-Reply-To: <424126@nixpkgs.nixlore.dev>
+References: <424126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424345#issuecomment-3191349783
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424126#issuecomment-3193041411
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a case that would have been caught with the "PR based periodic merge" approach: https://github.com/NixOS/nixpkgs/pull/432489#issuecomment-3191338294
+Superseded by https://github.com/NixOS/nixpkgs/pull/433925

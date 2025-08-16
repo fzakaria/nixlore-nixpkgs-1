@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp3: add meta.changelog, modernize
-Date: Sat, 16 Aug 2025 09:45:49 +0000
-Message-ID: <400618.merged.1755337549@nixpkgs.nixlore.dev>
-In-Reply-To: <400618@nixpkgs.nixlore.dev>
-References: <400618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex-htpc: init at 1.71.1
+Date: Sat, 16 Aug 2025 13:18:05 +0000
+Message-ID: <400661.c3193665344@nixpkgs.nixlore.dev>
+In-Reply-To: <400661@nixpkgs.nixlore.dev>
+References: <400661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400618
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400661#issuecomment-3193665344
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e970daaf33d29799e53c7020c5ce294eb0efe4c2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2513

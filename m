@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixieditor: init at 2.0.1.14
-Date: Sat, 16 Aug 2025 13:34:19 +0000
-Message-ID: <420035.rc2280434523@nixpkgs.nixlore.dev>
-In-Reply-To: <420035@nixpkgs.nixlore.dev>
-References: <420035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: meta: platforms: only x86_64-linux is supported
+Date: Sat, 16 Aug 2025 13:36:04 +0000
+Message-ID: <419763.r3125865932@nixpkgs.nixlore.dev>
+In-Reply-To: <419763@nixpkgs.nixlore.dev>
+References: <419763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420035#discussion_r2280434523
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419763#pullrequestreview-3125865932
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pixieditor/resources/pixieditor.svg b/pkgs/by-name/pi/pixieditor/resources/pixieditor.svg
+Approved.
 
-Where did this come from?  Is is possible to fetch it, since it's not really human readable?
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>

@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.typer: switch to fetchFromGitHub, cleanup
-Date: Fri, 15 Aug 2025 18:01:48 +0000
-Message-ID: <389535.rc2279601952@nixpkgs.nixlore.dev>
-In-Reply-To: <389535.rc2279133648@nixpkgs.nixlore.dev>
-References: <389535@nixpkgs.nixlore.dev> <389535.rc2279133648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] another-redis-desktop-manager: init at 1.7.1
+Date: Sat, 16 Aug 2025 00:29:41 +0000
+Message-ID: <389131.rc2280066705@nixpkgs.nixlore.dev>
+In-Reply-To: <389131.patch.3ebb9622ee8d@nixpkgs.nixlore.dev>
+References: <389131@nixpkgs.nixlore.dev> <389131.patch.3ebb9622ee8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389535#discussion_r2279601952
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389131#discussion_r2280066705
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
-> @@ -2,29 +2,37 @@
+> diff --git a/pkgs/by-name/an/another-redis-desktop-manager/package.nix b/pkgs/by-name/an/another-redis-desktop-manager/package.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-qy+rR1M6gTxJ/h8WsaNw/VgZCZwAsRngYz32XyIUS6U=";
-> +  src = fetchFromGitHub {
-> +    owner = "fastapi";
-> +    repo = "typer";
-> +    tag = version;
-> +    hash = "sha256-9YukmX16fn5u7N9K9fUqZsAzKjio4bl70gHNmsYuQxo";
+> +    ;
+> +  extraPkgs = pkgs: [
+> +    libxshmfence
+> +  ];
+> +  extraInstallCommands = ''
+> +    mkdir -p $out/share/applications
+> +    install -Dm644 ${appimageContents}/usr/share/icons/hicolor/0x0/apps/another-redis-desktop-manager.png $out/share/icons/hicolor/0x0/apps/another-redis-desktop-manager.png
+> +    cat > $out/share/applications/another-redis-desktop-manager.desktop  << EOF
 
-Weird indeed. It has been bumped since then, so no need to open a PR to fix this mistake.
+use copyDesktopItems

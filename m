@@ -1,26 +1,31 @@
-From: "landure" <landure@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild --target-host fails over ssh with --use-remote-sudo and `RequestTTY=force` in NIX_SSHOPTS
-Date: Thu, 31 Jul 2025 19:41:49 +0000
-Message-ID: <282856.c3141142938@nixpkgs.nixlore.dev>
-In-Reply-To: <282856@nixpkgs.nixlore.dev>
-References: <282856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiveris: init at 5.3.1
+Date: Sat, 16 Aug 2025 00:22:00 +0000
+Message-ID: <282848.rc2280061064@nixpkgs.nixlore.dev>
+In-Reply-To: <282848.patch.e17e12bb2bf0@nixpkgs.nixlore.dev>
+References: <282848@nixpkgs.nixlore.dev> <282848.patch.e17e12bb2bf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282856#issuecomment-3141142938
-X-GitHub-Login: landure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282848#discussion_r2280061064
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure it's linked, but this issue appeared for me  during nix store contents copying after I've enabled [Zellij](https://zellij.dev/) bash integration in [Home Manager](https://nix-community.github.io/home-manager/) for my session when runing:
+> diff --git a/pkgs/by-name/au/audiveris/package.nix b/pkgs/by-name/au/audiveris/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    rm $out/bin/Audiveris.bat
+> +    wrapProgram $out/bin/Audiveris \
+> +      --set JAVA_HOME ${jre} \
+> +      --set TESSDATA_PREFIX "${tesseract5}/share/tessdata"
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
-```bash
-NIX_SSHOPTS="-tt" nixos-rebuild switch --target-host user@ip --use-remote-sudo --flake .#hostname
+```suggestion
+
+  meta = {
 ```
-
-Since the error states clearly `multiplexed sessions`, my guess is that `tmux` or `zellij` use is part of the cause.
-Surprisingly, directly running `nix-copy-closure` works without any error:
-
-```bash
-nix-copy-closure --to user@ip /nix/store/p6n8p7w2h87jwykvsgfiacsqmnr88zsl-nixos-system-hostname-25.11.20250725.7fd36ee
-```
+with lib; is outdate

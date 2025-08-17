@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] WIP: mkPackage: init
-Date: Fri, 15 Aug 2025 13:27:42 +0000
-Message-ID: <371613.closed.1755264462@nixpkgs.nixlore.dev>
-In-Reply-To: <371613@nixpkgs.nixlore.dev>
-References: <371613@nixpkgs.nixlore.dev>
+Subject: Re: Package request: time-to-leave
+Date: Sun, 17 Aug 2025 15:16:34 +0000
+Message-ID: <371632.closed.1755443794@nixpkgs.nixlore.dev>
+In-Reply-To: <371632@nixpkgs.nixlore.dev>
+References: <371632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371613
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371632
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

@@ -1,17 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Homarr
-Date: Fri, 01 Aug 2025 22:58:48 +0000
-Message-ID: <271344.c3145954605@nixpkgs.nixlore.dev>
-In-Reply-To: <271344@nixpkgs.nixlore.dev>
-References: <271344@nixpkgs.nixlore.dev>
+Subject: Re: Package request: petals
+Date: Sun, 17 Aug 2025 14:29:10 +0000
+Message-ID: <271515.closed.1755440950@nixpkgs.nixlore.dev>
+In-Reply-To: <271515@nixpkgs.nixlore.dev>
+References: <271515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271344#issuecomment-3145954605
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271515
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking a stab, gotta build a service file but the core seems to be here.
-
-https://github.com/NixOS/nixpkgs/pull/430235
+Closed as not planned.

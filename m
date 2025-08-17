@@ -1,15 +1,15 @@
-From: "bryanster" <bryanster@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add evilginx2 package version 3.3.0 for phishing framework
-Date: Tue, 22 Jul 2025 18:22:34 +0000
-Message-ID: <378877.closed.1753208554@nixpkgs.nixlore.dev>
-In-Reply-To: <378877@nixpkgs.nixlore.dev>
-References: <378877@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vimtutor-sequel
+Date: Sun, 17 Aug 2025 15:19:07 +0000
+Message-ID: <378876.closed.1755443947@nixpkgs.nixlore.dev>
+In-Reply-To: <378876@nixpkgs.nixlore.dev>
+References: <378876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378877
-X-GitHub-Login: bryanster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378876
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

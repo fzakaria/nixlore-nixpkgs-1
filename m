@@ -1,15 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: chrome-pak-customizer
-Date: Sun, 27 Jul 2025 05:06:07 +0000
-Message-ID: <327319.closed.1753592767@nixpkgs.nixlore.dev>
-In-Reply-To: <327319@nixpkgs.nixlore.dev>
-References: <327319@nixpkgs.nixlore.dev>
+Subject: Re: Package request: MRIcroGL
+Date: Sun, 17 Aug 2025 14:50:42 +0000
+Message-ID: <327470.closed.1755442242@nixpkgs.nixlore.dev>
+In-Reply-To: <327470@nixpkgs.nixlore.dev>
+References: <327470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327319
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327470
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

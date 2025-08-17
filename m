@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute: set color default to dark background
-Date: Wed, 30 Jul 2025 12:30:32 +0000
-Message-ID: <348776.c3136095548@nixpkgs.nixlore.dev>
-In-Reply-To: <348776@nixpkgs.nixlore.dev>
-References: <348776@nixpkgs.nixlore.dev>
+Subject: Re: Package request: statusbar(for swaybar)
+Date: Sun, 17 Aug 2025 14:56:46 +0000
+Message-ID: <348850.closed.1755442606@nixpkgs.nixlore.dev>
+In-Reply-To: <348850@nixpkgs.nixlore.dev>
+References: <348850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348776#issuecomment-3136095548
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348850
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It can't be reopened, because you've either force pushed or recreated the branch since it was closed. Please open a new PR.
+Closed as not planned.

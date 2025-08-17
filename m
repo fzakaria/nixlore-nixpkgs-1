@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `watchman` family's executable scripts
+Subject: Re: Package request: hyuga
 Date: Sun, 17 Aug 2025 15:13:08 +0000
-Message-ID: <367156.closed.1755443588@nixpkgs.nixlore.dev>
-In-Reply-To: <367156@nixpkgs.nixlore.dev>
-References: <367156@nixpkgs.nixlore.dev>
+Message-ID: <367405.closed.1755443588@nixpkgs.nixlore.dev>
+In-Reply-To: <367405@nixpkgs.nixlore.dev>
+References: <367405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367405
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

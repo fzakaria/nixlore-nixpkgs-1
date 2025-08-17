@@ -1,27 +1,28 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildDenoPackage: init
-Date: Sun, 17 Aug 2025 09:11:17 +0000
-Message-ID: <419255.c3194248787@nixpkgs.nixlore.dev>
+Date: Sun, 17 Aug 2025 09:46:41 +0000
+Message-ID: <419255.c3194272091@nixpkgs.nixlore.dev>
 In-Reply-To: <419255@nixpkgs.nixlore.dev>
 References: <419255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419255#issuecomment-3194248787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419255#issuecomment-3194272091
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First of all, thank you for the huge amount of work you’ve put into this PR — it’s clear you’ve invested a lot of thought and effort. What I’m saying below comes from a place of support for this PR.
+Looking at the [architecture graph](
+https://github.com/NixOS/nixpkgs/blob/bd54b5e47f0a7858336b38fa30aaea7541841eb5/pkgs/build-support/deno/fetch-deno-deps/generic-fetcher-architecture-docs.md) i have a few immediate questions:
 
-That said, a PR of this size is very challenging for us to review effectively. Even with its good documentation, 5k lines of code in one go is almost unreviewable, and it increases the risk of bugs slipping in unnoticed. For us to maintain quality, we really need changes to be structured in smaller chunks.
+- Does this PR introduce two different lockfile transformers and two different fetchers?
+- ~Why is the architecture document not part of this PR? Including it here would make it much easier for us (and future maintainers) to understand and maintain the builder, rather than having the plan only in a separate commit on your fork.~
 
-You mentioned that the build helper needs all the pieces to function and has only e2e tests — but from our perspective, this suggests the code could benefit from more modularity. Smaller, well-defined units with corresponding unit tests would not only make it easier for us to review but also make the system more maintainable in the long term.
+- I find the build/eval-time line a bit confusing — though this may just be a matter of taste. Could you clarify how you see that boundary?
 
-One possible path would be:
+- What do you mean by “Nix realm”?
+- What is `common lockfile` is that a custom format just for this pr? Sounds like the transformer(s) could have a spec. and unit tests.
+- Some terms would benefit from clarity. I.e. `dependency cache` -> is this the deno cache?
+- You could make all term specific to your problem, `language-package-manager` -> `deno`. finding a generic abstraction for all problems of the same kind is not necessarily a concern for this pr.
 
-- Extract the documentation as its own PR (as you suggested).
-- Break the implementation into logical modules that can be tested and merged independently. (seems the architecture was planned in a modular manner after all)
-- Start with the core building block(s), with unit tests, and then layer additional functionality in follow-up PRs.
-
-If we can break this into smaller pieces, it’ll make it much easier for the community to give it the review it deserves and get it merged faster.
+~Also, since we’re actively discussing the design doc, it feels like it really should be added to this PR so the implementation and its rationale live together.~ EDIT: just realized the file was there, i just happened to scroll over it in the long list.

@@ -1,15 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-{meta,signal,whatsapp}: build with goolm
-Date: Mon, 09 Jun 2025 20:55:48 +0000
-Message-ID: <337571.c2957013376@nixpkgs.nixlore.dev>
-In-Reply-To: <337571@nixpkgs.nixlore.dev>
-References: <337571@nixpkgs.nixlore.dev>
+Subject: Re: Package request: plutolang
+Date: Sun, 17 Aug 2025 14:52:45 +0000
+Message-ID: <338035.closed.1755442365@nixpkgs.nixlore.dev>
+In-Reply-To: <338035@nixpkgs.nixlore.dev>
+References: <338035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337571#issuecomment-2957013376
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338035
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Appears its still broken.
+Closed as not planned.

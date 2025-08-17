@@ -1,17 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "ananthb" <ananthb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib/types.nix: implement getSubOptions for either
-Date: Sun, 17 Aug 2025 10:17:24 +0000
-Message-ID: <422272.r3126286141@nixpkgs.nixlore.dev>
-In-Reply-To: <422272@nixpkgs.nixlore.dev>
-References: <422272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
+Date: Sun, 17 Aug 2025 10:23:06 +0000
+Message-ID: <422479.rc2280820193@nixpkgs.nixlore.dev>
+In-Reply-To: <422479.rc2232865862@nixpkgs.nixlore.dev>
+References: <422479@nixpkgs.nixlore.dev> <422479.rc2232865862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272#pullrequestreview-3126286141
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#discussion_r2280820193
+X-GitHub-Login: ananthb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/home-assistant/custom-components/miraie/package.nix b/pkgs/servers/home-assistant/custom-components/miraie/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  dependencies = [
+> +    miraie-ac
+> +    aiomqtt
+> +  ];
+> +
+> +  pythonRemoveDeps = [ "asyncio" ];
+> +
+> +
 
-Could you split the changes in types.nix and non-lib related things into a speerate PR? I.e. the fixes on some modules should be seperated. This is a common practise for us to avoid mixing lib changes with nixos fixes. I'll spend a bit more time these days looking at this. I fear that the changes in nixos might be due to a breaking change in the either type. Which me must preserve for downstream users. Moving the lib change out of this PR would make it more clear to us.
+@mweinelt I've pulled the new upstream release that fixes this.

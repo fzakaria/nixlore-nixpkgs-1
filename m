@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mrustc: 0.10.1 -> 0.11.2
-Date: Sat, 16 Aug 2025 23:03:40 +0000
-Message-ID: <375039.c3193954680@nixpkgs.nixlore.dev>
-In-Reply-To: <375039@nixpkgs.nixlore.dev>
-References: <375039@nixpkgs.nixlore.dev>
+Subject: Re: Package request: blue
+Date: Sun, 17 Aug 2025 15:16:37 +0000
+Message-ID: <374699.closed.1755443797@nixpkgs.nixlore.dev>
+In-Reply-To: <374699@nixpkgs.nixlore.dev>
+References: <374699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375039#issuecomment-3193954680
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374699
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah let me look into that once I have some time. I think the bootstrap derivation is the real important part of what's here so I want to make sure it keeps working. I was able to update the no-download patch pretty easily, hopefully the bootstrap itself will go smoothly.
+Closed as not planned.

@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add astronvim plugins
-Date: Mon, 21 Jul 2025 05:02:31 +0000
-Message-ID: <368283.c3095220054@nixpkgs.nixlore.dev>
-In-Reply-To: <368283@nixpkgs.nixlore.dev>
-References: <368283@nixpkgs.nixlore.dev>
+Subject: Re: Package request: offload clang offloading support
+Date: Sun, 17 Aug 2025 15:13:09 +0000
+Message-ID: <368099.closed.1755443589@nixpkgs.nixlore.dev>
+In-Reply-To: <368099@nixpkgs.nixlore.dev>
+References: <368099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368283#issuecomment-3095220054
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368099
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Where can I find this astronvim template? It would be nice to habe some documentation how to use this?
-
-git clone https://github.com/AstroNvim/template
+Closed as not planned.

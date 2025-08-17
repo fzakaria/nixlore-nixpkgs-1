@@ -1,17 +1,31 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "jskrzypek" <jskrzypek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nosql-booster: 8.1.9 -> 10.0.0
-Date: Sat, 16 Aug 2025 15:48:35 +0000
-Message-ID: <398820.r3125917157@nixpkgs.nixlore.dev>
-In-Reply-To: <398820@nixpkgs.nixlore.dev>
-References: <398820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] void-editor: init at 1.9.30001
+Date: Sun, 17 Aug 2025 15:35:34 +0000
+Message-ID: <398996.rc2280925902@nixpkgs.nixlore.dev>
+In-Reply-To: <398996.rc2280067348@nixpkgs.nixlore.dev>
+References: <398996@nixpkgs.nixlore.dev> <398996.rc2280067348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398820#pullrequestreview-3125917157
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398996#discussion_r2280925902
+X-GitHub-Login: jskrzypek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/vo/void-editor/package.nix b/pkgs/by-name/vo/void-editor/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +  tests = nixosTests.vscodium;
+> +
+> +  updateScript = ./update-void-editor.sh;
+> +
+> +  meta = with lib; {
+> +    description = ''
+> +      Void is the open-source Cursor alternative.
+> +    '';
 
-Looks like the commit you wish to merge is to init the package at 8.1.9, not to upgrade the package to 10.0.0.
+I'm pretty sure that's needed for the license line below:
+
+```
+    license = licenses.apsl20;
+```

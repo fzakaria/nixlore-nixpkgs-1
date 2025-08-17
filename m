@@ -1,15 +1,15 @@
-From: "luna-spirito" <luna-spirito@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix modrinth-app for non-GTK
-Date: Wed, 13 Aug 2025 15:40:59 +0000
-Message-ID: <382436.closed.1755099659@nixpkgs.nixlore.dev>
-In-Reply-To: <382436@nixpkgs.nixlore.dev>
-References: <382436@nixpkgs.nixlore.dev>
+Subject: Re: Package request: eclipse-tracecompass
+Date: Sun, 17 Aug 2025 15:19:13 +0000
+Message-ID: <382144.closed.1755443953@nixpkgs.nixlore.dev>
+In-Reply-To: <382144@nixpkgs.nixlore.dev>
+References: <382144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382436
-X-GitHub-Login: luna-spirito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382144
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

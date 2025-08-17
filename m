@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.hipcub: 6.0.2 -> 6.2.4
-Date: Mon, 24 Mar 2025 20:17:25 +0000
-Message-ID: <305561.closed.1742847445@nixpkgs.nixlore.dev>
-In-Reply-To: <305561@nixpkgs.nixlore.dev>
-References: <305561@nixpkgs.nixlore.dev>
+Subject: Re: Package request: salt-api within salt
+Date: Sun, 17 Aug 2025 14:38:54 +0000
+Message-ID: <305786.closed.1755441534@nixpkgs.nixlore.dev>
+In-Reply-To: <305786@nixpkgs.nixlore.dev>
+References: <305786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305561
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305786
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

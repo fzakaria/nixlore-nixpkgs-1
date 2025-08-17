@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: regexxer
-Date: Sun, 17 Aug 2025 15:16:37 +0000
-Message-ID: <376181.closed.1755443797@nixpkgs.nixlore.dev>
-In-Reply-To: <376181@nixpkgs.nixlore.dev>
-References: <376181@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sqlif
+Date: Sun, 17 Aug 2025 15:16:38 +0000
+Message-ID: <376348.closed.1755443798@nixpkgs.nixlore.dev>
+In-Reply-To: <376348@nixpkgs.nixlore.dev>
+References: <376348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376348
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

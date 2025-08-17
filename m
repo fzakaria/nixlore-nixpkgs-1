@@ -1,15 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-lpmd: init at 0.0.8
-Date: Wed, 16 Jul 2025 20:29:04 +0000
-Message-ID: <349198.closed.1752697744@nixpkgs.nixlore.dev>
-In-Reply-To: <349198@nixpkgs.nixlore.dev>
-References: <349198@nixpkgs.nixlore.dev>
+Subject: Re: Package request: onetimesecret
+Date: Sun, 17 Aug 2025 14:56:46 +0000
+Message-ID: <349092.closed.1755442606@nixpkgs.nixlore.dev>
+In-Reply-To: <349092@nixpkgs.nixlore.dev>
+References: <349092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349198
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349092
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

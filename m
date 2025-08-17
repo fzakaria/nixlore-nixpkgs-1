@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdpls: init at unstable-2025-08-06
-Date: Tue, 05 Aug 2025 12:46:56 +0000
-Message-ID: <374108.r3088125577@nixpkgs.nixlore.dev>
-In-Reply-To: <374108@nixpkgs.nixlore.dev>
-References: <374108@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Moves
+Date: Sun, 17 Aug 2025 15:16:36 +0000
+Message-ID: <374266.closed.1755443796@nixpkgs.nixlore.dev>
+In-Reply-To: <374266@nixpkgs.nixlore.dev>
+References: <374266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374108#pullrequestreview-3088125577
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374266
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If update the `src.rev` to latest, the license can also be updated
+Closed as not planned.

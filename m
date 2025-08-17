@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pytest-docker
+Subject: Re: Package request: xbvr
 Date: Sun, 17 Aug 2025 14:50:43 +0000
-Message-ID: <331323.closed.1755442243@nixpkgs.nixlore.dev>
-In-Reply-To: <331323@nixpkgs.nixlore.dev>
-References: <331323@nixpkgs.nixlore.dev>
+Message-ID: <331493.closed.1755442243@nixpkgs.nixlore.dev>
+In-Reply-To: <331493@nixpkgs.nixlore.dev>
+References: <331493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331493
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

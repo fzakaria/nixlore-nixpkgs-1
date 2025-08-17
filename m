@@ -1,15 +1,15 @@
-From: "bittner" <bittner@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lucas-chess
-Date: Thu, 07 Aug 2025 14:44:14 +0000
-Message-ID: <303420.c3164494671@nixpkgs.nixlore.dev>
-In-Reply-To: <303420@nixpkgs.nixlore.dev>
-References: <303420@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Upnote
+Date: Sun, 17 Aug 2025 14:38:53 +0000
+Message-ID: <303191.closed.1755441533@nixpkgs.nixlore.dev>
+In-Reply-To: <303191@nixpkgs.nixlore.dev>
+References: <303191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303420#issuecomment-3164494671
-X-GitHub-Login: bittner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303191
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoever can add labels: The related technology is Python.
+Closed as not planned.

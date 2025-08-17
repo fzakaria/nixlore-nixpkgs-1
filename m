@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Filebot: replace libmediainfo with working version
-Date: Thu, 31 Jul 2025 19:34:39 +0000
-Message-ID: <345071.closed.1753990479@nixpkgs.nixlore.dev>
-In-Reply-To: <345071@nixpkgs.nixlore.dev>
-References: <345071@nixpkgs.nixlore.dev>
+Subject: Re: Package request: data-migration-desktop-tool
+Date: Sun, 17 Aug 2025 14:56:43 +0000
+Message-ID: <345066.closed.1755442603@nixpkgs.nixlore.dev>
+In-Reply-To: <345066@nixpkgs.nixlore.dev>
+References: <345066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345071
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345066
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

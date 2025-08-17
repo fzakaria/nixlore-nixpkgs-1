@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open-WebUI: ffmpeg issue
-Date: Mon, 19 May 2025 13:17:41 +0000
-Message-ID: <335985.closed.1747660661@nixpkgs.nixlore.dev>
-In-Reply-To: <335985@nixpkgs.nixlore.dev>
-References: <335985@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Vichan
+Date: Sun, 17 Aug 2025 14:52:44 +0000
+Message-ID: <336051.closed.1755442364@nixpkgs.nixlore.dev>
+In-Reply-To: <336051@nixpkgs.nixlore.dev>
+References: <336051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335985
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336051
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

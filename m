@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: turbowarp-desktop
+Subject: Re: Package request: aicommits
 Date: Sun, 17 Aug 2025 15:00:41 +0000
-Message-ID: <354104.closed.1755442841@nixpkgs.nixlore.dev>
-In-Reply-To: <354104@nixpkgs.nixlore.dev>
-References: <354104@nixpkgs.nixlore.dev>
+Message-ID: <354179.closed.1755442841@nixpkgs.nixlore.dev>
+In-Reply-To: <354179@nixpkgs.nixlore.dev>
+References: <354179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354179
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

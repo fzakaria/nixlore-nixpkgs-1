@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: xbvr
-Date: Sun, 17 Aug 2025 14:50:43 +0000
-Message-ID: <331493.closed.1755442243@nixpkgs.nixlore.dev>
-In-Reply-To: <331493@nixpkgs.nixlore.dev>
-References: <331493@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ezytdl
+Date: Sun, 17 Aug 2025 14:50:44 +0000
+Message-ID: <331509.closed.1755442244@nixpkgs.nixlore.dev>
+In-Reply-To: <331509@nixpkgs.nixlore.dev>
+References: <331509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331509
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

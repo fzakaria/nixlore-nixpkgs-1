@@ -1,19 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: declare ignore patterns (resolves #268282)
-Date: Sun, 17 Aug 2025 12:22:49 +0000
-Message-ID: <353770.r3126320712@nixpkgs.nixlore.dev>
-In-Reply-To: <353770@nixpkgs.nixlore.dev>
-References: <353770@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nrwl.angular-console
+Date: Sun, 17 Aug 2025 15:00:40 +0000
+Message-ID: <353991.closed.1755442840@nixpkgs.nixlore.dev>
+In-Reply-To: <353991@nixpkgs.nixlore.dev>
+References: <353991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353770#pullrequestreview-3126320712
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353991
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+Closed as not planned.

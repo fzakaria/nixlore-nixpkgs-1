@@ -1,13 +1,13 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add service config for hayabusa
-Date: Sun, 17 Aug 2025 00:15:51 +0000
-Message-ID: <381971.rc2280655409@nixpkgs.nixlore.dev>
+Date: Sun, 17 Aug 2025 00:20:42 +0000
+Message-ID: <381971.rc2280660325@nixpkgs.nixlore.dev>
 In-Reply-To: <381971.rc2280653085@nixpkgs.nixlore.dev>
 References: <381971@nixpkgs.nixlore.dev> <381971.rc2280653085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381971#discussion_r2280655409
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381971#discussion_r2280660325
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +          Type = "simple";
 > +          ExecStart = "${cfg.package}/bin/hayabusa ${cfg.flags}";
 
-Did you remove flags?
+Whhops, not removing the flag
+```suggestion
+          ExecStart = "${lib.getExe cfg.package} ${cfg.flags}";
+```

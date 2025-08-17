@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwknop: pull fix snprintf buffer length when using gpg
-Date: Mon, 09 Jun 2025 01:18:38 +0000
-Message-ID: <281409.closed.1749431918@nixpkgs.nixlore.dev>
-In-Reply-To: <281409@nixpkgs.nixlore.dev>
-References: <281409@nixpkgs.nixlore.dev>
+Subject: Re: Package request: source-to-image
+Date: Sun, 17 Aug 2025 14:31:51 +0000
+Message-ID: <281136.closed.1755441111@nixpkgs.nixlore.dev>
+In-Reply-To: <281136@nixpkgs.nixlore.dev>
+References: <281136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281409
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281136
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

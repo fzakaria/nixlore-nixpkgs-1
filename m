@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multiout: add output{static,include}
-Date: Thu, 10 Jul 2025 17:31:42 +0000
-Message-ID: <328888.c3058330677@nixpkgs.nixlore.dev>
-In-Reply-To: <328888@nixpkgs.nixlore.dev>
-References: <328888@nixpkgs.nixlore.dev>
+Subject: Re: Package request: prettier-plugin-java
+Date: Sun, 17 Aug 2025 14:50:42 +0000
+Message-ID: <328574.closed.1755442242@nixpkgs.nixlore.dev>
+In-Reply-To: <328574@nixpkgs.nixlore.dev>
+References: <328574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328888#issuecomment-3058330677
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328574
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an aside, any chance you'd want to add the corresponding `lib.get*` functions with this PR?
+Closed as not planned.

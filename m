@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix help links mangled
-Date: Mon, 28 Jul 2025 17:22:20 +0000
-Message-ID: <355548.closed.1753723340@nixpkgs.nixlore.dev>
-In-Reply-To: <355548@nixpkgs.nixlore.dev>
-References: <355548@nixpkgs.nixlore.dev>
+Subject: Re: Package request: unburden-home-dir
+Date: Sun, 17 Aug 2025 15:00:42 +0000
+Message-ID: <355358.closed.1755442842@nixpkgs.nixlore.dev>
+In-Reply-To: <355358@nixpkgs.nixlore.dev>
+References: <355358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355548
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355358
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

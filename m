@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: loops-server
+Subject: Re: Package request: python313Packages.jinjax
 Date: Sun, 17 Aug 2025 15:19:08 +0000
-Message-ID: <379152.closed.1755443948@nixpkgs.nixlore.dev>
-In-Reply-To: <379152@nixpkgs.nixlore.dev>
-References: <379152@nixpkgs.nixlore.dev>
+Message-ID: <379399.closed.1755443948@nixpkgs.nixlore.dev>
+In-Reply-To: <379399@nixpkgs.nixlore.dev>
+References: <379399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379399
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

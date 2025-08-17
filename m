@@ -1,27 +1,17 @@
-From: "oynqr" <oynqr@users.noreply.github.com>
+From: "zorrobert" <zorrobert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Thu, 14 Aug 2025 10:35:41 +0000
-Message-ID: <354032.rc2276247754@nixpkgs.nixlore.dev>
-In-Reply-To: <354032.rc2272427691@nixpkgs.nixlore.dev>
-References: <354032@nixpkgs.nixlore.dev> <354032.rc2272427691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: declare ignore patterns (resolves #268282)
+Date: Sun, 17 Aug 2025 12:14:31 +0000
+Message-ID: <353770.c3194347249@nixpkgs.nixlore.dev>
+In-Reply-To: <353770@nixpkgs.nixlore.dev>
+References: <353770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#discussion_r2276247754
-X-GitHub-Login: oynqr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353770#issuecomment-3194347249
+X-GitHub-Login: zorrobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird/management.nix b/nixos/modules/services/networking/netbird/management.nix
-> @@ -220,95 +222,92 @@ in
-> [...]
-> +          TrustedPeers = [ "0.0.0.0/0" ];
-> +        };
->  
-> -          Datadir = "''${stateDir}/data";
-> -          DataStoreEncryptionKey = "genEVP6j/Yp2EeVujm0zgqXrRos29dQkpvX0hHdEUlQ=";
-> -          StoreConfig = { Engine = "sqlite"; };
-> +        Datadir = "${stateDir}/data";
-> +        DataStoreEncryptionKey = "genEVP6j/Yp2EeVujm0zgqXrRos29dQkpvX0hHdEUlQ=";
-
-NetBird already natively supports loading this encryption key from a file, with `DataStoreEncryptionKey._secret` set to an arbitrary path.
+Hi, sorry to bother you, but I wanted to ask for someone to review or merge this PR. If you have questions I'll try my best to answer them and make the changes needed to get this merged.
+If you don't have the time to review/merge right now that's fine, I just wanted to ask for an update since the PR has been open for some time now.
+@ck3d @itepastra @Jayman2000 @h33p @jfly @bjornfor

@@ -1,15 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nat: Add hairpin functionality for dmz host
-Date: Fri, 08 Aug 2025 16:17:54 +0000
-Message-ID: <315974.c3168491403@nixpkgs.nixlore.dev>
-In-Reply-To: <315974@nixpkgs.nixlore.dev>
-References: <315974@nixpkgs.nixlore.dev>
+Subject: Re: Package request: simp
+Date: Sun, 17 Aug 2025 14:44:42 +0000
+Message-ID: <315819.closed.1755441882@nixpkgs.nixlore.dev>
+In-Reply-To: <315819@nixpkgs.nixlore.dev>
+References: <315819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315974#issuecomment-3168491403
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315819
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile, I changed from a DMZ host to just forwarding some ports. I tested the forwarding and in that setup it already works fine.
+Closed as not planned.

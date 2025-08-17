@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nrwl.angular-console
-Date: Sun, 17 Aug 2025 15:00:40 +0000
-Message-ID: <353991.closed.1755442840@nixpkgs.nixlore.dev>
-In-Reply-To: <353991@nixpkgs.nixlore.dev>
-References: <353991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runc: 1.1.15 -> 1.3.0
+Date: Sun, 17 Aug 2025 20:16:51 +0000
+Message-ID: <353610.c3194627153@nixpkgs.nixlore.dev>
+In-Reply-To: <353610@nixpkgs.nixlore.dev>
+References: <353610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353991
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353610#issuecomment-3194627153
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Is there any reason that this wouldn't get merged?

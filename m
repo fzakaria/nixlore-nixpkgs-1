@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: allow user to provide version info
-Date: Sun, 10 Aug 2025 21:10:30 +0000
-Message-ID: <376435.c3172893797@nixpkgs.nixlore.dev>
-In-Reply-To: <376435@nixpkgs.nixlore.dev>
-References: <376435@nixpkgs.nixlore.dev>
+Subject: Re: Package request: uno-calculator
+Date: Sun, 17 Aug 2025 15:16:37 +0000
+Message-ID: <376109.closed.1755443797@nixpkgs.nixlore.dev>
+In-Reply-To: <376109@nixpkgs.nixlore.dev>
+References: <376109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376435#issuecomment-3172893797
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376109
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mandatory biannual maintainer ping
-@rafaelrc7
-@herberteuler
+Closed as not planned.

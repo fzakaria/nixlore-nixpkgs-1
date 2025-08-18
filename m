@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ruptime
-Date: Mon, 18 Aug 2025 11:15:54 +0000
-Message-ID: <357363.c3196226535@nixpkgs.nixlore.dev>
-In-Reply-To: <357363@nixpkgs.nixlore.dev>
-References: <357363@nixpkgs.nixlore.dev>
+Subject: Re: Package request: agentql
+Date: Mon, 18 Aug 2025 11:15:55 +0000
+Message-ID: <357328.c3196226600@nixpkgs.nixlore.dev>
+In-Reply-To: <357328@nixpkgs.nixlore.dev>
+References: <357328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357363#issuecomment-3196226535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357328#issuecomment-3196226600
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

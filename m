@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: villas-web
+Subject: Re: Package request: villas-controller
 Date: Mon, 18 Aug 2025 11:16:24 +0000
-Message-ID: <345471.c3196228119@nixpkgs.nixlore.dev>
-In-Reply-To: <345471@nixpkgs.nixlore.dev>
-References: <345471@nixpkgs.nixlore.dev>
+Message-ID: <345472.c3196228088@nixpkgs.nixlore.dev>
+In-Reply-To: <345472@nixpkgs.nixlore.dev>
+References: <345472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345471#issuecomment-3196228119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345472#issuecomment-3196228088
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

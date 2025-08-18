@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python311Packages.g4f
-Date: Mon, 18 Aug 2025 11:16:39 +0000
-Message-ID: <340014.c3196228870@nixpkgs.nixlore.dev>
-In-Reply-To: <340014@nixpkgs.nixlore.dev>
-References: <340014@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Haptic
+Date: Mon, 18 Aug 2025 11:16:40 +0000
+Message-ID: <339853.c3196228901@nixpkgs.nixlore.dev>
+In-Reply-To: <339853@nixpkgs.nixlore.dev>
+References: <339853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340014#issuecomment-3196228870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339853#issuecomment-3196228901
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ceb2txt
-Date: Mon, 18 Aug 2025 11:29:33 +0000
-Message-ID: <293030.c3196265894@nixpkgs.nixlore.dev>
-In-Reply-To: <293030@nixpkgs.nixlore.dev>
-References: <293030@nixpkgs.nixlore.dev>
+Subject: Re: Package request: abyss
+Date: Mon, 18 Aug 2025 11:29:35 +0000
+Message-ID: <292602.c3196265990@nixpkgs.nixlore.dev>
+In-Reply-To: <292602@nixpkgs.nixlore.dev>
+References: <292602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293030#issuecomment-3196265894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292602#issuecomment-3196265990
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

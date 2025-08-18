@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vscode-extensions.stmicroelectronics.stm32-vscode-extension
-Date: Mon, 18 Aug 2025 11:15:14 +0000
-Message-ID: <371374.c3196224631@nixpkgs.nixlore.dev>
-In-Reply-To: <371374@nixpkgs.nixlore.dev>
-References: <371374@nixpkgs.nixlore.dev>
+Subject: Re: Package request: clice
+Date: Mon, 18 Aug 2025 11:15:15 +0000
+Message-ID: <371320.c3196224663@nixpkgs.nixlore.dev>
+In-Reply-To: <371320@nixpkgs.nixlore.dev>
+References: <371320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371374#issuecomment-3196224631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371320#issuecomment-3196224663
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

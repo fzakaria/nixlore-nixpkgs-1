@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: xfce4-appmenu-plugin
+Subject: Re: Package request: pkgs.tree-sitter-grammars.tree-sitter-rson
 Date: Mon, 18 Aug 2025 11:14:44 +0000
-Message-ID: <381600.c3196223240@nixpkgs.nixlore.dev>
-In-Reply-To: <381600@nixpkgs.nixlore.dev>
-References: <381600@nixpkgs.nixlore.dev>
+Message-ID: <381682.c3196223212@nixpkgs.nixlore.dev>
+In-Reply-To: <381682@nixpkgs.nixlore.dev>
+References: <381682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381600#issuecomment-3196223240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381682#issuecomment-3196223212
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

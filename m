@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: forth-lsp
+Subject: Re: Package request: circom-lsp
 Date: Mon, 18 Aug 2025 11:14:41 +0000
-Message-ID: <381733.c3196223103@nixpkgs.nixlore.dev>
-In-Reply-To: <381733@nixpkgs.nixlore.dev>
-References: <381733@nixpkgs.nixlore.dev>
+Message-ID: <381746.c3196223060@nixpkgs.nixlore.dev>
+In-Reply-To: <381746@nixpkgs.nixlore.dev>
+References: <381746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381733#issuecomment-3196223103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381746#issuecomment-3196223060
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

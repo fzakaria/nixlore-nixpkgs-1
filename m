@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: antifennel
+Subject: Re: Package request: sgcc_electricity
 Date: Mon, 18 Aug 2025 11:15:34 +0000
-Message-ID: <366330.c3196225582@nixpkgs.nixlore.dev>
-In-Reply-To: <366330@nixpkgs.nixlore.dev>
-References: <366330@nixpkgs.nixlore.dev>
+Message-ID: <366431.c3196225548@nixpkgs.nixlore.dev>
+In-Reply-To: <366431@nixpkgs.nixlore.dev>
+References: <366431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366330#issuecomment-3196225582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366431#issuecomment-3196225548
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

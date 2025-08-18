@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: crave
-Date: Mon, 18 Aug 2025 11:30:23 +0000
-Message-ID: <280385.c3196268426@nixpkgs.nixlore.dev>
-In-Reply-To: <280385@nixpkgs.nixlore.dev>
-References: <280385@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Python package labjack-ljm
+Date: Mon, 18 Aug 2025 11:30:25 +0000
+Message-ID: <280157.c3196268498@nixpkgs.nixlore.dev>
+In-Reply-To: <280157@nixpkgs.nixlore.dev>
+References: <280157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280385#issuecomment-3196268426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280157#issuecomment-3196268498
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

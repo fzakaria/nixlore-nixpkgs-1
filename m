@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python311.propcache
-Date: Mon, 18 Aug 2025 11:16:01 +0000
-Message-ID: <354288.c3196226960@nixpkgs.nixlore.dev>
-In-Reply-To: <354288@nixpkgs.nixlore.dev>
-References: <354288@nixpkgs.nixlore.dev>
+Subject: Re: Package request: aicommits
+Date: Mon, 18 Aug 2025 11:16:02 +0000
+Message-ID: <354179.c3196227008@nixpkgs.nixlore.dev>
+In-Reply-To: <354179@nixpkgs.nixlore.dev>
+References: <354179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354288#issuecomment-3196226960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354179#issuecomment-3196227008
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

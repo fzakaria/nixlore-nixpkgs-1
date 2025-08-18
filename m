@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: MySQL++
-Date: Mon, 18 Aug 2025 11:29:57 +0000
-Message-ID: <286826.c3196267269@nixpkgs.nixlore.dev>
-In-Reply-To: <286826@nixpkgs.nixlore.dev>
-References: <286826@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wf-gsettings
+Date: Mon, 18 Aug 2025 11:29:58 +0000
+Message-ID: <286711.c3196267334@nixpkgs.nixlore.dev>
+In-Reply-To: <286711@nixpkgs.nixlore.dev>
+References: <286711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286826#issuecomment-3196267269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286711#issuecomment-3196267334
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

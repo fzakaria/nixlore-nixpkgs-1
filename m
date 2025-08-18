@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: crater
-Date: Mon, 18 Aug 2025 11:15:11 +0000
-Message-ID: <371834.c3196224484@nixpkgs.nixlore.dev>
-In-Reply-To: <371834@nixpkgs.nixlore.dev>
-References: <371834@nixpkgs.nixlore.dev>
+Subject: Re: Package request: go-smb2
+Date: Mon, 18 Aug 2025 11:15:12 +0000
+Message-ID: <371822.c3196224527@nixpkgs.nixlore.dev>
+In-Reply-To: <371822@nixpkgs.nixlore.dev>
+References: <371822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371834#issuecomment-3196224484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371822#issuecomment-3196224527
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vuetify
-Date: Mon, 18 Aug 2025 11:16:44 +0000
-Message-ID: <338141.c3196229109@nixpkgs.nixlore.dev>
-In-Reply-To: <338141@nixpkgs.nixlore.dev>
-References: <338141@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Navicat Premium Lite
+Date: Mon, 18 Aug 2025 11:16:45 +0000
+Message-ID: <338104.c3196229149@nixpkgs.nixlore.dev>
+In-Reply-To: <338104@nixpkgs.nixlore.dev>
+References: <338104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338141#issuecomment-3196229109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338104#issuecomment-3196229149
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

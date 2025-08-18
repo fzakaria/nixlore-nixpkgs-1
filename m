@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kodiPackages.pluto-tv
-Date: Mon, 18 Aug 2025 11:30:49 +0000
-Message-ID: <274152.c3196269609@nixpkgs.nixlore.dev>
-In-Reply-To: <274152@nixpkgs.nixlore.dev>
-References: <274152@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vimPlugins.competitest-nvim
+Date: Mon, 18 Aug 2025 11:30:51 +0000
+Message-ID: <274060.c3196269691@nixpkgs.nixlore.dev>
+In-Reply-To: <274060@nixpkgs.nixlore.dev>
+References: <274060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274152#issuecomment-3196269609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274060#issuecomment-3196269691
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

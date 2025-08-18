@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OWASP dependency-check-cli
+Subject: Re: Package request: calm
 Date: Mon, 18 Aug 2025 11:15:36 +0000
-Message-ID: <365189.c3196225666@nixpkgs.nixlore.dev>
-In-Reply-To: <365189@nixpkgs.nixlore.dev>
-References: <365189@nixpkgs.nixlore.dev>
+Message-ID: <365322.c3196225640@nixpkgs.nixlore.dev>
+In-Reply-To: <365322@nixpkgs.nixlore.dev>
+References: <365322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365189#issuecomment-3196225666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365322#issuecomment-3196225640
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,21 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proper channel for requesting new packages?
-Date: Mon, 18 Aug 2025 15:03:25 +0000
-Message-ID: <425040.c3197303518@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 15:07:19 +0000
+Message-ID: <425040.c3197317327@nixpkgs.nixlore.dev>
 In-Reply-To: <425040@nixpkgs.nixlore.dev>
 References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3197303518
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3197317327
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> anecdotally, from my own experience i would consider "In practice it doesn't" a glass-half-empty take.
+@wolfgangwalther thanks for thinking along - repology does seem like an interesting direction for future solutions to the notification use-case.
 
-I agree that people do often create packages in response to package requests.
+i found [repology's api](https://repology.org/api/v1) documents an endpoint allowing to filter by repo and project, resulting in `{}` vs non-empty JSON responses for [existing](https://repology.org/api/v1/projects/?inrepo=nix_unstable&search=lolcat) vs [non-existant](https://repology.org/api/v1/projects/?inrepo=nix_unstable&search=barfoo) packages.
 
-Unfortunately what seems rare is for people to do *ongoing maintenance* in response to package requests, and a package that gets added once and then not maintained in the future – because the contributor was trying to fulfil package requests rather than concentration on software they care about – is bad for the project and a dynamic that spawned the original PR in the first place due to the mixed messages we were sending.
+while they document a rate limit of 1 second between requests, i guess it should be usable somehow, perhaps not unlike how the [PR tracker](https://nixpk.gs/pr-tracker.html) built a front-end around which branches a given PR has hit.
 
-I feel this thread is going in circles and recapitulating a lot of the issues that were discussed extensively on the PR and earlier on this issue. I encourage people to read the entire discussion before commenting, because I worry it will go in circles forever…
+edit: repology [seems to](https://github.com/repology/repology-updater/blob/master/repos.d/nixos.yaml) take their info from our [`packages.json.br`](https://channels.nixos.org/nixos-unstable/packages.json.br), which maybe then seems like an interesting source for a front-end to track availability for given package names as well.
+
+edit 2: a check one could locally automate might be using the likes of [`nix-search`](https://github.com/diamondburned/nix-search), checking for (non)-empty output on a given query.
+
+edit 3: in retrospect, the above seem maybe more blunt than issues/PRs, so i'm not sure i really know of a better solution yet.

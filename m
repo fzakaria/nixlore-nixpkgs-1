@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ime messenger
-Date: Mon, 18 Aug 2025 11:29:45 +0000
-Message-ID: <289238.c3196266740@nixpkgs.nixlore.dev>
-In-Reply-To: <289238@nixpkgs.nixlore.dev>
-References: <289238@nixpkgs.nixlore.dev>
+Subject: Re: Package request: MAXR (a turn based strategy game based on M.A.X.)
+Date: Mon, 18 Aug 2025 11:29:47 +0000
+Message-ID: <289221.c3196266817@nixpkgs.nixlore.dev>
+In-Reply-To: <289221@nixpkgs.nixlore.dev>
+References: <289221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289238#issuecomment-3196266740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289221#issuecomment-3196266817
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

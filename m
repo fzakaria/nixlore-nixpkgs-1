@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: perlPackages.Playwright
+Subject: Re: Package request: hashcrack
 Date: Mon, 18 Aug 2025 11:15:24 +0000
-Message-ID: <368626.c3196225122@nixpkgs.nixlore.dev>
-In-Reply-To: <368626@nixpkgs.nixlore.dev>
-References: <368626@nixpkgs.nixlore.dev>
+Message-ID: <368769.c3196225081@nixpkgs.nixlore.dev>
+In-Reply-To: <368769@nixpkgs.nixlore.dev>
+References: <368769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368626#issuecomment-3196225122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368769#issuecomment-3196225081
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

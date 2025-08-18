@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python311Packages.tensorflow-quantum
+Subject: Re: Package request: python312Packages.django-auth-ldap
 Date: Mon, 18 Aug 2025 11:15:50 +0000
-Message-ID: <358899.c3196226342@nixpkgs.nixlore.dev>
-In-Reply-To: <358899@nixpkgs.nixlore.dev>
-References: <358899@nixpkgs.nixlore.dev>
+Message-ID: <358942.c3196226303@nixpkgs.nixlore.dev>
+In-Reply-To: <358942@nixpkgs.nixlore.dev>
+References: <358942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358899#issuecomment-3196226342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358942#issuecomment-3196226303
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

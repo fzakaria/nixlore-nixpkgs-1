@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cudo-miner
-Date: Mon, 18 Aug 2025 11:16:55 +0000
-Message-ID: <333219.c3196229628@nixpkgs.nixlore.dev>
-In-Reply-To: <333219@nixpkgs.nixlore.dev>
-References: <333219@nixpkgs.nixlore.dev>
+Subject: Re: Package request: miniwebproxy
+Date: Mon, 18 Aug 2025 11:16:56 +0000
+Message-ID: <333077.c3196229703@nixpkgs.nixlore.dev>
+In-Reply-To: <333077@nixpkgs.nixlore.dev>
+References: <333077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333219#issuecomment-3196229628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333077#issuecomment-3196229703
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

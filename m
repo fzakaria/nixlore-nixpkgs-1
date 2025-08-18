@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: panaroo
-Date: Mon, 18 Aug 2025 11:29:06 +0000
-Message-ID: <299235.c3196264279@nixpkgs.nixlore.dev>
-In-Reply-To: <299235@nixpkgs.nixlore.dev>
-References: <299235@nixpkgs.nixlore.dev>
+Subject: Re: Package request: medaka
+Date: Mon, 18 Aug 2025 11:29:08 +0000
+Message-ID: <299234.c3196264371@nixpkgs.nixlore.dev>
+In-Reply-To: <299234@nixpkgs.nixlore.dev>
+References: <299234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299235#issuecomment-3196264279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299234#issuecomment-3196264371
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

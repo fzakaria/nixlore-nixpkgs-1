@@ -1,17 +1,19 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: glTF Transform CLI
-Date: Sun, 17 Aug 2025 17:50:59 +0000
-Message-ID: <358175.c3194550784@nixpkgs.nixlore.dev>
-In-Reply-To: <358175@nixpkgs.nixlore.dev>
-References: <358175@nixpkgs.nixlore.dev>
+Subject: Re: Package request: AmazonWebServices.amazon-q-vscode
+Date: Mon, 18 Aug 2025 11:15:52 +0000
+Message-ID: <358229.c3196226470@nixpkgs.nixlore.dev>
+In-Reply-To: <358229@nixpkgs.nixlore.dev>
+References: <358229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358175#issuecomment-3194550784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358229#issuecomment-3196226470
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can find the reason for closing in #425040 and my conclusion in https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3194402277.
+Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
 
-TDLR: This does **not** mean "we don't want this".
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+
+That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.

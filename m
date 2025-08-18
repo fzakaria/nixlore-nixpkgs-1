@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: BaCon (not the one currently there)
-Date: Mon, 18 Aug 2025 11:29:41 +0000
-Message-ID: <289872.c3196266550@nixpkgs.nixlore.dev>
-In-Reply-To: <289872@nixpkgs.nixlore.dev>
-References: <289872@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pinner
+Date: Mon, 18 Aug 2025 11:29:43 +0000
+Message-ID: <289846.c3196266644@nixpkgs.nixlore.dev>
+In-Reply-To: <289846@nixpkgs.nixlore.dev>
+References: <289846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289872#issuecomment-3196266550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289846#issuecomment-3196266644
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

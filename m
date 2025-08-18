@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: TresorIt (Cloud Storage Provider)
-Date: Mon, 18 Aug 2025 11:30:19 +0000
-Message-ID: <280794.c3196268259@nixpkgs.nixlore.dev>
-In-Reply-To: <280794@nixpkgs.nixlore.dev>
-References: <280794@nixpkgs.nixlore.dev>
+Subject: Re: Package request: IceDrive (Cloud Storage Provider)
+Date: Mon, 18 Aug 2025 11:30:21 +0000
+Message-ID: <280793.c3196268344@nixpkgs.nixlore.dev>
+In-Reply-To: <280793@nixpkgs.nixlore.dev>
+References: <280793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280794#issuecomment-3196268259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280793#issuecomment-3196268344
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

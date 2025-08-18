@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: protodep
-Date: Mon, 18 Aug 2025 11:30:30 +0000
-Message-ID: <279655.c3196268754@nixpkgs.nixlore.dev>
-In-Reply-To: <279655@nixpkgs.nixlore.dev>
-References: <279655@nixpkgs.nixlore.dev>
+Subject: Re: Package request: acer-predator-turbo-and-rgb-keyboard-linux-module
+Date: Mon, 18 Aug 2025 11:30:32 +0000
+Message-ID: <279605.c3196268827@nixpkgs.nixlore.dev>
+In-Reply-To: <279605@nixpkgs.nixlore.dev>
+References: <279605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279655#issuecomment-3196268754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279605#issuecomment-3196268827
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

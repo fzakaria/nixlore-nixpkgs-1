@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ezytdl
-Date: Mon, 18 Aug 2025 11:16:59 +0000
-Message-ID: <331509.c3196229806@nixpkgs.nixlore.dev>
-In-Reply-To: <331509@nixpkgs.nixlore.dev>
-References: <331509@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pytest-docker
+Date: Mon, 18 Aug 2025 11:17:00 +0000
+Message-ID: <331323.c3196229887@nixpkgs.nixlore.dev>
+In-Reply-To: <331323@nixpkgs.nixlore.dev>
+References: <331323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331509#issuecomment-3196229806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331323#issuecomment-3196229887
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: realtime - PostgreSQL Extension
-Date: Mon, 18 Aug 2025 11:30:02 +0000
-Message-ID: <285872.c3196267481@nixpkgs.nixlore.dev>
-In-Reply-To: <285872@nixpkgs.nixlore.dev>
-References: <285872@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ccipher
+Date: Mon, 18 Aug 2025 11:30:04 +0000
+Message-ID: <285678.c3196267557@nixpkgs.nixlore.dev>
+In-Reply-To: <285678@nixpkgs.nixlore.dev>
+References: <285678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285872#issuecomment-3196267481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285678#issuecomment-3196267557
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

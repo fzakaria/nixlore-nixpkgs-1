@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mediainfo-gui-qt
-Date: Mon, 18 Aug 2025 11:14:47 +0000
-Message-ID: <381188.c3196223352@nixpkgs.nixlore.dev>
-In-Reply-To: <381188@nixpkgs.nixlore.dev>
-References: <381188@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Eitaa Desktop
+Date: Mon, 18 Aug 2025 11:14:48 +0000
+Message-ID: <381144.c3196223382@nixpkgs.nixlore.dev>
+In-Reply-To: <381144@nixpkgs.nixlore.dev>
+References: <381144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381188#issuecomment-3196223352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381144#issuecomment-3196223382
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: opensearch-benchmark
-Date: Mon, 18 Aug 2025 11:17:06 +0000
-Message-ID: <324263.c3196230158@nixpkgs.nixlore.dev>
-In-Reply-To: <324263@nixpkgs.nixlore.dev>
-References: <324263@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SuperChic
+Date: Mon, 18 Aug 2025 11:17:07 +0000
+Message-ID: <324062.c3196230230@nixpkgs.nixlore.dev>
+In-Reply-To: <324062@nixpkgs.nixlore.dev>
+References: <324062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324263#issuecomment-3196230158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324062#issuecomment-3196230230
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libppd
-Date: Mon, 18 Aug 2025 11:17:23 +0000
-Message-ID: <313726.c3196231012@nixpkgs.nixlore.dev>
-In-Reply-To: <313726@nixpkgs.nixlore.dev>
-References: <313726@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pappl-retrofit
+Date: Mon, 18 Aug 2025 11:17:24 +0000
+Message-ID: <313723.c3196231042@nixpkgs.nixlore.dev>
+In-Reply-To: <313723@nixpkgs.nixlore.dev>
+References: <313723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313726#issuecomment-3196231012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313723#issuecomment-3196231042
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

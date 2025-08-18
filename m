@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: AmazonWebServices.amazon-q-vscode
+Subject: Re: Package request: vscode-extensions.phil294.git-log--graph
 Date: Mon, 18 Aug 2025 11:15:52 +0000
-Message-ID: <358229.c3196226470@nixpkgs.nixlore.dev>
-In-Reply-To: <358229@nixpkgs.nixlore.dev>
-References: <358229@nixpkgs.nixlore.dev>
+Message-ID: <358478.c3196226423@nixpkgs.nixlore.dev>
+In-Reply-To: <358478@nixpkgs.nixlore.dev>
+References: <358478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358229#issuecomment-3196226470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358478#issuecomment-3196226423
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

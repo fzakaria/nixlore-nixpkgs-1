@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nerdy.nvim
-Date: Mon, 18 Aug 2025 11:31:06 +0000
-Message-ID: <266460.c3196270428@nixpkgs.nixlore.dev>
-In-Reply-To: <266460@nixpkgs.nixlore.dev>
-References: <266460@nixpkgs.nixlore.dev>
+Subject: Re: Package request: astroalign
+Date: Mon, 18 Aug 2025 11:31:08 +0000
+Message-ID: <266137.c3196270498@nixpkgs.nixlore.dev>
+In-Reply-To: <266137@nixpkgs.nixlore.dev>
+References: <266137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266460#issuecomment-3196270428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266137#issuecomment-3196270498
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

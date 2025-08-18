@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ljm and ljm-full
-Date: Mon, 18 Aug 2025 11:30:27 +0000
-Message-ID: <280156.c3196268578@nixpkgs.nixlore.dev>
-In-Reply-To: <280156@nixpkgs.nixlore.dev>
-References: <280156@nixpkgs.nixlore.dev>
+Subject: Re: Package request: exodriver
+Date: Mon, 18 Aug 2025 11:30:28 +0000
+Message-ID: <280155.c3196268662@nixpkgs.nixlore.dev>
+In-Reply-To: <280155@nixpkgs.nixlore.dev>
+References: <280155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280156#issuecomment-3196268578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280155#issuecomment-3196268662
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

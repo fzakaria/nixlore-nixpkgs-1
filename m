@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Ticket Booth
-Date: Mon, 18 Aug 2025 11:16:53 +0000
-Message-ID: <333980.c3196229531@nixpkgs.nixlore.dev>
-In-Reply-To: <333980@nixpkgs.nixlore.dev>
-References: <333980@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pororoca
+Date: Mon, 18 Aug 2025 11:16:54 +0000
+Message-ID: <333898.c3196229557@nixpkgs.nixlore.dev>
+In-Reply-To: <333898@nixpkgs.nixlore.dev>
+References: <333898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333980#issuecomment-3196229531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333898#issuecomment-3196229557
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: CasaOS
-Date: Mon, 18 Aug 2025 11:15:38 +0000
-Message-ID: <364920.c3196225732@nixpkgs.nixlore.dev>
-In-Reply-To: <364920@nixpkgs.nixlore.dev>
-References: <364920@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Package_request:_=CE=BCBMSC?=
+Date: Mon, 18 Aug 2025 11:15:39 +0000
+Message-ID: <364810.c3196225759@nixpkgs.nixlore.dev>
+In-Reply-To: <364810@nixpkgs.nixlore.dev>
+References: <364810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364920#issuecomment-3196225732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364810#issuecomment-3196225759
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

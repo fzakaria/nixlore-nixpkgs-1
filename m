@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: talebook
-Date: Mon, 18 Aug 2025 11:17:04 +0000
-Message-ID: <325407.c3196230060@nixpkgs.nixlore.dev>
-In-Reply-To: <325407@nixpkgs.nixlore.dev>
-References: <325407@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vscode-extensions.stackbreak.comment-divider
+Date: Mon, 18 Aug 2025 11:17:05 +0000
+Message-ID: <325166.c3196230121@nixpkgs.nixlore.dev>
+In-Reply-To: <325166@nixpkgs.nixlore.dev>
+References: <325166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325407#issuecomment-3196230060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325166#issuecomment-3196230121
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

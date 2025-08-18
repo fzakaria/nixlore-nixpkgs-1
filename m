@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Pontoon
-Date: Mon, 18 Aug 2025 11:30:13 +0000
-Message-ID: <282328.c3196267940@nixpkgs.nixlore.dev>
-In-Reply-To: <282328@nixpkgs.nixlore.dev>
-References: <282328@nixpkgs.nixlore.dev>
+Subject: Re: Package request: spring-tool-suite
+Date: Mon, 18 Aug 2025 11:30:14 +0000
+Message-ID: <282280.c3196268023@nixpkgs.nixlore.dev>
+In-Reply-To: <282280@nixpkgs.nixlore.dev>
+References: <282280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282328#issuecomment-3196267940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282280#issuecomment-3196268023
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

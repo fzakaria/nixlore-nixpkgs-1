@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Cron-o-meter
-Date: Mon, 18 Aug 2025 11:29:05 +0000
-Message-ID: <299455.c3196264189@nixpkgs.nixlore.dev>
-In-Reply-To: <299455@nixpkgs.nixlore.dev>
-References: <299455@nixpkgs.nixlore.dev>
+Subject: Re: Package request: panaroo
+Date: Mon, 18 Aug 2025 11:29:06 +0000
+Message-ID: <299235.c3196264279@nixpkgs.nixlore.dev>
+In-Reply-To: <299235@nixpkgs.nixlore.dev>
+References: <299235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299455#issuecomment-3196264189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299235#issuecomment-3196264279
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

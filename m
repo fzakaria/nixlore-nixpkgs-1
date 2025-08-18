@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: KiCS2 (Curry)
-Date: Mon, 18 Aug 2025 11:30:42 +0000
-Message-ID: <277607.c3196269305@nixpkgs.nixlore.dev>
-In-Reply-To: <277607@nixpkgs.nixlore.dev>
-References: <277607@nixpkgs.nixlore.dev>
+Subject: Re: Package request: openandroidinstaller
+Date: Mon, 18 Aug 2025 11:30:44 +0000
+Message-ID: <277589.c3196269377@nixpkgs.nixlore.dev>
+In-Reply-To: <277589@nixpkgs.nixlore.dev>
+References: <277589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277607#issuecomment-3196269305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277589#issuecomment-3196269377
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

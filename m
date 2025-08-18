@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: insync-dolphin
-Date: Mon, 18 Aug 2025 11:15:18 +0000
-Message-ID: <370860.c3196224802@nixpkgs.nixlore.dev>
-In-Reply-To: <370860@nixpkgs.nixlore.dev>
-References: <370860@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fints2ledger
+Date: Mon, 18 Aug 2025 11:15:19 +0000
+Message-ID: <370759.c3196224843@nixpkgs.nixlore.dev>
+In-Reply-To: <370759@nixpkgs.nixlore.dev>
+References: <370759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370860#issuecomment-3196224802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370759#issuecomment-3196224843
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

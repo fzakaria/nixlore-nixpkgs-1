@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Nick1296" <Nick1296@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: PhoneInfoga
-Date: Mon, 18 Aug 2025 11:16:31 +0000
-Message-ID: <343624.c3196228443@nixpkgs.nixlore.dev>
-In-Reply-To: <343624@nixpkgs.nixlore.dev>
-References: <343624@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 Digital Clock widget is missing KDE-PIM calendar integration
+Date: Mon, 18 Aug 2025 20:02:11 +0000
+Message-ID: <344025.c3198244317@nixpkgs.nixlore.dev>
+In-Reply-To: <344025@nixpkgs.nixlore.dev>
+References: <344025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343624#issuecomment-3196228443
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344025#issuecomment-3198244317
+X-GitHub-Login: Nick1296
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+I am facing a similar issue, I have kdepim-addons, but no events show up from either the astronomical event and the pim plugin. 
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+I am happy to open a separate issue if necessary

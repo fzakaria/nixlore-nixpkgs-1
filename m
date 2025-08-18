@@ -1,27 +1,27 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anki: 25.02.5 -> 25.07.5
-Date: Mon, 18 Aug 2025 15:28:49 +0000
-Message-ID: <425219.rc2282748306@nixpkgs.nixlore.dev>
-In-Reply-To: <425219.rc2281487788@nixpkgs.nixlore.dev>
-References: <425219@nixpkgs.nixlore.dev> <425219.rc2281487788@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 15:29:43 +0000
+Message-ID: <425219.rc2282750944@nixpkgs.nixlore.dev>
+In-Reply-To: <425219.rc2281485327@nixpkgs.nixlore.dev>
+References: <425219@nixpkgs.nixlore.dev> <425219.rc2281485327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425219#discussion_r2282748306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425219#discussion_r2282750944
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-> @@ -126,58 +153,17 @@ python3.pkgs.buildPythonApplication rec {
+> @@ -66,19 +72,39 @@ let
 > [...]
-> +      pyqt6
-> +      pyqt6-sip
-> +      pyqt6-webengine
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      AVKit
-> +      CoreAudio
-> +    ];
+> +      '') pythonDeps
+> +    ));
+> +
+> +    installPhase = ''bash $installCommandPath'';
+>    };
+>  in
+> +
+>  python3.pkgs.buildPythonApplication rec {
 
-I'm unsure, someone added them in the past, and I took it on faith since I don't have a mac.
+done, thanks!

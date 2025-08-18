@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mrpt
-Date: Mon, 18 Aug 2025 11:15:01 +0000
-Message-ID: <376488.c3196223987@nixpkgs.nixlore.dev>
-In-Reply-To: <376488@nixpkgs.nixlore.dev>
-References: <376488@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sqlif
+Date: Mon, 18 Aug 2025 11:15:02 +0000
+Message-ID: <376348.c3196224043@nixpkgs.nixlore.dev>
+In-Reply-To: <376348@nixpkgs.nixlore.dev>
+References: <376348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376488#issuecomment-3196223987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376348#issuecomment-3196224043
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

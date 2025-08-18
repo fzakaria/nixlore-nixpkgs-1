@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: i2pplus
-Date: Mon, 18 Aug 2025 11:30:40 +0000
-Message-ID: <277776.c3196269226@nixpkgs.nixlore.dev>
-In-Reply-To: <277776@nixpkgs.nixlore.dev>
-References: <277776@nixpkgs.nixlore.dev>
+Subject: Re: Package request: KiCS2 (Curry)
+Date: Mon, 18 Aug 2025 11:30:42 +0000
+Message-ID: <277607.c3196269305@nixpkgs.nixlore.dev>
+In-Reply-To: <277607@nixpkgs.nixlore.dev>
+References: <277607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277776#issuecomment-3196269226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277607#issuecomment-3196269305
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

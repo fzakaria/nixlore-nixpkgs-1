@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nemo
+Subject: Re: Package request: problog
 Date: Mon, 18 Aug 2025 11:16:16 +0000
-Message-ID: <349302.c3196227715@nixpkgs.nixlore.dev>
-In-Reply-To: <349302@nixpkgs.nixlore.dev>
-References: <349302@nixpkgs.nixlore.dev>
+Message-ID: <349352.c3196227668@nixpkgs.nixlore.dev>
+In-Reply-To: <349352@nixpkgs.nixlore.dev>
+References: <349352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349302#issuecomment-3196227715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349352#issuecomment-3196227668
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

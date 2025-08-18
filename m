@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: windows10-theme
-Date: Mon, 18 Aug 2025 11:17:14 +0000
-Message-ID: <320487.c3196230568@nixpkgs.nixlore.dev>
-In-Reply-To: <320487@nixpkgs.nixlore.dev>
-References: <320487@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cerulean
+Date: Mon, 18 Aug 2025 11:17:15 +0000
+Message-ID: <320431.c3196230604@nixpkgs.nixlore.dev>
+In-Reply-To: <320431@nixpkgs.nixlore.dev>
+References: <320431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320487#issuecomment-3196230568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320431#issuecomment-3196230604
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Linux show player
-Date: Mon, 18 Aug 2025 11:15:42 +0000
-Message-ID: <361815.c3196225907@nixpkgs.nixlore.dev>
-In-Reply-To: <361815@nixpkgs.nixlore.dev>
-References: <361815@nixpkgs.nixlore.dev>
+Subject: Re: Package request: blobsaver
+Date: Mon, 18 Aug 2025 11:15:43 +0000
+Message-ID: <361690.c3196225952@nixpkgs.nixlore.dev>
+In-Reply-To: <361690@nixpkgs.nixlore.dev>
+References: <361690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361815#issuecomment-3196225907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361690#issuecomment-3196225952
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `cncjs`
-Date: Mon, 18 Aug 2025 11:15:21 +0000
-Message-ID: <370392.c3196224906@nixpkgs.nixlore.dev>
-In-Reply-To: <370392@nixpkgs.nixlore.dev>
-References: <370392@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GreenTunnel
+Date: Mon, 18 Aug 2025 11:15:22 +0000
+Message-ID: <370111.c3196224998@nixpkgs.nixlore.dev>
+In-Reply-To: <370111@nixpkgs.nixlore.dev>
+References: <370111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370392#issuecomment-3196224906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370111#issuecomment-3196224998
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

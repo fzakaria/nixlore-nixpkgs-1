@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sh4k095" <sh4k095@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python313Packages.tensorpotential: init at 0.5.1
-Date: Mon, 18 Aug 2025 17:35:44 +0000
-Message-ID: <420514.rc2283037293@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 21:07:53 +0000
+Message-ID: <420514.rc2283471885@nixpkgs.nixlore.dev>
 In-Reply-To: <420514.rc2279737381@nixpkgs.nixlore.dev>
 References: <420514@nixpkgs.nixlore.dev> <420514.rc2279737381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420514#discussion_r2283037293
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420514#discussion_r2283471885
+X-GitHub-Login: sh4k095
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 
-Then the simplest thing to do would be to just inline the license expression.
+@alyssais, could you be more specific on the necessary steps to include the license?

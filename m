@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lolcommits
-Date: Mon, 18 Aug 2025 11:16:11 +0000
-Message-ID: <352458.c3196227449@nixpkgs.nixlore.dev>
-In-Reply-To: <352458@nixpkgs.nixlore.dev>
-References: <352458@nixpkgs.nixlore.dev>
+Subject: Re: Package request: quiet
+Date: Mon, 18 Aug 2025 11:16:12 +0000
+Message-ID: <352168.c3196227525@nixpkgs.nixlore.dev>
+In-Reply-To: <352168@nixpkgs.nixlore.dev>
+References: <352168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352458#issuecomment-3196227449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352168#issuecomment-3196227525
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

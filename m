@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SuperChic
+Subject: Re: Package request: Pantheios
 Date: Mon, 18 Aug 2025 11:17:07 +0000
-Message-ID: <324062.c3196230230@nixpkgs.nixlore.dev>
-In-Reply-To: <324062@nixpkgs.nixlore.dev>
-References: <324062@nixpkgs.nixlore.dev>
+Message-ID: <324256.c3196230192@nixpkgs.nixlore.dev>
+In-Reply-To: <324256@nixpkgs.nixlore.dev>
+References: <324256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324062#issuecomment-3196230230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324256#issuecomment-3196230192
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

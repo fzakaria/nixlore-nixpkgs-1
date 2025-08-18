@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: proctools
-Date: Mon, 18 Aug 2025 11:16:54 +0000
-Message-ID: <333403.c3196229593@nixpkgs.nixlore.dev>
-In-Reply-To: <333403@nixpkgs.nixlore.dev>
-References: <333403@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cudo-miner
+Date: Mon, 18 Aug 2025 11:16:55 +0000
+Message-ID: <333219.c3196229628@nixpkgs.nixlore.dev>
+In-Reply-To: <333219@nixpkgs.nixlore.dev>
+References: <333219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333403#issuecomment-3196229593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333219#issuecomment-3196229628
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

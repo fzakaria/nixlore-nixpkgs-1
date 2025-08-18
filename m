@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ThinLinc
-Date: Mon, 18 Aug 2025 11:16:06 +0000
-Message-ID: <353520.c3196227191@nixpkgs.nixlore.dev>
-In-Reply-To: <353520@nixpkgs.nixlore.dev>
-References: <353520@nixpkgs.nixlore.dev>
+Subject: Re: Package request: LunaLua
+Date: Mon, 18 Aug 2025 11:16:07 +0000
+Message-ID: <353438.c3196227255@nixpkgs.nixlore.dev>
+In-Reply-To: <353438@nixpkgs.nixlore.dev>
+References: <353438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353520#issuecomment-3196227191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353438#issuecomment-3196227255
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

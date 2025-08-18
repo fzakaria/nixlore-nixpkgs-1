@@ -1,19 +1,23 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proper channel for requesting new packages?
-Date: Mon, 18 Aug 2025 13:22:01 +0000
-Message-ID: <425040.c3196851847@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 13:25:31 +0000
+Message-ID: <425040.c3196872743@nixpkgs.nixlore.dev>
 In-Reply-To: <425040@nixpkgs.nixlore.dev>
 References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196851847
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196872743
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Do we just reject such users for wanting to report back what's missing in NixOS?
-> 
-> It is not about "rejecting" users. It is about creating false expectations: If you're able to create a package request issue, you have a certain expectation that this might be solved by somebody else _for you_. But that expectation is bad, because it just won't happen - that's the reality of this project. A package needs someone who is invested into actually using and maintaining it. By communicating this fact clearly, we _help_ these users.
+> And because the package request starts with a PR, there cant even be a _discussion_ about the best person to maintain it (like a potential independent contributor vs the upstream devs) or even the best way to package it, whether it be in nixpkgs, the NUR or flakes.
 
-I beg to differ here. Yes, such request has the indication to expect somebody might be helpful or eventually solve it for you. But is that expectation bad? I don't think so. That's just the way different people with different role engage in a community project, there shall be no blaming or bad finger point here. By the same logic, we should just close all issues totally then, because all bug reports and all feature requests are just "BAD" as your logic, because that guy expect somebody else to fix the bug. If he's capable, he should just raise a PR, right? An end user raise a request to expect something in a community project, is that BAD?
+I don't see it this way. To the contrary: Somebody needs to step up and start providing code - to the best of their ability. Before the PR can be *merged*, yes the package needs a maintainer. But that doesn't mean that the person packaging it needs to do that. They can open the PR and then ask others to step up and join as maintainers. They can reference the PR upstream and ask whether upstream is interested in stepping in.
+
+Even better: The process of "finding a maintainer" is decoupled from "making progress on the package expression". That means that there is a piece of code that can already be iterated on. One possible outcome: The contributor learns enough to say "hey, **I** can step in as a maintainer". Also, people can just checkout the PR and *use* the code already. Even without any flakes being updated anywhere or so.
+
+If the discussion in the PR turns out to be "this should likely be in NUR or a separate repo/flake", then nothing is lost: The PR can be closed *and the code be taken that way*. That means you get reviews from Nixpkgs contributors for free, before posting it somewhere else.
+
+I think creating PRs instead of issues is a *great* idea.

@@ -1,23 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proper channel for requesting new packages?
-Date: Mon, 18 Aug 2025 13:11:04 +0000
-Message-ID: <425040.c3196783877@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 13:17:49 +0000
+Message-ID: <425040.c3196826073@nixpkgs.nixlore.dev>
 In-Reply-To: <425040@nixpkgs.nixlore.dev>
 References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196783877
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196826073
+X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we just reject such users for wanting to report back what's missing in NixOS?
+But keeping the template but adding the disclaimer maintains the entry point for users requesting a package. If that's gone and the only way to even express intent is by opening a pull request or checking another platform (Discourse) then unfamiliar users will be stuck. 
 
-It is not about "rejecting" users. It is about creating false expectations: If you're able to create a package request issue, you have a certain expectation that this might be solved by somebody else *for you*. But that expectation is bad, because it just won't happen - that's the reality of this project. A package needs someone who is invested into actually using and maintaining it. By communicating this fact clearly, we *help* these users.
+What I can imagine happening is users will create a bunch of blank issues, not familiar with the new pull request workflow nor the requirement to post on discourse and then they'll get quickly shut down and their issue closed because that's not how things are done anymore. And because the package request starts with a PR, there cant even be a *discussion* about the best person to maintain it (like a potential independent contributor vs the upstream devs) or even the best way to package it, whether it be in nixpkgs, the NUR or flakes. 
 
-> while github's cross-linking functionality had already been mentioned, a feature i found useful about open github issues is their ability to subscribe to notifications, including to notify only on close.
-
-I see this point. In theory, it should work nicely as "please notify once somebody packages this". In practice it doesn't, because many packages are added without closing the respective issue.
-
-Also once there is a PR, you can subscribe to it the same way - with the difference that the chance for proper notification is much higher!
+The template and disclaimer would provide the initial entry point and guidance for each package request, while corralling all the package requests into easily searchable issues with tags. And again, the disclaimer would set the expectations for users as to if a package will ever be added and what it would take to make it happen. And since the issue would be closed automatically after 30 days, again it prevents drive-by packaging just to close issues and neaten up the list.

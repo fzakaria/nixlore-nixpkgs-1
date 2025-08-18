@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: terrain
-Date: Mon, 18 Aug 2025 11:15:32 +0000
-Message-ID: <366870.c3196225488@nixpkgs.nixlore.dev>
-In-Reply-To: <366870@nixpkgs.nixlore.dev>
-References: <366870@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lake
+Date: Mon, 18 Aug 2025 11:15:33 +0000
+Message-ID: <366729.c3196225522@nixpkgs.nixlore.dev>
+In-Reply-To: <366729@nixpkgs.nixlore.dev>
+References: <366729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366870#issuecomment-3196225488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366729#issuecomment-3196225522
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

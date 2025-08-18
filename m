@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `septum`
-Date: Mon, 18 Aug 2025 11:16:57 +0000
-Message-ID: <332555.c3196229741@nixpkgs.nixlore.dev>
-In-Reply-To: <332555@nixpkgs.nixlore.dev>
-References: <332555@nixpkgs.nixlore.dev>
+Subject: Re: Package request: netcat-traditional
+Date: Mon, 18 Aug 2025 11:16:58 +0000
+Message-ID: <332547.c3196229772@nixpkgs.nixlore.dev>
+In-Reply-To: <332547@nixpkgs.nixlore.dev>
+References: <332547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332555#issuecomment-3196229741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332547#issuecomment-3196229772
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

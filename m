@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.tdigest: 2.2.0 -> 2.2.1
-Date: Thu, 14 Aug 2025 12:59:52 +0000
-Message-ID: <408184.rc2276565624@nixpkgs.nixlore.dev>
-In-Reply-To: <408184.patch.ff6fc870da9d@nixpkgs.nixlore.dev>
-References: <408184@nixpkgs.nixlore.dev> <408184.patch.ff6fc870da9d@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 10:57:14 +0000
+Message-ID: <408184.rc2282061922@nixpkgs.nixlore.dev>
+In-Reply-To: <408184.rc2276565624@nixpkgs.nixlore.dev>
+References: <408184@nixpkgs.nixlore.dev> <408184.rc2276565624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408184#discussion_r2276565624
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408184#discussion_r2282061922
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  minimalOCamlVersion = "4.14";
 > +  minimalOCamlVersion = "4.10";
 
-That's confusing. Why would this go down?
+It’s also wrong: `"5.1"` would be a better choice.

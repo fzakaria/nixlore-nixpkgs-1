@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vlagent: init at 1.25.0
-Date: Sun, 17 Aug 2025 23:12:26 +0000
-Message-ID: <424934.merged.1755472346@nixpkgs.nixlore.dev>
-In-Reply-To: <424934@nixpkgs.nixlore.dev>
-References: <424934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winetricks: add dependencies
+Date: Mon, 18 Aug 2025 00:01:56 +0000
+Message-ID: <424727.merged.1755475316@nixpkgs.nixlore.dev>
+In-Reply-To: <424727@nixpkgs.nixlore.dev>
+References: <424727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424934
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424727
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b146c51ce79c25a782f91d24995441f5b98b229b.
+Merged into master as c98f199e9179ce1d2c1d2ff2c308b5513665ed4e.

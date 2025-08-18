@@ -1,17 +1,19 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proper channel for requesting new packages?
-Date: Mon, 18 Aug 2025 13:34:24 +0000
-Message-ID: <425040.c3196925935@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 13:35:34 +0000
+Message-ID: <425040.c3196932610@nixpkgs.nixlore.dev>
 In-Reply-To: <425040@nixpkgs.nixlore.dev>
 References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196925935
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196932610
+X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is not about "rejecting" users. It is about creating false expectations: If you're able to create a package request issue, you have a certain expectation that this might be solved by somebody else _for you_. But that expectation is bad, because it just won't happen - that's the reality of this project. A package needs someone who is invested into actually using and maintaining it. By communicating this fact clearly, we _help_ these users.
+@wolfgangwalther 
 
-Lower the expectation is one thing, but when you say it just won't happen is just incorrect. Again, this is not help but "rejecting". Plenty of package request issues got closed very quickly with the software being added into Nixpkgs. They do happen thanks to all the volunteers and contributors.
+I understand that, but I still fail to see the harm with keeping the issues, especially if a disclaimer is added as regards to chances of implementation and needs of a maintainer *and* if the issues are closed automatically. There are only 200 package request issues out of more than 9000 opened issues. That's less than 2% of all the total issues. 
+
+A closed issue with a NEEDS-MAINTAINER tag clearly documents that the package was requested and why it hasn't been implemented yet. A lack of a pull request says nothing. At least with an issue you can have discussions and judge popularity and demand for a package which could then help to support implementation by reaching out to upstream or creating a bounty to implement and maintain it but until that PR is created, nobody will even know that a package was requested.

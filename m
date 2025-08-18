@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SungrowModbusWebClient
-Date: Mon, 18 Aug 2025 11:30:35 +0000
-Message-ID: <279126.c3196268991@nixpkgs.nixlore.dev>
-In-Reply-To: <279126@nixpkgs.nixlore.dev>
-References: <279126@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SungrowModbusTcpClient
+Date: Mon, 18 Aug 2025 11:30:37 +0000
+Message-ID: <279125.c3196269070@nixpkgs.nixlore.dev>
+In-Reply-To: <279125@nixpkgs.nixlore.dev>
+References: <279125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279126#issuecomment-3196268991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279125#issuecomment-3196269070
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

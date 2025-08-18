@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kcc / kcc-c2e
-Date: Mon, 18 Aug 2025 11:15:45 +0000
-Message-ID: <360569.c3196226091@nixpkgs.nixlore.dev>
-In-Reply-To: <360569@nixpkgs.nixlore.dev>
-References: <360569@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bforartists
+Date: Mon, 18 Aug 2025 11:15:46 +0000
+Message-ID: <360559.c3196226127@nixpkgs.nixlore.dev>
+In-Reply-To: <360559@nixpkgs.nixlore.dev>
+References: <360559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360569#issuecomment-3196226091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360559#issuecomment-3196226127
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

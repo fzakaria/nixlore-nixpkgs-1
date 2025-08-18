@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: HDTN
-Date: Mon, 18 Aug 2025 11:15:27 +0000
-Message-ID: <367924.c3196225262@nixpkgs.nixlore.dev>
-In-Reply-To: <367924@nixpkgs.nixlore.dev>
-References: <367924@nixpkgs.nixlore.dev>
+Subject: Re: Package request: PlasmaVantage KDE Applet
+Date: Mon, 18 Aug 2025 11:15:28 +0000
+Message-ID: <367735.c3196225305@nixpkgs.nixlore.dev>
+In-Reply-To: <367735@nixpkgs.nixlore.dev>
+References: <367735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367924#issuecomment-3196225262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367735#issuecomment-3196225305
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

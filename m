@@ -1,15 +1,19 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parsedmarc: correct location of dependency management
-Date: Sun, 17 Aug 2025 16:22:40 +0000
-Message-ID: <337081.c3194487692@nixpkgs.nixlore.dev>
-In-Reply-To: <337081@nixpkgs.nixlore.dev>
-References: <337081@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Zenkit
+Date: Mon, 18 Aug 2025 11:16:47 +0000
+Message-ID: <337439.c3196229205@nixpkgs.nixlore.dev>
+In-Reply-To: <337439@nixpkgs.nixlore.dev>
+References: <337439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337081#issuecomment-3194487692
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337439#issuecomment-3196229205
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t think this PR is the right place to introduce new dependency management; I’m just trying to change *where* that happens, so that both the application and module will benefit from it.
+Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+
+That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.

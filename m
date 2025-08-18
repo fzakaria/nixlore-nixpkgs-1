@@ -1,17 +1,15 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "dbeecham" <dbeecham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/karakeep: expose meilisearch dumpless upgrades
-Date: Mon, 18 Aug 2025 07:52:42 +0000
-Message-ID: <418146.c3195537720@nixpkgs.nixlore.dev>
-In-Reply-To: <418146@nixpkgs.nixlore.dev>
-References: <418146@nixpkgs.nixlore.dev>
+Subject: Re: python312Packages.einops: (check) notebook.py test failed from timeout
+Date: Mon, 18 Aug 2025 15:18:41 +0000
+Message-ID: <418240.c3197360858@nixpkgs.nixlore.dev>
+In-Reply-To: <418240@nixpkgs.nixlore.dev>
+References: <418240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418146#issuecomment-3195537720
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418240#issuecomment-3197360858
+X-GitHub-Login: dbeecham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HritwikSinghal: rebase original commit and pushed another that changes the option name. Thanks for notifying me!
-
-EDIT: Took me a while to figure out that the setting not only changed name but also moved to the freeform option settings..
+I have the same issue. It's a dependency on `llm-sentence-transformers`, which does not compile right now.

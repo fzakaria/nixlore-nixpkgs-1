@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: blue-recorder
+Subject: Re: Package request: `sparrow-wifi`
 Date: Mon, 18 Aug 2025 11:16:20 +0000
-Message-ID: <347451.c3196227938@nixpkgs.nixlore.dev>
-In-Reply-To: <347451@nixpkgs.nixlore.dev>
-References: <347451@nixpkgs.nixlore.dev>
+Message-ID: <347468.c3196227891@nixpkgs.nixlore.dev>
+In-Reply-To: <347468@nixpkgs.nixlore.dev>
+References: <347468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347451#issuecomment-3196227938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347468#issuecomment-3196227891
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

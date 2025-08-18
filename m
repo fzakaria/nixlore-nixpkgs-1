@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: uno-calculator
+Subject: Re: Package request: regexxer
 Date: Mon, 18 Aug 2025 11:15:03 +0000
-Message-ID: <376109.c3196224124@nixpkgs.nixlore.dev>
-In-Reply-To: <376109@nixpkgs.nixlore.dev>
-References: <376109@nixpkgs.nixlore.dev>
+Message-ID: <376181.c3196224089@nixpkgs.nixlore.dev>
+In-Reply-To: <376181@nixpkgs.nixlore.dev>
+References: <376181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376109#issuecomment-3196224124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376181#issuecomment-3196224089
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

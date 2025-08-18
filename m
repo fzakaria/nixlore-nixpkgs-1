@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Moves
+Subject: Re: Package request: diode
 Date: Mon, 18 Aug 2025 11:15:06 +0000
-Message-ID: <374266.c3196224278@nixpkgs.nixlore.dev>
-In-Reply-To: <374266@nixpkgs.nixlore.dev>
-References: <374266@nixpkgs.nixlore.dev>
+Message-ID: <374352.c3196224229@nixpkgs.nixlore.dev>
+In-Reply-To: <374352@nixpkgs.nixlore.dev>
+References: <374352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374266#issuecomment-3196224278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374352#issuecomment-3196224229
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,27 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "BeatLink" <BeatLink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proper channel for requesting new packages?
-Date: Mon, 18 Aug 2025 12:17:33 +0000
-Message-ID: <425040.c3196439395@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 12:24:09 +0000
+Message-ID: <425040.c3196484249@nixpkgs.nixlore.dev>
 In-Reply-To: <425040@nixpkgs.nixlore.dev>
 References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196439395
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196484249
+X-GitHub-Login: BeatLink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We can be quite clear in the template it's just for tracking purposes [...] It's a bit more user friendly [...]
+Hey guys, a bit late to the party but I just wanted to give my 2 cents. 
 
-I think the whole paragraph is probably best redirected as feedback to #434609.
+I dont think that the problem is with the package request template itself but a miscommunication between maintainers and end users about the capacity of the former to maintain a package. I think this could be solved by simply keeping the package request template but adding a disclaimer in it that for a package to be implemented it would require a dedicated maintainer. Something like:
 
-> As an aside, why is a package request now banned but module creation and documentation requests ok? What differentiates those from packages that don't lead to an expectation of work?
 
-I think we should certainly talk about module creation after we're done with package requests. But I guess the problem there is not as big, I have not heard of people checklist-creating modules, which then become unmaintained. But I might be wrong.
+> Thank you for contributing to Nixpkgs. Due to the large number of software hosted by Nixpkgs and our limited number of maintainers, we would need a dedicated maintainer to support this package. This includes providing updates, security fixes and responding to issues that may arise with this package. 
 
-For documentation, I don't see a problem at all. If somebody is motivated to work on documentation because they want to resolve an issue, that's **great**.
+> If you are very interested in this package, or know someone who is, you or they may apply to be a maintainer for the package. 
 
-> Personally I'd even group update requests into this list too. As an active contributor I know when my packages have been updated upstream, and it's just noise to have someone create an issue a couple hours after a new release has been posted. If anything, I'd think package updates are the easiest way to learn to become a contributor and this is a perfect place to guide people from. There's definitely a lot less work for many packages during updates than writing them from scratch.
+> For the time being, however, if no maintainers can be found for this package, this request will be closed after 30 days. Feel free to reopen if you or someone you know would like to maintain it. 
 
-Yeah, I tend to agree here. I think package update issues could be steered into a direction of "package update *script* requests". Aka, if you find a package that is out of date, investigate whether there is a (working) update-script or not, and possibly contribute that way. But tracking (missing) package updates on their own, I don't see the value in either.
+
+And then the issue closes after 30 days with a CLOSED:NO-MAINTAINER tag. 
+
+The benefit of this is that it clearly communicates that the package was requested and also that there arent any maintainers to support it at the time. And it being closed, doesn't pollute the issue list. 
+
+Additionally, if a maintainer does come on board, then the issue would continue to function as a hub for tracking the implementation and preventing multiple PRs from being created
+
+**TLDR:** Keep the template, add a disclaimer and close the issue after 30 days. It could also work for documentation requests and module requests.

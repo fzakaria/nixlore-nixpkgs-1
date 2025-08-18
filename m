@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: AirDC++
-Date: Mon, 18 Aug 2025 11:15:17 +0000
-Message-ID: <371043.c3196224766@nixpkgs.nixlore.dev>
-In-Reply-To: <371043@nixpkgs.nixlore.dev>
-References: <371043@nixpkgs.nixlore.dev>
+Subject: Re: Package request: insync-dolphin
+Date: Mon, 18 Aug 2025 11:15:18 +0000
+Message-ID: <370860.c3196224802@nixpkgs.nixlore.dev>
+In-Reply-To: <370860@nixpkgs.nixlore.dev>
+References: <370860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371043#issuecomment-3196224766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370860#issuecomment-3196224802
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

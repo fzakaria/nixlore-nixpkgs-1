@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: NASA / JPL Cosmographia
-Date: Mon, 18 Aug 2025 11:31:15 +0000
-Message-ID: <263681.c3196270807@nixpkgs.nixlore.dev>
-In-Reply-To: <263681@nixpkgs.nixlore.dev>
-References: <263681@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tree-sitter-languages
+Date: Mon, 18 Aug 2025 11:31:17 +0000
+Message-ID: <263630.c3196270882@nixpkgs.nixlore.dev>
+In-Reply-To: <263630@nixpkgs.nixlore.dev>
+References: <263630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263681#issuecomment-3196270807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263630#issuecomment-3196270882
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

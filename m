@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: scls
-Date: Mon, 18 Aug 2025 11:15:57 +0000
-Message-ID: <356270.c3196226706@nixpkgs.nixlore.dev>
-In-Reply-To: <356270@nixpkgs.nixlore.dev>
-References: <356270@nixpkgs.nixlore.dev>
+Subject: Re: Package request: codeclimbers
+Date: Mon, 18 Aug 2025 11:15:58 +0000
+Message-ID: <356112.c3196226769@nixpkgs.nixlore.dev>
+In-Reply-To: <356112@nixpkgs.nixlore.dev>
+References: <356112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356270#issuecomment-3196226706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356112#issuecomment-3196226769
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

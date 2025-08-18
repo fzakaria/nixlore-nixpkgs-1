@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: prokka
-Date: Mon, 18 Aug 2025 11:29:12 +0000
-Message-ID: <299232.c3196264552@nixpkgs.nixlore.dev>
-In-Reply-To: <299232@nixpkgs.nixlore.dev>
-References: <299232@nixpkgs.nixlore.dev>
+Subject: Re: Package request: checkm
+Date: Mon, 18 Aug 2025 11:29:13 +0000
+Message-ID: <299229.c3196264696@nixpkgs.nixlore.dev>
+In-Reply-To: <299229@nixpkgs.nixlore.dev>
+References: <299229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299232#issuecomment-3196264552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299229#issuecomment-3196264696
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

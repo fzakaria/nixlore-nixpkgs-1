@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: circom-lsp
-Date: Mon, 18 Aug 2025 11:14:41 +0000
-Message-ID: <381746.c3196223060@nixpkgs.nixlore.dev>
-In-Reply-To: <381746@nixpkgs.nixlore.dev>
-References: <381746@nixpkgs.nixlore.dev>
+Subject: Re: Package request: markdoc-language-server
+Date: Mon, 18 Aug 2025 11:14:42 +0000
+Message-ID: <381724.c3196223135@nixpkgs.nixlore.dev>
+In-Reply-To: <381724@nixpkgs.nixlore.dev>
+References: <381724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381746#issuecomment-3196223060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381724#issuecomment-3196223135
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

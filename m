@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vscode-extensions.swmansion.react-native-ide
-Date: Mon, 18 Aug 2025 11:15:16 +0000
-Message-ID: <371247.c3196224709@nixpkgs.nixlore.dev>
-In-Reply-To: <371247@nixpkgs.nixlore.dev>
-References: <371247@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rentry
+Date: Mon, 18 Aug 2025 11:15:17 +0000
+Message-ID: <371104.c3196224738@nixpkgs.nixlore.dev>
+In-Reply-To: <371104@nixpkgs.nixlore.dev>
+References: <371104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371247#issuecomment-3196224709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371104#issuecomment-3196224738
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: miniwebproxy
+Subject: Re: Package request: mem-usage-ui
 Date: Mon, 18 Aug 2025 11:16:56 +0000
-Message-ID: <333077.c3196229703@nixpkgs.nixlore.dev>
-In-Reply-To: <333077@nixpkgs.nixlore.dev>
-References: <333077@nixpkgs.nixlore.dev>
+Message-ID: <333204.c3196229659@nixpkgs.nixlore.dev>
+In-Reply-To: <333204@nixpkgs.nixlore.dev>
+References: <333204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333077#issuecomment-3196229703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333204#issuecomment-3196229659
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

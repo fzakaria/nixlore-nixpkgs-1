@@ -1,17 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] go-sendxmpp: init at 0.14.1
-Date: Mon, 18 Aug 2025 05:15:53 +0000
-Message-ID: <420727.r3126810871@nixpkgs.nixlore.dev>
-In-Reply-To: <420727@nixpkgs.nixlore.dev>
-References: <420727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shtab: Pick a fix for nargs="?" from upstream
+Date: Mon, 18 Aug 2025 06:03:31 +0000
+Message-ID: <420858.closed.1755497011@nixpkgs.nixlore.dev>
+In-Reply-To: <420858@nixpkgs.nixlore.dev>
+References: <420858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420727#pullrequestreview-3126810871
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420858
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+Closed without merging.

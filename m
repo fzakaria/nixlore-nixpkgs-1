@@ -1,21 +1,23 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proper channel for requesting new packages?
-Date: Mon, 18 Aug 2025 12:55:51 +0000
-Message-ID: <425040.c3196684143@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 12:58:51 +0000
+Message-ID: <425040.c3196704594@nixpkgs.nixlore.dev>
 In-Reply-To: <425040@nixpkgs.nixlore.dev>
 References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196684143
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196704594
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while i've seen multiple commenters argue they found github issues useful for tracking, i'd like to expand on that to clarify how this compares to discourse, which had been suggested as an alternative, given PRs may have a higher barrier to entry.
+> I don't think that the problem is with the package request template itself but a miscommunication between maintainers and end users about the capacity of the former to maintain a package.
 
-while github's cross-linking functionality had already been mentioned, a feature i found useful about open github issues is their ability to subscribe to notifications, including to notify only on close.
+Yes, although NixOS is mostly for hackers/tinkerers, the expectation from end users and their experience with Nix/Nixpkgs can be very different. New users can enjoy NixOS starting with a simple configuration.nix following the installing manual without knowing too much about Nix/Nixpkgs/Packaging, when they found some software is missing and want to report back, what do we do? 
 
-i feel a perfect solution might incorporate such an option as well - tho to be clear i'm not sure i know how we might achieve such a perfect solution.
+Provide a clear communication and a friendly reminder to lower expectations for such request due to the manpower and nature of community project is one way handle it.
 
-so far tho, i think @BeatLink's [suggestion](https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3196484249) to better communicate expectations w.r.t. maintainership maybe best facilitates this particular use-case.
+Banning/discourage such request saying we only accept pr is another way. However this just gives a very bad impression saying that "Shut up! If you can code/can package, we welcome you. Otherwise don't bother with us!"
+
+Can someone daily drive NixOS without even knowing the slightly idea of packaging a software? I think so. Do we just reject such users for wanting to report back what's missing in NixOS?

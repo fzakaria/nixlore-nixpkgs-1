@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cmark-lua
+Subject: Re: Package request: qsim
 Date: Mon, 18 Aug 2025 11:15:40 +0000
-Message-ID: <364249.c3196225826@nixpkgs.nixlore.dev>
-In-Reply-To: <364249@nixpkgs.nixlore.dev>
-References: <364249@nixpkgs.nixlore.dev>
+Message-ID: <364277.c3196225797@nixpkgs.nixlore.dev>
+In-Reply-To: <364277@nixpkgs.nixlore.dev>
+References: <364277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364249#issuecomment-3196225826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364277#issuecomment-3196225797
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

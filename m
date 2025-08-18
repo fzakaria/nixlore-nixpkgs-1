@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: snet-cli
-Date: Mon, 18 Aug 2025 11:16:51 +0000
-Message-ID: <334328.c3196229421@nixpkgs.nixlore.dev>
-In-Reply-To: <334328@nixpkgs.nixlore.dev>
-References: <334328@nixpkgs.nixlore.dev>
+Subject: Re: Package request: folderpreview
+Date: Mon, 18 Aug 2025 11:16:52 +0000
+Message-ID: <334061.c3196229490@nixpkgs.nixlore.dev>
+In-Reply-To: <334061@nixpkgs.nixlore.dev>
+References: <334061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334328#issuecomment-3196229421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334061#issuecomment-3196229490
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

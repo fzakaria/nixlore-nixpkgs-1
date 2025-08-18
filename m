@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixosTests.kexec on aarch64-linux
-Date: Sun, 17 Aug 2025 19:55:28 +0000
-Message-ID: <423907.closed.1755460528@nixpkgs.nixlore.dev>
-In-Reply-To: <423907@nixpkgs.nixlore.dev>
-References: <423907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP python3Packages.scikit-learn: fixes
+Date: Mon, 18 Aug 2025 23:01:24 +0000
+Message-ID: <423890.c3198670979@nixpkgs.nixlore.dev>
+In-Reply-To: <423890@nixpkgs.nixlore.dev>
+References: <423890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423907
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423890#issuecomment-3198670979
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The update itself already happened as part of https://github.com/NixOS/nixpkgs/commit/3d644cd7b0590b374182d63d928d2952e9d6953d
+
+but it is probably worth it to keep the other commits.

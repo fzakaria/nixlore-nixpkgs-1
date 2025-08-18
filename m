@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mopidy-alsamixer
-Date: Mon, 18 Aug 2025 11:17:35 +0000
-Message-ID: <303999.c3196231578@nixpkgs.nixlore.dev>
-In-Reply-To: <303999@nixpkgs.nixlore.dev>
-References: <303999@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mixpost
+Date: Mon, 18 Aug 2025 11:17:36 +0000
+Message-ID: <303853.c3196231607@nixpkgs.nixlore.dev>
+In-Reply-To: <303853@nixpkgs.nixlore.dev>
+References: <303853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303999#issuecomment-3196231578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303853#issuecomment-3196231607
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

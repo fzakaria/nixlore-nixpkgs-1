@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kaptcha0" <kaptcha0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platomov-cpumicrocodes: init at 0-unstable-2025-05-12
-Date: Sun, 17 Aug 2025 12:44:36 +0000
-Message-ID: <413202.c3194363783@nixpkgs.nixlore.dev>
-In-Reply-To: <413202@nixpkgs.nixlore.dev>
-References: <413202@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_decent-sampler:_ardour_won=E2=80=99t_import_it?=
+Date: Mon, 18 Aug 2025 22:34:03 +0000
+Message-ID: <413200.c3198616029@nixpkgs.nixlore.dev>
+In-Reply-To: <413200@nixpkgs.nixlore.dev>
+References: <413200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413202#issuecomment-3194363783
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413200#issuecomment-3198616029
+X-GitHub-Login: kaptcha0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, however the current microcode option interface doesn't allow it, I have made a PR. https://github.com/NixOS/nixpkgs/pull/434472
+What's weird is that the standalone Decent Sampler runs with no issues. The issue is only in Ardour.

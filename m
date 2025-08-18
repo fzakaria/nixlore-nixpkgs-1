@@ -1,19 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proper channel for requesting new packages?
-Date: Mon, 18 Aug 2025 13:56:15 +0000
-Message-ID: <425040.c3197051338@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 15:03:25 +0000
+Message-ID: <425040.c3197303518@nixpkgs.nixlore.dev>
 In-Reply-To: <425040@nixpkgs.nixlore.dev>
 References: <425040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3197051338
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3197303518
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the intent of subscribing to a notification.
+> anecdotally, from my own experience i would consider "In practice it doesn't" a glass-half-empty take.
 
-FWIW, "notifications" is something that we don't have good tools for, yet - in other areas as well. Maintainer pings in PRs are still rudimentary. A lot of people would like to receive notifications about build failures for their packages once they surface on hydra. People would like to be notified about breaking changes in NixOS in advance. And yes, it would also be great to be notified about additions of new packages you're interested in, no doubt about that.
+I agree that people do often create packages in response to package requests.
 
-Considering notifications about new packages, you'd need some kind of list of *all existing packages*, before you can subscribe to some for when they are added to Nixpkgs. That package list is probably Repology. I couldn't immediately find a feature of theirs to subscribe to these kinds of notifications, though. But that seems like the right level to solve this on, to me.
+Unfortunately what seems rare is for people to do *ongoing maintenance* in response to package requests, and a package that gets added once and then not maintained in the future – because the contributor was trying to fulfil package requests rather than concentration on software they care about – is bad for the project and a dynamic that spawned the original PR in the first place due to the mixed messages we were sending.
+
+I feel this thread is going in circles and recapitulating a lot of the issues that were discussed extensively on the PR and earlier on this issue. I encourage people to read the entire discussion before commenting, because I worry it will go in circles forever…

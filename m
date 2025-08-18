@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: folderpreview
+Subject: Re: Packaging request: mkdocs-windmill
 Date: Mon, 18 Aug 2025 11:16:52 +0000
-Message-ID: <334061.c3196229490@nixpkgs.nixlore.dev>
-In-Reply-To: <334061@nixpkgs.nixlore.dev>
-References: <334061@nixpkgs.nixlore.dev>
+Message-ID: <334193.c3196229453@nixpkgs.nixlore.dev>
+In-Reply-To: <334193@nixpkgs.nixlore.dev>
+References: <334193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334061#issuecomment-3196229490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334193#issuecomment-3196229453
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

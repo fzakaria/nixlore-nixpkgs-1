@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: chonkie
+Subject: Re: Package request: RecollDroid Server
 Date: Mon, 18 Aug 2025 11:15:47 +0000
-Message-ID: <359722.c3196226207@nixpkgs.nixlore.dev>
-In-Reply-To: <359722@nixpkgs.nixlore.dev>
-References: <359722@nixpkgs.nixlore.dev>
+Message-ID: <360023.c3196226168@nixpkgs.nixlore.dev>
+In-Reply-To: <360023@nixpkgs.nixlore.dev>
+References: <360023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359722#issuecomment-3196226207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360023#issuecomment-3196226168
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

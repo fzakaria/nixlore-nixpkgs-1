@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: omnetpp
-Date: Mon, 18 Aug 2025 11:31:10 +0000
-Message-ID: <264352.c3196270573@nixpkgs.nixlore.dev>
-In-Reply-To: <264352@nixpkgs.nixlore.dev>
-References: <264352@nixpkgs.nixlore.dev>
+Subject: Re: Package request: 0xProto Font
+Date: Mon, 18 Aug 2025 11:31:11 +0000
+Message-ID: <264229.c3196270652@nixpkgs.nixlore.dev>
+In-Reply-To: <264229@nixpkgs.nixlore.dev>
+References: <264229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264352#issuecomment-3196270573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264229#issuecomment-3196270652
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

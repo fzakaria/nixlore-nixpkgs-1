@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: time-to-leave
+Subject: Re: Package request: wlshot
 Date: Mon, 18 Aug 2025 11:15:13 +0000
-Message-ID: <371632.c3196224596@nixpkgs.nixlore.dev>
-In-Reply-To: <371632@nixpkgs.nixlore.dev>
-References: <371632@nixpkgs.nixlore.dev>
+Message-ID: <371807.c3196224564@nixpkgs.nixlore.dev>
+In-Reply-To: <371807@nixpkgs.nixlore.dev>
+References: <371807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371632#issuecomment-3196224596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371807#issuecomment-3196224564
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

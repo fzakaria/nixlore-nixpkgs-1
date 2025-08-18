@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: deconseq
-Date: Mon, 18 Aug 2025 11:29:15 +0000
-Message-ID: <299222.c3196264787@nixpkgs.nixlore.dev>
-In-Reply-To: <299222@nixpkgs.nixlore.dev>
-References: <299222@nixpkgs.nixlore.dev>
+Subject: Re: Package request: metaphlan
+Date: Mon, 18 Aug 2025 11:29:17 +0000
+Message-ID: <299219.c3196264876@nixpkgs.nixlore.dev>
+In-Reply-To: <299219@nixpkgs.nixlore.dev>
+References: <299219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299222#issuecomment-3196264787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299219#issuecomment-3196264876
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

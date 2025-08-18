@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: parprouted
-Date: Mon, 18 Aug 2025 11:16:26 +0000
-Message-ID: <345469.c3196228202@nixpkgs.nixlore.dev>
-In-Reply-To: <345469@nixpkgs.nixlore.dev>
-References: <345469@nixpkgs.nixlore.dev>
+Subject: Re: Package request: data-migration-desktop-tool
+Date: Mon, 18 Aug 2025 11:16:27 +0000
+Message-ID: <345066.c3196228242@nixpkgs.nixlore.dev>
+In-Reply-To: <345066@nixpkgs.nixlore.dev>
+References: <345066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345469#issuecomment-3196228202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345066#issuecomment-3196228242
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

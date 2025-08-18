@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bincapz
-Date: Mon, 18 Aug 2025 11:28:58 +0000
-Message-ID: <301851.c3196263819@nixpkgs.nixlore.dev>
-In-Reply-To: <301851@nixpkgs.nixlore.dev>
-References: <301851@nixpkgs.nixlore.dev>
+Subject: Re: staramr
+Date: Mon, 18 Aug 2025 11:28:59 +0000
+Message-ID: <301664.c3196263893@nixpkgs.nixlore.dev>
+In-Reply-To: <301664@nixpkgs.nixlore.dev>
+References: <301664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301851#issuecomment-3196263819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301664#issuecomment-3196263893
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Allusion
-Date: Mon, 18 Aug 2025 11:15:37 +0000
-Message-ID: <364964.c3196225702@nixpkgs.nixlore.dev>
-In-Reply-To: <364964@nixpkgs.nixlore.dev>
-References: <364964@nixpkgs.nixlore.dev>
+Subject: Re: Package request: CasaOS
+Date: Mon, 18 Aug 2025 11:15:38 +0000
+Message-ID: <364920.c3196225732@nixpkgs.nixlore.dev>
+In-Reply-To: <364920@nixpkgs.nixlore.dev>
+References: <364920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364964#issuecomment-3196225702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364920#issuecomment-3196225732
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

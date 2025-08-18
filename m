@@ -1,27 +1,27 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/urlwatch: init module
-Date: Sun, 17 Aug 2025 10:27:57 +0000
-Message-ID: <423275.rc2280821764@nixpkgs.nixlore.dev>
-In-Reply-To: <423275.patch.99ab16481b23@nixpkgs.nixlore.dev>
-References: <423275@nixpkgs.nixlore.dev> <423275.patch.99ab16481b23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brltty: fix cross-compilation issues
+Date: Mon, 18 Aug 2025 18:42:38 +0000
+Message-ID: <423545.c3198010832@nixpkgs.nixlore.dev>
+In-Reply-To: <423545@nixpkgs.nixlore.dev>
+References: <423545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423275#discussion_r2280821764
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423545#issuecomment-3198010832
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/urlwatch.nix b/nixos/modules/services/monitoring/urlwatch.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services.urlwatch = {
-> +      description = "urlwatch - monitors webpages for you";
-> +      after = [ "network-online.target" ];
-> +      wants = [ "network-online.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      path = [ cfg.package ];
-> +      serviceConfig = {
+Was the build actually fixed here or did it break again
 
-Would be nice to see some more hardening options, check out [systemd-hardening-helper](https://github.com/synacktiv/shh)
+`pkgsCross.aarch64-multiplatform.brltty`
+
+```
+checking for pkg-config... no
+configure: error: pkg-config not found
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+build flags: SHELL=/nix/store/gkwbw9nzbkbz298njbn3577zmrnglbbi-bash-5.3p0/bin/bash PYTHON_PREFIX=\$\(out\) SYSTEMD_UNITS_DIRECTORY=\$\(out\)/lib/systemd/system SYSTEMD_USERS_DIRECTORY=\$\(out\)/lib/sysusers.d SYSTEMD_FILES_DIRECTORY=\$\(out\)/lib/tmpfiles.d UDEV_PARENT_LOCATION=\$\(>
+common.mk:24: forbuild.mk: No such file or directory
+make: *** No rule to make target 'forbuild.mk'.  Stop.
+```

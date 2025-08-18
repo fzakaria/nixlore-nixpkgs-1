@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rubyPackages.jekyll-docs
-Date: Mon, 18 Aug 2025 11:17:11 +0000
-Message-ID: <322619.c3196230409@nixpkgs.nixlore.dev>
-In-Reply-To: <322619@nixpkgs.nixlore.dev>
-References: <322619@nixpkgs.nixlore.dev>
+Subject: Re: Package request: graphexp
+Date: Mon, 18 Aug 2025 11:17:12 +0000
+Message-ID: <322606.c3196230447@nixpkgs.nixlore.dev>
+In-Reply-To: <322606@nixpkgs.nixlore.dev>
+References: <322606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322619#issuecomment-3196230409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322606#issuecomment-3196230447
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

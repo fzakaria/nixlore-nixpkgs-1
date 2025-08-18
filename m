@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: UPBGE
-Date: Mon, 18 Aug 2025 11:17:18 +0000
-Message-ID: <318664.c3196230757@nixpkgs.nixlore.dev>
-In-Reply-To: <318664@nixpkgs.nixlore.dev>
-References: <318664@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gh-codeql
+Date: Mon, 18 Aug 2025 11:17:19 +0000
+Message-ID: <318587.c3196230809@nixpkgs.nixlore.dev>
+In-Reply-To: <318587@nixpkgs.nixlore.dev>
+References: <318587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318664#issuecomment-3196230757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318587#issuecomment-3196230809
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

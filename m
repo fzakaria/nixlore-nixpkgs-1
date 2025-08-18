@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pod5
-Date: Mon, 18 Aug 2025 11:17:25 +0000
-Message-ID: <311412.c3196231115@nixpkgs.nixlore.dev>
-In-Reply-To: <311412@nixpkgs.nixlore.dev>
-References: <311412@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ft2demos
+Date: Mon, 18 Aug 2025 11:17:26 +0000
+Message-ID: <311266.c3196231141@nixpkgs.nixlore.dev>
+In-Reply-To: <311266@nixpkgs.nixlore.dev>
+References: <311266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311412#issuecomment-3196231115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311266#issuecomment-3196231141
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

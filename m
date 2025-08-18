@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bitsy-savior
-Date: Mon, 18 Aug 2025 11:29:36 +0000
-Message-ID: <290713.c3196266080@nixpkgs.nixlore.dev>
-In-Reply-To: <290713@nixpkgs.nixlore.dev>
-References: <290713@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3Packages.netket
+Date: Mon, 18 Aug 2025 11:29:38 +0000
+Message-ID: <290620.c3196266214@nixpkgs.nixlore.dev>
+In-Reply-To: <290620@nixpkgs.nixlore.dev>
+References: <290620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290713#issuecomment-3196266080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290620#issuecomment-3196266214
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

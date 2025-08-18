@@ -1,13 +1,13 @@
-From: "sh4k095" <sh4k095@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python313Packages.tensorpotential: init at 0.5.1
-Date: Mon, 18 Aug 2025 14:58:05 +0000
-Message-ID: <420514.rc2282660255@nixpkgs.nixlore.dev>
+Date: Mon, 18 Aug 2025 17:35:44 +0000
+Message-ID: <420514.rc2283037293@nixpkgs.nixlore.dev>
 In-Reply-To: <420514.rc2279737381@nixpkgs.nixlore.dev>
 References: <420514@nixpkgs.nixlore.dev> <420514.rc2279737381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420514#discussion_r2282660255
-X-GitHub-Login: sh4k095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420514#discussion_r2283037293
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 
-> Is it likely to be used for more than just this one package?
-
-I am not sure, but I'd say the answer is more no than yes: the license is relatively recent and not widely adopted from what I see (even among scientific software).
+Then the simplest thing to do would be to just inline the license expression.

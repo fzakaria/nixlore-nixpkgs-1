@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kb-python
-Date: Mon, 18 Aug 2025 11:16:29 +0000
-Message-ID: <343782.c3196228351@nixpkgs.nixlore.dev>
-In-Reply-To: <343782@nixpkgs.nixlore.dev>
-References: <343782@nixpkgs.nixlore.dev>
+Subject: Re: Package request: biobakery_workflows
+Date: Mon, 18 Aug 2025 11:16:30 +0000
+Message-ID: <343778.c3196228412@nixpkgs.nixlore.dev>
+In-Reply-To: <343778@nixpkgs.nixlore.dev>
+References: <343778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343782#issuecomment-3196228351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343778#issuecomment-3196228412
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

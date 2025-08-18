@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python3Packages.fast-hadamard-transform
-Date: Mon, 18 Aug 2025 11:14:59 +0000
-Message-ID: <376944.c3196223912@nixpkgs.nixlore.dev>
-In-Reply-To: <376944@nixpkgs.nixlore.dev>
-References: <376944@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cadabra2
+Date: Mon, 18 Aug 2025 11:15:00 +0000
+Message-ID: <376589.c3196223954@nixpkgs.nixlore.dev>
+In-Reply-To: <376589@nixpkgs.nixlore.dev>
+References: <376589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376944#issuecomment-3196223912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376589#issuecomment-3196223954
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

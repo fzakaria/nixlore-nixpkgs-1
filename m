@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmutils-opt: 1.0 -> 1.0-unstable-2024-09-09
-Date: Sun, 17 Aug 2025 21:56:15 +0000
-Message-ID: <421578.merged.1755467775@nixpkgs.nixlore.dev>
-In-Reply-To: <421578@nixpkgs.nixlore.dev>
-References: <421578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress-packages.dwarf-fortress-original: 51.11 -> 52.03
+Date: Mon, 18 Aug 2025 06:59:54 +0000
+Message-ID: <421917.c3195374190@nixpkgs.nixlore.dev>
+In-Reply-To: <421917@nixpkgs.nixlore.dev>
+References: <421917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421578
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421917#issuecomment-3195374190
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d515c5af98579a5fc15c82cafbd54249d374aa4.
+Waiting briefly for Dwarf Therapist to catch up.

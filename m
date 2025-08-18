@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: TheXTech
-Date: Mon, 18 Aug 2025 11:16:08 +0000
-Message-ID: <353434.c3196227306@nixpkgs.nixlore.dev>
-In-Reply-To: <353434@nixpkgs.nixlore.dev>
-References: <353434@nixpkgs.nixlore.dev>
+Subject: Re: Package request: packit
+Date: Mon, 18 Aug 2025 11:16:09 +0000
+Message-ID: <353235.c3196227371@nixpkgs.nixlore.dev>
+In-Reply-To: <353235@nixpkgs.nixlore.dev>
+References: <353235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353434#issuecomment-3196227306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353235#issuecomment-3196227371
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Unit Bargain Hunter
-Date: Mon, 18 Aug 2025 11:15:20 +0000
-Message-ID: <370462.c3196224878@nixpkgs.nixlore.dev>
-In-Reply-To: <370462@nixpkgs.nixlore.dev>
-References: <370462@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nym-vpn-core
+Date: Mon, 18 Aug 2025 11:15:21 +0000
+Message-ID: <370310.c3196224952@nixpkgs.nixlore.dev>
+In-Reply-To: <370310@nixpkgs.nixlore.dev>
+References: <370310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370462#issuecomment-3196224878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370310#issuecomment-3196224952
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

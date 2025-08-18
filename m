@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: klfc
-Date: Mon, 18 Aug 2025 11:29:53 +0000
-Message-ID: <287972.c3196267106@nixpkgs.nixlore.dev>
-In-Reply-To: <287972@nixpkgs.nixlore.dev>
-References: <287972@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tenpy
+Date: Mon, 18 Aug 2025 11:29:55 +0000
+Message-ID: <287748.c3196267186@nixpkgs.nixlore.dev>
+In-Reply-To: <287748@nixpkgs.nixlore.dev>
+References: <287748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287972#issuecomment-3196267106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287748#issuecomment-3196267186
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

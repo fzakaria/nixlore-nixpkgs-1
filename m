@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Brother DCP-T510W CUPS driver
+Subject: Re: Package request: PyGPSClient
 Date: Mon, 18 Aug 2025 11:16:41 +0000
-Message-ID: <339586.c3196228980@nixpkgs.nixlore.dev>
-In-Reply-To: <339586@nixpkgs.nixlore.dev>
-References: <339586@nixpkgs.nixlore.dev>
+Message-ID: <339600.c3196228936@nixpkgs.nixlore.dev>
+In-Reply-To: <339600@nixpkgs.nixlore.dev>
+References: <339600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339586#issuecomment-3196228980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339600#issuecomment-3196228936
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

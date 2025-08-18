@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lightdm-aether-greeter
+Subject: Re: Package request: netpad-player
 Date: Mon, 18 Aug 2025 11:14:49 +0000
-Message-ID: <380608.c3196223465@nixpkgs.nixlore.dev>
-In-Reply-To: <380608@nixpkgs.nixlore.dev>
-References: <380608@nixpkgs.nixlore.dev>
+Message-ID: <380834.c3196223419@nixpkgs.nixlore.dev>
+In-Reply-To: <380834@nixpkgs.nixlore.dev>
+References: <380834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380608#issuecomment-3196223465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380834#issuecomment-3196223419
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

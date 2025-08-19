@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_systemd_257.6_=E2=86=92_257.7?=
-Date: Tue, 19 Aug 2025 06:54:31 +0000
-Message-ID: <420522.closed.1755586471@nixpkgs.nixlore.dev>
-In-Reply-To: <420522@nixpkgs.nixlore.dev>
-References: <420522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/hocon: separate includes from the following fields
+Date: Tue, 19 Aug 2025 14:04:14 +0000
+Message-ID: <420239.c3200908452@nixpkgs.nixlore.dev>
+In-Reply-To: <420239@nixpkgs.nixlore.dev>
+References: <420239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420522
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420239#issuecomment-3200908452
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sorry about taking so long. The change look good. I've updated the tests on your branch, in order not to stall the PR more than it already has been. Hope you don't mind :)

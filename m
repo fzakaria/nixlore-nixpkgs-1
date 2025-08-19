@@ -1,13 +1,13 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anki: 25.02.5 -> 25.07.5
-Date: Tue, 19 Aug 2025 03:28:06 +0000
-Message-ID: <425219.rc2283969490@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 11:26:19 +0000
+Message-ID: <425219.rc2284949510@nixpkgs.nixlore.dev>
 In-Reply-To: <425219.rc2281487788@nixpkgs.nixlore.dev>
 References: <425219@nixpkgs.nixlore.dev> <425219.rc2281487788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425219#discussion_r2283969490
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425219#discussion_r2284949510
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,20 @@ Content-Transfer-Encoding: 8bit
 > +      CoreAudio
 > +    ];
 
-Well, if `AVKit` isn't evaluating, we should just delete it.
-
-I think pyqt6-webengine on darwin is known to be broken, and anki will probably be blocked on that https://github.com/NixOS/nixpkgs/issues/375059
+Ok, so I would drop the
+```nix
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      AVKit
+      CoreAudio
+    ];
+```
+completely.
+Then, you may also add
+```nix
+  badPlatforms = [
+    # pyqt6-webengine is broken on darwin
+    # https://github.com/NixOS/nixpkgs/issues/375059
+    lib.systems.inspect.patterns.isDarwin
+  ];
+```
+to `meta`.

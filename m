@@ -1,27 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ruby-3.3.8 cross (x86_64-linux -> aarch64-linux)
-Date: Sun, 17 Aug 2025 17:09:46 +0000
-Message-ID: <405767.c3194518425@nixpkgs.nixlore.dev>
-In-Reply-To: <405767@nixpkgs.nixlore.dev>
-References: <405767@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: wuimg
+Date: Tue, 19 Aug 2025 02:14:50 +0000
+Message-ID: <405934.c3198985456@nixpkgs.nixlore.dev>
+In-Reply-To: <405934@nixpkgs.nixlore.dev>
+References: <405934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405767#issuecomment-3194518425
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405934#issuecomment-3198985456
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should be able to fix it with an overlay like this:
-```
-  nixpkgs.overlays = [
-    (_: super: {
-      ruby_3_3 = super.ruby_3_3.overrideAttrs (old: {
-        NIX_RUSTFLAGS =
-          (old.NIX_RUSTFLAGS or "")
-          + " --target ${super.stdenv.hostPlatform.rust.rustcTargetSpec}";
-      });
-    })
-  ];
-```
-I've asked the ruby maintainer if this would be okay to upstream to nixpkgs, I'll PR if so. The idea is taken from mobile-nixos's fix
+Hi folks, it seems that we have several derivations here already, and all we need is a PR. Nixpkgs is no longer using package requests to coordinate new package additions, but **we still encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package in a Pull Request** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.

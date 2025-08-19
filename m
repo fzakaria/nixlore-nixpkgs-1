@@ -1,19 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etc-overlay: restore default permissions for the metadata mount
-Date: Sun, 10 Aug 2025 14:02:37 +0000
-Message-ID: <411060.r3103636775@nixpkgs.nixlore.dev>
-In-Reply-To: <411060@nixpkgs.nixlore.dev>
-References: <411060@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Ciyue
+Date: Tue, 19 Aug 2025 02:10:55 +0000
+Message-ID: <411094.c3198979417@nixpkgs.nixlore.dev>
+In-Reply-To: <411094@nixpkgs.nixlore.dev>
+References: <411094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411060#pullrequestreview-3103636775
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411094#issuecomment-3198979417
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hi again. We've changed our policies recently, and unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
 
-I think the `DefaultDependencies=false` is correct but the comment explaining its reasoning isn't. The reason the `DefaultDependencies=false` is correct is mostly not relevant in real world use cases, so I'm not surprised that running with that removed hasn't been an issue for you. But the main idea is that we want that as a dep of `initrd-fs.target`, not `local-fs.target`, which _is correct_, but the comment talking about `sshd` and `network.target` isn't because those don't depend on `local-fs.target` in initrd (although arguably `sshd` should, if only we killed the `sysinit -> cryptsetup` dep).
+That said, **we still encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
 
-So I think we should leave the `DefaultDependencies=false`, but change the comment to something more like: "Mounts that aren't under `/sysroot` go in `local-fs.target` by default, but we want this in `initrd-fs.target`".
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).

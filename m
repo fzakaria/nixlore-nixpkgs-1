@@ -1,15 +1,19 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proper channel for requesting new packages?
-Date: Tue, 19 Aug 2025 02:26:34 +0000
-Message-ID: <425040.c3199001016@nixpkgs.nixlore.dev>
-In-Reply-To: <425040@nixpkgs.nixlore.dev>
-References: <425040@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: libfprint supporting 27c6:521d
+Date: Tue, 19 Aug 2025 02:37:37 +0000
+Message-ID: <424877.c3199015918@nixpkgs.nixlore.dev>
+In-Reply-To: <424877@nixpkgs.nixlore.dev>
+References: <424877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3199001016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424877#issuecomment-3199015918
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just closed about 50 package requests that I had already replied to, with a slightly different message than what CI would've posted, so the mass closures don't seem so blunt.
+Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+
+That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).

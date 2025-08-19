@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/arksigner and akia
-Date: Tue, 19 Aug 2025 02:36:44 +0000
-Message-ID: <411967.closed.1755571004@nixpkgs.nixlore.dev>
-In-Reply-To: <411967@nixpkgs.nixlore.dev>
-References: <411967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot/kernel: allow kernel without MODULES support
+Date: Tue, 19 Aug 2025 21:18:56 +0000
+Message-ID: <411792.r3133878089@nixpkgs.nixlore.dev>
+In-Reply-To: <411792@nixpkgs.nixlore.dev>
+References: <411792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411967
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411792#pullrequestreview-3133878089
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>

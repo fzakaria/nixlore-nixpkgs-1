@@ -1,15 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xgrammar: add aarch64-darwin support
-Date: Mon, 18 Aug 2025 18:30:34 +0000
-Message-ID: <424179.c3197980101@nixpkgs.nixlore.dev>
-In-Reply-To: <424179@nixpkgs.nixlore.dev>
-References: <424179@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OpenHabitTracker
+Date: Tue, 19 Aug 2025 02:08:30 +0000
+Message-ID: <424388.c3198975520@nixpkgs.nixlore.dev>
+In-Reply-To: <424388@nixpkgs.nixlore.dev>
+References: <424388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424179#issuecomment-3197980101
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424388#issuecomment-3198975520
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs #434785 to fix `mlx-lm` first
+Hi again. We've changed our policies recently, and unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+
+That said, **we still encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).

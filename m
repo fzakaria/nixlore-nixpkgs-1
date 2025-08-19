@@ -1,26 +1,19 @@
-From: "sh4k095" <sh4k095@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.tensorpotential: init at 0.5.1
-Date: Mon, 18 Aug 2025 21:07:53 +0000
-Message-ID: <420514.rc2283471885@nixpkgs.nixlore.dev>
-In-Reply-To: <420514.rc2279737381@nixpkgs.nixlore.dev>
-References: <420514@nixpkgs.nixlore.dev> <420514.rc2279737381@nixpkgs.nixlore.dev>
+Subject: Re: [Package request] superclaude
+Date: Tue, 19 Aug 2025 02:09:10 +0000
+Message-ID: <420474.c3198976613@nixpkgs.nixlore.dev>
+In-Reply-To: <420474@nixpkgs.nixlore.dev>
+References: <420474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420514#discussion_r2283471885
-X-GitHub-Login: sh4k095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420474#issuecomment-3198976613
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -152,6 +152,11 @@ lib.mapAttrs mkLicense (
->        fullName = "Artistic License 2.0";
->      };
->  
-> +    asl = {
-> +      fullName = "Academic Software License";
-> +      url = "https://github.com/ACEsuit/ACE.jl/blob/main/ASL.md";
-> +    };
-> +
+Hi again. We've changed our policies recently, and unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
 
-@alyssais, could you be more specific on the necessary steps to include the license?
+That said, **we still encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).

@@ -1,67 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 25.02.5 -> 25.07.5
-Date: Mon, 18 Aug 2025 23:11:34 +0000
-Message-ID: <425219.rc2283681218@nixpkgs.nixlore.dev>
-In-Reply-To: <425219.rc2281487788@nixpkgs.nixlore.dev>
-References: <425219@nixpkgs.nixlore.dev> <425219.rc2281487788@nixpkgs.nixlore.dev>
+Subject: Re: Package request: obico-server ("the sphagetti detective")
+Date: Tue, 19 Aug 2025 02:37:31 +0000
+Message-ID: <425263.c3199015786@nixpkgs.nixlore.dev>
+In-Reply-To: <425263@nixpkgs.nixlore.dev>
+References: <425263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425219#discussion_r2283681218
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425263#issuecomment-3199015786
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-> @@ -126,58 +153,17 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> +      pyqt6
-> +      pyqt6-sip
-> +      pyqt6-webengine
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      AVKit
-> +      CoreAudio
-> +    ];
+Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
 
-I tested my suggestion locally, but it fails on `aarch64-darwin` with:
-```
-  × No solution found when resolving dependencies:
-  ╰─▶ Because pyqt6-webengine==6.8.0 has no wheels with a matching platform
-      tag (e.g., `macosx_15_0_arm64`) and only pyqt6-webengine==6.8.0 is
-      available, we can conclude that pyqt6-webengine==6.8.0 cannot be used.
-      And because aqt==25.7.5 depends on pyqt6-webengine==6.8.0, we can
-      conclude that aqt==25.7.5 cannot be used.
-      And because only aqt==25.7.5 is available and you require aqt, we can
-      conclude that your requirements are unsatisfiable.
+That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
 
-      hint: Wheels are available for `pyqt6-webengine` (v6.8.0) on the
-      following platform: `macosx_11_3_arm64`
-DEBUG Released lock at `./out/pyenv/.lock`
-```
-Also, it fails to evaluate as is:
-```
-error:
-       … while evaluating the attribute 'drvPath'
-         at /home/gaetan/nix/nixpkgs/lib/customisation.nix:418:7:
-          417|     // {
-          418|       drvPath =
-             |       ^
-          419|         assert condition;
-
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: undefined variable 'AVKit'
-       at /home/gaetan/nix/nixpkgs/pkgs/games/anki/default.nix:164:7:
-          163|     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-          164|       AVKit
-             |       ^
-          165|       CoreAudio
-```
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).

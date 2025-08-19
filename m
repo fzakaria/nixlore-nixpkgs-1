@@ -1,19 +1,15 @@
-From: "Masrkai" <Masrkai@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/libvirtd: Make all OVMF images from QEMU package available
-Date: Tue, 19 Aug 2025 16:12:40 +0000
-Message-ID: <421549.c3201372966@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 16:15:06 +0000
+Message-ID: <421549.c3201383182@nixpkgs.nixlore.dev>
 In-Reply-To: <421549@nixpkgs.nixlore.dev>
 References: <421549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#issuecomment-3201372966
-X-GitHub-Login: Masrkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#issuecomment-3201383182
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello and thank you for this PR What else is needed in order to merge this pr in main ?
-
-@putchar to my limited understanding the review of personnel with the yellow circle indicating "Awaiting Requested review from {X,Y,Z}"
-
-https://github.com/user-attachments/assets/01dff05b-53f2-4ae7-99c7-e3ad17fe4002
+It needs someone with commit rights to merge. (Ideally the breaking changes would be documented before, but of course if a committer can be found that disagrees that's not blocking.)

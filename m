@@ -1,8 +1,8 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl buildPerlPackage: use patchShebangs by default
-Date: Tue, 19 Aug 2025 20:16:16 +0000
-Message-ID: <390744.closed.1755634576@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 20:16:21 +0000
+Message-ID: <390744.reopened.1755634581@nixpkgs.nixlore.dev>
 In-Reply-To: <390744@nixpkgs.nixlore.dev>
 References: <390744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

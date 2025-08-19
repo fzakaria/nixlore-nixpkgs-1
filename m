@@ -1,19 +1,62 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "34j" <34j@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: calm
-Date: Mon, 18 Aug 2025 11:15:36 +0000
-Message-ID: <365322.c3196225640@nixpkgs.nixlore.dev>
-In-Reply-To: <365322@nixpkgs.nixlore.dev>
-References: <365322@nixpkgs.nixlore.dev>
+Subject: Re: Numba: no cuda support detected?
+Date: Tue, 19 Aug 2025 03:53:51 +0000
+Message-ID: <365262.c3199116069@nixpkgs.nixlore.dev>
+In-Reply-To: <365262@nixpkgs.nixlore.dev>
+References: <365262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365322#issuecomment-3196225640
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365262#issuecomment-3199116069
+X-GitHub-Login: 34j
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+Minimal flake for Numba with CUDA:
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+`./flake.nix`:
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+```nix
+{
+  description = "A flake providing a dev shell for Numba with CUDA without installing Numba via nix. Also supports PyTorch yet being minimal for Numba with CUDA.";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
+
+  outputs =
+    { self, nixpkgs }:
+    let
+      system = "x86_64-linux"; # Adjust if needed
+      pkgs = import nixpkgs {
+        system = system;
+        config.allowUnfree = true;
+      };
+      cudatookit-with-cudart-to-lib64 = pkgs.symlinkJoin {
+        name = "cudatoolkit";
+        paths = with pkgs.cudaPackages; [
+          cudatoolkit
+          (pkgs.lib.getStatic cuda_cudart)
+        ];
+        postBuild = ''
+          ln -s $out/lib $out/lib64
+        '';
+      };
+    in
+    {
+      devShells.${system}.default = pkgs.mkShell {
+        shellHook = ''
+          # Required for both PyTorch and Numba to find CUDA
+          export CUDA_PATH=${cudatookit-with-cudart-to-lib64}
+
+          # Required for both PyTorch and Numba, adds necessary paths for dynamic linking
+          export LD_LIBRARY_PATH=${
+            pkgs.lib.makeLibraryPath [
+              "/run/opengl-driver" # Needed to find libGL.so, required by both PyTorch and Numba
+            ]
+          }:$LD_LIBRARY_PATH
+        '';
+      };
+    };
+}
+```

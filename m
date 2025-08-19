@@ -1,27 +1,17 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libkrun-efi: init at 1.15.1, krunkit: init at 1.0.0 (Supersedes #416870)
-Date: Tue, 19 Aug 2025 01:35:54 +0000
-Message-ID: <417062.rc2283841799@nixpkgs.nixlore.dev>
-In-Reply-To: <417062.patch.854b1ada11a6@nixpkgs.nixlore.dev>
-References: <417062@nixpkgs.nixlore.dev> <417062.patch.854b1ada11a6@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 01:41:21 +0000
+Message-ID: <417062.r3130400927@nixpkgs.nixlore.dev>
+In-Reply-To: <417062@nixpkgs.nixlore.dev>
+References: <417062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417062#discussion_r2283841799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417062#pullrequestreview-3130400927
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krunkit/package.nix b/pkgs/by-name/kr/krunkit/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    description = "Launch configurable virtual machines with libkrun";
-> +    homepage = "https://github.com/containers/krunkit";
-> +    license = lib.licenses.asl20;
-> +    platforms = [ "aarch64-darwin" ];
-> +    maintainers = with lib.maintainers; [ quinneden ];
-> +  };
-> +
-> +  passthru.updateScript = nix-update-script { };
+Overall this looks good to me. The number of patches is a bit high for my taste, but it's subjective and whoever will actually merge the PR could clarify if it's ok as-is.
 
-you could add a test case for withGpu here too.
+One question I have is why we do `withGpu = false` by default, and whether perhaps it should be the other way around - default to support GPU emulation. Otherwise all consumers (e.g. podman) will have to explicitly request it, and I'm not sure it's worth a burden. What's the drawback of enabling GPU=1 by default?

@@ -1,17 +1,19 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
-Date: Tue, 19 Aug 2025 02:15:36 +0000
-Message-ID: <415184.r3130418245@nixpkgs.nixlore.dev>
-In-Reply-To: <415184@nixpkgs.nixlore.dev>
-References: <415184@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/python3Packages.pennylane
+Date: Tue, 19 Aug 2025 02:36:15 +0000
+Message-ID: <415267.c3199014006@nixpkgs.nixlore.dev>
+In-Reply-To: <415267@nixpkgs.nixlore.dev>
+References: <415267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#pullrequestreview-3130418245
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415267#issuecomment-3199014006
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
 
-I have a few suggestions for changes which I hope are helpful.
+That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).

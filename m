@@ -1,19 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rentry
-Date: Mon, 18 Aug 2025 11:15:17 +0000
-Message-ID: <371104.c3196224738@nixpkgs.nixlore.dev>
-In-Reply-To: <371104@nixpkgs.nixlore.dev>
-References: <371104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celestegame: init at 1.4.0.0{,+everest.5806}
+Date: Tue, 19 Aug 2025 00:55:08 +0000
+Message-ID: <371078.c3198846227@nixpkgs.nixlore.dev>
+In-Reply-To: <371078@nixpkgs.nixlore.dev>
+References: <371078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371104#issuecomment-3196224738
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371078#issuecomment-3198846227
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+I have been running this for a few weeks (albeit without olympus and without the nixos module, since those are out of the scope of this PR), and the only diff I've had to make, besides running some updates, is this:
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+```diff
+diff --git a/pkgs/by-name/ce/celestegame/package.nix b/pkgs/by-name/ce/celestegame/package.nix
+index 694fc9ec7ea6..7664867a8dd4 100644
+--- a/pkgs/by-name/ce/celestegame/package.nix
++++ b/pkgs/by-name/ce/celestegame/package.nix
+@@ -5,6 +5,7 @@
+   fetchzip,
+   makeDesktopItem,
+   writeShellScript,
++  vulkan-loader,
+   autoPatchelfHook,
+   runtimeShell,
+ 
+@@ -196,6 +197,7 @@ buildFHSEnv {
+     )
+     + ''
+       cd /${celesteHomeRelative}
++      export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${lib.getLib vulkan-loader}/lib"
+       exec ./Celeste-unwrapped "$@"
+     ''
+   );
+```
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+This makes it so that you can add `--graphics vulkan` to the `launchFlags` parameter in order to fix some graphical glitches on some GPUs, including my laptop :)

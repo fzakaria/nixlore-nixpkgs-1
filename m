@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "boomshroom" <boomshroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.miraie-ac: init at 1.1.1
-Date: Mon, 18 Aug 2025 22:13:03 +0000
-Message-ID: <422479.c3198581011@nixpkgs.nixlore.dev>
-In-Reply-To: <422479@nixpkgs.nixlore.dev>
-References: <422479@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect Documentation: boot.loader.limine.additionalFiles
+Date: Tue, 19 Aug 2025 00:24:06 +0000
+Message-ID: <422363.c3198803896@nixpkgs.nixlore.dev>
+In-Reply-To: <422363@nixpkgs.nixlore.dev>
+References: <422363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422479#issuecomment-3198581011
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422363#issuecomment-3198803896
+X-GitHub-Login: boomshroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5776
+I'd consider this an implementation bug more than a documentation bug, especially since there are several things people would want to place in `/boot/EFI`, which is currently impossible. This would include things like memtest, or in my case a rescue boot image (which I'd rather keep in `/boot/EFI/Linux` to maximise compatibility if switching bootloaders).

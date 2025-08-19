@@ -1,8 +1,8 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: me3
-Date: Tue, 19 Aug 2025 02:12:29 +0000
-Message-ID: <415378.closed.1755569549@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 02:12:33 +0000
+Message-ID: <415378.closed.1755569553@nixpkgs.nixlore.dev>
 In-Reply-To: <415378@nixpkgs.nixlore.dev>
 References: <415378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

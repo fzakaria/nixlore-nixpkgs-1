@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] x{cmsdb,driinfo,lsatoms,lsclientx,lsfonts,modmap}: refactor and migrate to pkgs/by-name from xorg namespace; xdriinfo: 1.0.7 -> 1.0.8
-Date: Tue, 19 Aug 2025 09:21:50 +0000
-Message-ID: <415148.merged.1755595310@nixpkgs.nixlore.dev>
-In-Reply-To: <415148@nixpkgs.nixlore.dev>
-References: <415148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
+Date: Tue, 19 Aug 2025 11:23:13 +0000
+Message-ID: <415184.rc2284942847@nixpkgs.nixlore.dev>
+In-Reply-To: <415184.rc2283875528@nixpkgs.nixlore.dev>
+References: <415184@nixpkgs.nixlore.dev> <415184.rc2283875528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415148
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2284942847
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 35188e666bb68220be7426a6c01eb94818680b45.
+> diff --git a/pkgs/development/python-modules/snappy/default.nix b/pkgs/development/python-modules/snappy/default.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +  tkinter-gl,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "snappy";
+> +  version = "3.2";
+> +  pyproject = true;
+> +
+
+I think this can cause problems with nix-shell. Or does [this](https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2283877673) fix it?

@@ -1,8 +1,8 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package (upstreaming) request: dellfan
-Date: Tue, 19 Aug 2025 02:18:10 +0000
-Message-ID: <403015.closed.1755569890@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 02:18:15 +0000
+Message-ID: <403015.closed.1755569895@nixpkgs.nixlore.dev>
 In-Reply-To: <403015@nixpkgs.nixlore.dev>
 References: <403015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

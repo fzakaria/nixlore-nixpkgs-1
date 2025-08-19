@@ -1,32 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crabfit-api: use patch instead of vendoring Cargo.lock
-Date: Fri, 15 Aug 2025 18:41:02 +0000
-Message-ID: <407198.r3124808281@nixpkgs.nixlore.dev>
-In-Reply-To: <407198@nixpkgs.nixlore.dev>
-References: <407198@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: dwsim
+Date: Tue, 19 Aug 2025 02:10:30 +0000
+Message-ID: <407200.c3198978731@nixpkgs.nixlore.dev>
+In-Reply-To: <407200@nixpkgs.nixlore.dev>
+References: <407200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407198#pullrequestreview-3124808281
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407200#issuecomment-3198978731
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi again. We've changed our policies recently, and unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
 
-## `nixpkgs-review` result
+That said, **we still encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 407198`
-Commit: `960278abc169d5b6451da12b2037f824465dcf62`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- crabfit-api
-- rustdesk
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [#391926](https://www.github.com/NixOS/nixpkgs/pull/391926) and Issue [#425040](https://www.github.com/NixOS/nixpkgs/issues/425040).

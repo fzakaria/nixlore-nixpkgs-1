@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sabnzbd: module settings, secrets management
-Date: Tue, 19 Aug 2025 14:12:50 +0000
-Message-ID: <416165.rc2285411901@nixpkgs.nixlore.dev>
-In-Reply-To: <416165.patch.e962dc508fd2@nixpkgs.nixlore.dev>
-References: <416165@nixpkgs.nixlore.dev> <416165.patch.e962dc508fd2@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 14:15:18 +0000
+Message-ID: <416165.rc2285420002@nixpkgs.nixlore.dev>
+In-Reply-To: <416165.rc2285410124@nixpkgs.nixlore.dev>
+References: <416165@nixpkgs.nixlore.dev> <416165.rc2285410124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2285411901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2285420002
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/sabnzbd/default.nix b/nixos/modules/services/networking/sabnzbd/default.nix
 > @@ -0,0 +1,605 @@
 > [...]
-> +        after = [ "network.target" ];
-> +        serviceConfig = {
-> +          Type = "forking";
-> +          GuessMainPID = "no";
-> +          User = cfg.user;
-> +          Group = cfg.group;
-> +          StateDirectory = cfg.stateDir;
-> +          ExecStart = "${lib.getBin cfg.package}/bin/sabnzbd -d -f ${sabnzbdIniPath}";
+> +    users.groups = mkIf (cfg.group == "sabnzbd") {
+> +      sabnzbd = { };
+> +    };
+> +
+> +    systemd.services.sabnzbd =
+> +      let
+> +        secretIniQuoted = optionalString (cfg.secretsFile != null) "'${cfg.secretsFile}'";
+> +        optionalWriteableConfigInclusion = optionalString cfg.allowConfigWrite ''[ -e '${sabnzbdIniPath}' ] && files=('${sabnzbdIniPath}' "''${files[@]}")'';
 
-```suggestion
-          ExecStart = "${lib.getExe cfg.package} -d -f ${sabnzbdIniPath}";
-```
+Or even better, use `lib.strings.toShellVar` to declare an array.

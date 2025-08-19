@@ -1,29 +1,27 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gogh: init at 361
-Date: Tue, 19 Aug 2025 11:37:59 +0000
-Message-ID: <423177.rc2284973175@nixpkgs.nixlore.dev>
-In-Reply-To: <423177.rc2190610134@nixpkgs.nixlore.dev>
-References: <423177@nixpkgs.nixlore.dev> <423177.rc2190610134@nixpkgs.nixlore.dev>
+Date: Tue, 19 Aug 2025 11:39:21 +0000
+Message-ID: <423177.rc2284976075@nixpkgs.nixlore.dev>
+In-Reply-To: <423177.patch.82ec74d15ce4@nixpkgs.nixlore.dev>
+References: <423177@nixpkgs.nixlore.dev> <423177.patch.82ec74d15ce4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#discussion_r2284973175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423177#discussion_r2284976075
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
-> @@ -0,0 +1,76 @@
+> @@ -0,0 +1,100 @@
 > [...]
-> +    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
-> +      --prefix PYTHONPATH : "${finalAttrs.pythonEnv}/lib/python${finalAttrs.pythonEnv.pythonVersion}/site-packages" \
-> +      --prefix PATH : "${finalAttrs.pythonEnv}/bin"
+> +  nativeBuildInputs = [ makeWrapper ];
 > +
-> +    runHook postInstall
-> +  '';
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +  pythonEnv = python3.withPackages (
+> +    mkdir --parents $out/lib
+> +    cp --recursive {*.py,apply-colors.sh,installs,themes} $out/lib
+> +    install -Dm755 gogh.sh $out/bin/${finalAttrs.meta.mainProgram}
 
-Actually, for `finalAttrs` specifically, it might be best to define custom attrs, especially since they eventually won't be added to the build environment at all, unless referenced in another attribute or if they're in `env`.
-
-But I won't force @yzhou216 to go back and forth on this.
+Interesting use of `mainProgram`. Never thought to use it in the derivation itself.

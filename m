@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Drop kbrequest.target symlink
-Date: Tue, 12 Aug 2025 21:06:08 +0000
-Message-ID: <419015.c3181025117@nixpkgs.nixlore.dev>
-In-Reply-To: <419015@nixpkgs.nixlore.dev>
-References: <419015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/README.md: add notice for authors packaging their own projects
+Date: Tue, 19 Aug 2025 11:47:58 +0000
+Message-ID: <418943.rc2284995229@nixpkgs.nixlore.dev>
+In-Reply-To: <418943.rc2160799939@nixpkgs.nixlore.dev>
+References: <418943@nixpkgs.nixlore.dev> <418943.rc2160799939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419015#issuecomment-3181025117
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418943#discussion_r2284995229
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -58,7 +59,7 @@ Special care has to be taken with security-critical software components. Because
+>  
+>  This section describes a general framework of understanding and exceptions might apply.
+>  
+> -Luckily it's pretty easy to maintain your own package set with Nix, which can then be added to the [Nix User Repository](https://github.com/nix-community/nur) project.
+> +If the package you'd like to submit doesn't meet the criteria above, you can still maintain and distribute it to Nix users in other ways, such as by including a `flake.nix` (or `default.nix` if you prefer not to use flakes) in the project's repository, or by submitting your package to the [Nix User Repository](https://github.com/nix-community/nur).
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/91
+I feel like `flake.nix` and `default.nix` are more google-able terms than "Nix expression". Interested parties will have an easier time figuring out what those files actually are.

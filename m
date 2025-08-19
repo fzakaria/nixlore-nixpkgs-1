@@ -1,31 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.nireports: init at 23.2.1
-Date: Tue, 22 Jul 2025 21:29:12 +0000
-Message-ID: <317618.rc2223864870@nixpkgs.nixlore.dev>
-In-Reply-To: <317618.patch.959c312ad07a@nixpkgs.nixlore.dev>
-References: <317618@nixpkgs.nixlore.dev> <317618.patch.959c312ad07a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
+Date: Tue, 19 Aug 2025 13:05:27 +0000
+Message-ID: <317900.c3200682748@nixpkgs.nixlore.dev>
+In-Reply-To: <317900@nixpkgs.nixlore.dev>
+References: <317900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317618#discussion_r2223864870
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900#issuecomment-3200682748
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nireports/default.nix b/pkgs/development/python-modules/nireports/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +
-> +  nativeCheckInputs = [
-> +    matplotlib
-> +    pytestCheckHook
-> +    pytest-xdist
-> +  ];
-> +
-> +  pytestFlagsArray = [ "nireports" ];
-
-```suggestion
-  enabledTestPaths = [ "nireports" ];
-```
-
-BTW, the relevant attribute to specify extra pytest command-line arguments is `pytestFlags`.
+I've dealt with the code signing issue and continued the work here in: https://github.com/NixOS/nixpkgs/pull/434986

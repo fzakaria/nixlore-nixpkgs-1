@@ -1,15 +1,33 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Ciyue
-Date: Tue, 19 Aug 2025 02:10:55 +0000
-Message-ID: <411094.closed.1755569455@nixpkgs.nixlore.dev>
-In-Reply-To: <411094@nixpkgs.nixlore.dev>
-References: <411094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teleport_18: init at 18.1.1
+Date: Wed, 20 Aug 2025 16:34:01 +0000
+Message-ID: <411095.c3207129799@nixpkgs.nixlore.dev>
+In-Reply-To: <411095@nixpkgs.nixlore.dev>
+References: <411095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411094
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411095#issuecomment-3207129799
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 411095`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- nixpkgs-manual
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client
+- teleport_18
+- teleport_18.client
+- wasm-bindgen-cli_0_2_99

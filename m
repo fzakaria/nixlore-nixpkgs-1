@@ -1,13 +1,13 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "kragniz" <kragniz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildstream: 2.4.1 -> 2.5.0
-Date: Wed, 20 Aug 2025 16:30:34 +0000
-Message-ID: <421920.rc2288701813@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 16:36:50 +0000
+Message-ID: <421920.rc2288723478@nixpkgs.nixlore.dev>
 In-Reply-To: <421920.rc2288568560@nixpkgs.nixlore.dev>
 References: <421920@nixpkgs.nixlore.dev> <421920.rc2288568560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421920#discussion_r2288701813
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421920#discussion_r2288723478
+X-GitHub-Login: kragniz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    patch,
 > +  protobuf_27,
 
-I think is due to me overriding Protobuf. It's best I wait for Buildstream 2.6.0 to be released, where I wouldn't have to do this anymore.
+Yeah if I add https://github.com/apache/buildstream/commit/9c4378ab2ec71b6b79ef90ee4bd950dd709a0310 and https://github.com/apache/buildstream/commit/456a464b2581c52cad2b0b48596f5c19ad1db23f as patches and drop the `protobuf_27` override 2.5.0 builds fine, so probably worth waiting for a new release

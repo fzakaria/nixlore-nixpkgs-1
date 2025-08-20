@@ -1,8 +1,8 @@
 From: "guillaumematheron" <guillaumematheron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] nosql-booster: 8.1.9 -> 10.0.0
-Date: Tue, 19 Aug 2025 15:31:07 +0000
-Message-ID: <398820.reopened.1755617467@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 20:07:09 +0000
+Message-ID: <398820.closed.1755720429@nixpkgs.nixlore.dev>
 In-Reply-To: <398820@nixpkgs.nixlore.dev>
 References: <398820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

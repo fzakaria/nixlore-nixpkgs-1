@@ -1,15 +1,16 @@
-From: "MilesCranmer" <MilesCranmer@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Get julia working on aarch64-darwin
-Date: Tue, 19 Aug 2025 15:03:05 +0000
-Message-ID: <317900.closed.1755615785@nixpkgs.nixlore.dev>
-In-Reply-To: <317900@nixpkgs.nixlore.dev>
-References: <317900@nixpkgs.nixlore.dev>
+Subject: Re: Docker build does not work
+Date: Wed, 20 Aug 2025 13:46:57 +0000
+Message-ID: <317765.c3206416492@nixpkgs.nixlore.dev>
+In-Reply-To: <317765@nixpkgs.nixlore.dev>
+References: <317765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317900
-X-GitHub-Login: MilesCranmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317765#issuecomment-3206416492
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is still an issue for me on NixOS unstable. I only used `virtualisation.docker.enable = true;`.
+`docker build` throws `docker: unknown command: docker buildx` for a `Dockerfile`, but `docker compose build` works just fine...

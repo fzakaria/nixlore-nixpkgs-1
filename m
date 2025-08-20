@@ -1,13 +1,13 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradle_9: init at 9.0.0
-Date: Wed, 20 Aug 2025 17:17:40 +0000
-Message-ID: <421047.rc2288822811@nixpkgs.nixlore.dev>
-In-Reply-To: <421047.rc2267070738@nixpkgs.nixlore.dev>
-References: <421047@nixpkgs.nixlore.dev> <421047.rc2267070738@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 17:42:58 +0000
+Message-ID: <421047.rc2288874714@nixpkgs.nixlore.dev>
+In-Reply-To: <421047.patch.0de77985b71c@nixpkgs.nixlore.dev>
+References: <421047@nixpkgs.nixlore.dev> <421047.patch.0de77985b71c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421047#discussion_r2288822811
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421047#discussion_r2288874714
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,8 +18,7 @@ Content-Transfer-Encoding: 8bit
 >    gradle_7-unwrapped = callPackage gradle-packages.gradle_7 { };
 >    gradle_8-unwrapped = callPackage gradle-packages.gradle_8 { };
 > +  gradle_9-unwrapped = callPackage gradle-packages.gradle_9 { };
->    gradle-unwrapped = gradle_8-unwrapped;
 
-There was a discussion of this in the "NixOS JVM" Matrix room, and the consensus seems to be that since Gradle 8 will continue to be maintained until Gradle 10 is released, that we should leave the default at Gradle 8 for now.
+Is there precedent for ignoring nixpkgs-vet warnings here or were previous PRs before the nixpkgs-vetting was so strict? (looks like we just add the toplevel every time this changes).
 
-We can make a separate PR to make the default Gradle 9 and then work to upgrade broken packages.
+Change looks good though :)

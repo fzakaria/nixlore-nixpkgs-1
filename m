@@ -1,26 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.tensorpotential: init at 0.5.1
-Date: Wed, 20 Aug 2025 09:34:15 +0000
-Message-ID: <420514.rc2287579171@nixpkgs.nixlore.dev>
-In-Reply-To: <420514.rc2279737381@nixpkgs.nixlore.dev>
-References: <420514@nixpkgs.nixlore.dev> <420514.rc2279737381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib/hocon: separate includes from the following fields
+Date: Wed, 20 Aug 2025 14:31:29 +0000
+Message-ID: <420239.merged.1755700289@nixpkgs.nixlore.dev>
+In-Reply-To: <420239@nixpkgs.nixlore.dev>
+References: <420239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420514#discussion_r2287579171
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420239
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/licenses.nix b/lib/licenses.nix
-> @@ -152,6 +152,11 @@ lib.mapAttrs mkLicense (
->        fullName = "Artistic License 2.0";
->      };
->  
-> +    asl = {
-> +      fullName = "Academic Software License";
-> +      url = "https://github.com/ACEsuit/ACE.jl/blob/main/ASL.md";
-> +    };
-> +
-
-Take the attribute set you're adding to licenses.nix, and use it directly as the value of `meta.license` in your package instead.
+Merged into master as 9670af42427c31f6a0c56ba7b5b0cb84c32a3d9b.

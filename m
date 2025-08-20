@@ -1,18 +1,45 @@
-From: "Sewer56" <Sewer56@users.noreply.github.com>
+From: "hxtmdev" <hxtmdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to run an empty Avalonia .NET app from source using `dotnet run`
-Date: Tue, 19 Aug 2025 18:22:14 +0000
-Message-ID: <350147.c3201745630@nixpkgs.nixlore.dev>
-In-Reply-To: <350147@nixpkgs.nixlore.dev>
-References: <350147@nixpkgs.nixlore.dev>
+Subject: Re: Nextflow: When using docker and enabling tracing, processes fail within the docker containers due to paths to /nix/store/bash
+Date: Wed, 20 Aug 2025 12:56:44 +0000
+Message-ID: <350183.c3206227174@nixpkgs.nixlore.dev>
+In-Reply-To: <350183@nixpkgs.nixlore.dev>
+References: <350183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350147#issuecomment-3201745630
-X-GitHub-Login: Sewer56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350183#issuecomment-3206227174
+X-GitHub-Login: hxtmdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alper-han Not really; but it would be great as an end user- I've long waited for Wayland support so I could have HiDPI support.
+Thanks for putting in the time to create a proper solution!
 
-On the developer side though, graphical elements would still depend on components like `fontconfig`, `udev`.
-For any .NET projects which use native binaries via NuGet. that will also include components such as (of course) `glibc`.
+In the meantime, if anyone finds their way here looking for a minimal workaround to just "make it run, on Kubernetes, now", here's my current workaround:
+
+just use
+```nix
+(pkgs.nextflow.overrideAttrs {patches = [./k8s_bash.patch];})
+```
+as the package with `k8s_bash.patch` being
+```diff
+diff --git a/modules/nextflow/src/main/groovy/nextflow/k8s/model/PodSpecBuilder.groovy b/modules/nextflow/src/main/groovy/nextflow/k8s/model/PodSpecBuilder.groovy
+index 82d661725..31ea55ec6 100644
+--- a/modules/nextflow/src/main/groovy/nextflow/k8s/model/PodSpecBuilder.groovy
++++ b/modules/nextflow/src/main/groovy/nextflow/k8s/model/PodSpecBuilder.groovy
+@@ -170,6 +170,7 @@ class PodSpecBuilder {
+         if( cmd==null ) return this
+         assert cmd instanceof List || cmd instanceof CharSequence, "Missing or invalid K8s command parameter: $cmd"
+         this.command = cmd instanceof List ? cmd as List<String> : ['/bin/bash','-c', cmd.toString()]
++        this.command[0] = this.command[0].replaceAll('^/nix/store/.*/bin/'+'bash$', '/bin/'+'bash')
+         return this
+     }
+ 
+@@ -177,6 +178,7 @@ class PodSpecBuilder {
+         if( args==null ) return this
+         assert args instanceof List || args instanceof CharSequence, "Missing or invalid K8s args parameter: $args"
+         this.args = args instanceof List ? args as List<String> : ['/bin/bash','-c', args.toString()]
++        this.args[0] = this.args[0].replaceAll('^/nix/store/.*/bin/'+'bash$', '/bin/'+'bash')
+         return this
+     }
+ 
+```

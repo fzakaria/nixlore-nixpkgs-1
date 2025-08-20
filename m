@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "yuanw" <yuanw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] add webchannel for darwin so qtpy6-webenige can build
-Date: Tue, 19 Aug 2025 14:26:13 +0000
-Message-ID: <375088.c3200994541@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 00:15:27 +0000
+Message-ID: <375088.c3203338684@nixpkgs.nixlore.dev>
 In-Reply-To: <375088@nixpkgs.nixlore.dev>
 References: <375088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375088#issuecomment-3200994541
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375088#issuecomment-3203338684
+X-GitHub-Login: yuanw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be able to rebase on nixpkgs/master to leave it with 1 commit, `nix fmt` to apply the new standard formatter, and amend the commit.
+my bad, let me try that. thanks

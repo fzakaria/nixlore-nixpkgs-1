@@ -1,19 +1,17 @@
-From: "pfmephisto" <pfmephisto@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmk-studio: init at 0.3.1
-Date: Wed, 20 Aug 2025 21:25:48 +0000
-Message-ID: <400653.c3208133663@nixpkgs.nixlore.dev>
-In-Reply-To: <400653@nixpkgs.nixlore.dev>
-References: <400653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_8: init at 8.4.1
+Date: Wed, 20 Aug 2025 23:04:41 +0000
+Message-ID: <400941.c3208322434@nixpkgs.nixlore.dev>
+In-Reply-To: <400941@nixpkgs.nixlore.dev>
+References: <400941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400653#issuecomment-3208133663
-X-GitHub-Login: pfmephisto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400941#issuecomment-3208322434
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was getting the following error tying to run this build under Wayland with the application crashing.
+There seem to be no review by nixpkgs bazel maintainers so far? Amount of reactions and reviews suggests that this is useful for quite a few people. I have commit bit, but I sadly don't feel qualified to review it as I am not a bazel user myself.
 
-```Gdk-Message: 14:09:10.916: Error 71 (Protocol error) dispatching to Wayland display.```
-
-Had to add `WEBKIT_DISABLE_COMPOSITING_MODE=1 WEBKIT_DISABLE_DMABUF_RENDERER=1` to the environment to resolve the issue. [_similar issue for reference_](https://github.com/zmkfirmware/zmk-studio/issues/144#issue-3195895402)
+Maybe one of the 7 maintainers finds time @mboes @uri-canva @avdv @olebedev @groodt @aherrmann @ylecornec ?

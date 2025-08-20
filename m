@@ -1,15 +1,15 @@
-From: "marzzzello" <marzzzello@users.noreply.github.com>
+From: "budimanjojo" <budimanjojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/networkd: allow setting `ManageForeignNextHops` option
-Date: Wed, 20 Aug 2025 10:17:15 +0000
-Message-ID: <376630.c3205391716@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 16:57:59 +0000
+Message-ID: <376630.c3207276348@nixpkgs.nixlore.dev>
 In-Reply-To: <376630@nixpkgs.nixlore.dev>
 References: <376630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376630#issuecomment-3205391716
-X-GitHub-Login: marzzzello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376630#issuecomment-3207276348
+X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt and @philiptaron reviewed the last commits on this file. Maybe they can have a look
+Conflict resolved, ready for review

@@ -1,13 +1,13 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
-Date: Wed, 20 Aug 2025 03:23:06 +0000
-Message-ID: <415184.rc2286885001@nixpkgs.nixlore.dev>
+Date: Wed, 20 Aug 2025 03:26:43 +0000
+Message-ID: <415184.rc2286888735@nixpkgs.nixlore.dev>
 In-Reply-To: <415184.rc2286193604@nixpkgs.nixlore.dev>
 References: <415184@nixpkgs.nixlore.dev> <415184.rc2286193604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2286885001
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2286888735
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail "os.path.join(os.path.dirname(snappy_dir), 'doc')" \
 > +                     "os.path.join('${placeholder "doc"}', 'share', 'doc', '$name', 'html')"
 
-A little broken is still broken, and installing broken software is much worse than including a few extra megabytes of html.
+Yeah I'm going to have to agree with that.

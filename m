@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nrwl.angular-console
-Date: Mon, 18 Aug 2025 11:16:05 +0000
-Message-ID: <353991.c3196227151@nixpkgs.nixlore.dev>
-In-Reply-To: <353991@nixpkgs.nixlore.dev>
-References: <353991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: declare ignore patterns (resolves #268282)
+Date: Wed, 20 Aug 2025 22:42:19 +0000
+Message-ID: <353770.rc2289453591@nixpkgs.nixlore.dev>
+In-Reply-To: <353770.patch.7a223b26858a@nixpkgs.nixlore.dev>
+References: <353770@nixpkgs.nixlore.dev> <353770.patch.7a223b26858a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353991#issuecomment-3196227151
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353770#discussion_r2289453591
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -209,6 +211,13 @@ let
+> [...]
+>                  ''
+> +                /*
+> +                  Check if we are configuring a folder which has ignore patterns.
+> +                  If it does, write the ignore patterns to the rest API.
+> +                */
+> +                + lib.optionalString ((conf_type == "dirs") && (new_cfg.ignorePatterns != [ ])) ''
+> +                  curl -d '{"ignore": ${builtins.toJSON new_cfg.ignorePatterns}}' -X POST ${s.ignoreAddress}?folder=${new_cfg.id}
+> +                ''
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+What happens if I configure some ignore patterns, and then remove the code that configures the ignore patterns? IIUC, won't I still have the ignore patterns configured?

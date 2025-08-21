@@ -1,35 +1,17 @@
-From: "kaptcha0" <kaptcha0@users.noreply.github.com>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_decent-sampler:_ardour_won=E2=80=99t_import_it?=
-Date: Mon, 18 Aug 2025 23:59:14 +0000
-Message-ID: <413200.c3198762075@nixpkgs.nixlore.dev>
-In-Reply-To: <413200@nixpkgs.nixlore.dev>
-References: <413200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgmatic: do not use pg_dumpall when a format is set
+Date: Thu, 21 Aug 2025 11:45:45 +0000
+Message-ID: <413251.c3210221654@nixpkgs.nixlore.dev>
+In-Reply-To: <413251@nixpkgs.nixlore.dev>
+References: <413251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413200#issuecomment-3198762075
-X-GitHub-Login: kaptcha0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413251#issuecomment-3210221654
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I eventually got this to work using this in my `configuration.nix` (courtesy of Perplexity):
+~~Could you backport this to stable, please?~~
 
-```nix
-let
-  ardourFhs = pkgs.buildFHSEnv {
-    name = "ardour-fhs";
-    runScript = "ardour8"; # Command that runs inside the env
-    targetPkgs =
-      pkgs: with pkgs; [
-        ardour
-        freetype
-        fontconfig
-        alsa-lib
-        nghttp2
-      ];
-  };
-in
-{
-  environment.systemPackages = [ ardourFHS ];
-}
-```
+Opened PR: #435593

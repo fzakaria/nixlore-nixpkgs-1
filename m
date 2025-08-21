@@ -1,15 +1,22 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgs/flameshot:_12.1.0-unstable-2025-05-04_?= =?utf-8?q?=E2=86=92_12.1.0-unstable-2025-07-10?=
-Date: Thu, 21 Aug 2025 08:52:35 +0000
-Message-ID: <424134.closed.1755766355@nixpkgs.nixlore.dev>
-In-Reply-To: <424134@nixpkgs.nixlore.dev>
-References: <424134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop d-xo
+Date: Thu, 21 Aug 2025 13:16:27 +0000
+Message-ID: <424419.rc2291035801@nixpkgs.nixlore.dev>
+In-Reply-To: <424419.patch.ef481bfb2bab@nixpkgs.nixlore.dev>
+References: <424419@nixpkgs.nixlore.dev> <424419.patch.ef481bfb2bab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424134
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424419#discussion_r2291035801
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/hs/hsd/package.nix b/pkgs/by-name/hs/hsd/package.nix
+> @@ -40,6 +40,5 @@ buildNpmPackage rec {
+>      description = "Implementation of the Handshake protocol";
+>      homepage = "https://github.com/handshake-org/hsd";
+>      license = lib.licenses.mit;
+> -    maintainers = with lib.maintainers; [ d-xo ];
+
+shouldn't these be left as empty lists?

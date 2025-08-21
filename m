@@ -1,13 +1,13 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "siddharth-narayan" <siddharth-narayan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssl_quantum: init at 3.3.2
-Date: Thu, 21 Aug 2025 00:56:39 +0000
-Message-ID: <364167.rc2289612635@nixpkgs.nixlore.dev>
-In-Reply-To: <364167.patch.cad7c1213ce1@nixpkgs.nixlore.dev>
-References: <364167@nixpkgs.nixlore.dev> <364167.patch.cad7c1213ce1@nixpkgs.nixlore.dev>
+Date: Thu, 21 Aug 2025 01:07:07 +0000
+Message-ID: <364167.rc2289625648@nixpkgs.nixlore.dev>
+In-Reply-To: <364167.rc2289612635@nixpkgs.nixlore.dev>
+References: <364167@nixpkgs.nixlore.dev> <364167.rc2289612635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#discussion_r2289612635
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#discussion_r2289625648
+X-GitHub-Login: siddharth-narayan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +    #    conf = ../development/libraries/openssl/quantum_safe.cnf;
 
-What's this bit?
+That's just a leftover from a previous change, I'll fix it really quick

@@ -1,40 +1,17 @@
-From: "neosimsim" <neosimsim@users.noreply.github.com>
+From: "roastiek" <roastiek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/factorio: disable builting mods introduced with Factorio Space Age
-Date: Sun, 17 Aug 2025 07:10:51 +0000
-Message-ID: <392183.c3194186017@nixpkgs.nixlore.dev>
-In-Reply-To: <392183@nixpkgs.nixlore.dev>
-References: <392183@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_alsa-ucm-conf:_1.2.15.1_=E2=86=92_1.2.15.3-unst?= =?utf-8?q?able-2026-01-29;_validate_in_alsa-lib?=
+Date: Thu, 21 Aug 2025 05:44:16 +0000
+Message-ID: <392058.r3139100469@nixpkgs.nixlore.dev>
+In-Reply-To: <392058@nixpkgs.nixlore.dev>
+References: <392058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392183#issuecomment-3194186017
-X-GitHub-Login: neosimsim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392058#pullrequestreview-3139100469
+X-GitHub-Login: roastiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Havin the same issue.
+Approved.
 
-Adding the `extraSettings` did not work for me. Also not with `factorio-headless`
-
-```
-    extraSettings = {
-      mods = [
-        {
-          name = "base";
-          enabled = true;
-        }
-        {
-          name = "elevated-rails";
-          enabled = false;
-        }
-        {
-          name = "quality";
-          enabled = false;
-        }
-        {
-          name = "space-age";
-          enabled = false;
-        }
-      ];
-    };
-```
+Reviewed-by: roastiek <roastiek@users.noreply.github.com>

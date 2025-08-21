@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Pantheios
-Date: Mon, 18 Aug 2025 11:17:07 +0000
-Message-ID: <324256.c3196230192@nixpkgs.nixlore.dev>
-In-Reply-To: <324256@nixpkgs.nixlore.dev>
-References: <324256@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nixpkgs-staging-bisecter
+Date: Thu, 21 Aug 2025 11:56:21 +0000
+Message-ID: <324093.c3210291124@nixpkgs.nixlore.dev>
+In-Reply-To: <324093@nixpkgs.nixlore.dev>
+References: <324093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324256#issuecomment-3196230192
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324093#issuecomment-3210291124
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+> `nixpkgs-staging-bisecter` only supports commands starting by `nix-build`
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+i think this one is mostly about appending `--dry-run` to commands, making it at least surmountable (as evidenced by their readme example to use this `nixos-rebuild`).
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+overall tho, perhaps @symphorien would be in a better position to comment here.

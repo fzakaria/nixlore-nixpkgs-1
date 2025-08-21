@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatus: 5.17.0 -> 5.19.0
-Date: Wed, 20 Aug 2025 22:28:09 +0000
-Message-ID: <423234.merged.1755728889@nixpkgs.nixlore.dev>
-In-Reply-To: <423234@nixpkgs.nixlore.dev>
-References: <423234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.27.2 -> 0.28.2
+Date: Thu, 21 Aug 2025 10:36:11 +0000
+Message-ID: <423375.c3209987484@nixpkgs.nixlore.dev>
+In-Reply-To: <423375@nixpkgs.nixlore.dev>
+References: <423375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423234
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423375#issuecomment-3209987484
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3267be290de029219e70e6e21152d0edc977d0e4.
+Sorry for the delay on this. I looked into things and in the end removing `esbuild` as a deno check phase dependency seems best & we only needed to skip 1 integration test.
+It should also speed up nixpkgs-review times for `esbuild` significantly :slightly_smiling_face: 
+I'll put the PR up soon

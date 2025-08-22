@@ -1,15 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] action-validator: 0.6.0-unstable-2025-02-16 -> 0.7.1
-Date: Thu, 21 Aug 2025 04:05:43 +0000
-Message-ID: <423957.c3208921359@nixpkgs.nixlore.dev>
-In-Reply-To: <423957@nixpkgs.nixlore.dev>
-References: <423957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.47.2 -> 1.47.3
+Date: Fri, 22 Aug 2025 21:57:27 +0000
+Message-ID: <423766.c3215787124@nixpkgs.nixlore.dev>
+In-Reply-To: <423766@nixpkgs.nixlore.dev>
+References: <423766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423957#issuecomment-3208921359
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423766#issuecomment-3215787124
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for review and merge!
+> Heh, merge bot ran into an edge case here. I am a new maintainer with PR merged in staging but not yet on master. But somehow the nix-owners bot managed to hunt me down.
+
+For what it's worth, that's a good reason to have a separate PR adding yourself as maintainer, which then lands on master and makes its way to staging.

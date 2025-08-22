@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papertrail: switch to pname
-Date: Wed, 20 Aug 2025 16:18:00 +0000
-Message-ID: <411456.merged.1755706680@nixpkgs.nixlore.dev>
-In-Reply-To: <411456@nixpkgs.nixlore.dev>
-References: <411456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cohttp: 5.3.1 -> 6.2.0 and init cohttp-eio
+Date: Fri, 22 Aug 2025 10:12:22 +0000
+Message-ID: <411517.c3213843729@nixpkgs.nixlore.dev>
+In-Reply-To: <411517@nixpkgs.nixlore.dev>
+References: <411517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411456
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411517#issuecomment-3213843729
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3fc1fe6d8765d99c8614c6f82d611dc56b9ae37.
+> @ofborg build ocamlPackages.graphql-cohttp
+
+I've patched the respective source file

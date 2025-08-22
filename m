@@ -1,13 +1,13 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sabnzbd: module settings, secrets management
-Date: Fri, 22 Aug 2025 14:24:48 +0000
-Message-ID: <416165.rc2293884097@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 14:50:07 +0000
+Message-ID: <416165.rc2293954540@nixpkgs.nixlore.dev>
 In-Reply-To: <416165.rc2285379464@nixpkgs.nixlore.dev>
 References: <416165@nixpkgs.nixlore.dev> <416165.rc2285379464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2293884097
-X-GitHub-Login: strangeglyph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2293954540
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      allowConfigWrite = mkOption {
 
-Good catch, thanks! Should this be conditional on `system.stateVersion` then?
+Probably, yeah.

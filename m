@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: salt-api within salt
-Date: Mon, 18 Aug 2025 13:30:24 +0000
-Message-ID: <305786.c3196902216@nixpkgs.nixlore.dev>
-In-Reply-To: <305786@nixpkgs.nixlore.dev>
-References: <305786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-cherry-picks.sh: "pass" commit differences but post check-run with warning
+Date: Fri, 22 Aug 2025 23:14:38 +0000
+Message-ID: <305628.closed.1755904478@nixpkgs.nixlore.dev>
+In-Reply-To: <305628@nixpkgs.nixlore.dev>
+References: <305628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305786#issuecomment-3196902216
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305628
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am afraid the salt package will not be operational anymore.
-
-cc @Flakebi, currently listed as maintainer of `salt`.
+Closed without merging.

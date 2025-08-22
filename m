@@ -1,15 +1,15 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: init at 8.4.1
-Date: Thu, 21 Aug 2025 07:43:22 +0000
-Message-ID: <400941.c3209386806@nixpkgs.nixlore.dev>
-In-Reply-To: <400941@nixpkgs.nixlore.dev>
-References: <400941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: simplify installPhase as a follow-up to drop crystal_1_2
+Date: Fri, 22 Aug 2025 17:52:21 +0000
+Message-ID: <400564.merged.1755885141@nixpkgs.nixlore.dev>
+In-Reply-To: <400564@nixpkgs.nixlore.dev>
+References: <400564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400941#issuecomment-3209386806
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400564
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-8.4.0 will release next week but nixpkgs doesn't have even 8.0 release =\
+Merged into master as e02cb9e1869cc6b77e16059628449ecedca66b1a.

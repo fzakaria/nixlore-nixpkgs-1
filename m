@@ -1,35 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "acuteaura" <acuteaura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piper1-gpl: init at 1.3.0
-Date: Thu, 21 Aug 2025 22:36:50 +0000
-Message-ID: <425484.c3212270301@nixpkgs.nixlore.dev>
-In-Reply-To: <425484@nixpkgs.nixlore.dev>
-References: <425484@nixpkgs.nixlore.dev>
+Subject: Re: gitversion: build is defective
+Date: Fri, 22 Aug 2025 08:35:36 +0000
+Message-ID: <425327.c3213556005@nixpkgs.nixlore.dev>
+In-Reply-To: <425327@nixpkgs.nixlore.dev>
+References: <425327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425484#issuecomment-3212270301
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425327#issuecomment-3213556005
+X-GitHub-Login: acuteaura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is in how the espeak-ng workaround requires hardcoding both the architecture platform and the python version.
+@NixOS/dotnet could you please have a look, I can't figure out why the build fails specifically with Nix. I've tried setting a specific SDK/Runtime version, but no dice.
 
-```nix
-  postConfigure = ''
-    cd /build/source
-    mkdir -p /build/source/_skbuild/linux-x86_64-3.13/cmake-build/espeak_ng/src
-    cp -r ${espeak-ng-src} /build/source/_skbuild/linux-x86_64-3.13/cmake-build/espeak_ng/src/espeak_ng_external
-  '';
 ```
+{
+  lib,
+  buildDotnetGlobalTool,
+  dotnetCorePackages,
+}:
 
-This should be done in a way that doesn't hardcode both of these values within a package phase since this will cease to work once in future versions of Python in nixpkgs and ARM support is absent.
+buildDotnetGlobalTool rec {
+  pname = "dotnet-gitversion";
+  nugetName = "GitVersion.Tool";
+  version = "6.4.0";
 
-I haven't looked at this PR in a while, but I imagine the solution would be to create a espeak-ng override using one of the latest commits to get around the old release in nixpkgs.
+  nugetHash = "sha256-0mVKDxvencguu/s8BFRSdmULJQITEbb6cf3ZzvRnw5o=";
+  dotnet-sdk = dotnetCorePackages.sdk_9_0;
+  dotnet-runtime = dotnetCorePackages.runtime_9_0;
 
-Also, the `meta.maintainers` attribute needs to have at least one maintainer attribute from `maintainers/maintainer-list.nix` this is a hard blocker. Make sure to add yourself there if you haven't already and add yourself here or find another maintainer willing to put their name here; I am not that maintainer.
-
-``` nix
-# ...
-    maintainers = with lib.maintainers; [ ];
-# ...
+  meta = {
+    description = "From git log to SemVer in no time";
+    homepage = "https://gitversion.net/";
+    changelog = "https://github.com/GitTools/GitVersion/releases/tag/${version}";
+    downloadPage = "https://github.com/GitTools/GitVersion";
+    license = lib.licenses.mit;
+    platforms = lib.platforms.linux ++ lib.platforms.windows ++ lib.platforms.darwin;
+    maintainers = with lib.maintainers; [ acesyde ];
+  };
+}
 ```

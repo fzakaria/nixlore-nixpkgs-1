@@ -2,7 +2,7 @@ From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: home-assistant (caused by uv upgrade 0.6.1 -> 0.6.2)
 Date: Fri, 22 Aug 2025 00:50:45 +0000
-Message-ID: <383777.closed.1755823845@nixpkgs.nixlore.dev>
+Message-ID: <383777.reopened.1755823845@nixpkgs.nixlore.dev>
 In-Reply-To: <383777@nixpkgs.nixlore.dev>
 References: <383777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

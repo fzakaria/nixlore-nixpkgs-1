@@ -1,27 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sabnzbd: module settings, secrets management
-Date: Fri, 22 Aug 2025 14:50:07 +0000
-Message-ID: <416165.rc2293954540@nixpkgs.nixlore.dev>
-In-Reply-To: <416165.rc2285379464@nixpkgs.nixlore.dev>
-References: <416165@nixpkgs.nixlore.dev> <416165.rc2285379464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.debug.throwTestFailures`: init
+Date: Fri, 22 Aug 2025 18:48:54 +0000
+Message-ID: <416207.c3215295798@nixpkgs.nixlore.dev>
+In-Reply-To: <416207@nixpkgs.nixlore.dev>
+References: <416207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2293954540
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416207#issuecomment-3215295798
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/sabnzbd/default.nix b/nixos/modules/services/networking/sabnzbd/default.nix
-> @@ -0,0 +1,605 @@
-> [...]
-> +          - misc.api_key, misc.nzb_key, misc.username, misc.password
-> +          - misc.email_account, misc.email_pwd if email alerts are enabled
-> +          - servers.<name>.username, servers.<name>.password
-> +        '';
-> +        default = null;
-> +      };
-> +
-> +      allowConfigWrite = mkOption {
-
-Probably, yeah.
+ping @hsjobeki or @RaitoBezarius, any thoughts?

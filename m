@@ -1,17 +1,19 @@
-From: "rharish101" <rharish101@users.noreply.github.com>
+From: "RafaelKr" <RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igsc: init at 0.9.6
-Date: Wed, 20 Aug 2025 12:10:13 +0000
-Message-ID: <399062.c3206052352@nixpkgs.nixlore.dev>
-In-Reply-To: <399062@nixpkgs.nixlore.dev>
-References: <399062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/checkmk-agent: init module, checkmk-agent: init at 2.5.0
+Date: Fri, 22 Aug 2025 12:14:09 +0000
+Message-ID: <399463.c3214157636@nixpkgs.nixlore.dev>
+In-Reply-To: <399463@nixpkgs.nixlore.dev>
+References: <399463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399062#issuecomment-3206052352
-X-GitHub-Login: rharish101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#issuecomment-3214157636
+X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tested this on my x86_64 NixOS server with an Intel Arc B570, and I was able to flash firmware. Can we merge this?
+I was just comparing this implementation with a third party package from @BenediktSeidl
 
-EDIT: There's also a newer version out: https://github.com/intel/igsc/releases/tag/V0.9.6
+His package provides support for SMART and docker monitoring: https://github.com/BenediktSeidl/nixos-check_mk_agent-overlay/blob/master/pkgs/check_mk_agent/default.nix
+
+Will there also be an easy integration of those be possible?

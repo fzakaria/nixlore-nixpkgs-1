@@ -1,15 +1,17 @@
-From: "secretmango" <secretmango@users.noreply.github.com>
+From: "Liam-Weitzel" <Liam-Weitzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: mullvad-vpn: sync daemon and GUI
-Date: Wed, 20 Aug 2025 19:54:33 +0000
-Message-ID: <424929.c3207885957@nixpkgs.nixlore.dev>
-In-Reply-To: <424929@nixpkgs.nixlore.dev>
-References: <424929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maplestory-cursor: init at 1.0.0
+Date: Fri, 22 Aug 2025 06:25:40 +0000
+Message-ID: <424590.c3213191403@nixpkgs.nixlore.dev>
+In-Reply-To: <424590@nixpkgs.nixlore.dev>
+References: <424590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424929#issuecomment-3207885957
-X-GitHub-Login: secretmango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424590#issuecomment-3213191403
+X-GitHub-Login: Liam-Weitzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have been fixed? Instead there is a different issue entirely
+> All checks have run fine. The maintainers on Darwin checks have been skip as this is Linux only, nothing to worry about.
+
+Nice! What does the usual process look like for the final merge?

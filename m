@@ -1,21 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixpkgs-merge-bot needs to market itself somehow
-Date: Fri, 22 Aug 2025 19:51:58 +0000
-Message-ID: <378214.c3215451897@nixpkgs.nixlore.dev>
+Date: Fri, 22 Aug 2025 20:07:06 +0000
+Message-ID: <378214.c3215487858@nixpkgs.nixlore.dev>
 In-Reply-To: <378214@nixpkgs.nixlore.dev>
 References: <378214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378214#issuecomment-3215451897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378214#issuecomment-3215487858
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On unsuccessful attempts to use the merge bot (by folks who the rules say should not be able to merge, say, or because it's not approved), `@NixOS/nixpkgs-merge-bot` will comment with "I can't merge this PR because <reason>. See the <rules>. Once this PR is able to be merged by me, <GitHub ids>, you can comment `@NixOS/nixpkgs-merge-bot` and I'll do so."
->
-> This would be implemented in the part of the merge bot that listens to notifications. I'm not familiar enough with that (is it a webhook?) to say, but it would live next to the merge code.
+> On approved PRs after some time period has passed (2 days? 1 week?) 
 
-I'm pretty sure this already happens, at least in principle. It probably doesn't report as detailed information, but it certainly says these things. See https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr%20is%3Aopen%20commenter%3Aapp%2Fnixpkgs-merge-bot%20.
+I think that's a fair compromise for notification vs. spam.
 
-Edit: Because this one is a bit harder to find, here is also one where a non-maintainer tried to merge: https://github.com/NixOS/nixpkgs/pull/423766#issuecomment-3065951866
+It should probably be more like a week - when I had manually reminded maintainers they could merge, their response was "I know, but I'd like to give my co-maintainers time to review as well". Since in general one should wait for ~1 week for maintainer feedback, this should only be posted then.
+
+> `@NixOS/nixpkgs-merge-bot` will comment
+
+The original issue was created in the nixpkgs-merge-bot repo, but was redirected here. I agree with that in principle, because managing something like this is indeed much easier in GHA than by that external tool.
+
+The only thing that I find "hard" from the GHA perspective: Keep up with the capabilities of the merge bot, to know *when* to actually comment. It's pointless if this is out of sync.
+
+It would be great if there was a CLI-way to call the merge-bot for a specific PR *from within GHA* to get the same kind of feedback about it as the actual bot would when it's running.

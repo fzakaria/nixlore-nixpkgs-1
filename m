@@ -1,15 +1,15 @@
-From: "sh4k095" <sh4k095@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.tensorpotential: init at 0.5.1
-Date: Fri, 22 Aug 2025 14:08:50 +0000
-Message-ID: <420514.c3214511064@nixpkgs.nixlore.dev>
-In-Reply-To: <420514@nixpkgs.nixlore.dev>
-References: <420514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.labelbox: 6.10.0 -> 7.1.1
+Date: Sat, 23 Aug 2025 10:01:55 +0000
+Message-ID: <420091.closed.1755943315@nixpkgs.nixlore.dev>
+In-Reply-To: <420091@nixpkgs.nixlore.dev>
+References: <420091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420514#issuecomment-3214511064
-X-GitHub-Login: sh4k095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420091
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais thank you. I will squash everything together once it all works properly. :)
+Closed without merging.

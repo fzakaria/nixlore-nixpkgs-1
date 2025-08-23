@@ -1,12 +1,12 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.bitsandbytes: do not require cuda for non cuda build
-Date: Sat, 23 Aug 2025 22:04:27 +0000
-Message-ID: <424174.rc2296343795@nixpkgs.nixlore.dev>
+Date: Sat, 23 Aug 2025 22:06:26 +0000
+Message-ID: <424174.rc2296344207@nixpkgs.nixlore.dev>
 In-Reply-To: <424174.patch.313223a967f6@nixpkgs.nixlore.dev>
 References: <424174@nixpkgs.nixlore.dev> <424174.patch.313223a967f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424174#discussion_r2296343795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424174#discussion_r2296344207
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -48,73 +46,71 @@ let
 > [...]
 > +
-> +    dependencies = [
-> +      scipy
-> +      torch
-> +    ];
->  
-> -  doCheck = false; # tests require CUDA and also GPU access
-> +    doCheck = false;
+> +    buildInputs = [ cuda-redist ];
+> +
+> +    cmakeFlags = [ (lib.cmakeFeature "COMPUTE_BACKEND" "cuda") ];
+> +
+> +    CUDA_HOME = "${cuda-native-redist}";
+> +
+> +    NVCC_PREPEND_FLAGS = [
 
-There should probably be a comment explaining why tests are disabled, so better to update than remove the previous one
+Similarly consider updating to `env.NVCC_PREPEND_FLAGS`.

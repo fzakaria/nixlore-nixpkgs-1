@@ -1,15 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ollama: add option to download models at build time
-Date: Thu, 21 Aug 2025 11:26:25 +0000
-Message-ID: <418967.c3210128112@nixpkgs.nixlore.dev>
-In-Reply-To: <418967@nixpkgs.nixlore.dev>
-References: <418967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ankiAddons.review-heatmap: init at 1.0.1
+Date: Sat, 23 Aug 2025 07:45:31 +0000
+Message-ID: <419034.c3216543589@nixpkgs.nixlore.dev>
+In-Reply-To: <419034@nixpkgs.nixlore.dev>
+References: <419034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418967#issuecomment-3210128112
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419034#issuecomment-3216543589
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I'd be a bit worried about is the stability of the fetching over time with your custom script. Is there no way to trick ollama itself into performing the fetch? This way the fetching logic updates with upstream over time, instead of us having to keep programming new logic as their API changes @ners
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2525

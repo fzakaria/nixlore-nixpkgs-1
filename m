@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-multiselectfield: 0.1.13 -> 1.0.1
-Date: Fri, 22 Aug 2025 13:16:01 +0000
-Message-ID: <416663.closed.1755868561@nixpkgs.nixlore.dev>
-In-Reply-To: <416663@nixpkgs.nixlore.dev>
-References: <416663@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python313Packages.types-python-dateutil:_2.9.0.?= =?utf-8?q?20241206_->_2.9.0.2025=E2=80=A6?=
+Date: Sat, 23 Aug 2025 12:09:33 +0000
+Message-ID: <416633.closed.1755950973@nixpkgs.nixlore.dev>
+In-Reply-To: <416633@nixpkgs.nixlore.dev>
+References: <416633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416663
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416633
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

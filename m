@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4cxx: 1.2.0 -> 1.5.0
-Date: Sat, 23 Aug 2025 08:46:41 +0000
-Message-ID: <362344.c3216579475@nixpkgs.nixlore.dev>
-In-Reply-To: <362344@nixpkgs.nixlore.dev>
-References: <362344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-dfr: 0.3.2 -> 0.3.3
+Date: Sat, 23 Aug 2025 17:13:08 +0000
+Message-ID: <362109.c3217184090@nixpkgs.nixlore.dev>
+In-Reply-To: <362109@nixpkgs.nixlore.dev>
+References: <362109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362344#issuecomment-3216579475
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362109#issuecomment-3217184090
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not see breaking changes in https://logging.apache.org/log4cxx/1.5.0/changelog.html#rel_1_5_0
+Done in #411698.

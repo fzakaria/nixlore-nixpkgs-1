@@ -1,20 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bambu-studio: failed to install network library
-Date: Sat, 23 Aug 2025 08:03:22 +0000
-Message-ID: <391622.c3216553784@nixpkgs.nixlore.dev>
-In-Reply-To: <391622@nixpkgs.nixlore.dev>
-References: <391622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcatcher: 0.9.0 -> 0.10.0
+Date: Sat, 23 Aug 2025 14:05:18 +0000
+Message-ID: <391614.c3217025713@nixpkgs.nixlore.dev>
+In-Reply-To: <391614@nixpkgs.nixlore.dev>
+References: <391614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391622#issuecomment-3216553784
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391614#issuecomment-3217025713
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-Can you test my PR for confirm that work : 
-https://github.com/NixOS/nixpkgs/pull/427468
-
-Best Regards
+this also addressed https://github.com/NixOS/nixpkgs/issues/351833 for mailcatcher. nokogiri is no longer a dependency

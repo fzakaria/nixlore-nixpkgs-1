@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "humemm" <humemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] choose-gui: 1.3.1 -> 1.5.0
-Date: Sat, 23 Aug 2025 18:55:40 +0000
-Message-ID: <423701.merged.1755975340@nixpkgs.nixlore.dev>
-In-Reply-To: <423701@nixpkgs.nixlore.dev>
-References: <423701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turborepo-remote-cache: init at 2.7.0
+Date: Sat, 23 Aug 2025 20:34:22 +0000
+Message-ID: <423686.c3217372589@nixpkgs.nixlore.dev>
+In-Reply-To: <423686@nixpkgs.nixlore.dev>
+References: <423686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423701
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423686#issuecomment-3217372589
+X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 263e6712fb3fe6fa5a6c725255539d4729acad1a.
+@acid-bong sorry to ping you but I'm still trying to get this merged, I already have one other reviewer approve this, can you take another look please?

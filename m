@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.debug.throwTestFailures`: init
-Date: Fri, 22 Aug 2025 18:48:54 +0000
-Message-ID: <416207.c3215295798@nixpkgs.nixlore.dev>
-In-Reply-To: <416207@nixpkgs.nixlore.dev>
-References: <416207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proj: 9.6.1 -> 9.6.2
+Date: Sat, 23 Aug 2025 03:09:46 +0000
+Message-ID: <416377.c3216183558@nixpkgs.nixlore.dev>
+In-Reply-To: <416377@nixpkgs.nixlore.dev>
+References: <416377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416207#issuecomment-3215295798
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416377#issuecomment-3216183558
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @hsjobeki or @RaitoBezarius, any thoughts?
+@ofborg build proj proj.passthru.tests

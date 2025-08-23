@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/plasma6: Favorites not reloading
-Date: Sat, 23 Aug 2025 08:39:36 +0000
-Message-ID: <414909.c3216575380@nixpkgs.nixlore.dev>
-In-Reply-To: <414909@nixpkgs.nixlore.dev>
-References: <414909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.packageurl-python: 0.16.0 -> 0.17.3
+Date: Sat, 23 Aug 2025 10:00:36 +0000
+Message-ID: <414775.closed.1755943236@nixpkgs.nixlore.dev>
+In-Reply-To: <414775@nixpkgs.nixlore.dev>
+References: <414775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414909#issuecomment-3216575380
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414775
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The userActivationScript setting also didn't allow me to click my favorite menu item after rebuilding my nixcfg. ️🤷🏻
+Closed without merging.

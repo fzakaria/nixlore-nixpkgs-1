@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: viber: missing shared library libxml2
-Date: Sat, 23 Aug 2025 07:31:37 +0000
-Message-ID: <421440.closed.1755934297@nixpkgs.nixlore.dev>
-In-Reply-To: <421440@nixpkgs.nixlore.dev>
-References: <421440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.guidance: 0.2.1 -> 0.2.4
+Date: Sat, 23 Aug 2025 10:03:13 +0000
+Message-ID: <421117.closed.1755943393@nixpkgs.nixlore.dev>
+In-Reply-To: <421117@nixpkgs.nixlore.dev>
+References: <421117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421440
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421117
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

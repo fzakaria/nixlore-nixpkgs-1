@@ -1,19 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "bmrips" <bmrips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fzf-tab-completion: init at 0-unstable-2026-01-31
-Date: Sun, 24 Aug 2025 05:27:53 +0000
-Message-ID: <403580.c3217816477@nixpkgs.nixlore.dev>
-In-Reply-To: <403580@nixpkgs.nixlore.dev>
-References: <403580@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 10:51:19 +0000
+Message-ID: <403580.rc2296611265@nixpkgs.nixlore.dev>
+In-Reply-To: <403580.rc2296513411@nixpkgs.nixlore.dev>
+References: <403580@nixpkgs.nixlore.dev> <403580.rc2296513411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403580#issuecomment-3217816477
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403580#discussion_r2296611265
+X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that I did not list rl_custom_function in fzf-tab-completion's buildInputs since it is only required to enable fzf-tab-completion in /etc/environment, ~/.bash_profile, etc. See [here](https://github.com/lincheney/fzf-tab-completion?rgh-link-date=2025-05-02T08%3A26%3A18Z#readline) for more information.
+> diff --git a/pkgs/by-name/rl/rl_custom_function/package.nix b/pkgs/by-name/rl/rl_custom_function/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Inject custom functions into readline";
+> +    homepage = "https://github.com/lincheney/rl_custom_function";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = [ lib.maintainers.bmrips ];
+> +    platforms = lib.platforms.all;
+> +    badPlatforms = [ "lib.systems.inspect.platformPatterns.isAarch" ];
 
-For things like this which require changing os level config we can add a `programs.fzf-tab-completion.enable` nixos module. (and home-manager program for those who don't want it in the nixos system level config)
-
-Of course this can be done after this pr gets merged but if we do it now, we can see whether this pr meets the requirement to support a programs.fzf-tab-completion.
+I did not mean to put it in quotes. Fixed that.

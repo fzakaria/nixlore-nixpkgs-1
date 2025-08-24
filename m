@@ -1,19 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `sparrow-wifi`
-Date: Mon, 18 Aug 2025 11:16:20 +0000
-Message-ID: <347468.c3196227891@nixpkgs.nixlore.dev>
-In-Reply-To: <347468@nixpkgs.nixlore.dev>
-References: <347468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
+Date: Sun, 24 Aug 2025 17:34:02 +0000
+Message-ID: <347353.rc2296746337@nixpkgs.nixlore.dev>
+In-Reply-To: <347353.rc2273490421@nixpkgs.nixlore.dev>
+References: <347353@nixpkgs.nixlore.dev> <347353.rc2273490421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347468#issuecomment-3196227891
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r2296746337
+X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+> diff --git a/nixos/modules/services/web-apps/linkwarden.nix b/nixos/modules/services/web-apps/linkwarden.nix
+> @@ -0,0 +1,295 @@
+> [...]
+> +    Type = "simple";
+> +    Restart = "on-failure";
+> +    RestartSec = 3;
+> +
+> +    EnvironmentFile = cfg.environmentFile;
+> +    StateDirectory = "linkwarden";
+> +    CacheDirectory = "linkwarden";
+> +    User = cfg.user;
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+@drupol , just curious why shouldn't jellyfin use dynamicUser as well then?
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+https://github.com/NixOS/nixpkgs/blob/184ff7f559c2d4d57fafc06e5b383b0fa2c98f60/nixos/modules/services/misc/jellyfin.nix#L117-L119
+
+Looking through git blame, heres the closest related discussion I found:
+
+https://github.com/NixOS/nixpkgs/pull/59465/files#r276325450

@@ -1,13 +1,13 @@
-From: "mara004" <mara004@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: init at 4.30.1
-Date: Sat, 23 Aug 2025 17:41:41 +0000
-Message-ID: <374461.rc2296240038@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 01:49:27 +0000
+Message-ID: <374461.rc2296431389@nixpkgs.nixlore.dev>
 In-Reply-To: <374461.rc2106065714@nixpkgs.nixlore.dev>
 References: <374461@nixpkgs.nixlore.dev> <374461.rc2106065714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374461#discussion_r2296240038
-X-GitHub-Login: mara004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374461#discussion_r2296431389
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        --replace-fail 'PdfiumVer.to_full(build)._asdict()' \
 > +                       '{"major": 133, "minor": 0, "build": ${pdfiumVersion}, "patch": 1}'
 
-Moreover, you might want to look into building pdfium from source, as distributions don't usually repack someone else's binaries. For Linux-ish systems, we now have a build script that should be portable across different architectures, to help with that process:
-https://github.com/pypdfium2-team/pypdfium2/blob/main/setupsrc/build_native.py
+@mara004 thanks for the heads-up. I've posted https://github.com/NixOS/nixpkgs/pull/436330 in anticipation, it indeed became a lot easier to build the project, kudos! There are some [test failures](https://github.com/NixOS/nixpkgs/pull/436330#issuecomment-3217566623) there though, perhaps you'll have an idea of what may be the culprit. (And whether it's something in our packaging or in the project - or maybe the version of pdfium-binaries used?.)
 
-See also https://github.com/pypdfium2-team/pypdfium2/tree/main?tab=readme-ov-file#with-self-built-pdfium
+I don't know the full backstory of why we package -binaries and not build from source, but I suspect it stems from chromium build environment being hard to deal with. Not sure there's capacity to fix it at the moment.

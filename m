@@ -1,17 +1,23 @@
-From: "digitalrane" <digitalrane@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
-Date: Sun, 24 Aug 2025 22:13:22 +0000
-Message-ID: <393287.c3218410632@nixpkgs.nixlore.dev>
-In-Reply-To: <393287@nixpkgs.nixlore.dev>
-References: <393287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs-macport: 29.4 -> 30.1
+Date: Sun, 24 Aug 2025 22:27:20 +0000
+Message-ID: <393512.rc2296833812@nixpkgs.nixlore.dev>
+In-Reply-To: <393512.patch.c1db941fdba4@nixpkgs.nixlore.dev>
+References: <393512@nixpkgs.nixlore.dev> <393512.patch.c1db941fdba4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#issuecomment-3218410632
-X-GitHub-Login: digitalrane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393512#discussion_r2296833812
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @digitalrane Great work! Are you still interested in this, 2 months later? There's currently a merge conflict, but if you resolve that and we get a successful test run, I think it might be good to merge?
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -13,7 +13,7 @@
+>    Xaw3d,
+>    acl,
+>    alsa-lib,
+> -  apple-sdk,
+> +  apple-sdk_14,
 
-Thank you for checking @phaer! I am still interested in getting this merged - I've just been working through some hardware issues which meant I couldn't fully test this after fixing the merge conflicts. I've got that hardware running again now so will be fixing up the merge conflicts & testing over the next few days. I'll make sure to update the PR once I've got it merging and running.
+@juuyokka is `apple-sdk_14` the minimum sdk version that is needed for this?

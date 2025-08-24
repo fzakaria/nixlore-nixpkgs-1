@@ -1,19 +1,31 @@
-From: "Liamolucko" <Liamolucko@users.noreply.github.com>
+From: "LogicalOverflow" <LogicalOverflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] isabelle: fix permissions of file copied from store
-Date: Sun, 24 Aug 2025 01:01:17 +0000
-Message-ID: <289575.c3217517191@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 10:55:03 +0000
+Message-ID: <289575.c3218016004@nixpkgs.nixlore.dev>
 In-Reply-To: <289575@nixpkgs.nixlore.dev>
 References: <289575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289575#issuecomment-3217517191
-X-GitHub-Login: Liamolucko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289575#issuecomment-3218016004
+X-GitHub-Login: LogicalOverflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @drupol I am a bit lost here; to what should `meta.platforms` be changed? And why?
+Kinda forgot about this; I've rebased it now, updated the platforms as suggested, and tested the resulting Isabelle binary a bit
 
-`[ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ]`, I'm guessing? So, leaving out the BSDs and other architectures like RISC-V which Isabelle doesn't publish tarballs for.
+## `nixpkgs-review` result
 
-I can open a rebase of this PR if needed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `6f4f359b6354cbb87d908aa62e32bfbcf7418649`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- isabelle
+- isabelle-components.isabelle-linter
+- tlaps

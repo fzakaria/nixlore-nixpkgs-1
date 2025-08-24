@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mdtraj: 1.10.3 -> 1.11.0
-Date: Sat, 23 Aug 2025 14:12:07 +0000
-Message-ID: <421340.c3217034919@nixpkgs.nixlore.dev>
-In-Reply-To: <421340@nixpkgs.nixlore.dev>
-References: <421340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk: 5.4.3 -> 5.4.4
+Date: Sun, 24 Aug 2025 05:02:19 +0000
+Message-ID: <421257.merged.1756011739@nixpkgs.nixlore.dev>
+In-Reply-To: <421257@nixpkgs.nixlore.dev>
+References: <421257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421340#issuecomment-3217034919
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421257
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bump was done in https://github.com/NixOS/nixpkgs/commit/d171e175d7361453b7deb109e05319ee6a2fe4bf.
+Merged into master as 8282ff358d8a34bc6ae0c4e91eebfa06b57ea20d.

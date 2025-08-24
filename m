@@ -1,19 +1,21 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Feeel
-Date: Mon, 18 Aug 2025 11:29:20 +0000
-Message-ID: <296638.c3196265031@nixpkgs.nixlore.dev>
-In-Reply-To: <296638@nixpkgs.nixlore.dev>
-References: <296638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerpipe: 1.2.7 -> 1.9.2
+Date: Sun, 24 Aug 2025 16:51:27 +0000
+Message-ID: <424067.r3149439347@nixpkgs.nixlore.dev>
+In-Reply-To: <424067@nixpkgs.nixlore.dev>
+References: <424067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296638#issuecomment-3196265031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424067#pullrequestreview-3149439347
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20250824165127.w_EqZT5WwAQ6pCSwa1p2veI1-ntwJXepPk5EKVwkgxE@z>
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+Changes requested.
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+This sounds like it's a blocker:
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+> also a side note: we have to dumb down this package here and use the build artifacts from GitHub directly as power pipe has changed their build structure and introduced a Makefile
+With multiple targets

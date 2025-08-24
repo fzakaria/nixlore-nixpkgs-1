@@ -1,12 +1,12 @@
 From: "bmrips" <bmrips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fzf-tab-completion: init at 0-unstable-2026-01-31
-Date: Sun, 24 Aug 2025 10:51:19 +0000
-Message-ID: <403580.rc2296611265@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 12:16:09 +0000
+Message-ID: <403580.rc2296637841@nixpkgs.nixlore.dev>
 In-Reply-To: <403580.rc2296513411@nixpkgs.nixlore.dev>
 References: <403580@nixpkgs.nixlore.dev> <403580.rc2296513411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403580#discussion_r2296611265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403580#discussion_r2296637841
 X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = lib.platforms.all;
 > +    badPlatforms = [ "lib.systems.inspect.platformPatterns.isAarch" ];
 
-I did not mean to put it in quotes. Fixed that.
+Actually, despite setting `meta.badPlatforms` to `[ lib.systems.inspect.patterns.isAarch ]` or `lib.platforms.aarch`, the check for aarch64-linux is run and the check for x86_64-darwin is not run. Do you have any idea what I missed?

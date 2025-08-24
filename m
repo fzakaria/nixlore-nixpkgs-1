@@ -1,15 +1,20 @@
-From: "ferrine" <ferrine@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bitsandbytes: do not require cuda for non cuda build
-Date: Sun, 24 Aug 2025 09:17:51 +0000
-Message-ID: <424174.c3217965027@nixpkgs.nixlore.dev>
-In-Reply-To: <424174@nixpkgs.nixlore.dev>
-References: <424174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerpipe: 1.2.7 -> 1.9.0
+Date: Sun, 24 Aug 2025 16:51:27 +0000
+Message-ID: <424067.r3149439347@nixpkgs.nixlore.dev>
+In-Reply-To: <424067@nixpkgs.nixlore.dev>
+References: <424067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424174#issuecomment-3217965027
-X-GitHub-Login: ferrine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424067#pullrequestreview-3149439347
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I also had a concern over the chosen approach and wanted to get into the feedback loop once #424179 is finished
+Changes requested.
+
+This sounds like it's a blocker:
+
+> also a side note: we have to dumb down this package here and use the build artifacts from GitHub directly as power pipe has changed their build structure and introduced a Makefile
+With multiple targets

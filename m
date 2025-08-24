@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-dashboard: 2.9.0 -> 2.12.0
-Date: Sun, 24 Aug 2025 03:44:29 +0000
-Message-ID: <403844.c3217725203@nixpkgs.nixlore.dev>
-In-Reply-To: <403844@nixpkgs.nixlore.dev>
-References: <403844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fzf-tab-completion: init at 0-unstable-2026-01-31
+Date: Sun, 24 Aug 2025 05:18:22 +0000
+Message-ID: <403580.rc2296513411@nixpkgs.nixlore.dev>
+In-Reply-To: <403580.patch.fe0a474d93fd@nixpkgs.nixlore.dev>
+References: <403580@nixpkgs.nixlore.dev> <403580.patch.fe0a474d93fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403844#issuecomment-3217725203
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403580#discussion_r2296513411
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/rl/rl_custom_function/package.nix b/pkgs/by-name/rl/rl_custom_function/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Inject custom functions into readline";
+> +    homepage = "https://github.com/lincheney/rl_custom_function";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = [ lib.maintainers.bmrips ];
+> +    platforms = lib.platforms.all;
+> +    badPlatforms = [ "lib.systems.inspect.platformPatterns.isAarch" ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.05
-git worktree add -d .worktree/backport-403844-to-release-25.05 origin/release-25.05
-cd .worktree/backport-403844-to-release-25.05
-git switch --create backport-403844-to-release-25.05
-git cherry-pick -x 1a1030a04bcf55221eb186cd159b4f5b9b870869
+I don't see isAarch
 ```
+nix-repl> lib.systems.inspect.platformPatterns
+{
+  isStatic = { ... };
+}
+```
+
+there are `lib.platforms.aarch` and `lib.platforms.aarch64`

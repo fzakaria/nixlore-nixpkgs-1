@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-libzfs: fix gcc 14 compilation
-Date: Sat, 16 Aug 2025 23:25:16 +0000
-Message-ID: <412079.c3193962786@nixpkgs.nixlore.dev>
-In-Reply-To: <412079@nixpkgs.nixlore.dev>
-References: <412079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xosd-xft: init at 1.1.0
+Date: Sun, 24 Aug 2025 05:32:55 +0000
+Message-ID: <412244.c3217823233@nixpkgs.nixlore.dev>
+In-Reply-To: <412244@nixpkgs.nixlore.dev>
+References: <412244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412079#issuecomment-3193962786
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412244#issuecomment-3217823233
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #434333
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412244`
+Commit: `565ca5671681b57ecb7c4c4c81f0fb9994c10fc5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xosd-xft

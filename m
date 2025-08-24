@@ -1,13 +1,13 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
-Date: Sun, 24 Aug 2025 20:39:40 +0000
-Message-ID: <423867.rc2296799492@nixpkgs.nixlore.dev>
-In-Reply-To: <423867.patch.b0cb5d3e8f52@nixpkgs.nixlore.dev>
-References: <423867@nixpkgs.nixlore.dev> <423867.patch.b0cb5d3e8f52@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 20:47:23 +0000
+Message-ID: <423867.rc2296801806@nixpkgs.nixlore.dev>
+In-Reply-To: <423867.rc2296799492@nixpkgs.nixlore.dev>
+References: <423867@nixpkgs.nixlore.dev> <423867.rc2296799492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#discussion_r2296799492
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#discussion_r2296801806
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    TIME_ZONE = config.time.timeZone; # otherwise upstream forces it to Europe/London
 > +    DOMAIN = cfg.localDomain;
 
-Shouldn't this set `APPLICATION_HOSTS` instead of `DOMAIN`? Considering the docs: 
-https://dawarich.app/docs/environment-variables-and-settings/
-
-(Trying this PR without setting  `APPLICATION_HOSTS` didn't work for me.)
+Hm interesting. I only tested on localhost, so maybe that's why it worked. I'll look into it, but I'm very busy in the next 2-3 weeks. Hopefully I'll be able to resume this PR by then.

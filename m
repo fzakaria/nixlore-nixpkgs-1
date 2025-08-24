@@ -1,8 +1,8 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dtee: init at 1.1.3
-Date: Sun, 24 Aug 2025 06:00:44 +0000
-Message-ID: <417973.closed.1756015244@nixpkgs.nixlore.dev>
+Date: Sun, 24 Aug 2025 06:00:48 +0000
+Message-ID: <417973.reopened.1756015248@nixpkgs.nixlore.dev>
 In-Reply-To: <417973@nixpkgs.nixlore.dev>
 References: <417973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

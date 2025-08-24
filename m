@@ -1,15 +1,24 @@
-From: "tmarkov" <tmarkov@users.noreply.github.com>
+From: "yvt" <yvt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.rapidocr-onnxruntime with CUDA
-Date: Thu, 07 Aug 2025 11:51:09 +0000
-Message-ID: <388681.closed.1754567469@nixpkgs.nixlore.dev>
-In-Reply-To: <388681@nixpkgs.nixlore.dev>
-References: <388681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgp: 2.3 -> 2.5
+Date: Sun, 24 Aug 2025 12:38:09 +0000
+Message-ID: <389014.rc2296644935@nixpkgs.nixlore.dev>
+In-Reply-To: <389014.patch.81d0aed5d0bc@nixpkgs.nixlore.dev>
+References: <389014@nixpkgs.nixlore.dev> <389014.patch.81d0aed5d0bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388681
-X-GitHub-Login: tmarkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389014#discussion_r2296644935
+X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
+> @@ -18,21 +19,23 @@
+>    libxcb,
+>    libXi,
+>    libxkbcommon,
+> +  libxml2,
+
+```suggestion
+  libxml2_13,
+```

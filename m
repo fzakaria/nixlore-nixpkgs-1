@@ -1,15 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xosd-xft: init at 1.1.0
-Date: Sun, 24 Aug 2025 05:39:20 +0000
-Message-ID: <412244.merged.1756013960@nixpkgs.nixlore.dev>
-In-Reply-To: <412244@nixpkgs.nixlore.dev>
-References: <412244@nixpkgs.nixlore.dev>
+Subject: Re: jdk24: openjdk-24.0.1+9 build failure on java.lang.IllegalArgumentException duplicate element jdk.jsobject
+Date: Mon, 25 Aug 2025 20:30:43 +0000
+Message-ID: <412283.c3221648465@nixpkgs.nixlore.dev>
+In-Reply-To: <412283@nixpkgs.nixlore.dev>
+References: <412283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412244
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412283#issuecomment-3221648465
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9be006e96b84dfe9821a4a00ff2fb486c862cc42.
+The cause of the problem may be this change in OpenJDK 24:
+https://github.com/openjdk/jfx24u/blob/master/doc-files/release-notes-24.md#the-jdkjsobject-module-is-now-included-with-javafx
+
+I can reproduce using:
+ `nix shell --expr 'with import <nixpkgs> {}; openjdk24.override { enableJavaFX = true; }' --impure`
+
+I also just submitted PR #436889 which I also expect to show the same failure in CI.

@@ -1,17 +1,30 @@
-From: "roastiek" <roastiek@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_alsa-ucm-conf:_1.2.15.1_=E2=86=92_1.2.15.3-unst?= =?utf-8?q?able-2026-01-29;_validate_in_alsa-lib?=
-Date: Thu, 21 Aug 2025 05:44:16 +0000
-Message-ID: <392058.r3139100469@nixpkgs.nixlore.dev>
-In-Reply-To: <392058@nixpkgs.nixlore.dev>
-References: <392058@nixpkgs.nixlore.dev>
+Subject: Re: nixos/factorio: disable builting mods introduced with Factorio Space Age
+Date: Mon, 25 Aug 2025 14:36:52 +0000
+Message-ID: <392183.c3220559230@nixpkgs.nixlore.dev>
+In-Reply-To: <392183@nixpkgs.nixlore.dev>
+References: <392183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392058#pullrequestreview-3139100469
-X-GitHub-Login: roastiek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392183#issuecomment-3220559230
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is how I fixed it for me for now:
 
-Reviewed-by: roastiek <roastiek@users.noreply.github.com>
+```nix
+{ pkgs, ... }: {
+  services.factorio = {
+    enable = true;
+    package = pkgs.factorio-headless.overrideAttrs (old: {
+      installPhase = old.installPhase + ''
+        rm -r $out/share/factorio/data/{elevated-rails,quality,space-age}
+      '';
+    });
+  };
+}
+```
+
+Seems like just deleting the mod directories makes the server not load them.

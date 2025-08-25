@@ -1,15 +1,15 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "hellodword" <hellodword@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cohttp: 5.3.1 -> 6.2.0 and init cohttp-eio
-Date: Fri, 22 Aug 2025 13:03:20 +0000
-Message-ID: <411517.c3214309980@nixpkgs.nixlore.dev>
-In-Reply-To: <411517@nixpkgs.nixlore.dev>
-References: <411517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anytype: 0.46.5 -> 0.49.2
+Date: Mon, 25 Aug 2025 12:17:21 +0000
+Message-ID: <411491.c3220040999@nixpkgs.nixlore.dev>
+In-Reply-To: <411491@nixpkgs.nixlore.dev>
+References: <411491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411517#issuecomment-3214309980
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411491#issuecomment-3220040999
+X-GitHub-Login: hellodword
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ocamlPackages.graphql-cohttp
+[v0.49.2](https://github.com/anyproto/anytype-ts/releases/tag/v0.49.2) is out

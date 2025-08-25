@@ -1,43 +1,17 @@
-From: "kylemanna" <kylemanna@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-keyring: chrome not detecting it
-Date: Sun, 24 Aug 2025 23:23:52 +0000
-Message-ID: <420969.c3218447023@nixpkgs.nixlore.dev>
-In-Reply-To: <420969@nixpkgs.nixlore.dev>
-References: <420969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acsccid: 1.1.8 -> 1.1.11
+Date: Mon, 25 Aug 2025 01:09:06 +0000
+Message-ID: <420911.c3218538228@nixpkgs.nixlore.dev>
+In-Reply-To: <420911@nixpkgs.nixlore.dev>
+References: <420911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420969#issuecomment-3218447023
-X-GitHub-Login: kylemanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420911#issuecomment-3218538228
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran in to this as well on non-NixOS install using `home-manager` for user pkgs.
+> facing the same issue. would there be a superseding PR?
 
-The workaround for me was to wrap it and modify `LD_LIBRARY_PATH` as it never picked it up otherwise even if `libsecrets` was already installed.
-
-Snippet that might be a helpful hint to others:
-```nix
-  pkgs.symlinkJoin {
-    name = "brave-keyring";
-    paths = [ pkgs.brave ];
-    buildInputs = [ pkgs.makeWrapper ];
-    # FIXME: libsecrets isn't found automatically for some reason
-    # https://chromium.googlesource.com/chromium/src.git/+/master/docs/linux/password_storage.md
-    # https://github.com/NixOS/nixpkgs/issues/420969
-    postBuild = ''
-      wrapProgram $out/bin/brave --prefix LD_LIBRARY_PATH : "${pkgs.libsecret}/lib"
-
-      # Fix .desktop files to strip the absolute path
-      for f in "$out/share/applications"/*brave*.desktop; do
-        # If the .desktop is a symlink, replace it with a regular file so it can be modified
-        [ -L "$f" ] && cp -f --remove-destination "$(readlink -f "$f")" "$f"
-
-        # Patch Exec line to point strip absolute path while preserving args
-        sed -i -E 's|^Exec=[^[:space:]]+([[:space:]].*)?$|Exec=brave\1|' "$f"
-      done
-    '';
-  }
-```
-
-Also had to patch the `.desktop` files as they're hardcoded to the absolute path of the original brave binary, not the wrapper like I need. Maybe there's a better way to do the `brave.desktop` patch too, IDK?
+If you’d like, you can open a new PR.

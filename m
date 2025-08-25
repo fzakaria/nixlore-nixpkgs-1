@@ -1,27 +1,15 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tiledb: 0.33.2 -> 0.34.0
-Date: Mon, 25 Aug 2025 18:42:50 +0000
-Message-ID: <422124.rc2298840714@nixpkgs.nixlore.dev>
-In-Reply-To: <422124.patch.31704383c1c0@nixpkgs.nixlore.dev>
-References: <422124@nixpkgs.nixlore.dev> <422124.patch.31704383c1c0@nixpkgs.nixlore.dev>
+Date: Mon, 25 Aug 2025 18:43:56 +0000
+Message-ID: <422124.r3152615504@nixpkgs.nixlore.dev>
+In-Reply-To: <422124@nixpkgs.nixlore.dev>
+References: <422124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422124#discussion_r2298840714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422124#pullrequestreview-3152615504
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tiledb/default.nix b/pkgs/development/python-modules/tiledb/default.nix
-> @@ -12,72 +13,71 @@
-> [...]
-> +    hash = "sha256-/IW7O0ModRi+rLESH2bgE7xT5CYRY4/3UHynoVoHJAY=";
->    };
->  
->    nativeBuildInputs = [
->      cython
->      pybind11
->      setuptools-scm
-> +    scikit-build-core
-
-Why not add these to the `build-system` attribute?
+Could you rebase and fix conflicts to get CI to trigger again? I'd like to see a recent run of nixpkgs-review as well.

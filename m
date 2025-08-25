@@ -1,21 +1,19 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-preview: init at 0-unstable-2025-06-26
-Date: Sun, 24 Aug 2025 19:17:53 +0000
-Message-ID: <420244.r3149478925@nixpkgs.nixlore.dev>
-In-Reply-To: <420244@nixpkgs.nixlore.dev>
-References: <420244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF: include UninstallMemAttrProtocol patch
+Date: Mon, 25 Aug 2025 09:47:14 +0000
+Message-ID: <420069.r3150703381@nixpkgs.nixlore.dev>
+In-Reply-To: <420069@nixpkgs.nixlore.dev>
+References: <420069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420244#pullrequestreview-3149478925
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420069#pullrequestreview-3150703381
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be a personal project by you, @niksingh710? Do I read this correctly, it's a variant of the upstream example script in https://github.com/junegunn/fzf/blob/master/bin/fzf-preview.sh with more tools to preview added? 
+Approved.
 
-If so, I'd like to read a bit more on how we know how widely it's used, before possibly merging it. This is due to  
+This looks alright to me, especially since it's only adding an optional patch that won't affect normal OVMF calls, but I'll defer to @adamcstephens' judgement here.
 
-> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories. Library packages should have at least one dependent.
-
-in Contributing.md
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

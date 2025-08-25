@@ -1,16 +1,25 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: allow duplicated dependencies
-Date: Sat, 23 Aug 2025 23:39:08 +0000
-Message-ID: <387337.c3217479586@nixpkgs.nixlore.dev>
-In-Reply-To: <387337@nixpkgs.nixlore.dev>
-References: <387337@nixpkgs.nixlore.dev>
+Subject: Re: Unwritten style guides should be written
+Date: Mon, 25 Aug 2025 09:34:37 +0000
+Message-ID: <387072.c3219537189@nixpkgs.nixlore.dev>
+In-Reply-To: <387072@nixpkgs.nixlore.dev>
+References: <387072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337#issuecomment-3217479586
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-3219537189
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a change factoring out some stuff to slightly de-clutter the `create_vendor` function and hopefully made some of the logic more readable.
-[Diff](https://github.com/NixOS/nixpkgs/compare/7c0a41269d9d891ffb1a9dae5d004576f350b791..e4d6c1606565171ca510d0c1cbd553ae59902232)
+> If my understanding here is correct, [#419593 (comment)](https://github.com/NixOS/nixpkgs/pull/419593#discussion_r2242701274) should probably be made more clear, since I can't find any documentation about this. And if my understanding is not correct, it should _definitely_ be made more clear :)
+> 
+> Side note: The only documentation I can find about keeping _anything_ in scope is in `CONTRIBUTING.md`, about reviewers keeping the scope of their reviews narrow:
+> 
+> > When doing a review: ...
+> > 
+> > * Focus on the proposed changes and keep the scope narrow.
+> 
+> But does this actually make sense? I thought best practice was to review the entire change set for any changes that need to be made: [chiark.greenend.org.uk/~sgtatham/quasiblog/code-review-antipatterns#round-trips](https://www.chiark.greenend.org.uk/~sgtatham/quasiblog/code-review-antipatterns/#round-trips)
+
+I was reading this, I feel having one pr that touches more than one package. However it should be made clear to change to title to something like `windows.sdk: fix meta; skeditor: 1.0.2 -> 1.0.3`.

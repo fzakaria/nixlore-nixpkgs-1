@@ -1,15 +1,15 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: .NET 6/7 are EOL
-Date: Sun, 24 Aug 2025 18:24:51 +0000
-Message-ID: <326335.c3218286791@nixpkgs.nixlore.dev>
+Date: Mon, 25 Aug 2025 17:46:21 +0000
+Message-ID: <326335.c3221174379@nixpkgs.nixlore.dev>
 In-Reply-To: <326335@nixpkgs.nixlore.dev>
 References: <326335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326335#issuecomment-3218286791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326335#issuecomment-3221174379
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vintagestory: #436539
+Looks like msbuild is the only remaining package that needs a solution. That is _not_ going to be an easy upgrade 🫠

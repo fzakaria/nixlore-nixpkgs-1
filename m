@@ -1,15 +1,15 @@
-From: "vaisriv" <vaisriv@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastf1: init at 3.6.0
-Date: Mon, 25 Aug 2025 14:24:44 +0000
-Message-ID: <418309.r3151721453@nixpkgs.nixlore.dev>
-In-Reply-To: <418309@nixpkgs.nixlore.dev>
-References: <418309@nixpkgs.nixlore.dev>
+Subject: Re: python312Packages.einops: (check) notebook.py test failed from timeout
+Date: Mon, 25 Aug 2025 16:25:24 +0000
+Message-ID: <418240.c3220924000@nixpkgs.nixlore.dev>
+In-Reply-To: <418240@nixpkgs.nixlore.dev>
+References: <418240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418309#pullrequestreview-3151721453
-X-GitHub-Login: vaisriv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418240#issuecomment-3220924000
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all changes from code review resolved, see previous comment for current blockers
+I can't repro the failure. If the failure is still occurring https://github.com/NixOS/nixpkgs/pull/436813 should fix it, ~~but leaving it draft until someone confirms this is still an issue.~~

@@ -1,29 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
-Date: Mon, 25 Aug 2025 09:45:59 +0000
-Message-ID: <423867.rc2297641395@nixpkgs.nixlore.dev>
-In-Reply-To: <423867.rc2296799492@nixpkgs.nixlore.dev>
-References: <423867@nixpkgs.nixlore.dev> <423867.rc2296799492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cibuildwheel: init at 4.2.0
+Date: Mon, 25 Aug 2025 11:12:19 +0000
+Message-ID: <423815.c3219846587@nixpkgs.nixlore.dev>
+In-Reply-To: <423815@nixpkgs.nixlore.dev>
+References: <423815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#discussion_r2297641395
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423815#issuecomment-3219846587
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dawarich.nix b/nixos/modules/services/web-apps/dawarich.nix
-> @@ -0,0 +1,744 @@
-> [...]
-> +    RAILS_ENV = "production";
-> +    NODE_ENV = "production";
-> +
-> +    SELF_HOSTED = "true";
-> +    STORE_GEODATA = "true";
-> +    APPLICATION_PROTOCOL = "http";
-> +    TIME_ZONE = config.time.timeZone; # otherwise upstream forces it to Europe/London
-> +    DOMAIN = cfg.localDomain;
-
-No worries, I'm already testing this PR locally and it seems to run fine. Saw the TODOs of course, but the basic requirements are looking good already imho.
-
-I'll happily review the PR as soon as you're ready, but no pressure, take the time you need.
+there's a bit of a funny happening here where the (freshly rebased onto) master has https://github.com/NixOS/nixpkgs/commit/928d75540aa6d7ec5bf01a7d439d857087b332aa but nixos-unstable has https://github.com/NixOS/nixpkgs/commit/ac7917005d63d32011f8723f1adfa386623aea6a, meaning you can't actually apply this as-is using e.g. [nixpkgs-patcher](https://github.com/gepbird/nixpkgs-patcher)

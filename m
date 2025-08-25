@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "janTatesa" <janTatesa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bt-dualboot: init at 1.0.1
-Date: Wed, 20 Aug 2025 09:10:13 +0000
-Message-ID: <404468.c3205018200@nixpkgs.nixlore.dev>
-In-Reply-To: <404468@nixpkgs.nixlore.dev>
-References: <404468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nushell: add system-clipboard to features
+Date: Mon, 25 Aug 2025 10:56:20 +0000
+Message-ID: <404387.c3219784716@nixpkgs.nixlore.dev>
+In-Reply-To: <404387@nixpkgs.nixlore.dev>
+References: <404387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404468#issuecomment-3205018200
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404387#issuecomment-3219784716
+X-GitHub-Login: janTatesa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5782
+Closing this as I made my master branch unusable with this pr that is likely not going to be merged anyways

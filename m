@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpdris2-rs: init at 1.0.2
-Date: Tue, 26 Aug 2025 17:58:06 +0000
-Message-ID: <425185.c3225172153@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 17:59:57 +0000
+Message-ID: <425185.c3225177513@nixpkgs.nixlore.dev>
 In-Reply-To: <425185@nixpkgs.nixlore.dev>
 References: <425185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425185#issuecomment-3225172153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425185#issuecomment-3225177513
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,6 @@ Commit: `9ab4929950d034b780afb037bb22548362afb96a`
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
 - mpdris2-rs

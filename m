@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.desktop_notifications: init at 0.106.1
-Date: Mon, 25 Aug 2025 21:01:53 +0000
-Message-ID: <419914.merged.1756155713@nixpkgs.nixlore.dev>
-In-Reply-To: <419914@nixpkgs.nixlore.dev>
-References: <419914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vintagestory: modernize
+Date: Tue, 26 Aug 2025 03:42:08 +0000
+Message-ID: <420002.c3222471759@nixpkgs.nixlore.dev>
+In-Reply-To: <420002@nixpkgs.nixlore.dev>
+References: <420002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419914
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420002#issuecomment-3222471759
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2a68bf87c8b298b285e65158d4d352d8f2c70a3.
+#436845
+
+We'll be on 1.21.0 soon

@@ -1,17 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "agvantibo-again" <agvantibo-again@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 6.1.7 -> 7.7.5
-Date: Tue, 26 Aug 2025 13:11:38 +0000
-Message-ID: <420698.c3224124059@nixpkgs.nixlore.dev>
-In-Reply-To: <420698@nixpkgs.nixlore.dev>
-References: <420698@nixpkgs.nixlore.dev>
+Subject: Re: ollama: "http://127.0.0.1:43799/completion": EOF
+Date: Tue, 26 Aug 2025 22:18:05 +0000
+Message-ID: <420687.c3225901463@nixpkgs.nixlore.dev>
+In-Reply-To: <420687@nixpkgs.nixlore.dev>
+References: <420687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420698#issuecomment-3224124059
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420687#issuecomment-3225901463
+X-GitHub-Login: agvantibo-again
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to `7.7.5` https://github.com/Jeffser/Alpaca/compare/7.5.5...7.7.5.
+> Can you try with the latest 0.11.4 which landed in release-25.05 if the issue still persists?
 
-Added `python3Packages.rembg` for the new background remover tool. It seems to conflict when using a vision model, where it will describe the image instead of using the background removal tool. It works as expected on other models.
+Issue does not persist, models are executing just fine

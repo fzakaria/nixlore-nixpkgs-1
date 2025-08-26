@@ -1,19 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: transmission-web-soft-theme
-Date: Mon, 18 Aug 2025 11:15:56 +0000
-Message-ID: <356714.c3196226667@nixpkgs.nixlore.dev>
-In-Reply-To: <356714@nixpkgs.nixlore.dev>
-References: <356714@nixpkgs.nixlore.dev>
+Subject: Re: Lack of reliable feedback channel for PRs
+Date: Tue, 26 Aug 2025 22:58:47 +0000
+Message-ID: <356607.c3225990617@nixpkgs.nixlore.dev>
+In-Reply-To: <356607@nixpkgs.nixlore.dev>
+References: <356607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356714#issuecomment-3196226667
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356607#issuecomment-3225990617
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
+> Ultimately, people are more important than code, thus we can live with potentially suboptimal code merged temporarily.
 
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
+I'm not sure whether this is the optimal setting of priorities. The nix* ecosystem has great potential for ensuring quality of software supply chain, and thus can play an important role in sovereign tech. But this requires working QA. If we allow "suboptimal" code being merged merely because of personal, non-auditable decisions of single participants, this can greatly reduce the dependability of the whole ecosystem. That being said, such priorities are probably better discussed on Discourse.
 
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+But even if we say people are more important that code, what you suggest does only implement said priorities if the people are PR authors. Code owners and maintainers are often also people. Thus, under said priorities, their decisions should also beat code quality, meaning that they should have a means to block arbitrary people from filing PRs against their code. If we can't implement that, we should also refrain from blocking code owners and maintainers from responding to the PRs.
+
+Especially considering that their are occasional complaints about unmaintained packages, treating maintainers as second-class citizens of our ecosystem is demotivating, and thus doesn't seem to be a sustainable move.

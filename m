@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opensnitch{,-ui,ebpf}: is very broken
-Date: Mon, 25 Aug 2025 16:14:20 +0000
-Message-ID: <419093.c3220890074@nixpkgs.nixlore.dev>
-In-Reply-To: <419093@nixpkgs.nixlore.dev>
-References: <419093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
+Date: Tue, 26 Aug 2025 05:51:40 +0000
+Message-ID: <419487.c3222716794@nixpkgs.nixlore.dev>
+In-Reply-To: <419487@nixpkgs.nixlore.dev>
+References: <419487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419093#issuecomment-3220890074
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#issuecomment-3222716794
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is also https://github.com/evilsocket/opensnitch/issues/1417 which will become an issue once we bump https://github.com/NixOS/nixpkgs/blob/20075955deac2583bb12f07151c2df830ef346b4/nixos/modules/security/auditd.nix#L152 to use the new default
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2528

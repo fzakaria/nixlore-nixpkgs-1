@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
-Date: Tue, 26 Aug 2025 18:03:17 +0000
-Message-ID: <417018.c3225187816@nixpkgs.nixlore.dev>
-In-Reply-To: <417018@nixpkgs.nixlore.dev>
-References: <417018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbv: 1.0b -> 1.0c
+Date: Tue, 26 Aug 2025 23:20:29 +0000
+Message-ID: <417040.c3226041042@nixpkgs.nixlore.dev>
+In-Reply-To: <417040@nixpkgs.nixlore.dev>
+References: <417040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#issuecomment-3225187816
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417040#issuecomment-3226041042
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #437209
+Could this be backported to nixos-25.05?

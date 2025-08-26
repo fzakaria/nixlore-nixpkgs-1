@@ -1,27 +1,15 @@
-From: "mara004" <mara004@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: fix cross, reduce closure size
-Date: Sun, 24 Aug 2025 16:46:22 +0000
-Message-ID: <396787.rc2296733136@nixpkgs.nixlore.dev>
-In-Reply-To: <396787.rc2296232998@nixpkgs.nixlore.dev>
-References: <396787@nixpkgs.nixlore.dev> <396787.rc2296232998@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tauon_7.9.0_=E2=86=92_8.0.0?=
+Date: Tue, 26 Aug 2025 21:05:47 +0000
+Message-ID: <396814.c3225727753@nixpkgs.nixlore.dev>
+In-Reply-To: <396814@nixpkgs.nixlore.dev>
+References: <396814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396787#discussion_r2296733136
-X-GitHub-Login: mara004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396814#issuecomment-3225727753
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypdfium2/fix-cc-detection.patch b/pkgs/development/python-modules/pypdfium2/fix-cc-detection.patch
-> @@ -0,0 +1,25 @@
-> [...]
-> +-            args.cpp = ["cpp"]
-> +-        elif shutil.which("clang"):
-> +-            args.cpp = ["clang", "-E"]
-> +-        else:
-> +-            raise RuntimeError("C pre-processor auto-detection failed: neither gcc nor clang available.")
-> +-    
-> ++        print("cpp argument ignored for nix build")
-> ++    args.cpp = ["@cc@", "-E"]
-
-Thanks!
+Can be closed. Tauon is already at 8.1.4: #429112

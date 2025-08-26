@@ -1,16 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Move in-tree kernel modules to separate derivation output
-Date: Mon, 25 Aug 2025 20:11:08 +0000
-Message-ID: <423933.c3221596528@nixpkgs.nixlore.dev>
-In-Reply-To: <423933@nixpkgs.nixlore.dev>
-References: <423933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: add headless variant
+Date: Tue, 26 Aug 2025 14:09:46 +0000
+Message-ID: <423939.merged.1756217386@nixpkgs.nixlore.dev>
+In-Reply-To: <423939@nixpkgs.nixlore.dev>
+References: <423939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423933#issuecomment-3221596528
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423939
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, this broke `nixosTests.systemd-boot.no-bootspec`, since the `synthesize` command of the `bootspec` package expects to find `$toplevel/kernel-modules/bzImage`.
-It should probably look at `$toplevel/kernel` instead, but that will require patching bootspec.
+Merged into master as c5d7b5ef9f270596e85f694f88f6767102a576c1.

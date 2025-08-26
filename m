@@ -1,23 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: .NET 6/7 are EOL
-Date: Tue, 26 Aug 2025 00:20:34 +0000
-Message-ID: <326335.c3222126857@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 01:28:50 +0000
+Message-ID: <326335.c3222238574@nixpkgs.nixlore.dev>
 In-Reply-To: <326335@nixpkgs.nixlore.dev>
 References: <326335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326335#issuecomment-3222126857
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326335#issuecomment-3222238574
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, so if we do decide to do the update, we'd need to update from [the `v16.9.0` tag](https://github.com/mono/msbuild/releases/tag/v16.9.0) in `mono/msbuild` to [the `v17.14.13` tag](https://github.com/dotnet/msbuild/releases/tag/v17.14.13) in `dotnet/msbuild`. Or maybe something like [the `v16.11.6`](https://github.com/dotnet/msbuild/releases/tag/v16.11.6) or [`16.9.2` tag](https://github.com/dotnet/msbuild/releases/tag/v16.9.2) doing it step-by-step.
+> I think I'm a bit lost, but I'm not sure how this would practically help build something like `networkminer`. We already have msbuild 17.whatever in `dotnet-sdk`, so we could just use that, right?
 
-I think I'm a bit lost, but I'm not sure how this would practically help build something like `networkminer`.  We already have msbuild 17.whatever in `dotnet-sdk`, so we could just use that, right?
+Yeah, I think we can build `networkminer` using `dotnet msbuild`.
 
-> When I say it supports net472, I mean it supports it as a runtime i.e. you can run msbuild on .NET Framework. Not that it provides the targeting pack. The targeting pack comes from mono.
+I think the only difference between using `msbuild` package versus `dotnet msbuild` from the `dotnetCorePackages.sdk_8_0` is the closure will be larger. `sdk_8_0` includes the .NET runtime, base class library, etc. We'd need `mono` and `sdk_8_0`.
 
-I always thought that there was something special in mono/msbuild that made this work.
+I am okay with that, if it works.
 
-For now I made a PR to move msbuild to sdk 8: #436941.
+> I always thought that there was something special in mono/msbuild that made this work.
+> 
+> For now I made a PR to move msbuild to sdk 8: [#436941](https://github.com/NixOS/nixpkgs/pull/436941).
+
+According to the mono 5.0.0 release notes[^1] they are the same:
+
+> Over the past year we have been working to integrate the open-sourced msbuild build tool into Mono. It is now available as part of your Mono installation, and it is the same [MSBuild](https://github.com/Microsoft/msbuild) that is used on .NET on Windows.
+
+[^1]: https://www.mono-project.com/docs/about-mono/releases/5.0.0/#msbuild

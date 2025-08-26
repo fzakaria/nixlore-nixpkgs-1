@@ -1,19 +1,22 @@
 From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tiledb: 0.33.2 -> 0.34.0
-Date: Tue, 26 Aug 2025 14:35:07 +0000
-Message-ID: <422124.r3155896410@nixpkgs.nixlore.dev>
-In-Reply-To: <422124@nixpkgs.nixlore.dev>
-References: <422124@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 15:32:01 +0000
+Message-ID: <422124.rc2301386097@nixpkgs.nixlore.dev>
+In-Reply-To: <422124.rc2298836111@nixpkgs.nixlore.dev>
+References: <422124@nixpkgs.nixlore.dev> <422124.rc2298836111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422124#pullrequestreview-3155896410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422124#discussion_r2301386097
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you rebase and fix conflicts to get CI to trigger again? I'd like to see a recent run of nixpkgs-review as well.
+> diff --git a/pkgs/by-name/ti/tiledb/package.nix b/pkgs/by-name/ti/tiledb/package.nix
+> @@ -74,6 +77,8 @@ stdenv.mkDerivation rec {
+>      cmake
+>      python3
+>      doxygen
+> +    curl.dev
 
-Ah, looks like this package was updated in https://github.com/NixOS/nixpkgs/pull/431074 even with this PR being right here open for a long time 😒.
-
-I'll rebase and keep only fixes around. I'll also run `nixpkgs-review` 🤷
+Indeed, it is. Removed `.dev`.

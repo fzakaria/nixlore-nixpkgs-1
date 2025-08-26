@@ -1,26 +1,27 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lmath: init at 1.10.15
-Date: Tue, 26 Aug 2025 17:37:39 +0000
-Message-ID: <417018.rc2301681498@nixpkgs.nixlore.dev>
-In-Reply-To: <417018.patch.3ae93691b403@nixpkgs.nixlore.dev>
-References: <417018@nixpkgs.nixlore.dev> <417018.patch.3ae93691b403@nixpkgs.nixlore.dev>
+Date: Tue, 26 Aug 2025 17:40:22 +0000
+Message-ID: <417018.c3225119622@nixpkgs.nixlore.dev>
+In-Reply-To: <417018@nixpkgs.nixlore.dev>
+References: <417018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#discussion_r2301681498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417018#issuecomment-3225119622
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14125,6 +14125,11 @@
->      githubId = 61395246;
->      name = "Lampros Pitsillos";
->    };
-> +  langsjo = {
-> +    name = "langsjo";
-> +    github = "langsjo";
-> +    githubId = 104687438;
-> +  };
+## `nixpkgs-review` result
 
-Validated this data matches @langsjo ✅
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417018`
+Commit: `b5586570626e6c57111a107caba7dcad56075ce9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lmath

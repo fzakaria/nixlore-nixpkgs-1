@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "whitespire" <whitespire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackhole: init at 0.6.1
-Date: Mon, 25 Aug 2025 13:29:30 +0000
-Message-ID: <413992.c3220289113@nixpkgs.nixlore.dev>
-In-Reply-To: <413992@nixpkgs.nixlore.dev>
-References: <413992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kops: add 1.31, 1.32, 1.33, drop 1.27, 1.28, 1.29, 1.30, set default 1.33
+Date: Tue, 26 Aug 2025 12:49:19 +0000
+Message-ID: <413580.c3224046322@nixpkgs.nixlore.dev>
+In-Reply-To: <413580@nixpkgs.nixlore.dev>
+References: <413580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413992#issuecomment-3220289113
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413580#issuecomment-3224046322
+X-GitHub-Login: whitespire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-("PR / Check / commits" will be fixed on the next run with #436777)
+Fixed new merge conflict.

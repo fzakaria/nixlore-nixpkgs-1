@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "MRDGH2821" <MRDGH2821@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Azure CDN from Edgio retirement
-Date: Mon, 25 Aug 2025 20:01:28 +0000
-Message-ID: <367973.closed.1756152088@nixpkgs.nixlore.dev>
-In-Reply-To: <367973@nixpkgs.nixlore.dev>
-References: <367973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bewcloud: init at 1.4.11
+Date: Tue, 26 Aug 2025 07:18:57 +0000
+Message-ID: <367913.c3222935400@nixpkgs.nixlore.dev>
+In-Reply-To: <367913@nixpkgs.nixlore.dev>
+References: <367913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367973
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367913#issuecomment-3222935400
+X-GitHub-Login: MRDGH2821
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is it still in progress?

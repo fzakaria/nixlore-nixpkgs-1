@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: artiq
-Date: Mon, 18 Aug 2025 11:15:59 +0000
-Message-ID: <355695.c3196226816@nixpkgs.nixlore.dev>
-In-Reply-To: <355695@nixpkgs.nixlore.dev>
-References: <355695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] ROS stuff: part 1
+Date: Wed, 27 Aug 2025 12:08:17 +0000
+Message-ID: <355629.c3227932428@nixpkgs.nixlore.dev>
+In-Reply-To: <355629@nixpkgs.nixlore.dev>
+References: <355629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355695#issuecomment-3196226816
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629#issuecomment-3227932428
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
-
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+I think, you should look at the NixOS [Ros2](https://github.com/orgs/NixOS/projects/97) project group. I think, a lot of the stuff, you wanted to do, I've already done.

@@ -1,21 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Modular services
-Date: Wed, 20 Aug 2025 13:31:25 +0000
-Message-ID: <372170.c3206357914@nixpkgs.nixlore.dev>
-In-Reply-To: <372170@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev>
+Subject: Re: Steam no longer starts due to dconf profile
+Date: Wed, 27 Aug 2025 15:20:45 +0000
+Message-ID: <372216.c3228653560@nixpkgs.nixlore.dev>
+In-Reply-To: <372216@nixpkgs.nixlore.dev>
+References: <372216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-3206357914
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372216#issuecomment-3228653560
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey all, just a reminder that this is just a start!
-
-We now have tracking issue
-- https://github.com/NixOS/nixpkgs/issues/428084
-
-and a Matrix room for discussions
-- https://matrix.to/#/#modular-services:nixos.org
+I don't use steam from nixpkgs anymore and there's no 👍 on the issue, so I assume no one is facing this.

@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: Skip tests that are flaky on ZFS-backed NFS filesystems
-Date: Mon, 25 Aug 2025 23:03:50 +0000
-Message-ID: <416474.c3221995963@nixpkgs.nixlore.dev>
-In-Reply-To: <416474@nixpkgs.nixlore.dev>
-References: <416474@nixpkgs.nixlore.dev>
+Subject: Re: Package update: Top Bar Organizer v12 to v13
+Date: Wed, 27 Aug 2025 05:02:07 +0000
+Message-ID: <416183.c3226742449@nixpkgs.nixlore.dev>
+In-Reply-To: <416183@nixpkgs.nixlore.dev>
+References: <416183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416474#issuecomment-3221995963
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416183#issuecomment-3226742449
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jherland would you please rebase this to resolve conflicts and tag me when you think it's ready for review?
+This issue can now be closed.
+
+V13 was added in https://github.com/NixOS/nixpkgs/commit/bd5833da9fb9bfa23540d9b0e0ef3094590d303d

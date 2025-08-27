@@ -1,34 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crystalline: 0.15.0 -> 0.17.1 with added updateScript
-Date: Tue, 26 Aug 2025 06:02:55 +0000
-Message-ID: <400558.rc2299872794@nixpkgs.nixlore.dev>
-In-Reply-To: <400558.patch.3c3ff53fbcd7@nixpkgs.nixlore.dev>
-References: <400558@nixpkgs.nixlore.dev> <400558.patch.3c3ff53fbcd7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_8: init at 8.4.1
+Date: Wed, 27 Aug 2025 18:24:26 +0000
+Message-ID: <400941.c3229269901@nixpkgs.nixlore.dev>
+In-Reply-To: <400941@nixpkgs.nixlore.dev>
+References: <400941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400558#discussion_r2299872794
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400941#issuecomment-3229269901
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
-> @@ -47,6 +56,35 @@ crystal.buildCrystalPackage {
-> [...]
-> +        supportedFeatures = [ "silent" ];
-> +      }
-> +    ];
-> +    shardLock = runCommand "shard.lock" { inherit src; } ''
-> +      cp $src/shard.lock $out
-> +    '';
-> +
-> +    # Since doInstallCheck causes another test error, versionCheckHook is avoided.
+I get the impression the original @NixOS/bazel  maintainers moved on to other projects ?
 
-When enabled `doInstallCheck`, it caused following error
-
-```
-stdenv-linux/setup: line 1763
-"unary operator expected"
-```
-
-It seems like a same error of https://github.com/NixOS/nixpkgs/pull/242681#discussion_r1261605348
+Anyway, for anyone with a commit bit: I think getting this in now would be great; if there are things that need fixing later, it is then possible to iterate from there.

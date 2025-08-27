@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.swh-graph: init at 6.7.1
-Date: Sun, 24 Aug 2025 21:16:29 +0000
-Message-ID: <395678.closed.1756070189@nixpkgs.nixlore.dev>
-In-Reply-To: <395678@nixpkgs.nixlore.dev>
-References: <395678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nethack: correctly pass arguments in wrapper, recover from crashes automatically, fix build in darwin sandbox
+Date: Wed, 27 Aug 2025 02:54:51 +0000
+Message-ID: <395586.c3226569909@nixpkgs.nixlore.dev>
+In-Reply-To: <395586@nixpkgs.nixlore.dev>
+References: <395586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395678
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395586#issuecomment-3226569909
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Because NetHack's runtime directory is deleted after game exit, it is particularly important to preserve files after a crash to salvage game state, so I think it is wise to automatically run the `recover` utility (shipped with NetHack) to salvage a savefile.

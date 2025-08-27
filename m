@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nixpkgs-staging-bisecter
-Date: Fri, 22 Aug 2025 16:01:26 +0000
-Message-ID: <324093.c3214877072@nixpkgs.nixlore.dev>
-In-Reply-To: <324093@nixpkgs.nixlore.dev>
-References: <324093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/patroni: remove raft
+Date: Wed, 27 Aug 2025 20:03:16 +0000
+Message-ID: <324450.c3229579732@nixpkgs.nixlore.dev>
+In-Reply-To: <324450@nixpkgs.nixlore.dev>
+References: <324450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324093#issuecomment-3214877072
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324450#issuecomment-3229579732
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly it's a python script with no dependencies so I don't feel like it deserves a package.
+with this change the `otherNodesIps` is dead code. @phfroidmont

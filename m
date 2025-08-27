@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Tue, 26 Aug 2025 18:03:52 +0000
-Message-ID: <406725.rc2301738612@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 09:00:30 +0000
+Message-ID: <406725.c3227378488@nixpkgs.nixlore.dev>
 In-Reply-To: <406725@nixpkgs.nixlore.dev>
 References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#discussion_r2301738612
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-3227378488
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-
-8944cc7453e00fbdb588a49aec417dc0812a6be0 still refers to previous alias
+Thanks to @giacomofm for finding the semantic bug involving the incorrect swapping of defaultUser and defaultGroup.

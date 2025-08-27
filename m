@@ -1,22 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tiledb: 0.33.2 -> 0.34.0
-Date: Tue, 26 Aug 2025 15:32:01 +0000
-Message-ID: <422124.rc2301386097@nixpkgs.nixlore.dev>
-In-Reply-To: <422124.rc2298836111@nixpkgs.nixlore.dev>
-References: <422124@nixpkgs.nixlore.dev> <422124.rc2298836111@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_anki_25.02.5_=E2=86=92_25.07?=
+Date: Wed, 27 Aug 2025 14:29:26 +0000
+Message-ID: <422471.closed.1756304966@nixpkgs.nixlore.dev>
+In-Reply-To: <422471@nixpkgs.nixlore.dev>
+References: <422471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422124#discussion_r2301386097
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422471
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tiledb/package.nix b/pkgs/by-name/ti/tiledb/package.nix
-> @@ -74,6 +77,8 @@ stdenv.mkDerivation rec {
->      cmake
->      python3
->      doxygen
-> +    curl.dev
-
-Indeed, it is. Removed `.dev`.
+Closed.

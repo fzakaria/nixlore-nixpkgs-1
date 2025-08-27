@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.addMetaAttrs: use overrideAttrs when available
-Date: Wed, 27 Aug 2025 21:02:38 +0000
-Message-ID: <423615.r3161745592@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 21:10:33 +0000
+Message-ID: <423615.c3229752927@nixpkgs.nixlore.dev>
 In-Reply-To: <423615@nixpkgs.nixlore.dev>
 References: <423615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423615#pullrequestreview-3161745592
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423615#issuecomment-3229752927
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Makes sense to me.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+I'm not sure I like that the changed package count is >0, and that it went up from July.

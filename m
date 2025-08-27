@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: add `glibcxxassertions` hardening flag
-Date: Wed, 27 Aug 2025 15:49:26 +0000
-Message-ID: <414987.r3160482817@nixpkgs.nixlore.dev>
-In-Reply-To: <414987@nixpkgs.nixlore.dev>
-References: <414987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbil-unstable: unstable-2023-12-06 -> unstable-2025-05-13
+Date: Wed, 27 Aug 2025 17:41:14 +0000
+Message-ID: <414581.c3229142392@nixpkgs.nixlore.dev>
+In-Reply-To: <414581@nixpkgs.nixlore.dev>
+References: <414581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414987#pullrequestreview-3160482817
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414581#issuecomment-3229142392
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm fine with trusting @risicle on this. Randy do you object enough to close the PR until another way is found?
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+@RossComputerGuy This pr have stay a while without resolution, do you want me to take it?

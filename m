@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_poppler_24.02.0_=E2=86=92_24.12.0?=
-Date: Tue, 19 Aug 2025 06:58:20 +0000
-Message-ID: <367302.closed.1755586700@nixpkgs.nixlore.dev>
-In-Reply-To: <367302@nixpkgs.nixlore.dev>
-References: <367302@nixpkgs.nixlore.dev>
+Subject: Re: vmagent fails to build if the configuration contains environment variables
+Date: Wed, 27 Aug 2025 20:25:52 +0000
+Message-ID: <367447.closed.1756326352@nixpkgs.nixlore.dev>
+In-Reply-To: <367447@nixpkgs.nixlore.dev>
+References: <367447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367302
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367447
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

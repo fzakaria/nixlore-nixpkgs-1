@@ -1,38 +1,42 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Wed, 27 Aug 2025 17:46:47 +0000
-Message-ID: <388463.c3229159102@nixpkgs.nixlore.dev>
-In-Reply-To: <388463@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 19:29:23 +0000
+Message-ID: <388463.rc2305115961@nixpkgs.nixlore.dev>
+In-Reply-To: <388463.patch.5e7df67feab6@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev> <388463.patch.5e7df67feab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-3229159102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2305115961
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -105,107 +109,205 @@ let
+> [...]
+> +          quota_status_overquota = "552 5.2.2 Mailbox is full"
+> +          quota_storage_grace = 10 M
+> +        '')
+> +
+> +        # General plugin settings:
+> +        # - sieve is mostly generated here, refer to `pluginSettings` to follow
+> +        # the control flow.
+> +        (concatMapAttrsStringSep "\n" (key: value: "  ${key} = ${value}") cfg.pluginSettings)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388463`
-Commit: `e03f59c918be8eb114854b0eef5cc28483780c7d`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 7 packages built:
-
-- dovecot (dovecot_2_4)
-- dovecot-fts-flatcurve
-- dovecot_2_3
-- dovecot_fts_xapian (dovecot_fts_xapian_2_4)
-- dovecot_fts_xapian_2_3
-- dovecot_pigeonhole (dovecot_pigeonhole_2_4)
-- dovecot_pigeonhole_2_3
+Perhaps this is a configuration mistake I made, but for me the surrounding `plugin` section as for 2.3 still seems to be required. Otherwise I'm getting the following error during startup:
+```
+sieve_extensions: Unknown setting: sieve_extensions
+```
+The relevant parts of the generated `dovecot.conf` look like this:
+```
+<SNIP>
+service auth {
+  user = root
+}
+  sieve_extensions = 
+  sieve_global_extensions = 
+  sieve_pipe_bin_dir = /nix/store/m0xadv585sy5z06948fzl58m632v8jcs-sieve-pipe-bins
+  sieve_plugins = 
+<SNIP>
+```

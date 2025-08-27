@@ -1,25 +1,22 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libFreeImage: init at 0-unstable-2024-11-28
-Date: Wed, 27 Aug 2025 13:36:51 +0000
-Message-ID: <408683.c3228245276@nixpkgs.nixlore.dev>
+Date: Wed, 27 Aug 2025 14:08:50 +0000
+Message-ID: <408683.r3159967020@nixpkgs.nixlore.dev>
 In-Reply-To: <408683@nixpkgs.nixlore.dev>
 References: <408683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408683#issuecomment-3228245276
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408683#pullrequestreview-3159967020
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello,
-> 
-> What is the intended use case for this library?
-> 
-> FreeImage is no longer actively maintained upstream, and this fork does not appear to be maintained either. From a security perspective, FreeImage is somewhat of a landmine, and none of the recently (for a loose definition of "recent") reported vulnerabilities seem to have been addressed in this fork. While supporting fewer image formats may reduce the attack surface, this fork is likely still vulnerable to issues such as [CVE-2024-28573](https://github.com/advisories/GHSA-rrf2-65m6-wmqp).
-> 
-> https://github.com/NixOS/nixpkgs/blob/e6969fefc950eccf2939274f332d3f3d4f7b9d6b/pkgs/by-name/fr/freeimage/package.nix#L117
-> 
-> For the health of the nixpkgs package set, we should avoid introducing new packages with unfixed security issues. At the very least, they should be tagged with `knownVulnerabilities`.
+Changes requested.
 
-I respect your point of view. On the other Hand, gz-sim, the gui of Gazebo won't be buildable without this Package, as you can see in the corresponding [`package.xml`](https://github.com/gazebosim/gz-sim/blob/gz-sim10/package.xml). That is why I consider it a necessary evil in this particular case.
+Per [our guidelines for package additions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package):
+
+> * Any package that immediately would need to be tagged with `meta.knownVulnerabilities` is unlikely to be fit for nixpkgs.
+> * Any package depending on a known-vulnerable library should be considered carefully.
+
+If unpackaged software depends on vulnerable libraries, that should be raised with the upstream of that software for remediation.

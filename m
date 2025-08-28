@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
-Date: Thu, 28 Aug 2025 15:56:07 +0000
-Message-ID: <390624.c3234068332@nixpkgs.nixlore.dev>
-In-Reply-To: <390624@nixpkgs.nixlore.dev>
-References: <390624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 30 to 31
+Date: Thu, 28 Aug 2025 21:55:11 +0000
+Message-ID: <390647.c3235058390@nixpkgs.nixlore.dev>
+In-Reply-To: <390647@nixpkgs.nixlore.dev>
+References: <390647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#issuecomment-3234068332
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390647#issuecomment-3235058390
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/steiger-oci-native-builds-and-deployments-for-nix-bazel-and-docker-with-direct-registry-push/68607/1
+@dependabot recreate

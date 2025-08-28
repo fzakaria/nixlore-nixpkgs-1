@@ -1,27 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.astropy-helpers: fix build for py312+; python3Packages.astroquery: fix build
-Date: Tue, 26 Aug 2025 23:29:07 +0000
-Message-ID: <424335.rc2302377775@nixpkgs.nixlore.dev>
-In-Reply-To: <424335.rc2302375767@nixpkgs.nixlore.dev>
-References: <424335@nixpkgs.nixlore.dev> <424335.rc2302375767@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 12:23:08 +0000
+Message-ID: <424335.c3233287671@nixpkgs.nixlore.dev>
+In-Reply-To: <424335@nixpkgs.nixlore.dev>
+References: <424335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424335#discussion_r2302377775
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424335#issuecomment-3233287671
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/astropy-helpers/default.nix b/pkgs/development/python-modules/astropy-helpers/default.nix
-> @@ -12,15 +10,18 @@ buildPythonPackage rec {
-> [...]
->      repo = "astropy-helpers";
->      tag = "v${version}";
->      hash = "sha256-MjL/I+ApyoyoD2NmKuKWpDbyuEgvBb2OBhxqj/w/3lk=";
->    };
->  
-> +  patches = [
-> +    # Fixes build with Python 3.12+
-> +    ./python-imp.patch
-
-ah, archived
+I still don't see the point of porting this package to new python versions, since is has been deprecated upstream. See my comment here:
+https://github.com/NixOS/nixpkgs/issues/424288#issuecomment-3149840237

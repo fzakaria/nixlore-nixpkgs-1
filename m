@@ -1,15 +1,15 @@
-From: "ZepsiZola" <ZepsiZola@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ATLauncher 3.4.38.2 -> 3.4.40.1 (Update fixes bug)
-Date: Wed, 27 Aug 2025 15:36:13 +0000
-Message-ID: <424680.closed.1756308973@nixpkgs.nixlore.dev>
-In-Reply-To: <424680@nixpkgs.nixlore.dev>
-References: <424680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zarf: 0.57.0 -> 0.61.2
+Date: Thu, 28 Aug 2025 02:22:03 +0000
+Message-ID: <424564.c3231321076@nixpkgs.nixlore.dev>
+In-Reply-To: <424564@nixpkgs.nixlore.dev>
+References: <424564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424680
-X-GitHub-Login: ZepsiZola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424564#issuecomment-3231321076
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+postInstall needs to be disabled for Darwin

@@ -1,15 +1,15 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protoc-gen-js: 3.21.2 -> 4.0.0
-Date: Thu, 28 Aug 2025 07:43:35 +0000
-Message-ID: <413144.c3232327017@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 08:01:43 +0000
+Message-ID: <413144.c3232387407@nixpkgs.nixlore.dev>
 In-Reply-To: <413144@nixpkgs.nixlore.dev>
 References: <413144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413144#issuecomment-3232327017
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413144#issuecomment-3232387407
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-protoc-gen-js [4.0.0 is now released](https://github.com/protocolbuffers/protobuf-javascript/releases)... hopefully the darwin issues will magically go away :crossed_fingers:
+Thanks for the info. I will have a look. It would be great if that was the case. Although, looking at the changelog, might not help at all, sadly.

@@ -1,19 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cassandraTestHook: init
-Date: Wed, 27 Aug 2025 11:29:59 +0000
-Message-ID: <395157.c3227821980@nixpkgs.nixlore.dev>
-In-Reply-To: <395157@nixpkgs.nixlore.dev>
-References: <395157@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_python3Packages.kornia-rs_0.1.2_=E2=86=92_0?= =?utf-8?q?.1.8?=
+Date: Thu, 28 Aug 2025 03:20:44 +0000
+Message-ID: <395057.c3231665518@nixpkgs.nixlore.dev>
+In-Reply-To: <395057@nixpkgs.nixlore.dev>
+References: <395057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395157#issuecomment-3227821980
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395057#issuecomment-3231665518
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing against you, I always enjoyed our interactions. I just assumed you saw my PR where I remove myself from all the packages I introduced and/or maintained.
+this is breaking python-kornia:
 
-Basically, I decided to not contribute back to nixpkgs for many reasons. I don't feel aligned any longer with the core values of the project.
-
-Perhaps this PR will be useful to someone at some point, but for the moment, I prefer to take some steps back.
+```
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for kornia-0.8.1-py2.py3-none-any.whl
+       >   - kornia-rs>=0.1.9 not satisfied by version 0.1.2
+```

@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gupnp_1_6: 1.6.8 -> 1.6.9
-Date: Wed, 27 Aug 2025 07:52:57 +0000
-Message-ID: <422806.c3227178641@nixpkgs.nixlore.dev>
-In-Reply-To: <422806@nixpkgs.nixlore.dev>
-References: <422806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] briar-desktop: clean up & add ngi team
+Date: Thu, 28 Aug 2025 02:45:30 +0000
+Message-ID: <422707.c3231502272@nixpkgs.nixlore.dev>
+In-Reply-To: <422707@nixpkgs.nixlore.dev>
+References: <422707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422806#issuecomment-3227178641
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422707#issuecomment-3231502272
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NEWS: https://gitlab.gnome.org/GNOME/gupnp/-/releases/gupnp-1.6.9
-
-I _think_ that https://gitlab.gnome.org/GNOME/gupnp/-/commit/3990212ac5e22ed8f9f6f83c76de0ec3651564c9 might fix an intermittent issue that I saw on Hydra: https://hydra.nixos.org/build/305476220/nixlog/613/tail
+If progress is dead on this can we just drop the updateScript commit and merge everything else?

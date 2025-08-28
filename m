@@ -1,17 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dangerzone: init at 0.9.1
-Date: Thu, 28 Aug 2025 22:17:40 +0000
-Message-ID: <405920.r3166714477@nixpkgs.nixlore.dev>
-In-Reply-To: <405920@nixpkgs.nixlore.dev>
-References: <405920@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 23:27:49 +0000
+Message-ID: <405920.rc2308778796@nixpkgs.nixlore.dev>
+In-Reply-To: <405920.rc2308663480@nixpkgs.nixlore.dev>
+References: <405920@nixpkgs.nixlore.dev> <405920.rc2308663480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405920#pullrequestreview-3166714477
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405920#discussion_r2308778796
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/fetchMazetteDeps/default.nix b/pkgs/build-support/fetchMazetteDeps/default.nix
 
-I'm leaving a conceptual :x: on the concept of `fetchMazetteDeps`, which will download prebuilt binaries from GitHub and vendor them. I don't want to see that be a common pattern in Nixpkgs, or even a rare one.
+For better or worse, this is an existing nixpkgs pattern: I based `fetchMazetteDeps` heavily on `fetchYarnDeps`. (Of course, there are also various \*2nix tools for other ecosystems, which I think are closer to your preferred approach.)
+
+My suspicion is that, given upstream have written their own bespoke tool for downloading dependencies, they will make heavier use of it in the future, so writing snippets of bash by hand to finagle the correct files into the correct places will be an ongoing maintenance annoyance without assistance from either a `fetchMazetteDeps` or a `mazette2nix`. Given the complexity of configuration mazette supports, I don't much feel like writing a `mazette2nix` myself...
+
+Noting an idea for later so I don't forget about it: could we use (generated?) nix derivations to populate the mazette cache, then invoke mazette to get the cached files into the right places?

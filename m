@@ -1,15 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dangerzone: init at 0.9.1
-Date: Thu, 28 Aug 2025 10:50:19 +0000
-Message-ID: <405920.c3232988614@nixpkgs.nixlore.dev>
-In-Reply-To: <405920@nixpkgs.nixlore.dev>
-References: <405920@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 22:16:32 +0000
+Message-ID: <405920.rc2308663480@nixpkgs.nixlore.dev>
+In-Reply-To: <405920.patch.e7aa9836d28f@nixpkgs.nixlore.dev>
+References: <405920@nixpkgs.nixlore.dev> <405920.patch.e7aa9836d28f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405920#issuecomment-3232988614
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405920#discussion_r2308663480
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will try again soon and let you know how it goes
+> diff --git a/pkgs/build-support/fetchMazetteDeps/default.nix b/pkgs/build-support/fetchMazetteDeps/default.nix
+
+I'm pretty opposed to this whole idea. I don't want to have a separate set of straight-off-of-GitHub-releases dependencies. I want them to be expressed in Nix so that we have actual provenance.

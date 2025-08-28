@@ -1,15 +1,19 @@
-From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] legendsviewer-next: init at 1.2.5
-Date: Mon, 25 Aug 2025 15:03:17 +0000
-Message-ID: <405918.c3220654225@nixpkgs.nixlore.dev>
-In-Reply-To: <405918@nixpkgs.nixlore.dev>
-References: <405918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dangerzone: init at 0.9.1
+Date: Thu, 28 Aug 2025 09:03:56 +0000
+Message-ID: <405920.c3232612712@nixpkgs.nixlore.dev>
+In-Reply-To: <405920@nixpkgs.nixlore.dev>
+References: <405920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405918#issuecomment-3220654225
-X-GitHub-Login: donottellmetonottellyou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405920#issuecomment-3232612712
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet tested on darwin
+Having rebased and tried building again, I can't reproduce your problem, @AkechiShiro, sorry. (Podman reports it's using that same container image for me.)
+
+Have updated `sourceProvenance`, though my hope was that it would propagate from the images themselves (which were marked as `sourceTypes.binaryNativeCode` already).
+
+I don't think there's much I can do packaging-wise in the case that Podman isn't enabled.

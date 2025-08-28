@@ -1,15 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zfs: map kernel make flags to what zfs expects
-Date: Wed, 27 Aug 2025 12:30:07 +0000
-Message-ID: <408433.c3228015546@nixpkgs.nixlore.dev>
+Date: Thu, 28 Aug 2025 06:25:39 +0000
+Message-ID: <408433.c3232093188@nixpkgs.nixlore.dev>
 In-Reply-To: <408433@nixpkgs.nixlore.dev>
 References: <408433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408433#issuecomment-3228015546
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408433#issuecomment-3232093188
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais hi, this is apparently partially being implemented by your commit af5dd576e0830b5a5cfc6e56f58e2af4356abf82. but there is also a HOSTCC -> CC mapping needed.
+What is HOSTCC used for when building ZFS?  I cross compiled linuxPackages.zfs_unstable with HOSTC=false in makeFlags, and it worked, so to me it seems like it doesn't do anything for ZFS…

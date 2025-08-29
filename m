@@ -1,30 +1,24 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/factorio: disable builting mods introduced with Factorio Space Age
-Date: Mon, 25 Aug 2025 14:36:52 +0000
-Message-ID: <392183.c3220559230@nixpkgs.nixlore.dev>
-In-Reply-To: <392183@nixpkgs.nixlore.dev>
-References: <392183@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OpnForm
+Date: Fri, 29 Aug 2025 19:39:43 +0000
+Message-ID: <392473.c3238051860@nixpkgs.nixlore.dev>
+In-Reply-To: <392473@nixpkgs.nixlore.dev>
+References: <392473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392183#issuecomment-3220559230
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392473#issuecomment-3238051860
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is how I fixed it for me for now:
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-```nix
-{ pkgs, ... }: {
-  services.factorio = {
-    enable = true;
-    package = pkgs.factorio-headless.overrideAttrs (old: {
-      installPhase = old.installPhase + ''
-        rm -r $out/share/factorio/data/{elevated-rails,quality,space-age}
-      '';
-    });
-  };
-}
-```
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Seems like just deleting the mod directories makes the server not load them.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

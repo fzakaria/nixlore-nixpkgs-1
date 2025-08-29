@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: memacs
-Date: Fri, 29 Aug 2025 19:39:35 +0000
-Message-ID: <394281.c3238051320@nixpkgs.nixlore.dev>
-In-Reply-To: <394281@nixpkgs.nixlore.dev>
-References: <394281@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cortexso
+Date: Fri, 29 Aug 2025 19:39:36 +0000
+Message-ID: <394114.c3238051354@nixpkgs.nixlore.dev>
+In-Reply-To: <394114@nixpkgs.nixlore.dev>
+References: <394114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394281#issuecomment-3238051320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394114#issuecomment-3238051354
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

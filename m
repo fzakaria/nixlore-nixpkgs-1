@@ -1,17 +1,19 @@
-From: "EliteAMDGamer" <EliteAMDGamer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.dolphin: File associations do not work on window managers other than Plasma 6
-Date: Fri, 29 Aug 2025 01:25:39 +0000
-Message-ID: <409986.c3235415887@nixpkgs.nixlore.dev>
-In-Reply-To: <409986@nixpkgs.nixlore.dev>
-References: <409986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Add CPE fields to meta
+Date: Fri, 29 Aug 2025 19:47:14 +0000
+Message-ID: <409797.r3169929824@nixpkgs.nixlore.dev>
+In-Reply-To: <409797@nixpkgs.nixlore.dev>
+References: <409797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409986#issuecomment-3235415887
-X-GitHub-Login: EliteAMDGamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#pullrequestreview-3169929824
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+Approved.
 
-This 100% just fixed it for me thank you so much! its been killing me.
+Sorry for the delay, looks good to me too!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

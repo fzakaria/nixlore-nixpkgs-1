@@ -1,29 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cohttp: 5.3.1 -> 6.2.0 and init cohttp-eio
-Date: Tue, 26 Aug 2025 07:58:08 +0000
-Message-ID: <411517.rc2300146231@nixpkgs.nixlore.dev>
-In-Reply-To: <411517.patch.ec1e7ec67ff8@nixpkgs.nixlore.dev>
-References: <411517@nixpkgs.nixlore.dev> <411517.patch.ec1e7ec67ff8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anytype: 0.46.5 -> 0.49.2
+Date: Fri, 29 Aug 2025 07:45:22 +0000
+Message-ID: <411491.c3236068075@nixpkgs.nixlore.dev>
+In-Reply-To: <411491@nixpkgs.nixlore.dev>
+References: <411491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411517#discussion_r2300146231
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411491#issuecomment-3236068075
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cohttp/eio.nix b/pkgs/development/ocaml-modules/cohttp/eio.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  inherit (cohttp)
-> +    version
-> +    src
-> +    ;
-> +
-> +  minimalOCamlVersion = "5.1";
-> +
-> +  duneVersion = "3";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-```
-The default is `duneVersion = "3";` so this is not needed
+https://discourse.nixos.org/t/how-to-install-from-source-file/68636/3

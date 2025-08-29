@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: distribyted
-Date: Fri, 29 Aug 2025 19:39:36 +0000
-Message-ID: <393939.c3238051383@nixpkgs.nixlore.dev>
-In-Reply-To: <393939@nixpkgs.nixlore.dev>
-References: <393939@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lightpanda
+Date: Fri, 29 Aug 2025 19:39:38 +0000
+Message-ID: <393700.c3238051560@nixpkgs.nixlore.dev>
+In-Reply-To: <393700@nixpkgs.nixlore.dev>
+References: <393700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393939#issuecomment-3238051383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393700#issuecomment-3238051560
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

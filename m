@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
-Date: Tue, 26 Aug 2025 05:51:40 +0000
-Message-ID: <419487.c3222716794@nixpkgs.nixlore.dev>
-In-Reply-To: <419487@nixpkgs.nixlore.dev>
-References: <419487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.pybind11: 2.13.6 -> 3.0.0
+Date: Fri, 29 Aug 2025 08:36:38 +0000
+Message-ID: <419220.c3236214869@nixpkgs.nixlore.dev>
+In-Reply-To: <419220@nixpkgs.nixlore.dev>
+References: <419220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#issuecomment-3222716794
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419220#issuecomment-3236214869
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2528
+Opened #438171 to introduce `pybind11_3`, as an alternative to `pybind11_2` which would remain the default version.
+We could then handle the global migration to `pybind11_3` in a second time.

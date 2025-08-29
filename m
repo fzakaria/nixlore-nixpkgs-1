@@ -1,15 +1,16 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.plugins: add multi-project-workspace plugin and update existing plugins
-Date: Fri, 29 Aug 2025 12:27:43 +0000
-Message-ID: <421248.c3236877425@nixpkgs.nixlore.dev>
-In-Reply-To: <421248@nixpkgs.nixlore.dev>
-References: <421248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] stdenv: pURL implementation
+Date: Fri, 29 Aug 2025 20:56:55 +0000
+Message-ID: <421125.c3238257462@nixpkgs.nixlore.dev>
+In-Reply-To: <421125@nixpkgs.nixlore.dev>
+References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421248#issuecomment-3236877425
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3238257462
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build jetbrains.plugins.tests.all
+Happy to get this backported to 25.05 as well (similar to backporting https://github.com/NixOS/nixpkgs/pull/409797).
+Can someone add the backport tag please? thank you!

@@ -1,21 +1,24 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
-Date: Fri, 29 Aug 2025 12:43:26 +0000
-Message-ID: <393287.rc2310068687@nixpkgs.nixlore.dev>
-In-Reply-To: <393287.rc2303147333@nixpkgs.nixlore.dev>
-References: <393287@nixpkgs.nixlore.dev> <393287.rc2303147333@nixpkgs.nixlore.dev>
+Subject: Re: Package request: airport-utils
+Date: Fri, 29 Aug 2025 19:39:39 +0000
+Message-ID: <393259.c3238051626@nixpkgs.nixlore.dev>
+In-Reply-To: <393259@nixpkgs.nixlore.dev>
+References: <393259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#discussion_r2310068687
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393259#issuecomment-3238051626
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Makes sense! I had hoped, somebody might have gone through the troubles of testing Xen + NixOS already, but it's true that this would be a *much* bigger task.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-NixOS VM tests are, regrettably, still tightly coupled with qemu atm.  
-
-Good to merge when limine tests pass. Running nixpgks-review atm, but I got to leave office soon and it's somewhat compute intensive as all kinds of higher-level frameworks seem to have xen support. i.e. Vagrant, multipass, docker-machine, etc :D
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

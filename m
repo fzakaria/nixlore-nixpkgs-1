@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] briar-desktop: clean up & add ngi team
-Date: Fri, 29 Aug 2025 11:33:12 +0000
-Message-ID: <422707.merged.1756467192@nixpkgs.nixlore.dev>
-In-Reply-To: <422707@nixpkgs.nixlore.dev>
-References: <422707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
+Date: Fri, 29 Aug 2025 14:13:23 +0000
+Message-ID: <422562.c3237182939@nixpkgs.nixlore.dev>
+In-Reply-To: <422562@nixpkgs.nixlore.dev>
+References: <422562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422707
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3237182939
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5a3c7990a12d84ee026862dd21bd3ddaca2a98d.
+As `openmw-tes3mp` is unmaintained, I've dropped it here as it no longer compiles in a modern Nixpkgs.
+
+Sorry for taking so long to get to this. My backlog has been immense.

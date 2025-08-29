@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: flexbv-free
-Date: Fri, 29 Aug 2025 19:39:53 +0000
-Message-ID: <387536.c3238052265@nixpkgs.nixlore.dev>
-In-Reply-To: <387536@nixpkgs.nixlore.dev>
-References: <387536@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sidewinderd
+Date: Fri, 29 Aug 2025 19:39:55 +0000
+Message-ID: <387058.c3238052323@nixpkgs.nixlore.dev>
+In-Reply-To: <387058@nixpkgs.nixlore.dev>
+References: <387058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387536#issuecomment-3238052265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387058#issuecomment-3238052323
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

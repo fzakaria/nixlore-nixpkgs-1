@@ -1,17 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.pybind11: 2.13.6 -> 3.0.0
-Date: Fri, 29 Aug 2025 18:55:50 +0000
-Message-ID: <419220.c3237930174@nixpkgs.nixlore.dev>
-In-Reply-To: <419220@nixpkgs.nixlore.dev>
-References: <419220@nixpkgs.nixlore.dev>
+Subject: Re: Package request: BabelStone Pseudographica
+Date: Fri, 29 Aug 2025 19:39:33 +0000
+Message-ID: <419378.c3238051215@nixpkgs.nixlore.dev>
+In-Reply-To: <419378@nixpkgs.nixlore.dev>
+References: <419378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419220#issuecomment-3237930174
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419378#issuecomment-3238051215
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Opened #438171 to introduce `pybind11_3`, as an alternative to `pybind11_2` which would remain the default version. We could then handle the global migration to `pybind11_3` in a second time.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Do we actually know of any packages that don't build with pybind11 v3, and not just because they pin the version?
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ar-drivers-rs
-Date: Fri, 29 Aug 2025 19:39:40 +0000
-Message-ID: <393042.c3238051667@nixpkgs.nixlore.dev>
-In-Reply-To: <393042@nixpkgs.nixlore.dev>
-References: <393042@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Condution
+Date: Fri, 29 Aug 2025 19:39:42 +0000
+Message-ID: <392614.c3238051792@nixpkgs.nixlore.dev>
+In-Reply-To: <392614@nixpkgs.nixlore.dev>
+References: <392614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393042#issuecomment-3238051667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392614#issuecomment-3238051792
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

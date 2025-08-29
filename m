@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nukdokplex" <nukdokplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtee: init at 1.1.3
-Date: Tue, 26 Aug 2025 18:09:06 +0000
-Message-ID: <417973.merged.1756231746@nixpkgs.nixlore.dev>
-In-Reply-To: <417973@nixpkgs.nixlore.dev>
-References: <417973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-openpgp-card: init at 0.1.1
+Date: Fri, 29 Aug 2025 18:48:44 +0000
+Message-ID: <417923.c3237909890@nixpkgs.nixlore.dev>
+In-Reply-To: <417923@nixpkgs.nixlore.dev>
+References: <417923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417973
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417923#issuecomment-3237909890
+X-GitHub-Login: nukdokplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d051d21d71707fa248ccb0443fb60d9ceb357ec.
+@NixOS/nixpkgs-merge-bot merge

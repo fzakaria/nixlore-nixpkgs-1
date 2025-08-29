@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lightpanda
+Subject: Re: Package request: Photonic3D
 Date: Fri, 29 Aug 2025 19:39:38 +0000
-Message-ID: <393700.c3238051560@nixpkgs.nixlore.dev>
-In-Reply-To: <393700@nixpkgs.nixlore.dev>
-References: <393700@nixpkgs.nixlore.dev>
+Message-ID: <393908.c3238051472@nixpkgs.nixlore.dev>
+In-Reply-To: <393908@nixpkgs.nixlore.dev>
+References: <393908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393700#issuecomment-3238051560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393908#issuecomment-3238051472
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

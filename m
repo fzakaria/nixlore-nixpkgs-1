@@ -1,17 +1,17 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "EliteAMDGamer" <EliteAMDGamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Add CPE fields to meta
-Date: Thu, 28 Aug 2025 11:15:30 +0000
-Message-ID: <409797.c3233077112@nixpkgs.nixlore.dev>
-In-Reply-To: <409797@nixpkgs.nixlore.dev>
-References: <409797@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.dolphin: File associations do not work on window managers other than Plasma 6
+Date: Fri, 29 Aug 2025 01:25:39 +0000
+Message-ID: <409986.c3235415887@nixpkgs.nixlore.dev>
+In-Reply-To: <409986@nixpkgs.nixlore.dev>
+References: <409986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409797#issuecomment-3233077112
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409986#issuecomment-3235415887
+X-GitHub-Login: EliteAMDGamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My belief, after reading through the feedback, is that this is good to merge and iterate on once @infinisil approves it. Is that correct?
+> environment.etc."xdg/menus/applications.menu".source = "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
-yes, can this get merged now? or at least can @infinisil approve?
+This 100% just fixed it for me thank you so much! its been killing me.

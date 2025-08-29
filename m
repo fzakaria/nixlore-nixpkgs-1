@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nemo-compare
-Date: Fri, 29 Aug 2025 19:39:58 +0000
-Message-ID: <385633.c3238052496@nixpkgs.nixlore.dev>
-In-Reply-To: <385633@nixpkgs.nixlore.dev>
-References: <385633@nixpkgs.nixlore.dev>
+Subject: Re: Package request: powershell LTS
+Date: Fri, 29 Aug 2025 19:40:00 +0000
+Message-ID: <385567.c3238052586@nixpkgs.nixlore.dev>
+In-Reply-To: <385567@nixpkgs.nixlore.dev>
+References: <385567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385633#issuecomment-3238052496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385567#issuecomment-3238052586
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

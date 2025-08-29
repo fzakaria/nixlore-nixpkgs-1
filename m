@@ -1,13 +1,13 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: prusa-slicer 2.9.0 -> 2.9.1
-Date: Tue, 19 Aug 2025 08:08:48 +0000
-Message-ID: <389178.closed.1755590928@nixpkgs.nixlore.dev>
-In-Reply-To: <389178@nixpkgs.nixlore.dev>
-References: <389178@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation.oci-containers.containers: podman rootless not working
+Date: Fri, 29 Aug 2025 16:25:08 +0000
+Message-ID: <389088.closed.1756484708@nixpkgs.nixlore.dev>
+In-Reply-To: <389088@nixpkgs.nixlore.dev>
+References: <389088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389178
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389088
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

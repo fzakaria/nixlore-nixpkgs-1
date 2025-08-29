@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pieces
-Date: Fri, 29 Aug 2025 19:39:45 +0000
-Message-ID: <391359.c3238051947@nixpkgs.nixlore.dev>
-In-Reply-To: <391359@nixpkgs.nixlore.dev>
-References: <391359@nixpkgs.nixlore.dev>
+Subject: Re: Package request: zerotier-systemd-manager
+Date: Fri, 29 Aug 2025 19:39:46 +0000
+Message-ID: <391247.c3238052013@nixpkgs.nixlore.dev>
+In-Reply-To: <391247@nixpkgs.nixlore.dev>
+References: <391247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391359#issuecomment-3238051947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391247#issuecomment-3238052013
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

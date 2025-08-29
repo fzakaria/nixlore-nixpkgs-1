@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: X.A.V.A.
-Date: Fri, 29 Aug 2025 19:40:10 +0000
-Message-ID: <383203.c3238052959@nixpkgs.nixlore.dev>
-In-Reply-To: <383203@nixpkgs.nixlore.dev>
-References: <383203@nixpkgs.nixlore.dev>
+Subject: Re: Package request: smlformat
+Date: Fri, 29 Aug 2025 19:40:11 +0000
+Message-ID: <383148.c3238053020@nixpkgs.nixlore.dev>
+In-Reply-To: <383148@nixpkgs.nixlore.dev>
+References: <383148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383203#issuecomment-3238052959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383148#issuecomment-3238053020
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

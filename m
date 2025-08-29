@@ -1,23 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 30 to 31
-Date: Fri, 29 Aug 2025 06:11:01 +0000
-Message-ID: <390647.c3235845550@nixpkgs.nixlore.dev>
-In-Reply-To: <390647@nixpkgs.nixlore.dev>
-References: <390647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cppadcodegen: init at 2.5.0, python3Packages.pycppad: init at 1.2.4, pinocchio: add cppadcodegen support, eigenpy: clean, coal: clean
+Date: Fri, 29 Aug 2025 15:01:37 +0000
+Message-ID: <390728.c3237348288@nixpkgs.nixlore.dev>
+In-Reply-To: <390728@nixpkgs.nixlore.dev>
+References: <390728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390647#issuecomment-3235845550
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390728#issuecomment-3237348288
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm. I'm not sure that dependabot PRs are working, and I'm not sure where to go check.
-
-Why do you think dependabot is not working?
-
-The two most recent PRs were #436918 and #436918.
-
-You can find dependabot's job log here: https://github.com/NixOS/nixpkgs/network/updates/14302654/jobs
-
-You can also trigger a run there immediately. IIRC, it will propose updates every week, so probably next Monday.
+Ok with eg. `102/117 Test #117: pinocchio-example-cpp-codegen-rnea ....................   Passed    0.14 sec`

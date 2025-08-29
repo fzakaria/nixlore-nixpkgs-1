@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gaiasky
-Date: Fri, 29 Aug 2025 19:39:55 +0000
-Message-ID: <387030.c3238052352@nixpkgs.nixlore.dev>
-In-Reply-To: <387030@nixpkgs.nixlore.dev>
-References: <387030@nixpkgs.nixlore.dev>
+Subject: Re: Package request: openspace
+Date: Fri, 29 Aug 2025 19:39:57 +0000
+Message-ID: <386575.c3238052437@nixpkgs.nixlore.dev>
+In-Reply-To: <386575@nixpkgs.nixlore.dev>
+References: <386575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387030#issuecomment-3238052352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386575#issuecomment-3238052437
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

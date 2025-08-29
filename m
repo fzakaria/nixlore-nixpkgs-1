@@ -1,15 +1,17 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.astropy-helpers: fix build for py312+; python3Packages.astroquery: fix build
-Date: Fri, 29 Aug 2025 08:08:10 +0000
-Message-ID: <424335.c3236137386@nixpkgs.nixlore.dev>
-In-Reply-To: <424335@nixpkgs.nixlore.dev>
-References: <424335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-mig-parted: init at 0.12.1
+Date: Fri, 29 Aug 2025 10:17:04 +0000
+Message-ID: <424331.r3168199841@nixpkgs.nixlore.dev>
+In-Reply-To: <424331@nixpkgs.nixlore.dev>
+References: <424331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424335#issuecomment-3236137386
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424331#pullrequestreview-3168199841
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And thanks for the fix @amadejkastelic !
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

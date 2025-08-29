@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nemo-pastebin
+Subject: Re: Package request: nemo-compare
 Date: Fri, 29 Aug 2025 19:39:58 +0000
-Message-ID: <385632.c3238052529@nixpkgs.nixlore.dev>
-In-Reply-To: <385632@nixpkgs.nixlore.dev>
-References: <385632@nixpkgs.nixlore.dev>
+Message-ID: <385633.c3238052496@nixpkgs.nixlore.dev>
+In-Reply-To: <385633@nixpkgs.nixlore.dev>
+References: <385633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385632#issuecomment-3238052529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385633#issuecomment-3238052496
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

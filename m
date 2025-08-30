@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tyro
+Subject: Re: Package request: CommandBox
 Date: Sat, 30 Aug 2025 06:54:17 +0000
-Message-ID: <309587.c3239011080@nixpkgs.nixlore.dev>
-In-Reply-To: <309587@nixpkgs.nixlore.dev>
-References: <309587@nixpkgs.nixlore.dev>
+Message-ID: <309590.c3239011072@nixpkgs.nixlore.dev>
+In-Reply-To: <309590@nixpkgs.nixlore.dev>
+References: <309590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309587#issuecomment-3239011080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309590#issuecomment-3239011072
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: torrserver
-Date: Sat, 30 Aug 2025 06:54:34 +0000
-Message-ID: <303978.c3239011240@nixpkgs.nixlore.dev>
-In-Reply-To: <303978@nixpkgs.nixlore.dev>
-References: <303978@nixpkgs.nixlore.dev>
+Subject: Re: Package request: QtQR
+Date: Sat, 30 Aug 2025 06:54:35 +0000
+Message-ID: <303662.c3239011245@nixpkgs.nixlore.dev>
+In-Reply-To: <303662@nixpkgs.nixlore.dev>
+References: <303662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303978#issuecomment-3239011240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303662#issuecomment-3239011245
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

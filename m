@@ -1,15 +1,24 @@
-From: "KucharczykL" <KucharczykL@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `woeusb-ng`: Missing dependency on `ntfs3g` and requirement for `boot.supportedFilesystems = [ "ntfs" ];`
-Date: Thu, 14 Aug 2025 09:34:01 +0000
-Message-ID: <308518.c3187772895@nixpkgs.nixlore.dev>
-In-Reply-To: <308518@nixpkgs.nixlore.dev>
-References: <308518@nixpkgs.nixlore.dev>
+Subject: Re: Package request: internxt-drive-desktop
+Date: Sat, 30 Aug 2025 06:54:19 +0000
+Message-ID: <308437.c3239011097@nixpkgs.nixlore.dev>
+In-Reply-To: <308437@nixpkgs.nixlore.dev>
+References: <308437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308518#issuecomment-3187772895
-X-GitHub-Login: KucharczykL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308437#issuecomment-3239011097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the latest NixOS unstable woeusb works after installing `ntfs3g`. It would be great if it was added as a dependency/automatically installed.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

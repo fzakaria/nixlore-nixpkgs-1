@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Lantern
+Subject: Re: Package request: python3Packages.edgedb
 Date: Sat, 30 Aug 2025 06:55:29 +0000
-Message-ID: <280711.c3239011790@nixpkgs.nixlore.dev>
-In-Reply-To: <280711@nixpkgs.nixlore.dev>
-References: <280711@nixpkgs.nixlore.dev>
+Message-ID: <280876.c3239011784@nixpkgs.nixlore.dev>
+In-Reply-To: <280876@nixpkgs.nixlore.dev>
+References: <280876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280711#issuecomment-3239011790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280876#issuecomment-3239011784
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

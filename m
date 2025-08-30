@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: colibri2
-Date: Sat, 30 Aug 2025 06:45:14 +0000
-Message-ID: <394011.c3239005700@nixpkgs.nixlore.dev>
-In-Reply-To: <394011@nixpkgs.nixlore.dev>
-References: <394011@nixpkgs.nixlore.dev>
+Subject: Re: Package request: HortusFox
+Date: Sat, 30 Aug 2025 06:45:15 +0000
+Message-ID: <393819.c3239005723@nixpkgs.nixlore.dev>
+In-Reply-To: <393819@nixpkgs.nixlore.dev>
+References: <393819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394011#issuecomment-3239005700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393819#issuecomment-3239005723
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

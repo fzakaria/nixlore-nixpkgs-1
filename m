@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: trayasen
-Date: Sat, 30 Aug 2025 06:57:57 +0000
-Message-ID: <312907.closed.1756537077@nixpkgs.nixlore.dev>
-In-Reply-To: <312907@nixpkgs.nixlore.dev>
-References: <312907@nixpkgs.nixlore.dev>
+Subject: Re: Package request: remouseable
+Date: Sat, 30 Aug 2025 06:57:58 +0000
+Message-ID: <312807.closed.1756537078@nixpkgs.nixlore.dev>
+In-Reply-To: <312807@nixpkgs.nixlore.dev>
+References: <312807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312807
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

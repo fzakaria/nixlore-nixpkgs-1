@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: YOURLS
-Date: Sat, 30 Aug 2025 06:46:33 +0000
-Message-ID: <369873.c3239006588@nixpkgs.nixlore.dev>
-In-Reply-To: <369873@nixpkgs.nixlore.dev>
-References: <369873@nixpkgs.nixlore.dev>
+Subject: Re: Package request: macaulay2
+Date: Sat, 30 Aug 2025 06:46:34 +0000
+Message-ID: <369701.c3239006594@nixpkgs.nixlore.dev>
+In-Reply-To: <369701@nixpkgs.nixlore.dev>
+References: <369701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369873#issuecomment-3239006588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369701#issuecomment-3239006594
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,24 @@
-From: "RemcoSchrijver" <RemcoSchrijver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rendering crashing in kdenlive
-Date: Tue, 26 Aug 2025 18:46:53 +0000
-Message-ID: <293315.c3225325221@nixpkgs.nixlore.dev>
-In-Reply-To: <293315@nixpkgs.nixlore.dev>
-References: <293315@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SiteDiff
+Date: Sat, 30 Aug 2025 06:54:54 +0000
+Message-ID: <293225.c3239011432@nixpkgs.nixlore.dev>
+In-Reply-To: <293225@nixpkgs.nixlore.dev>
+References: <293225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293315#issuecomment-3225325221
-X-GitHub-Login: RemcoSchrijver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293225#issuecomment-3239011432
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works again on nixpkgs: https://github.com/NixOS/nixpkgs/commit/3b9f00d7a7bf68acd4c4abb9d43695afb04e03a5
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: spmp
-Date: Sat, 30 Aug 2025 06:54:38 +0000
-Message-ID: <302372.c3239011285@nixpkgs.nixlore.dev>
-In-Reply-To: <302372@nixpkgs.nixlore.dev>
-References: <302372@nixpkgs.nixlore.dev>
+Subject: Re: Package request: touchHLE
+Date: Sat, 30 Aug 2025 06:54:39 +0000
+Message-ID: <302100.c3239011288@nixpkgs.nixlore.dev>
+In-Reply-To: <302100@nixpkgs.nixlore.dev>
+References: <302100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302372#issuecomment-3239011285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302100#issuecomment-3239011288
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

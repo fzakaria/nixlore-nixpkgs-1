@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: delugia-code
-Date: Sat, 30 Aug 2025 06:45:31 +0000
-Message-ID: <389335.c3239005904@nixpkgs.nixlore.dev>
-In-Reply-To: <389335@nixpkgs.nixlore.dev>
-References: <389335@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Nadeko Bot
+Date: Sat, 30 Aug 2025 06:45:32 +0000
+Message-ID: <389274.c3239005920@nixpkgs.nixlore.dev>
+In-Reply-To: <389274@nixpkgs.nixlore.dev>
+References: <389274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389335#issuecomment-3239005904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389274#issuecomment-3239005920
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

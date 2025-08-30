@@ -1,15 +1,24 @@
-From: "utopiatopia" <utopiatopia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cemu-ti segfaults with Qt 6.8
-Date: Tue, 12 Aug 2025 18:43:47 +0000
-Message-ID: <357141.c3180559517@nixpkgs.nixlore.dev>
-In-Reply-To: <357141@nixpkgs.nixlore.dev>
-References: <357141@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tududi
+Date: Sat, 30 Aug 2025 06:46:55 +0000
+Message-ID: <357283.c3239006796@nixpkgs.nixlore.dev>
+In-Reply-To: <357283@nixpkgs.nixlore.dev>
+References: <357283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357141#issuecomment-3180559517
-X-GitHub-Login: utopiatopia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357283#issuecomment-3239006796
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone close this issue? It was fixed in #432217.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

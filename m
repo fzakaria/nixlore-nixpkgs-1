@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: grain-language-server
-Date: Sat, 30 Aug 2025 06:52:37 +0000
-Message-ID: <336847.c3239010051@nixpkgs.nixlore.dev>
-In-Reply-To: <336847@nixpkgs.nixlore.dev>
-References: <336847@nixpkgs.nixlore.dev>
+Subject: Re: Package request: grain
+Date: Sat, 30 Aug 2025 06:52:39 +0000
+Message-ID: <336846.c3239010059@nixpkgs.nixlore.dev>
+In-Reply-To: <336846@nixpkgs.nixlore.dev>
+References: <336846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336847#issuecomment-3239010051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336846#issuecomment-3239010059
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

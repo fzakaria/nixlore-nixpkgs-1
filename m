@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hoolamike
-Date: Sat, 30 Aug 2025 06:45:33 +0000
-Message-ID: <389127.c3239005930@nixpkgs.nixlore.dev>
-In-Reply-To: <389127@nixpkgs.nixlore.dev>
-References: <389127@nixpkgs.nixlore.dev>
+Subject: Re: Package request: xcrysden
+Date: Sat, 30 Aug 2025 06:45:35 +0000
+Message-ID: <389121.c3239005945@nixpkgs.nixlore.dev>
+In-Reply-To: <389121@nixpkgs.nixlore.dev>
+References: <389121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389127#issuecomment-3239005930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389121#issuecomment-3239005945
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

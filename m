@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: conda-build
+Subject: Re: Package request: Window Mosaic Mode
 Date: Sat, 30 Aug 2025 06:47:01 +0000
-Message-ID: <355340.c3239006861@nixpkgs.nixlore.dev>
-In-Reply-To: <355340@nixpkgs.nixlore.dev>
-References: <355340@nixpkgs.nixlore.dev>
+Message-ID: <355426.c3239006857@nixpkgs.nixlore.dev>
+In-Reply-To: <355426@nixpkgs.nixlore.dev>
+References: <355426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355340#issuecomment-3239006861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355426#issuecomment-3239006857
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

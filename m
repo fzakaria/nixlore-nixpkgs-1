@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: klogg
-Date: Sat, 30 Aug 2025 06:55:57 +0000
-Message-ID: <270540.c3239012042@nixpkgs.nixlore.dev>
-In-Reply-To: <270540@nixpkgs.nixlore.dev>
-References: <270540@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cardano-wallet
+Date: Sat, 30 Aug 2025 06:55:58 +0000
+Message-ID: <270119.c3239012054@nixpkgs.nixlore.dev>
+In-Reply-To: <270119@nixpkgs.nixlore.dev>
+References: <270119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270540#issuecomment-3239012042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270119#issuecomment-3239012054
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

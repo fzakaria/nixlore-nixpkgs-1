@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: php-vips
-Date: Sat, 30 Aug 2025 06:48:08 +0000
-Message-ID: <340415.c3239007558@nixpkgs.nixlore.dev>
-In-Reply-To: <340415@nixpkgs.nixlore.dev>
-References: <340415@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gp.nvim
+Date: Sat, 30 Aug 2025 06:48:09 +0000
+Message-ID: <340281.c3239007569@nixpkgs.nixlore.dev>
+In-Reply-To: <340281@nixpkgs.nixlore.dev>
+References: <340281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340415#issuecomment-3239007558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340281#issuecomment-3239007569
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

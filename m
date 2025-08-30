@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: remouseable
+Subject: Re: Package request: Muezzin
 Date: Sat, 30 Aug 2025 06:54:05 +0000
-Message-ID: <312807.c3239010955@nixpkgs.nixlore.dev>
-In-Reply-To: <312807@nixpkgs.nixlore.dev>
-References: <312807@nixpkgs.nixlore.dev>
+Message-ID: <312847.c3239010947@nixpkgs.nixlore.dev>
+In-Reply-To: <312847@nixpkgs.nixlore.dev>
+References: <312847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312807#issuecomment-3239010955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312847#issuecomment-3239010947
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

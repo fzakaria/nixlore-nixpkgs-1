@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: optimus-manager
+Subject: Re: Package request: ghidragdb
 Date: Sat, 30 Aug 2025 06:46:18 +0000
-Message-ID: <375939.c3239006410@nixpkgs.nixlore.dev>
-In-Reply-To: <375939@nixpkgs.nixlore.dev>
-References: <375939@nixpkgs.nixlore.dev>
+Message-ID: <375986.c3239006408@nixpkgs.nixlore.dev>
+In-Reply-To: <375986@nixpkgs.nixlore.dev>
+References: <375986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375939#issuecomment-3239006410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375986#issuecomment-3239006408
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

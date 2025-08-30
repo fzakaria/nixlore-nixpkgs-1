@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: torchchat
-Date: Sat, 30 Aug 2025 06:53:05 +0000
-Message-ID: <331549.c3239010345@nixpkgs.nixlore.dev>
-In-Reply-To: <331549@nixpkgs.nixlore.dev>
-References: <331549@nixpkgs.nixlore.dev>
+Subject: Re: Package request: uresourced
+Date: Sat, 30 Aug 2025 06:53:07 +0000
+Message-ID: <331462.c3239010355@nixpkgs.nixlore.dev>
+In-Reply-To: <331462@nixpkgs.nixlore.dev>
+References: <331462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331549#issuecomment-3239010345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331462#issuecomment-3239010355
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

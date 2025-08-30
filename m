@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: soularr
-Date: Sat, 30 Aug 2025 06:46:34 +0000
-Message-ID: <368957.c3239006601@nixpkgs.nixlore.dev>
-In-Reply-To: <368957@nixpkgs.nixlore.dev>
-References: <368957@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rime/squirrel
+Date: Sat, 30 Aug 2025 06:46:35 +0000
+Message-ID: <368697.c3239006607@nixpkgs.nixlore.dev>
+In-Reply-To: <368697@nixpkgs.nixlore.dev>
+References: <368697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368957#issuecomment-3239006601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368697#issuecomment-3239006607
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

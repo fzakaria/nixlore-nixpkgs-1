@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Ingrid
-Date: Sat, 30 Aug 2025 06:46:25 +0000
-Message-ID: <371979.c3239006512@nixpkgs.nixlore.dev>
-In-Reply-To: <371979@nixpkgs.nixlore.dev>
-References: <371979@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SimpleLogin
+Date: Sat, 30 Aug 2025 06:46:26 +0000
+Message-ID: <371829.c3239006520@nixpkgs.nixlore.dev>
+In-Reply-To: <371829@nixpkgs.nixlore.dev>
+References: <371829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371979#issuecomment-3239006512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371829#issuecomment-3239006520
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

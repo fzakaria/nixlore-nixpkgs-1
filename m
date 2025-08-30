@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: thunar-shares-plugin
-Date: Sat, 30 Aug 2025 06:52:50 +0000
-Message-ID: <334080.c3239010173@nixpkgs.nixlore.dev>
-In-Reply-To: <334080@nixpkgs.nixlore.dev>
-References: <334080@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OF-Scraper
+Date: Sat, 30 Aug 2025 06:52:51 +0000
+Message-ID: <334066.c3239010182@nixpkgs.nixlore.dev>
+In-Reply-To: <334066@nixpkgs.nixlore.dev>
+References: <334066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334080#issuecomment-3239010173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334066#issuecomment-3239010182
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

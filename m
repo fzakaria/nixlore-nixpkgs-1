@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SaveDesktop
-Date: Sat, 30 Aug 2025 06:46:30 +0000
-Message-ID: <370460.c3239006558@nixpkgs.nixlore.dev>
-In-Reply-To: <370460@nixpkgs.nixlore.dev>
-References: <370460@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python312Packages.pulumi-gcp-native
+Date: Sat, 30 Aug 2025 06:46:31 +0000
+Message-ID: <370373.c3239006570@nixpkgs.nixlore.dev>
+In-Reply-To: <370373@nixpkgs.nixlore.dev>
+References: <370373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370460#issuecomment-3239006558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370373#issuecomment-3239006570
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: appwrite
-Date: Sat, 30 Aug 2025 06:53:48 +0000
-Message-ID: <318549.c3239010784@nixpkgs.nixlore.dev>
-In-Reply-To: <318549@nixpkgs.nixlore.dev>
-References: <318549@nixpkgs.nixlore.dev>
+Subject: Re: Package request: stimulus-language-server
+Date: Sat, 30 Aug 2025 06:53:49 +0000
+Message-ID: <318120.c3239010794@nixpkgs.nixlore.dev>
+In-Reply-To: <318120@nixpkgs.nixlore.dev>
+References: <318120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318549#issuecomment-3239010784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318120#issuecomment-3239010794
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

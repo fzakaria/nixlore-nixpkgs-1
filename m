@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: prey
-Date: Sat, 30 Aug 2025 06:57:19 +0000
-Message-ID: <333004.closed.1756537039@nixpkgs.nixlore.dev>
-In-Reply-To: <333004@nixpkgs.nixlore.dev>
-References: <333004@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: mention nixf-tidy in contributing guide
+Date: Sat, 30 Aug 2025 11:32:43 +0000
+Message-ID: <332695.c3239205111@nixpkgs.nixlore.dev>
+In-Reply-To: <332695@nixpkgs.nixlore.dev>
+References: <332695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333004
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-3239205111
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+CC #438559

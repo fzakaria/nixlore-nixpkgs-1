@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: zerotier-systemd-manager
-Date: Fri, 29 Aug 2025 19:40:38 +0000
-Message-ID: <391247.closed.1756496438@nixpkgs.nixlore.dev>
-In-Reply-To: <391247@nixpkgs.nixlore.dev>
-References: <391247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flasgger: fix build
+Date: Sat, 30 Aug 2025 01:55:23 +0000
+Message-ID: <391322.rc2311734508@nixpkgs.nixlore.dev>
+In-Reply-To: <391322.patch.9425abcdffdf@nixpkgs.nixlore.dev>
+References: <391322@nixpkgs.nixlore.dev> <391322.patch.9425abcdffdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391247
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391322#discussion_r2311734508
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/development/python-modules/flasgger/default.nix b/pkgs/development/python-modules/flasgger/default.nix
+> @@ -25,22 +25,9 @@ buildPythonPackage rec {
+> [...]
+>      repo = "flasgger";
+>      rev = "v${version}";
+> -    hash = "sha256-cYFMKZxpi69gVWqyZUltCL0ZwcfIABNsJKqAhN2TTSg=";
+> +    hash = "sha256-ULEf9DJiz/S2wKlb/vjGto8VCI0QDcm0pkU5rlOwtiE=";
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch {
+
+`fetchpatch` should have been removed from inputs (done in https://github.com/NixOS/nixpkgs/pull/438471)

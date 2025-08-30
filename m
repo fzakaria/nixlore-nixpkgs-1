@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wifiphisher
-Date: Sat, 30 Aug 2025 06:54:13 +0000
-Message-ID: <310882.c3239011030@nixpkgs.nixlore.dev>
-In-Reply-To: <310882@nixpkgs.nixlore.dev>
-References: <310882@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lyssa
+Date: Sat, 30 Aug 2025 06:54:14 +0000
+Message-ID: <310636.c3239011043@nixpkgs.nixlore.dev>
+In-Reply-To: <310636@nixpkgs.nixlore.dev>
+References: <310636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310882#issuecomment-3239011030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310636#issuecomment-3239011043
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,44 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiftool: add missing dependencies
-Date: Wed, 27 Aug 2025 21:33:42 +0000
-Message-ID: <368911.rc2305343089@nixpkgs.nixlore.dev>
-In-Reply-To: <368911.rc2305320951@nixpkgs.nixlore.dev>
-References: <368911@nixpkgs.nixlore.dev> <368911.rc2305320951@nixpkgs.nixlore.dev>
+Subject: Re: Package request: soularr
+Date: Sat, 30 Aug 2025 06:46:34 +0000
+Message-ID: <368957.c3239006601@nixpkgs.nixlore.dev>
+In-Reply-To: <368957@nixpkgs.nixlore.dev>
+References: <368957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368911#discussion_r2305343089
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368957#issuecomment-3239006601
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/perl-modules/IOCompressBrotli/default.nix b/pkgs/development/perl-modules/IOCompressBrotli/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [
-> +    brotli
-> +    perlPackages.FileSlurper
-> +    perlPackages.ExtUtilsPkgConfig
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Hacky but it kinda works
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-```diff
---- a/pkgs/development/perl-modules/IOCompressBrotli/default.nix
-+++ b/pkgs/development/perl-modules/IOCompressBrotli/default.nix
-@@ -34,6 +34,11 @@
-     GetoptLong
-   ];
-
-+  postInstall = ''
-+    substituteInPlace $out/bin/bro-perl \
-+      --replace-fail "-I${perlPackages.ExtUtilsPkgConfig}/lib/perl5/site_perl" ""
-+  '';
-+
-   env = {
-     NIX_CFLAGS_COMPILE = "-I${brotli.dev}/include";
-     NIX_CFLAGS_LINK = "-L${lib.getLib brotli}/lib -lbrotlienc -lbrotlidec -lbrotlicommon";
-```
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

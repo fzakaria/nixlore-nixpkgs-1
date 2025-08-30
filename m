@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: adguardvpn-cli
-Date: Sat, 30 Aug 2025 06:54:27 +0000
-Message-ID: <306294.c3239011172@nixpkgs.nixlore.dev>
-In-Reply-To: <306294@nixpkgs.nixlore.dev>
-References: <306294@nixpkgs.nixlore.dev>
+Subject: Re: Torguard VPN
+Date: Sat, 30 Aug 2025 06:54:28 +0000
+Message-ID: <306140.c3239011185@nixpkgs.nixlore.dev>
+In-Reply-To: <306140@nixpkgs.nixlore.dev>
+References: <306140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306294#issuecomment-3239011172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306140#issuecomment-3239011185
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

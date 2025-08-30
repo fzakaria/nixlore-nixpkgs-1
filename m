@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bencher cli
-Date: Sat, 30 Aug 2025 06:45:23 +0000
-Message-ID: <390884.c3239005803@nixpkgs.nixlore.dev>
-In-Reply-To: <390884@nixpkgs.nixlore.dev>
-References: <390884@nixpkgs.nixlore.dev>
+Subject: Re: Package request: yin-yang
+Date: Sat, 30 Aug 2025 06:45:24 +0000
+Message-ID: <390722.c3239005810@nixpkgs.nixlore.dev>
+In-Reply-To: <390722@nixpkgs.nixlore.dev>
+References: <390722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390884#issuecomment-3239005803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390722#issuecomment-3239005810
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

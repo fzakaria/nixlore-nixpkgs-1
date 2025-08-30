@@ -1,15 +1,24 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kyoo
-Date: Sat, 05 Jul 2025 02:50:08 +0000
-Message-ID: <302145.c3037761031@nixpkgs.nixlore.dev>
-In-Reply-To: <302145@nixpkgs.nixlore.dev>
-References: <302145@nixpkgs.nixlore.dev>
+Subject: Re: Package request: spmp
+Date: Sat, 30 Aug 2025 06:54:38 +0000
+Message-ID: <302372.c3239011285@nixpkgs.nixlore.dev>
+In-Reply-To: <302372@nixpkgs.nixlore.dev>
+References: <302372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302145#issuecomment-3037761031
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302372#issuecomment-3239011285
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the author v5 should be much easier to package as it has less external dependencies.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: racket-language-server
-Date: Sat, 30 Aug 2025 06:52:54 +0000
-Message-ID: <333113.c3239010223@nixpkgs.nixlore.dev>
-In-Reply-To: <333113@nixpkgs.nixlore.dev>
-References: <333113@nixpkgs.nixlore.dev>
+Subject: Re: Package request: spree
+Date: Sat, 30 Aug 2025 06:52:55 +0000
+Message-ID: <333103.c3239010232@nixpkgs.nixlore.dev>
+In-Reply-To: <333103@nixpkgs.nixlore.dev>
+References: <333103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333113#issuecomment-3239010223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333103#issuecomment-3239010232
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

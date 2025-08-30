@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mdx_analyzer
-Date: Sat, 30 Aug 2025 06:47:49 +0000
-Message-ID: <346734.c3239007340@nixpkgs.nixlore.dev>
-In-Reply-To: <346734@nixpkgs.nixlore.dev>
-References: <346734@nixpkgs.nixlore.dev>
+Subject: Re: Package request: jfa-go
+Date: Sat, 30 Aug 2025 06:47:50 +0000
+Message-ID: <346585.c3239007356@nixpkgs.nixlore.dev>
+In-Reply-To: <346585@nixpkgs.nixlore.dev>
+References: <346585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346734#issuecomment-3239007340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346585#issuecomment-3239007356
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

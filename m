@@ -1,27 +1,24 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Mon, 25 Aug 2025 12:14:55 +0000
-Message-ID: <376299.rc2297941427@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.rc1929315960@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.rc1929315960@nixpkgs.nixlore.dev>
+Subject: Re: Package request: TubeSync
+Date: Sat, 30 Aug 2025 06:46:16 +0000
+Message-ID: <376391.c3239006386@nixpkgs.nixlore.dev>
+In-Reply-To: <376391@nixpkgs.nixlore.dev>
+References: <376391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2297941427
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376391#issuecomment-3239006386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bun/fetch-deps/default.nix b/pkgs/by-name/bu/bun/fetch-deps/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +            moreutils
-> +            bun
-> +          ];
-> +
-> +          installPhase = ''
-> +            runHook preInstall
-> +
-> +            lockfileVersion="$(jq -r .lockfileVersion bun.lock)"
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-nvm this is not needed
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

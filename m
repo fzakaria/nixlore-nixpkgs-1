@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lala-companion
+Subject: Re: Package request: llvm-mos-sdk
 Date: Sat, 30 Aug 2025 06:55:00 +0000
-Message-ID: <292066.c3239011494@nixpkgs.nixlore.dev>
-In-Reply-To: <292066@nixpkgs.nixlore.dev>
-References: <292066@nixpkgs.nixlore.dev>
+Message-ID: <292153.c3239011491@nixpkgs.nixlore.dev>
+In-Reply-To: <292153@nixpkgs.nixlore.dev>
+References: <292153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292066#issuecomment-3239011494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292153#issuecomment-3239011491
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

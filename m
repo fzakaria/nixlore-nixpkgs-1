@@ -1,24 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: prey
-Date: Sat, 30 Aug 2025 06:52:56 +0000
-Message-ID: <333004.c3239010246@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 06:57:19 +0000
+Message-ID: <333004.closed.1756537039@nixpkgs.nixlore.dev>
 In-Reply-To: <333004@nixpkgs.nixlore.dev>
 References: <333004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333004#issuecomment-3239010246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333004
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
-
-As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
-
-[community]: https://nixos.org/community
-[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
-[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
-[Matrix]: https://matrix.to/#/#dev:nixos.org
-[Discourse]: https://discourse.nixos.org/c/dev/14
+Closed as not planned.

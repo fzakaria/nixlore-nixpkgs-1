@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: strapi
-Date: Sat, 30 Aug 2025 06:58:32 +0000
-Message-ID: <303345.closed.1756537112@nixpkgs.nixlore.dev>
-In-Reply-To: <303345@nixpkgs.nixlore.dev>
-References: <303345@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Dashlane CLI
+Date: Sat, 30 Aug 2025 06:58:33 +0000
+Message-ID: <303314.closed.1756537113@nixpkgs.nixlore.dev>
+In-Reply-To: <303314@nixpkgs.nixlore.dev>
+References: <303314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303314
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

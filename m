@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui{,-beta}: Re-enable Wayland support
-Date: Sat, 30 Aug 2025 14:12:01 +0000
-Message-ID: <422792.merged.1756563121@nixpkgs.nixlore.dev>
-In-Reply-To: <422792@nixpkgs.nixlore.dev>
-References: <422792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gupnp_1_6: 1.6.8 -> 1.6.9
+Date: Sat, 30 Aug 2025 19:42:09 +0000
+Message-ID: <422806.c3239503869@nixpkgs.nixlore.dev>
+In-Reply-To: <422806@nixpkgs.nixlore.dev>
+References: <422806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422792
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422806#issuecomment-3239503869
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f38b058ccdaa5dccdb058a13a4fffc9477a88dd.
+A test is failing due to attempting to bind 127.0.0.1:54378
+
+https://hydra.nixos.org/build/306381607/nixlog/1

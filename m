@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Edimax BT 8500 drivers
-Date: Sat, 30 Aug 2025 06:47:43 +0000
-Message-ID: <347954.c3239007284@nixpkgs.nixlore.dev>
-In-Reply-To: <347954@nixpkgs.nixlore.dev>
-References: <347954@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Schemathesis
+Date: Sat, 30 Aug 2025 06:47:44 +0000
+Message-ID: <347931.c3239007295@nixpkgs.nixlore.dev>
+In-Reply-To: <347931@nixpkgs.nixlore.dev>
+References: <347931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347954#issuecomment-3239007284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347931#issuecomment-3239007295
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

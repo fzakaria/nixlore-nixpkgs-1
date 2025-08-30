@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.tar: 2.6.0 -> 3.3.0
-Date: Sat, 23 Aug 2025 17:08:17 +0000
-Message-ID: <332491.closed.1755968897@nixpkgs.nixlore.dev>
-In-Reply-To: <332491@nixpkgs.nixlore.dev>
-References: <332491@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Profile Switcher for Firefox Native Connector
+Date: Sat, 30 Aug 2025 06:52:58 +0000
+Message-ID: <332470.c3239010264@nixpkgs.nixlore.dev>
+In-Reply-To: <332470@nixpkgs.nixlore.dev>
+References: <332470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332491
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332470#issuecomment-3239010264
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

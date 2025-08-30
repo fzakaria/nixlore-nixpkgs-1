@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: apache-hop
-Date: Sat, 30 Aug 2025 06:45:26 +0000
-Message-ID: <390511.c3239005832@nixpkgs.nixlore.dev>
-In-Reply-To: <390511@nixpkgs.nixlore.dev>
-References: <390511@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Twitch Drops Miner
+Date: Sat, 30 Aug 2025 06:45:27 +0000
+Message-ID: <390510.c3239005853@nixpkgs.nixlore.dev>
+In-Reply-To: <390510@nixpkgs.nixlore.dev>
+References: <390510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390511#issuecomment-3239005832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390510#issuecomment-3239005853
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

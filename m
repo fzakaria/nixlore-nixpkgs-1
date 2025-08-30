@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cadquery & cq-editor
-Date: Sat, 30 Aug 2025 06:45:10 +0000
-Message-ID: <395399.c3239005647@nixpkgs.nixlore.dev>
-In-Reply-To: <395399@nixpkgs.nixlore.dev>
-References: <395399@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dockge
+Date: Sat, 30 Aug 2025 06:45:11 +0000
+Message-ID: <395237.c3239005668@nixpkgs.nixlore.dev>
+In-Reply-To: <395237@nixpkgs.nixlore.dev>
+References: <395237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395399#issuecomment-3239005647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395237#issuecomment-3239005668
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gitlab-exporter
-Date: Sat, 30 Aug 2025 06:45:47 +0000
-Message-ID: <385816.c3239006060@nixpkgs.nixlore.dev>
-In-Reply-To: <385816@nixpkgs.nixlore.dev>
-References: <385816@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kdePackages.index
+Date: Sat, 30 Aug 2025 06:45:48 +0000
+Message-ID: <385616.c3239006079@nixpkgs.nixlore.dev>
+In-Reply-To: <385616@nixpkgs.nixlore.dev>
+References: <385616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385816#issuecomment-3239006060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385616#issuecomment-3239006079
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

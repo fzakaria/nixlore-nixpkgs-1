@@ -1,35 +1,24 @@
-From: "giner" <giner@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fetchCargoTarball` fails with MITM proxy
-Date: Fri, 29 Aug 2025 06:07:16 +0000
-Message-ID: <304483.c3235836943@nixpkgs.nixlore.dev>
-In-Reply-To: <304483@nixpkgs.nixlore.dev>
-References: <304483@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Mayan EDMS
+Date: Sat, 30 Aug 2025 06:54:32 +0000
+Message-ID: <304231.c3239011230@nixpkgs.nixlore.dev>
+In-Reply-To: <304231@nixpkgs.nixlore.dev>
+References: <304231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304483#issuecomment-3235836943
-X-GitHub-Login: giner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304231#issuecomment-3239011230
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two hackish workarounds which worked for me:
-```nix
-somerustpkg = somerustpkg.overrideAttrs (oldAttrs: {
-  cargoDeps = oldAttrs.cargoDeps.overrideAttrs (oldAttrs: {
-    buildPhase = builtins.replaceStrings
-      [ "/etc/ssl/certs/ca-bundle.crt\n" ]
-      [ "/etc/ssl/certs/ca-bundle.crt\nunset CARGO_HTTP_CAINFO NIX_SSL_CERT_FILE SSL_CERT_FILE\n" ]  # This is a workaround for Cargo to work behind MITM proxy, see https://github.com/NixOS/nixpkgs/issues/304483
-      (oldAttrs.buildPhase or "");
-  });
-});
-```
-or
-```nix
-somerustpkg = somerustpkg.overrideAttrs (oldAttrs: {
-  cargoDeps = oldAttrs.cargoDeps.overrideAttrs (oldAttrs: {
-    buildPhase = builtins.replaceStrings
-      [ "/etc/ssl/certs/ca-bundle.crt\n" ]
-      [ "/etc/ssl/certs/ca-bundle.crt\nexport CARGO_HTTP_CAINFO=/etc/ssl/certs/ca-certificates.crt\n" ]  # This is a workaround for Cargo to work behind MITM proxy, see https://github.com/NixOS/nixpkgs/issues/304483
-      (oldAttrs.buildPhase or "");
-  });
-});
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

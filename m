@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Nadeko Bot
-Date: Sat, 30 Aug 2025 06:45:32 +0000
-Message-ID: <389274.c3239005920@nixpkgs.nixlore.dev>
-In-Reply-To: <389274@nixpkgs.nixlore.dev>
-References: <389274@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hoolamike
+Date: Sat, 30 Aug 2025 06:45:33 +0000
+Message-ID: <389127.c3239005930@nixpkgs.nixlore.dev>
+In-Reply-To: <389127@nixpkgs.nixlore.dev>
+References: <389127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389274#issuecomment-3239005920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389127#issuecomment-3239005930
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

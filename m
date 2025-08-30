@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: guile-emacs
-Date: Sat, 30 Aug 2025 06:45:25 +0000
-Message-ID: <390529.c3239005821@nixpkgs.nixlore.dev>
-In-Reply-To: <390529@nixpkgs.nixlore.dev>
-References: <390529@nixpkgs.nixlore.dev>
+Subject: Re: Package request: apache-hop
+Date: Sat, 30 Aug 2025 06:45:26 +0000
+Message-ID: <390511.c3239005832@nixpkgs.nixlore.dev>
+In-Reply-To: <390511@nixpkgs.nixlore.dev>
+References: <390511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390529#issuecomment-3239005821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390511#issuecomment-3239005832
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

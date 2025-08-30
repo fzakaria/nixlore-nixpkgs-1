@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pg_graphql - PostgreSQL Extension
-Date: Sat, 30 Aug 2025 06:55:15 +0000
-Message-ID: <285874.c3239011650@nixpkgs.nixlore.dev>
-In-Reply-To: <285874@nixpkgs.nixlore.dev>
-References: <285874@nixpkgs.nixlore.dev>
+Subject: Re: Package request: MEGA software
+Date: Sat, 30 Aug 2025 06:55:16 +0000
+Message-ID: <285788.c3239011664@nixpkgs.nixlore.dev>
+In-Reply-To: <285788@nixpkgs.nixlore.dev>
+References: <285788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285874#issuecomment-3239011650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285788#issuecomment-3239011664
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

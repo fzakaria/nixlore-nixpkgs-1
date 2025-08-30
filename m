@@ -1,27 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stix2-patterns: fix dependency on incorrect version of antlr4
-Date: Wed, 27 Aug 2025 20:16:47 +0000
-Message-ID: <352109.rc2305209015@nixpkgs.nixlore.dev>
-In-Reply-To: <352109.patch.454faa381584@nixpkgs.nixlore.dev>
-References: <352109@nixpkgs.nixlore.dev> <352109.patch.454faa381584@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SpiceAI
+Date: Sat, 30 Aug 2025 06:47:18 +0000
+Message-ID: <352497.c3239007020@nixpkgs.nixlore.dev>
+In-Reply-To: <352497@nixpkgs.nixlore.dev>
+References: <352497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352109#discussion_r2305209015
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352497#issuecomment-3239007020
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stix2-patterns/default.nix b/pkgs/development/python-modules/stix2-patterns/default.nix
-> @@ -23,30 +24,17 @@ buildPythonPackage rec {
-> [...]
-> -      --replace-fail "antlr4-python3-runtime~=" "antlr4-python3-runtime>="
-> -  '';
-> -
->    build-system = [ setuptools ];
->  
->    dependencies = [
-> -    antlr4-python3-runtime
-> +    (antlr4-python3-runtime.override { antlr4 = antlr4_9; })
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Overriding Python dependencies is not allowed within `python3Packages`.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

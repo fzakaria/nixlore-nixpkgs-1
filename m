@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pixi
-Date: Sat, 30 Aug 2025 06:54:10 +0000
-Message-ID: <311546.c3239010999@nixpkgs.nixlore.dev>
-In-Reply-To: <311546@nixpkgs.nixlore.dev>
-References: <311546@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3Packages.biliarchiver
+Date: Sat, 30 Aug 2025 06:54:11 +0000
+Message-ID: <311263.c3239011018@nixpkgs.nixlore.dev>
+In-Reply-To: <311263@nixpkgs.nixlore.dev>
+References: <311263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311546#issuecomment-3239010999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311263#issuecomment-3239011018
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

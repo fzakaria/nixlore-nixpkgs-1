@@ -1,13 +1,13 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] beammp-launcher: init at 2.4.0
-Date: Sat, 30 Aug 2025 10:43:17 +0000
-Message-ID: <413940.rc2311896855@nixpkgs.nixlore.dev>
-In-Reply-To: <413940.patch.13446dc495e2@nixpkgs.nixlore.dev>
-References: <413940@nixpkgs.nixlore.dev> <413940.patch.13446dc495e2@nixpkgs.nixlore.dev>
+Date: Sat, 30 Aug 2025 13:43:54 +0000
+Message-ID: <413940.rc2311948581@nixpkgs.nixlore.dev>
+In-Reply-To: <413940.rc2311896855@nixpkgs.nixlore.dev>
+References: <413940@nixpkgs.nixlore.dev> <413940.rc2311896855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413940#discussion_r2311896855
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413940#discussion_r2311948581
+X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "beammp-launcher";
 > +  version = "2.4.0";
 
-The launcher has since been updated.
-
-```suggestion
-  version = "2.5.1";
-```
+Yeah. But the SSL problem is still present with their servers, so no way to test. And the hash changed too of course

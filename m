@@ -1,27 +1,24 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.polars: 1.7.1 -> 1.12.0
-Date: Thu, 10 Jul 2025 12:02:02 +0000
-Message-ID: <354656.rc2197527981@nixpkgs.nixlore.dev>
-In-Reply-To: <354656.rc2197410766@nixpkgs.nixlore.dev>
-References: <354656@nixpkgs.nixlore.dev> <354656.rc2197410766@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `kdePackages.plasma-camera`
+Date: Sat, 30 Aug 2025 06:47:06 +0000
+Message-ID: <354570.c3239006911@nixpkgs.nixlore.dev>
+In-Reply-To: <354570@nixpkgs.nixlore.dev>
+References: <354570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354656#discussion_r2197527981
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354570#issuecomment-3239006911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
-> @@ -2,98 +2,304 @@
-> [...]
-> +      pytest-xdist
-> +      pytest-benchmark
-> +    ];
-> +
-> +    pytestFlagsArray = [
-> +      "-n auto"
-> +      "--dist loadgroup"
-> +      ''-m "slow or not slow"''
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Alright, I'll remove it during the tree-wide deprecation of the `pytestFlagsArray`.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

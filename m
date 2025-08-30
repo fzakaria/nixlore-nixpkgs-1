@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Karaoke Mugen
-Date: Sat, 30 Aug 2025 06:46:37 +0000
-Message-ID: <367369.c3239006628@nixpkgs.nixlore.dev>
-In-Reply-To: <367369@nixpkgs.nixlore.dev>
-References: <367369@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wg-easy
+Date: Sat, 30 Aug 2025 06:46:38 +0000
+Message-ID: <367284.c3239006641@nixpkgs.nixlore.dev>
+In-Reply-To: <367284@nixpkgs.nixlore.dev>
+References: <367284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367369#issuecomment-3239006628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367284#issuecomment-3239006641
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

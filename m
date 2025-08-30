@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SiteDiff
-Date: Sat, 30 Aug 2025 06:54:54 +0000
-Message-ID: <293225.c3239011432@nixpkgs.nixlore.dev>
-In-Reply-To: <293225@nixpkgs.nixlore.dev>
-References: <293225@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dbgl
+Date: Sat, 30 Aug 2025 06:54:55 +0000
+Message-ID: <293075.c3239011438@nixpkgs.nixlore.dev>
+In-Reply-To: <293075@nixpkgs.nixlore.dev>
+References: <293075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293225#issuecomment-3239011432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293075#issuecomment-3239011438
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

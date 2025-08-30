@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: faugus-launcher
+Subject: Re: Package request: GSTOOLS
 Date: Sat, 30 Aug 2025 06:57:33 +0000
-Message-ID: <325281.closed.1756537053@nixpkgs.nixlore.dev>
-In-Reply-To: <325281@nixpkgs.nixlore.dev>
-References: <325281@nixpkgs.nixlore.dev>
+Message-ID: <325342.closed.1756537053@nixpkgs.nixlore.dev>
+In-Reply-To: <325342@nixpkgs.nixlore.dev>
+References: <325342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325342
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

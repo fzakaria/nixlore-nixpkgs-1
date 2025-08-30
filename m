@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Tinacms
+Subject: Re: Package request: craft-docs
 Date: Sat, 30 Aug 2025 06:46:52 +0000
-Message-ID: <358960.c3239006772@nixpkgs.nixlore.dev>
-In-Reply-To: <358960@nixpkgs.nixlore.dev>
-References: <358960@nixpkgs.nixlore.dev>
+Message-ID: <359033.c3239006767@nixpkgs.nixlore.dev>
+In-Reply-To: <359033@nixpkgs.nixlore.dev>
+References: <359033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358960#issuecomment-3239006772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359033#issuecomment-3239006767
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

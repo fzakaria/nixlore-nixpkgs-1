@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Local by Flywheel
-Date: Sat, 30 Aug 2025 06:46:20 +0000
-Message-ID: <375420.c3239006441@nixpkgs.nixlore.dev>
-In-Reply-To: <375420@nixpkgs.nixlore.dev>
-References: <375420@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sfcompute-cli
+Date: Sat, 30 Aug 2025 06:46:21 +0000
+Message-ID: <375111.c3239006452@nixpkgs.nixlore.dev>
+In-Reply-To: <375111@nixpkgs.nixlore.dev>
+References: <375111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375420#issuecomment-3239006441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375111#issuecomment-3239006452
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

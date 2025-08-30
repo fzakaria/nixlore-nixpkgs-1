@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: aicommit2
-Date: Sat, 30 Aug 2025 06:53:12 +0000
-Message-ID: <328908.c3239010406@nixpkgs.nixlore.dev>
-In-Reply-To: <328908@nixpkgs.nixlore.dev>
-References: <328908@nixpkgs.nixlore.dev>
+Subject: Re: Package request: odrivetool
+Date: Sat, 30 Aug 2025 06:53:13 +0000
+Message-ID: <328758.c3239010427@nixpkgs.nixlore.dev>
+In-Reply-To: <328758@nixpkgs.nixlore.dev>
+References: <328758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328908#issuecomment-3239010406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328758#issuecomment-3239010427
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

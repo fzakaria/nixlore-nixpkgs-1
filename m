@@ -1,26 +1,24 @@
-From: "bornav" <bornav@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: GPU Passthrough for Nvidia / AMD / Intel
-Date: Fri, 29 Aug 2025 13:11:16 +0000
-Message-ID: <288037.c3236995954@nixpkgs.nixlore.dev>
-In-Reply-To: <288037@nixpkgs.nixlore.dev>
-References: <288037@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Heaven Studio
+Date: Sat, 30 Aug 2025 06:55:08 +0000
+Message-ID: <287813.c3239011573@nixpkgs.nixlore.dev>
+In-Reply-To: <287813@nixpkgs.nixlore.dev>
+References: <287813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288037#issuecomment-3236995954
-X-GitHub-Login: bornav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287813#issuecomment-3239011573
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If by legacy cdi approach you mean adding the 
-```
-[plugins."io.containerd.grpc.v1.cri".containerd.runtimes.nvidia]
-  privileged_without_host_devices = false
-  runtime_engine = ""
-  runtime_root = ""
-  runtime_type = "io.containerd.runc.v2"
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-[plugins."io.containerd.grpc.v1.cri".containerd.runtimes.nvidia.options]
-  BinaryName = "/nix/store/hh662nsf67ihz64zd2fzy2ihqy7f963j-nvidia-container-toolkit-1.17.8-tools/bin/nvidia-container-runtime"
-```
-into the containerd etc file, then yes, i was not able to share make sharing gpu across multiple pods work otherwise except with spliting the gpu, but for consumer gpu spliting gpu even once is a dealbreaker
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

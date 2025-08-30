@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: MathSAT
+Subject: Re: Package request: colibri2
 Date: Sat, 30 Aug 2025 06:45:14 +0000
-Message-ID: <394005.c3239005709@nixpkgs.nixlore.dev>
-In-Reply-To: <394005@nixpkgs.nixlore.dev>
-References: <394005@nixpkgs.nixlore.dev>
+Message-ID: <394011.c3239005700@nixpkgs.nixlore.dev>
+In-Reply-To: <394011@nixpkgs.nixlore.dev>
+References: <394011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394005#issuecomment-3239005709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394011#issuecomment-3239005700
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

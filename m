@@ -1,30 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `talosctl cluster create --provisioner qemu` stuck at "waiting for API"
-Date: Fri, 29 Aug 2025 11:05:12 +0000
-Message-ID: <358185.c3236659908@nixpkgs.nixlore.dev>
-In-Reply-To: <358185@nixpkgs.nixlore.dev>
-References: <358185@nixpkgs.nixlore.dev>
+Subject: Re: Package request: PandA-bambu
+Date: Sat, 30 Aug 2025 06:46:53 +0000
+Message-ID: <358216.c3239006778@nixpkgs.nixlore.dev>
+In-Reply-To: <358216@nixpkgs.nixlore.dev>
+References: <358216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358185#issuecomment-3236659908
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358216#issuecomment-3239006778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see an issue with the vmlinuz file not being found, and qemu failing to execute:
-```
-❯ tail .talos/clusters/talos-default/talos-default-{worker,controlplane}*.log
-==> .talos/clusters/talos-default/talos-default-worker-1.log <==
-starting /etc/profiles/per-user/flokli/bin/qemu-system-x86_64 with args:
--m 2048 -smp cpus=2 -cpu max -nographic -netdev tap,id=net0,ifname=tap0,script=no,downscript=no -device virtio-net-pci,netdev=net0,mac=3a:89:8a:6e:72:2d -device virtio-rng-pci -device virtio-balloon,deflate-on-oom=on -monitor unix:/home/flokli/.talos/clusters/talos-default/talos-default-worker-1.monitor,server,nowait -no-reboot -boot order=cd,reboot-timeout=5000 -smbios type=1,uuid=5f4cc125-9a7a-4b94-884d-fb0f6d7519ee -chardev socket,path=/home/flokli/.talos/clusters/talos-default/talos-default-worker-1.sock,server=on,wait=off,id=qga0 -device virtio-serial -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0 -device i6300esb,id=watchdog0 -watchdog-action pause -drive id=virtio0,format=raw,if=none,file=/home/flokli/.talos/clusters/talos-default/talos-default-worker-1-0.disk,cache=none -device virtio-blk-pci,drive=virtio0,logical_block_size=512,physical_block_size=512 -machine q35,accel=kvm,smm=on -drive file=/home/flokli/.talos/clusters/talos-default/talos-default-worker-1-flash0.img,format=raw,if=pflash -drive file=/home/flokli/.talos/clusters/talos-default/talos-default-worker-1-flash1.img,format=raw,if=pflash -kernel _out/vmlinuz-amd64 -initrd _out/initramfs-amd64.xz -append init_on_alloc=1 slab_nomerge pti=on consoleblank=0 nvme_core.io_timeout=4294967295 printk.devkmsg=on ima_template=ima-ng ima_appraise=fix ima_hash=sha512 selinux=1 console=ttyS0 reboot=k panic=1 talos.shutdown=halt talos.platform=metal talos.config=http://10.5.0.1:40017/config.yaml -smbios type=11,value=io.systemd.stub.kernel-cmdline-extra=console=ttyS0 talos.config=http://10.5.0.1:40017/config.yaml
-qemu: could not open kernel file '_out/vmlinuz-amd64': No such file or directory
-process exited with error exit status 1
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-==> .talos/clusters/talos-default/talos-default-controlplane-1.log <==
-starting /etc/profiles/per-user/flokli/bin/qemu-system-x86_64 with args:
--m 2048 -smp cpus=2 -cpu max -nographic -netdev tap,id=net0,ifname=tap0,script=no,downscript=no -device virtio-net-pci,netdev=net0,mac=92:f4:b9:4c:01:87 -device virtio-rng-pci -device virtio-balloon,deflate-on-oom=on -monitor unix:/home/flokli/.talos/clusters/talos-default/talos-default-controlplane-1.monitor,server,nowait -no-reboot -boot order=cd,reboot-timeout=5000 -smbios type=1,uuid=778e115a-65e9-479a-949f-5b77a99039e9 -chardev socket,path=/home/flokli/.talos/clusters/talos-default/talos-default-controlplane-1.sock,server=on,wait=off,id=qga0 -device virtio-serial -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0 -device i6300esb,id=watchdog0 -watchdog-action pause -drive id=virtio0,format=raw,if=none,file=/home/flokli/.talos/clusters/talos-default/talos-default-controlplane-1-0.disk,cache=none -device virtio-blk-pci,drive=virtio0,logical_block_size=512,physical_block_size=512 -machine q35,accel=kvm,smm=on -drive file=/home/flokli/.talos/clusters/talos-default/talos-default-controlplane-1-flash0.img,format=raw,if=pflash -drive file=/home/flokli/.talos/clusters/talos-default/talos-default-controlplane-1-flash1.img,format=raw,if=pflash -kernel _out/vmlinuz-amd64 -initrd _out/initramfs-amd64.xz -append init_on_alloc=1 slab_nomerge pti=on consoleblank=0 nvme_core.io_timeout=4294967295 printk.devkmsg=on ima_template=ima-ng ima_appraise=fix ima_hash=sha512 selinux=1 console=ttyS0 reboot=k panic=1 talos.shutdown=halt talos.platform=metal talos.config=http://10.5.0.1:45749/config.yaml -smbios type=11,value=io.systemd.stub.kernel-cmdline-extra=console=ttyS0 talos.config=http://10.5.0.1:45749/config.yaml
-qemu: could not open kernel file '_out/vmlinuz-amd64': No such file or directory
-process exited with error exit status 1
-```
-I assume there's something going wrong with fetching the corresponding vmlinuz file, and the path to it. Do you want to dig further?
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

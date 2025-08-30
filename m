@@ -1,45 +1,24 @@
-From: "hxtmdev" <hxtmdev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextflow: When using docker and enabling tracing, processes fail within the docker containers due to paths to /nix/store/bash
-Date: Wed, 20 Aug 2025 12:56:44 +0000
-Message-ID: <350183.c3206227174@nixpkgs.nixlore.dev>
-In-Reply-To: <350183@nixpkgs.nixlore.dev>
-References: <350183@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Cloonix
+Date: Sat, 30 Aug 2025 06:47:30 +0000
+Message-ID: <350133.c3239007136@nixpkgs.nixlore.dev>
+In-Reply-To: <350133@nixpkgs.nixlore.dev>
+References: <350133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350183#issuecomment-3206227174
-X-GitHub-Login: hxtmdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350133#issuecomment-3239007136
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for putting in the time to create a proper solution!
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-In the meantime, if anyone finds their way here looking for a minimal workaround to just "make it run, on Kubernetes, now", here's my current workaround:
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-just use
-```nix
-(pkgs.nextflow.overrideAttrs {patches = [./k8s_bash.patch];})
-```
-as the package with `k8s_bash.patch` being
-```diff
-diff --git a/modules/nextflow/src/main/groovy/nextflow/k8s/model/PodSpecBuilder.groovy b/modules/nextflow/src/main/groovy/nextflow/k8s/model/PodSpecBuilder.groovy
-index 82d661725..31ea55ec6 100644
---- a/modules/nextflow/src/main/groovy/nextflow/k8s/model/PodSpecBuilder.groovy
-+++ b/modules/nextflow/src/main/groovy/nextflow/k8s/model/PodSpecBuilder.groovy
-@@ -170,6 +170,7 @@ class PodSpecBuilder {
-         if( cmd==null ) return this
-         assert cmd instanceof List || cmd instanceof CharSequence, "Missing or invalid K8s command parameter: $cmd"
-         this.command = cmd instanceof List ? cmd as List<String> : ['/bin/bash','-c', cmd.toString()]
-+        this.command[0] = this.command[0].replaceAll('^/nix/store/.*/bin/'+'bash$', '/bin/'+'bash')
-         return this
-     }
- 
-@@ -177,6 +178,7 @@ class PodSpecBuilder {
-         if( args==null ) return this
-         assert args instanceof List || args instanceof CharSequence, "Missing or invalid K8s args parameter: $args"
-         this.args = args instanceof List ? args as List<String> : ['/bin/bash','-c', args.toString()]
-+        this.args[0] = this.args[0].replaceAll('^/nix/store/.*/bin/'+'bash$', '/bin/'+'bash')
-         return this
-     }
- 
-```
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: yuki-iptv
-Date: Sat, 30 Aug 2025 06:56:00 +0000
-Message-ID: <269688.c3239012071@nixpkgs.nixlore.dev>
-In-Reply-To: <269688@nixpkgs.nixlore.dev>
-References: <269688@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OpenJKDF2
+Date: Sat, 30 Aug 2025 06:56:01 +0000
+Message-ID: <269560.c3239012080@nixpkgs.nixlore.dev>
+In-Reply-To: <269560@nixpkgs.nixlore.dev>
+References: <269560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269688#issuecomment-3239012071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269560#issuecomment-3239012080
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

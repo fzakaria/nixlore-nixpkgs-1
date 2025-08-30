@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: odrivetool
-Date: Sat, 30 Aug 2025 06:53:13 +0000
-Message-ID: <328758.c3239010427@nixpkgs.nixlore.dev>
-In-Reply-To: <328758@nixpkgs.nixlore.dev>
-References: <328758@nixpkgs.nixlore.dev>
+Subject: Re: Package request: EspoTek Labrador
+Date: Sat, 30 Aug 2025 06:53:15 +0000
+Message-ID: <328752.c3239010444@nixpkgs.nixlore.dev>
+In-Reply-To: <328752@nixpkgs.nixlore.dev>
+References: <328752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328758#issuecomment-3239010427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328752#issuecomment-3239010444
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

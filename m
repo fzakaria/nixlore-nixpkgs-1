@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: microsoft-edge for MacOS
-Date: Sat, 30 Aug 2025 06:47:25 +0000
-Message-ID: <350979.c3239007095@nixpkgs.nixlore.dev>
-In-Reply-To: <350979@nixpkgs.nixlore.dev>
-References: <350979@nixpkgs.nixlore.dev>
+Subject: Re: Package request: charachorder nexus
+Date: Sat, 30 Aug 2025 06:47:27 +0000
+Message-ID: <350796.c3239007111@nixpkgs.nixlore.dev>
+In-Reply-To: <350796@nixpkgs.nixlore.dev>
+References: <350796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350979#issuecomment-3239007095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350796#issuecomment-3239007111
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

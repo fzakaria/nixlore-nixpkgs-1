@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: HDDSuperClone, OpenSuperClone
-Date: Sat, 30 Aug 2025 06:55:51 +0000
-Message-ID: <271938.c3239011993@nixpkgs.nixlore.dev>
-In-Reply-To: <271938@nixpkgs.nixlore.dev>
-References: <271938@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sysbox
+Date: Sat, 30 Aug 2025 06:55:53 +0000
+Message-ID: <271901.c3239012011@nixpkgs.nixlore.dev>
+In-Reply-To: <271901@nixpkgs.nixlore.dev>
+References: <271901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271938#issuecomment-3239011993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271901#issuecomment-3239012011
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

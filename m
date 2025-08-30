@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tinypilot
-Date: Sat, 30 Aug 2025 06:53:54 +0000
-Message-ID: <316024.c3239010845@nixpkgs.nixlore.dev>
-In-Reply-To: <316024@nixpkgs.nixlore.dev>
-References: <316024@nixpkgs.nixlore.dev>
+Subject: Re: Package request: teleguard
+Date: Sat, 30 Aug 2025 06:53:55 +0000
+Message-ID: <315598.c3239010855@nixpkgs.nixlore.dev>
+In-Reply-To: <315598@nixpkgs.nixlore.dev>
+References: <315598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316024#issuecomment-3239010845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315598#issuecomment-3239010855
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: KvLibadwaita
-Date: Sat, 30 Aug 2025 06:46:24 +0000
-Message-ID: <372099.c3239006494@nixpkgs.nixlore.dev>
-In-Reply-To: <372099@nixpkgs.nixlore.dev>
-References: <372099@nixpkgs.nixlore.dev>
+Subject: Re: Package request: why3find
+Date: Sat, 30 Aug 2025 06:46:25 +0000
+Message-ID: <372074.c3239006508@nixpkgs.nixlore.dev>
+In-Reply-To: <372074@nixpkgs.nixlore.dev>
+References: <372074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372099#issuecomment-3239006494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372074#issuecomment-3239006508
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

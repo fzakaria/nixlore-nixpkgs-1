@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: trollrestore
+Subject: Re: Package request: stmps
 Date: Sat, 30 Aug 2025 06:45:45 +0000
-Message-ID: <386129.c3239006049@nixpkgs.nixlore.dev>
-In-Reply-To: <386129@nixpkgs.nixlore.dev>
-References: <386129@nixpkgs.nixlore.dev>
+Message-ID: <386149.c3239006044@nixpkgs.nixlore.dev>
+In-Reply-To: <386149@nixpkgs.nixlore.dev>
+References: <386149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386129#issuecomment-3239006049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386149#issuecomment-3239006044
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

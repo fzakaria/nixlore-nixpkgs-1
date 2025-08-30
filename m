@@ -1,30 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiveris: init at 5.3.1
-Date: Sat, 16 Aug 2025 00:23:05 +0000
-Message-ID: <282848.rc2280062602@nixpkgs.nixlore.dev>
-In-Reply-To: <282848.patch.e17e12bb2bf0@nixpkgs.nixlore.dev>
-References: <282848@nixpkgs.nixlore.dev> <282848.patch.e17e12bb2bf0@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Koillection
+Date: Sat, 30 Aug 2025 06:55:22 +0000
+Message-ID: <282773.c3239011726@nixpkgs.nixlore.dev>
+In-Reply-To: <282773@nixpkgs.nixlore.dev>
+References: <282773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282848#discussion_r2280062602
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282773#issuecomment-3239011726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/audiveris/package.nix b/pkgs/by-name/au/audiveris/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    gradle
-> +    makeWrapper
-> +  ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Audiveris";
-> +    repo = "audiveris";
-> +    rev = "${finalAttrs.version}";
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-```suggestion
-    tag = "${finalAttrs.version}";
-```
-for a tag use tag
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

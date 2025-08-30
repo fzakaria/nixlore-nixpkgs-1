@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rallly
-Date: Sat, 30 Aug 2025 06:45:43 +0000
-Message-ID: <386358.c3239006025@nixpkgs.nixlore.dev>
-In-Reply-To: <386358@nixpkgs.nixlore.dev>
-References: <386358@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kicadAddons.jlc-fabrication-toolkit
+Date: Sat, 30 Aug 2025 06:45:44 +0000
+Message-ID: <386272.c3239006032@nixpkgs.nixlore.dev>
+In-Reply-To: <386272@nixpkgs.nixlore.dev>
+References: <386272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386358#issuecomment-3239006025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386272#issuecomment-3239006032
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: smartthings-cli
-Date: Sat, 30 Aug 2025 06:52:40 +0000
-Message-ID: <336455.c3239010078@nixpkgs.nixlore.dev>
-In-Reply-To: <336455@nixpkgs.nixlore.dev>
-References: <336455@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OptiImage
+Date: Sat, 30 Aug 2025 06:52:41 +0000
+Message-ID: <336374.c3239010083@nixpkgs.nixlore.dev>
+In-Reply-To: <336374@nixpkgs.nixlore.dev>
+References: <336374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336455#issuecomment-3239010078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336374#issuecomment-3239010083
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

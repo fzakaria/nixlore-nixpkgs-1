@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Bulk Downloader for Reddit
+Subject: Re: Package request: Sensel Morph
 Date: Sat, 30 Aug 2025 06:53:57 +0000
-Message-ID: <314356.c3239010875@nixpkgs.nixlore.dev>
-In-Reply-To: <314356@nixpkgs.nixlore.dev>
-References: <314356@nixpkgs.nixlore.dev>
+Message-ID: <314382.c3239010871@nixpkgs.nixlore.dev>
+In-Reply-To: <314382@nixpkgs.nixlore.dev>
+References: <314382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314356#issuecomment-3239010875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314382#issuecomment-3239010871
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

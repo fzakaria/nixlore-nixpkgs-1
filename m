@@ -1,15 +1,24 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: compiler-rt (x86_64-linux -> aarch64-android)
-Date: Wed, 06 Aug 2025 12:44:52 +0000
-Message-ID: <269077.c3160018241@nixpkgs.nixlore.dev>
-In-Reply-To: <269077@nixpkgs.nixlore.dev>
-References: <269077@nixpkgs.nixlore.dev>
+Subject: Re: Package request: adamant-im
+Date: Sat, 30 Aug 2025 06:56:02 +0000
+Message-ID: <269196.c3239012091@nixpkgs.nixlore.dev>
+In-Reply-To: <269196@nixpkgs.nixlore.dev>
+References: <269196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269077#issuecomment-3160018241
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269196#issuecomment-3239012091
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think compiler-rt doesn't build a CRT because it's already provided by Bionic. I'll have a patch similar to #321586 coming soon.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

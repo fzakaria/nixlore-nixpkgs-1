@@ -1,21 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhwy: 1.0.7 -> 1.3.0, gcc15: backport aarch64 ICE on vreg split
-Date: Sat, 16 Aug 2025 20:24:20 +0000
-Message-ID: <320616.c3193889615@nixpkgs.nixlore.dev>
-In-Reply-To: <320616@nixpkgs.nixlore.dev>
-References: <320616@nixpkgs.nixlore.dev>
+Subject: Re: Package request: irrKlang library
+Date: Sat, 30 Aug 2025 06:53:44 +0000
+Message-ID: <320967.c3239010747@nixpkgs.nixlore.dev>
+In-Reply-To: <320967@nixpkgs.nixlore.dev>
+References: <320967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320616#issuecomment-3193889615
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320967#issuecomment-3239010747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I know it is stale, but new version released: https://github.com/google/highway/releases/tag/1.3.0
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Good catch! Updated to `1.3.0`. Did not test on `aarch64-linux` as I don't have it.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-UPDATE: ofborg still fails:
-
-> /build/source/hwy/tests/test_util.h:182:19: error: this operation requires the SVE ISA extension
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

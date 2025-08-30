@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Cloonix
-Date: Sat, 30 Aug 2025 06:47:30 +0000
-Message-ID: <350133.c3239007136@nixpkgs.nixlore.dev>
-In-Reply-To: <350133@nixpkgs.nixlore.dev>
-References: <350133@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nixos/anonaddy
+Date: Sat, 30 Aug 2025 06:47:32 +0000
+Message-ID: <350089.c3239007155@nixpkgs.nixlore.dev>
+In-Reply-To: <350089@nixpkgs.nixlore.dev>
+References: <350089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350133#issuecomment-3239007136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350089#issuecomment-3239007155
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Sensel Morph
-Date: Sat, 30 Aug 2025 06:57:53 +0000
-Message-ID: <314382.closed.1756537073@nixpkgs.nixlore.dev>
-In-Reply-To: <314382@nixpkgs.nixlore.dev>
-References: <314382@nixpkgs.nixlore.dev>
+Subject: Re: Package request: webapps
+Date: Sat, 30 Aug 2025 06:57:54 +0000
+Message-ID: <314253.closed.1756537074@nixpkgs.nixlore.dev>
+In-Reply-To: <314253@nixpkgs.nixlore.dev>
+References: <314253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314253
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

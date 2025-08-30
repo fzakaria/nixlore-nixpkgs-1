@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: asterisk-chan-dongle
-Date: Sat, 30 Aug 2025 06:54:15 +0000
-Message-ID: <310040.c3239011056@nixpkgs.nixlore.dev>
-In-Reply-To: <310040@nixpkgs.nixlore.dev>
-References: <310040@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nuked-sc55
+Date: Sat, 30 Aug 2025 06:54:16 +0000
+Message-ID: <309992.c3239011066@nixpkgs.nixlore.dev>
+In-Reply-To: <309992@nixpkgs.nixlore.dev>
+References: <309992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310040#issuecomment-3239011056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309992#issuecomment-3239011066
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

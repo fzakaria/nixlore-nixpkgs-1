@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: TubeSync
-Date: Sat, 30 Aug 2025 06:46:16 +0000
-Message-ID: <376391.c3239006386@nixpkgs.nixlore.dev>
-In-Reply-To: <376391@nixpkgs.nixlore.dev>
-References: <376391@nixpkgs.nixlore.dev>
+Subject: Re: Package request: X-AnyLabeling
+Date: Sat, 30 Aug 2025 06:46:17 +0000
+Message-ID: <376144.c3239006398@nixpkgs.nixlore.dev>
+In-Reply-To: <376144@nixpkgs.nixlore.dev>
+References: <376144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376391#issuecomment-3239006386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376144#issuecomment-3239006398
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

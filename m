@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: huginn
-Date: Sat, 30 Aug 2025 06:53:31 +0000
-Message-ID: <323799.c3239010626@nixpkgs.nixlore.dev>
-In-Reply-To: <323799@nixpkgs.nixlore.dev>
-References: <323799@nixpkgs.nixlore.dev>
+Subject: Re: Package request: plasma5-wallpapers-dynamic
+Date: Sat, 30 Aug 2025 06:53:32 +0000
+Message-ID: <323626.c3239010633@nixpkgs.nixlore.dev>
+In-Reply-To: <323626@nixpkgs.nixlore.dev>
+References: <323626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323799#issuecomment-3239010626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323626#issuecomment-3239010633
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

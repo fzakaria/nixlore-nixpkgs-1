@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nixos/manyfold
-Date: Sat, 30 Aug 2025 06:47:42 +0000
-Message-ID: <348393.c3239007266@nixpkgs.nixlore.dev>
-In-Reply-To: <348393@nixpkgs.nixlore.dev>
-References: <348393@nixpkgs.nixlore.dev>
+Subject: Re: Package request: open-tv
+Date: Sat, 30 Aug 2025 06:47:43 +0000
+Message-ID: <348333.c3239007274@nixpkgs.nixlore.dev>
+In-Reply-To: <348333@nixpkgs.nixlore.dev>
+References: <348333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348393#issuecomment-3239007266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348333#issuecomment-3239007274
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

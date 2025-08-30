@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: oryx
-Date: Sat, 30 Aug 2025 06:50:49 +0000
-Message-ID: <341336.closed.1756536649@nixpkgs.nixlore.dev>
-In-Reply-To: <341336@nixpkgs.nixlore.dev>
-References: <341336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add option addMimeTypes
+Date: Sat, 30 Aug 2025 13:04:14 +0000
+Message-ID: <341414.rc2311933987@nixpkgs.nixlore.dev>
+In-Reply-To: <341414.patch.014acd08523e@nixpkgs.nixlore.dev>
+References: <341414@nixpkgs.nixlore.dev> <341414.patch.014acd08523e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341336
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341414#discussion_r2311933987
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -766,6 +776,23 @@ in
+>          '';
+>        };
+>  
+> +      addMimeTypes = mkOption {
+
+Why is this still addMimeTypes?
+
+This isn't necessarily additive.

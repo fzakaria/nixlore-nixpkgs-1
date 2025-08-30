@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nginx-ultimate-bad-bot-blocker
-Date: Sat, 30 Aug 2025 06:54:58 +0000
-Message-ID: <292420.c3239011471@nixpkgs.nixlore.dev>
-In-Reply-To: <292420@nixpkgs.nixlore.dev>
-References: <292420@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ramus
+Date: Sat, 30 Aug 2025 06:54:59 +0000
+Message-ID: <292349.c3239011481@nixpkgs.nixlore.dev>
+In-Reply-To: <292349@nixpkgs.nixlore.dev>
+References: <292349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292420#issuecomment-3239011471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292349#issuecomment-3239011481
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

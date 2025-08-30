@@ -1,17 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iscc: init at 6.2.2
-Date: Fri, 04 Jul 2025 19:06:25 +0000
-Message-ID: <300740.c3037081222@nixpkgs.nixlore.dev>
-In-Reply-To: <300740@nixpkgs.nixlore.dev>
-References: <300740@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bw-ssh
+Date: Sat, 30 Aug 2025 06:54:42 +0000
+Message-ID: <300569.c3239011324@nixpkgs.nixlore.dev>
+In-Reply-To: <300569@nixpkgs.nixlore.dev>
+References: <300569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300740#issuecomment-3037081222
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300569#issuecomment-3239011324
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I figured out what caused the problem! By default, `mkDerivation` uses `strip` operations for all binaries in `$out/bin`, what caused `$out/bin/Setup.e32` file to become stripped and lose some crucial parts which must be copied to resulting installer executable. Adding `dontStrip = 1` fixes the problem.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Created a PR for you https://github.com/NixOS/nixpkgs/pull/422488
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Koillection
-Date: Sat, 30 Aug 2025 06:55:22 +0000
-Message-ID: <282773.c3239011726@nixpkgs.nixlore.dev>
-In-Reply-To: <282773@nixpkgs.nixlore.dev>
-References: <282773@nixpkgs.nixlore.dev>
+Subject: Re: Package request: AirSane
+Date: Sat, 30 Aug 2025 06:55:23 +0000
+Message-ID: <282580.c3239011736@nixpkgs.nixlore.dev>
+In-Reply-To: <282580@nixpkgs.nixlore.dev>
+References: <282580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282773#issuecomment-3239011726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282580#issuecomment-3239011736
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

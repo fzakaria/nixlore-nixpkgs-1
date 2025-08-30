@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: KeenWrite
-Date: Sat, 30 Aug 2025 06:45:59 +0000
-Message-ID: <381638.c3239006196@nixpkgs.nixlore.dev>
-In-Reply-To: <381638@nixpkgs.nixlore.dev>
-References: <381638@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cosmoccStdenv
+Date: Sat, 30 Aug 2025 06:46:00 +0000
+Message-ID: <381557.c3239006206@nixpkgs.nixlore.dev>
+In-Reply-To: <381557@nixpkgs.nixlore.dev>
+References: <381557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381638#issuecomment-3239006196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381557#issuecomment-3239006206
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

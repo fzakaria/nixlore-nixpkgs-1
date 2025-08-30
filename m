@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cups-local
+Subject: Re: Package request: cups-sharing
 Date: Sat, 30 Aug 2025 06:54:26 +0000
-Message-ID: <306566.c3239011168@nixpkgs.nixlore.dev>
-In-Reply-To: <306566@nixpkgs.nixlore.dev>
-References: <306566@nixpkgs.nixlore.dev>
+Message-ID: <306567.c3239011162@nixpkgs.nixlore.dev>
+In-Reply-To: <306567@nixpkgs.nixlore.dev>
+References: <306567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306566#issuecomment-3239011168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306567#issuecomment-3239011162
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

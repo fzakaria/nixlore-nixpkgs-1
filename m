@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: relagit
-Date: Sat, 30 Aug 2025 06:45:58 +0000
-Message-ID: <381671.c3239006188@nixpkgs.nixlore.dev>
-In-Reply-To: <381671@nixpkgs.nixlore.dev>
-References: <381671@nixpkgs.nixlore.dev>
+Subject: Re: Package request: KeenWrite
+Date: Sat, 30 Aug 2025 06:45:59 +0000
+Message-ID: <381638.c3239006196@nixpkgs.nixlore.dev>
+In-Reply-To: <381638@nixpkgs.nixlore.dev>
+References: <381638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381671#issuecomment-3239006188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381638#issuecomment-3239006196
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

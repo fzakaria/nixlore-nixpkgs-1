@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: traggo
-Date: Sat, 30 Aug 2025 06:49:08 +0000
-Message-ID: <371459.closed.1756536548@nixpkgs.nixlore.dev>
-In-Reply-To: <371459@nixpkgs.nixlore.dev>
-References: <371459@nixpkgs.nixlore.dev>
+Subject: Re: Package request: STM32CubeCLT
+Date: Sat, 30 Aug 2025 06:49:09 +0000
+Message-ID: <371368.closed.1756536549@nixpkgs.nixlore.dev>
+In-Reply-To: <371368@nixpkgs.nixlore.dev>
+References: <371368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371368
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cargo-unleash
-Date: Sat, 30 Aug 2025 06:45:37 +0000
-Message-ID: <388437.c3239005965@nixpkgs.nixlore.dev>
-In-Reply-To: <388437@nixpkgs.nixlore.dev>
-References: <388437@nixpkgs.nixlore.dev>
+Subject: Re: Package request: deckboard
+Date: Sat, 30 Aug 2025 06:45:38 +0000
+Message-ID: <388377.c3239005981@nixpkgs.nixlore.dev>
+In-Reply-To: <388377@nixpkgs.nixlore.dev>
+References: <388377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388437#issuecomment-3239005965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388377#issuecomment-3239005981
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

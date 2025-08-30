@@ -1,30 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghbackup: init at 1.13.0
-Date: Tue, 26 Aug 2025 10:02:43 +0000
-Message-ID: <346918.rc2300486316@nixpkgs.nixlore.dev>
-In-Reply-To: <346918.patch.f3c7acc49f9e@nixpkgs.nixlore.dev>
-References: <346918@nixpkgs.nixlore.dev> <346918.patch.f3c7acc49f9e@nixpkgs.nixlore.dev>
+Subject: Re: Package request: moonbit-lsp
+Date: Sat, 30 Aug 2025 06:47:46 +0000
+Message-ID: <346874.c3239007322@nixpkgs.nixlore.dev>
+In-Reply-To: <346874@nixpkgs.nixlore.dev>
+References: <346874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346918#discussion_r2300486316
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346874#issuecomment-3239007322
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -12193,6 +12193,11 @@
->      github = "lenivaya";
->      githubId = 49302467;
->    };
-> +  lenny = {
-> +    name = "Lenny.";
-> +    matrix = "lenny@flipdot.org";
-> +    keys = [ { fingerprint = "6D63 2D4D 0CFE 8D53 F5FD  C7ED 738F C800 6E9E A634"; } ];
-> +  };
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-@LennyPenny did you not add your github handle and ID on purpose?
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-This makes it impossible to be requested for reviews when changes to the packages you maintain are proposed, you will not be invited to the NixOS organisation on GitHub (which comes with certain maintainer privileges) etc.
-
-Also, is the `.` in `name = "Lenny."` on purpose, aka part of the name?
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nuked-sc55
-Date: Sat, 30 Aug 2025 06:54:16 +0000
-Message-ID: <309992.c3239011066@nixpkgs.nixlore.dev>
-In-Reply-To: <309992@nixpkgs.nixlore.dev>
-References: <309992@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tyro
+Date: Sat, 30 Aug 2025 06:54:17 +0000
+Message-ID: <309587.c3239011080@nixpkgs.nixlore.dev>
+In-Reply-To: <309587@nixpkgs.nixlore.dev>
+References: <309587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309992#issuecomment-3239011066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309587#issuecomment-3239011080
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

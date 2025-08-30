@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: llm-gpt4all
-Date: Sat, 30 Aug 2025 06:45:22 +0000
-Message-ID: <390990.c3239005790@nixpkgs.nixlore.dev>
-In-Reply-To: <390990@nixpkgs.nixlore.dev>
-References: <390990@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bencher cli
+Date: Sat, 30 Aug 2025 06:45:23 +0000
+Message-ID: <390884.c3239005803@nixpkgs.nixlore.dev>
+In-Reply-To: <390884@nixpkgs.nixlore.dev>
+References: <390884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390990#issuecomment-3239005790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390884#issuecomment-3239005803
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

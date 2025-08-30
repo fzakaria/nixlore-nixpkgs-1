@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: jfa-go
-Date: Sat, 30 Aug 2025 06:50:30 +0000
-Message-ID: <346585.closed.1756536630@nixpkgs.nixlore.dev>
-In-Reply-To: <346585@nixpkgs.nixlore.dev>
-References: <346585@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mdx_analyzer
+Date: Sat, 30 Aug 2025 10:52:02 +0000
+Message-ID: <346734.c3239186650@nixpkgs.nixlore.dev>
+In-Reply-To: <346734@nixpkgs.nixlore.dev>
+References: <346734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346585
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346734#issuecomment-3239186650
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This indeed is not needed.. If someone really wants it feel free a to create a pr.

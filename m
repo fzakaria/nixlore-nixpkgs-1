@@ -1,17 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_python3Packages.kornia-rs_0.1.2_=E2=86=92_0?= =?utf-8?q?.1.8?=
-Date: Thu, 28 Aug 2025 19:33:33 +0000
-Message-ID: <395057.c3234707700@nixpkgs.nixlore.dev>
-In-Reply-To: <395057@nixpkgs.nixlore.dev>
-References: <395057@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cadquery & cq-editor
+Date: Sat, 30 Aug 2025 06:45:10 +0000
+Message-ID: <395399.c3239005647@nixpkgs.nixlore.dev>
+In-Reply-To: <395399@nixpkgs.nixlore.dev>
+References: <395399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395057#issuecomment-3234707700
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395399#issuecomment-3239005647
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kornia/kornia-rs/pull/97#issuecomment-3226515989
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-I'm not sure when they're going to readd it, maybe we can just submit a PR?. For the time being we could revert kornia itself back to the working version.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

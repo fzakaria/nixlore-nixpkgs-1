@@ -1,21 +1,24 @@
-From: "Sytten" <Sytten@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Caido
-Date: Tue, 24 Sep 2024 20:57:30 +0000
-Message-ID: <267005.c2372373400@nixpkgs.nixlore.dev>
-In-Reply-To: <267005@nixpkgs.nixlore.dev>
-References: <267005@nixpkgs.nixlore.dev>
+Subject: Re: Package request: naver-whale-stable
+Date: Sat, 30 Aug 2025 06:56:03 +0000
+Message-ID: <266988.c3239012101@nixpkgs.nixlore.dev>
+In-Reply-To: <266988@nixpkgs.nixlore.dev>
+References: <266988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267005#issuecomment-2372373400
-X-GitHub-Login: Sytten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266988#issuecomment-3239012101
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we have two packages now, I have not followed to much. What is currently possible from our side:
-- Desktop: Linux (x86_64), MacOS (x86_64, aarch64)
-- CLI: Linux (x86_64, aarch64), MacOS (x86_64, aarch64)
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-We will add the desktop aarch64 build next release. We also have an official doc for integrations: https://docs.caido.io/concepts/internals/download.html
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-We switched our download URLs + API to something officially supported.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: backstage
-Date: Sat, 30 Aug 2025 06:46:06 +0000
-Message-ID: <379438.c3239006269@nixpkgs.nixlore.dev>
-In-Reply-To: <379438@nixpkgs.nixlore.dev>
-References: <379438@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Kapowarr
+Date: Sat, 30 Aug 2025 06:46:07 +0000
+Message-ID: <379293.c3239006279@nixpkgs.nixlore.dev>
+In-Reply-To: <379293@nixpkgs.nixlore.dev>
+References: <379293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379438#issuecomment-3239006269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379293#issuecomment-3239006279
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

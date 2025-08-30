@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Wizarr
-Date: Sat, 30 Aug 2025 06:46:55 +0000
-Message-ID: <357009.c3239006804@nixpkgs.nixlore.dev>
-In-Reply-To: <357009@nixpkgs.nixlore.dev>
-References: <357009@nixpkgs.nixlore.dev>
+Subject: Re: Package request: prettier-plugin-xml
+Date: Sat, 30 Aug 2025 06:46:56 +0000
+Message-ID: <357006.c3239006812@nixpkgs.nixlore.dev>
+In-Reply-To: <357006@nixpkgs.nixlore.dev>
+References: <357006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357009#issuecomment-3239006804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357006#issuecomment-3239006812
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

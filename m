@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: blisk-browser
-Date: Sat, 30 Aug 2025 06:46:01 +0000
-Message-ID: <380831.c3239006216@nixpkgs.nixlore.dev>
-In-Reply-To: <380831@nixpkgs.nixlore.dev>
-References: <380831@nixpkgs.nixlore.dev>
+Subject: Re: Package request: opensong
+Date: Sat, 30 Aug 2025 06:46:02 +0000
+Message-ID: <380825.c3239006233@nixpkgs.nixlore.dev>
+In-Reply-To: <380825@nixpkgs.nixlore.dev>
+References: <380825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380831#issuecomment-3239006216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380825#issuecomment-3239006233
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

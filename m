@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: brother-dcpt510w
-Date: Sat, 30 Aug 2025 06:46:03 +0000
-Message-ID: <380370.c3239006239@nixpkgs.nixlore.dev>
-In-Reply-To: <380370@nixpkgs.nixlore.dev>
-References: <380370@nixpkgs.nixlore.dev>
+Subject: Re: Package request: some-sass lsp
+Date: Sat, 30 Aug 2025 06:46:04 +0000
+Message-ID: <380280.c3239006260@nixpkgs.nixlore.dev>
+In-Reply-To: <380280@nixpkgs.nixlore.dev>
+References: <380280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380370#issuecomment-3239006239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380280#issuecomment-3239006260
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

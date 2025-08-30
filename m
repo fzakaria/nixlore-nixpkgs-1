@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4cxx: 1.2.0 -> 1.5.0
-Date: Sun, 24 Aug 2025 21:06:14 +0000
-Message-ID: <362344.c3218377461@nixpkgs.nixlore.dev>
-In-Reply-To: <362344@nixpkgs.nixlore.dev>
-References: <362344@nixpkgs.nixlore.dev>
+Subject: Re: Package request: UltraGrid
+Date: Sat, 30 Aug 2025 06:46:44 +0000
+Message-ID: <362371.c3239006699@nixpkgs.nixlore.dev>
+In-Reply-To: <362371@nixpkgs.nixlore.dev>
+References: <362371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362344#issuecomment-3218377461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362371#issuecomment-3239006699
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #436575
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

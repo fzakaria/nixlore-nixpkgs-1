@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: YomiNinja
-Date: Sat, 30 Aug 2025 06:53:09 +0000
-Message-ID: <330887.c3239010381@nixpkgs.nixlore.dev>
-In-Reply-To: <330887@nixpkgs.nixlore.dev>
-References: <330887@nixpkgs.nixlore.dev>
+Subject: Re: Package request: neovim-gtk-unwrapped for `config.programs.neovim.package`
+Date: Sat, 30 Aug 2025 06:53:10 +0000
+Message-ID: <330607.c3239010391@nixpkgs.nixlore.dev>
+In-Reply-To: <330607@nixpkgs.nixlore.dev>
+References: <330607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330887#issuecomment-3239010381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330607#issuecomment-3239010391
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

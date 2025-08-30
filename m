@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Forge-fm
-Date: Sat, 30 Aug 2025 06:54:20 +0000
-Message-ID: <307992.c3239011106@nixpkgs.nixlore.dev>
-In-Reply-To: <307992@nixpkgs.nixlore.dev>
-References: <307992@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Xeres
+Date: Sat, 30 Aug 2025 06:54:21 +0000
+Message-ID: <307849.c3239011117@nixpkgs.nixlore.dev>
+In-Reply-To: <307849@nixpkgs.nixlore.dev>
+References: <307849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307992#issuecomment-3239011106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307849#issuecomment-3239011117
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

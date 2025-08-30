@@ -1,15 +1,24 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove Gradle 7 due to deprecation
-Date: Thu, 21 Aug 2025 07:50:40 +0000
-Message-ID: <358845.c3209407439@nixpkgs.nixlore.dev>
-In-Reply-To: <358845@nixpkgs.nixlore.dev>
-References: <358845@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Tinacms
+Date: Sat, 30 Aug 2025 06:46:52 +0000
+Message-ID: <358960.c3239006772@nixpkgs.nixlore.dev>
+In-Reply-To: <358960@nixpkgs.nixlore.dev>
+References: <358960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358845#issuecomment-3209407439
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358960#issuecomment-3239006772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the status on coretto, see https://github.com/corretto/corretto-21/issues/114#issuecomment-3198171683
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

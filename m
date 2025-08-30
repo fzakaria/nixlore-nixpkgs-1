@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: JSR
-Date: Sat, 30 Aug 2025 06:54:52 +0000
-Message-ID: <293980.c3239011415@nixpkgs.nixlore.dev>
-In-Reply-To: <293980@nixpkgs.nixlore.dev>
-References: <293980@nixpkgs.nixlore.dev>
+Subject: Re: Package request: glimmer
+Date: Sat, 30 Aug 2025 06:54:53 +0000
+Message-ID: <293795.c3239011421@nixpkgs.nixlore.dev>
+In-Reply-To: <293795@nixpkgs.nixlore.dev>
+References: <293795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293980#issuecomment-3239011415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293795#issuecomment-3239011421
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Profile Switcher for Firefox Native Connector
-Date: Sat, 30 Aug 2025 06:52:58 +0000
-Message-ID: <332470.c3239010264@nixpkgs.nixlore.dev>
-In-Reply-To: <332470@nixpkgs.nixlore.dev>
-References: <332470@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mathics3
+Date: Sat, 30 Aug 2025 06:52:59 +0000
+Message-ID: <332381.c3239010272@nixpkgs.nixlore.dev>
+In-Reply-To: <332381@nixpkgs.nixlore.dev>
+References: <332381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332470#issuecomment-3239010264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332381#issuecomment-3239010272
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

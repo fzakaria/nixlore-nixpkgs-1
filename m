@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SpiceAI
-Date: Sat, 30 Aug 2025 06:47:18 +0000
-Message-ID: <352497.c3239007020@nixpkgs.nixlore.dev>
-In-Reply-To: <352497@nixpkgs.nixlore.dev>
-References: <352497@nixpkgs.nixlore.dev>
+Subject: Re: Package request: f5-tts
+Date: Sat, 30 Aug 2025 06:47:19 +0000
+Message-ID: <352232.c3239007034@nixpkgs.nixlore.dev>
+In-Reply-To: <352232@nixpkgs.nixlore.dev>
+References: <352232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352497#issuecomment-3239007020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352232#issuecomment-3239007034
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

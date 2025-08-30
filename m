@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Netinstall
-Date: Sat, 30 Aug 2025 06:45:42 +0000
-Message-ID: <386366.c3239006014@nixpkgs.nixlore.dev>
-In-Reply-To: <386366@nixpkgs.nixlore.dev>
-References: <386366@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rallly
+Date: Sat, 30 Aug 2025 06:45:43 +0000
+Message-ID: <386358.c3239006025@nixpkgs.nixlore.dev>
+In-Reply-To: <386358@nixpkgs.nixlore.dev>
+References: <386358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386366#issuecomment-3239006014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386358#issuecomment-3239006025
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

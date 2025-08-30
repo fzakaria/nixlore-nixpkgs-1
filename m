@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Elang + FIPS
-Date: Sat, 30 Aug 2025 06:53:41 +0000
-Message-ID: <321227.c3239010717@nixpkgs.nixlore.dev>
-In-Reply-To: <321227@nixpkgs.nixlore.dev>
-References: <321227@nixpkgs.nixlore.dev>
+Subject: Re: Package request: CrashPlan
+Date: Sat, 30 Aug 2025 06:53:42 +0000
+Message-ID: <321214.c3239010733@nixpkgs.nixlore.dev>
+In-Reply-To: <321214@nixpkgs.nixlore.dev>
+References: <321214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321227#issuecomment-3239010717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321214#issuecomment-3239010733
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

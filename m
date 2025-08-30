@@ -1,15 +1,24 @@
-From: "siflfran" <siflfran@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hauk: init at 1.7.0
-Date: Wed, 27 Aug 2025 10:23:45 +0000
-Message-ID: <377050.c3227632642@nixpkgs.nixlore.dev>
-In-Reply-To: <377050@nixpkgs.nixlore.dev>
-References: <377050@nixpkgs.nixlore.dev>
+Subject: Re: Package request: redash
+Date: Sat, 30 Aug 2025 06:46:15 +0000
+Message-ID: <376965.c3239006379@nixpkgs.nixlore.dev>
+In-Reply-To: <376965@nixpkgs.nixlore.dev>
+References: <376965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377050#issuecomment-3227632642
-X-GitHub-Login: siflfran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376965#issuecomment-3239006379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything that still needs to be fixed before this one can be merged?
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

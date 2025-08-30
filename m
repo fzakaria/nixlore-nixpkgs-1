@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: llamafile
-Date: Sat, 30 Aug 2025 06:54:24 +0000
-Message-ID: <306785.c3239011149@nixpkgs.nixlore.dev>
-In-Reply-To: <306785@nixpkgs.nixlore.dev>
-References: <306785@nixpkgs.nixlore.dev>
+Subject: Re: Package request: system-bridge
+Date: Sat, 30 Aug 2025 06:54:25 +0000
+Message-ID: <306605.c3239011155@nixpkgs.nixlore.dev>
+In-Reply-To: <306605@nixpkgs.nixlore.dev>
+References: <306605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306785#issuecomment-3239011149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306605#issuecomment-3239011155
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

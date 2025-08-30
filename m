@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: maputnik
-Date: Sat, 30 Aug 2025 06:48:14 +0000
-Message-ID: <338663.c3239007628@nixpkgs.nixlore.dev>
-In-Reply-To: <338663@nixpkgs.nixlore.dev>
-References: <338663@nixpkgs.nixlore.dev>
+Subject: Re: Package request: jest
+Date: Sat, 30 Aug 2025 06:48:15 +0000
+Message-ID: <338588.c3239007638@nixpkgs.nixlore.dev>
+In-Reply-To: <338588@nixpkgs.nixlore.dev>
+References: <338588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338663#issuecomment-3239007628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338588#issuecomment-3239007638
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

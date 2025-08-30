@@ -1,27 +1,24 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schilytools: init at 2024-03-21
-Date: Fri, 08 Aug 2025 07:15:11 +0000
-Message-ID: <304628.rc2262134621@nixpkgs.nixlore.dev>
-In-Reply-To: <304628.patch.e54b016d636b@nixpkgs.nixlore.dev>
-References: <304628@nixpkgs.nixlore.dev> <304628.patch.e54b016d636b@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `python3Packages.scihub` for library or `scihub` for cli
+Date: Sat, 30 Aug 2025 06:54:31 +0000
+Message-ID: <304577.c3239011222@nixpkgs.nixlore.dev>
+In-Reply-To: <304577@nixpkgs.nixlore.dev>
+References: <304577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304628#discussion_r2262134621
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304577#issuecomment-3239011222
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/schilytools/package.nix b/pkgs/by-name/sc/schilytools/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  fetchurl,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "schilytools";
-> +  version = "2024-03-21";
-> +
-> +  src = fetchurl {
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Why not use `fetchFromGitea`?
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

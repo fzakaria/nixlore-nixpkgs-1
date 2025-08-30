@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: newlib-i686-elf-4.5.0.20241231
-Date: Sat, 30 Aug 2025 11:47:07 +0000
-Message-ID: <424403.c3239211324@nixpkgs.nixlore.dev>
-In-Reply-To: <424403@nixpkgs.nixlore.dev>
-References: <424403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xgrammar: add aarch64-darwin support
+Date: Sat, 30 Aug 2025 20:02:08 +0000
+Message-ID: <424179.rc2312085112@nixpkgs.nixlore.dev>
+In-Reply-To: <424179.patch.b4d12025741c@nixpkgs.nixlore.dev>
+References: <424179@nixpkgs.nixlore.dev> <424179.patch.b4d12025741c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424403#issuecomment-3239211324
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424179#discussion_r2312085112
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/xgrammar/default.nix b/pkgs/development/python-modules/xgrammar/default.nix
+> @@ -55,16 +55,15 @@ buildPythonPackage rec {
+> [...]
+>  
+>    nativeCheckInputs = [
+>      pytestCheckHook
+>      writableTmpDirAsHomeHook
+>    ];
+>  
+> -  NIX_CFLAGS_COMPILE = toString [
+> +  NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isGNU [
 
-https://discourse.nixos.org/t/i686-embedded-cross-compiler-not-building/67413/2
+This will make `NIX_CFLAGS_COMPILE` not a string on Linux. Otherwise LGTM.

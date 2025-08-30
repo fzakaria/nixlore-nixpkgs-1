@@ -1,29 +1,24 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/filesystems: fix special file-systems for systemd-nspawn
-Date: Sun, 24 Aug 2025 09:40:00 +0000
-Message-ID: <345899.rc2296589761@nixpkgs.nixlore.dev>
-In-Reply-To: <345899.rc1903353544@nixpkgs.nixlore.dev>
-References: <345899@nixpkgs.nixlore.dev> <345899.rc1903353544@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tunnelmole
+Date: Sat, 30 Aug 2025 06:47:54 +0000
+Message-ID: <345682.c3239007395@nixpkgs.nixlore.dev>
+In-Reply-To: <345682@nixpkgs.nixlore.dev>
+References: <345682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345899#discussion_r2296589761
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345682#issuecomment-3239007395
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-> @@ -443,19 +443,19 @@ in
-> [...]
->        # nodes).
->        "/sys" = { fsType = "sysfs"; options = [ "nosuid" "noexec" "nodev" ]; };
-> +    } // optionalAttrs (!config.boot.isNspawnContainer) {
-> +      "/proc" = { fsType = "proc"; options = [ "nosuid" "noexec" "nodev" ]; };
-> +      "/run" = { fsType = "tmpfs"; options = [ "nosuid" "nodev" "strictatime" "mode=755" "size=${config.boot.runSize}" ]; };
-> +      "/dev" = { fsType = "devtmpfs"; options = [ "nosuid" "strictatime" "mode=755" "size=${config.boot.devSize}" ]; };
-> +      "/dev/shm" = { fsType = "tmpfs"; options = [ "nosuid" "nodev" "strictatime" "mode=1777" "size=${config.boot.devShmSize}" ]; };
-> +      "/dev/pts" = { fsType = "devpts"; options = [ "nosuid" "noexec" "mode=620" "ptmxmode=0666" "gid=${toString config.ids.gids.tty}" ]; };
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Honestly, I think the way you have it here already is fine. That was more of an idea than a goal :P
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-(we need to kill `specialFileSystems` at some point somehow anyway)
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

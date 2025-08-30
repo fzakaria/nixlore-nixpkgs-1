@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gypsum
-Date: Sat, 30 Aug 2025 06:45:29 +0000
-Message-ID: <390318.c3239005882@nixpkgs.nixlore.dev>
-In-Reply-To: <390318@nixpkgs.nixlore.dev>
-References: <390318@nixpkgs.nixlore.dev>
+Subject: Re: Package request: zelbar
+Date: Sat, 30 Aug 2025 06:45:30 +0000
+Message-ID: <390312.c3239005892@nixpkgs.nixlore.dev>
+In-Reply-To: <390312@nixpkgs.nixlore.dev>
+References: <390312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390318#issuecomment-3239005882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390312#issuecomment-3239005892
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

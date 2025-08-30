@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: the Lustre filesystem
-Date: Sat, 30 Aug 2025 06:48:12 +0000
-Message-ID: <338901.c3239007613@nixpkgs.nixlore.dev>
-In-Reply-To: <338901@nixpkgs.nixlore.dev>
-References: <338901@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lunatik
+Date: Sat, 30 Aug 2025 06:48:13 +0000
+Message-ID: <338844.c3239007621@nixpkgs.nixlore.dev>
+In-Reply-To: <338844@nixpkgs.nixlore.dev>
+References: <338844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338901#issuecomment-3239007613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338844#issuecomment-3239007621
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

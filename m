@@ -1,39 +1,24 @@
-From: "karantan" <karantan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maximum allocated gid is 999
-Date: Wed, 27 Aug 2025 14:57:48 +0000
-Message-ID: <318025.c3228560155@nixpkgs.nixlore.dev>
-In-Reply-To: <318025@nixpkgs.nixlore.dev>
-References: <318025@nixpkgs.nixlore.dev>
+Subject: Re: Package request: itksnap
+Date: Sat, 30 Aug 2025 06:53:50 +0000
+Message-ID: <318017.c3239010806@nixpkgs.nixlore.dev>
+In-Reply-To: <318017@nixpkgs.nixlore.dev>
+References: <318017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318025#issuecomment-3228560155
-X-GitHub-Login: karantan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318017#issuecomment-3239010806
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just encountered this problem when trying to upgrade from NixOS 24.05 to 25.05. The upgrade looks like it did went through but the rebuild failed.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-```bash
-/nix/store/7sb1nkpf82nb5kj7qc4bbqkwj1l1mdv9-update-users-groups.pl: out of free UIDs or GIDs
-Activation script snippet 'users' failed (255)
-...
-Failed to run activate script
-reloading user units for root...
-restarting sysinit-reactivation.target
-the following new units were started: set-disk-quotas.service
-warning: error(s) occurred while switching to the new configuration
-Error: Process completed with exit code 1.
-```
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-I've also found older related issue: https://github.com/NixOS/nixpkgs/issues/26788
-
-I think I've fixed it by removing gid and uid files:
-
-```bash
-cp /var/lib/nixos/uid-map{,.bak} 2>/dev/null || true
-cp /var/lib/nixos/gid-map{,.bak} 2>/dev/null || true
-rm -f /var/lib/nixos/uid-map /var/lib/nixos/gid-map
-```
-
-Rebuild now succeeds and I haven't noticed any problems (yet).
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

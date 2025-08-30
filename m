@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: unocss-language-server
-Date: Sat, 30 Aug 2025 06:55:53 +0000
-Message-ID: <270993.c3239012014@nixpkgs.nixlore.dev>
-In-Reply-To: <270993@nixpkgs.nixlore.dev>
-References: <270993@nixpkgs.nixlore.dev>
+Subject: Re: piler / mailpiler: open source email archiving
+Date: Sat, 30 Aug 2025 06:55:55 +0000
+Message-ID: <270934.c3239012029@nixpkgs.nixlore.dev>
+In-Reply-To: <270934@nixpkgs.nixlore.dev>
+References: <270934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270993#issuecomment-3239012014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270934#issuecomment-3239012029
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

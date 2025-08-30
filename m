@@ -1,15 +1,24 @@
-From: "HarveyHunt" <HarveyHunt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DHCP on network bridges
-Date: Tue, 19 Aug 2025 10:23:14 +0000
-Message-ID: <355450.c3200157465@nixpkgs.nixlore.dev>
-In-Reply-To: <355450@nixpkgs.nixlore.dev>
-References: <355450@nixpkgs.nixlore.dev>
+Subject: Re: Package request: conda-build
+Date: Sat, 30 Aug 2025 06:47:01 +0000
+Message-ID: <355340.c3239006861@nixpkgs.nixlore.dev>
+In-Reply-To: <355340@nixpkgs.nixlore.dev>
+References: <355340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355450#issuecomment-3200157465
-X-GitHub-Login: HarveyHunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355340#issuecomment-3239006861
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@max06 , thanks for the systemd-networkd config! I was running into the same issue and your provided config worked perfectly.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

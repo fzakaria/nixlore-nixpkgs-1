@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: checkmk
-Date: Sat, 30 Aug 2025 06:53:22 +0000
-Message-ID: <325379.c3239010523@nixpkgs.nixlore.dev>
-In-Reply-To: <325379@nixpkgs.nixlore.dev>
-References: <325379@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GSTOOLS
+Date: Sat, 30 Aug 2025 06:53:24 +0000
+Message-ID: <325342.c3239010533@nixpkgs.nixlore.dev>
+In-Reply-To: <325342@nixpkgs.nixlore.dev>
+References: <325342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325379#issuecomment-3239010523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325342#issuecomment-3239010533
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

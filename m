@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: opentelemetry-ebpf-profiler
+Subject: Re: Package request: koboldcpp-rocm
 Date: Sat, 30 Aug 2025 06:46:41 +0000
-Message-ID: <365213.c3239006678@nixpkgs.nixlore.dev>
-In-Reply-To: <365213@nixpkgs.nixlore.dev>
-References: <365213@nixpkgs.nixlore.dev>
+Message-ID: <365311.c3239006670@nixpkgs.nixlore.dev>
+In-Reply-To: <365311@nixpkgs.nixlore.dev>
+References: <365311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365213#issuecomment-3239006678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365311#issuecomment-3239006670
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

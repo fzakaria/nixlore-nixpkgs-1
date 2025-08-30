@@ -1,19 +1,24 @@
-From: "zzzealed" <zzzealed@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MozillaVPN cannot connect - segmentation fault
-Date: Fri, 25 Jul 2025 23:05:59 +0000
-Message-ID: <348286.c3120634154@nixpkgs.nixlore.dev>
-In-Reply-To: <348286@nixpkgs.nixlore.dev>
-References: <348286@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nixos/manyfold
+Date: Sat, 30 Aug 2025 06:47:42 +0000
+Message-ID: <348393.c3239007266@nixpkgs.nixlore.dev>
+In-Reply-To: <348393@nixpkgs.nixlore.dev>
+References: <348393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348286#issuecomment-3120634154
-X-GitHub-Login: zzzealed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348393#issuecomment-3239007266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A segfault is obviously a bug, and the upstream issue for that is still open, but the most likely reason you’re running into it is that you forgot to enable the mozillavpn service ([`services.mozillavpn.enable = true`](https://search.nixos.org/options?channel=unstable&query=services.mozillavpn.enable) on NixOS).
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Jesus Christ that was the thing I was missing for this long. Didn't even realise it was an option.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-TY.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

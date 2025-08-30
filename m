@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pytype
-Date: Sat, 30 Aug 2025 06:55:48 +0000
-Message-ID: <272786.c3239011968@nixpkgs.nixlore.dev>
-In-Reply-To: <272786@nixpkgs.nixlore.dev>
-References: <272786@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vim-doge
+Date: Sat, 30 Aug 2025 06:55:49 +0000
+Message-ID: <272573.c3239011980@nixpkgs.nixlore.dev>
+In-Reply-To: <272573@nixpkgs.nixlore.dev>
+References: <272573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272786#issuecomment-3239011968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272573#issuecomment-3239011980
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

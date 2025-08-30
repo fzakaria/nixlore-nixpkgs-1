@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: GodotJS
-Date: Sat, 30 Aug 2025 06:49:52 +0000
-Message-ID: <355712.closed.1756536592@nixpkgs.nixlore.dev>
-In-Reply-To: <355712@nixpkgs.nixlore.dev>
-References: <355712@nixpkgs.nixlore.dev>
+Subject: Re: Package request: docmost
+Date: Sat, 30 Aug 2025 06:49:53 +0000
+Message-ID: <355628.closed.1756536593@nixpkgs.nixlore.dev>
+In-Reply-To: <355628@nixpkgs.nixlore.dev>
+References: <355628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355628
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

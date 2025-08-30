@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: megamek
-Date: Sat, 30 Aug 2025 06:48:04 +0000
-Message-ID: <342167.c3239007506@nixpkgs.nixlore.dev>
-In-Reply-To: <342167@nixpkgs.nixlore.dev>
-References: <342167@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rinf
+Date: Sat, 30 Aug 2025 06:48:05 +0000
+Message-ID: <342071.c3239007528@nixpkgs.nixlore.dev>
+In-Reply-To: <342071@nixpkgs.nixlore.dev>
+References: <342071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342167#issuecomment-3239007506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342071#issuecomment-3239007528
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

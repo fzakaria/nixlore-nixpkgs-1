@@ -1,15 +1,22 @@
-From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XDG_CONFIG_HOME may not be set when Guix profile-relative env vars are initialized
-Date: Sun, 24 Aug 2025 06:43:39 +0000
-Message-ID: <325666.c3217885363@nixpkgs.nixlore.dev>
-In-Reply-To: <325666@nixpkgs.nixlore.dev>
-References: <325666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove .envrc
+Date: Sat, 30 Aug 2025 11:12:50 +0000
+Message-ID: <325793.c3239196180@nixpkgs.nixlore.dev>
+In-Reply-To: <325793@nixpkgs.nixlore.dev>
+References: <325793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325666#issuecomment-3217885363
-X-GitHub-Login: folliehiyuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#issuecomment-3239196180
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/432111 should fix this issue.
+@wolfgangwalther, you should be able to just put it in the parent directory though. While my use case has no acceptable workaround.
+
+From the direnv man page:
+> Before  each prompt it checks for the existence of an .envrc file in the
+       current and parent directories. If the file exists, it is loaded into  a
+       bash  sub-shell  and  all exported variables are then captured by direnv
+       and then made available to your current shell, while unset variables are
+       removed.

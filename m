@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mplcairo
+Subject: Re: Package request: leantime
 Date: Sat, 30 Aug 2025 06:57:13 +0000
-Message-ID: <335606.closed.1756537033@nixpkgs.nixlore.dev>
-In-Reply-To: <335606@nixpkgs.nixlore.dev>
-References: <335606@nixpkgs.nixlore.dev>
+Message-ID: <335651.closed.1756537033@nixpkgs.nixlore.dev>
+In-Reply-To: <335651@nixpkgs.nixlore.dev>
+References: <335651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335651
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

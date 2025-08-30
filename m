@@ -1,15 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking Issue] Remaining OpenSSL 1.1 dependents
-Date: Thu, 21 Aug 2025 23:58:30 +0000
-Message-ID: <269713.c3212497766@nixpkgs.nixlore.dev>
-In-Reply-To: <269713@nixpkgs.nixlore.dev>
-References: <269713@nixpkgs.nixlore.dev>
+Subject: Re: Package request: yuki-iptv
+Date: Sat, 30 Aug 2025 06:56:00 +0000
+Message-ID: <269688.c3239012071@nixpkgs.nixlore.dev>
+In-Reply-To: <269688@nixpkgs.nixlore.dev>
+References: <269688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269713#issuecomment-3212497766
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269688#issuecomment-3239012071
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With #375039 being merged, mrustc no longer depends on openssl 1.1 on the master branch.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

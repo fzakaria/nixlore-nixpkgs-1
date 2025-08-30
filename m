@@ -1,27 +1,24 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: declare ignore patterns (resolves #268282)
-Date: Sun, 24 Aug 2025 06:12:15 +0000
-Message-ID: <353770.rc2296524795@nixpkgs.nixlore.dev>
-In-Reply-To: <353770.rc2289453591@nixpkgs.nixlore.dev>
-References: <353770@nixpkgs.nixlore.dev> <353770.rc2289453591@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Aphrodite
+Date: Sat, 30 Aug 2025 06:47:08 +0000
+Message-ID: <353719.c3239006930@nixpkgs.nixlore.dev>
+In-Reply-To: <353719@nixpkgs.nixlore.dev>
+References: <353719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353770#discussion_r2296524795
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353719#issuecomment-3239006930
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -209,6 +211,13 @@ let
-> [...]
->                  ''
-> +                /*
-> +                  Check if we are configuring a folder which has ignore patterns.
-> +                  If it does, write the ignore patterns to the rest API.
-> +                */
-> +                + lib.optionalString ((conf_type == "dirs") && (new_cfg.ignorePatterns != [ ])) ''
-> +                  curl -d '{"ignore": ${builtins.toJSON new_cfg.ignorePatterns}}' -X POST ${s.ignoreAddress}?folder=${new_cfg.id}
-> +                ''
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-That definitely sounds like an improvement!
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

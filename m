@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: InterSpec
-Date: Sat, 30 Aug 2025 06:46:09 +0000
-Message-ID: <379240.c3239006301@nixpkgs.nixlore.dev>
-In-Reply-To: <379240@nixpkgs.nixlore.dev>
-References: <379240@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bookwyrm
+Date: Sat, 30 Aug 2025 06:46:10 +0000
+Message-ID: <379154.c3239006324@nixpkgs.nixlore.dev>
+In-Reply-To: <379154@nixpkgs.nixlore.dev>
+References: <379154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379240#issuecomment-3239006301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379154#issuecomment-3239006324
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

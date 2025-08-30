@@ -1,40 +1,24 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tribler: 7.14.0 -> 8.2.3
-Date: Fri, 29 Aug 2025 18:46:46 +0000
-Message-ID: <388333.c3237906104@nixpkgs.nixlore.dev>
-In-Reply-To: <388333@nixpkgs.nixlore.dev>
-References: <388333@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nest
+Date: Sat, 30 Aug 2025 06:45:36 +0000
+Message-ID: <388498.c3239005955@nixpkgs.nixlore.dev>
+In-Reply-To: <388498@nixpkgs.nixlore.dev>
+References: <388498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388333#issuecomment-3237906104
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388498#issuecomment-3239005955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Command: `nixpkgs-review pr 388333`
-Commit: `47e123ddf7d42c307e3bbf24db023586c554d332`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- python312Packages.aiohttp-apispec
-- python312Packages.aiohttp-apispec.dist
-- python312Packages.ipv8-rust-tunnels
-- python312Packages.ipv8-rust-tunnels.dist
-- python312Packages.pyipv8
-- python312Packages.pyipv8.dist
-- python313Packages.aiohttp-apispec
-- python313Packages.aiohttp-apispec.dist
-- python313Packages.ipv8-rust-tunnels
-- python313Packages.ipv8-rust-tunnels.dist
-- python313Packages.pyipv8
-- python313Packages.pyipv8.dist
-- tribler
-- tribler.dist
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

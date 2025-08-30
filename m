@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ArmTrustedFirmwarej784s4
+Subject: Re: Package request: nbb
 Date: Sat, 30 Aug 2025 06:53:34 +0000
-Message-ID: <323302.c3239010665@nixpkgs.nixlore.dev>
-In-Reply-To: <323302@nixpkgs.nixlore.dev>
-References: <323302@nixpkgs.nixlore.dev>
+Message-ID: <323438.c3239010653@nixpkgs.nixlore.dev>
+In-Reply-To: <323438@nixpkgs.nixlore.dev>
+References: <323438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323302#issuecomment-3239010665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323438#issuecomment-3239010653
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: forkgram
-Date: Sat, 30 Aug 2025 06:55:09 +0000
-Message-ID: <287008.c3239011589@nixpkgs.nixlore.dev>
-In-Reply-To: <287008@nixpkgs.nixlore.dev>
-References: <287008@nixpkgs.nixlore.dev>
+Subject: Re: Package request: GBDK-2020
+Date: Sat, 30 Aug 2025 06:55:10 +0000
+Message-ID: <286898.c3239011597@nixpkgs.nixlore.dev>
+In-Reply-To: <286898@nixpkgs.nixlore.dev>
+References: <286898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287008#issuecomment-3239011589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286898#issuecomment-3239011597
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

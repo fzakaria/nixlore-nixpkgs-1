@@ -1,27 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa: init at 2.11.1
-Date: Wed, 20 Aug 2025 20:55:44 +0000
-Message-ID: <263404.rc2289278086@nixpkgs.nixlore.dev>
-In-Reply-To: <263404.rc2289228825@nixpkgs.nixlore.dev>
-References: <263404@nixpkgs.nixlore.dev> <263404.rc2289228825@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SeaGOAT
+Date: Sat, 30 Aug 2025 06:56:07 +0000
+Message-ID: <263337.c3239012143@nixpkgs.nixlore.dev>
+In-Reply-To: <263337@nixpkgs.nixlore.dev>
+References: <263337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263404#discussion_r2289278086
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263337#issuecomment-3239012143
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +      should also install the browser extension if you haven't already. You can download
-> +      it from the [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/pwas-for-firefox/)
-> +      website.
-> +
-> +      To install the package on NixOS, you need to add the following options:
-> +
-> +      ```
-> +      programs.firefox.nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Probably more helpful to open a new PR than make a suggestion on one that's over a year since merge.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

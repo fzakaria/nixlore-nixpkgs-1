@@ -1,20 +1,24 @@
-From: "Sewer56" <Sewer56@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [bug] `protonmail-desktop`: segfault on open
-Date: Thu, 28 Aug 2025 20:39:04 +0000
-Message-ID: <365156.c3234873168@nixpkgs.nixlore.dev>
-In-Reply-To: <365156@nixpkgs.nixlore.dev>
-References: <365156@nixpkgs.nixlore.dev>
+Subject: Re: Package request: opentelemetry-ebpf-profiler
+Date: Sat, 30 Aug 2025 06:46:41 +0000
+Message-ID: <365213.c3239006678@nixpkgs.nixlore.dev>
+In-Reply-To: <365213@nixpkgs.nixlore.dev>
+References: <365213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365156#issuecomment-3234873168
-X-GitHub-Login: Sewer56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365213#issuecomment-3239006678
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can attest to what the folks above said.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-If you run it once in x11 mode, subsequent boots work in wayland.
-But first boot never works in wayland.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-The real question is- whether it's an upstream issue, or a nixOS specific issue; that is quite an interesting question.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

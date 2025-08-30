@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dynamorio
-Date: Sat, 30 Aug 2025 06:54:45 +0000
-Message-ID: <298415.c3239011348@nixpkgs.nixlore.dev>
-In-Reply-To: <298415@nixpkgs.nixlore.dev>
-References: <298415@nixpkgs.nixlore.dev>
+Subject: Re: Package request: NetPad
+Date: Sat, 30 Aug 2025 06:54:46 +0000
+Message-ID: <298071.c3239011356@nixpkgs.nixlore.dev>
+In-Reply-To: <298071@nixpkgs.nixlore.dev>
+References: <298071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298415#issuecomment-3239011348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298071#issuecomment-3239011356
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

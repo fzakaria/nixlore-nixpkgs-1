@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Zoho Clique
-Date: Sat, 30 Aug 2025 06:47:03 +0000
-Message-ID: <355299.c3239006884@nixpkgs.nixlore.dev>
-In-Reply-To: <355299@nixpkgs.nixlore.dev>
-References: <355299@nixpkgs.nixlore.dev>
+Subject: Re: Package request: unixODBCDrivers.duckdb
+Date: Sat, 30 Aug 2025 06:47:05 +0000
+Message-ID: <355265.c3239006902@nixpkgs.nixlore.dev>
+In-Reply-To: <355265@nixpkgs.nixlore.dev>
+References: <355265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355299#issuecomment-3239006884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355265#issuecomment-3239006902
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

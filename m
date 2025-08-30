@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lifxlan
-Date: Sat, 30 Aug 2025 06:52:47 +0000
-Message-ID: <334956.c3239010142@nixpkgs.nixlore.dev>
-In-Reply-To: <334956@nixpkgs.nixlore.dev>
-References: <334956@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pillow-avif-plugin
+Date: Sat, 30 Aug 2025 06:52:48 +0000
+Message-ID: <334614.c3239010155@nixpkgs.nixlore.dev>
+In-Reply-To: <334614@nixpkgs.nixlore.dev>
+References: <334614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334956#issuecomment-3239010142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334614#issuecomment-3239010155
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

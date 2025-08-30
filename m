@@ -1,17 +1,24 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: document pkgs.python3packages.toPythonModule
-Date: Tue, 19 Aug 2025 08:22:39 +0000
-Message-ID: <333450.r3131262060@nixpkgs.nixlore.dev>
-In-Reply-To: <333450@nixpkgs.nixlore.dev>
-References: <333450@nixpkgs.nixlore.dev>
+Subject: Re: Package request: doom-fire-zig
+Date: Sat, 30 Aug 2025 06:52:53 +0000
+Message-ID: <333324.c3239010212@nixpkgs.nixlore.dev>
+In-Reply-To: <333324@nixpkgs.nixlore.dev>
+References: <333324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333450#pullrequestreview-3131262060
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333324#issuecomment-3239010212
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for leaving this hanging.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-It would be good to clean up the commits (squash the 3 commits that update the docs together, keep the reformat separate if still needed, fix the merge conflict in the process). Then we should merge.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

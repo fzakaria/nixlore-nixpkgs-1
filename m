@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: omnivore
+Subject: Re: Package request: icpp
 Date: Sat, 30 Aug 2025 06:47:57 +0000
-Message-ID: <344734.c3239007431@nixpkgs.nixlore.dev>
-In-Reply-To: <344734@nixpkgs.nixlore.dev>
-References: <344734@nixpkgs.nixlore.dev>
+Message-ID: <344858.c3239007424@nixpkgs.nixlore.dev>
+In-Reply-To: <344858@nixpkgs.nixlore.dev>
+References: <344858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344734#issuecomment-3239007431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344858#issuecomment-3239007424
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

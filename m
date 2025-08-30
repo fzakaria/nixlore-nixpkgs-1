@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rallly
-Date: Sat, 30 Aug 2025 06:48:37 +0000
-Message-ID: <386358.closed.1756536517@nixpkgs.nixlore.dev>
-In-Reply-To: <386358@nixpkgs.nixlore.dev>
-References: <386358@nixpkgs.nixlore.dev>
+Subject: Re: Package request: trollrestore
+Date: Sat, 30 Aug 2025 06:48:38 +0000
+Message-ID: <386129.closed.1756536518@nixpkgs.nixlore.dev>
+In-Reply-To: <386129@nixpkgs.nixlore.dev>
+References: <386129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386129
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

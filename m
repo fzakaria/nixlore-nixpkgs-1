@@ -1,45 +1,24 @@
-From: "tko" <tko@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: FreeCAD for Darwin
-Date: Fri, 29 Aug 2025 18:29:05 +0000
-Message-ID: <347947.c3237864818@nixpkgs.nixlore.dev>
-In-Reply-To: <347947@nixpkgs.nixlore.dev>
-References: <347947@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Edimax BT 8500 drivers
+Date: Sat, 30 Aug 2025 06:47:43 +0000
+Message-ID: <347954.c3239007284@nixpkgs.nixlore.dev>
+In-Reply-To: <347954@nixpkgs.nixlore.dev>
+References: <347954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347947#issuecomment-3237864818
-X-GitHub-Login: tko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347954#issuecomment-3239007284
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I'm using this instead in my home-manager
-```nix
-{ pkgs, ... }:
-let
-  freecad = pkgs.stdenv.mkDerivation rec {
-    pname = "freecad";
-    version = "1.0.2";
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-    src = pkgs.fetchurl {
-      url = "https://github.com/FreeCAD/FreeCAD/releases/download/${version}/FreeCAD_${version}-conda-macOS-arm64-py311.dmg";
-      sha256 = "L94W2jVrYs/OZWzRLv+qefl/LyinHxUg3ZD6u4j50/0=";
-    };
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-    nativeBuildInputs = [ pkgs.undmg ];
-
-    sourceRoot = ".";
-
-    installPhase = ''
-      set -e
-      runHook preInstall
-      mkdir -p $out/Applications
-      mv "FreeCAD.app" $out/Applications/
-      runHook postInstall
-    '';
-  };
-in
-{
-  home.packages = [ freecad ];
-}
-
-```
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

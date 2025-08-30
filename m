@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cmp-zotcite
-Date: Sat, 30 Aug 2025 06:53:21 +0000
-Message-ID: <326983.c3239010514@nixpkgs.nixlore.dev>
-In-Reply-To: <326983@nixpkgs.nixlore.dev>
-References: <326983@nixpkgs.nixlore.dev>
+Subject: Re: Package request: FindMyDeviceServer (FMD Server)
+Date: Sat, 30 Aug 2025 06:53:22 +0000
+Message-ID: <326773.c3239010519@nixpkgs.nixlore.dev>
+In-Reply-To: <326773@nixpkgs.nixlore.dev>
+References: <326773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326983#issuecomment-3239010514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326773#issuecomment-3239010519
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

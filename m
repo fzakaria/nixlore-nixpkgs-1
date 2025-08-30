@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kodiPackages.twitch
-Date: Sat, 30 Aug 2025 06:55:42 +0000
-Message-ID: <274154.c3239011904@nixpkgs.nixlore.dev>
-In-Reply-To: <274154@nixpkgs.nixlore.dev>
-References: <274154@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kodiPackages.homeassistant
+Date: Sat, 30 Aug 2025 06:55:43 +0000
+Message-ID: <274153.c3239011917@nixpkgs.nixlore.dev>
+In-Reply-To: <274153@nixpkgs.nixlore.dev>
+References: <274153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274154#issuecomment-3239011904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274153#issuecomment-3239011917
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

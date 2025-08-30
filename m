@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: maschine-jam-linux
-Date: Sat, 30 Aug 2025 06:54:21 +0000
-Message-ID: <307386.c3239011119@nixpkgs.nixlore.dev>
-In-Reply-To: <307386@nixpkgs.nixlore.dev>
-References: <307386@nixpkgs.nixlore.dev>
+Subject: Re: Package request: AlphaTrack Frontier Linux Kernel Module
+Date: Sat, 30 Aug 2025 06:54:22 +0000
+Message-ID: <307385.c3239011129@nixpkgs.nixlore.dev>
+In-Reply-To: <307385@nixpkgs.nixlore.dev>
+References: <307385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307386#issuecomment-3239011119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307385#issuecomment-3239011129
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

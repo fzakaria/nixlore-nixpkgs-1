@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: node-packages/gsts
-Date: Sat, 30 Aug 2025 06:47:59 +0000
-Message-ID: <344461.c3239007447@nixpkgs.nixlore.dev>
-In-Reply-To: <344461@nixpkgs.nixlore.dev>
-References: <344461@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vimPlugins.workspace-diagnostics-nvim
+Date: Sat, 30 Aug 2025 06:48:00 +0000
+Message-ID: <344411.c3239007462@nixpkgs.nixlore.dev>
+In-Reply-To: <344411@nixpkgs.nixlore.dev>
+References: <344411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344461#issuecomment-3239007447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344411#issuecomment-3239007462
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

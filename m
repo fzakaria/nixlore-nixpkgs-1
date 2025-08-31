@@ -1,19 +1,15 @@
-From: "ruffsl" <ruffsl@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Sat, 30 Aug 2025 03:38:57 +0000
-Message-ID: <406725.r3170853848@nixpkgs.nixlore.dev>
-In-Reply-To: <406725@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eden: init at 0.0.2-pre-alpha
+Date: Sun, 31 Aug 2025 20:12:22 +0000
+Message-ID: <406630.c3240383608@nixpkgs.nixlore.dev>
+In-Reply-To: <406630@nixpkgs.nixlore.dev>
+References: <406630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#pullrequestreview-3170853848
-X-GitHub-Login: ruffsl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406630#issuecomment-3240383608
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've shifted to unstable for some unrelated KDE fixes, but cherry picked these latest commits. Appreciate the update using the added libxml2 package. Working well.
-
-Reviewed-by: ruffsl <ruffsl@users.noreply.github.com>
+So any chance this gets reconsidered?

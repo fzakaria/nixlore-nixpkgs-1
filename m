@@ -1,27 +1,15 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: add support for secure boot through sbctl
-Date: Sat, 30 Aug 2025 17:13:35 +0000
-Message-ID: <408387.rc2312027512@nixpkgs.nixlore.dev>
-In-Reply-To: <408387.rc2311957389@nixpkgs.nixlore.dev>
-References: <408387@nixpkgs.nixlore.dev> <408387.rc2311957389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rapidocr-onnxruntime: 1.4.4 -> 2.1.0
+Date: Sun, 31 Aug 2025 19:27:45 +0000
+Message-ID: <408208.c3240360120@nixpkgs.nixlore.dev>
+In-Reply-To: <408208@nixpkgs.nixlore.dev>
+References: <408208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408387#discussion_r2312027512
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408208#issuecomment-3240360120
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-> @@ -352,6 +356,28 @@ def main():
-> [...]
-> +                print("TEST MODE: creating and enrolling keys")
-> +                try:
-> +                    subprocess.run([sbctl, 'create-keys'])
-> +                except:
-> +                    print('error: failed to create keys', file=sys.stderr)
-> +                    sys.exit(1)
-> +                try:
-> +                    subprocess.run([sbctl, 'enroll-keys', '--yes-this-might-brick-my-machine'])
-
-This is locked behind an internal option only used for nixos tests, the option explicitly says **not** to use it on real systems.
+https://pypi.org/project/rapidocr-onnxruntime/ still points to version 1.4.4

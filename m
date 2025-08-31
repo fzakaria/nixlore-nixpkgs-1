@@ -1,13 +1,13 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joplin-desktop: build from source
-Date: Sun, 31 Aug 2025 17:47:57 +0000
-Message-ID: <417048.rc2312563705@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 18:20:44 +0000
+Message-ID: <417048.rc2312574426@nixpkgs.nixlore.dev>
 In-Reply-To: <417048.rc2312553555@nixpkgs.nixlore.dev>
 References: <417048@nixpkgs.nixlore.dev> <417048.rc2312553555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#discussion_r2312563705
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#discussion_r2312574426
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "joplin";
 > +    rev = "refs/tags/v${finalAttrs.version}";
 
-Ah, I didn't see that comment, sorry. The `tag` attribute is preferred because it avoids git getting confused when the repo contains a commit whose commit hash has the tag as a prefix, or a branch with the same name. And the `refs/tags/` is also rather verbose.
-So I would opt to add `rev = null` with a comment to explain why it is needed for now.
+`rev = null` in the derivation didn't work for some reason (it did back then). So I've added the workaround in the update script. Seems more fitting anyway when I think about it, since it's only relevant there.

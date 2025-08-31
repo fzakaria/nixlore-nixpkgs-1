@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] procfd: init at 1.1.0
-Date: Sun, 31 Aug 2025 14:02:41 +0000
-Message-ID: <423769.rc2312475234@nixpkgs.nixlore.dev>
-In-Reply-To: <423769.patch.2d3594f389f9@nixpkgs.nixlore.dev>
-References: <423769@nixpkgs.nixlore.dev> <423769.patch.2d3594f389f9@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 14:07:13 +0000
+Message-ID: <423769.rc2312476693@nixpkgs.nixlore.dev>
+In-Reply-To: <423769.rc2312475234@nixpkgs.nixlore.dev>
+References: <423769@nixpkgs.nixlore.dev> <423769.rc2312475234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423769#discussion_r2312475234
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423769#discussion_r2312476693
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  cargoHash = "sha256-YmUzcJ8SM3iwjeDZXWBrDcT793ZyF6QdwxuYDh69xZw=";
 > +
 
-```suggestion
-
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = "--version";
-  doInstallCheck = true;
-
-```
-Can you try adding this please?
+Is it fine to skip setting `versionCheckProgramArg` as it defaults to `--help` and then `--version` anyway? (I dislike the verbosity here)

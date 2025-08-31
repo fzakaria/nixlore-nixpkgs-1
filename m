@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gupnp_1_6: 1.6.8 -> 1.6.9
-Date: Sun, 31 Aug 2025 06:28:48 +0000
-Message-ID: <422806.c3239818125@nixpkgs.nixlore.dev>
-In-Reply-To: <422806@nixpkgs.nixlore.dev>
-References: <422806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
+Date: Sun, 31 Aug 2025 08:09:40 +0000
+Message-ID: <422562.rc2312323246@nixpkgs.nixlore.dev>
+In-Reply-To: <422562.rc2310863365@nixpkgs.nixlore.dev>
+References: <422562@nixpkgs.nixlore.dev> <422562.rc2310863365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422806#issuecomment-3239818125
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#discussion_r2312323246
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't feel like investigating details here, so I just made it succeed by a retry.  But feel free, anyone...
+> diff --git a/pkgs/by-name/op/openmw/package.nix b/pkgs/by-name/op/openmw/package.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +    changelog = "https://gitlab.com/OpenMW/openmw/-/blob/openmw-${finalAttrs.src.tag}/CHANGELOG.md";
+> +    homepage = "https://openmw.org";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [
+> +      marius851000
+> +      sigmasquadron
+> +    ];
+> +    platforms = lib.platforms.unix;
+
+Should be improved now.

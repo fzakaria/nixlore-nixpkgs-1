@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blackmagic-desktop-video: 14.4.1 -> 15.0, add updateScript
-Date: Sun, 31 Aug 2025 16:39:35 +0000
-Message-ID: <418135.merged.1756658375@nixpkgs.nixlore.dev>
-In-Reply-To: <418135@nixpkgs.nixlore.dev>
-References: <418135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xemu: 0.7.135 -> 0.8.96; adopt
+Date: Sun, 31 Aug 2025 22:05:57 +0000
+Message-ID: <418536.merged.1756677957@nixpkgs.nixlore.dev>
+In-Reply-To: <418536@nixpkgs.nixlore.dev>
+References: <418536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418135
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418536
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88373fbb0a9915d7150171d4ab75edfd41f196b4.
+Merged into master as 67e13db9457c287dc3074e39627641c401c7eae2.

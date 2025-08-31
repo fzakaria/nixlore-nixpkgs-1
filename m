@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turborepo-remote-cache: init at 2.7.0
-Date: Fri, 29 Aug 2025 20:17:08 +0000
-Message-ID: <423686.c3238164046@nixpkgs.nixlore.dev>
-In-Reply-To: <423686@nixpkgs.nixlore.dev>
-References: <423686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] procfd: init at 1.1.0
+Date: Sun, 31 Aug 2025 12:04:55 +0000
+Message-ID: <423769.r3171595005@nixpkgs.nixlore.dev>
+In-Reply-To: <423769@nixpkgs.nixlore.dev>
+References: <423769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423686#issuecomment-3238164046
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423769#pullrequestreview-3171595005
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5813
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

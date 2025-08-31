@@ -1,22 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
-Date: Sat, 30 Aug 2025 19:55:09 +0000
-Message-ID: <404864.r3171203616@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 08:16:30 +0000
+Message-ID: <404864.c3239906983@nixpkgs.nixlore.dev>
 In-Reply-To: <404864@nixpkgs.nixlore.dev>
 References: <404864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#pullrequestreview-3171203616
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#issuecomment-3239906983
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 2 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 7e012249499ba8c991a1b56b5af3454d3a496548 596537537758d060f152b95014c4d7cbe4377f21
-  git push --force-with-lease
-  ```
+I've tested this out and it appears to mostly work as expected, so I think this is ready to be merged.
+
+For anyone interested in developing a rootless nspawn flow: I tried using it for rootless containers but the requirements are pretty restrictive: it still requires authentication if the image you're using isn't cryptographically signed by a trusted key for example. I had to put the image in `/var/lib/machines` and give my user permission to write there (so that nspawn could write a lockfile there). 
+
+I got pretty far down the road, but then faild at `Failed to take /etc/passwd lock: Permission denied`. I think this is coming from the chroot once the image is mounted. I've built a DDI image using repart. Not sure what needs fixing next, in case anyone else thinking about this.
+
+@msanft (or anyone else), do you have a working rootless nspawn config to try out?

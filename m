@@ -1,15 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgp: 2.3 -> 2.5
-Date: Sat, 30 Aug 2025 15:32:31 +0000
-Message-ID: <389014.merged.1756567951@nixpkgs.nixlore.dev>
-In-Reply-To: <389014@nixpkgs.nixlore.dev>
-References: <389014@nixpkgs.nixlore.dev>
+Subject: Re: metasploit-framework: msfdb init fails with 'cannot load such file -- rspec/core'
+Date: Sun, 31 Aug 2025 07:13:39 +0000
+Message-ID: <388825.c3239844394@nixpkgs.nixlore.dev>
+In-Reply-To: <388825@nixpkgs.nixlore.dev>
+References: <388825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389014
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388825#issuecomment-3239844394
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fd07135d1e2cd0fcc3665de5f2932c78670248e.
+MSF is unusable in NixOS, rendering also some other apps like armitage unusable too
+```
+$ msfdb init
+Source locally installed gems is ignoring #<Bundler::StubSpecification name=rbs version=3.4.0 platform=ruby> because it is missing extensions
+Source locally installed gems is ignoring #<Bundler::StubSpecification name=racc version=1.7.3 platform=ruby> because it is missing extensions
+Source locally installed gems is ignoring #<Bundler::StubSpecification name=debug version=1.9.2 platform=ruby> because it is missing extensions
+Source locally installed gems is ignoring #<Bundler::StubSpecification name=rbs version=3.4.0 platform=ruby> because it is missing extensions
+Source locally installed gems is ignoring #<Bundler::StubSpecification name=racc version=1.7.3 platform=ruby> because it is missing extensions
+Source locally installed gems is ignoring #<Bundler::StubSpecification name=debug version=1.9.2 platform=ruby> because it is missing extensions
+Running the 'init' command for the database:
+Existing database found, attempting to start it
+Starting database at /home/masrkai/.msf4/db...waiting for server to start.... stopped waiting
+pg_ctl: could not start server
+Examine the log output.
+
+```

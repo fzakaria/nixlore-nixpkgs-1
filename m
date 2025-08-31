@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] joplin-desktop: build from source
-Date: Sun, 31 Aug 2025 21:30:15 +0000
-Message-ID: <417048.merged.1756675815@nixpkgs.nixlore.dev>
+Date: Sun, 31 Aug 2025 21:35:36 +0000
+Message-ID: <417048.c3240430370@nixpkgs.nixlore.dev>
 In-Reply-To: <417048@nixpkgs.nixlore.dev>
 References: <417048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#issuecomment-3240430370
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc6b16b8feed8568bb2f84117286ed3732559194.
+Thank you and everyone else for reviewing and helping get this over the finish line! :)

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vitasdk
-Date: Sat, 30 Aug 2025 06:50:55 +0000
-Message-ID: <339778.closed.1756536655@nixpkgs.nixlore.dev>
-In-Reply-To: <339778@nixpkgs.nixlore.dev>
-References: <339778@nixpkgs.nixlore.dev>
+Subject: Re: Svg support dolphin
+Date: Sun, 31 Aug 2025 13:48:48 +0000
+Message-ID: <339825.c3240159373@nixpkgs.nixlore.dev>
+In-Reply-To: <339825@nixpkgs.nixlore.dev>
+References: <339825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339778
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339825#issuecomment-3240159373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+see https://github.com/NixOS/nixpkgs/pull/339827#issuecomment-2332011560

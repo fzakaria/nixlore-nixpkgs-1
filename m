@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: opentelemetry-ebpf-profiler
-Date: Sat, 30 Aug 2025 06:49:28 +0000
-Message-ID: <365213.closed.1756536568@nixpkgs.nixlore.dev>
-In-Reply-To: <365213@nixpkgs.nixlore.dev>
-References: <365213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.systems: introduce toolchain, cc, and bintools attributes
+Date: Mon, 01 Sep 2025 04:27:31 +0000
+Message-ID: <365057.c3240821266@nixpkgs.nixlore.dev>
+In-Reply-To: <365057@nixpkgs.nixlore.dev>
+References: <365057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365213
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#issuecomment-3240821266
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Would be nice to continue on this.

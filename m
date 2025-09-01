@@ -1,13 +1,13 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ersatztv: init at 25.8.0; nixos/ersatztv init module
-Date: Mon, 01 Sep 2025 14:29:16 +0000
-Message-ID: <348655.rc2314116318@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 14:36:47 +0000
+Message-ID: <348655.rc2314132354@nixpkgs.nixlore.dev>
 In-Reply-To: <348655.rc2314090159@nixpkgs.nixlore.dev>
 References: <348655@nixpkgs.nixlore.dev> <348655.rc2314090159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348655#discussion_r2314116318
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348655#discussion_r2314132354
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      };
 
-There doesn't seem to be any standard for it in nixpkgs, and many many modules supports this https://search.nixos.org/options?channel=unstable&query=statedir . What's the downside of it?
+Historically many modules supported it, but nowadays we have better tools and should encourage using them instead of the old ways. It's more a problem of aggregate than for each single module, but as people get more and more complicated setups they will demand it be accommodated in NixOS' modules rather than having to adapt the modules to their setup.

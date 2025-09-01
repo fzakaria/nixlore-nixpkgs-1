@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sylv-io" <sylv-io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pillow-avif-plugin
-Date: Sat, 30 Aug 2025 06:57:15 +0000
-Message-ID: <334614.closed.1756537035@nixpkgs.nixlore.dev>
-In-Reply-To: <334614@nixpkgs.nixlore.dev>
-References: <334614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipsec: 1.10.6 -> 1.13.4
+Date: Mon, 01 Sep 2025 10:50:15 +0000
+Message-ID: <334626.closed.1756723815@nixpkgs.nixlore.dev>
+In-Reply-To: <334626@nixpkgs.nixlore.dev>
+References: <334626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334614
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334626
+X-GitHub-Login: sylv-io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.

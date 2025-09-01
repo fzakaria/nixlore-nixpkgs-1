@@ -1,15 +1,15 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `command_not_found_handle nixf-tidy` suggests wrong package
-Date: Sat, 30 Aug 2025 11:53:42 +0000
-Message-ID: <368301.closed.1756554822@nixpkgs.nixlore.dev>
-In-Reply-To: <368301@nixpkgs.nixlore.dev>
-References: <368301@nixpkgs.nixlore.dev>
+Subject: Re: make-initrd-ng shouldn't strip kernel modules
+Date: Mon, 01 Sep 2025 01:13:47 +0000
+Message-ID: <368249.c3240592477@nixpkgs.nixlore.dev>
+In-Reply-To: <368249@nixpkgs.nixlore.dev>
+References: <368249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368301
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368249#issuecomment-3240592477
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This should've be closed when @Gerg-L merged pr

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: apisix
-Date: Sat, 30 Aug 2025 06:59:34 +0000
-Message-ID: <277539.closed.1756537174@nixpkgs.nixlore.dev>
-In-Reply-To: <277539@nixpkgs.nixlore.dev>
-References: <277539@nixpkgs.nixlore.dev>
+Subject: Re: `buildComposerProject` makes derivations with infinite recursion, hangs interpreter
+Date: Mon, 01 Sep 2025 08:52:21 +0000
+Message-ID: <277285.c3241479870@nixpkgs.nixlore.dev>
+In-Reply-To: <277285@nixpkgs.nixlore.dev>
+References: <277285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277539
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277285#issuecomment-3241479870
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Just to add extra info: this still happens with `buildComposerProject2`

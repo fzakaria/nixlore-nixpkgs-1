@@ -1,13 +1,13 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ersatztv: init at 25.8.0; nixos/ersatztv init module
-Date: Mon, 01 Sep 2025 14:21:45 +0000
-Message-ID: <348655.rc2314100140@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 14:27:20 +0000
+Message-ID: <348655.rc2314112271@nixpkgs.nixlore.dev>
 In-Reply-To: <348655.rc2314090159@nixpkgs.nixlore.dev>
 References: <348655@nixpkgs.nixlore.dev> <348655.rc2314090159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348655#discussion_r2314100140
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348655#discussion_r2314112271
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      };
 
-Generally having any directory configurable is _very_ nice when running it under any kind of impermanence setup :)
+This should be fixed with bind mounts instead IMO.

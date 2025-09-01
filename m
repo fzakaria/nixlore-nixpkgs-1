@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
-Date: Mon, 01 Sep 2025 14:15:49 +0000
-Message-ID: <306767.rc2314087517@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 16:00:34 +0000
+Message-ID: <306767.rc2314285073@nixpkgs.nixlore.dev>
 In-Reply-To: <306767.rc2313860138@nixpkgs.nixlore.dev>
 References: <306767@nixpkgs.nixlore.dev> <306767.rc2313860138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#discussion_r2314087517
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#discussion_r2314285073
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-XLmAjwEzz4fPpHuk3IBmhhDfiuudwMTnYgVe6Wcfdsg=";
 > +  };
 
-Agreed, it could definitely be better. I've had similar thoughts about hooks. My comment is solely to point out that an alternative exists.
+@philiptaron That's smart, but I agree with @SigmaSquadron that it's just simpler to directly use the hash from the nix derivation than extracting it from the `.git` (which itself comes from the derivation anyway)

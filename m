@@ -1,28 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: Add support for library forwarding
-Date: Thu, 28 Aug 2025 15:55:22 +0000
-Message-ID: <413255.c3234065828@nixpkgs.nixlore.dev>
-In-Reply-To: <413255@nixpkgs.nixlore.dev>
-References: <413255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rinf_cli: init at 8.8.1
+Date: Mon, 01 Sep 2025 14:26:14 +0000
+Message-ID: <413223.c3242573903@nixpkgs.nixlore.dev>
+In-Reply-To: <413223@nixpkgs.nixlore.dev>
+References: <413223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413255#issuecomment-3234065828
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413223#issuecomment-3242573903
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @Noah765 hi, is it possible to add older versions too? for example Flutter 3.24 supports only rinf@7.3.1 and etc. Maybe rinf_cli-7 would be good version to support. Thanks in advance!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 413255`
-Commit: `c81e4553eb28e620a9c1b3787862cf5f234edc49`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fex
-- muvm
+We are not blocking someone's first PR to Nixpkgs with a request for them to maintain multiple versions of the same package. Please overlay this package with an older version if you need compatibility with older versions of Flutter.

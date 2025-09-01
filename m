@@ -1,17 +1,27 @@
-From: "OctoRocket" <OctoRocket@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vcv-rack 2.6.0: Fails to launch with segfault
-Date: Sun, 31 Aug 2025 17:00:39 +0000
-Message-ID: <393113.c3240275912@nixpkgs.nixlore.dev>
-In-Reply-To: <393113@nixpkgs.nixlore.dev>
-References: <393113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
+Date: Mon, 01 Sep 2025 14:05:14 +0000
+Message-ID: <393287.rc2314057964@nixpkgs.nixlore.dev>
+In-Reply-To: <393287.patch.647c04f2e97a@nixpkgs.nixlore.dev>
+References: <393287@nixpkgs.nixlore.dev> <393287.patch.647c04f2e97a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393113#issuecomment-3240275912
-X-GitHub-Login: OctoRocket
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#discussion_r2314057964
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm quite sure patching in the fix I mentioned earlier: `glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);` to a proper location will work on Gnome as well.
+> diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
+> @@ -129,11 +139,136 @@ def get_kernel_uri(kernel_path: str) -> str:
+> [...]
+> +        # Upstream Limine issue #483
+> +        entry += 'protocol: multiboot\n'
+> +        entry += (
+> +            'path: ' + get_copied_path_uri(bootspec.xen['multibootPath'], f'xen/{gen}') + '\n'
+> +        )
+> +        # set params as the multiboot executable's parameters
+> +        if 'params' in bootspec.xen and len(bootspec.xen['params']) > 0:
+> +            # TODO: Understand why the first argument is ignored below?
 
-I'm also having this issue on KDE with Wayland. What is the best way to patch  `glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);` in?
+Are those TODOs still current, i.e. is this something we should do before merge?

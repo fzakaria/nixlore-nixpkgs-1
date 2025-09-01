@@ -1,15 +1,19 @@
-From: "dbeecham" <dbeecham@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `security.pam.u2f.settings.authfile` with `nixos-install` when using relative paths due to `pathInStore`
-Date: Mon, 01 Sep 2025 11:17:43 +0000
-Message-ID: <363593.closed.1756725463@nixpkgs.nixlore.dev>
-In-Reply-To: <363593@nixpkgs.nixlore.dev>
-References: <363593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binary-object-scanner: init at 3.3.1
+Date: Mon, 01 Sep 2025 22:58:14 +0000
+Message-ID: <363844.r3174549756@nixpkgs.nixlore.dev>
+In-Reply-To: <363844@nixpkgs.nixlore.dev>
+References: <363844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363593
-X-GitHub-Login: dbeecham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363844#pullrequestreview-3174549756
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+LGTM.  Sorry I forgot about this one.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

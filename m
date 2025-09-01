@@ -1,16 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel, bazel_7: move to pkgs/by-name/ba/
-Date: Sun, 31 Aug 2025 14:09:45 +0000
-Message-ID: <375056.c3240172100@nixpkgs.nixlore.dev>
-In-Reply-To: <375056@nixpkgs.nixlore.dev>
-References: <375056@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages should be more easily overridable
+Date: Mon, 01 Sep 2025 03:04:24 +0000
+Message-ID: <375431.c3240730038@nixpkgs.nixlore.dev>
+In-Reply-To: <375431@nixpkgs.nixlore.dev>
+References: <375431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375056#issuecomment-3240172100
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375431#issuecomment-3240730038
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed files were only used by bazel 5&6 but not by bazel 7.
-Can return them back as still unused code if that's preferred
+#436350 makes LLVM much easier to override now. With using `overrideScope`, you don't have to worry about inheriting and extending `.tools` and `.libraries` as those attributes no longer exist.

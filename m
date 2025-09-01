@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.26.0 -> 1.27.7
-Date: Mon, 01 Sep 2025 14:43:38 +0000
-Message-ID: <421021.closed.1756737818@nixpkgs.nixlore.dev>
-In-Reply-To: <421021@nixpkgs.nixlore.dev>
-References: <421021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos: replace 'text' with structured PAM rules
+Date: Mon, 01 Sep 2025 19:03:15 +0000
+Message-ID: <420889.c3243111516@nixpkgs.nixlore.dev>
+In-Reply-To: <420889@nixpkgs.nixlore.dev>
+References: <420889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421021
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420889#issuecomment-3243111516
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merge conflict :p

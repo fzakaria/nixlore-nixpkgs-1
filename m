@@ -1,13 +1,13 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ersatztv: init at 25.8.0; nixos/ersatztv init module
-Date: Mon, 01 Sep 2025 14:41:44 +0000
-Message-ID: <348655.rc2314143514@nixpkgs.nixlore.dev>
+Date: Mon, 01 Sep 2025 14:41:52 +0000
+Message-ID: <348655.rc2314143798@nixpkgs.nixlore.dev>
 In-Reply-To: <348655.rc2314090159@nixpkgs.nixlore.dev>
 References: <348655@nixpkgs.nixlore.dev> <348655.rc2314090159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348655#discussion_r2314143514
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348655#discussion_r2314143798
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      };
 
-it is mainly broken up like that because that is [how their Dockerfile splits it](https://github.com/ErsatzTV/ErsatzTV/blob/272f528f7a21c5b18f784cd9c77c262ab3d694ad/docker/Dockerfile#L46-L47)
+Makes sense. I yield :) It makes sense to do it that way, I think I just sometimes miss the old way. Thanks for clarifying :)

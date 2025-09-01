@@ -1,15 +1,29 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: build from source
-Date: Sun, 31 Aug 2025 21:35:36 +0000
-Message-ID: <417048.c3240430370@nixpkgs.nixlore.dev>
-In-Reply-To: <417048@nixpkgs.nixlore.dev>
-References: <417048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] interstellar: init at 0.9.3
+Date: Mon, 01 Sep 2025 13:18:44 +0000
+Message-ID: <416560.rc2313944111@nixpkgs.nixlore.dev>
+In-Reply-To: <416560.patch.8bcfa8361c7e@nixpkgs.nixlore.dev>
+References: <416560@nixpkgs.nixlore.dev> <416560.patch.8bcfa8361c7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417048#issuecomment-3240430370
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416560#discussion_r2313944111
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you and everyone else for reviewing and helping get this over the finish line! :)
+> diff --git a/pkgs/by-name/in/interstellar/package.nix b/pkgs/by-name/in/interstellar/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  };
+> +
+> +  pubspecLock = lib.importJSON ./pubspec.lock.json;
+> +
+> +  buildInputs = [
+> +    imagemagick
+> +    libass
+> +    mpv
+
+```suggestion
+    mpv-unwrapped
+```

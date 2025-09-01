@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aclpubcheck: init at 0.1-unstable-2026-09-11
-Date: Sun, 31 Aug 2025 13:19:36 +0000
-Message-ID: <421305.c3240142554@nixpkgs.nixlore.dev>
-In-Reply-To: <421305@nixpkgs.nixlore.dev>
-References: <421305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
+Date: Mon, 01 Sep 2025 13:04:22 +0000
+Message-ID: <421201.c3242295601@nixpkgs.nixlore.dev>
+In-Reply-To: <421201@nixpkgs.nixlore.dev>
+References: <421201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421305#issuecomment-3240142554
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#issuecomment-3242295601
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I resolved the conflict.
+I would like to merge this at NixCon this week. I encourage anyone who thinks that we should **not** merge it to place an :x: with the reasons they think we shouldn't do so in the intervening time.

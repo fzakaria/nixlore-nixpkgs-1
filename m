@@ -1,17 +1,24 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu-arch: Failed to 'dlopen' libhsa-runtime64.so
-Date: Mon, 25 Aug 2025 01:20:03 +0000
-Message-ID: <263952.c3218549334@nixpkgs.nixlore.dev>
-In-Reply-To: <263952@nixpkgs.nixlore.dev>
-References: <263952@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pseudo
+Date: Tue, 02 Sep 2025 15:29:05 +0000
+Message-ID: <263934.c3245828337@nixpkgs.nixlore.dev>
+In-Reply-To: <263934@nixpkgs.nixlore.dev>
+References: <263934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263952#issuecomment-3218549334
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263934#issuecomment-3245828337
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we could fix this by patching it to dlopen `hipconfig --path`/lib/libamdhip64.so.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-hipamd still lives in clr so picking it up at runtime seems like the easiest way to break the circular dep.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

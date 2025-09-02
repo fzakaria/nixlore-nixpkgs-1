@@ -1,15 +1,24 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: init boot counting
-Date: Tue, 29 Jul 2025 21:50:18 +0000
-Message-ID: <330017.c3134175729@nixpkgs.nixlore.dev>
-In-Reply-To: <330017@nixpkgs.nixlore.dev>
-References: <330017@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Lukin Theme for Vs code / Vs codium
+Date: Tue, 02 Sep 2025 15:27:23 +0000
+Message-ID: <329943.c3245821197@nixpkgs.nixlore.dev>
+In-Reply-To: <329943@nixpkgs.nixlore.dev>
+References: <329943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330017#issuecomment-3134175729
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329943#issuecomment-3245821197
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still believe the way forward is for NixOS to track the files it manages in a well-known state file rather than trying to derive information from file names. The whole issue last time was simply that the regex we use to identify which entries we're allowed to delete didn't work correctly. If we just track which files we put there in the first place, we don't need to use a regex for that; we can look at the pre-existing state file, identify any listed entries that won't be needed in the new state, and delete those.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

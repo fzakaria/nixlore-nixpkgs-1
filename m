@@ -1,19 +1,24 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_quantum: init at 3.3.2
-Date: Tue, 02 Sep 2025 09:15:40 +0000
-Message-ID: <364167.r3175618558@nixpkgs.nixlore.dev>
-In-Reply-To: <364167@nixpkgs.nixlore.dev>
-References: <364167@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hererocks
+Date: Tue, 02 Sep 2025 15:26:06 +0000
+Message-ID: <364252.c3245815873@nixpkgs.nixlore.dev>
+In-Reply-To: <364252@nixpkgs.nixlore.dev>
+References: <364252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#pullrequestreview-3175618558
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364252#issuecomment-3245815873
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-I like this approach. It doesn't seem to trigger a mass-rebuild (openssl seems to be cached from what I can tell) so should be fine to merge to master
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

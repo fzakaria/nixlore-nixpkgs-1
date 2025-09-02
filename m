@@ -1,25 +1,24 @@
-From: "tomkoid" <tomkoid@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdhtml: init at 0.2.2
-Date: Tue, 02 Sep 2025 05:43:57 +0000
-Message-ID: <261671.rc2314968208@nixpkgs.nixlore.dev>
-In-Reply-To: <261671.rc2300534141@nixpkgs.nixlore.dev>
-References: <261671@nixpkgs.nixlore.dev> <261671.rc2300534141@nixpkgs.nixlore.dev>
+Subject: Re: Package request: hoppscotch (self-hosted, not desktop electron app)
+Date: Tue, 02 Sep 2025 16:26:21 +0000
+Message-ID: <261872.c3246021265@nixpkgs.nixlore.dev>
+In-Reply-To: <261872@nixpkgs.nixlore.dev>
+References: <261872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261671#discussion_r2314968208
-X-GitHub-Login: tomkoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261872#issuecomment-3246021265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17745,6 +17745,10 @@
->      githubId = 13155277;
->      name = "Tom Houle";
->    };
-> +  tomkoid = {
-> +    email = "tomaszierl@outlook.com";
-> +    name = "Tomkoid";
-> +  };
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Not sure why I left out my GitHub ID, please feel free to reapply the commit. Apologies for the delayed reply, I was on vacation.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

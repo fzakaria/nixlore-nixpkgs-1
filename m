@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nx
-Date: Tue, 02 Sep 2025 15:28:04 +0000
-Message-ID: <305148.c3245824404@nixpkgs.nixlore.dev>
-In-Reply-To: <305148@nixpkgs.nixlore.dev>
-References: <305148@nixpkgs.nixlore.dev>
+Subject: Re: Package request: twinejs
+Date: Tue, 02 Sep 2025 15:28:05 +0000
+Message-ID: <305109.c3245824452@nixpkgs.nixlore.dev>
+In-Reply-To: <305109@nixpkgs.nixlore.dev>
+References: <305109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305148#issuecomment-3245824404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305109#issuecomment-3245824452
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

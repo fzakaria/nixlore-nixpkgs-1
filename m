@@ -1,28 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release: build insecure packages
-Date: Sat, 30 Aug 2025 17:47:46 +0000
-Message-ID: <351429.c3239425921@nixpkgs.nixlore.dev>
-In-Reply-To: <351429@nixpkgs.nixlore.dev>
-References: <351429@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lightdm-kde-greeter
+Date: Tue, 02 Sep 2025 15:26:41 +0000
+Message-ID: <351157.c3245818316@nixpkgs.nixlore.dev>
+In-Reply-To: <351157@nixpkgs.nixlore.dev>
+References: <351157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351429#issuecomment-3239425921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351157#issuecomment-3245818316
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can see a compromise:
-> - implement `meta.problems`: https://github.com/NixOS/rfcs/pull/127
-> - Make "EOL" a distinct problem from "knownVulnerabilities"
-> - Similar to insecure, give an eval failure for EOL software that can be ignored.
-> - Keep building EOL packages, but don't build insecure packages.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Those are all pretty good ideas to make this problem less painful. 👍🏼 
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-
-> I was wrong here. We _do_ eval insecure packages and they are also listed in the rebuild counts. They are just not built by hydra. `nixpkgs-review` tries to build them but will fail without explicitly allowing insecure packages - IIRC, these are then listed as "broken" in its output.
-> 
-> So there are no eval regressions to assume for insecure-marked packages.
-
-😆 we should make this somehow less confusing as even we are pretty confused by it and regularly confuse things.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

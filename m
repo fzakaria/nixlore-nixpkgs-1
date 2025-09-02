@@ -1,18 +1,24 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages: drop symlinks & split outputs
-Date: Mon, 25 Aug 2025 01:09:51 +0000
-Message-ID: <276846.c3218539000@nixpkgs.nixlore.dev>
-In-Reply-To: <276846@nixpkgs.nixlore.dev>
-References: <276846@nixpkgs.nixlore.dev>
+Subject: Re: Package request: beef
+Date: Tue, 02 Sep 2025 15:28:52 +0000
+Message-ID: <277030.c3245827522@nixpkgs.nixlore.dev>
+In-Reply-To: <277030@nixpkgs.nixlore.dev>
+References: <277030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276846#issuecomment-3218539000
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277030#issuecomment-3245827522
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rocmPackages 6 still has similar opportunities to reduce bloat. Some things like tensile are less bad now than they were for late 5.x or 6.0 as we have compression for the .co and .hsaco files (and the .dat files upcoming in the 6.4 bump).
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Tensile kernels aren't really optional for rocblas - the fallback kernels are slow.
-It's definitely not optional for hipblaslt.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

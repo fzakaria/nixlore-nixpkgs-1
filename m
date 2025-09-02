@@ -1,53 +1,24 @@
-From: "Kaukov" <Kaukov@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: caffeine-ng segmentation faults after some time
-Date: Wed, 13 Aug 2025 20:28:08 +0000
-Message-ID: <364077.c3185638507@nixpkgs.nixlore.dev>
-In-Reply-To: <364077@nixpkgs.nixlore.dev>
-References: <364077@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Phoenix Code Editor
+Date: Tue, 02 Sep 2025 15:26:07 +0000
+Message-ID: <364069.c3245815920@nixpkgs.nixlore.dev>
+In-Reply-To: <364069@nixpkgs.nixlore.dev>
+References: <364069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364077#issuecomment-3185638507
-X-GitHub-Login: Kaukov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364069#issuecomment-3245815920
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the issue comes from the commit of the tagged latest version of `caffeine-ng`. I added an overlay to my configuration and with the main branch it works perfectly fine without crashing:
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-```nix
-final: prev: {
-	  caffeine-ng = prev.caffeine-ng.overrideAttrs (old: {
-	    src = prev.fetchFromGitea {
-	      domain = "codeberg.org";
-	      owner = "WhyNotHugo";
-	      repo = "caffeine-ng";
-	      rev = "main";
-	      hash = "sha256-4kLa9tW4FiN0rNHpW9i61099Xferykaj7eCHL+YhUjQ=";
-	    };
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-	    patches = [
-	      ../patches/caffeine-ng.patch
-	    ];
-	  });
-	}
-```
-
-As for the patch, it should be modified as such, as listed in the `patches` array:
-
-```diff
-diff --git a/meson.build b/meson.build
-index 3e4f9ea..5b82861 100644
---- a/meson.build
-+++ b/meson.build
-@@ -2,10 +2,6 @@ project(
-     'caffeine-ng',
-     version: run_command('./scripts/read_version.sh', check: true).stdout().strip(),
-     meson_version: '>=0.63.0',
--    default_options: [
--      # The default can yield broken results.
--      'python.install_env=auto'
--    ]
- )
-
- dependency('pygobject-3.0')
-```
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

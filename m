@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: protoc-gen-go-hashpb
-Date: Tue, 02 Sep 2025 15:28:32 +0000
-Message-ID: <290460.c3245826240@nixpkgs.nixlore.dev>
-In-Reply-To: <290460@nixpkgs.nixlore.dev>
-References: <290460@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cosh
+Date: Tue, 02 Sep 2025 15:28:33 +0000
+Message-ID: <290381.c3245826287@nixpkgs.nixlore.dev>
+In-Reply-To: <290381@nixpkgs.nixlore.dev>
+References: <290381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290460#issuecomment-3245826240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290381#issuecomment-3245826287
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

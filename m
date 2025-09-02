@@ -1,40 +1,24 @@
-From: "bornav" <bornav@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: GPU Passthrough for Nvidia / AMD / Intel
-Date: Tue, 02 Sep 2025 12:21:32 +0000
-Message-ID: <288037.c3245093144@nixpkgs.nixlore.dev>
-In-Reply-To: <288037@nixpkgs.nixlore.dev>
-References: <288037@nixpkgs.nixlore.dev>
+Subject: Re: Package request: spicetify-nix
+Date: Tue, 02 Sep 2025 15:28:38 +0000
+Message-ID: <287777.c3245826620@nixpkgs.nixlore.dev>
+In-Reply-To: <287777@nixpkgs.nixlore.dev>
+References: <287777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288037#issuecomment-3245093144
-X-GitHub-Login: bornav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287777#issuecomment-3245826620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Xnyle  i tried the steps you described above with generic cdi plugin, but it's not assigning it at all, did you miss a step of what you did, or do you have your nix repo public, since ether the generic plugin does not work or 
-something else is missing here
-```
-{ config, lib, host, inputs, pkgs, pkgs-unstable, ... }:
-{
-  hardware.nvidia = {
-    open = true;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
-    nvidiaSettings = true;
-  };
-  services.xserver = {
-    enable = false;
-    videoDrivers = [ "nvidia" ];
-  };
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "nvidia-x11"
-    "nvidia-settings"
-  ];
-  hardware.nvidia-container-toolkit.enable = true;
-  hardware.nvidia-container-toolkit.mount-nvidia-executables = true; 
-  environment.systemPackages = with pkgs; [
-    nvidia-container-toolkit 
-  ];
-}
-```
-ps the generic-cdi is assigning gpu limits but with request/limit on a pod it is not mapped to the pod, had the same behaviour year ago when i tried the gpu passtrough first time
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

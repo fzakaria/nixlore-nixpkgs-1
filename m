@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dxvk-nvapi
-Date: Tue, 02 Sep 2025 15:26:02 +0000
-Message-ID: <365370.c3245815604@nixpkgs.nixlore.dev>
-In-Reply-To: <365370@nixpkgs.nixlore.dev>
-References: <365370@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Tockler
+Date: Tue, 02 Sep 2025 15:26:03 +0000
+Message-ID: <365346.c3245815696@nixpkgs.nixlore.dev>
+In-Reply-To: <365346@nixpkgs.nixlore.dev>
+References: <365346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365370#issuecomment-3245815604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365346#issuecomment-3245815696
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

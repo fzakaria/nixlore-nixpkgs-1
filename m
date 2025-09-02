@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wire-desktop: Add passthru.updateScript
-Date: Sat, 30 Aug 2025 12:27:35 +0000
-Message-ID: <398918.c3239233342@nixpkgs.nixlore.dev>
-In-Reply-To: <398918@nixpkgs.nixlore.dev>
-References: <398918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpinyin: replace db with kyotocabinet for reproducibility
+Date: Tue, 02 Sep 2025 11:43:22 +0000
+Message-ID: <398909.c3244971417@nixpkgs.nixlore.dev>
+In-Reply-To: <398909@nixpkgs.nixlore.dev>
+References: <398909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398918#issuecomment-3239233342
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398909#issuecomment-3244971417
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, @qzylinra! :heart:
+I haven't use ibus-libpinyin for years and when I test it now I find that it can't remember the words learned from the user input. Not sure if it was broken since years ago. Since this function doesn't work then we don't need to migrate anything.

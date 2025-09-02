@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: winterjs
-Date: Tue, 02 Sep 2025 15:28:14 +0000
-Message-ID: <302450.c3245825103@nixpkgs.nixlore.dev>
-In-Reply-To: <302450@nixpkgs.nixlore.dev>
-References: <302450@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Synology Hyper Backup Explorer
+Date: Tue, 02 Sep 2025 15:28:15 +0000
+Message-ID: <302318.c3245825154@nixpkgs.nixlore.dev>
+In-Reply-To: <302318@nixpkgs.nixlore.dev>
+References: <302318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302450#issuecomment-3245825103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302318#issuecomment-3245825154
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: VimPlugins.venv-selector
-Date: Tue, 02 Sep 2025 15:12:30 +0000
-Message-ID: <378818.c3245765248@nixpkgs.nixlore.dev>
-In-Reply-To: <378818@nixpkgs.nixlore.dev>
-References: <378818@nixpkgs.nixlore.dev>
+Subject: Re: Package request: privacybrowser
+Date: Tue, 02 Sep 2025 15:12:31 +0000
+Message-ID: <378558.c3245765294@nixpkgs.nixlore.dev>
+In-Reply-To: <378558@nixpkgs.nixlore.dev>
+References: <378558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378818#issuecomment-3245765248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378558#issuecomment-3245765294
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

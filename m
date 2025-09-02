@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Fildem-Gnome-45
-Date: Tue, 02 Sep 2025 15:25:49 +0000
-Message-ID: <369436.c3245814788@nixpkgs.nixlore.dev>
-In-Reply-To: <369436@nixpkgs.nixlore.dev>
-References: <369436@nixpkgs.nixlore.dev>
+Subject: Re: Package request: openwisp-controller
+Date: Tue, 02 Sep 2025 15:25:51 +0000
+Message-ID: <369426.c3245814895@nixpkgs.nixlore.dev>
+In-Reply-To: <369426@nixpkgs.nixlore.dev>
+References: <369426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369436#issuecomment-3245814788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369426#issuecomment-3245814895
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

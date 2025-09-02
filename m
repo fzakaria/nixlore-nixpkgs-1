@@ -1,17 +1,21 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchgit: add git signature verification
-Date: Tue, 02 Sep 2025 18:08:25 +0000
-Message-ID: <330457.c3246322940@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 20:29:38 +0000
+Message-ID: <330457.c3246696837@nixpkgs.nixlore.dev>
 In-Reply-To: <330457@nixpkgs.nixlore.dev>
 References: <330457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330457#issuecomment-3246322940
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330457#issuecomment-3246696837
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've added Adam @me-and on this review; they've helped enormously with all Git-related PRs in the last few months. This PR is not currently in a reviewable state due to the errors from CI and the merge conflicts, but it does represent something I would in concept like to merge.
+One thing that came up during redrafting of this pr was key expiry, which is why I added a mechanism so that gpg signatures are checked at the creation time of the corresponding commit. For tags it would be nicer to check their signature on tag creation time, but I didn't figure out how to extract that yet.
 
-Thanks for the tag! The high-level concept sounds excellent to me, although I'm helping run an event in a couple of weeks so I'm not going to be able to provide any more useful feedback until mid/late September.
+Other than that the current state is a redraft of the work from a year ago.
+
+Regarding `nativeBuildInputs` (https://github.com/NixOS/nixpkgs/pull/330457#discussion_r1826883649) I still don't understand how they can be used to fetch the respective tag _after_ fetching (and removing of tags) but _before_ making `.git` (semi-)deterministic. @philiptaron could you spell it out for me a little further, then I'm happy to implement something cleaner.
+
+I'll add a proper commit message when we get closer to landing.

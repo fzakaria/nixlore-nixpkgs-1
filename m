@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Dwservice agent
-Date: Tue, 02 Sep 2025 15:27:40 +0000
-Message-ID: <321934.c3245822775@nixpkgs.nixlore.dev>
-In-Reply-To: <321934@nixpkgs.nixlore.dev>
-References: <321934@nixpkgs.nixlore.dev>
+Subject: Re: Package request: RomVault
+Date: Tue, 02 Sep 2025 15:27:41 +0000
+Message-ID: <321880.c3245822829@nixpkgs.nixlore.dev>
+In-Reply-To: <321880@nixpkgs.nixlore.dev>
+References: <321880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321934#issuecomment-3245822775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321880#issuecomment-3245822829
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

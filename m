@@ -1,29 +1,24 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ersatztv: init at 25.8.0; nixos/ersatztv init module
-Date: Mon, 01 Sep 2025 14:51:35 +0000
-Message-ID: <348655.rc2314163218@nixpkgs.nixlore.dev>
-In-Reply-To: <348655.rc2314090159@nixpkgs.nixlore.dev>
-References: <348655@nixpkgs.nixlore.dev> <348655.rc2314090159@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Docker plugin for JetBrains
+Date: Tue, 02 Sep 2025 15:26:48 +0000
+Message-ID: <348587.c3245818686@nixpkgs.nixlore.dev>
+In-Reply-To: <348587@nixpkgs.nixlore.dev>
+References: <348587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348655#discussion_r2314163218
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348587#issuecomment-3245818686
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ersatztv.nix b/nixos/modules/services/misc/ersatztv.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +
-> +      configDir = mkOption {
-> +        type = path;
-> +        default = "/var/lib/ersatztv";
-> +        description = ''
-> +          Directory containing the server configuration files and SQLite Database file
-> +        '';
-> +      };
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-I asked in contributors, and it seems like what @ambroisie is saying would be pretty much the way to go.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Context: https://matrix.to/#/!CTCrFzsBPYmDLmrja4:0upti.me/$nx1t-17R30Fs2nDCTJeZ0SN2o273qlj5He_oXx5DAbQ?via=nixos.org&via=matrix.org&via=tchncs.de
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

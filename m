@@ -1,17 +1,24 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild` hangs when building/switching system
-Date: Sun, 31 Aug 2025 11:38:46 +0000
-Message-ID: <319440.c3240075074@nixpkgs.nixlore.dev>
-In-Reply-To: <319440@nixpkgs.nixlore.dev>
-References: <319440@nixpkgs.nixlore.dev>
+Subject: Re: Package request: DevToys
+Date: Tue, 02 Sep 2025 15:27:46 +0000
+Message-ID: <319515.c3245823129@nixpkgs.nixlore.dev>
+In-Reply-To: <319515@nixpkgs.nixlore.dev>
+References: <319515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319440#issuecomment-3240075074
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319515#issuecomment-3245823129
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to `nixos-rebuild boot` but this also failed. I discovered that `sudo systemctl daemon-reload` allowed me to successfuly `nixos-rebuild boot`, and it allows me to retry a `switch`, but the switch is hanging at `restarting sysinit-reactivation.target`.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Not clear why it has hung, nothing in the journal, `systemctl list-jobs` is empty, and `systemctl status` appears OK.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,15 +1,24 @@
-From: "teohz" <teohz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cctv-viewer
-Date: Tue, 19 Aug 2025 14:58:01 +0000
-Message-ID: <299402.c3201109803@nixpkgs.nixlore.dev>
-In-Reply-To: <299402@nixpkgs.nixlore.dev>
-References: <299402@nixpkgs.nixlore.dev>
+Subject: Re: Package request: severed-chains
+Date: Tue, 02 Sep 2025 15:28:22 +0000
+Message-ID: <299336.c3245825564@nixpkgs.nixlore.dev>
+In-Reply-To: <299336@nixpkgs.nixlore.dev>
+References: <299336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299402#issuecomment-3201109803
-X-GitHub-Login: teohz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299336#issuecomment-3245825564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can be closed - merged with master here: https://github.com/NixOS/nixpkgs/commit/b83c5cae94314261ee64db4700f9c7876014f960
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

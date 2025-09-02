@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parlosoft
-Date: Tue, 02 Sep 2025 15:25:58 +0000
-Message-ID: <367428.c3245815302@nixpkgs.nixlore.dev>
-In-Reply-To: <367428@nixpkgs.nixlore.dev>
-References: <367428@nixpkgs.nixlore.dev>
+Subject: Re: Package request: monitorix
+Date: Tue, 02 Sep 2025 15:26:00 +0000
+Message-ID: <367326.c3245815463@nixpkgs.nixlore.dev>
+In-Reply-To: <367326@nixpkgs.nixlore.dev>
+References: <367326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367428#issuecomment-3245815302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367326#issuecomment-3245815463
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

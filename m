@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: copernicusmarine
-Date: Tue, 02 Sep 2025 15:27:08 +0000
-Message-ID: <338378.c3245820361@nixpkgs.nixlore.dev>
-In-Reply-To: <338378@nixpkgs.nixlore.dev>
-References: <338378@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Vidiot Video Editor
+Date: Tue, 02 Sep 2025 15:27:09 +0000
+Message-ID: <338145.c3245820421@nixpkgs.nixlore.dev>
+In-Reply-To: <338145@nixpkgs.nixlore.dev>
+References: <338145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338378#issuecomment-3245820361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338145#issuecomment-3245820421
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

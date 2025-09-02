@@ -1,30 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] probe-rs-udev-rules: init at 0-unstable-2024-02-25 & picoprobe-udev-rules: remove/rename
-Date: Sat, 16 Aug 2025 00:25:21 +0000
-Message-ID: <373008.rc2280065020@nixpkgs.nixlore.dev>
-In-Reply-To: <373008.patch.380c7975fd0d@nixpkgs.nixlore.dev>
-References: <373008@nixpkgs.nixlore.dev> <373008.patch.380c7975fd0d@nixpkgs.nixlore.dev>
+Subject: Re: Package request: maccel
+Date: Tue, 02 Sep 2025 15:25:31 +0000
+Message-ID: <372577.c3245813639@nixpkgs.nixlore.dev>
+In-Reply-To: <372577@nixpkgs.nixlore.dev>
+References: <372577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373008#discussion_r2280065020
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372577#issuecomment-3245813639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/probe-rs-udev-rules/package.nix b/pkgs/by-name/pr/probe-rs-udev-rules/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  # There is no versioning scheme upstream, so we set this to the date of the commit that most
-> +  # recently changed the udev rules.
-> +  version = "0-unstable-2024-02-25";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/probe-rs/webpage/raw/c8dbcf00cef641117578aa3eccd26541b0e259f6/src/static/files/69-probe-rs.rules";
-> +    sha256 = "sha256-SdwESnOuvOKMsTvxyA5c4UwtcS3kU33SlNttepMm7HY=";
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-```suggestion
-    hash = "sha256-SdwESnOuvOKMsTvxyA5c4UwtcS3kU33SlNttepMm7HY=";
-```
-use hash for sri hash
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

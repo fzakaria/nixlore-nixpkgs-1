@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: openfoam
-Date: Tue, 02 Sep 2025 15:26:53 +0000
-Message-ID: <346976.c3245818969@nixpkgs.nixlore.dev>
-In-Reply-To: <346976@nixpkgs.nixlore.dev>
-References: <346976@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Graphite
+Date: Tue, 02 Sep 2025 15:26:54 +0000
+Message-ID: <346762.c3245819074@nixpkgs.nixlore.dev>
+In-Reply-To: <346762@nixpkgs.nixlore.dev>
+References: <346762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346976#issuecomment-3245818969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346762#issuecomment-3245819074
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

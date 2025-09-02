@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: repology
-Date: Tue, 02 Sep 2025 15:27:54 +0000
-Message-ID: <312744.c3245823601@nixpkgs.nixlore.dev>
-In-Reply-To: <312744@nixpkgs.nixlore.dev>
-References: <312744@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Gnome Commander File Manager
+Date: Tue, 02 Sep 2025 15:27:55 +0000
+Message-ID: <312657.c3245823633@nixpkgs.nixlore.dev>
+In-Reply-To: <312657@nixpkgs.nixlore.dev>
+References: <312657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312744#issuecomment-3245823601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312657#issuecomment-3245823633
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

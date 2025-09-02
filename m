@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: FireDBG
-Date: Tue, 02 Sep 2025 15:28:52 +0000
-Message-ID: <274401.c3245827569@nixpkgs.nixlore.dev>
-In-Reply-To: <274401@nixpkgs.nixlore.dev>
-References: <274401@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Kodi skin.arctic.horizon.2
+Date: Tue, 02 Sep 2025 15:28:53 +0000
+Message-ID: <274150.c3245827610@nixpkgs.nixlore.dev>
+In-Reply-To: <274150@nixpkgs.nixlore.dev>
+References: <274150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274401#issuecomment-3245827569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274150#issuecomment-3245827610
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

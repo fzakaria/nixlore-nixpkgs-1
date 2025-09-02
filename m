@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Game Cheetah
-Date: Tue, 02 Sep 2025 15:27:30 +0000
-Message-ID: <325351.c3245821922@nixpkgs.nixlore.dev>
-In-Reply-To: <325351@nixpkgs.nixlore.dev>
-References: <325351@nixpkgs.nixlore.dev>
+Subject: Re: Package request: leetmouse
+Date: Tue, 02 Sep 2025 15:27:31 +0000
+Message-ID: <325115.c3245821985@nixpkgs.nixlore.dev>
+In-Reply-To: <325115@nixpkgs.nixlore.dev>
+References: <325115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325351#issuecomment-3245821922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325115#issuecomment-3245821985
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

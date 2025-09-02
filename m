@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Jumper
-Date: Tue, 02 Sep 2025 15:32:55 +0000
-Message-ID: <337390.closed.1756827175@nixpkgs.nixlore.dev>
-In-Reply-To: <337390@nixpkgs.nixlore.dev>
-References: <337390@nixpkgs.nixlore.dev>
+Subject: Re: Package request: passhole
+Date: Tue, 02 Sep 2025 15:32:56 +0000
+Message-ID: <337163.closed.1756827176@nixpkgs.nixlore.dev>
+In-Reply-To: <337163@nixpkgs.nixlore.dev>
+References: <337163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337163
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

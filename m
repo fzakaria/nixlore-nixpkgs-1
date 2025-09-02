@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gss-ntlmssp
+Subject: Re: Package request: Beaver Notes
 Date: Tue, 02 Sep 2025 15:28:28 +0000
-Message-ID: <295320.c3245825972@nixpkgs.nixlore.dev>
-In-Reply-To: <295320@nixpkgs.nixlore.dev>
-References: <295320@nixpkgs.nixlore.dev>
+Message-ID: <295385.c3245825929@nixpkgs.nixlore.dev>
+In-Reply-To: <295385@nixpkgs.nixlore.dev>
+References: <295385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295320#issuecomment-3245825972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295385#issuecomment-3245825929
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,26 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/filesystems: fix special file-systems for systemd-nspawn
-Date: Sat, 30 Aug 2025 11:05:01 +0000
-Message-ID: <345899.rc2311902200@nixpkgs.nixlore.dev>
-In-Reply-To: <345899.rc2296589070@nixpkgs.nixlore.dev>
-References: <345899@nixpkgs.nixlore.dev> <345899.rc2296589070@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Waveform12
+Date: Tue, 02 Sep 2025 15:26:59 +0000
+Message-ID: <345680.c3245819525@nixpkgs.nixlore.dev>
+In-Reply-To: <345680@nixpkgs.nixlore.dev>
+References: <345680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345899#discussion_r2311902200
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345680#issuecomment-3245819525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-container/nixos-container.pl b/pkgs/by-name/ni/nixos-container/nixos-container.pl
-> @@ -171,7 +171,7 @@ sub writeNixOSConfig {
->      my $nixosConfig = <<EOF;
->  { config, lib, pkgs, ... }:
-> 
-> -{ boot.isContainer = true;
-> +{ boot.isNspawnContainer = true;
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Good point.
-There's no reasonable way to do the upgrade IMHO since you'd have to rewrite the config file.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-I extended the release-notes accordingly.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

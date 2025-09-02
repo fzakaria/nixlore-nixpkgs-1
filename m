@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: deepsource cli
-Date: Tue, 02 Sep 2025 15:27:33 +0000
-Message-ID: <324200.c3245822133@nixpkgs.nixlore.dev>
-In-Reply-To: <324200@nixpkgs.nixlore.dev>
-References: <324200@nixpkgs.nixlore.dev>
+Subject: Re: Package request: alphafill
+Date: Tue, 02 Sep 2025 15:27:34 +0000
+Message-ID: <324073.c3245822276@nixpkgs.nixlore.dev>
+In-Reply-To: <324073@nixpkgs.nixlore.dev>
+References: <324073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324200#issuecomment-3245822133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324073#issuecomment-3245822276
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,17 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add suport for compiling Caddy with plugins
-Date: Sat, 30 Aug 2025 21:36:54 +0000
-Message-ID: <358586.c3239554139@nixpkgs.nixlore.dev>
-In-Reply-To: <358586@nixpkgs.nixlore.dev>
-References: <358586@nixpkgs.nixlore.dev>
+Subject: Re: Package request: crun-krun
+Date: Tue, 02 Sep 2025 16:25:51 +0000
+Message-ID: <358585.c3246019775@nixpkgs.nixlore.dev>
+In-Reply-To: <358585@nixpkgs.nixlore.dev>
+References: <358585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#issuecomment-3239554139
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358585#issuecomment-3246019775
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How can I replace a caddy module with my own? This is implemented in [xcaddy's --with flag](https://github.com/caddyserver/xcaddy?tab=readme-ov-file#custom-builds)
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-use this patch for now, should be merged fairly soon https://github.com/NixOS/nixpkgs/pull/433072
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

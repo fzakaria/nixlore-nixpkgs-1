@@ -1,18 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .NET 6/7 are EOL
-Date: Thu, 28 Aug 2025 08:58:18 +0000
-Message-ID: <326335.c3232593632@nixpkgs.nixlore.dev>
-In-Reply-To: <326335@nixpkgs.nixlore.dev>
-References: <326335@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vscode-extensions.ronnidc.nunjucks
+Date: Tue, 02 Sep 2025 15:27:28 +0000
+Message-ID: <326376.c3245821695@nixpkgs.nixlore.dev>
+In-Reply-To: <326376@nixpkgs.nixlore.dev>
+References: <326376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326335#issuecomment-3232593632
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326376#issuecomment-3245821695
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some new packages that depend on .NET 6:
-- [ ] tshock
-- [x] renode
-- [ ] python3Packages.pythonnet
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

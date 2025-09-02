@@ -1,21 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "highjeans" <highjeans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
-Date: Mon, 01 Sep 2025 23:56:26 +0000
-Message-ID: <414522.c3243420400@nixpkgs.nixlore.dev>
+Date: Tue, 02 Sep 2025 08:45:15 +0000
+Message-ID: <414522.c3244389747@nixpkgs.nixlore.dev>
 In-Reply-To: <414522@nixpkgs.nixlore.dev>
 References: <414522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#issuecomment-3243420400
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#issuecomment-3244389747
+X-GitHub-Login: highjeans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin build error:
-```
-inngest-ui-pnpm-deps> fixupPhase completed in 1 minutes 17 seconds
-error: hash mismatch in fixed-output derivation '/nix/store/r6aarx46qddj8pf0v98x1mg9rzcax3yr-inngest-ui-pnpm-deps.drv':
-         specified: sha256-wBljTZUrq673QEJWakfm85ikVgxtBgimzWlQxxacOXM=
-            got:    sha256-e5kYYovA0aVzg/Qg9NUOXPYmSMo6v9lCM5ibcW8nfWQ=
-```
+@iedame Strange, I just built it fine locally on my M1 Mac, not sure what's going on there. It also seems to have been built fine in Ofborg, not sure why it still says its queued: https://logs.ofborg.org/?attempt_id=ff10c41f-e2eb-40fa-abf9-904cff670613&key=nixos%2Fnixpkgs.414522

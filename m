@@ -1,19 +1,24 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia.withPackages: fix transitive weak-deps resolving
-Date: Sun, 10 Aug 2025 23:53:51 +0000
-Message-ID: <278602.c3172977349@nixpkgs.nixlore.dev>
-In-Reply-To: <278602@nixpkgs.nixlore.dev>
-References: <278602@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Terasology
+Date: Tue, 02 Sep 2025 15:28:47 +0000
+Message-ID: <279006.c3245827243@nixpkgs.nixlore.dev>
+In-Reply-To: <279006@nixpkgs.nixlore.dev>
+References: <279006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278602#issuecomment-3172977349
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279006#issuecomment-3245827243
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can we maybe allow users provide a list of attrset so they can specify versions etc like { name ="Foo"; version =....}
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Yes, that's been mentioned before -- could you open a separate issue about it?
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-I've almost got this figured out, will open a PR soon. You can follow along if you like [here](https://github.com/codedownio/nixpkgs/tree/bump-julia-registry-2). Your example currently resolves but fails for a different reason; an artifact dependency on libquadmath.so isn't being picked up at the moment...
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

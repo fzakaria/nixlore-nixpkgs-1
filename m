@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "IllustratedMan-code" <IllustratedMan-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] artisan: build from source
-Date: Tue, 02 Sep 2025 15:03:01 +0000
-Message-ID: <405028.c3245731066@nixpkgs.nixlore.dev>
-In-Reply-To: <405028@nixpkgs.nixlore.dev>
-References: <405028@nixpkgs.nixlore.dev>
+Subject: Re: ventoy*: Questionable upstream
+Date: Tue, 02 Sep 2025 20:53:32 +0000
+Message-ID: <404663.c3246759567@nixpkgs.nixlore.dev>
+In-Reply-To: <404663@nixpkgs.nixlore.dev>
+References: <404663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405028#issuecomment-3245731066
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-3246759567
+X-GitHub-Login: IllustratedMan-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> If possible, we should vendor the blobs ourselves
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5830
+@hustlerone What is the best way to go about doing this? Should I just use a `pkgs.fetchurl` to get the binaries from the same place as the original repo (I.e. the links in https://github.com/Mexit/MultiOS-USB/tree/master/binaries)? Or should I try to find the equivalent definitions in nixpkgs? Seems like either approach would be somewhat brittle.

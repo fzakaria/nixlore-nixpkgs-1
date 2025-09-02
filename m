@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ConverterNOW
-Date: Tue, 02 Sep 2025 15:25:43 +0000
-Message-ID: <370463.c3245814452@nixpkgs.nixlore.dev>
-In-Reply-To: <370463@nixpkgs.nixlore.dev>
-References: <370463@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lacuna-webpki
+Date: Tue, 02 Sep 2025 15:25:45 +0000
+Message-ID: <370407.c3245814553@nixpkgs.nixlore.dev>
+In-Reply-To: <370407@nixpkgs.nixlore.dev>
+References: <370407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370463#issuecomment-3245814452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370407#issuecomment-3245814553
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: HEMTT
-Date: Tue, 02 Sep 2025 15:28:23 +0000
-Message-ID: <299028.c3245825643@nixpkgs.nixlore.dev>
-In-Reply-To: <299028@nixpkgs.nixlore.dev>
-References: <299028@nixpkgs.nixlore.dev>
+Subject: Re: Package request: playit
+Date: Tue, 02 Sep 2025 15:28:24 +0000
+Message-ID: <298933.c3245825690@nixpkgs.nixlore.dev>
+In-Reply-To: <298933@nixpkgs.nixlore.dev>
+References: <298933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299028#issuecomment-3245825643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298933#issuecomment-3245825690
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

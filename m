@@ -1,50 +1,24 @@
-From: "miguelpduarte" <miguelpduarte@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages311.bugwarrior not working
-Date: Sun, 31 Aug 2025 16:28:22 +0000
-Message-ID: <353713.c3240257226@nixpkgs.nixlore.dev>
-In-Reply-To: <353713@nixpkgs.nixlore.dev>
-References: <353713@nixpkgs.nixlore.dev>
+Subject: Re: Package request: spl-token-cli
+Date: Tue, 02 Sep 2025 15:26:36 +0000
+Message-ID: <353802.c3245817805@nixpkgs.nixlore.dev>
+In-Reply-To: <353802@nixpkgs.nixlore.dev>
+References: <353802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353713#issuecomment-3240257226
-X-GitHub-Login: miguelpduarte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353802#issuecomment-3245817805
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pythonPackages312.bugwarrior` still does not work for me, and `python313Packages.bugwarrior` also has issues:
-```
-$ nix shell nixpkgs\#python313Packages.bugwarrior
-error:
-       … while evaluating the attribute 'drvPath'
-         at /nix/store/g3z13ffr1wzw8m9wivqyni2nbjl956wj-source/lib/customisation.nix:418:7:
-          417|     // {
-          418|       drvPath =
-             |       ^
-          419|         assert condition;
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-       … while evaluating the attribute 'drvPath'
-         at /nix/store/g3z13ffr1wzw8m9wivqyni2nbjl956wj-source/lib/customisation.nix:418:7:
-          417|     // {
-          418|       drvPath =
-             |       ^
-          419|         assert condition;
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: future-1.0.0 not supported for interpreter python3.13
-```
-cc @nbp
-
-I would love to be able to support but am not really knowledgeable about the python ecosystem or nix packaging yet 😅
-
-Update: It appears to be an issue upstream: https://github.com/GothenburgBitFactory/bugwarrior/issues/1030#issuecomment-2086146053
-
-These versions of python + old commits = broken builds. It seems that the solution is to either change to a "development" build, taking from newer git commits, or wait for the 2.0 release, which seems to be the next upcoming version.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

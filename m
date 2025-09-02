@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sideband
-Date: Tue, 02 Sep 2025 15:25:40 +0000
-Message-ID: <370970.c3245814271@nixpkgs.nixlore.dev>
-In-Reply-To: <370970@nixpkgs.nixlore.dev>
-References: <370970@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python312Packages.antspyx
+Date: Tue, 02 Sep 2025 15:25:42 +0000
+Message-ID: <370799.c3245814368@nixpkgs.nixlore.dev>
+In-Reply-To: <370799@nixpkgs.nixlore.dev>
+References: <370799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370970#issuecomment-3245814271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370799#issuecomment-3245814368
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

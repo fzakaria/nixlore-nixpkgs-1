@@ -1,27 +1,24 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: add configureNginx option
-Date: Mon, 01 Sep 2025 17:08:45 +0000
-Message-ID: <385637.rc2314367524@nixpkgs.nixlore.dev>
-In-Reply-To: <385637.rc2312624276@nixpkgs.nixlore.dev>
-References: <385637@nixpkgs.nixlore.dev> <385637.rc2312624276@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tor-browser for aarch64-linux
+Date: Tue, 02 Sep 2025 15:25:13 +0000
+Message-ID: <385644.c3245812438@nixpkgs.nixlore.dev>
+In-Reply-To: <385644@nixpkgs.nixlore.dev>
+References: <385644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385637#discussion_r2314367524
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385644#issuecomment-3245812438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -380,6 +390,27 @@ in
-> [...]
->  
-> +        services.nginx = lib.mkIf cfg.configureNginx {
-> +          enable = true;
-> +          upstreams.paperless.servers."${cfg.address}:${toString cfg.port}" = { };
-> +          virtualHosts.${cfg.domain} = {
-> +            forceSSL = lib.mkDefault true;
-> +            locations = {
-> +              "/".proxyPass = "http://paperless";
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-True, I was thinking of regex matching. Nvm as well :slightly_smiling_face:
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

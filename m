@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwjs: 0.100.1 -> 0.102.1
-Date: Tue, 02 Sep 2025 08:43:22 +0000
-Message-ID: <424280.merged.1756802602@nixpkgs.nixlore.dev>
-In-Reply-To: <424280@nixpkgs.nixlore.dev>
-References: <424280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verapdf: 1.26.5 -> 1.28.2
+Date: Tue, 02 Sep 2025 20:44:14 +0000
+Message-ID: <424072.c3246736575@nixpkgs.nixlore.dev>
+In-Reply-To: <424072@nixpkgs.nixlore.dev>
+References: <424072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424280
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424072#issuecomment-3246736575
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01c3aaffcd0c6a735d3f3a636d25e12622b3f5cb.
+Unfortunately, I can reproduce the hash mismatch. This is a known issue; the hash seems to change from time to time for no obvious reason. I can update the hash in this pull request, but the root cause should probably be addressed.

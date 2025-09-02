@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: GSEA
+Subject: Re: Package request: PyMC Stack
 Date: Tue, 02 Sep 2025 15:28:40 +0000
-Message-ID: <285787.c3245826807@nixpkgs.nixlore.dev>
-In-Reply-To: <285787@nixpkgs.nixlore.dev>
-References: <285787@nixpkgs.nixlore.dev>
+Message-ID: <286040.c3245826748@nixpkgs.nixlore.dev>
+In-Reply-To: <286040@nixpkgs.nixlore.dev>
+References: <286040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285787#issuecomment-3245826807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286040#issuecomment-3245826748
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

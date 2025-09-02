@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: llm-mlx
-Date: Tue, 02 Sep 2025 15:25:06 +0000
-Message-ID: <390995.c3245812024@nixpkgs.nixlore.dev>
-In-Reply-To: <390995@nixpkgs.nixlore.dev>
-References: <390995@nixpkgs.nixlore.dev>
+Subject: Re: Package request: YeetMouse
+Date: Tue, 02 Sep 2025 15:25:07 +0000
+Message-ID: <390861.c3245812082@nixpkgs.nixlore.dev>
+In-Reply-To: <390861@nixpkgs.nixlore.dev>
+References: <390861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390995#issuecomment-3245812024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390861#issuecomment-3245812082
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

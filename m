@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: AMBuild
+Subject: Re: Package request: deepsource cli
 Date: Tue, 02 Sep 2025 15:27:33 +0000
-Message-ID: <324133.c3245822209@nixpkgs.nixlore.dev>
-In-Reply-To: <324133@nixpkgs.nixlore.dev>
-References: <324133@nixpkgs.nixlore.dev>
+Message-ID: <324200.c3245822133@nixpkgs.nixlore.dev>
+In-Reply-To: <324200@nixpkgs.nixlore.dev>
+References: <324200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324133#issuecomment-3245822209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324200#issuecomment-3245822133
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

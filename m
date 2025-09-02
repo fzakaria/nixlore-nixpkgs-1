@@ -1,32 +1,24 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/proxmoxLXC: Network settings not fully respected
-Date: Mon, 01 Sep 2025 09:51:19 +0000
-Message-ID: <390932.c3241675298@nixpkgs.nixlore.dev>
-In-Reply-To: <390932@nixpkgs.nixlore.dev>
-References: <390932@nixpkgs.nixlore.dev>
+Subject: Re: Package request: llm-mlx
+Date: Tue, 02 Sep 2025 15:25:06 +0000
+Message-ID: <390995.c3245812024@nixpkgs.nixlore.dev>
+In-Reply-To: <390995@nixpkgs.nixlore.dev>
+References: <390995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390932#issuecomment-3241675298
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390995#issuecomment-3245812024
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I found a way to respect the resolv.conf file generated from Proxmox. Now I'm using this config (changed only the networking things):
-```
-networking = {
-  resolvconf.enable = false;
-  useHostResolvConf = lib.mkForce true;
-  enableIPv6 = false;
-  dhcpcd.enable = false;
-  timeServers = [ "hostNameHere" ];
-  firewall = {
-    allowedTCPPorts = [];
-    allowedUDPPorts = [];
-  };
-};
-services.resolved.enable = false;
-```
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-So networkd is used (not Proxmox default, it uses ifupdown2, not supported by Nix atm). In my case the network settings from Proxmox are nevertheless repected. The interface also got an IPv6 address, I don't know why (see `enableIPv6 = false`).
-Also I don't know why I must disable resolved. The default value is false, but when you missed the deactivation, it will be enabled.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

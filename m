@@ -1,15 +1,24 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_16.libunwind: fix aarch64-android build
-Date: Sun, 24 Aug 2025 15:59:54 +0000
-Message-ID: <321586.c3218205527@nixpkgs.nixlore.dev>
-In-Reply-To: <321586@nixpkgs.nixlore.dev>
-References: <321586@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Dwservice agent
+Date: Tue, 02 Sep 2025 15:27:40 +0000
+Message-ID: <321934.c3245822775@nixpkgs.nixlore.dev>
+In-Reply-To: <321934@nixpkgs.nixlore.dev>
+References: <321934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321586#issuecomment-3218205527
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321934#issuecomment-3245822775
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libunwind part of this is still relevant, though it may not be what we want to do because it doesn't work with `pkgsCross.aarch64-android.hello` as seen above. https://github.com/NixOS/nixpkgs/issues/431479
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

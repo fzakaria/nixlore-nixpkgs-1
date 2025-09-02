@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pam-fprint-grosshack
-Date: Tue, 02 Sep 2025 15:24:55 +0000
-Message-ID: <395807.c3245811440@nixpkgs.nixlore.dev>
-In-Reply-To: <395807@nixpkgs.nixlore.dev>
-References: <395807@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cebra
+Date: Tue, 02 Sep 2025 15:24:56 +0000
+Message-ID: <395603.c3245811515@nixpkgs.nixlore.dev>
+In-Reply-To: <395603@nixpkgs.nixlore.dev>
+References: <395603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395807#issuecomment-3245811440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395603#issuecomment-3245811515
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

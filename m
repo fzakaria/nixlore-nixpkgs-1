@@ -1,29 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] grafanaPlugins: fix update script/add some interesting data source plugins
-Date: Tue, 02 Sep 2025 13:05:33 +0000
-Message-ID: <288642.rc2316035075@nixpkgs.nixlore.dev>
-In-Reply-To: <288642.patch.31483e284748@nixpkgs.nixlore.dev>
-References: <288642@nixpkgs.nixlore.dev> <288642.patch.31483e284748@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fzf-bluetooth
+Date: Tue, 02 Sep 2025 15:28:36 +0000
+Message-ID: <288924.c3245826508@nixpkgs.nixlore.dev>
+In-Reply-To: <288924@nixpkgs.nixlore.dev>
+References: <288924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288642#discussion_r2316035075
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288924#issuecomment-3245826508
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh b/pkgs/servers/monitoring/grafana/plugins/update-grafana-plugin.sh
-> @@ -1,8 +1,46 @@
-> [...]
-> +    # operation of this script.)
-> +    update-source-version $system "grafanaPlugins.${plugin_name}" $RANDOM "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
-> +    update-source-version $system "grafanaPlugins.${plugin_name}" "$latest_version" "$hash"
-> +}
-> +
-> +if echo "$api_response" | jq -e .packages.any > /dev/null; then
-> +    # the package contains an "any" package, so there should be only one zipHash.
-> +    update "any"
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-IDK if this is the right approach.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-For example https://github.com/NixOS/nixpkgs/pull/435531 has an `any` attribute now. But I looked at it and it just contains the binaries for all platforms. which makes the plugin kind of big.   But the update script fails to update the old hashes that were already in place :/
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

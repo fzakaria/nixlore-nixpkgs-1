@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Terasology
-Date: Tue, 02 Sep 2025 15:28:47 +0000
-Message-ID: <279006.c3245827243@nixpkgs.nixlore.dev>
-In-Reply-To: <279006@nixpkgs.nixlore.dev>
-References: <279006@nixpkgs.nixlore.dev>
+Subject: Re: Package request: realvnc-vnc-server
+Date: Tue, 02 Sep 2025 15:28:48 +0000
+Message-ID: <278897.c3245827313@nixpkgs.nixlore.dev>
+In-Reply-To: <278897@nixpkgs.nixlore.dev>
+References: <278897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279006#issuecomment-3245827243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278897#issuecomment-3245827313
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

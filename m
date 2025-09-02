@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Triggercmd
-Date: Tue, 02 Sep 2025 15:29:01 +0000
-Message-ID: <266862.c3245828096@nixpkgs.nixlore.dev>
-In-Reply-To: <266862@nixpkgs.nixlore.dev>
-References: <266862@nixpkgs.nixlore.dev>
+Subject: Re: Package request: scanlogd
+Date: Tue, 02 Sep 2025 15:29:02 +0000
+Message-ID: <266726.c3245828146@nixpkgs.nixlore.dev>
+In-Reply-To: <266726@nixpkgs.nixlore.dev>
+References: <266726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266862#issuecomment-3245828096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266726#issuecomment-3245828146
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

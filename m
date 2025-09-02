@@ -1,15 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpu-screen-recorder-ui: init at 1.12.2
-Date: Sun, 17 Aug 2025 18:35:52 +0000
-Message-ID: <369574.c3194575362@nixpkgs.nixlore.dev>
-In-Reply-To: <369574@nixpkgs.nixlore.dev>
-References: <369574@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gpu-screen-recorder-ui
+Date: Tue, 02 Sep 2025 15:25:48 +0000
+Message-ID: <369558.c3245814714@nixpkgs.nixlore.dev>
+In-Reply-To: <369558@nixpkgs.nixlore.dev>
+References: <369558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#issuecomment-3194575362
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369558#issuecomment-3245814714
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for diving into that. I was wondering if it was just me with the portal issue. Everything's working for me again after the above changes. (ignore my own changes) https://github.com/keenanweaver/nix-config/commit/cdced9635fa70cd8ca098f47be0fd1e5c072ebe8
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

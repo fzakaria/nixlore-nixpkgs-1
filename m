@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: materialyoucolor-python
+Subject: Re: Package request: scverse packages
 Date: Tue, 02 Sep 2025 15:27:53 +0000
-Message-ID: <313099.c3245823550@nixpkgs.nixlore.dev>
-In-Reply-To: <313099@nixpkgs.nixlore.dev>
-References: <313099@nixpkgs.nixlore.dev>
+Message-ID: <313389.c3245823497@nixpkgs.nixlore.dev>
+In-Reply-To: <313389@nixpkgs.nixlore.dev>
+References: <313389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313099#issuecomment-3245823550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313389#issuecomment-3245823497
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

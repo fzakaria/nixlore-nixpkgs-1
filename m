@@ -1,15 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_haskell.compiler.ghc981:_build_stage_2_compiler?= =?utf-8?q?_for_=E2=80=9Cnative_cross=E2=80=9D?=
-Date: Mon, 04 Aug 2025 16:51:02 +0000
-Message-ID: <283773.c3151535923@nixpkgs.nixlore.dev>
-In-Reply-To: <283773@nixpkgs.nixlore.dev>
-References: <283773@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ungoogled-chromium for macOS
+Date: Tue, 02 Sep 2025 15:28:42 +0000
+Message-ID: <283884.c3245826886@nixpkgs.nixlore.dev>
+In-Reply-To: <283884@nixpkgs.nixlore.dev>
+References: <283884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283773#issuecomment-3151535923
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283884#issuecomment-3245826886
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This actually has no effect, see #430983.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

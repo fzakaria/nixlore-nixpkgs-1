@@ -1,15 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: Skip tests that are flaky on ZFS-backed NFS filesystems
-Date: Mon, 01 Sep 2025 13:18:56 +0000
-Message-ID: <416474.merged.1756732736@nixpkgs.nixlore.dev>
-In-Reply-To: <416474@nixpkgs.nixlore.dev>
-References: <416474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.mkEUI64Suffix: init
+Date: Tue, 02 Sep 2025 16:20:17 +0000
+Message-ID: <416086.rc2316586218@nixpkgs.nixlore.dev>
+In-Reply-To: <416086.patch.d24f103572bc@nixpkgs.nixlore.dev>
+References: <416086@nixpkgs.nixlore.dev> <416086.patch.d24f103572bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416474
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416086#discussion_r2316586218
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 53a5c1162969f5b6a103a53ac538897053129336.
+> diff --git a/lib/network/default.nix b/lib/network/default.nix
+> @@ -45,5 +45,39 @@ in
+> [...]
+> +      ```
+> +
+> +      # Argumemts
+> +
+> +      mac
+> +      : The MAC address (may contain these delimiters: `:`, `-` or `.` but it's not necessary)
+> +    */
+> +    mkEUI64Suffix =
+
+Please add a test case to https://github.com/NixOS/nixpkgs/blob/master/lib/tests/network.sh

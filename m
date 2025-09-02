@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: microsoft-azurevpnclient
-Date: Tue, 02 Sep 2025 15:26:28 +0000
-Message-ID: <355286.c3245817215@nixpkgs.nixlore.dev>
-In-Reply-To: <355286@nixpkgs.nixlore.dev>
-References: <355286@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `panda3ds`
+Date: Tue, 02 Sep 2025 15:26:30 +0000
+Message-ID: <355285.c3245817385@nixpkgs.nixlore.dev>
+In-Reply-To: <355285@nixpkgs.nixlore.dev>
+References: <355285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355286#issuecomment-3245817215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355285#issuecomment-3245817385
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

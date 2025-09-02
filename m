@@ -1,17 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Sat, 30 Aug 2025 11:47:53 +0000
-Message-ID: <323144.c3239211631@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rust: make pkgsCross.wasi32.rustPlatform.buildRustPackage work
+Date: Tue, 02 Sep 2025 09:09:54 +0000
+Message-ID: <323161.c3244472916@nixpkgs.nixlore.dev>
+In-Reply-To: <323161@nixpkgs.nixlore.dev>
+References: <323161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-3239211631
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#issuecomment-3244472916
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@t-monaghan, @iedame, invited. Welcome to the team!
-
-@jonhermansen, I do think reviewing and testing PRs is the most helpful thing to do. Tackling issues would be the next step. Beyond that you could shadow Randy and Emily to see what Darwin-Core gets up to.
+This is a time sink I can't see myself working on in the near future. It's not quite in line with nixpkgs goals, and if I'd be looking to make something of practical value, I'd look for wali these days.

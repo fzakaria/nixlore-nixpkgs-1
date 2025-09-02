@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_exodus_25.9.2_=E2=86=92_25.13.6?=
-Date: Fri, 01 Aug 2025 08:55:33 +0000
-Message-ID: <400985.closed.1754038533@nixpkgs.nixlore.dev>
-In-Reply-To: <400985@nixpkgs.nixlore.dev>
-References: <400985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: pkgs.zfs -> config.boot.zfs.package
+Date: Tue, 02 Sep 2025 14:31:46 +0000
+Message-ID: <401016.r3176847559@nixpkgs.nixlore.dev>
+In-Reply-To: <401016@nixpkgs.nixlore.dev>
+References: <401016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400985
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401016#pullrequestreview-3176847559
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

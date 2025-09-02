@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Tockler
-Date: Tue, 02 Sep 2025 15:26:03 +0000
-Message-ID: <365346.c3245815696@nixpkgs.nixlore.dev>
-In-Reply-To: <365346@nixpkgs.nixlore.dev>
-References: <365346@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `lada`
+Date: Tue, 02 Sep 2025 15:26:04 +0000
+Message-ID: <365074.c3245815774@nixpkgs.nixlore.dev>
+In-Reply-To: <365074@nixpkgs.nixlore.dev>
+References: <365074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365346#issuecomment-3245815696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365074#issuecomment-3245815774
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

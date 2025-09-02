@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: stackstac
-Date: Tue, 02 Sep 2025 15:31:27 +0000
-Message-ID: <389435.closed.1756827087@nixpkgs.nixlore.dev>
-In-Reply-To: <389435@nixpkgs.nixlore.dev>
-References: <389435@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pulsemeeter
+Date: Tue, 02 Sep 2025 15:31:28 +0000
+Message-ID: <389385.closed.1756827088@nixpkgs.nixlore.dev>
+In-Reply-To: <389385@nixpkgs.nixlore.dev>
+References: <389385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389385
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

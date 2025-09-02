@@ -1,37 +1,24 @@
-From: "maxbol" <maxbol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clangd can't find stdlib headers when run in darwin stdenv
-Date: Tue, 02 Sep 2025 08:12:05 +0000
-Message-ID: <354768.c3244267854@nixpkgs.nixlore.dev>
-In-Reply-To: <354768@nixpkgs.nixlore.dev>
-References: <354768@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `sheepit-client`
+Date: Tue, 02 Sep 2025 15:26:31 +0000
+Message-ID: <354832.c3245817525@nixpkgs.nixlore.dev>
+In-Reply-To: <354832@nixpkgs.nixlore.dev>
+References: <354832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354768#issuecomment-3244267854
-X-GitHub-Login: maxbol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354832#issuecomment-3245817525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
->     devShells = forAllSystems (
->       system: let
->         pkgs = nixpkgs.legacyPackages.${system};
->       in {
->         default = pkgs.mkShell {
->           nativeBuildInputs = [
->             pkgs.clang_20
->             pkgs.clang-tools
->             pkgs.lldb
->             pkgs.cmake
->             pkgs.pkg-config
->             pkgs.criterion.dev
->           ];
->         };
->       }
->     );
->   };
-> }
-> 
-> ```
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-Not sure if related but I put clang-tools in packages, not nativeBuildInputs.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

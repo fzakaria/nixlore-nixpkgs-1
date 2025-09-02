@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: zmk-studio
-Date: Tue, 02 Sep 2025 15:26:38 +0000
-Message-ID: <352442.c3245817995@nixpkgs.nixlore.dev>
-In-Reply-To: <352442@nixpkgs.nixlore.dev>
-References: <352442@nixpkgs.nixlore.dev>
+Subject: Re: Package request: commet-chat
+Date: Tue, 02 Sep 2025 15:26:39 +0000
+Message-ID: <352315.c3245818131@nixpkgs.nixlore.dev>
+In-Reply-To: <352315@nixpkgs.nixlore.dev>
+References: <352315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352442#issuecomment-3245817995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352315#issuecomment-3245818131
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

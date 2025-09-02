@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: BlackBeard
-Date: Tue, 02 Sep 2025 16:25:46 +0000
-Message-ID: <367885.c3246019488@nixpkgs.nixlore.dev>
-In-Reply-To: <367885@nixpkgs.nixlore.dev>
-References: <367885@nixpkgs.nixlore.dev>
+Subject: Re: Package request: managerio
+Date: Tue, 02 Sep 2025 16:25:47 +0000
+Message-ID: <367590.c3246019553@nixpkgs.nixlore.dev>
+In-Reply-To: <367590@nixpkgs.nixlore.dev>
+References: <367590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367885#issuecomment-3246019488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367590#issuecomment-3246019553
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

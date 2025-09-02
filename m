@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bibisco
-Date: Tue, 02 Sep 2025 15:27:00 +0000
-Message-ID: <345028.c3245819629@nixpkgs.nixlore.dev>
-In-Reply-To: <345028@nixpkgs.nixlore.dev>
-References: <345028@nixpkgs.nixlore.dev>
+Subject: Re: Package request: panoramax-cli
+Date: Tue, 02 Sep 2025 15:27:01 +0000
+Message-ID: <344741.c3245819786@nixpkgs.nixlore.dev>
+In-Reply-To: <344741@nixpkgs.nixlore.dev>
+References: <344741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345028#issuecomment-3245819629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344741#issuecomment-3245819786
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

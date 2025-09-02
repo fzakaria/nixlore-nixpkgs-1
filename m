@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: boost-test
-Date: Tue, 02 Sep 2025 15:26:14 +0000
-Message-ID: <362051.c3245816344@nixpkgs.nixlore.dev>
-In-Reply-To: <362051@nixpkgs.nixlore.dev>
-References: <362051@nixpkgs.nixlore.dev>
+Subject: Re: Package request: osu-wine
+Date: Tue, 02 Sep 2025 15:26:16 +0000
+Message-ID: <361617.c3245816409@nixpkgs.nixlore.dev>
+In-Reply-To: <361617@nixpkgs.nixlore.dev>
+References: <361617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362051#issuecomment-3245816344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361617#issuecomment-3245816409
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Graphite
-Date: Tue, 02 Sep 2025 15:26:54 +0000
-Message-ID: <346762.c3245819074@nixpkgs.nixlore.dev>
-In-Reply-To: <346762@nixpkgs.nixlore.dev>
-References: <346762@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vimPlugins.nvim-treesitter-parsers.c3
+Date: Tue, 02 Sep 2025 15:26:56 +0000
+Message-ID: <346719.c3245819173@nixpkgs.nixlore.dev>
+In-Reply-To: <346719@nixpkgs.nixlore.dev>
+References: <346719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346762#issuecomment-3245819074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346719#issuecomment-3245819173
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

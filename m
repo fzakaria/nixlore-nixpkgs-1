@@ -1,15 +1,19 @@
-From: "Andy3153" <Andy3153@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beammp-launcher: init at 2.4.0
-Date: Tue, 02 Sep 2025 10:42:59 +0000
-Message-ID: <413940.c3244786737@nixpkgs.nixlore.dev>
-In-Reply-To: <413940@nixpkgs.nixlore.dev>
-References: <413940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: hardcode pname values
+Date: Wed, 03 Sep 2025 12:48:52 +0000
+Message-ID: <413658.r3180507007@nixpkgs.nixlore.dev>
+In-Reply-To: <413658@nixpkgs.nixlore.dev>
+References: <413658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413940#issuecomment-3244786737
-X-GitHub-Login: Andy3153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413658#pullrequestreview-3180507007
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright. Will create a new PR in a couple of hours.
+Changes requested.
+
+I've left a comment on https://github.com/NixOS/nixpkgs/pull/413658/files#r2124471219, but I haven't received a response from the author.
+
+I clarify the blocking state for [this policy](https://github.com/NixOS/nixpkgs/commit/0ba05751f984c92083b936c2dc321be76c9b80e3).

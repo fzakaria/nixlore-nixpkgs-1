@@ -1,29 +1,25 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tenacity: 9.1.2 -> 9.1.4
-Date: Tue, 02 Sep 2025 11:30:16 +0000
-Message-ID: <403127.c3244933043@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 05:20:02 +0000
+Message-ID: <403127.c3247721952@nixpkgs.nixlore.dev>
 In-Reply-To: <403127@nixpkgs.nixlore.dev>
 References: <403127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403127#issuecomment-3244933043
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403127#issuecomment-3247721952
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pretix:
-```python
-= 1 failed, 5553 passed, 18 skipped, 1 xfailed, 154 warnings, 3 rerun in 48.38s =
-FAILED src/tests/api/test_orders.py::test_orderposition_detail - AssertionError: assert {'addon_to': ... 'Peter', ...} == {'id': 1, 'or...gi...
-E         Differing items:
-E         {'print_logs': [{'datetime': '2017-12-01T12:00:00Z', 'device_id': -1, 'id': 1, 'info': {'cashier': 1234}, ...}]} != {'print_logs': [{'datetime': '2017-12-01T12:00:00Z', 'device_id': 1, 'id': 1, 'info': {'cashier': 1234}, ...}]}
-```
+That's odd. There are 3 changes here, essentially:
 
-swh-journal:
-```python
-============= 1 failed, 60 passed, 1 warning in 228.38s (0:03:48) ==============
-FAILED swh/journal/tests/test_kafka_writer.py::test_kafka_writer_delete - AssertionError: assert {'author': {'email': b'', 'fullname': b'foo', 'name': b'foo'}, 'date': {'offset_bytes': b'+0200', 'timestamp': {'micro...': 1234567890}}, 'id': b'\x80Y\xdcN\x17\xfc\xd0\xe5\x1c\xa3\xbc\xd6\xb8\x0fEw\xd2\x81\xfd\x08', 'message': b'foo', ...} is None
-```
+- Changes to `meta`, these should not influence the build whatsoever.
+- Changes to Python version, minimum changed from 3.6 to 3.9 (to reflect upstream), this should also make no difference.
+- Fetch from GitHub instead of PyPI. This is the likely culprit.
 
-All other x86_64-linux issues are already failing on hydra or depend on failed things
+I'll have a look when I find the time, but it seems like the source tarball published to PyPI might be different than the sources published to GitHub? Or else I'm not sure what could be causing downstream dependencies to break. Maybe they have a custom publish script or something, will need to have a look.
+
+Alternatively, I could separate the fetch-from-github changes from the rest to have the safe bits merged and then continue to work on the GitHub-build, if you prefer that way. If not I'll just hold on to this PR a bit more.
+
+Thanks for the review! (I should have re-run the build myself, sorry.)

@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] turnon: 2.6.3 -> 2.7.4
-Date: Wed, 03 Sep 2025 16:22:47 +0000
-Message-ID: <412512.rc2319488321@nixpkgs.nixlore.dev>
-In-Reply-To: <412512.patch.b2883552a7dc@nixpkgs.nixlore.dev>
-References: <412512@nixpkgs.nixlore.dev> <412512.patch.b2883552a7dc@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 18:30:59 +0000
+Message-ID: <412512.c3250319370@nixpkgs.nixlore.dev>
+In-Reply-To: <412512@nixpkgs.nixlore.dev>
+References: <412512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412512#discussion_r2319488321
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412512#issuecomment-3250319370
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/turnon/package.nix b/pkgs/by-name/tu/turnon/package.nix
-> @@ -48,20 +55,23 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -      mkdir -p "$out/share/glib-2.0/schemas"
-> -      cp "schemas/gschemas.compiled" "$out/share/glib-2.0/schemas"
-> -    '';
-> +  postPatch = ''
-> +    substituteInPlace justfile \
-> +        --replace-fail "version := \`git describe\`" "version := \"${version}\"" \
-> +        --replace-fail "DESTPREFIX := '/app'" "DESTPREFIX := '$out'" \
-> +        --replace-fail "just --list" "just compile"
+## `nixpkgs-review` result
 
-please document what this final replacement does and why it is needed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 412512`
+Commit: `b2883552a7dc8e99d13462a44a21f5cb4785a9d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- turnon

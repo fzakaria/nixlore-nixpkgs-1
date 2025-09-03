@@ -1,29 +1,42 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] intel-npu-driver: init at 1.26.0
-Date: Wed, 03 Sep 2025 14:11:01 +0000
-Message-ID: <382756.rc2319115293@nixpkgs.nixlore.dev>
-In-Reply-To: <382756.patch.27a07b0ca9c4@nixpkgs.nixlore.dev>
-References: <382756@nixpkgs.nixlore.dev> <382756.patch.27a07b0ca9c4@nixpkgs.nixlore.dev>
+Date: Wed, 03 Sep 2025 14:11:51 +0000
+Message-ID: <382756.rc2319117709@nixpkgs.nixlore.dev>
+In-Reply-To: <382756.patch.9486d5ee384e@nixpkgs.nixlore.dev>
+References: <382756@nixpkgs.nixlore.dev> <382756.patch.9486d5ee384e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382756#discussion_r2319115293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382756#discussion_r2319117709
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-npu-driver/package.nix b/pkgs/by-name/in/intel-npu-driver/package.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/nixos/modules/hardware/cpu/intel-npu.nix b/nixos/modules/hardware/cpu/intel-npu.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "intel-npu-driver";
-> +  version = "1.23.0";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "intel";
-> +    repo = "linux-npu-driver";
-> +    rev = "v${version}";
+> +    hardware.firmware = [ pkgs.intel-npu-driver.firmware ];
+> +    hardware.graphics.extraPackages = [ pkgs.intel-npu-driver ];
+> +    environment.systemPackages = [
+> +      pkgs.intel-npu-driver.validation
+> +      pkgs.level-zero
+> +    ];
+> +  };
 
 ```suggestion
-    tag = "v${version}";
+  config = lib.mkIf cfg.enable {
+    environment.systemPackages = [
+      pkgs.intel-npu-driver.validation
+      pkgs.level-zero
+    ];
+
+    hardware ={
+      firmware = [ pkgs.intel-npu-driver.firmware ];
+      graphics = {
+        enable = true;
+        extraPackages = [ pkgs.intel-npu-driver ];
+      }:
+    };
+  };
 ```

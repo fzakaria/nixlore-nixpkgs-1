@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: spliit
-Date: Tue, 02 Sep 2025 15:31:22 +0000
-Message-ID: <392139.closed.1756827082@nixpkgs.nixlore.dev>
-In-Reply-To: <392139@nixpkgs.nixlore.dev>
-References: <392139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshd: fewer empty lines in generated config
+Date: Wed, 03 Sep 2025 15:29:10 +0000
+Message-ID: <392527.c3249735427@nixpkgs.nixlore.dev>
+In-Reply-To: <392527@nixpkgs.nixlore.dev>
+References: <392527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392139
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392527#issuecomment-3249735427
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+bump for review/merge

@@ -1,19 +1,22 @@
-From: "bmrips" <bmrips@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fzf-tab-completion: init at 0-unstable-2026-01-31
-Date: Wed, 27 Aug 2025 07:37:42 +0000
-Message-ID: <403580.c3227132513@nixpkgs.nixlore.dev>
-In-Reply-To: <403580@nixpkgs.nixlore.dev>
-References: <403580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/device-tree: support out-of-tree device
+Date: Wed, 03 Sep 2025 12:46:18 +0000
+Message-ID: <403746.rc2318865024@nixpkgs.nixlore.dev>
+In-Reply-To: <403746.patch.e3a44d2e9fa3@nixpkgs.nixlore.dev>
+References: <403746@nixpkgs.nixlore.dev> <403746.patch.e3a44d2e9fa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403580#issuecomment-3227132513
-X-GitHub-Login: bmrips
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403746#discussion_r2318865024
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> similarly we can add basic tests for other shells, python, and node too.
+> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+> @@ -769,6 +769,16 @@ in
+>          '';
+>        };
+>  
+> +      loadDeviceTree = mkOption {
 
-Thanks for the fixes! It was my first time writing NixOS tests.
-
-It turned out though that the tests pass independent of whether fzf-tab-completion is enabled or not because the builtin completion mechanisms handle it equally well. Currently, I can not imagine a test that fails with the builtin completion and succeeds with fzf-tab-completion.
+I suggest instead renaming the existing `boot.loader.systemd-boot.installDeviceTree` to `boot.loader.efi.installDeviceTree` and reusing that here (as done in the first commit of https://github.com/NixOS/nixpkgs/pull/439700).

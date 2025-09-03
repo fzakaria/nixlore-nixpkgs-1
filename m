@@ -1,17 +1,27 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_dcp9020cdw_1.1.2_=E2=86=92_1.1.4?=
-Date: Tue, 02 Sep 2025 00:12:02 +0000
-Message-ID: <417380.c3243435585@nixpkgs.nixlore.dev>
-In-Reply-To: <417380@nixpkgs.nixlore.dev>
-References: <417380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libkrun-efi: init at 1.15.1, krunkit: init at 1.0.0 (Supersedes #416870)
+Date: Wed, 03 Sep 2025 00:40:42 +0000
+Message-ID: <417062.rc2317484482@nixpkgs.nixlore.dev>
+In-Reply-To: <417062.patch.a8464be051fe@nixpkgs.nixlore.dev>
+References: <417062@nixpkgs.nixlore.dev> <417062.patch.a8464be051fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417380#issuecomment-3243435585
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417062#discussion_r2317484482
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't forget to tag package maintainers otherwise they won't see your issue :) 
+> diff --git a/pkgs/by-name/li/libkrun-efi/package.nix b/pkgs/by-name/li/libkrun-efi/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    maintainers = with lib.maintainers; [ quinneden ];
+> +    platforms = [ "aarch64-darwin" ];
+> +  };
+> +
+> +  passthru = {
+> +    tests = {
+> +      withoutGpu = libkrun-efi.override { withGpu = false; };
+> +      inherit virglrenderer;
 
-@pshirshov
+what does this test case add to what building the libkrun-efi package wouldn't already cover? isn't it just the same dependency derivation? This being present here makes running tests without explicit system specified end up building virglrenderer for x86_64-darwin, which is wrong since the main derivation is aarch64 only.

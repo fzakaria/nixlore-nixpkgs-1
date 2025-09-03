@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Reminders
-Date: Tue, 02 Sep 2025 15:32:08 +0000
-Message-ID: <363681.closed.1756827128@nixpkgs.nixlore.dev>
-In-Reply-To: <363681@nixpkgs.nixlore.dev>
-References: <363681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.piper-tts: init at 2023.11.14-2
+Date: Wed, 03 Sep 2025 03:33:28 +0000
+Message-ID: <363829.closed.1756870408@nixpkgs.nixlore.dev>
+In-Reply-To: <363829@nixpkgs.nixlore.dev>
+References: <363829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363681
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363829
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.

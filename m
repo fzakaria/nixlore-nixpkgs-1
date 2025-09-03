@@ -2,14 +2,14 @@ From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] caddy: added support for plugin alias handling
 Date: Wed, 03 Sep 2025 09:09:46 +0000
-Message-ID: <417247.c3248373774@nixpkgs.nixlore.dev>
+Message-ID: <417247.closed.1756890586@nixpkgs.nixlore.dev>
 In-Reply-To: <417247@nixpkgs.nixlore.dev>
 References: <417247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417247#issuecomment-3248373774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417247
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-completed in #433072
+Closed without merging.

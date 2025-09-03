@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `emulicious`
-Date: Tue, 02 Sep 2025 15:32:32 +0000
-Message-ID: <351003.closed.1756827152@nixpkgs.nixlore.dev>
-In-Reply-To: <351003@nixpkgs.nixlore.dev>
-References: <351003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noriskclient-launcher: init at 0.5.16
+Date: Wed, 03 Sep 2025 05:06:52 +0000
+Message-ID: <350966.closed.1756876012@nixpkgs.nixlore.dev>
+In-Reply-To: <350966@nixpkgs.nixlore.dev>
+References: <350966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351003
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350966
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.

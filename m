@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskell.compiler.ghc902: remove at 9.0.2
-Date: Thu, 04 Sep 2025 18:32:58 +0000
-Message-ID: <381265.rc2323109287@nixpkgs.nixlore.dev>
+Date: Thu, 04 Sep 2025 18:54:02 +0000
+Message-ID: <381265.rc2323173762@nixpkgs.nixlore.dev>
 In-Reply-To: <381265.rc2322125615@nixpkgs.nixlore.dev>
 References: <381265@nixpkgs.nixlore.dev> <381265.rc2322125615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381265#discussion_r2323109287
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381265#discussion_r2323173762
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            bb.packages.ghc902
 > +            bb.packages.ghc8107
 
-Though it's doubtful whether it is actually working right now: https://github.com/NixOS/nixpkgs/pull/282591
+I see. Given that we have no chance of supporting this bootstrap, I think, it should be fine to drop.

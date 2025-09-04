@@ -1,15 +1,17 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openwebrx: 1.2.2 -> 1.2.82, switch to github.com/luarvique fork
-Date: Sun, 31 Aug 2025 13:14:53 +0000
-Message-ID: <401555.c3240139861@nixpkgs.nixlore.dev>
-In-Reply-To: <401555@nixpkgs.nixlore.dev>
-References: <401555@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: COSMIC tests failing on `aarch64-linux`
+Date: Thu, 04 Sep 2025 14:01:51 +0000
+Message-ID: <401485.c3253885504@nixpkgs.nixlore.dev>
+In-Reply-To: <401485@nixpkgs.nixlore.dev>
+References: <401485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401555#issuecomment-3240139861
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401485#issuecomment-3253885504
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to be rebased on  #432006
+Mm that is odd as it builds for me in Hydra:
+
+https://hydra.ahoneybun.net/eval/62#tabs-still-succeed

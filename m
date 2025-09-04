@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vintagestory depends on insecure package dotnet-runtime-wrapped-7.0.20
-Date: Mon, 25 Aug 2025 19:44:39 +0000
-Message-ID: <360384.c3221526202@nixpkgs.nixlore.dev>
-In-Reply-To: <360384@nixpkgs.nixlore.dev>
-References: <360384@nixpkgs.nixlore.dev>
+Subject: Re: GHAs sometimes fail to fetch the repo
+Date: Thu, 04 Sep 2025 10:25:44 +0000
+Message-ID: <360271.c3252983501@nixpkgs.nixlore.dev>
+In-Reply-To: <360271@nixpkgs.nixlore.dev>
+References: <360271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360384#issuecomment-3221526202
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360271#issuecomment-3252983501
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The insecure package warning is fixed by switching to a RC in https://github.com/NixOS/nixpkgs/pull/436539
+This is not a problem anymore, today.

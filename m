@@ -1,17 +1,27 @@
 From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] palera1n: init at 2.0.2
-Date: Thu, 04 Sep 2025 16:33:06 +0000
-Message-ID: <394580.c3254538573@nixpkgs.nixlore.dev>
-In-Reply-To: <394580@nixpkgs.nixlore.dev>
-References: <394580@nixpkgs.nixlore.dev>
+Date: Thu, 04 Sep 2025 16:41:57 +0000
+Message-ID: <394580.rc2322769551@nixpkgs.nixlore.dev>
+In-Reply-To: <394580.rc2134988874@nixpkgs.nixlore.dev>
+References: <394580@nixpkgs.nixlore.dev> <394580.rc2134988874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394580#issuecomment-3254538573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394580#discussion_r2322769551
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also there's issue when running due to `udev` rules that need to be in the system or the tool itself need to run with elevated privileges to access the USB.
+> diff --git a/pkgs/by-name/pa/palera1n/package.nix b/pkgs/by-name/pa/palera1n/package.nix
+> @@ -0,0 +1,165 @@
+> [...]
+> +  ramdisk-dmg = fetchurl {
+> +    url = "https://cdn.nickchan.lol/palera1n/c-rewrite/deps/ramdisk.dmg";
+> +    hash = "sha256-OekH2XOrdySJLcejyUkB7k9z34PMrHw0Ir8+TR7dTTg=";
+> +  };
+> +
+> +  binpack-dmg = fetchurl {
+> +    url = "https://cdn.nickchan.lol/palera1n/c-rewrite/deps/binpack.dmg";
+> +    hash = "sha256-lmcjseDY3zL0qGdMP5FriDKVK/ctP2ePvAOQsNIb9T4=";
 
-you can include udev rules yourself, i did https://github.com/NixOS/nixpkgs/pull/434907 recently with such thing
+I'm unsure if ryan-tm automatically PRs when there is a change or if a `passthru.updateScript` would work.

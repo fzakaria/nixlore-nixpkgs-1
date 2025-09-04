@@ -1,22 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sby: cleanup
-Date: Thu, 04 Sep 2025 03:45:55 +0000
-Message-ID: <422446.r3183316566@nixpkgs.nixlore.dev>
+Date: Thu, 04 Sep 2025 08:16:48 +0000
+Message-ID: <422446.merged.1756973808@nixpkgs.nixlore.dev>
 In-Reply-To: <422446@nixpkgs.nixlore.dev>
 References: <422446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422446#pullrequestreview-3183316566
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422446
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-```
-/.cache/nixpkgs-review/pr-422446/nixpkgs]$ nix-build -A sby
-/nix/store/i24vwkw6irb1mycyzjdb5w83fi1jpdpk-sby-0.56
-```
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as b4562d5dc0bbd4caaa030f6c9ada2533bf883c02.

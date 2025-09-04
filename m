@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskell.compiler.ghc902: remove at 9.0.2
-Date: Thu, 04 Sep 2025 18:58:37 +0000
-Message-ID: <381265.rc2323188133@nixpkgs.nixlore.dev>
+Date: Thu, 04 Sep 2025 19:22:35 +0000
+Message-ID: <381265.rc2323253939@nixpkgs.nixlore.dev>
 In-Reply-To: <381265.rc2322125615@nixpkgs.nixlore.dev>
 References: <381265@nixpkgs.nixlore.dev> <381265.rc2322125615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381265#discussion_r2323188133
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381265#discussion_r2323253939
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            bb.packages.ghc902
 > +            bb.packages.ghc8107
 
-Following the links in the comment above:
-
-> Building with 9.2 is broken due to
-> https://gitlab.haskell.org/ghc/ghc/-/issues/21914
-> Use 8.10 as a workaround where possible to keep bootstrap path short.
-
-I see that this seems to have been resolved back then, so we might be able to bootstrap GHC 9.4.8 from GHC 9.2 instead?
+No this is impossible with the GHC 9.4 make build system which we absolutely need to use. I think the gap can be filled by packaging 9.0.2 bindists, in fact this may have already happened.

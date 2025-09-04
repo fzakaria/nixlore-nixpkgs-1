@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskell.compiler.ghc902: remove at 9.0.2
-Date: Thu, 04 Sep 2025 18:31:08 +0000
-Message-ID: <381265.rc2323103456@nixpkgs.nixlore.dev>
+Date: Thu, 04 Sep 2025 18:32:58 +0000
+Message-ID: <381265.rc2323109287@nixpkgs.nixlore.dev>
 In-Reply-To: <381265.rc2322125615@nixpkgs.nixlore.dev>
 References: <381265@nixpkgs.nixlore.dev> <381265.rc2322125615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381265#discussion_r2323103456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381265#discussion_r2323109287
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            bb.packages.ghc902
 > +            bb.packages.ghc8107
 
-When we remove 8.10.7, ppc64le bootstrap breaks and we may as well remove the 8.6.5 bindist.
+Though it's doubtful whether it is actually working right now: https://github.com/NixOS/nixpkgs/pull/282591

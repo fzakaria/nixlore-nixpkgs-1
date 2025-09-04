@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opentelemetry-cpp: version update and extra configurability
-Date: Wed, 03 Sep 2025 19:10:25 +0000
-Message-ID: <390485.merged.1756926625@nixpkgs.nixlore.dev>
-In-Reply-To: <390485@nixpkgs.nixlore.dev>
-References: <390485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: fix rust-lld wrapper argument quoting
+Date: Thu, 04 Sep 2025 20:07:32 +0000
+Message-ID: <390475.r3187029067@nixpkgs.nixlore.dev>
+In-Reply-To: <390475@nixpkgs.nixlore.dev>
+References: <390475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390485
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390475#pullrequestreview-3187029067
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19b8546130e8d4771ea5ca4d075552f341bc6939.
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>

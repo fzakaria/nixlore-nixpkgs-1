@@ -1,20 +1,18 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/refind: init module
-Date: Fri, 05 Sep 2025 16:19:38 +0000
-Message-ID: <414394.r3189992811@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 16:38:38 +0000
+Message-ID: <414394.c3258990062@nixpkgs.nixlore.dev>
 In-Reply-To: <414394@nixpkgs.nixlore.dev>
 References: <414394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#pullrequestreview-3189992811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414394#issuecomment-3258990062
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would note that nixos VM testing passes.
+Seems to be working! Turns out rEFInd is UEFI only and neither is `efibootmgr`, so it couldn't be installed on a BIOS system. And virt-manager by default creates BIOS VMs, so creating UEFI VMs specifically worked.
 
-```
-[johnrtitor@build01:~]$ nix build github:nixos/nixpkgs/refs/pull/414394/merge#nixosTests.refind --impure --print-out-paths
-/nix/store/c9jdaw3kql004rnbc9jsfnzxii4vgbhh-vm-test-run-refind
-```
+
+https://github.com/user-attachments/assets/9ff999c9-1c66-4299-85c5-f22a23b10c47

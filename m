@@ -1,23 +1,16 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{20,21,git}.compiler-rt: no fmv on aarch64 without libc
-Date: Mon, 01 Sep 2025 16:32:28 +0000
-Message-ID: <409265.rc2314325771@nixpkgs.nixlore.dev>
-In-Reply-To: <409265.rc2278458079@nixpkgs.nixlore.dev>
-References: <409265@nixpkgs.nixlore.dev> <409265.rc2278458079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] zotero{,-beta}: refactor & update
+Date: Fri, 05 Sep 2025 17:06:56 +0000
+Message-ID: <409474.c3259158615@nixpkgs.nixlore.dev>
+In-Reply-To: <409474@nixpkgs.nixlore.dev>
+References: <409474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409265#discussion_r2314325771
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409474#issuecomment-3259158615
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-> @@ -244,6 +244,10 @@ stdenv.mkDerivation (finalAttrs: {
->    ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
->      (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
->    ]
-> +  ++
-> +    lib.optional (useLLVM && stdenv.hostPlatform.isAarch64 && !haveLibc)
-
-Gotcha, so the reason why this is causing a world rebuild is because it's load bearing for the rest of `llvmPackages`. Idk if we're able to make it not load bearing outside of `pkgsLLVM`.
+zotero-beta 8.0 is out with additional linux arm64 platform, can you package it.
+https://forums.zotero.org/discussion/125835/available-for-beta-testing-zotero-for-linux-on-arm64

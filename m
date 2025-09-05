@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Package request] Memorize
-Date: Sat, 30 Aug 2025 07:23:50 +0000
-Message-ID: <407927.closed.1756538630@nixpkgs.nixlore.dev>
-In-Reply-To: <407927@nixpkgs.nixlore.dev>
-References: <407927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
+Date: Fri, 05 Sep 2025 19:23:09 +0000
+Message-ID: <407738.rc2325867614@nixpkgs.nixlore.dev>
+In-Reply-To: <407738.patch.cabe58b6d692@nixpkgs.nixlore.dev>
+References: <407738@nixpkgs.nixlore.dev> <407738.patch.cabe58b6d692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407927
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#discussion_r2325867614
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5633,7 +5633,8 @@ with pkgs;
+>    wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
+>  
+>    rust_1_89 = callPackage ../development/compilers/rust/1_89.nix {
+> -    llvm_20 = llvmPackages_20.libllvm;
+> +    llvm = llvmPackages_20.libllvm;
+> +    llvmPackages = llvmPackages_20;
+
+These should presumably be dropped?

@@ -1,13 +1,13 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Fri, 05 Sep 2025 12:06:45 +0000
-Message-ID: <388463.rc2324917914@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 14:07:16 +0000
+Message-ID: <388463.rc2325204797@nixpkgs.nixlore.dev>
 In-Reply-To: <388463.rc2305115961@nixpkgs.nixlore.dev>
 References: <388463@nixpkgs.nixlore.dev> <388463.rc2305115961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2324917914
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2325204797
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,31 @@ Content-Transfer-Encoding: 8bit
 > +        # the control flow.
 > +        (concatMapAttrsStringSep "\n" (key: value: "  ${key} = ${value}") cfg.pluginSettings)
 
-I'm not quite sure what you mean. I know about the huge if else and the plugin being included below for versions, that's precisely what I meant - that the surrounding plugin section is only included for 2.3 and not for 2.4, even though it seems to be required for 2.4 as well. My interpretation of the error message is that Dovecot doesn't understand `sieve_extensions` outside of a plugin section, but I'm not entirely sure about that.
+oh sorry I see what you mean, [upstream documentation abt 2.3 -> 2.4](https://doc.dovecot.org/2.4.0/installation/upgrade/2.3-to-2.4.html#converted-settings) states that all `plugin` options are now global options
+
+it seems like the sieve page also lists `sieve_extensions` as a global setting: https://doc.dovecot.org/2.4.0/core/plugins/sieve.html#script-storage
+
+on this branch using dovecot 2.4, `doveconf -c dovecot.conf` seems to parse my test config just fine:
+
+```
+[..]
+quota_storage_size = 5G
+sendmail_path = /run/wrappers/bin/sendmail
+sieve_extensions =
+sieve_extensions {
+  fileinto = yes
+}
+sieve_global_extensions =
+sieve_global_extensions {
+  vnd.dovecot.pipe = yes
+  vnd.dovecot.environment = yes
+}
+sieve_pipe_bin_dir = /nix/store/pqs7ql37xw93bihbcaxp3ai7r1ppcyvj-sieve-pipe-bins
+[..]
+```
+
+(are you at nixcon by any chance? that would simplify debugging :p)
+
+***
+
+just noticed that I am using the wrong options for sieve bin dir, `sieve_script_bin_dir` got renamed to `sieve_script_bin_path`, and I'm also not using these options correctly in the RFC 42 PR - added to my TODO list

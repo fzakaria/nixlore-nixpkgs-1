@@ -1,13 +1,13 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Thu, 04 Sep 2025 08:49:33 +0000
-Message-ID: <388463.rc2321316949@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 12:06:45 +0000
+Message-ID: <388463.rc2324917914@nixpkgs.nixlore.dev>
 In-Reply-To: <388463.rc2305115961@nixpkgs.nixlore.dev>
 References: <388463@nixpkgs.nixlore.dev> <388463.rc2305115961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2321316949
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2324917914
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # the control flow.
 > +        (concatMapAttrsStringSep "\n" (key: value: "  ${key} = ${value}") cfg.pluginSettings)
 
-this code is a huge `if 2.4 then ... else ...`, this is the first part -> no surrounding `plugin` for 2.4
-
-below (around line 300) you'll see similar code inside a `plugin` attrs
-
-are you perhaps mixing up the versions?
+I'm not quite sure what you mean. I know about the huge if else and the plugin being included below for versions, that's precisely what I meant - that the surrounding plugin section is only included for 2.3 and not for 2.4, even though it seems to be required for 2.4 as well. My interpretation of the error message is that Dovecot doesn't understand `sieve_extensions` outside of a plugin section, but I'm not entirely sure about that.

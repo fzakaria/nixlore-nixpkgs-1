@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
-Date: Fri, 05 Sep 2025 19:24:47 +0000
-Message-ID: <407738.rc2325870030@nixpkgs.nixlore.dev>
+Date: Fri, 05 Sep 2025 20:01:54 +0000
+Message-ID: <407738.rc2325939039@nixpkgs.nixlore.dev>
 In-Reply-To: <407738.rc2325867614@nixpkgs.nixlore.dev>
 References: <407738@nixpkgs.nixlore.dev> <407738.rc2325867614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#discussion_r2325870030
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#discussion_r2325939039
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    llvm = llvmPackages_20.libllvm;
 > +    llvmPackages = llvmPackages_20;
 
-Why?
+Because it wasn’t there in the previous version, and it pins an old version of LLVM, and the commit description is “rust: track latest LLVM to simplify version bumps”?

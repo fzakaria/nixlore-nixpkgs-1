@@ -1,16 +1,17 @@
-From: "bornav" <bornav@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [25.05] Alt+Arrow suddenly changes TTY
-Date: Sat, 06 Sep 2025 07:19:33 +0000
-Message-ID: <422331.c3261484775@nixpkgs.nixlore.dev>
-In-Reply-To: <422331@nixpkgs.nixlore.dev>
-References: <422331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghcjs: remove at 8.10.7
+Date: Sat, 06 Sep 2025 12:02:45 +0000
+Message-ID: <422342.c3261960782@nixpkgs.nixlore.dev>
+In-Reply-To: <422342@nixpkgs.nixlore.dev>
+References: <422342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422331#issuecomment-3261484775
-X-GitHub-Login: bornav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422342#issuecomment-3261960782
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kde-wayland  latest unstable user here, 
-for me restarting makes the problem appear/disappear, not consistently, but if i reboot 10 times 4 on average will have the alt+arrow key problem
+May be worth it here since we're not just removing a version of GHC, but can be done separately.
+
+Another questions is whether we want to do the removals on master (or staging if not possible) in order to get them into master faster and thus quicker feedback from downstream. We can always merge/cherry pick changes back to haskell-updates (or: into haskell-updates and cherry-pick onto quicker paths, maybe a even better option).

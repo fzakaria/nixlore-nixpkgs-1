@@ -1,15 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: init at 8.4.1
-Date: Sat, 06 Sep 2025 10:40:55 +0000
-Message-ID: <400941.c3261809384@nixpkgs.nixlore.dev>
-In-Reply-To: <400941@nixpkgs.nixlore.dev>
-References: <400941@nixpkgs.nixlore.dev>
+Subject: Re: maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh got broken by Nix 2.25 or 2.26
+Date: Sat, 06 Sep 2025 12:22:43 +0000
+Message-ID: <400784.c3262048932@nixpkgs.nixlore.dev>
+In-Reply-To: <400784@nixpkgs.nixlore.dev>
+References: <400784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400941#issuecomment-3261809384
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400784#issuecomment-3262048932
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For updates to Bazel maintainers team, there's also `ci/OWNERS` file to consider https://github.com/NixOS/nixpkgs/pull/375056#discussion_r2326742205 Haven't touched either yet, probably best be done via separate PR
+Mismatched versions was just a guess on my part, but I never got any further details from anyone else who ran into this, so I guess it's fine to close pending further information.

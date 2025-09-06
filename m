@@ -1,15 +1,15 @@
-From: "mayersj1" <mayersj1@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: basedmypy: hangs on build
-Date: Thu, 04 Sep 2025 16:12:42 +0000
-Message-ID: <401867.c3254458670@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 20:15:19 +0000
+Message-ID: <401867.c3263180742@nixpkgs.nixlore.dev>
 In-Reply-To: <401867@nixpkgs.nixlore.dev>
 References: <401867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401867#issuecomment-3254458670
-X-GitHub-Login: mayersj1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401867#issuecomment-3263180742
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do. Thought they'd all be related.
+Seems like hydra can build this now, so this got magically resolved

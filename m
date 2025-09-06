@@ -1,19 +1,17 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cloudflare-ddns: init at 1.15.1
-Date: Sat, 06 Sep 2025 09:43:49 +0000
-Message-ID: <394668.r3191944914@nixpkgs.nixlore.dev>
-In-Reply-To: <394668@nixpkgs.nixlore.dev>
-References: <394668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cddlc: init at 0.4.2
+Date: Sat, 06 Sep 2025 11:38:21 +0000
+Message-ID: <394873.c3261923637@nixpkgs.nixlore.dev>
+In-Reply-To: <394873@nixpkgs.nixlore.dev>
+References: <394873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394668#pullrequestreview-3191944914
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394873#issuecomment-3261923637
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit messages & PR title need some work too, I think you'll need 3 or 4 commits, something like this:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`maintainers: add shokerplz`
-`cloudflare-ddns: init at 1.15.1` (I suggest using this as PR title too)
-`nixos/cloudflare-ddns: init`
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5840

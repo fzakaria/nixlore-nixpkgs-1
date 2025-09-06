@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
-Date: Fri, 05 Sep 2025 21:59:22 +0000
-Message-ID: <407738.rc2326123250@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 09:09:54 +0000
+Message-ID: <407738.rc2326686420@nixpkgs.nixlore.dev>
 In-Reply-To: <407738.rc2325867614@nixpkgs.nixlore.dev>
 References: <407738@nixpkgs.nixlore.dev> <407738.rc2325867614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#discussion_r2326123250
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#discussion_r2326686420
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    llvm = llvmPackages_20.libllvm;
 > +    llvmPackages = llvmPackages_20;
 
-I'm not sure, I'm about to sleep so I can't think. Let's see what rust maintainers think. Maybe @alyssais would have a good idea?
+Rust should just use our default version of LLVM.

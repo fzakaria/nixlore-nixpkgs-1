@@ -1,22 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.nsd.vscode-epics: init at 1.1.0
-Date: Thu, 04 Sep 2025 09:39:11 +0000
-Message-ID: <355941.rc2321449794@nixpkgs.nixlore.dev>
-In-Reply-To: <355941.patch.c45a3c360458@nixpkgs.nixlore.dev>
-References: <355941@nixpkgs.nixlore.dev> <355941.patch.c45a3c360458@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 11:53:29 +0000
+Message-ID: <355941.r3192412376@nixpkgs.nixlore.dev>
+In-Reply-To: <355941@nixpkgs.nixlore.dev>
+References: <355941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355941#discussion_r2321449794
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355941#pullrequestreview-3192412376
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -16,7 +16,6 @@
->    vscode-utils,
->    zlib,
->  }:
-> -
+Approved.
 
-no need delete
+Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>

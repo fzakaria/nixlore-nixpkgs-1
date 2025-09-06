@@ -1,13 +1,13 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: Allow disabling initial admin user creation on Nextcloud >= 32
-Date: Fri, 05 Sep 2025 09:42:44 +0000
-Message-ID: <418378.rc2324615036@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 10:54:09 +0000
+Message-ID: <418378.rc2326926935@nixpkgs.nixlore.dev>
 In-Reply-To: <418378.rc2324471782@nixpkgs.nixlore.dev>
 References: <418378@nixpkgs.nixlore.dev> <418378.rc2324471782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418378#discussion_r2324615036
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418378#discussion_r2326926935
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          {
 > +            assertion = cfg.config.adminpassFile != null || cfg.config.adminuser == null;
 
-Yes, but this way the error messages are a bit better. I can change it though, as it might be easier to read the code that way :woman_shrugging:
+Fine by me.

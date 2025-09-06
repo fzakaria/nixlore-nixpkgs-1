@@ -1,17 +1,15 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Don't include efivar and efibootmgr if hostPlatform.is32bit
-Date: Fri, 05 Sep 2025 22:59:09 +0000
-Message-ID: <420959.c3259968033@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 00:12:49 +0000
+Message-ID: <420959.c3260105765@nixpkgs.nixlore.dev>
 In-Reply-To: <420959@nixpkgs.nixlore.dev>
 References: <420959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420959#issuecomment-3259968033
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420959#issuecomment-3260105765
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Better would be to fix the code (e.g. using %jd and an (intmax_t) cast), preferably upstream
-
-:white_check_mark: Done: https://github.com/rhboot/efivar/commit/a629c47059e76f971269b76f0f00cee2e991f427
+That patch looks incorrect, as it will truncate 64‐bit `off_t` to 32 bits on 32‐bit platforms, breaking LFS/INO64, something the codebase [explicitly opts into](https://github.com/rhboot/efivar/blob/68daa04654acbe1bbaa17ebfc23c371b39e69c6b/src/include/defaults.mk#L37). I’m surprised it was merged. The `%jd` and `intmax_t` I suggested is the reliable way to accomplish this. I don’t think we should fetch a known‐broken patch.

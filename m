@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] segger-jlink: 810 -> 824, add Darwin support
-Date: Fri, 29 Aug 2025 18:10:25 +0000
-Message-ID: <397211.c3237825144@nixpkgs.nixlore.dev>
-In-Reply-To: <397211@nixpkgs.nixlore.dev>
-References: <397211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrfutil: 7.13.0 -> 8.0.0
+Date: Sat, 06 Sep 2025 13:51:02 +0000
+Message-ID: <397288.closed.1757166662@nixpkgs.nixlore.dev>
+In-Reply-To: <397288@nixpkgs.nixlore.dev>
+References: <397288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397211#issuecomment-3237825144
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397288
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siriobalmelli I haven't seen this build [since April 9](https://github.com/NixOS/nixpkgs/pull/397211#pullrequestreview-2753054483). `nixpkgs-review` doesn't seem to be building it.
-
-How are you building it locally on your machine(s)?
+Closed without merging.

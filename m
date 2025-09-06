@@ -1,17 +1,15 @@
-From: "zyklotomic" <zyklotomic@users.noreply.github.com>
+From: "jonner16" <jonner16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ncu (nsight_compute) fails in finding nsight-compute directory
-Date: Sat, 06 Sep 2025 03:26:31 +0000
-Message-ID: <288059.c3260301003@nixpkgs.nixlore.dev>
+Date: Sat, 06 Sep 2025 03:57:21 +0000
+Message-ID: <288059.c3260386857@nixpkgs.nixlore.dev>
 In-Reply-To: <288059@nixpkgs.nixlore.dev>
 References: <288059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288059#issuecomment-3260301003
-X-GitHub-Login: zyklotomic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288059#issuecomment-3260386857
+X-GitHub-Login: jonner16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonner16  did you symlink to inside `/opt/nvidia`? I couldn't figure out how to have it symlink into the `-bin` directory inside the derivation.
-
-your comment was very helpful for me, was able to get `ncu` working with `/opt/nvidia`, thanks!
+@zyklotomic no I didn't bother. Glad that was helpful!

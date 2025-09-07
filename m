@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: discourage overrideAttrs within Nixpkgs
-Date: Sun, 07 Sep 2025 15:38:45 +0000
-Message-ID: <421201.c3263857782@nixpkgs.nixlore.dev>
-In-Reply-To: <421201@nixpkgs.nixlore.dev>
-References: <421201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu25: init at 25.0.0-beta.34
+Date: Sun, 07 Sep 2025 22:02:22 +0000
+Message-ID: <421377.c3264097216@nixpkgs.nixlore.dev>
+In-Reply-To: <421377@nixpkgs.nixlore.dev>
+References: <421377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421201#issuecomment-3263857782
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421377#issuecomment-3264097216
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would like to merge this at NixCon this week. I encourage anyone who thinks that we should **not** merge it to place an ❌ with the reasons they think we shouldn't do so in the intervening time.
-
-I've asked around at NixCon and gotten exclusively ✅ reactions for the sentiments this PR espouses. Along with the lack of :x: reviews, I've followed through and merged this PR.
+Updated to 25.0.0-beta.34, `aarch64-darwin` is now included. I've marked this as "ready for review".

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xandaaah" <xandaaah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: amdgpud
-Date: Tue, 02 Sep 2025 15:33:37 +0000
-Message-ID: <309631.closed.1756827217@nixpkgs.nixlore.dev>
-In-Reply-To: <309631@nixpkgs.nixlore.dev>
-References: <309631@nixpkgs.nixlore.dev>
+Subject: Re: NixOS installer: Waiting for 1 module(s) timeout
+Date: Sun, 07 Sep 2025 18:43:44 +0000
+Message-ID: <309706.c3263965886@nixpkgs.nixlore.dev>
+In-Reply-To: <309706@nixpkgs.nixlore.dev>
+References: <309706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309631
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309706#issuecomment-3263965886
+X-GitHub-Login: xandaaah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I had the same problem on a Hyper-V VM running NixOS. Disabling Cloudflare WARP fixed it.

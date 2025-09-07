@@ -1,15 +1,15 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unibear: init at 0.4.2
-Date: Sun, 07 Sep 2025 12:34:37 +0000
-Message-ID: <413207.closed.1757248477@nixpkgs.nixlore.dev>
-In-Reply-To: <413207@nixpkgs.nixlore.dev>
-References: <413207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krename: switch to podofo 0.10, adopt, refactor
+Date: Sun, 07 Sep 2025 13:34:45 +0000
+Message-ID: <413435.c3263782242@nixpkgs.nixlore.dev>
+In-Reply-To: <413435@nixpkgs.nixlore.dev>
+References: <413435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413207
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413435#issuecomment-3263782242
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing in favour of #440935

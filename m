@@ -1,15 +1,17 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "fkokosinski" <fkokosinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex-desktop: adding StartupWMClass to .desktop file
-Date: Tue, 02 Sep 2025 13:49:52 +0000
-Message-ID: <407151.c3245437462@nixpkgs.nixlore.dev>
-In-Reply-To: <407151@nixpkgs.nixlore.dev>
-References: <407151@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tibia_10.90_=E2=86=9215.00.249ccc?=
+Date: Sun, 07 Sep 2025 15:32:54 +0000
+Message-ID: <407208.c3263853578@nixpkgs.nixlore.dev>
+In-Reply-To: <407208@nixpkgs.nixlore.dev>
+References: <407208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407151#issuecomment-3245437462
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407208#issuecomment-3263853578
+X-GitHub-Login: fkokosinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samhatter thanks for following up. Could you change your commit in addition to the PR title so that it fits [commit message conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions)? When that's done, let's post a merge request in discourse or matrix and see if we can get this merged.
+Hey @Devarctico -
+
+Could you take the package in #440972 for a spin?

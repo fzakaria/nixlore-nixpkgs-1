@@ -1,15 +1,28 @@
-From: "kaptcha0" <kaptcha0@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: social-engineer-toolkit Can't Run
-Date: Sat, 06 Sep 2025 21:40:53 +0000
-Message-ID: <370626.c3263236738@nixpkgs.nixlore.dev>
-In-Reply-To: <370626@nixpkgs.nixlore.dev>
-References: <370626@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lazyjj
+Date: Sun, 07 Sep 2025 14:59:10 +0000
+Message-ID: <370890.c3263833079@nixpkgs.nixlore.dev>
+In-Reply-To: <370890@nixpkgs.nixlore.dev>
+References: <370890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370626#issuecomment-3263236738
-X-GitHub-Login: kaptcha0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370890#issuecomment-3263833079
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm just touching down here to say that it's still a problem today. Does anyone have an idea on why this is and/or a workaround?
+All the tests are failing for me on darwin atm with after https://github.com/NixOS/nixpkgs/pull/440071 looks like still WIP support upstream https://github.com/Cretezy/lazyjj/pull/159
+```bash
+lazyjj> ---- commander::log::tests::get_head_latest stdout ----
+lazyjj> Error: Failed getting current head
+lazyjj>
+lazyjj> Caused by:
+lazyjj>     error: unexpected argument '--config-toml' found
+lazyjj>
+lazyjj>       tip: a similar argument exists: '--config'
+lazyjj>
+lazyjj>     Usage: jj log --no-graph --template <TEMPLATE> --revisions <REVSETS> --limit <LIMIT> --no-pager --color <WHEN> --quiet --config <NAME=VALUE> [FILESETS]...
+lazyjj>
+lazyjj>     For more information, try '--help'.
+```

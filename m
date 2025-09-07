@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: jdk-wakefield[-headless]
-Date: Sat, 30 Aug 2025 06:48:26 +0000
-Message-ID: <392823.closed.1756536506@nixpkgs.nixlore.dev>
-In-Reply-To: <392823@nixpkgs.nixlore.dev>
-References: <392823@nixpkgs.nixlore.dev>
+Subject: Re: zls: package older versions
+Date: Sun, 07 Sep 2025 14:38:55 +0000
+Message-ID: <392896.closed.1757255935@nixpkgs.nixlore.dev>
+In-Reply-To: <392896@nixpkgs.nixlore.dev>
+References: <392896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392823
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392896
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed.

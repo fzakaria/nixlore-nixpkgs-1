@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ente: init modules
-Date: Thu, 04 Sep 2025 12:10:59 +0000
-Message-ID: <406847.c3253395941@nixpkgs.nixlore.dev>
-In-Reply-To: <406847@nixpkgs.nixlore.dev>
-References: <406847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Sun, 07 Sep 2025 14:34:31 +0000
+Message-ID: <406725.c3263818341@nixpkgs.nixlore.dev>
+In-Reply-To: <406725@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#issuecomment-3253395941
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-3263818341
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2536
+Changes:
+- rebase onto latest master
+- use package changes from #439308

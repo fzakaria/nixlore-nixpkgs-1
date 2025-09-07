@@ -1,51 +1,32 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] foks: init at 0.1.7
-Date: Sun, 07 Sep 2025 10:30:53 +0000
-Message-ID: <424406.c3263675729@nixpkgs.nixlore.dev>
-In-Reply-To: <424406@nixpkgs.nixlore.dev>
-References: <424406@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 11:20:49 +0000
+Message-ID: <424406.rc2328639225@nixpkgs.nixlore.dev>
+In-Reply-To: <424406.patch.8e36f8927447@nixpkgs.nixlore.dev>
+References: <424406@nixpkgs.nixlore.dev> <424406.patch.8e36f8927447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424406#issuecomment-3263675729
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424406#discussion_r2328639225
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fo/foks/package.nix b/pkgs/by-name/fo/foks/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    hash = "sha256-BeDhq+963G7OA164HcBJ8njfwPhRbMxPuckk7V538WI=";
+> +  };
+> +
+> +  vendorHash = "sha256-8/SVOWMoCfeiuH2As2cC/HLRs1WQIQ4/Ko1olXDq6bo=";
+> +
+> +  postPatch = ''
+> +    cd ./server/web/templates
+> +    ${templFoks}/bin/templ generate
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+this will explode on cross, because you will get the `templ` from `hostPlatform`, but you need the one from `buildPlatform`. One way could be to `buildPackages.templ.overrideAttrs`, but either way this is cursed and part of the reason why we should really stop allowing `overrideAttrs` in nixpkgs...
 
-Command: `nixpkgs-review pr 424406`
-Commit: [`393d5e815a19acad8a28fc4b27085e42c483b4f6`](https://github.com/NixOS/nixpkgs/commit/393d5e815a19acad8a28fc4b27085e42c483b4f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/393d5e815a19acad8a28fc4b27085e42c483b4f6..pull/424406/head))
-Merge: [`03f4206f03e2a558720ab06ef888928e38cacdc0`](https://github.com/NixOS/nixpkgs/commit/03f4206f03e2a558720ab06ef888928e38cacdc0)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/17527187855
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- foks
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- foks
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- foks
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- foks
+Returns the following error on cross:
+```
+/nix/store/77babk4q8986raarjgv36iq50cl1m66c-stdenv-linux/setup: line 270: /nix/store/nkr1cgbw0gvpgpr1mfpkv3ybgw5zdxsq-templ-foks-aarch64-unknown-linux-gnu-0.3.833/bin/templ: cannot execute binary file: Exec format error
+```

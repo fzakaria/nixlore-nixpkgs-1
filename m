@@ -1,15 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgs.formats.hocon` emits `include` statements without a new-line
-Date: Wed, 20 Aug 2025 14:31:30 +0000
-Message-ID: <329448.closed.1755700290@nixpkgs.nixlore.dev>
-In-Reply-To: <329448@nixpkgs.nixlore.dev>
-References: <329448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscriptenPackages.gmp: init; emscriptenPackages.mpfr: init
+Date: Sun, 07 Sep 2025 19:35:02 +0000
+Message-ID: <329163.c3263993986@nixpkgs.nixlore.dev>
+In-Reply-To: <329163@nixpkgs.nixlore.dev>
+References: <329163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329448
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329163#issuecomment-3263993986
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 329163`
+Commit: `8508b3037d6ac229756f5b933d57163a5b61c277`

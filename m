@@ -1,21 +1,24 @@
-From: "drew-council" <drew-council@users.noreply.github.com>
+From: "Alanazane" <Alanazane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] apotris: init at 4.1.0
-Date: Sat, 06 Sep 2025 21:53:40 +0000
-Message-ID: <344427.c3263242032@nixpkgs.nixlore.dev>
+Date: Sun, 07 Sep 2025 00:25:32 +0000
+Message-ID: <344427.c3263309193@nixpkgs.nixlore.dev>
 In-Reply-To: <344427@nixpkgs.nixlore.dev>
 References: <344427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344427#issuecomment-3263242032
-X-GitHub-Login: drew-council
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344427#issuecomment-3263309193
+X-GitHub-Login: Alanazane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't get any music or sound effects, and when I run the game from the terminal I get a log: `couldn't open dir` which might be related?
+I attempted to fix things as well in the meantime, I ended up wrapping the program to have it run from the root of the package (I have no idea if this is the correct fix to do on the nix side lol):
+`  postInstall = ''
+    wrapProgram $out/bin/Apotris --run "cd $out"
+  '';
+`
+Since from what I can tell Apotris expects the binary to be in the root of the package, it didn't find the assets folder as is.  This fixed the error message and the sounds/music.
 
-Having the same issues myself, will attempt to fix them.
+I also updated to the latest git version, and that fixed at least the game save (I think when I glanced at the code the replay saving is separate) :tada: 
 
->  The game also doesn't show in fuzzel (I assume other launchers but I haven't tried yet), so I have to launch it from the terminal.
-
-On this version, Apotris does not really do a good job writing save files to a consistent place. On the next major version, my fix to this should go in, so then it would make more sense to make available as a desktop shortcut application.
+Thanks for taking a look at the issues :)

@@ -1,22 +1,19 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-agent: 7.56.2 -> 7.70.2
-Date: Sat, 06 Sep 2025 05:26:23 +0000
-Message-ID: <418566.c3260946397@nixpkgs.nixlore.dev>
-In-Reply-To: <418566@nixpkgs.nixlore.dev>
-References: <418566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-reader: init at 0-unstable-2025-08-29
+Date: Sun, 07 Sep 2025 14:29:50 +0000
+Message-ID: <418857.c3263815329@nixpkgs.nixlore.dev>
+In-Reply-To: <418857@nixpkgs.nixlore.dev>
+References: <418857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418566#issuecomment-3260946397
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418857#issuecomment-3263815329
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't been able to get this working due to this:
-```
-datadog-agent> # github.com/DataDog/datadog-agent/pkg/logs/tailers/container
-datadog-agent> pkg/logs/tailers/container/tailer.go:44:37: undefined: kubelet.KubeUtilInterface
-datadog-agent> pkg/logs/tailers/container/tailer.go:46:23: undefined: kubelet.StreamLogOptions
-datadog-agent> pkg/logs/tailers/container/tailer.go:49:25: undefined: kubelet.Time
-datadog-agent> pkg/logs/tailers/container/tailer.go:116:17: undefined: kubelet.KubeUtilInterface
-```
+Did you try building this before pushing?
+
+Your version bump requires several dependencies. Without those, the build fails. So far, I've found them to be `gumbo`, `harfbuzz`, `jbig2dec`, `libjpeg.dev`, `openjpeg.dev`, `leptonica`, `tesseract`. And I'm trying to understand what it needs libclang for.
+
+Also, since you seem to be adding new first-party cosmic packages, could you close this PR and add `cosmic-reader` in #440950?

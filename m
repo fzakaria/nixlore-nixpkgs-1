@@ -1,20 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tektoncd-cli-pac: init at 0.37.0
-Date: Fri, 05 Sep 2025 18:38:56 +0000
-Message-ID: <411357.r3190376840@nixpkgs.nixlore.dev>
-In-Reply-To: <411357@nixpkgs.nixlore.dev>
-References: <411357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anytype: 0.46.5 -> 0.49.2
+Date: Sun, 07 Sep 2025 16:05:05 +0000
+Message-ID: <411491.c3263872536@nixpkgs.nixlore.dev>
+In-Reply-To: <411491@nixpkgs.nixlore.dev>
+References: <411491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411357#pullrequestreview-3190376840
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411491#issuecomment-3263872536
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Also, please split your changes into two separate commits in this order:
-
-1. `maintainers: add netbrain` (adding yourself to `maintainer-list.nix`)
-2. `tektoncd-cli-pac: init at 0.37.0` (adding the actual package)
+I'm all for it.

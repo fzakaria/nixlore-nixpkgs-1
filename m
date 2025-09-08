@@ -1,24 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
-Date: Sat, 06 Sep 2025 09:09:54 +0000
-Message-ID: <407738.rc2326686420@nixpkgs.nixlore.dev>
-In-Reply-To: <407738.rc2325867614@nixpkgs.nixlore.dev>
-References: <407738@nixpkgs.nixlore.dev> <407738.rc2325867614@nixpkgs.nixlore.dev>
+Subject: Re: Add HIP RT for using Blender smoother
+Date: Mon, 08 Sep 2025 08:04:55 +0000
+Message-ID: <407646.c3265079858@nixpkgs.nixlore.dev>
+In-Reply-To: <407646@nixpkgs.nixlore.dev>
+References: <407646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#discussion_r2326686420
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407646#issuecomment-3265079858
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5633,7 +5633,8 @@ with pkgs;
->    wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
->  
->    rust_1_89 = callPackage ../development/compilers/rust/1_89.nix {
-> -    llvm_20 = llvmPackages_20.libllvm;
-> +    llvm = llvmPackages_20.libllvm;
-> +    llvmPackages = llvmPackages_20;
-
-Rust should just use our default version of LLVM.
+I'll close this issue as the goal of adding HIP RT is met.

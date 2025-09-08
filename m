@@ -1,12 +1,12 @@
 From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/installation-cd-graphical-calamares-cosmic: init
-Date: Mon, 08 Sep 2025 20:40:32 +0000
-Message-ID: <402741.rc2331328690@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 20:49:07 +0000
+Message-ID: <402741.rc2331347637@nixpkgs.nixlore.dev>
 In-Reply-To: <402741.rc2330110054@nixpkgs.nixlore.dev>
 References: <402741@nixpkgs.nixlore.dev> <402741.rc2330110054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402741#discussion_r2331328690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402741#discussion_r2331347637
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # No need to run `cosmic-initial-setup` in the ISO
 > +      "f /home/nixos/.config/cosmic-initial-setup-done ${filesInHomePerms} -"
 
-If that's the case, I think we can easily override it in the package itself, I will look into it later
+I found the NixOS specific path, it's `/iso/nix-store.squashfs`, I'll update the `cosmic-initial-setup` package

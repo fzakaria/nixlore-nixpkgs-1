@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfdt: Rename the package to pylibfdt
-Date: Sun, 07 Sep 2025 11:19:54 +0000
-Message-ID: <420985.merged.1757243994@nixpkgs.nixlore.dev>
-In-Reply-To: <420985@nixpkgs.nixlore.dev>
-References: <420985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiio: 0.24 -> 0.26
+Date: Mon, 08 Sep 2025 16:46:29 +0000
+Message-ID: <420677.c3267132366@nixpkgs.nixlore.dev>
+In-Reply-To: <420677@nixpkgs.nixlore.dev>
+References: <420677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420985
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420677#issuecomment-3267132366
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86503de0a4d659c809c654df22b2425fbe751a97.
+Yeah, I confirm that this merge was what broke the build.

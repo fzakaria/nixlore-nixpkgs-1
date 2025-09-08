@@ -1,37 +1,19 @@
-From: "gregorburger" <gregorburger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-container-toolkit: reintroduce nvidia runtime wrappers
-Date: Mon, 08 Sep 2025 11:30:01 +0000
-Message-ID: <421088.c3265865541@nixpkgs.nixlore.dev>
-In-Reply-To: <421088@nixpkgs.nixlore.dev>
-References: <421088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu25: init at 25.0.0-beta.34
+Date: Mon, 08 Sep 2025 12:38:19 +0000
+Message-ID: <421377.r3196333518@nixpkgs.nixlore.dev>
+In-Reply-To: <421377@nixpkgs.nixlore.dev>
+References: <421377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421088#issuecomment-3265865541
-X-GitHub-Login: gregorburger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421377#pullrequestreview-3196333518
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ereslibre Sorry for the late response! ... NixCon
+Approved.
 
-This one works for me as well:
-`
-❯ docker run --device=nvidia.com/gpu=all --rm nixos/nix /usr/bin/nvidia-smi -L
-GPU 0: NVIDIA RTX A4000 (UUID: GPU-4dbac442-32b0-cdd9-7fef-a08f32ebb420)
-`
+LGTM
 
-My config is essentially this:
-
-```
-  ...
-  hardware.graphics.enable = true;
-  services.xserver.videoDrivers = [ "nvidia" ];  
-  hardware.nvidia.open = false;   
-  
-  hardware.nvidia-container-toolkit.enable = true;
-
-  virtualisation.docker.enable = true;
-  ...
-```
-
-Relevant users are in the docker group.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

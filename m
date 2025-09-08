@@ -1,21 +1,17 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/networking.wireless: wpa_supplicant.service crash when empty device list are passed
-Date: Mon, 08 Sep 2025 09:08:54 +0000
-Message-ID: <415837.c3265334420@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 11:20:48 +0000
+Message-ID: <415837.c3265833032@nixpkgs.nixlore.dev>
 In-Reply-To: <415837@nixpkgs.nixlore.dev>
 References: <415837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415837#issuecomment-3265334420
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415837#issuecomment-3265833032
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's not "crashing": wpa_supplicant is exiting with an error, and the log clearly says why.
+I'm ok with such a change (it would simplify the module significantly and make my life easier), but it is a breaking change.
 
-Agree, crashing is bad choice of words. Exit with non-null status code.
-
-> I could add an assertion, so that you can't build such an empty configuration, but some people like to simply enable the daemon and write /etc/wpa_supplicant.conf manually.
-
-I'd prefer the assertion. I'd expect that if nixos system configuration completes than after switching to this system there would be no failed systemd units. The only exception is things that is not under nixos control: like presence of network interface in the system. But in this particular case we can predict that his combination of options would lead to the systemd service to be in failed state.
+I think that if someone wants to manually run the daemon it should be possible with just adding `wpa_supplicant` to `systemPackages`, so it may be ok. I have to test this, though.

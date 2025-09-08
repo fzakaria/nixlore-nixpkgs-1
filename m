@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/timekpr: init at 0.5.8
-Date: Mon, 08 Sep 2025 11:10:36 +0000
-Message-ID: <419487.c3265799993@nixpkgs.nixlore.dev>
-In-Reply-To: <419487@nixpkgs.nixlore.dev>
-References: <419487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rcp: update derivation to skip additional tests that cannot be run in the sandbox; bump 0.17.0 -> 0.18.0
+Date: Mon, 08 Sep 2025 12:42:33 +0000
+Message-ID: <419407.merged.1757335353@nixpkgs.nixlore.dev>
+In-Reply-To: <419407@nixpkgs.nixlore.dev>
+References: <419407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419487#issuecomment-3265799993
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419407
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution!
+Merged into master as c0321665e24f10d6cfb683b2e0ce091276a53593.

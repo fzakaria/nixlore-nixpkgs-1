@@ -1,15 +1,23 @@
-From: "felix-hedenstrom" <felix-hedenstrom@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.12.14 -> 1.0.4
-Date: Mon, 08 Sep 2025 11:33:25 +0000
-Message-ID: <425108.c3265876448@nixpkgs.nixlore.dev>
-In-Reply-To: <425108@nixpkgs.nixlore.dev>
-References: <425108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxidized: fix ssh support
+Date: Mon, 08 Sep 2025 13:11:52 +0000
+Message-ID: <425381.rc2330207842@nixpkgs.nixlore.dev>
+In-Reply-To: <425381.patch.5e6b052fc149@nixpkgs.nixlore.dev>
+References: <425381@nixpkgs.nixlore.dev> <425381.patch.5e6b052fc149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425108#issuecomment-3265876448
-X-GitHub-Login: felix-hedenstrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425381#discussion_r2330207842
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not that familiar with the nixpkging process but I notice that x86_64-darwin tests has been stuck for 16 days. Is this a step that is required for merging? Is the test being blocked somehow?
+> diff --git a/pkgs/by-name/ox/oxidized/package.nix b/pkgs/by-name/ox/oxidized/package.nix
+> @@ -17,17 +27,58 @@ bundlerApp {
+>      "oxs"
+>    ];
+>  
+> +  gemConfig = {
+> +    rugged = attrs: {
+
+It would be nice to have those in the defaultGemConfig

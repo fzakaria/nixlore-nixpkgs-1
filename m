@@ -1,13 +1,13 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/installation-cd-graphical-calamares-cosmic: init
-Date: Mon, 08 Sep 2025 18:50:28 +0000
-Message-ID: <402741.rc2331091284@nixpkgs.nixlore.dev>
+Date: Mon, 08 Sep 2025 20:40:32 +0000
+Message-ID: <402741.rc2331328690@nixpkgs.nixlore.dev>
 In-Reply-To: <402741.rc2330110054@nixpkgs.nixlore.dev>
 References: <402741@nixpkgs.nixlore.dev> <402741.rc2330110054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402741#discussion_r2331091284
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402741#discussion_r2331328690
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # No need to run `cosmic-initial-setup` in the ISO
 > +      "f /home/nixos/.config/cosmic-initial-setup-done ${filesInHomePerms} -"
 
-I noticed that but it is a Pop!_OS specific path, not really applicable for NixOS (or any other distro for that matter, really). And since it is using the `option_env!` macro, the `DISABLE_IF_EXISTS` environment path's value is **substituted during compilation**, not runtime. So we'd need an overlay just for the ISO, which I think is quite unnecessary.
-
-Unless I understood the patch incorrectly.
+If that's the case, I think we can easily override it in the package itself, I will look into it later

@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Fantasia Archive
-Date: Sat, 30 Aug 2025 06:49:29 +0000
-Message-ID: <364709.closed.1756536569@nixpkgs.nixlore.dev>
-In-Reply-To: <364709@nixpkgs.nixlore.dev>
-References: <364709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redumper: init at build_657
+Date: Mon, 08 Sep 2025 13:18:22 +0000
+Message-ID: <364796.rc2330224128@nixpkgs.nixlore.dev>
+In-Reply-To: <364796.patch.cf5ef623c094@nixpkgs.nixlore.dev>
+References: <364796@nixpkgs.nixlore.dev> <364796.patch.cf5ef623c094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364709
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364796#discussion_r2330224128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/re/redumper/package.nix b/pkgs/by-name/re/redumper/package.nix
+> @@ -0,0 +1,46 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  ninja,
+> +  llvmPackages,
+> +}:
+> +
+
+```suggestion
+
+# redumper is using C++ modules, this requires latest C++20 compiler and build tools
+```

@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pihole: 6.1 -> 6.1.4
-Date: Mon, 08 Sep 2025 14:34:38 +0000
-Message-ID: <414796.rc2330450654@nixpkgs.nixlore.dev>
-In-Reply-To: <414796.patch.82a3e70b2db5@nixpkgs.nixlore.dev>
-References: <414796@nixpkgs.nixlore.dev> <414796.patch.82a3e70b2db5@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: drop deprecated Yubico packages
+Date: Mon, 08 Sep 2025 16:38:34 +0000
+Message-ID: <414651.c3267106868@nixpkgs.nixlore.dev>
+In-Reply-To: <414651@nixpkgs.nixlore.dev>
+References: <414651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414796#discussion_r2330450654
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414651#issuecomment-3267106868
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pihole-ftl/basic.nix b/nixos/tests/pihole-ftl/basic.nix
-> @@ -0,0 +1,47 @@
-> +# A basic test with no webserver, no API, just checking DNS functionality
-> +{
-> +  lib,
-> +  pkgs,
-
-```suggestion
-```
+`yubikey-personalization` contains udev rules that are required to make `yubikey-manager` work, according to https://github.com/NixOS/nixpkgs/issues/424484.

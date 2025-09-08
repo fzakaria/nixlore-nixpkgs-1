@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rcp: update derivation to skip additional tests that cannot be run in the sandbox; bump 0.17.0 -> 0.18.0
-Date: Mon, 08 Sep 2025 12:42:33 +0000
-Message-ID: <419407.merged.1757335353@nixpkgs.nixlore.dev>
-In-Reply-To: <419407@nixpkgs.nixlore.dev>
-References: <419407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.pybind11: 2.13.6 -> 3.0.0
+Date: Mon, 08 Sep 2025 19:14:56 +0000
+Message-ID: <419220.c3267615394@nixpkgs.nixlore.dev>
+In-Reply-To: <419220@nixpkgs.nixlore.dev>
+References: <419220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419220#issuecomment-3267615394
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0321665e24f10d6cfb683b2e0ce091276a53593.
+> > Opened #438171 to introduce `pybind11_3`, as an alternative to `pybind11_2` which would remain the default version. We could then handle the global migration to `pybind11_3` in a second time.
+> 
+> Do we actually know of any packages that don't build with pybind11 v3, and not just because they pin the version?
+
+I think it would be nice to have >=3.0.0 available already for packages that need it (like COLMAP), before we sort out whether those packages really need 2.0 or not.

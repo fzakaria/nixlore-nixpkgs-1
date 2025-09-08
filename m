@@ -1,15 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: drop deprecated Yubico packages
-Date: Mon, 08 Sep 2025 16:38:34 +0000
-Message-ID: <414651.c3267106868@nixpkgs.nixlore.dev>
-In-Reply-To: <414651@nixpkgs.nixlore.dev>
-References: <414651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcat-unwrapped: add shell completions
+Date: Mon, 08 Sep 2025 21:10:04 +0000
+Message-ID: <415029.c3268031223@nixpkgs.nixlore.dev>
+In-Reply-To: <415029@nixpkgs.nixlore.dev>
+References: <415029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414651#issuecomment-3267106868
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415029#issuecomment-3268031223
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`yubikey-personalization` contains udev rules that are required to make `yubikey-manager` work, according to https://github.com/NixOS/nixpkgs/issues/424484.
+Note that these completions will not propagate to the wrapped mcat as it is currently designed.

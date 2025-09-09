@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libiio: 0.24 -> 0.26
-Date: Mon, 08 Sep 2025 16:46:29 +0000
-Message-ID: <420677.c3267132366@nixpkgs.nixlore.dev>
-In-Reply-To: <420677@nixpkgs.nixlore.dev>
-References: <420677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: fix file collisions
+Date: Tue, 09 Sep 2025 23:59:24 +0000
+Message-ID: <420734.c3272697348@nixpkgs.nixlore.dev>
+In-Reply-To: <420734@nixpkgs.nixlore.dev>
+References: <420734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420677#issuecomment-3267132366
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420734#issuecomment-3272697348
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I confirm that this merge was what broke the build.
+Successfully created backport PR for `release-25.05`:
+- #441616

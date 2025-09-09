@@ -1,15 +1,15 @@
-From: "LoganBarnett" <LoganBarnett@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dness: init at 0.5.7
-Date: Mon, 08 Sep 2025 16:44:34 +0000
-Message-ID: <411007.c3267126914@nixpkgs.nixlore.dev>
-In-Reply-To: <411007@nixpkgs.nixlore.dev>
-References: <411007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmw-tes3mp: add missing stl includes
+Date: Tue, 09 Sep 2025 14:51:08 +0000
+Message-ID: <410968.closed.1757429468@nixpkgs.nixlore.dev>
+In-Reply-To: <410968@nixpkgs.nixlore.dev>
+References: <410968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411007#issuecomment-3267126914
-X-GitHub-Login: LoganBarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410968
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 all of the items you have should be resolved now.  Anything else you want to see done? :)
+Closed without merging.

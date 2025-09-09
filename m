@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Tinacms
-Date: Sat, 30 Aug 2025 06:49:43 +0000
-Message-ID: <358960.closed.1756536583@nixpkgs.nixlore.dev>
-In-Reply-To: <358960@nixpkgs.nixlore.dev>
-References: <358960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odiff: init at 3.2.0
+Date: Tue, 09 Sep 2025 12:06:04 +0000
+Message-ID: <358915.closed.1757419564@nixpkgs.nixlore.dev>
+In-Reply-To: <358915@nixpkgs.nixlore.dev>
+References: <358915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358915
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.

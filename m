@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/kmscon: add package option
-Date: Sun, 07 Sep 2025 13:50:27 +0000
-Message-ID: <400296.merged.1757253027@nixpkgs.nixlore.dev>
-In-Reply-To: <400296@nixpkgs.nixlore.dev>
-References: <400296@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 13:42:01 +0000
+Message-ID: <400296.rc2333677760@nixpkgs.nixlore.dev>
+In-Reply-To: <400296.patch.d3f06b74b1db@nixpkgs.nixlore.dev>
+References: <400296@nixpkgs.nixlore.dev> <400296.patch.d3f06b74b1db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400296
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400296#discussion_r2333677760
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a35d07c7c32db51d547fe5a4553bf4671402f4d.
+> diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+> @@ -68,11 +63,7 @@ in
+> [...]
+>        };
+>  
+> -      useXkbConfig = mkOption {
+> -        description = "Configure keymap from xserver keyboard settings.";
+> -        type = types.bool;
+> -        default = false;
+> -      };
+> +      useXkbConfig = mkEnableOption "configure keymap from xserver keyboard settings.";
+
+This now reads rather odd.
+
+> Whether to enable configure keymap from xserver keyboard settings..

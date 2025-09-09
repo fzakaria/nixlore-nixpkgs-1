@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sillytavern: add it
-Date: Tue, 09 Sep 2025 15:48:41 +0000
-Message-ID: <418452.rc2334078411@nixpkgs.nixlore.dev>
-In-Reply-To: <418452.patch.f0303c62efbe@nixpkgs.nixlore.dev>
-References: <418452@nixpkgs.nixlore.dev> <418452.patch.f0303c62efbe@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 16:06:24 +0000
+Message-ID: <418452.rc2334123274@nixpkgs.nixlore.dev>
+In-Reply-To: <418452.rc2334078411@nixpkgs.nixlore.dev>
+References: <418452@nixpkgs.nixlore.dev> <418452.rc2334078411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418452#discussion_r2334078411
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418452#discussion_r2334123274
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # required by sillytavern's extension manager
 > +      path = [ pkgs.git ];
 
-Not sure if we should use programs.git.package here or not, probably not.
+User might install git using `environment.packages` or home-manager. So I don't think we can use `programs.git.package` here.

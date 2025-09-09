@@ -1,15 +1,15 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nrfutil: 7.13.0 -> 8.0.0
-Date: Sat, 06 Sep 2025 13:51:02 +0000
-Message-ID: <397288.closed.1757166662@nixpkgs.nixlore.dev>
-In-Reply-To: <397288@nixpkgs.nixlore.dev>
-References: <397288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] segger-jlink: 810 -> 824, add Darwin support
+Date: Tue, 09 Sep 2025 18:19:47 +0000
+Message-ID: <397211.c3271805816@nixpkgs.nixlore.dev>
+In-Reply-To: <397211@nixpkgs.nixlore.dev>
+References: <397211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397211#issuecomment-3271805816
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I wonder why ci didn't autorequest maintainer reviews

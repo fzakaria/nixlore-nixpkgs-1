@@ -1,27 +1,27 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] udp-over-tcp: init at 0.4.0 (+ nixos/udp-over-tcp)
-Date: Mon, 08 Sep 2025 20:34:21 +0000
-Message-ID: <418826.rc2331316611@nixpkgs.nixlore.dev>
-In-Reply-To: <418826.rc2330353080@nixpkgs.nixlore.dev>
-References: <418826@nixpkgs.nixlore.dev> <418826.rc2330353080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-reader: init at 0-unstable-2025-08-29
+Date: Tue, 09 Sep 2025 14:34:24 +0000
+Message-ID: <418857.rc2333857057@nixpkgs.nixlore.dev>
+In-Reply-To: <418857.patch.b66c11dc88aa@nixpkgs.nixlore.dev>
+References: <418857@nixpkgs.nixlore.dev> <418857.patch.b66c11dc88aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418826#discussion_r2331316611
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418857#discussion_r2333857057
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ud/udp-over-tcp/package.nix b/pkgs/by-name/ud/udp-over-tcp/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
+> @@ -0,0 +1,81 @@
 > [...]
-> +    homepage = "https://github.com/mullvad/udp-over-tcp";
-> +    description = "Proxy UDP traffic over a TCP stream";
-> +    license = with lib.licenses; [
-> +      asl20
-> +      mit
-> +    ];
-> +    maintainers = with lib.maintainers; [ timschumi ];
-> +    # No single mainProgram is listed here because tcp2udp and udp2tcp are equally important.
+> +    freetype
+> +    gumbo
+> +    harfbuzz
+> +    jbig2dec
+> +    lcms2
+> +    leptonica
+> +    (lib.getDev libjpeg)
+> +    (lib.getDev openjpeg)
 
-Thanks, much appreciated! :^)
+These explicit `lib.getDev`s are really necessary?

@@ -1,15 +1,15 @@
-From: "janTatesa" <janTatesa@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nushell: add system-clipboard to features
-Date: Mon, 25 Aug 2025 10:56:53 +0000
-Message-ID: <404387.closed.1756119413@nixpkgs.nixlore.dev>
-In-Reply-To: <404387@nixpkgs.nixlore.dev>
-References: <404387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 0.9.4 -> 0.10.4
+Date: Tue, 09 Sep 2025 08:37:24 +0000
+Message-ID: <404225.c3269540844@nixpkgs.nixlore.dev>
+In-Reply-To: <404225@nixpkgs.nixlore.dev>
+References: <404225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404387
-X-GitHub-Login: janTatesa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404225#issuecomment-3269540844
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+2.0.0 is in master now :)

@@ -1,21 +1,29 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib.mkEUI64Suffix: init
-Date: Tue, 09 Sep 2025 11:10:13 +0000
-Message-ID: <416086.r3200595861@nixpkgs.nixlore.dev>
-In-Reply-To: <416086@nixpkgs.nixlore.dev>
-References: <416086@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 11:56:55 +0000
+Message-ID: <416086.rc2333262969@nixpkgs.nixlore.dev>
+In-Reply-To: <416086.patch.d24f103572bc@nixpkgs.nixlore.dev>
+References: <416086@nixpkgs.nixlore.dev> <416086.patch.d24f103572bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416086#pullrequestreview-3200595861
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416086#discussion_r2333262969
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work :+1: Does what it says, and adds value to lib.network
+> diff --git a/lib/network/default.nix b/lib/network/default.nix
+> @@ -45,5 +53,49 @@ in
+> [...]
+> +      ```
+> +      mkEUI64Suffix :: String -> String
+> +      ```
+> +
+> +      # Argumemts
+> +
+> +      mac
+> +      : The MAC address (may contain these delimiters: `:`, `-` or `.` but it's not necessary)
 
-I found some slight adjustments:
+Is supporting multiple delimiters worth it? I think I've never seen a MAC address that's using something other than `:` for separator, that or without separator.
 
-- fix docstring typos, 
-- tighten error message
-- stricter delimiter handling would be nice
+Using just `:` would simplify a bit the regex and the test cases.

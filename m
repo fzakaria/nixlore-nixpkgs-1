@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: listen-moe
-Date: Tue, 02 Sep 2025 15:31:31 +0000
-Message-ID: <383729.closed.1756827091@nixpkgs.nixlore.dev>
-In-Reply-To: <383729@nixpkgs.nixlore.dev>
-References: <383729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foxglove-studio: init at 2.22.0
+Date: Tue, 09 Sep 2025 21:33:49 +0000
+Message-ID: <383690.rc2334863927@nixpkgs.nixlore.dev>
+In-Reply-To: <383690.patch.7defb628c72b@nixpkgs.nixlore.dev>
+References: <383690@nixpkgs.nixlore.dev> <383690.patch.7defb628c72b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383729
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383690#discussion_r2334863927
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://get.foxglove.dev/desktop/latest/foxglove-studio-2.22.0-linux-amd64.deb";
+> +    hash = "sha256-5atLi9oXHoo0q1b/NHMC4bciFTQPWvD2xJkYEW8374w=";
+> +  };
+> +
+> +in
+> +stdenv.mkDerivation {
+
+Consider using fixed-point arguments `finalAttrs` instead of declaring a `let` block.

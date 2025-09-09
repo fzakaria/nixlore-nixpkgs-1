@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh got broken by Nix 2.25 or 2.26
-Date: Sat, 06 Sep 2025 12:22:43 +0000
-Message-ID: <400784.c3262048932@nixpkgs.nixlore.dev>
-In-Reply-To: <400784@nixpkgs.nixlore.dev>
-References: <400784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex-htpc: init at 1.71.1
+Date: Tue, 09 Sep 2025 15:27:44 +0000
+Message-ID: <400661.rc2334015879@nixpkgs.nixlore.dev>
+In-Reply-To: <400661.patch.05d1ce858b12@nixpkgs.nixlore.dev>
+References: <400661@nixpkgs.nixlore.dev> <400661.patch.05d1ce858b12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400784#issuecomment-3262048932
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400661#discussion_r2334015879
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mismatched versions was just a guess on my part, but I never got any further details from anyone else who ran into this, so I guess it's fine to close pending further information.
+> diff --git a/pkgs/by-name/pl/plex-htpc/package.nix b/pkgs/by-name/pl/plex-htpc/package.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +  '';
+> +
+> +  runScript = writeShellScript "plex-htpc.sh" ''
+> +    # Widevine won't download unless this directory exists.
+> +    mkdir -p $HOME/.cache/plex/
+> +
+> +    # Copy the sqlite plugin database on first run.
+> +    PLEX_DB="$HOME/.local/share/plex/Plex Media Server/Plug-in Support/Databases"
+
+Is it on porpuse "Plex Media Server" and not something like "Plex HTPC"? This could be a stupid question, I'm not too familiar with the Plex ecosystem

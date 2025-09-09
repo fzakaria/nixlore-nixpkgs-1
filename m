@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: basedmypy: hangs on build
-Date: Sat, 06 Sep 2025 20:15:20 +0000
-Message-ID: <401867.closed.1757189720@nixpkgs.nixlore.dev>
-In-Reply-To: <401867@nixpkgs.nixlore.dev>
-References: <401867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plink-ng2: init at 2.0.0-a.6.12
+Date: Tue, 09 Sep 2025 10:37:53 +0000
+Message-ID: <402038.c3270067728@nixpkgs.nixlore.dev>
+In-Reply-To: <402038@nixpkgs.nixlore.dev>
+References: <402038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401867
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402038#issuecomment-3270067728
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+need rebase

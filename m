@@ -1,29 +1,39 @@
 From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
-Date: Tue, 09 Sep 2025 07:08:55 +0000
-Message-ID: <293498.c3269193999@nixpkgs.nixlore.dev>
+Date: Tue, 09 Sep 2025 19:04:26 +0000
+Message-ID: <293498.c3271941785@nixpkgs.nixlore.dev>
 In-Reply-To: <293498@nixpkgs.nixlore.dev>
 References: <293498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#issuecomment-3269193999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#issuecomment-3271941785
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really like this approach and have started to try and write some nixos tests based on this pull request #441396 to
+@afh I would like to add something like this to make it easier to debug why a build is failing:
 
-a. better understand how this would work and
-b. allow us to ensure that further evolutions of this feature do not break existing packages.
+```patch
+diff --git a/pkgs/os-specific/darwin/install-binary-package/default.nix b/pkgs/os-specific/darwin/install-binary-package/default.nix
+index d1c9b2a8f238..339a464187ec 100644
+--- a/pkgs/os-specific/darwin/install-binary-package/default.nix
++++ b/pkgs/os-specific/darwin/install-binary-package/default.nix
+@@ -43,6 +43,14 @@ stdenvNoCC.mkDerivation (
+         runHook preInstall
+ 
+         mkdir -p $out/Applications
++
++        if [ ! -d "${appName}" ]; then
++          echo "ERROR: Application '${appName}' not found in the current directory"
++          echo "Contents of the current directory:"
++          find .
++          exit 1
++        fi
++
+         cp -R "${appName}" $out/Applications
+ 
+         runHook postInstall
+```
 
-This seems especially relevant to me, as `installBinaryPackage` tries to guess what actions are required to install a given binary package, which I suspect we will only be able to make work in about 90 to 98 % of cases.
-
-Still, more is probably not required to make binary installers on macOS / Darwin much easier to create and maintain.
-
-Some further developments I would like:
-- AppCast support for automated updates using an update script to ease the maintenance burden
-- Some Documentation on how this is supposed to be evolved, how much complications we want to absorb into the guessing script and at what point we draw the line and direct people to using `mkDerivation` again.
-- More documentation on how this works.
-
-All of these should probably happen in their own pull request later on, perhaps except the docs on. how we want this to evolve.
+What do you think, is that too un nix like to spit out so much information on a build failure?

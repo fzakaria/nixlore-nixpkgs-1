@@ -1,19 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider moving php8XPackages to by-name
-Date: Mon, 08 Sep 2025 06:04:34 +0000
-Message-ID: <416911.c3264733053@nixpkgs.nixlore.dev>
-In-Reply-To: <416911@nixpkgs.nixlore.dev>
-References: <416911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: change tesseract permissions
+Date: Tue, 09 Sep 2025 12:56:55 +0000
+Message-ID: <416780.c3270625564@nixpkgs.nixlore.dev>
+In-Reply-To: <416780@nixpkgs.nixlore.dev>
+References: <416780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416911#issuecomment-3264733053
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416780#issuecomment-3270625564
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct, we can do that, but this is about the users. They want all the tools on the same version in their dev environment, where they need to be able to choose.
-
-If my project is on php82 then I want to use all the tools from the same version. Or have everything using 84, but keep php-cs-fixer on 83, because that didn't have 84 support for a long time (84 has only been supported for like 2 months).
-
-The motivation is fine by itself, but not for the list of packages you want to move to by-name. Paratest, for example, should do exactly the same on all supported PHP versions, otherwise it's a bug. That's not the case for everything.
+This change is included in #434597, so I'll close this.

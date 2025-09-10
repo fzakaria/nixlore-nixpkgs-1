@@ -1,27 +1,35 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.loro: init at 1.5.4
-Date: Sun, 31 Aug 2025 17:17:47 +0000
-Message-ID: <405160.rc2312554397@nixpkgs.nixlore.dev>
-In-Reply-To: <405160.rc2312052129@nixpkgs.nixlore.dev>
-References: <405160@nixpkgs.nixlore.dev> <405160.rc2312052129@nixpkgs.nixlore.dev>
+Subject: Re: frida-tools: hanging on ios devices
+Date: Wed, 10 Sep 2025 10:55:48 +0000
+Message-ID: <405535.c3274422599@nixpkgs.nixlore.dev>
+In-Reply-To: <405535@nixpkgs.nixlore.dev>
+References: <405535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405160#discussion_r2312554397
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405535#issuecomment-3274422599
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/loro/default.nix b/pkgs/development/python-modules/loro/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-vC1SLkwCkiytZe9d9t1OH+Vd360657XxdU81bM9C9jk=";
-> +  };
-> +
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
-> +    inherit src;
-> +    name = "${pname}-${version}";
+I found the issue, it was having iwd as a WiFi backend for NetworkManager.
 
-Thanks! See https://github.com/NixOS/nixpkgs/pull/438968
+So this doesn't work
+
+```nix
+networking.networkmanager = {
+  enable = true;
+  wifi.backend = "iwd";
+};
+```
+
+and this works
+
+```nix
+networking.networkmanager = {
+  enable = true;
+  # wifi.backend = "iwd";
+};
+```
+
+NetworkManager is NOT required in general, I just have it in my config for "reasons". So yeah, fun.

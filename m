@@ -1,23 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Remove .envrc
-Date: Wed, 10 Sep 2025 12:17:41 +0000
-Message-ID: <325793.c3274695164@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 12:52:27 +0000
+Message-ID: <325793.c3274854958@nixpkgs.nixlore.dev>
 In-Reply-To: <325793@nixpkgs.nixlore.dev>
 References: <325793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#issuecomment-3274695164
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#issuecomment-3274854958
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But, to be clear, I still disagree your workflow is more impacted than that of others who either don't want to use direnv at all or want their custom envrc file.
+I use direnv in many projects, I don't want projects deciding for me how I should use it. Do note that you're ignoring the use case where people want to customize the envrc file because they want to use *more* direnv rather than less. They now had to fight Git to not accidentally submit their changes upstream nor have it erase their changes locally.
 
-This part I don't understand, yet. Those who don't want to use `direnv`.. should not *have* `direnv`?
+I did not suggest to have the setup hook automatically `direnv allow`, only set up the envrc file.
 
-It seems to me to be very much an edge-case for someone to explicitly install `direnv` - but then not wanting to use it?
+While an automatic `direnv deny` setup hook sounds good, it would only be a solution for those who do not want to use direnv with Nixpkgs specifically, not for those who have their own custom envrc. I'm also not sure how it would interact with wanting to use an envrc in specific worktrees, if the setup hook runs more than once then it would override a subsequent manual `direnv allow`.
 
-> You still need to run `direnv allow` for every new worktree (unless you reuse a fixed set of worktree directories but I think it's fair to say we're straying further and further off the common path). Changing that to `cp/ln -s your/canonical/.envrc . && direnv allow` does seem like a reasonable ask.
+I just had another thought, my `INVOCATION_DIR` suggestion actually already seems to somewhat exist as shell state. I tried putting the following in `.envrc` and then changing into a subdirectory, which would be a worktree with a {default,shell}.nix seems to work in my testing. The only wonkiness with this kludge is that if the root where the envrc is doesn't have a {default,shell}.nix you do get an error about that.
 
-While a git hook automatically copying and allowing *would* work, I find it rather scary. I find it more reasonable to propose a git hook for *your* use-case, that would automatically `direnv deny`. This seems much safer in general.
+```
+cd -
+use nix
+```
+
+Maybe this works well enough for you?

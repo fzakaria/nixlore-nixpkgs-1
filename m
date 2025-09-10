@@ -1,13 +1,13 @@
-From: "nicegamer7" <nicegamer7@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/ente: init modules
-Date: Wed, 10 Sep 2025 13:59:58 +0000
-Message-ID: <406847.rc2336867556@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 14:33:38 +0000
+Message-ID: <406847.rc2336980592@nixpkgs.nixlore.dev>
 In-Reply-To: <406847.rc2330858256@nixpkgs.nixlore.dev>
 References: <406847@nixpkgs.nixlore.dev> <406847.rc2330858256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#discussion_r2336867556
-X-GitHub-Login: nicegamer7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406847#discussion_r2336980592
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        upstreams.museum = {
 > +          servers."localhost:8080" = { };
 
-This was fixed a couple hours ago. Do we want to wait for a new release of museum, or just add this later in a different PR?
+If the patch applies cleanly, I'd say pull the patch!

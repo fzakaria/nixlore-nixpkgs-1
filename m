@@ -1,13 +1,13 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] suspicious-package: init at 4.6
-Date: Wed, 10 Sep 2025 13:36:46 +0000
-Message-ID: <371292.rc2336795732@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 13:38:53 +0000
+Message-ID: <371292.rc2336803277@nixpkgs.nixlore.dev>
 In-Reply-To: <371292.rc2336788696@nixpkgs.nixlore.dev>
 References: <371292@nixpkgs.nixlore.dev> <371292.rc2336788696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371292#discussion_r2336795732
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371292#discussion_r2336803277
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postInstall
 > +  '';
 
-Will nix-update-script handle the archive.org updates? Looking at https://github.com/Mic92/nix-update/ I don't see it says anywhere it can handle it
+Good point. I would say no. Maybe drop this part of my suggestion then.

@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlohmann_json: 3.11.3 -> 3.12.0
-Date: Mon, 01 Sep 2025 23:47:05 +0000
-Message-ID: <399385.merged.1756770425@nixpkgs.nixlore.dev>
-In-Reply-To: <399385@nixpkgs.nixlore.dev>
-References: <399385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igsc: init at 0.9.6
+Date: Wed, 10 Sep 2025 19:40:22 +0000
+Message-ID: <399062.c3276280557@nixpkgs.nixlore.dev>
+In-Reply-To: <399062@nixpkgs.nixlore.dev>
+References: <399062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399385
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399062#issuecomment-3276280557
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 527755857f15e5c4101f1e6aade64ad50f8d18c0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5854

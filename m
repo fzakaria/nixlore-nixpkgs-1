@@ -1,17 +1,15 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "uhlajs" <uhlajs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weasis: add 3D rendering support
-Date: Tue, 09 Sep 2025 16:51:17 +0000
-Message-ID: <398482.r3202467271@nixpkgs.nixlore.dev>
-In-Reply-To: <398482@nixpkgs.nixlore.dev>
-References: <398482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Provide `key` attribute for anonymous modules created with mkRemovedOptionModule and mkRenamedOptionModule
+Date: Wed, 10 Sep 2025 08:00:56 +0000
+Message-ID: <398456.c3273791651@nixpkgs.nixlore.dev>
+In-Reply-To: <398456@nixpkgs.nixlore.dev>
+References: <398456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398482#pullrequestreview-3202467271
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398456#issuecomment-3273791651
+X-GitHub-Login: uhlajs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: urbas <urbas@users.noreply.github.com>
+@nvmd If necessary, I am willing to help implement those suggestions from @roberth, so we can finally merge this MR.

@@ -1,28 +1,35 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jonascarpay" <jonascarpay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/paperless: Endless loading / service not responding after some usage
-Date: Wed, 10 Sep 2025 13:01:28 +0000
-Message-ID: <419274.c3274885634@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 15:11:01 +0000
+Message-ID: <419274.c3275409639@nixpkgs.nixlore.dev>
 In-Reply-To: <419274@nixpkgs.nixlore.dev>
 References: <419274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419274#issuecomment-3274885634
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419274#issuecomment-3275409639
+X-GitHub-Login: jonascarpay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am experiencing the same issue (apparently) and I found the following in my logs:
+@matthiasbeyer I'm having the same parent issue, but no clear relation to `inotify`:
 
-```
-Aug 12 14:58:29 home systemd[1]: paperless-consumer.service: Failed to add control inotify watch descriptor for control group /system.slice/system-paperless.slice/paperless-consumer.service: No space left on device
-Aug 12 14:58:29 home systemd[1]: paperless-consumer.service: Failed to add memory inotify watch descriptor for control group /system.slice/system-paperless.slice/paperless-consumer.service: No space left on device
+```console
+$ journalctl --output with-unit -u 'paperless-*' | grep -E 'kill|inotify'
+...
+Thu 2025-08-14 01:30:24 JST mochi paperless-consumer.service[1752628]: [2025-08-14 01:30:24,886] [INFO] [paperless.management.consumer] Using inotify to watch directory for changes: /var/lib/paperless/consume
+Fri 2025-08-15 00:51:55 JST mochi paperless-consumer.service[1839300]: [2025-08-15 00:51:55,707] [INFO] [paperless.management.consumer] Using inotify to watch directory for changes: /var/lib/paperless/consume
+Fri 2025-08-15 01:30:24 JST mochi paperless-consumer.service[1843529]: [2025-08-15 01:30:24,795] [INFO] [paperless.management.consumer] Using inotify to watch directory for changes: /var/lib/paperless/consume
+Fri 2025-08-15 15:16:24 JST mochi init.scope[1]: paperless-web.service: Main process exited, code=killed, status=9/KILL
+Sat 2025-08-16 01:30:24 JST mochi paperless-consumer.service[1873491]: [2025-08-16 01:30:24,788] [INFO] [paperless.management.consumer] Using inotify to watch directory for changes: /var/lib/paperless/consume
+Sun 2025-08-17 01:30:23 JST mochi paperless-consumer.service[1901909]: [2025-08-17 01:30:23,840] [INFO] [paperless.management.consumer] Using inotify to watch directory for changes: /var/lib/paperless/consume
+Mon 2025-08-18 01:30:24 JST mochi paperless-consumer.service[1929956]: [2025-08-18 01:30:24,795] [INFO] [paperless.management.consumer] Using inotify to watch directory for changes: /var/lib/paperless/consume
+Mon 2025-08-18 17:46:46 JST mochi init.scope[1]: paperless-web.service: Main process exited, code=killed, status=9/KILL
+Mon 2025-08-18 17:50:28 JST mochi init.scope[1]: paperless-web.service: Main process exited, code=killed, status=9/KILL
+Tue 2025-08-19 00:11:57 JST mochi init.scope[1]: paperless-web.service: Main process exited, code=killed, status=9/KILL
+Tue 2025-08-19 01:30:24 JST mochi paperless-consumer.service[1957148]: [2025-08-19 01:30:24,845] [INFO] [paperless.management.consumer] Using inotify to watch directory for changes: /var/lib/paperless/consume
+Wed 2025-08-20 01:30:18 JST mochi paperless-consumer.service[1983782]: [2025-08-20 01:30:18,798] [INFO] [paperless.management.consumer] Using inotify to watch directory for changes: /var/lib/paperless/consume
+...
 ```
 
-The drives in the machine are not full at all, memory is not maxed out, the slice is not peaked:
-
-```
-     Memory: 986M (peak: 4G, swap: 212.4M, swap peak: 1G)
-```
-
-so I _assume_ that it is some inotify limit that comes into play here? Does someone else see inotify stuff in their logs?
+I see a bunch of cases where it's preceded by a database lock contention, some cases where there's a different exception, and a bunch of cases where there is no apparent (potential) trigger at all. Might be an issue with exception handling in general?

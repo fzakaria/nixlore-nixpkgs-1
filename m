@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] foundationdb: move to pkgs/by-name
-Date: Wed, 10 Sep 2025 06:15:37 +0000
-Message-ID: <396805.rc2335667553@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 07:15:48 +0000
+Message-ID: <396805.rc2335792771@nixpkgs.nixlore.dev>
 In-Reply-To: <396805.rc2127184593@nixpkgs.nixlore.dev>
 References: <396805@nixpkgs.nixlore.dev> <396805.rc2127184593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396805#discussion_r2335667553
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396805#discussion_r2335792771
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  llvmPackages,
 > -  useClang ? false,
 
-Bump.
+probably removed it by accident during cleanup. should we switch to clang as default stdenv?

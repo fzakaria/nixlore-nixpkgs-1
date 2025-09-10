@@ -1,18 +1,17 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
-Date: Mon, 08 Sep 2025 19:17:30 +0000
-Message-ID: <415184.r3197815230@nixpkgs.nixlore.dev>
-In-Reply-To: <415184@nixpkgs.nixlore.dev>
-References: <415184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squashfsTools: 4.6.1 -> 4.7.2
+Date: Wed, 10 Sep 2025 19:19:41 +0000
+Message-ID: <415303.c3276225198@nixpkgs.nixlore.dev>
+In-Reply-To: <415303@nixpkgs.nixlore.dev>
+References: <415303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#pullrequestreview-3197815230
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415303#issuecomment-3276225198
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This should fix the build with Cython 3.1.
-I also included other small suggestions.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5852

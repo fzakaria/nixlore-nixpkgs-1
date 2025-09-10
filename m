@@ -1,21 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xcbuild: replace use of system mkdir, ln, and sh binaries
-Date: Wed, 10 Sep 2025 11:37:28 +0000
-Message-ID: <421414.r3205738351@nixpkgs.nixlore.dev>
+Date: Wed, 10 Sep 2025 14:13:02 +0000
+Message-ID: <421414.r3206379911@nixpkgs.nixlore.dev>
 In-Reply-To: <421414@nixpkgs.nixlore.dev>
 References: <421414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421414#pullrequestreview-3205738351
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421414#pullrequestreview-3206379911
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Has been working fine for me as part of my `staging` build.
 
-Anything actually holding this back?
-
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

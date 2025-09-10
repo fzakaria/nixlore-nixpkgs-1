@@ -1,15 +1,15 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc: 1.30.3 -> 2.1.0
-Date: Sun, 07 Sep 2025 16:25:58 +0000
-Message-ID: <405002.closed.1757262358@nixpkgs.nixlore.dev>
-In-Reply-To: <405002@nixpkgs.nixlore.dev>
-References: <405002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mocket: 3.13.4 -> 3.13.5
+Date: Wed, 10 Sep 2025 19:29:05 +0000
+Message-ID: <404560.c3276252768@nixpkgs.nixlore.dev>
+In-Reply-To: <404560@nixpkgs.nixlore.dev>
+References: <404560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405002
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404560#issuecomment-3276252768
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed by 01c2758ca3f84bfde546892795c418b4efcd5a2e

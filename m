@@ -1,29 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst-full: Typst environment with a full set of Typst packages
-Date: Tue, 09 Sep 2025 10:04:11 +0000
-Message-ID: <421686.rc2332872797@nixpkgs.nixlore.dev>
-In-Reply-To: <421686.patch.e972634fcde1@nixpkgs.nixlore.dev>
-References: <421686@nixpkgs.nixlore.dev> <421686.patch.e972634fcde1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lgtv-ip-control: init at 4.3.0
+Date: Wed, 10 Sep 2025 10:14:13 +0000
+Message-ID: <421943.rc2336271140@nixpkgs.nixlore.dev>
+In-Reply-To: <421943.rc2249088341@nixpkgs.nixlore.dev>
+References: <421943@nixpkgs.nixlore.dev> <421943.rc2249088341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421686#discussion_r2332872797
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421943#discussion_r2336271140
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typst-full/update.sh b/pkgs/by-name/ty/typst-full/update.sh
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/by-name/lg/lgtv-ip-control/package.nix b/pkgs/by-name/lg/lgtv-ip-control/package.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +    nix-instantiate --eval -E "with import ./. {}; typst-full.version or (lib.getVersion typst-full)" \
-> +        | tr -d '"'
-> +)
 > +
-> +packageMeta="pkgs/by-name/ty/typst/typst-packages-from-universe.toml"
-> +packageNix="pkgs/by-name/ty/typst-full/package.nix"
+> +  dontNpmBuild = true;
 > +
-> +maintainers/scripts/update-typst-packages.py --output $packageMeta > /dev/null || exit 1
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 bin/lgtv-ip-control.cjs $out/bin/lgtv-ip-control
+> +    cp -r dist $out/dist
+> +    cp -r node_modules $out/node_modules
 
-```suggestion
-maintainers/scripts/update-typst-packages.py --output $packageMeta > /dev/null
-```
+@yzhou216 Any follow-up thoughts/comments about this?

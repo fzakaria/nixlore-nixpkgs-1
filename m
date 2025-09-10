@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vscode-extensions.JohnnyMorganz.luau-lsp
-Date: Tue, 02 Sep 2025 15:32:58 +0000
-Message-ID: <335707.closed.1756827178@nixpkgs.nixlore.dev>
-In-Reply-To: <335707@nixpkgs.nixlore.dev>
-References: <335707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: setup-hook.sh: split out `cmakeDefaultFlags`
+Date: Wed, 10 Sep 2025 10:19:11 +0000
+Message-ID: <335682.c3274290655@nixpkgs.nixlore.dev>
+In-Reply-To: <335682@nixpkgs.nixlore.dev>
+References: <335682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335707
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335682#issuecomment-3274290655
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+OfBorg fails to build `cmakeMinimal`, complaining about unbound Bash variable `CXX`.
+
+The `CC` and `CXX` environment variables seem to be set by the setup hook provided by the CC wrapper, which is sourced after sourcing our `cmake` setup hooks.

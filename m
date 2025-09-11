@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cloudflare-ddns: init at 1.15.1
-Date: Thu, 11 Sep 2025 23:19:35 +0000
-Message-ID: <394668.rc2342561591@nixpkgs.nixlore.dev>
-In-Reply-To: <394668.patch.9007662fd02c@nixpkgs.nixlore.dev>
-References: <394668@nixpkgs.nixlore.dev> <394668.patch.9007662fd02c@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 23:19:48 +0000
+Message-ID: <394668.rc2342561773@nixpkgs.nixlore.dev>
+In-Reply-To: <394668.patch.4b567a39f115@nixpkgs.nixlore.dev>
+References: <394668@nixpkgs.nixlore.dev> <394668.patch.4b567a39f115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394668#discussion_r2342561591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394668#discussion_r2342561773
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cloudflare-ddns.nix b/nixos/modules/services/networking/cloudflare-ddns.nix
-> @@ -0,0 +1,327 @@
+> diff --git a/pkgs/by-name/cl/cloudflare-ddns/package.nix b/pkgs/by-name/cl/cloudflare-ddns/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +  formatList = l: lib.concatStringsSep "," l;
-> +  formatDuration = d: d.String;
-> +in
-> +{
-> +  options.services.cloudflare-ddns = {
-> +    enable = lib.mkEnableOption "Cloudflare Dynamic DNS service";
+> +  vendorHash = "sha256-XIfPL1BNA8mcQH+w4AhThh80gh/1vUjKDtFN97O5zqw=";
 > +
-> +    package = lib.mkPackageOption {
+> +  subPackages = [
+> +    "cmd/ddns"
+> +  ];
+> +
+> +  meta = {
+> +    description = "A dynamic DNS (DDNS) client for Cloudflare";
 
-Please use lib.mkPackageOption
+```suggestion
+    description = "Dynamic DNS (DDNS) client for Cloudflare";
+```

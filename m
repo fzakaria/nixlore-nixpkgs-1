@@ -1,8 +1,8 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.msgspec: fix src hash
-Date: Thu, 11 Sep 2025 10:20:33 +0000
-Message-ID: <416464.reopened.1757586033@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 10:26:28 +0000
+Message-ID: <416464.merged.1757586388@nixpkgs.nixlore.dev>
 In-Reply-To: <416464@nixpkgs.nixlore.dev>
 References: <416464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into staging as b497d78794e0c425d68e7f0f0784cfe25fef44de.

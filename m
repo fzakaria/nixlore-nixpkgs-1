@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.msgspec: fix src hash
-Date: Thu, 11 Sep 2025 10:26:28 +0000
-Message-ID: <416464.merged.1757586388@nixpkgs.nixlore.dev>
+Date: Thu, 11 Sep 2025 10:27:16 +0000
+Message-ID: <416464.c3279786913@nixpkgs.nixlore.dev>
 In-Reply-To: <416464@nixpkgs.nixlore.dev>
 References: <416464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416464
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416464#issuecomment-3279786913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b497d78794e0c425d68e7f0f0784cfe25fef44de.
+Successfully created backport PR for `staging-25.05`:
+- #442010

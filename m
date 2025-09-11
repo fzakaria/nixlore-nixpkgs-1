@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "RMTT" <RMTT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc4: init at 4.0.0-unstable-2024-12-06
-Date: Tue, 02 Sep 2025 17:01:04 +0000
-Message-ID: <362352.closed.1756832464@nixpkgs.nixlore.dev>
-In-Reply-To: <362352@nixpkgs.nixlore.dev>
-References: <362352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] strongswan: 5.9.14 -> 6.0.2
+Date: Thu, 11 Sep 2025 06:17:12 +0000
+Message-ID: <362302.c3278303665@nixpkgs.nixlore.dev>
+In-Reply-To: <362302@nixpkgs.nixlore.dev>
+References: <362302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362352
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362302#issuecomment-3278303665
+X-GitHub-Login: RMTT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can we just assume there are no problems on darwin if nobody reports issue? I think we have waited a long time to update strongswan 6.0

@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openmw: 0.48.0 -> 0.49.0
-Date: Fri, 12 Sep 2025 12:31:56 +0000
-Message-ID: <422562.c3285107453@nixpkgs.nixlore.dev>
-In-Reply-To: <422562@nixpkgs.nixlore.dev>
-References: <422562@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.postgrest (darwin)
+Date: Fri, 12 Sep 2025 20:50:32 +0000
+Message-ID: <422911.c3286787840@nixpkgs.nixlore.dev>
+In-Reply-To: <422911@nixpkgs.nixlore.dev>
+References: <422911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422562#issuecomment-3285107453
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422911#issuecomment-3286787840
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I linked the changelog for the stuntrally3 repo above. `stuntrally` needs some love or be marked as broken I guess?
+Tried again with GHC 9.10.3, no dice.

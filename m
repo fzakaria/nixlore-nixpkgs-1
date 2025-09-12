@@ -1,27 +1,27 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex-htpc: init at 1.71.1
-Date: Tue, 09 Sep 2025 15:57:54 +0000
-Message-ID: <400661.rc2334102089@nixpkgs.nixlore.dev>
-In-Reply-To: <400661.rc2334015879@nixpkgs.nixlore.dev>
-References: <400661@nixpkgs.nixlore.dev> <400661.rc2334015879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: use override priorities to set SSH_AUTH_SOCK
+Date: Fri, 12 Sep 2025 12:10:29 +0000
+Message-ID: <400878.rc2344053342@nixpkgs.nixlore.dev>
+In-Reply-To: <400878@nixpkgs.nixlore.dev>
+References: <400878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400661#discussion_r2334102089
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400878#discussion_r2344053342
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plex-htpc/package.nix b/pkgs/by-name/pl/plex-htpc/package.nix
-> @@ -0,0 +1,166 @@
+> diff --git a/nixos/modules/programs/goldwarden.nix b/nixos/modules/programs/goldwarden.nix
+> @@ -32,11 +25,9 @@ in
 > [...]
-> +  '';
-> +
-> +  runScript = writeShellScript "plex-htpc.sh" ''
-> +    # Widevine won't download unless this directory exists.
-> +    mkdir -p $HOME/.cache/plex/
-> +
-> +    # Copy the sqlite plugin database on first run.
-> +    PLEX_DB="$HOME/.local/share/plex/Plex Media Server/Plug-in Support/Databases"
+>  
+> -      extraInit = lib.mkIf cfg.useSshAgent ''
+> -        if [ -z "$SSH_AUTH_SOCK" -a -n "$HOME" ]; then
+> -          export SSH_AUTH_SOCK="$HOME/.goldwarden-ssh-agent.sock"
+> -        fi
+> -      '';
+> +      variables.SSH_AUTH_SOCK = builtins.addErrorContext "while setting SSH_AUTH_SOCK, did you enable another agent already?" (
+> +        lib.optionalString cfg.useSshAgent (lib.mkDefault "$HOME/.goldwarden-ssh-agent.sock")
 
-Not a stupid question! This is intentional. The HTPC version does create a `.local/share/Plex HTPC`, but it still uses the SQLite DB stored in `.local/share/plex/Plex Media Server/Plug-in Support/Databases`.
+Edge-case where users have Goldwarden enabled but not its ssh-agent, would result in SSH_AUTH_SOCK empty string value?

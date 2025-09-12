@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zls: package older versions
-Date: Sun, 07 Sep 2025 14:38:55 +0000
-Message-ID: <392896.closed.1757255935@nixpkgs.nixlore.dev>
-In-Reply-To: <392896@nixpkgs.nixlore.dev>
-References: <392896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jansson: 2.14 -> 2.14.1
+Date: Fri, 12 Sep 2025 21:08:33 +0000
+Message-ID: <392606.c3286822687@nixpkgs.nixlore.dev>
+In-Reply-To: <392606@nixpkgs.nixlore.dev>
+References: <392606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392896
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392606#issuecomment-3286822687
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Whoops, sorry for missing this before opening https://github.com/NixOS/nixpkgs/pull/442230. Closing since that one has been merged.

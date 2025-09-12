@@ -1,27 +1,19 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "miguelpduarte" <miguelpduarte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-hop: init at 2.17.0
-Date: Sat, 16 Aug 2025 08:39:06 +0000
-Message-ID: <397937.rc2280319645@nixpkgs.nixlore.dev>
-In-Reply-To: <397937.rc2280067607@nixpkgs.nixlore.dev>
-References: <397937@nixpkgs.nixlore.dev> <397937.rc2280067607@nixpkgs.nixlore.dev>
+Subject: Re: wezterm: toast notifications fail or crash on macOS
+Date: Fri, 12 Sep 2025 21:38:58 +0000
+Message-ID: <397866.c3286924485@nixpkgs.nixlore.dev>
+In-Reply-To: <397866@nixpkgs.nixlore.dev>
+References: <397866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397937#discussion_r2280319645
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397866#issuecomment-3286924485
+X-GitHub-Login: miguelpduarte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apache-hop/package.nix b/pkgs/by-name/ap/apache-hop/package.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +    unzip
-> +  ];
-> +  buildInputs = [
-> +    swtPkg
-> +    glib
-> +  ];
-> +
-> +  installPhase = ''
+I've tested this with the current version on the `25.05` channel (`0-unstable-2025-05-18`) and everything works correctly it seems:
 
-Done with https://github.com/NixOS/nixpkgs/compare/1811f34754ea9cf0ee3b2919b14a98559f985305..1d959f3159190dcece4ea7a3fa789943313ed20e
+https://github.com/user-attachments/assets/7127c360-0361-4133-8ae8-34586ac00990
+
+This is also working on `wezterm 0-unstable-2025-07-30` (tested it from `nixpkgs-unstable`).

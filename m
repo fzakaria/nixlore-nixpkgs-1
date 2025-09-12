@@ -1,28 +1,19 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/urlwatch: init module
-Date: Mon, 08 Sep 2025 14:44:49 +0000
-Message-ID: <423275.rc2330480399@nixpkgs.nixlore.dev>
-In-Reply-To: <423275.rc2330374247@nixpkgs.nixlore.dev>
-References: <423275@nixpkgs.nixlore.dev> <423275.rc2330374247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: remove dependencies on build time only dependencies
+Date: Fri, 12 Sep 2025 17:16:49 +0000
+Message-ID: <423266.r3217980824@nixpkgs.nixlore.dev>
+In-Reply-To: <423266@nixpkgs.nixlore.dev>
+References: <423266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423275#discussion_r2330480399
-X-GitHub-Login: flandweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423266#pullrequestreview-3217980824
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/urlwatch.nix b/nixos/modules/services/monitoring/urlwatch.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +        LockPersonality = true;
-> +        RestrictRealtime = true;
-> +        ProtectClock = true;
-> +        MemoryDenyWriteExecute = true;
-> +        RestrictAddressFamilies = "AF_INET AF_INET6 AF_NETLINK AF_UNIX";
-> +        SocketBindDeny = "any";
-> +        CapabilityBoundingSet = "~CAP_BLOCK_SUSPEND CAP_BPF CAP_CHOWN CAP_MKNOD CAP_NET_RAW CAP_PERFMON CAP_SYS_BOOT CAP_SYS_CHROOT CAP_SYS_MODULE CAP_SYS_NICE CAP_SYS_PACCT CAP_SYS_PTRACE CAP_SYS_TIME CAP_SYSLOG CAP_WAKE_ALARM";
-> +        SystemCallFilter = "~@aio:EPERM @chown:EPERM @clock:EPERM @cpu-emulation:EPERM @debug:EPERM @ipc:EPERM @keyring:EPERM @memlock:EPERM @module:EPERM @mount:EPERM @obsolete:EPERM @pkey:EPERM @privileged:EPERM @raw-io:EPERM @reboot:EPERM @resources:EPERM @sandbox:EPERM @setuid:EPERM @swap:EPERM @timer:EPERM";
+Changes requested.
 
-I'm not sure this is repetition, but instead whitelisting vs. blacklisting.
-I merely took the output systemd-hardening-helper and since I'm just moderately familiar with I don't feel in the position to improve hardening significantly.
+Can you give a rationale for why the copy-libtool-files-... patch is needed in the first place, please?
+
+After rebasing this patch on master and comparing the closure to the closure of a php84 from that master, it looks like the two dependencies that are gone are `file` and `bison`. According to `nix why-depends`, `ltmain.sh` is the only file referencing that. So I don't really understand why the surroundings, short of the `rm` in line 339 are needed?

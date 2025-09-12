@@ -1,24 +1,17 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openafs: improve CellServDB options and add test
-Date: Fri, 12 Sep 2025 14:57:11 +0000
-Message-ID: <424753.rc2344507213@nixpkgs.nixlore.dev>
-In-Reply-To: <424753.rc2320788665@nixpkgs.nixlore.dev>
-References: <424753@nixpkgs.nixlore.dev> <424753.rc2320788665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plymouth-tpm2-totp: init
+Date: Fri, 12 Sep 2025 19:52:21 +0000
+Message-ID: <424861.c3286637679@nixpkgs.nixlore.dev>
+In-Reply-To: <424861@nixpkgs.nixlore.dev>
+References: <424861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753#discussion_r2344507213
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424861#issuecomment-3286637679
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/openafs/cellservdb.nix b/pkgs/servers/openafs/cellservdb.nix
-> @@ -0,0 +1,23 @@
-> +{
-> +  fetchurl,
-> +  lib,
-> +}:
-> +let
-> +  version = "2023-10-31";
+The commands changed between `0.3.0` (current nixpkgs version) and `master`. The [README at the tag](https://github.com/tpm2-software/tpm2-totp/blob/v0.3.0/README.md) is correct.
 
-I've updated CellServDB to 2025-08-16 and used https://grand.central.org.
+Added a `meta.doc`.

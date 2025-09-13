@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/i3: enable i3lock using programs.i3lock module
-Date: Sat, 13 Sep 2025 10:38:52 +0000
-Message-ID: <408167.closed.1757759932@nixpkgs.nixlore.dev>
-In-Reply-To: <408167@nixpkgs.nixlore.dev>
-References: <408167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.tdigest: 2.2.0 -> 2.2.1
+Date: Sat, 13 Sep 2025 20:53:46 +0000
+Message-ID: <408184.merged.1757796826@nixpkgs.nixlore.dev>
+In-Reply-To: <408184@nixpkgs.nixlore.dev>
+References: <408184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408167
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408184
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b706a834b87a99b0c7e394e0980fae8127716cfc.

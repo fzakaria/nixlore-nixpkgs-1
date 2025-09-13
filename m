@@ -1,17 +1,25 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "l4l4l4l4" <l4l4l4l4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plymouth-tpm2-totp: init
-Date: Fri, 12 Sep 2025 19:52:21 +0000
-Message-ID: <424861.c3286637679@nixpkgs.nixlore.dev>
-In-Reply-To: <424861@nixpkgs.nixlore.dev>
-References: <424861@nixpkgs.nixlore.dev>
+Subject: Re: telegram-desktop: WebApp crashes whole app
+Date: Sat, 13 Sep 2025 06:06:21 +0000
+Message-ID: <424868.c3287640951@nixpkgs.nixlore.dev>
+In-Reply-To: <424868@nixpkgs.nixlore.dev>
+References: <424868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424861#issuecomment-3286637679
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424868#issuecomment-3287640951
+X-GitHub-Login: l4l4l4l4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commands changed between `0.3.0` (current nixpkgs version) and `master`. The [README at the tag](https://github.com/tpm2-software/tpm2-totp/blob/v0.3.0/README.md) is correct.
+temporary workaround for ayugram-desktop
+```
+      ( ayugram-desktop.overrideAttrs (prevAttrs: { #https://github.com/nixos/nixpkgs/issues/424868
+          nativeBuildInputs = (prevAttrs.nativeBuildInputs or []) ++ [ pkgs-unstable.makeBinaryWrapper ];
 
-Added a `meta.doc`.
+          postFixup = (prevAttrs.postInstall or "") + ''
+            wrapProgram $out/bin/AyuGram --set GDK_GL disable
+          '';
+        })
+      )
+```

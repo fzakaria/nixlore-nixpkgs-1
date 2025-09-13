@@ -1,15 +1,15 @@
-From: "cjshearer" <cjshearer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] ideamaker: 4.3.3.6560 -> 5.2.2.8570
-Date: Sat, 06 Sep 2025 19:00:16 +0000
-Message-ID: <388453.c3263033999@nixpkgs.nixlore.dev>
+Date: Sat, 13 Sep 2025 06:47:39 +0000
+Message-ID: <388453.merged.1757746059@nixpkgs.nixlore.dev>
 In-Reply-To: <388453@nixpkgs.nixlore.dev>
 References: <388453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388453#issuecomment-3263033999
-X-GitHub-Login: cjshearer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388453
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This still functions on the latest changes of origin/master, as of 30m ago. I can push if that is desired, but otherwise I won't torture CI with an unnecessary rebuild.
+Merged into master as c23193b943c6c689d70ee98ce3128239ed9e32d1.

@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: replace use of system mkdir, ln, and sh binaries
-Date: Wed, 10 Sep 2025 17:56:48 +0000
-Message-ID: <421414.c3275970381@nixpkgs.nixlore.dev>
-In-Reply-To: <421414@nixpkgs.nixlore.dev>
-References: <421414@nixpkgs.nixlore.dev>
+Subject: Re: microsoft-edge: Potential refactor of the package
+Date: Sat, 13 Sep 2025 03:49:34 +0000
+Message-ID: <421194.c3287503479@nixpkgs.nixlore.dev>
+In-Reply-To: <421194@nixpkgs.nixlore.dev>
+References: <421194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421414#issuecomment-3275970381
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421194#issuecomment-3287503479
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyball Sorry about the delay! I’m still getting back up to speed after being away or unavailable for a while. Thank you @toonn and @emilazy for approving and merging this PR.
+I'm going through the issues for `microsoft-edge` and I've read through the messages in the linked PR and here. I will take the positive suggestions into consideration; thank you! For now, since the discussion stalled, I'll be closing the issue. Feel free to open a draft PR for refactoring discussions if needed.

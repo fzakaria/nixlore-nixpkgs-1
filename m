@@ -1,27 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "acuteaura" <acuteaura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: add guiPasswordFile option
-Date: Thu, 11 Sep 2025 14:39:31 +0000
-Message-ID: <290485.rc2341208698@nixpkgs.nixlore.dev>
-In-Reply-To: <290485.rc2205451644@nixpkgs.nixlore.dev>
-References: <290485@nixpkgs.nixlore.dev> <290485.rc2205451644@nixpkgs.nixlore.dev>
+Subject: Re: podman: userspace networking DNS broken when network has dns_enabled=true
+Date: Sat, 13 Sep 2025 17:15:16 +0000
+Message-ID: <290281.closed.1757783716@nixpkgs.nixlore.dev>
+In-Reply-To: <290281@nixpkgs.nixlore.dev>
+References: <290281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290485#discussion_r2341208698
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290281
+X-GitHub-Login: acuteaura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -837,6 +852,12 @@ in
->            from the configuration, creating path conflicts.
->          '';
->        }
-> +      {
-> +        assertion = (cfg.settings.gui.password or false) -> cfg.guiPasswordFile == null;
-
-```suggestion
-        assertion = (cfg.settings.gui ? password) -> cfg.guiPasswordFile == null;
-```
-
-Also works and is clearer IMO
+Closed.

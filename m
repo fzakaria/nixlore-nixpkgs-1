@@ -1,17 +1,27 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: systemd hardening in NixOS
-Date: Tue, 09 Sep 2025 14:15:56 +0000
-Message-ID: <377827.c3270947825@nixpkgs.nixlore.dev>
-In-Reply-To: <377827@nixpkgs.nixlore.dev>
-References: <377827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legal-reference-extraction: init at 0-unstable-2021-01-19
+Date: Sat, 13 Sep 2025 12:07:06 +0000
+Message-ID: <377634.rc2346499620@nixpkgs.nixlore.dev>
+In-Reply-To: <377634.patch.2533e2cf15ab@nixpkgs.nixlore.dev>
+References: <377634@nixpkgs.nixlore.dev> <377634.patch.2533e2cf15ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377827#issuecomment-3270947825
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377634#discussion_r2346499620
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m still not entirely convinced, since as shown in the examples each of the settings only contain 2 systemd options each. And they can still be confusing: for example, `User=foo` (with `users.users.foo = {…}`) causes the service to run as a stable user every run, even if `DynamicUser=true`. But the proposal, the Nix setting `stableUser` sets `DynamicUser=false` anyways.
+> diff --git a/pkgs/development/python-modules/legal-reference-extraction/default.nix b/pkgs/development/python-modules/legal-reference-extraction/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "refex.extractor" ];
+> +
+> +  meta = {
+> +    description = "legal reference extraction";
+> +    homepage = "https://github.com/openlegaldata/legal-reference-extraction";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ gm6k ];
 
-Maybe for the time being we can merge a variable like `pkgs.systemd.allServiceHardeningOptions<version>` to start writing `serviceConfig = allServiceHardeningOptions254 // { User = "foo"; };`. We can think about ergonomics later but I can start making PRs if the opt-out configuration is agreed on.
+This maintainer entry doesn't exist anymore, but the new package needs a maintainer to be added.

@@ -1,15 +1,31 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] segger-jlink: 810 -> 824, add Darwin support
-Date: Wed, 10 Sep 2025 22:06:58 +0000
-Message-ID: <397211.merged.1757542018@nixpkgs.nixlore.dev>
-In-Reply-To: <397211@nixpkgs.nixlore.dev>
-References: <397211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktoppr: init at 0.5
+Date: Sat, 13 Sep 2025 01:34:09 +0000
+Message-ID: <397284.rc2345743708@nixpkgs.nixlore.dev>
+In-Reply-To: <397284.patch.c14fae8ce3cc@nixpkgs.nixlore.dev>
+References: <397284@nixpkgs.nixlore.dev> <397284.patch.c14fae8ce3cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397211
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397284#discussion_r2345743708
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43e0ecfd07c2cc18250821125b0abd777c62263d.
+> diff --git a/pkgs/by-name/de/desktoppr/package.nix b/pkgs/by-name/de/desktoppr/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  swiftPackages,
+> +  fetchFromGitHub,
+> +  swift,
+> +  swiftpm,
+> +  lib,
+> +}:
+> +
+> +swiftPackages.stdenv.mkDerivation (finalAttrs: {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+
+Why `swiftPackages.stdenv.mkDerivation`?

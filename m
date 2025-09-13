@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6: Application Menu Does not Refresh List when Applications added/removed
-Date: Wed, 10 Sep 2025 19:37:46 +0000
-Message-ID: <292632.c3276274317@nixpkgs.nixlore.dev>
-In-Reply-To: <292632@nixpkgs.nixlore.dev>
-References: <292632@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Entire ente.io stack
+Date: Sat, 13 Sep 2025 23:35:50 +0000
+Message-ID: <292641.closed.1757806550@nixpkgs.nixlore.dev>
+In-Reply-To: <292641@nixpkgs.nixlore.dev>
+References: <292641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292632#issuecomment-3276274317
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292641
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It didn't do anything for my Favorites. They remain broken. None of your error messages were shown. Everything exited with 0.
+Closed.

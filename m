@@ -1,19 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/firewalld: init
-Date: Sun, 14 Sep 2025 10:46:16 +0000
-Message-ID: <398587.r3221954867@nixpkgs.nixlore.dev>
-In-Reply-To: <398587@nixpkgs.nixlore.dev>
-References: <398587@nixpkgs.nixlore.dev>
+Date: Sun, 14 Sep 2025 11:08:27 +0000
+Message-ID: <398587.rc2347265669@nixpkgs.nixlore.dev>
+In-Reply-To: <398587.rc2347226750@nixpkgs.nixlore.dev>
+References: <398587@nixpkgs.nixlore.dev> <398587.rc2347226750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#pullrequestreview-3221954867
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2347265669
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I plan to test this out and would love to merge it soon!
+> diff --git a/nixos/modules/services/networking/firewalld/default.nix b/nixos/modules/services/networking/firewalld/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    ./service.nix
+> +    ./settings.nix
+> +    ./zone.nix
+> +  ];
+> +
+> +  options.services.firewalld = {
+> +    enable = lib.mkEnableOption "FirewallD";
+> +    package = lib.mkPackageOption pkgs "firewalld" { };
 
-Some of my more nitpicky comments aren't meant to be blocking; instead I'm hoping they're informative.
-
-A few of my comments are off-topic _asides_ that you can resolve.
+Is this common in Nixpkgs?  I would prefer to keep this simple.

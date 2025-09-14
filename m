@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plex-htpc: init at 1.71.1
-Date: Fri, 12 Sep 2025 20:19:53 +0000
-Message-ID: <400661.c3286717417@nixpkgs.nixlore.dev>
+Date: Sun, 14 Sep 2025 16:50:31 +0000
+Message-ID: <400661.merged.1757868631@nixpkgs.nixlore.dev>
 In-Reply-To: <400661@nixpkgs.nixlore.dev>
 References: <400661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400661#issuecomment-3286717417
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400661
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2544
+Merged into master as 009f373a403cfd740ae2b53437ebd12342c2be09.

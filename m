@@ -1,33 +1,42 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/firewalld: init
-Date: Sun, 14 Sep 2025 10:21:50 +0000
-Message-ID: <398587.rc2347239290@nixpkgs.nixlore.dev>
+Date: Sun, 14 Sep 2025 10:28:39 +0000
+Message-ID: <398587.rc2347244179@nixpkgs.nixlore.dev>
 In-Reply-To: <398587.patch.cb2857835654@nixpkgs.nixlore.dev>
 References: <398587@nixpkgs.nixlore.dev> <398587.patch.cb2857835654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2347239290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2347244179
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewalld/service.nix b/nixos/modules/services/networking/firewalld/service.nix
-> @@ -0,0 +1,121 @@
+> diff --git a/nixos/modules/services/networking/firewalld/settings.nix b/nixos/modules/services/networking/firewalld/settings.nix
+> @@ -0,0 +1,202 @@
 > [...]
+> +            "loose-forward"
+> +            "no"
+> +          ];
+> +          description = ''
+> +            Performs reverse path filtering (RPF) on IPv6 packets as per RFC 3704.
 > +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.etc = lib.mapAttrs' (
-> +      name: value:
-> +      lib.nameValuePair "firewalld/services/${name}.xml" {
-> +        source = format.generate "firewalld-service-${name}.xml" {
-> +          service = filterNullAttrs (
-> +            lib.mergeAttrsList [
+> +            Possible values:
+> +            - strict: Performs "strict" filtering as per RFC 3704. This check
 
-Note: `mergeAttrsList` is not recursive, it just uses the `//` operator under the hood.
+Personally, I prefer to see "possible values" showing an actual code example, i.e. `` `"strict"` `` instead of `strict`.
 
-In this case, since you only have two attrsets being merged, I'd recomend using the operator yourself so there are fewer potential points of confusion.
+Also, just a general tip for writing docs: we usually try to follow the [one-sentence-per-line](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#one-sentence-per-line) rule when writing markdown.
 
-Or alternatively, if you need a recursive update, use [`recursiveUpdate`](https://noogle.dev/f/lib/recursiveUpdate).
+Sometimes that rule is forgotten, or when writing GFM it sometimes needs to be broken, but for non-GFM markdown it can usually be followed (the docs use CommonMark). 
 
-It may also make sense to have filtered out the nulls _before_ doing the merge, in case a LHS non-null is shadowed by a RHS null?
+_(This rule also serves to highlight excessively long sentences)_
+
+For list items, you can match the indentation level to avoid breaking the list. E.g:
+
+```markdown
+Possible values:
+- `"strict"`: Performs "strict" filtering as per RFC 3704.
+  This check verifies that the in ingress interface is the same interface that would be used to send a packet reply to the source.
+  That is, `ingress == egress`.
+```

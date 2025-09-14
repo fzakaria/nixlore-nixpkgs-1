@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_20: 20.1.6 -> 20.1.8
-Date: Sun, 14 Sep 2025 09:13:31 +0000
-Message-ID: <414615.c3289377274@nixpkgs.nixlore.dev>
-In-Reply-To: <414615@nixpkgs.nixlore.dev>
-References: <414615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aliases: warnOnInstantiate all aliases if `config.warnAliases=true`
+Date: Sun, 14 Sep 2025 16:51:07 +0000
+Message-ID: <414658.c3289683630@nixpkgs.nixlore.dev>
+In-Reply-To: <414658@nixpkgs.nixlore.dev>
+References: <414658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414615#issuecomment-3289377274
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414658#issuecomment-3289683630
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #442862
+> What if an alias definition looked like this?
+> [...]
+
+Another alias related draft PR can be found at #442066, where I intend to introduce "structured aliases" to solve some of these same problems (eventually).

@@ -1,15 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silverbullet: 0.9.4 -> 0.10.4
-Date: Tue, 09 Sep 2025 08:37:24 +0000
-Message-ID: <404225.closed.1757407044@nixpkgs.nixlore.dev>
-In-Reply-To: <404225@nixpkgs.nixlore.dev>
-References: <404225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-defer: add passthru.updateScript
+Date: Mon, 15 Sep 2025 04:23:27 +0000
+Message-ID: <404554.r3222865911@nixpkgs.nixlore.dev>
+In-Reply-To: <404554@nixpkgs.nixlore.dev>
+References: <404554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404225
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404554#pullrequestreview-3222865911
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>

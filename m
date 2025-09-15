@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: remove dependencies on build time only dependencies
-Date: Sun, 14 Sep 2025 11:32:53 +0000
-Message-ID: <423266.c3289469052@nixpkgs.nixlore.dev>
-In-Reply-To: <423266@nixpkgs.nixlore.dev>
-References: <423266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.hydra-joblib-plugin: init at 1.3.2
+Date: Mon, 15 Sep 2025 12:55:58 +0000
+Message-ID: <423298.r3224479546@nixpkgs.nixlore.dev>
+In-Reply-To: <423298@nixpkgs.nixlore.dev>
+References: <423298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423266#issuecomment-3289469052
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423298#pullrequestreview-3224479546
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw if somebody stumbles upon php84Extensions.gnupg failing on its tests, I can reliably reproduce this on one of my builders, but cannot on my laptop, so this looks like some timing problem in the tests and not related to this PR.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

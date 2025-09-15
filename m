@@ -1,19 +1,36 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update org-nvim tree sitter grammar
-Date: Mon, 15 Sep 2025 03:58:38 +0000
-Message-ID: <403455.r3222841299@nixpkgs.nixlore.dev>
-In-Reply-To: <403455@nixpkgs.nixlore.dev>
-References: <403455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libiec61850: Add mbedtls support
+Date: Mon, 15 Sep 2025 22:18:02 +0000
+Message-ID: <403075.c3294156264@nixpkgs.nixlore.dev>
+In-Reply-To: <403075@nixpkgs.nixlore.dev>
+References: <403075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403455#pullrequestreview-3222841299
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403075#issuecomment-3294156264
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Command: `nixpkgs-review pr 403075`
+Commit: `6b3a43b31c6ac0e28918f9983efd96b4a294b744`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libiec61850
+- libiec61850.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- libiec61850
+- libiec61850.debug

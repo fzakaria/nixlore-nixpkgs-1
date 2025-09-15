@@ -1,28 +1,23 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Mon, 15 Sep 2025 23:03:15 +0000
-Message-ID: <421125.rc2350292665@nixpkgs.nixlore.dev>
-In-Reply-To: <421125.rc2350288431@nixpkgs.nixlore.dev>
-References: <421125@nixpkgs.nixlore.dev> <421125.rc2350288431@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 23:10:54 +0000
+Message-ID: <421125.c3294276425@nixpkgs.nixlore.dev>
+In-Reply-To: <421125@nixpkgs.nixlore.dev>
+References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#discussion_r2350292665
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3294276425
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-> @@ -153,12 +175,15 @@ lib.makeOverridable (
->        // passthruAttrs
->        // {
->          inherit name;
-> +      }
-> +      # fetchurl / fetchzip is not a function, but fetchurlBoot is - ensure that the parameter is accepted and passed through
-> +      // lib.optionalAttrs (!builtins.isFunction fetcher || (builtins.functionArgs fetcher) ? meta) {
+I’m trying to understand the use cases this is supposed to support.
 
-I don't think it matters since I'm not going to be consuming the pURLs until at least a couple weeks after this PR gets merged. I evaled it just not and got:
-```
-nix-repl> legacyPackages.x86_64-linux.python312.pkgs.boto3.src.meta.identifiers.purl
-"pkg:github/boto/boto3@1.40.4"
-```
+For example, what does it mean that `python3Packages.polars.meta.identifiers.purl` is `pkg:github/pola-rs/polars@py-1.31.0`? The Polars derivation builds Polars from source, makes some changes, and applies some patches. The source being built doesn’t correspond directly to the upstream source.
+
+Suppose that jq did have a pURL. I believe the vulnerable version mentioned here would be `pkg:github/jq/jq@jq-1.7.1`. Once the vulnerability is fixed, the pURL would remain `pkg:github/jq/jq@jq-1.7.1` because nixpkgs applied a patch to fix it, and that doesn’t change the version or tag. Users would get the fixed version when updating (because it’s built at a different path), but it wouldn’t be evident from the pURL.
+
+There are also language ecosystems where dependency information is hidden from Nix. These include Rust (via `fetchCargoVendor`) and Node (via `fetchNpmDeps`), which built vendor directories as FODs. Is not knowing that a package has a vulnerable dependency an issue?
+
+(My primary concern is whether this could increase maintenance version, e.g., due to false positives from packages that are fixed or create a false sense that a package is not vulnerable when one of its FOD-based dependencies is.)

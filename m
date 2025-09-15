@@ -1,18 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "bittner" <bittner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox breaks with kernel 6.12
-Date: Thu, 11 Sep 2025 12:24:38 +0000
-Message-ID: <363887.c3280356956@nixpkgs.nixlore.dev>
-In-Reply-To: <363887@nixpkgs.nixlore.dev>
-References: <363887@nixpkgs.nixlore.dev>
+Subject: Re: Settings button doesn't work in GSConnect extension interface (GNOME Extensions App)
+Date: Mon, 15 Sep 2025 12:06:34 +0000
+Message-ID: <363724.c3291834088@nixpkgs.nixlore.dev>
+In-Reply-To: <363724@nixpkgs.nixlore.dev>
+References: <363724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363887#issuecomment-3280356956
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363724#issuecomment-3291834088
+X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, that's the fix.
-> This seems unnecessary when you can just set `kvm.enable_virt_at_load=0` if vbox is enabled. It's not to NixOS's benefit to deviate from upstream to handle a quite frankly niche scenario.
+I confirm that this bug is fixed and pressing the `⚙️ Settings` button opens the extension's Preferences dialog.
 
-_Originally posted by @eclairevoyant in https://github.com/NixOS/nixpkgs/pull/364860#pullrequestreview-2509491676_
+I'm running NixOS 25.11.20250830.d7600c7 (Xantusia).

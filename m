@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfium-binaries: 7363 -> 7643
-Date: Thu, 04 Sep 2025 15:23:17 +0000
-Message-ID: <397006.c3254221321@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 10:50:24 +0000
+Message-ID: <397006.c3291551911@nixpkgs.nixlore.dev>
 In-Reply-To: <397006@nixpkgs.nixlore.dev>
 References: <397006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3254221321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3291551911
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7087...chromium%2F7390)
+- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7087...chromium%2F7401)
 
 ###### Impact
 
@@ -33,16 +33,16 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7390 with grep in /nix/store/nf1nk19c1x24kfcvf5wpvs0cp6zjk57l-pdfium-binaries-7390
-- found 7390 in filename of file in /nix/store/nf1nk19c1x24kfcvf5wpvs0cp6zjk57l-pdfium-binaries-7390
+- found 7401 with grep in /nix/store/7ccb92f3sfz32i1nphaa2wwkb949wy33-pdfium-binaries-7401
+- found 7401 in filename of file in /nix/store/7ccb92f3sfz32i1nphaa2wwkb949wy33-pdfium-binaries-7401
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-29 total rebuild path(s)
+33 total rebuild path(s)
 
-29 package rebuild(s)
+33 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -56,8 +56,10 @@ pdfium-binaries-v8
 python312Packages.crewai
 python312Packages.docling
 python312Packages.docling-jobkit
+python312Packages.docling-mcp
 python312Packages.docling-serve
 python312Packages.layoutparser
+python312Packages.llama-index-readers-docling
 python312Packages.pdfplumber
 python312Packages.pypdfium2
 python312Packages.unstructured-inference
@@ -65,8 +67,10 @@ python312Packages.zebrafy
 python313Packages.crewai
 python313Packages.docling
 python313Packages.docling-jobkit
+python313Packages.docling-mcp
 python313Packages.docling-serve
 python313Packages.layoutparser
+python313Packages.llama-index-readers-docling
 python313Packages.pdfplumber
 python313Packages.pypdfium2
 python313Packages.unstructured-inference
@@ -80,7 +84,7 @@ unstructured-api
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/nf1nk19c1x24kfcvf5wpvs0cp6zjk57l-pdfium-binaries-7390 \
+nix-store -r /nix/store/7ccb92f3sfz32i1nphaa2wwkb949wy33-pdfium-binaries-7401 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -92,16 +96,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/175ff2455f0870a96c11789526012a496c4363ba.tar.gz
+nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/1d1c45a28ddfa37d0d678142fd456319aa5a981b.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/175ff2455f0870a96c11789526012a496c4363ba#pdfium-binaries
+nix build github:r-ryantm/nixpkgs/1d1c45a28ddfa37d0d678142fd456319aa5a981b#pdfium-binaries
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/nf1nk19c1x24kfcvf5wpvs0cp6zjk57l-pdfium-binaries-7390
-ls -la /nix/store/nf1nk19c1x24kfcvf5wpvs0cp6zjk57l-pdfium-binaries-7390/bin
+ls -la /nix/store/7ccb92f3sfz32i1nphaa2wwkb949wy33-pdfium-binaries-7401
+ls -la /nix/store/7ccb92f3sfz32i1nphaa2wwkb949wy33-pdfium-binaries-7401/bin
 ```
 ---
 
@@ -119,23 +123,12 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review`
-Commit: `175ff2455f0870a96c11789526012a496c4363ba`
+Commit: `1d1c45a28ddfa37d0d678142fd456319aa5a981b`
 
 ---
 ### `x86_64-linux`
 
-  :x: 8 packages failed to build:
-
-- crewai (python313Packages.crewai)
-- crewai.dist (python313Packages.crewai.dist)
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- python312Packages.crewai
-- python312Packages.crewai.dist
-- python312Packages.docling-serve
-- python312Packages.docling-serve.dist
-
-  :white_check_mark: 42 packages built:
+  :white_check_mark: 58 packages built:
 
 - bluebubbles
 - bluebubbles.debug
@@ -143,16 +136,28 @@ Commit: `175ff2455f0870a96c11789526012a496c4363ba`
 - butterfly
 - butterfly.debug
 - butterfly.pubcache
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
 - docling (python313Packages.docling)
+- docling-serve (python313Packages.docling-serve)
+- docling-serve.dist (python313Packages.docling-serve.dist)
 - docling.dist (python313Packages.docling.dist)
 - pdfium-binaries
 - pdfium-binaries-v8
+- python312Packages.crewai
+- python312Packages.crewai.dist
 - python312Packages.docling
 - python312Packages.docling-jobkit
 - python312Packages.docling-jobkit.dist
+- python312Packages.docling-mcp
+- python312Packages.docling-mcp.dist
+- python312Packages.docling-serve
+- python312Packages.docling-serve.dist
 - python312Packages.docling.dist
 - python312Packages.layoutparser
 - python312Packages.layoutparser.dist
+- python312Packages.llama-index-readers-docling
+- python312Packages.llama-index-readers-docling.dist
 - python312Packages.pdfplumber
 - python312Packages.pdfplumber.dist
 - python312Packages.pypdfium2
@@ -163,8 +168,12 @@ Commit: `175ff2455f0870a96c11789526012a496c4363ba`
 - python312Packages.zebrafy.dist
 - python313Packages.docling-jobkit
 - python313Packages.docling-jobkit.dist
+- python313Packages.docling-mcp
+- python313Packages.docling-mcp.dist
 - python313Packages.layoutparser
 - python313Packages.layoutparser.dist
+- python313Packages.llama-index-readers-docling
+- python313Packages.llama-index-readers-docling.dist
 - python313Packages.pdfplumber
 - python313Packages.pdfplumber.dist
 - python313Packages.pypdfium2

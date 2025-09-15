@@ -1,13 +1,13 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Mon, 15 Sep 2025 22:59:33 +0000
-Message-ID: <421125.rc2350288431@nixpkgs.nixlore.dev>
-In-Reply-To: <421125.patch.028af7c17dac@nixpkgs.nixlore.dev>
-References: <421125@nixpkgs.nixlore.dev> <421125.patch.028af7c17dac@nixpkgs.nixlore.dev>
+Date: Mon, 15 Sep 2025 23:03:15 +0000
+Message-ID: <421125.rc2350292665@nixpkgs.nixlore.dev>
+In-Reply-To: <421125.rc2350288431@nixpkgs.nixlore.dev>
+References: <421125@nixpkgs.nixlore.dev> <421125.rc2350288431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#discussion_r2350288431
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#discussion_r2350292665
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,8 @@ Content-Transfer-Encoding: 8bit
 > +      # fetchurl / fetchzip is not a function, but fetchurlBoot is - ensure that the parameter is accepted and passed through
 > +      // lib.optionalAttrs (!builtins.isFunction fetcher || (builtins.functionArgs fetcher) ? meta) {
 
-@RossComputerGuy during the evening I noticed one corner case:
-
-`legacyPackages.x86_64-linux.python312.pkgs.boto3.src.meta.identifiers.purl`
-
-should resolve to an appropriate purl as well. This was not the case with your review'ed version. Do you have doubts about this compatibility interface or is this code too pessimistic and unnecessary? Reason for src.meta: otherwise each langauge needs to implement their own passthrough, which might be overkill for some cases - src might be sufficient
+I don't think it matters since I'm not going to be consuming the pURLs until at least a couple weeks after this PR gets merged. I evaled it just not and got:
+```
+nix-repl> legacyPackages.x86_64-linux.python312.pkgs.boto3.src.meta.identifiers.purl
+"pkg:github/boto/boto3@1.40.4"
+```

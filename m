@@ -1,15 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-review: 2.13.2 -> 2.13.4
-Date: Sat, 13 Sep 2025 22:21:58 +0000
-Message-ID: <421901.merged.1757802118@nixpkgs.nixlore.dev>
-In-Reply-To: <421901@nixpkgs.nixlore.dev>
-References: <421901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorchviz: init at 0.0.2-unstable-2024-12-30
+Date: Mon, 15 Sep 2025 11:51:35 +0000
+Message-ID: <421814.r3224237638@nixpkgs.nixlore.dev>
+In-Reply-To: <421814@nixpkgs.nixlore.dev>
+References: <421814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421901
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421814#pullrequestreview-3224237638
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d698b4939c823ad4fb390001a7c244b70d9aa1ec.
+Approved.
+
+Built and tested, works
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stack-client: init at 5.3.1
-Date: Mon, 15 Sep 2025 10:28:15 +0000
-Message-ID: <381572.c3291477055@nixpkgs.nixlore.dev>
-In-Reply-To: <381572@nixpkgs.nixlore.dev>
-References: <381572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hydra-core: Disable failing test
+Date: Mon, 15 Sep 2025 12:11:18 +0000
+Message-ID: <381866.c3291852375@nixpkgs.nixlore.dev>
+In-Reply-To: <381866@nixpkgs.nixlore.dev>
+References: <381866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381572#issuecomment-3291477055
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381866#issuecomment-3291852375
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2547
+No longer fails, probably due to https://github.com/NixOS/nixpkgs/commit/e753999a05d9007f33dbac9a0d94337b96ee3fcf

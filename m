@@ -1,24 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: replace fetchpatch with fetchpatch2
-Date: Sat, 13 Sep 2025 15:53:04 +0000
-Message-ID: <406131.c3288561990@nixpkgs.nixlore.dev>
-In-Reply-To: <406131@nixpkgs.nixlore.dev>
-References: <406131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neocities: 0.0.18 -> 0.0.20
+Date: Mon, 15 Sep 2025 04:22:21 +0000
+Message-ID: <406519.c3290441125@nixpkgs.nixlore.dev>
+In-Reply-To: <406519@nixpkgs.nixlore.dev>
+References: <406519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406131#issuecomment-3288561990
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406519#issuecomment-3290441125
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bad idea and we should revert it – `fetchpatch2` is significantly less reproducible for forge patches in practice because it fails to filter out `index …` lines. See:
+## `nixpkgs-review` result
 
-* https://github.com/NixOS/nixpkgs/issues/266556
-* https://github.com/NixOS/nixpkgs/issues/257446
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Unfortunately the bump was a bit of a failed experiment. It is useful with `?full_index=1` on GitHub when there are file renames involved, but for GitHub it’s about as reproducible as a `fetchurl`.
+Command: `nixpkgs-review pr 406519`
+Commit: [`ac11bff6c905378f9fea725543b0bd1a01417aac`](https://github.com/NixOS/nixpkgs/commit/ac11bff6c905378f9fea725543b0bd1a01417aac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac11bff6c905378f9fea725543b0bd1a01417aac..pull/406519/head))
+Merge: [`b330868fc352f6f9c181a6b568ec08b8051b076f`](https://github.com/NixOS/nixpkgs/commit/b330868fc352f6f9c181a6b568ec08b8051b076f)
 
-We will probably [need a `fetchpatch3`](https://github.com/NixOS/nixpkgs/issues/32084#issuecomment-3237594803) ultimately, but adding more uses of `fetchpatch2` if they’re not required will just cause more migration pain and reproducibility issues until then.
-
-cc @pbsds @Artturin
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/17721985238

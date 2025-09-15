@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] suwayomi-server: 1.1.1 -> 2.1.1867
-Date: Mon, 15 Sep 2025 18:48:36 +0000
-Message-ID: <400589.c3293484660@nixpkgs.nixlore.dev>
-In-Reply-To: <400589@nixpkgs.nixlore.dev>
-References: <400589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_8: init at 8.4.1
+Date: Mon, 15 Sep 2025 19:06:47 +0000
+Message-ID: <400941.c3293539632@nixpkgs.nixlore.dev>
+In-Reply-To: <400941@nixpkgs.nixlore.dev>
+References: <400941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400589#issuecomment-3293484660
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400941#issuecomment-3293539632
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I thought ofborg builds are required so was waiting for them to pass on macos, but looking at https://github.com/NixOS/nixpkgs/issues/424273 and that all `(required)` checks are green :heavy_check_mark:  in github UI maybe that's not a blocker (macos builds also work on my machines, but don't know if anyone else tried them, running https://github.com/Mic92/nixpkgs-review independently won't hurt)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2548
+Otherwise PR is now updated to latest 8.4.1 and I'm not aware of any merge blockers.

@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sirius: 7.6.2 -> 7.7.0
-Date: Sun, 14 Sep 2025 14:44:03 +0000
-Message-ID: <405124.closed.1757861043@nixpkgs.nixlore.dev>
-In-Reply-To: <405124@nixpkgs.nixlore.dev>
-References: <405124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: accept meta attribute
+Date: Mon, 15 Sep 2025 03:34:43 +0000
+Message-ID: <405516.r3222811992@nixpkgs.nixlore.dev>
+In-Reply-To: <405516@nixpkgs.nixlore.dev>
+References: <405516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405124
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405516#pullrequestreview-3222811992
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>

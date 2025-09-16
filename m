@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ant: use upstream launcher script
-Date: Tue, 16 Sep 2025 21:46:46 +0000
-Message-ID: <364094.closed.1758059206@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 21:46:47 +0000
+Message-ID: <364094.reopened.1758059207@nixpkgs.nixlore.dev>
 In-Reply-To: <364094@nixpkgs.nixlore.dev>
 References: <364094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

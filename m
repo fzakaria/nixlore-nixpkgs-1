@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "timoteuszelle" <timoteuszelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] stack-client: init at 5.3.1
-Date: Tue, 16 Sep 2025 08:52:29 +0000
-Message-ID: <381572.c3296734987@nixpkgs.nixlore.dev>
-In-Reply-To: <381572@nixpkgs.nixlore.dev>
-References: <381572@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 20:04:34 +0000
+Message-ID: <381572.rc2353535223@nixpkgs.nixlore.dev>
+In-Reply-To: <381572.rc2351526277@nixpkgs.nixlore.dev>
+References: <381572@nixpkgs.nixlore.dev> <381572.rc2351526277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381572#issuecomment-3296734987
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381572#discussion_r2353535223
+X-GitHub-Login: timoteuszelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is better to submit using the email address associated with your GitHub account. Names like NixOS User are not good, it is better to use your GitHub username. Adding maintainers and adding maintainers for other packages should not be done in the same commit. Keep the commit history clean and do not introduce "Merge branch 'NixOS:master' into stack-client-package"
+> diff --git a/pkgs/by-name/li/libre-graph-api-cpp-qt-client/package.nix b/pkgs/by-name/li/libre-graph-api-cpp-qt-client/package.nix
+> @@ -6,18 +6,18 @@
+> [...]
+>      repo = "libre-graph-api-cpp-qt-client";
+> -    tag = "v${version}";
+> +    tag = "v${finalAttrs.version}";
+>      hash = "sha256-wbdamPi2XSLWeprrYZtBUDH1A2gdp6/5geFZv+ZqSWk=";
+>    };
+>  
+> -  sourceRoot = "${src.name}/client";
+> +  sourceRoot = "source/client";
+
+Thanks for the catch — that change was accidental. I’ve reverted libre-graph-api-cpp-qt-client to match upstream.

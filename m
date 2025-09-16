@@ -1,27 +1,15 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-sitter: add wasm feature
-Date: Tue, 16 Sep 2025 16:19:46 +0000
-Message-ID: <394870.rc2353023879@nixpkgs.nixlore.dev>
-In-Reply-To: <394870.rc2353004445@nixpkgs.nixlore.dev>
-References: <394870@nixpkgs.nixlore.dev> <394870.rc2353004445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_naps2_7.5.3_=E2=86=92_8.1.2?=
+Date: Tue, 16 Sep 2025 20:15:43 +0000
+Message-ID: <394814.closed.1758053743@nixpkgs.nixlore.dev>
+In-Reply-To: <394814@nixpkgs.nixlore.dev>
+References: <394814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394870#discussion_r2353023879
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394814
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-> @@ -113,6 +114,13 @@ stdenv.mkDerivation (
-> [...]
->      ];
->  
-> +    # loosen the version requirement for wasmtime to use the nixpkgs version
-> +    patchPhase = ''
-> +      runHook prePatch
-> +      sed -i -E 's/find_package\(Wasmtime [0-9.]+ EXACT REQUIRED\)/find_package\(Wasmtime REQUIRED\)/' ./src/nvim/CMakeLists.txt
-> +      runHook postPatch
-> +    '';
-
-Thanks, I completely missed that. I prepended the previous postPatch in 722853f81892e5f50f4e6e819db0e0f927c8ee18.
+Closed.

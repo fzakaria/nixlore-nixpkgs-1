@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hydra-core: Disable failing test
-Date: Mon, 15 Sep 2025 12:11:18 +0000
-Message-ID: <381866.closed.1757938278@nixpkgs.nixlore.dev>
-In-Reply-To: <381866@nixpkgs.nixlore.dev>
-References: <381866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stack-client: init at 5.3.1
+Date: Tue, 16 Sep 2025 08:13:51 +0000
+Message-ID: <381572.c3296487734@nixpkgs.nixlore.dev>
+In-Reply-To: <381572@nixpkgs.nixlore.dev>
+References: <381572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381572#issuecomment-3296487734
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Do not modify irrelevant files and codes

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.19.8 -> 1.20.2
-Date: Mon, 15 Sep 2025 04:35:13 +0000
-Message-ID: <424416.c3290461705@nixpkgs.nixlore.dev>
-In-Reply-To: <424416@nixpkgs.nixlore.dev>
-References: <424416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bitsandbytes: do not require cuda for non cuda build
+Date: Tue, 16 Sep 2025 07:34:46 +0000
+Message-ID: <424174.c3296261186@nixpkgs.nixlore.dev>
+In-Reply-To: <424174@nixpkgs.nixlore.dev>
+References: <424174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424416#issuecomment-3290461705
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424174#issuecomment-3296261186
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libheif libheif.passthru.tests
+Agree

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: freeshow
-Date: Tue, 02 Sep 2025 15:33:03 +0000
-Message-ID: <332304.closed.1756827183@nixpkgs.nixlore.dev>
-In-Reply-To: <332304@nixpkgs.nixlore.dev>
-References: <332304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
+Date: Tue, 16 Sep 2025 19:53:55 +0000
+Message-ID: <332296.c3300149597@nixpkgs.nixlore.dev>
+In-Reply-To: <332296@nixpkgs.nixlore.dev>
+References: <332296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332304
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#issuecomment-3300149597
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Is it normal behavior to have to set things up with `oc-ctl` manually?

@@ -1,24 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
-Date: Sun, 14 Sep 2025 22:09:09 +0000
-Message-ID: <407738.rc2347607830@nixpkgs.nixlore.dev>
-In-Reply-To: <407738.rc2325867614@nixpkgs.nixlore.dev>
-References: <407738@nixpkgs.nixlore.dev> <407738.rc2325867614@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 03:31:37 +0000
+Message-ID: <407738.c3294728339@nixpkgs.nixlore.dev>
+In-Reply-To: <407738@nixpkgs.nixlore.dev>
+References: <407738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#discussion_r2347607830
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#issuecomment-3294728339
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5633,7 +5633,8 @@ with pkgs;
->    wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
->  
->    rust_1_89 = callPackage ../development/compilers/rust/1_89.nix {
-> -    llvm_20 = llvmPackages_20.libllvm;
-> +    llvm = llvmPackages_20.libllvm;
-> +    llvmPackages = llvmPackages_20;
-
-Done
+Needs another rebase 😅

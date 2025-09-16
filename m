@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hale" <hale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitfocus-companion: init at 4.3.4
-Date: Tue, 16 Sep 2025 08:21:59 +0000
-Message-ID: <418848.rc2351408285@nixpkgs.nixlore.dev>
-In-Reply-To: <418848.patch.906bf1dfb571@nixpkgs.nixlore.dev>
-References: <418848@nixpkgs.nixlore.dev> <418848.patch.906bf1dfb571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: 7.56.2 -> 7.70.2
+Date: Tue, 16 Sep 2025 10:26:03 +0000
+Message-ID: <418566.c3297517610@nixpkgs.nixlore.dev>
+In-Reply-To: <418566@nixpkgs.nixlore.dev>
+References: <418566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#discussion_r2351408285
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418566#issuecomment-3297517610
+X-GitHub-Login: hale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +
-> +  env = {
-> +    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
-> +    SKIP_LAUNCH_CHECK = true;
-> +    ELECTRON = 0;
-> +  };
-> +
-> +  configurePhase = ''
+I built this locally and reproduced that error @ryand56 - was able to fix by adding the "kubelet" build tag to this list:
 
-Can use dontConfigure?
+https://github.com/ryand56/nixpkgs/blob/da1857eb256b0f950f61a5f0a6a8458a58e94558/pkgs/tools/networking/dd-agent/datadog-agent.nix#L84
+
+(The container tailer code requires kubelet interfaces that are only compiled when the kubelet build tag is present)

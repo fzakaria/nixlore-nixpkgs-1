@@ -1,29 +1,55 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gam: 6.58 -> 7.21.01
-Date: Tue, 16 Sep 2025 09:53:25 +0000
-Message-ID: <369799.rc2351745098@nixpkgs.nixlore.dev>
-In-Reply-To: <369799.patch.155220903f5b@nixpkgs.nixlore.dev>
-References: <369799@nixpkgs.nixlore.dev> <369799.patch.155220903f5b@nixpkgs.nixlore.dev>
+Date: Tue, 16 Sep 2025 10:03:41 +0000
+Message-ID: <369799.c3297340571@nixpkgs.nixlore.dev>
+In-Reply-To: <369799@nixpkgs.nixlore.dev>
+References: <369799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369799#discussion_r2351745098
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369799#issuecomment-3297340571
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gam/package.nix b/pkgs/by-name/ga/gam/package.nix
-> @@ -2,36 +2,41 @@
-> [...]
-> -    sha256 = "sha256-AIaPzYavbBlJyi9arZN8HTmUXM7Tef0SIfE07PmV9Oo=";
-> +    hash = "sha256-Xj9GTNVuRddu3YQtXD/+yM/MNMxXUkfprtIFAm9SnA4=";
->    };
->  
-> -  sourceRoot = "${src.name}/src";
-> +  build-system = [ python3.pkgs.hatchling ];
->  
->    propagatedBuildInputs = with python3.pkgs; [
+## `nixpkgs-review` result
 
-```suggestion
-  dependencies = with python3.pkgs; [
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 369799`
+Commit: [`155220903f5b20d857cd6222c37f63280517537c`](https://github.com/NixOS/nixpkgs/commit/155220903f5b20d857cd6222c37f63280517537c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/155220903f5b20d857cd6222c37f63280517537c..pull/369799/head))
+Merge: [`f83c6a1dfef55eb42b78827f6bf4aa35bb0cc369`](https://github.com/NixOS/nixpkgs/commit/f83c6a1dfef55eb42b78827f6bf4aa35bb0cc369)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/17761937975
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gam
+- gam.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gam
+- gam.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gam
+- gam.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- gam
+- gam.dist

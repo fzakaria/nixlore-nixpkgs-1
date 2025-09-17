@@ -1,17 +1,17 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrpp: 1.1.0 -> 1.2.1
-Date: Sun, 14 Sep 2025 21:57:01 +0000
-Message-ID: <420930.r3222489710@nixpkgs.nixlore.dev>
-In-Reply-To: <420930@nixpkgs.nixlore.dev>
-References: <420930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: network.target depends on netdev service directly
+Date: Wed, 17 Sep 2025 21:05:00 +0000
+Message-ID: <421010.c3304560643@nixpkgs.nixlore.dev>
+In-Reply-To: <421010@nixpkgs.nixlore.dev>
+References: <421010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420930#pullrequestreview-3222489710
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421010#issuecomment-3304560643
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: rafaelrc7 <rafaelrc7@users.noreply.github.com>
+https://discourse.nixos.org/t/did-something-change-with-network-interfaces-during-the-summer/69504/2

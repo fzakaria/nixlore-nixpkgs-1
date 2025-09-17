@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswanTPM: 5.9.14 -> 6.0.1
-Date: Sun, 14 Sep 2025 14:42:56 +0000
-Message-ID: <389814.closed.1757860976@nixpkgs.nixlore.dev>
-In-Reply-To: <389814@nixpkgs.nixlore.dev>
-References: <389814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: order documented cmakeOptionType inputs correctly
+Date: Wed, 17 Sep 2025 12:22:23 +0000
+Message-ID: <389607.r3234175092@nixpkgs.nixlore.dev>
+In-Reply-To: <389607@nixpkgs.nixlore.dev>
+References: <389607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389814
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389607#pullrequestreview-3234175092
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Qyriad <Qyriad@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "xandaaah" <xandaaah@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS installer: Waiting for 1 module(s) timeout
-Date: Sun, 07 Sep 2025 18:43:44 +0000
-Message-ID: <309706.c3263965886@nixpkgs.nixlore.dev>
-In-Reply-To: <309706@nixpkgs.nixlore.dev>
-References: <309706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add support for soft-reboot
+Date: Wed, 17 Sep 2025 15:11:26 +0000
+Message-ID: <309911.c3303466892@nixpkgs.nixlore.dev>
+In-Reply-To: <309911@nixpkgs.nixlore.dev>
+References: <309911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309706#issuecomment-3263965886
-X-GitHub-Login: xandaaah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#issuecomment-3303466892
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same problem on a Hyper-V VM running NixOS. Disabling Cloudflare WARP fixed it.
+Its been around a year - Is this still a candidate for inclusion/merging? I'd love to have this feature.

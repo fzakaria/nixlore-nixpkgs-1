@@ -1,19 +1,22 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
-Date: Wed, 17 Sep 2025 02:23:09 +0000
-Message-ID: <357162.r3232281656@nixpkgs.nixlore.dev>
-In-Reply-To: <357162@nixpkgs.nixlore.dev>
-References: <357162@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 03:35:30 +0000
+Message-ID: <357162.rc2354200801@nixpkgs.nixlore.dev>
+In-Reply-To: <357162.patch.a043e4b6e8bc@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev> <357162.patch.a043e4b6e8bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#pullrequestreview-3232281656
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#discussion_r2354200801
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/mkgmap/splitter/default.nix b/pkgs/applications/misc/mkgmap/splitter/default.nix
+> @@ -62,6 +62,7 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [
+>      jdk
+>      ant
+> +    ant.hook
 
-I don't think "Ant-based" should be removed from the documentation section. That is my only requested change.
-
-(I don't think I understand hooks well enough for my review to be thorough, though.)
+Note to self: remove the buildPhase

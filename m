@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "itzwam" <itzwam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chrony: Add support for individual options per server + nixfmt
-Date: Tue, 16 Sep 2025 22:22:57 +0000
-Message-ID: <299763.closed.1758061377@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 07:54:39 +0000
+Message-ID: <299763.c3301770359@nixpkgs.nixlore.dev>
 In-Reply-To: <299763@nixpkgs.nixlore.dev>
 References: <299763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299763
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299763#issuecomment-3301770359
+X-GitHub-Login: itzwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I will reopen it soon trying to adresse the issues in this module without introducing major breaking changes

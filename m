@@ -1,27 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitfocus-companion: init at 4.3.4
-Date: Tue, 16 Sep 2025 23:07:24 +0000
-Message-ID: <418848.rc2353840081@nixpkgs.nixlore.dev>
-In-Reply-To: <418848.patch.906bf1dfb571@nixpkgs.nixlore.dev>
-References: <418848@nixpkgs.nixlore.dev> <418848.patch.906bf1dfb571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: 7.56.2 -> 7.70.2
+Date: Wed, 17 Sep 2025 01:03:28 +0000
+Message-ID: <418566.c3300825889@nixpkgs.nixlore.dev>
+In-Reply-To: <418566@nixpkgs.nixlore.dev>
+References: <418566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#discussion_r2353840081
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418566#issuecomment-3300825889
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +    nodejs
-> +    yarn-berry.yarnBerryConfigHook
-> +    git
-> +    python3
-> +    udev
-> +    electron_36
-> +    yarn-berry
-> +    makeWrapper
+## `nixpkgs-review` result
 
-electron and udev probably rather belong into buildInputs
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 418566`
+Commit: `73bb91a546915d17bb7be6d3052c660731a83a31`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- datadog-agent
+- datadog-process-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- datadog-agent
+- datadog-process-agent

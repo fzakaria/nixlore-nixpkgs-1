@@ -1,31 +1,31 @@
-From: "LogicalOverflow" <LogicalOverflow@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: fix permissions of file copied from store
-Date: Sun, 24 Aug 2025 10:55:03 +0000
-Message-ID: <289575.c3218016004@nixpkgs.nixlore.dev>
-In-Reply-To: <289575@nixpkgs.nixlore.dev>
-References: <289575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-snapshotter: init at 0.2.0
+Date: Wed, 17 Sep 2025 10:31:08 +0000
+Message-ID: <289682.rc2355059805@nixpkgs.nixlore.dev>
+In-Reply-To: <289682.patch.f3ea5cfa6ec0@nixpkgs.nixlore.dev>
+References: <289682@nixpkgs.nixlore.dev> <289682.patch.f3ea5cfa6ec0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289575#issuecomment-3218016004
-X-GitHub-Login: LogicalOverflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289682#discussion_r2355059805
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kinda forgot about this; I've rebased it now, updated the platforms as suggested, and tested the resulting Isabelle binary a bit
+> diff --git a/pkgs/by-name/ni/nix-snapshotter/package.nix b/pkgs/by-name/ni/nix-snapshotter/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "pdtpartners";
+> +    repo = "nix-snapshotter";
+> +    rev = "v${version}";
+> +    hash = "sha256-hQ2b9Yx8g8okVWGo/iuvY2sR6FWI8iKp74m4gdXeueI=";
+> +  };
+> +
+> +  nix-snapshotter-lib = callPackage "${src}/package.nix" {};
 
-## `nixpkgs-review` result
+This is IFD, which is not allowed in Nixpkgs. It was not caught, because it is only exposed as a passthru of a derivation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@emilazy WDYT about this?
 
-Command: `nixpkgs-review`
-Commit: `6f4f359b6354cbb87d908aa62e32bfbcf7418649`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- isabelle
-- isabelle-components.isabelle-linter
-- tlaps
+(This came up in https://github.com/NixOS/nixpkgs/pull/435744#issuecomment-3300217504, because the upstream `package.nix` file needs `globset`, which was added upstream in https://github.com/pdtpartners/nix-snapshotter/commit/c738f1a16a8612dfc474a4424bacff7e89369ca3, but is not packaged in Nixpkgs)

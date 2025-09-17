@@ -1,27 +1,22 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.qiskit*: update qiskit and remove deprecated packages
-Date: Tue, 16 Sep 2025 20:03:35 +0000
-Message-ID: <357208.rc2353533451@nixpkgs.nixlore.dev>
-In-Reply-To: <357208.rc2352895034@nixpkgs.nixlore.dev>
-References: <357208@nixpkgs.nixlore.dev> <357208.rc2352895034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
+Date: Wed, 17 Sep 2025 02:18:45 +0000
+Message-ID: <357162.rc2354068099@nixpkgs.nixlore.dev>
+In-Reply-To: <357162.patch.c84c439e5ebb@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev> <357162.patch.c84c439e5ebb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357208#discussion_r2353533451
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#discussion_r2354068099
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
-> @@ -1,77 +1,109 @@
-> [...]
-> +  ++ lib.optionals withCspLayoutPass cspLayoutPackages;
+> diff --git a/doc/languages-frameworks/java.section.md b/doc/languages-frameworks/java.section.md
+> @@ -1,6 +1,6 @@
+>  # Java {#sec-language-java}
 >  
->    pythonImportsCheck = [
->      "qiskit"
-> -    "qiskit.circuit"
-> -    "qiskit.ignis"
-> -    "qiskit.providers.aer"
-> -    "qiskit.providers.ibmq"
+> -Ant-based Java packages are typically built from source as follows:
+> +Java packages are typically built from source as follows:
 
-Due to the restructuring in qiskit, these are now deprecated or replaced by other packages. I've re-added `qiskit.circuit` and added `qiskit.providers.basic_provider` to `pythonImportsCheck`.
+Why did you remove "Ant-based"? This section in the document is confusingly titled as "Java" and not "Ant". Removing "Ant-based" will make it more confusing.

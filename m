@@ -1,12 +1,12 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustPlatform.cargoSetupHook: remove references to build directory in binaries
-Date: Wed, 17 Sep 2025 02:08:51 +0000
-Message-ID: <401281.rc2354039506@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 02:08:54 +0000
+Message-ID: <401281.rc2354039607@nixpkgs.nixlore.dev>
 In-Reply-To: <401281.rc2082521655@nixpkgs.nixlore.dev>
 References: <401281@nixpkgs.nixlore.dev> <401281.rc2082521655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401281#discussion_r2354039506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401281#discussion_r2354039607
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    + ''
 > +      export RUSTFLAGS="$RUSTFLAGS --remap-path-prefix ''${NIX_BUILD_TOP:-/build}=/build"
 
-Indeed!
+Good catch.

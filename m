@@ -1,41 +1,22 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustPlatform.cargoSetupHook: remove references to build directory in binaries
-Date: Wed, 17 Sep 2025 02:46:22 +0000
-Message-ID: <401281.c3301025904@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 03:39:16 +0000
+Message-ID: <401281.r3232527576@nixpkgs.nixlore.dev>
 In-Reply-To: <401281@nixpkgs.nixlore.dev>
 References: <401281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401281#issuecomment-3301025904
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401281#pullrequestreview-3232527576
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something interesting between the setup hook commit and the rustc commit:
-```
-[nix-shell:~/src/nixpkgs]$ strings result-2/bin/rg | rg "alloc\/"
-/private/tmp/nix-build-rustc-1.89.0.drv-1/rustc-1.89.0-src/library/alloc/src/string.rs
-/private/tmp/nix-build-rustc-1.89.0.drv-1/rustc-1.89.0-src/library/alloc/src/slice.rs
-/private/tmp/nix-build-rustc-1.89.0.drv-1/rustc-1.89.0-src/library/alloc/src/collections/btree/node.rs
-/private/tmp/nix-build-rustc-1.89.0.drv-1/rustc-1.89.0-src/library/alloc/src/collections/btree/map/entry.rs
-```
-```
-[nix-shell:~/src/nixpkgs]$ strings result/bin/.cargo-wrapped | rg "alloc\/"
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/collections/btree/map/entry.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/collections/btree/node.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/string.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/raw_vec/mod.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/borrow.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/string.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/slice.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/vec/spec_from_iter_nested.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/vec/mod.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/vec/in_place_collect.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/slice.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/slice.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/sync.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/slice.rs
-/rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/alloc/src/string.rs
-```
-Where's that `/rustc/.../...` path coming from?!
+The PR's base branch is set to `staging`, but 46 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto ac8e9fb8c8a0d31acc3f4638f95aa69786eb7d37 02b3d9c66f2ff4e20d3ed7764d72e25ea6746ecf
+  git push --force-with-lease
+  ```

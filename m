@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{pyhdfe,linearmodels}: init at {0.2.0,6.1}
-Date: Tue, 16 Sep 2025 16:05:34 +0000
-Message-ID: <421758.c3299436902@nixpkgs.nixlore.dev>
-In-Reply-To: <421758@nixpkgs.nixlore.dev>
-References: <421758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu23: drop
+Date: Wed, 17 Sep 2025 20:51:13 +0000
+Message-ID: <421587.c3304526765@nixpkgs.nixlore.dev>
+In-Reply-To: <421587@nixpkgs.nixlore.dev>
+References: <421587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421758#issuecomment-3299436902
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421587#issuecomment-3304526765
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This should be rebased after the following are merged:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5867
+* PR #443517
+* PR #443523
+
+This will give packages using zulu23 the opportunity to migrate to zulu25 which is LTS.

@@ -1,15 +1,15 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Babakinha" <Babakinha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/peertube: constant crashes on random features
-Date: Mon, 15 Sep 2025 08:52:19 +0000
-Message-ID: <411519.c3291096886@nixpkgs.nixlore.dev>
-In-Reply-To: <411519@nixpkgs.nixlore.dev>
-References: <411519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legcord: 1.1.4 -> 1.1.5
+Date: Wed, 17 Sep 2025 03:20:50 +0000
+Message-ID: <411288.c3301117800@nixpkgs.nixlore.dev>
+In-Reply-To: <411288@nixpkgs.nixlore.dev>
+References: <411288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411519#issuecomment-3291096886
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411288#issuecomment-3301117800
+X-GitHub-Login: Babakinha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I now have the same issue on my instance, with a [similar coredump](https://gist.githubusercontent.com/hoh/a6ad884a100c3e72ba3c5efe706fb5d9/raw/139489e011deddaca3cefc745b2f6bf8dc07427d/gistfile1.txt).
+Backport to 25.05?

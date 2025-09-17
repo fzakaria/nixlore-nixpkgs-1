@@ -1,116 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Wed, 17 Sep 2025 11:57:06 +0000
-Message-ID: <421125.c3302648016@nixpkgs.nixlore.dev>
+Date: Wed, 17 Sep 2025 12:17:20 +0000
+Message-ID: <421125.c3302720490@nixpkgs.nixlore.dev>
 In-Reply-To: <421125@nixpkgs.nixlore.dev>
 References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3302648016
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3302720490
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It feels like a mistake to me to infer `pkg.meta.identifiers.purl` from `pkg.src.meta.identifiers.purl` because then we lose the ability to describe a vulnerability is fixed. Which is important with the introduction of the nixpkgs vulnerability tracker.
+> It feels like a mistake to me to infer `pkg.meta.identifiers.purl` from `pkg.src.meta.identifiers.purl` because then we lose the ability to describe a vulnerability is fixed. Which is important with the introduction of the nixpkgs vulnerability tracker.
 
-i.e. I'd prefer to have an SBOM of the following shape:
+The original PR content / description of this was about "adjusted CPE implementation" + "pURL implementation". CPE implementation was handled in another PR and therefore I removed the CPE parts here - but kept the reasons for backporting to benefit from vulnerability scans (to at least detect that there is a vulnerability which requires INITIAL action).
+You are talking about continuous and independent security scans of different involved parties. If there is one security scan, the nixpkgs vulnerability tracker, it will alert and the maintainer could theoretically silence the alert once patched. This requires that CVE have the pURL property attached (which is not used as of today, see recent referenced PR above). I have the impression that diff patching is the minority and that most of the time a new version is consumed (e.g. a new patch level version containing the fix from the software vendor).
 
-```json
-{
-  "bomFormat": "CycloneDX",
-  "specVersion": "1.6",
-  "version": 3,
-  "components": [
-    {
-      "type": "library",
-      "bom-ref": "/nix/store/XXXX-boto3-2.1.1.drv",
-      "name": "boto3",
-      "version": "2.1.1",
-      "purl": "pkg:nix/boto3@2.1.1",
-      "pedigree": {
-        "ancestors": [{ "bom-ref": "/nix/store/YYYY-boto3-2.1.1.tar.gz.drv" }],
-      }
-    },
-    {
-      "type": "file",
-      "bom-ref": "/nix/store/YYYY-boto3-2.1.1.tar.gz.drv",
-      "name": "boto3",
-      "version": "2.1.1",
-      "purl": "pkg:pypi/boto3@2.1.1"
-    }
-  ],
-  "dependencies": [
-    {
-      "ref": "/nix/store/XXXX-boto3-2.1.1.drv",
-      "dependsOn": ["/nix/store/YYYY-boto3-2.1.1.tar.gz.drv"]
-    }
-  ]
-}
-```
+> It feels like a mistake to me to infer `pkg.meta.identifiers.purl` from `pkg.src.meta.identifiers.purl` because then we lose the ability to describe a vulnerability is fixed. Which is important with the introduction of the nixpkgs vulnerability tracker.
 
-Then if we update nixpkgs to fix the dangerous hypothetical CVE `CVE-2025-1337` we can then have a new SBOM that still points to the same pypi; but notes that the nix packages version fixes it:
+why? SBOM contain either runtime dependencies or runtime & buildtime dependencies. CVE-2025-1337.patch / fetchpatch is getting marked as derivation / file, therefore it is part of the buildtime dependency SBOM. With this in place, you can easily determine that CVE-2025-1337 is present for drv.src.meta (the source of trough by default) and fixed by drv.meta, because drv depends on CVE-2025-1337.patch.drv.
 
-
-```json
-{
-  "bomFormat": "CycloneDX",
-  "specVersion": "1.6",
-  "version": 3,
-  "components": [
-    {
-      "type": "library",
-      "bom-ref": "/nix/store/XXXX-boto3-2.1.1-patched.drv",
-      "name": "boto3",
-      "version": "2.1.1",
-      "purl": "pkg:nix/boto3@2.1.1-patched",
-      "pedigree": {
-        "ancestors": [{ "bom-ref": "/nix/store/YYYY-boto3-2.1.1.tar.gz.drv" }],
-        "patches": [
-          {
-            "type": "unofficial",
-            "resolves": [
-              {
-                "type": "security",
-                "id": "CVE-2025-1337",
-                "references": [
-                  "file:///nix/store/ZZZZ-CVE-2025-1337.patch"
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "type": "file",
-      "bom-ref": "/nix/store/YYYY-boto3-2.1.1.tar.gz.drv",
-      "name": "boto3",
-      "version": "2.1.1",
-      "purl": "pkg:pypi/boto3@2.1.1"
-    }
-  ],
-  "dependencies": [
-    {
-      "ref": "/nix/store/XXXX-boto3-2.1.1-patched.drv",
-      "dependsOn": ["/nix/store/YYYY-boto3-2.1.1.tar.gz.drv"]
-    }
-  ],
-  "vulnerabilities": [
-    {
-      "id": "CVE-2025-1337",
-      "source": { "name": "CVE" },
-      "affects": [{ "ref": "/nix/store/XXXX-boto3-2.1.1-patched.drv" }],
-      "analysis": {
-        "state": "resolved_with_pedigree"
-      }
-    }
-  ]
-}
-```
-
-
-The nixpkgs vulnerability tracker would ideally produce these kind of VEX documents.
-
-
-I think this would work fine? Vulnerability scanners would pick up that you are depending on `pkg:pypi/boto3@2.1.1` and report you as vulnerable. You then merge this with the VEX that nixpkgs security vulnerability tracker produces and then find out that `pkg:nix/boto3@2.1.1-patched` is unaffected even though it depends on vulnerable `pkg:pypi/boto3@2.1.1`
+Please keep in mind that pURL main intentions are not vulnerability tracking, it is an attempt to standardize existing approaches to reliably identify and locate software packages.

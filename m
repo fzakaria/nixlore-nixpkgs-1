@@ -1,13 +1,13 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CLion does not work when Nova engine is enabled
-Date: Wed, 17 Sep 2025 01:37:14 +0000
-Message-ID: <358012.closed.1758073034@nixpkgs.nixlore.dev>
-In-Reply-To: <358012@nixpkgs.nixlore.dev>
-References: <358012@nixpkgs.nixlore.dev>
+Subject: Re: Split ant-contrib from ant
+Date: Thu, 18 Sep 2025 01:14:38 +0000
+Message-ID: <357758.closed.1758158078@nixpkgs.nixlore.dev>
+In-Reply-To: <357758@nixpkgs.nixlore.dev>
+References: <357758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358012
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357758
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

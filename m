@@ -1,17 +1,20 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: add missing breaking release notes
-Date: Wed, 17 Sep 2025 17:18:19 +0000
-Message-ID: <410789.r3235470565@nixpkgs.nixlore.dev>
-In-Reply-To: <410789@nixpkgs.nixlore.dev>
-References: <410789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvme-rs: init
+Date: Thu, 18 Sep 2025 07:16:03 +0000
+Message-ID: <410730.c3305760501@nixpkgs.nixlore.dev>
+In-Reply-To: <410730@nixpkgs.nixlore.dev>
+References: <410730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410789#pullrequestreview-3235470565
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410730#issuecomment-3305760501
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
 
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+Sorry for waiting @JohnRTitor 
+For the changes.
+
+Best Regards

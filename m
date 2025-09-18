@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: koofr
-Date: Thu, 18 Sep 2025 15:33:56 +0000
-Message-ID: <320272.c3308160792@nixpkgs.nixlore.dev>
-In-Reply-To: <320272@nixpkgs.nixlore.dev>
-References: <320272@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vikunja-desktop
+Date: Thu, 18 Sep 2025 15:33:58 +0000
+Message-ID: <320227.c3308160925@nixpkgs.nixlore.dev>
+In-Reply-To: <320227@nixpkgs.nixlore.dev>
+References: <320227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320272#issuecomment-3308160792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320227#issuecomment-3308160925
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,24 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate packages away from "python setup.py test"
-Date: Sun, 14 Sep 2025 18:44:22 +0000
-Message-ID: <331159.c3289774861@nixpkgs.nixlore.dev>
-In-Reply-To: <331159@nixpkgs.nixlore.dev>
-References: <331159@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vapoursynth-havsfunc
+Date: Thu, 18 Sep 2025 15:33:45 +0000
+Message-ID: <331513.c3308159941@nixpkgs.nixlore.dev>
+In-Reply-To: <331513@nixpkgs.nixlore.dev>
+References: <331513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331159#issuecomment-3289774861
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331513#issuecomment-3308159941
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only 4 results left https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+%22setup.py+test%22&type=code
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

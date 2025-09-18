@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: LiquidLauncher
+Subject: Re: Package request: nixos/affinecloud
 Date: Thu, 18 Sep 2025 15:25:50 +0000
-Message-ID: <325826.c3308118993@nixpkgs.nixlore.dev>
-In-Reply-To: <325826@nixpkgs.nixlore.dev>
-References: <325826@nixpkgs.nixlore.dev>
+Message-ID: <325947.c3308118907@nixpkgs.nixlore.dev>
+In-Reply-To: <325947@nixpkgs.nixlore.dev>
+References: <325947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325826#issuecomment-3308118993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325947#issuecomment-3308118907
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

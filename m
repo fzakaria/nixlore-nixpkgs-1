@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: tanglet
-Date: Thu, 18 Sep 2025 15:25:34 +0000
-Message-ID: <336498.c3308117422@nixpkgs.nixlore.dev>
-In-Reply-To: <336498@nixpkgs.nixlore.dev>
-References: <336498@nixpkgs.nixlore.dev>
+Subject: Re: Package request: StabilityMatrix
+Date: Thu, 18 Sep 2025 15:25:36 +0000
+Message-ID: <336340.c3308117539@nixpkgs.nixlore.dev>
+In-Reply-To: <336340@nixpkgs.nixlore.dev>
+References: <336340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336498#issuecomment-3308117422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336340#issuecomment-3308117539
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

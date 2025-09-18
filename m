@@ -1,15 +1,24 @@
-From: "willswats" <willswats@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 32-bit Source games do not launch properly
-Date: Sat, 13 Sep 2025 14:16:39 +0000
-Message-ID: <271483.c3288439810@nixpkgs.nixlore.dev>
-In-Reply-To: <271483@nixpkgs.nixlore.dev>
-References: <271483@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Homarr
+Date: Thu, 18 Sep 2025 16:13:50 +0000
+Message-ID: <271344.c3308359239@nixpkgs.nixlore.dev>
+In-Reply-To: <271344@nixpkgs.nixlore.dev>
+References: <271344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271483#issuecomment-3288439810
-X-GitHub-Login: willswats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271344#issuecomment-3308359239
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be fixed for me.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

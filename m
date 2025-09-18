@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: linuxcnc
-Date: Thu, 18 Sep 2025 15:59:37 +0000
-Message-ID: <376539.c3308291641@nixpkgs.nixlore.dev>
-In-Reply-To: <376539@nixpkgs.nixlore.dev>
-References: <376539@nixpkgs.nixlore.dev>
+Subject: Re: Package request: az ml (azure-cli-extension ml)
+Date: Thu, 18 Sep 2025 15:59:38 +0000
+Message-ID: <376459.c3308291704@nixpkgs.nixlore.dev>
+In-Reply-To: <376459@nixpkgs.nixlore.dev>
+References: <376459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376539#issuecomment-3308291641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376459#issuecomment-3308291704
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,17 +1,22 @@
 From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcp-toolbox: init at 1.8.0
-Date: Thu, 18 Sep 2025 17:12:18 +0000
-Message-ID: <417565.c3308625484@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 17:12:36 +0000
+Message-ID: <417565.c3308626903@nixpkgs.nixlore.dev>
 In-Reply-To: <417565@nixpkgs.nixlore.dev>
 References: <417565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#issuecomment-3308625484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#issuecomment-3308626903
 X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+tested the built package, works
+
+lgtm
+
+---
 
 ## `nixpkgs-review` result
 

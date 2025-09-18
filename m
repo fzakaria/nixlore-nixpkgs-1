@@ -1,15 +1,24 @@
-From: "soreau" <soreau@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixdecor: init
-Date: Mon, 15 Sep 2025 03:06:12 +0000
-Message-ID: <355376.c3290317610@nixpkgs.nixlore.dev>
-In-Reply-To: <355376@nixpkgs.nixlore.dev>
-References: <355376@nixpkgs.nixlore.dev>
+Subject: Re: Package request: workerd
+Date: Thu, 18 Sep 2025 15:59:42 +0000
+Message-ID: <355460.c3308291981@nixpkgs.nixlore.dev>
+In-Reply-To: <355460@nixpkgs.nixlore.dev>
+References: <355460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355376#issuecomment-3290317610
-X-GitHub-Login: soreau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355460#issuecomment-3308291981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no more gsettings, xsettings or gio headers included, since [this pixdecor commit](https://github.com/soreau/pixdecor/commit/cc07c3461c6f4f04d2f1ec7ba0aef9e064b3131a). Please file a pixdecor issue if there are any further problems.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sigma-file-manager
-Date: Thu, 18 Sep 2025 15:25:10 +0000
-Message-ID: <359363.c3308115200@nixpkgs.nixlore.dev>
-In-Reply-To: <359363@nixpkgs.nixlore.dev>
-References: <359363@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3Packages.rvc-cli
+Date: Thu, 18 Sep 2025 15:25:12 +0000
+Message-ID: <359116.c3308115315@nixpkgs.nixlore.dev>
+In-Reply-To: <359116@nixpkgs.nixlore.dev>
+References: <359116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359363#issuecomment-3308115200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359116#issuecomment-3308115315
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,24 +1,24 @@
-From: "chetgurevitch" <chetgurevitch@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: always include util-linux mount
-Date: Thu, 18 Sep 2025 00:52:05 +0000
-Message-ID: <414391.c3305007719@nixpkgs.nixlore.dev>
-In-Reply-To: <414391@nixpkgs.nixlore.dev>
-References: <414391@nixpkgs.nixlore.dev>
+Subject: Re: wikiman: build actual sources
+Date: Thu, 18 Sep 2025 16:13:03 +0000
+Message-ID: <414184.c3308355955@nixpkgs.nixlore.dev>
+In-Reply-To: <414184@nixpkgs.nixlore.dev>
+References: <414184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414391#issuecomment-3305007719
-X-GitHub-Login: chetgurevitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414184#issuecomment-3308355955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failures aren't from the PR, if you look at the logs for the devShellTools failure it runs out of space, and the issue also occurs on [master](https://hydra.nixos.org/eval/1818601?filter=devshelltools&compare=1818594&full=#tabs-still-fail).
-https://github.com/user-attachments/assets/da57b963-0cd5-4136-ad18-ce27591e9c98
-Looking at the logs for aarch64-linux reveals the system used for nixpkgs-review-gha is built without kvm support, which is responsible for the 4 additional failures.
-https://github.com/user-attachments/assets/130225fe-c646-4c2f-b9be-97026de7a1f7
-https://github.com/user-attachments/assets/fa41a09a-3a89-43d8-818a-1f4498cdb126
-https://github.com/user-attachments/assets/2991fa73-99c5-4066-ae9b-e10d4df7802b
-The PR has no relevance to Darwin, but there seems to be a configuration issue for nixpkgs-review-gha there too.
-https://github.com/user-attachments/assets/3fe74832-62fd-4f2f-9015-ebd10c5a3d92
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Should be ready for merge.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

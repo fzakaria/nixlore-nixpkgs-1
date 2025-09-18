@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vivaldi-snapshots
+Subject: Re: Package request: vudials
 Date: Thu, 18 Sep 2025 15:33:48 +0000
-Message-ID: <330528.c3308160265@nixpkgs.nixlore.dev>
-In-Reply-To: <330528@nixpkgs.nixlore.dev>
-References: <330528@nixpkgs.nixlore.dev>
+Message-ID: <330540.c3308160199@nixpkgs.nixlore.dev>
+In-Reply-To: <330540@nixpkgs.nixlore.dev>
+References: <330540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330528#issuecomment-3308160265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330540#issuecomment-3308160199
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OneTagger
-Date: Thu, 18 Sep 2025 15:34:33 +0000
-Message-ID: <278392.c3308163722@nixpkgs.nixlore.dev>
-In-Reply-To: <278392@nixpkgs.nixlore.dev>
-References: <278392@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python310Packages.g4f
+Date: Thu, 18 Sep 2025 15:34:36 +0000
+Message-ID: <278172.c3308163886@nixpkgs.nixlore.dev>
+In-Reply-To: <278172@nixpkgs.nixlore.dev>
+References: <278172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278392#issuecomment-3308163722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278172#issuecomment-3308163886
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

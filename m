@@ -1,17 +1,19 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Thu, 18 Sep 2025 13:58:49 +0000
-Message-ID: <421125.c3307618813@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 16:07:27 +0000
+Message-ID: <421125.c3308329212@nixpkgs.nixlore.dev>
 In-Reply-To: <421125@nixpkgs.nixlore.dev>
 References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3307618813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3308329212
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing and re-opening to re-trigger CI. 
+Here's [the performance impact](https://github.com/NixOS/nixpkgs/actions/runs/17831089913/attempts/2#summary-50708142868) as measured by CI's eval.
 
-EDIT: [The failure is my fault](https://github.com/NixOS/nixpkgs/actions/runs/17831089913/job/50696474730?pr=421125). I'm fixing it.
+Note that this is the mean results across the four Hydra platforms, so that's why there can be a fractional number of items added to lists, etc.
+
+The biggest impact is no surprise: lots more attrsets.

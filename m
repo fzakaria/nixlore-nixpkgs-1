@@ -1,31 +1,24 @@
-From: "xeniarose" <xeniarose@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghidra: no ghidragdb in Python path with `ghidra.withExtensions`
-Date: Thu, 11 Sep 2025 22:21:29 +0000
-Message-ID: <393241.c3282814547@nixpkgs.nixlore.dev>
-In-Reply-To: <393241@nixpkgs.nixlore.dev>
-References: <393241@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vscode-extensions.wpilibsuite.vscode-wpilib
+Date: Thu, 18 Sep 2025 15:59:24 +0000
+Message-ID: <393313.c3308290704@nixpkgs.nixlore.dev>
+In-Reply-To: <393313@nixpkgs.nixlore.dev>
+References: <393313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393241#issuecomment-3282814547
-X-GitHub-Login: xeniarose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393313#issuecomment-3308290704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be easier to fix in the existing `programs.ghidra.gdb` infrastructure
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-I added the following to the gdbinit file it sets up in `programs/ghidra.nix`
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-```
-"gdb/gdbinit.d/ghidra-modules.gdb".text = with pkgs.python3.pkgs; ''
-  python
-  ....
-  sys.path.append("${cfg.package}/lib/ghidra/Ghidra/Debug/Debugger-agent-gdb/pypkg/src")
-  sys.path.append("${cfg.package}/lib/ghidra/Ghidra/Debug/Debugger-rmi-trace/pypkg/src")
-  end
-'';
-```
-
-this causes the python sys.path to always be set up correctly within gdb, even if ghidra's launch script passes in a garbage pythonpath 
-
-(this might need to be changed slightly as my personal packaging for ghidra has diverged from nixpkgs)
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

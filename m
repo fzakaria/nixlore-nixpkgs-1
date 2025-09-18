@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: kunkun
-Date: Thu, 18 Sep 2025 15:59:27 +0000
-Message-ID: <384482.c3308290943@nixpkgs.nixlore.dev>
-In-Reply-To: <384482@nixpkgs.nixlore.dev>
-References: <384482@nixpkgs.nixlore.dev>
+Subject: Re: Package request: reverse_ssh
+Date: Thu, 18 Sep 2025 15:59:28 +0000
+Message-ID: <384404.c3308291004@nixpkgs.nixlore.dev>
+In-Reply-To: <384404@nixpkgs.nixlore.dev>
+References: <384404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384482#issuecomment-3308290943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384404#issuecomment-3308291004
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

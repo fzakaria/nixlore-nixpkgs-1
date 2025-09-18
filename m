@@ -1,38 +1,29 @@
 From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slicer3d: init at 5.6.2
-Date: Thu, 18 Sep 2025 22:00:37 +0000
-Message-ID: <355116.rc2361280251@nixpkgs.nixlore.dev>
-In-Reply-To: <355116.patch.1338049e989e@nixpkgs.nixlore.dev>
-References: <355116@nixpkgs.nixlore.dev> <355116.patch.1338049e989e@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 22:14:45 +0000
+Message-ID: <355116.r3242214731@nixpkgs.nixlore.dev>
+In-Reply-To: <355116@nixpkgs.nixlore.dev>
+References: <355116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#discussion_r2361280251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#pullrequestreview-3242214731
 X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slicer3d/package.nix b/pkgs/by-name/sl/slicer3d/package.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +  nspr,
-> +  hwloc,
-> +  fetchurl,
-> +}:
-> +
-> +let
-> +  pname = "Slicer3D";
-> +  version = "5.6.2";
+BTW, there was some recent discussion from a longstanding thread around adapting Slicer for flatpak, but more notably particulars in inputting offline dependencies:
 
-The latest stable release is now `5.8.1`. I also tried a recent pre-release build to check if the need for `hwloc_old` override subsided, but still no as of writing.
+- https://discourse.slicer.org/t/interest-to-create-flatpak-for-3d-slicer-have-issue-with-guisupportqtopengl-not-found/16532/37
 
-```nix
-  version = "5.9.0";
-...
-  src = fetchzip {
-    name = "Slicer-${version}-linux-amd64.tar.gz";
-    url = "https://download.slicer.org/bitstream/68cb96fe903cebf926bad01b";
-    hash = "sha256-hNHfSs2v75rofnlyGslHmpJYXMRglQfE7I2y8+mTyfM=";
-    extension = "tar.gz";
-  };
-```
+> Also, this isn't a source build due to the the source build seemingly requiring git clones that aren't able to be disabled with a cmake variable as far as I can tell.
+
+Sounds like this now may be more viable to achieve since last visited. From discourse thread:
+
+> There are workarounds for this and the 3D Slicer CMake infrastructure has some support for inputting offline dependencies.
+
+Perhaps worth asking the maintainers commenting in that thread.
+
+Edit: Related issue on offline builds:
+
+- https://github.com/Slicer/Slicer/issues/7186

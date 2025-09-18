@@ -1,18 +1,24 @@
-From: "almereyda" <almereyda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: "initrd" is actually "initramfs"
-Date: Sun, 14 Sep 2025 19:17:21 +0000
-Message-ID: <325564.c3289804192@nixpkgs.nixlore.dev>
-In-Reply-To: <325564@nixpkgs.nixlore.dev>
-References: <325564@nixpkgs.nixlore.dev>
+Subject: Re: Package request: LiquidLauncher
+Date: Thu, 18 Sep 2025 15:25:50 +0000
+Message-ID: <325826.c3308118993@nixpkgs.nixlore.dev>
+In-Reply-To: <325826@nixpkgs.nixlore.dev>
+References: <325826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325564#issuecomment-3289804192
-X-GitHub-Login: almereyda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325826#issuecomment-3308118993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now more relevant, as initrd is in course of being removed from the Kernel.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-- https://www.phoronix.com/news/Initrd-Linux-Try-Removing-2025
-- https://www.phoronix.com/news/Patches-Remove-Classic-Initrd
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

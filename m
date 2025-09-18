@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Mogan
-Date: Thu, 18 Sep 2025 15:34:41 +0000
-Message-ID: <270803.c3308164210@nixpkgs.nixlore.dev>
-In-Reply-To: <270803@nixpkgs.nixlore.dev>
-References: <270803@nixpkgs.nixlore.dev>
+Subject: Re: Package/Module request: sops-nix
+Date: Thu, 18 Sep 2025 15:34:42 +0000
+Message-ID: <270710.c3308164288@nixpkgs.nixlore.dev>
+In-Reply-To: <270710@nixpkgs.nixlore.dev>
+References: <270710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270803#issuecomment-3308164210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270710#issuecomment-3308164288
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

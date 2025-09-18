@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nsight_graphics
-Date: Thu, 18 Sep 2025 16:00:38 +0000
-Message-ID: <378135.closed.1758211238@nixpkgs.nixlore.dev>
-In-Reply-To: <378135@nixpkgs.nixlore.dev>
-References: <378135@nixpkgs.nixlore.dev>
+Subject: Re: Package request: goose
+Date: Thu, 18 Sep 2025 16:00:39 +0000
+Message-ID: <378090.closed.1758211239@nixpkgs.nixlore.dev>
+In-Reply-To: <378090@nixpkgs.nixlore.dev>
+References: <378090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378090
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

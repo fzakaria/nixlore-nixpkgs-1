@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: opennox (run the game: Nox)
-Date: Tue, 02 Sep 2025 15:34:12 +0000
-Message-ID: <289222.closed.1756827252@nixpkgs.nixlore.dev>
-In-Reply-To: <289222@nixpkgs.nixlore.dev>
-References: <289222@nixpkgs.nixlore.dev>
+Subject: Re: Package request: TRX (run Tomb Raider 1/2 games)
+Date: Thu, 18 Sep 2025 15:34:25 +0000
+Message-ID: <289219.c3308163215@nixpkgs.nixlore.dev>
+In-Reply-To: <289219@nixpkgs.nixlore.dev>
+References: <289219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289219#issuecomment-3308163215
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

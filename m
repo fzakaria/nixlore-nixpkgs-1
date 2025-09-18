@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nautilus-admin
-Date: Thu, 18 Sep 2025 15:34:18 +0000
-Message-ID: <298732.c3308162679@nixpkgs.nixlore.dev>
-In-Reply-To: <298732@nixpkgs.nixlore.dev>
-References: <298732@nixpkgs.nixlore.dev>
+Subject: Re: Package request: chromium-gost
+Date: Thu, 18 Sep 2025 15:34:20 +0000
+Message-ID: <298621.c3308162822@nixpkgs.nixlore.dev>
+In-Reply-To: <298621@nixpkgs.nixlore.dev>
+References: <298621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298732#issuecomment-3308162679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298621#issuecomment-3308162822
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wireguird
-Date: Thu, 18 Sep 2025 15:41:39 +0000
-Message-ID: <264195.c3308197326@nixpkgs.nixlore.dev>
-In-Reply-To: <264195@nixpkgs.nixlore.dev>
-References: <264195@nixpkgs.nixlore.dev>
+Subject: Re: Package request: codelldb (standalone binary)
+Date: Thu, 18 Sep 2025 15:41:40 +0000
+Message-ID: <264141.c3308197395@nixpkgs.nixlore.dev>
+In-Reply-To: <264141@nixpkgs.nixlore.dev>
+References: <264141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264195#issuecomment-3308197326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264141#issuecomment-3308197395
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

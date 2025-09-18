@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: scipopt
-Date: Thu, 18 Sep 2025 15:56:48 +0000
-Message-ID: <340179.reopened.1758211008@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 15:56:49 +0000
+Message-ID: <340179.closed.1758211009@nixpkgs.nixlore.dev>
 In-Reply-To: <340179@nixpkgs.nixlore.dev>
 References: <340179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.

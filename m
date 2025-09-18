@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "simonzkl" <simonzkl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-package-selection: init at 0.2.10
-Date: Tue, 09 Sep 2025 15:16:45 +0000
-Message-ID: <411183.r3202122978@nixpkgs.nixlore.dev>
-In-Reply-To: <411183@nixpkgs.nixlore.dev>
-References: <411183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teleport_18: init at 18.1.1
+Date: Thu, 18 Sep 2025 08:22:37 +0000
+Message-ID: <411095.c3306125311@nixpkgs.nixlore.dev>
+In-Reply-To: <411095@nixpkgs.nixlore.dev>
+References: <411095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411183#pullrequestreview-3202122978
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411095#issuecomment-3306125311
+X-GitHub-Login: simonzkl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+@JuliusFreudenberger How are we supposed to override `withRdpClient` with this change?

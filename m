@@ -1,23 +1,24 @@
-From: "Hans-enditle" <Hans-enditle@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mypy fails to find/use types-Markdown package
-Date: Sun, 31 Aug 2025 12:57:54 +0000
-Message-ID: <341205.c3240128948@nixpkgs.nixlore.dev>
-In-Reply-To: <341205@nixpkgs.nixlore.dev>
-References: <341205@nixpkgs.nixlore.dev>
+Subject: Re: Package request: marked
+Date: Thu, 18 Sep 2025 15:25:30 +0000
+Message-ID: <341064.c3308117158@nixpkgs.nixlore.dev>
+In-Reply-To: <341064@nixpkgs.nixlore.dev>
+References: <341064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341205#issuecomment-3240128948
-X-GitHub-Login: Hans-enditle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341064#issuecomment-3308117158
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wanted to let you know, that there may be more to this, as I am experiencing `mypy` not seeing the typing stubs for `Markdown` (`types-Markdown` package) even outside of anything Nix, and even when installing the typing stubs in the same virtual environment as `mypy` and `Markdown`. Seems to be either about `mypy` or `types-Markdown`.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-* `types-Markdown == 3.8.0.20250809`
-* `Markdown == 3.8.2`
-* `mypy == 1.17.1`
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
 
-This means, that the issue here is not in the right place and possibly should be raised elsewhere.
-
-EDIT: I was wrong. Made a mistake somewhere and it is actually working.
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libiec61850: Add mbedtls support
-Date: Mon, 15 Sep 2025 22:21:07 +0000
-Message-ID: <403075.merged.1757974867@nixpkgs.nixlore.dev>
-In-Reply-To: <403075@nixpkgs.nixlore.dev>
-References: <403075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.0.0b2
+Date: Thu, 18 Sep 2025 18:46:04 +0000
+Message-ID: <403166.closed.1758221164@nixpkgs.nixlore.dev>
+In-Reply-To: <403166@nixpkgs.nixlore.dev>
+References: <403166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403075
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403166
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d55b8ed61dcaf321140180a459a35b21627c973e.
+Closed without merging.

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pigg
-Date: Thu, 18 Sep 2025 15:33:41 +0000
-Message-ID: <332740.c3308159368@nixpkgs.nixlore.dev>
-In-Reply-To: <332740@nixpkgs.nixlore.dev>
-References: <332740@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nvim-ghost
+Date: Thu, 18 Sep 2025 15:33:42 +0000
+Message-ID: <332676.c3308159551@nixpkgs.nixlore.dev>
+In-Reply-To: <332676@nixpkgs.nixlore.dev>
+References: <332676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332740#issuecomment-3308159368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332676#issuecomment-3308159551
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Inventree
-Date: Thu, 18 Sep 2025 15:34:22 +0000
-Message-ID: <291436.c3308162970@nixpkgs.nixlore.dev>
-In-Reply-To: <291436@nixpkgs.nixlore.dev>
-References: <291436@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sapmachine jdk
+Date: Thu, 18 Sep 2025 15:34:23 +0000
+Message-ID: <291390.c3308163020@nixpkgs.nixlore.dev>
+In-Reply-To: <291390@nixpkgs.nixlore.dev>
+References: <291390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291436#issuecomment-3308162970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291390#issuecomment-3308163020
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

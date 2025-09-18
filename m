@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: apelink
-Date: Thu, 18 Sep 2025 15:25:02 +0000
-Message-ID: <366523.c3308114445@nixpkgs.nixlore.dev>
-In-Reply-To: <366523@nixpkgs.nixlore.dev>
-References: <366523@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rigol_vendor_bin
+Date: Thu, 18 Sep 2025 15:25:03 +0000
+Message-ID: <366212.c3308114559@nixpkgs.nixlore.dev>
+In-Reply-To: <366212@nixpkgs.nixlore.dev>
+References: <366212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366523#issuecomment-3308114445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366212#issuecomment-3308114559
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

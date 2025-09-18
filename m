@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: podman-remote
-Date: Thu, 18 Sep 2025 16:13:26 +0000
-Message-ID: <335021.c3308357334@nixpkgs.nixlore.dev>
-In-Reply-To: <335021@nixpkgs.nixlore.dev>
-References: <335021@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SwarmUI
+Date: Thu, 18 Sep 2025 16:13:28 +0000
+Message-ID: <334872.c3308357409@nixpkgs.nixlore.dev>
+In-Reply-To: <334872@nixpkgs.nixlore.dev>
+References: <334872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335021#issuecomment-3308357334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334872#issuecomment-3308357409
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

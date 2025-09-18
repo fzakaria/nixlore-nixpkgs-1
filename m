@@ -1,17 +1,24 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Discussion] Should be `changelog` be a static, non-parameterized link?
-Date: Wed, 10 Sep 2025 10:46:32 +0000
-Message-ID: <336454.c3274378752@nixpkgs.nixlore.dev>
-In-Reply-To: <336454@nixpkgs.nixlore.dev>
-References: <336454@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tanglet
+Date: Thu, 18 Sep 2025 15:25:34 +0000
+Message-ID: <336498.c3308117422@nixpkgs.nixlore.dev>
+In-Reply-To: <336498@nixpkgs.nixlore.dev>
+References: <336498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336454#issuecomment-3274378752
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336498#issuecomment-3308117422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking over prior discussion - I don't think there's anything to resolve here other than "don't nit about it", especially given that it's a meta attribute that doesn't really matter for overrides.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-nixpkgs provides no guarantees that an override will work; the use of `finalAttrs` in nixpkgs expressions is just intended to make things marginally easier. If it doesn't happen to apply sensibly in some types of overrides, then the author _of the override_ is responsible to override correctly.
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

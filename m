@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: softplan-websigner
-Date: Thu, 18 Sep 2025 16:13:07 +0000
-Message-ID: <370406.c3308356201@nixpkgs.nixlore.dev>
-In-Reply-To: <370406@nixpkgs.nixlore.dev>
-References: <370406@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pcsc-safesign
+Date: Thu, 18 Sep 2025 16:13:08 +0000
+Message-ID: <370404.c3308356287@nixpkgs.nixlore.dev>
+In-Reply-To: <370404@nixpkgs.nixlore.dev>
+References: <370404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370406#issuecomment-3308356201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370404#issuecomment-3308356287
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

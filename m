@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: DSPy (language model framework)
-Date: Thu, 18 Sep 2025 16:13:31 +0000
-Message-ID: <323924.c3308357610@nixpkgs.nixlore.dev>
-In-Reply-To: <323924@nixpkgs.nixlore.dev>
-References: <323924@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ethr
+Date: Thu, 18 Sep 2025 16:13:32 +0000
+Message-ID: <323873.c3308357744@nixpkgs.nixlore.dev>
+In-Reply-To: <323873@nixpkgs.nixlore.dev>
+References: <323873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323924#issuecomment-3308357610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323873#issuecomment-3308357744
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

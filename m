@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: TagStudio
+Subject: Re: Package request: Music Assistant Companion App
 Date: Thu, 18 Sep 2025 16:13:24 +0000
-Message-ID: <336390.c3308357251@nixpkgs.nixlore.dev>
-In-Reply-To: <336390@nixpkgs.nixlore.dev>
-References: <336390@nixpkgs.nixlore.dev>
+Message-ID: <336511.c3308357210@nixpkgs.nixlore.dev>
+In-Reply-To: <336511@nixpkgs.nixlore.dev>
+References: <336511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336390#issuecomment-3308357251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336511#issuecomment-3308357210
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

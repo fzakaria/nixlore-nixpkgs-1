@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] redumper: init at build_657
-Date: Mon, 08 Sep 2025 13:18:22 +0000
-Message-ID: <364796.rc2330224128@nixpkgs.nixlore.dev>
-In-Reply-To: <364796.patch.cf5ef623c094@nixpkgs.nixlore.dev>
-References: <364796@nixpkgs.nixlore.dev> <364796.patch.cf5ef623c094@nixpkgs.nixlore.dev>
+Date: Thu, 18 Sep 2025 08:21:57 +0000
+Message-ID: <364796.c3306120177@nixpkgs.nixlore.dev>
+In-Reply-To: <364796@nixpkgs.nixlore.dev>
+References: <364796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364796#discussion_r2330224128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364796#issuecomment-3306120177
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redumper/package.nix b/pkgs/by-name/re/redumper/package.nix
-> @@ -0,0 +1,46 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  cmake,
-> +  ninja,
-> +  llvmPackages,
-> +}:
-> +
-
-```suggestion
-
-# redumper is using C++ modules, this requires latest C++20 compiler and build tools
-```
+politely bumping

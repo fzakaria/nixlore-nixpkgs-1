@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: xorg.lib.libxcb-cursor
-Date: Thu, 18 Sep 2025 15:34:43 +0000
-Message-ID: <269138.c3308164380@nixpkgs.nixlore.dev>
-In-Reply-To: <269138@nixpkgs.nixlore.dev>
-References: <269138@nixpkgs.nixlore.dev>
+Subject: Re: Package request: RediSearch
+Date: Thu, 18 Sep 2025 15:34:44 +0000
+Message-ID: <269105.c3308164415@nixpkgs.nixlore.dev>
+In-Reply-To: <269105@nixpkgs.nixlore.dev>
+References: <269105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269138#issuecomment-3308164380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269105#issuecomment-3308164415
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

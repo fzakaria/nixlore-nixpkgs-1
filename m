@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Easystroke
-Date: Thu, 18 Sep 2025 15:41:36 +0000
-Message-ID: <264699.c3308197089@nixpkgs.nixlore.dev>
-In-Reply-To: <264699@nixpkgs.nixlore.dev>
-References: <264699@nixpkgs.nixlore.dev>
+Subject: Re: Package request: sshttp
+Date: Thu, 18 Sep 2025 15:41:37 +0000
+Message-ID: <264652.c3308197154@nixpkgs.nixlore.dev>
+In-Reply-To: <264652@nixpkgs.nixlore.dev>
+References: <264652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264699#issuecomment-3308197089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264652#issuecomment-3308197154
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

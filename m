@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: moondeck-buddy
+Subject: Re: Package request: fde-tools
 Date: Thu, 18 Sep 2025 15:25:20 +0000
-Message-ID: <354802.c3308116384@nixpkgs.nixlore.dev>
-In-Reply-To: <354802@nixpkgs.nixlore.dev>
-References: <354802@nixpkgs.nixlore.dev>
+Message-ID: <355036.c3308116325@nixpkgs.nixlore.dev>
+In-Reply-To: <355036@nixpkgs.nixlore.dev>
+References: <355036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354802#issuecomment-3308116384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355036#issuecomment-3308116325
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

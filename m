@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloudPackages: Include all apps
-Date: Thu, 18 Sep 2025 07:10:43 +0000
-Message-ID: <418955.c3305741002@nixpkgs.nixlore.dev>
-In-Reply-To: <418955@nixpkgs.nixlore.dev>
-References: <418955@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Add fenrir for better accessibilty
+Date: Thu, 18 Sep 2025 16:13:02 +0000
+Message-ID: <418931.c3308355882@nixpkgs.nixlore.dev>
+In-Reply-To: <418931@nixpkgs.nixlore.dev>
+References: <418931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418955#issuecomment-3305741002
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418931#issuecomment-3308355882
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So when I wrote my comment, I went through a few of the app categories and briefly looked at a few apps. Most of them was adding some functionality where it's obvious that this can be done with pure PHP/JS and I don't expect to change that. I think we can categorize into "needs manual inspection" (e.g. recognize et al.), "can-be-upgraded-unattended" (the vast majority) and _maybe_ a "needs a check on larger upgrades" for stuff that _could_ introduce weird dependencies eventually.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

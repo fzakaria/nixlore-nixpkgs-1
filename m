@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cudaPackages.cutlass
-Date: Thu, 18 Sep 2025 15:35:36 +0000
-Message-ID: <289263.closed.1758209736@nixpkgs.nixlore.dev>
-In-Reply-To: <289263@nixpkgs.nixlore.dev>
-References: <289263@nixpkgs.nixlore.dev>
+Subject: Re: Package request: TRX (run Tomb Raider 1/2 games)
+Date: Thu, 18 Sep 2025 15:35:37 +0000
+Message-ID: <289219.closed.1758209737@nixpkgs.nixlore.dev>
+In-Reply-To: <289219@nixpkgs.nixlore.dev>
+References: <289219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289219
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ccstudio
-Date: Thu, 18 Sep 2025 15:25:04 +0000
-Message-ID: <363998.c3308114626@nixpkgs.nixlore.dev>
-In-Reply-To: <363998@nixpkgs.nixlore.dev>
-References: <363998@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cubyz
+Date: Thu, 18 Sep 2025 15:25:05 +0000
+Message-ID: <363653.c3308114730@nixpkgs.nixlore.dev>
+In-Reply-To: <363653@nixpkgs.nixlore.dev>
+References: <363653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363998#issuecomment-3308114626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363653#issuecomment-3308114730
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

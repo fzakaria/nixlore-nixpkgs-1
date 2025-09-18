@@ -1,17 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] contributing: Explain how to run common tests
-Date: Mon, 08 Sep 2025 13:28:41 +0000
-Message-ID: <321145.r3196551013@nixpkgs.nixlore.dev>
-In-Reply-To: <321145@nixpkgs.nixlore.dev>
-References: <321145@nixpkgs.nixlore.dev>
+Subject: Re: Package request: koha
+Date: Thu, 18 Sep 2025 16:13:35 +0000
+Message-ID: <321102.c3308357963@nixpkgs.nixlore.dev>
+In-Reply-To: <321102@nixpkgs.nixlore.dev>
+References: <321102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321145#pullrequestreview-3196551013
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321102#issuecomment-3308357963
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

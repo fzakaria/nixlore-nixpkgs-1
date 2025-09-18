@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: FreeIPA Server
-Date: Thu, 18 Sep 2025 15:41:33 +0000
-Message-ID: <265754.c3308196869@nixpkgs.nixlore.dev>
-In-Reply-To: <265754@nixpkgs.nixlore.dev>
-References: <265754@nixpkgs.nixlore.dev>
+Subject: Re: Package request: package pritunl client as a service
+Date: Thu, 18 Sep 2025 15:41:34 +0000
+Message-ID: <265724.c3308196947@nixpkgs.nixlore.dev>
+In-Reply-To: <265724@nixpkgs.nixlore.dev>
+References: <265724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265754#issuecomment-3308196869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265724#issuecomment-3308196947
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

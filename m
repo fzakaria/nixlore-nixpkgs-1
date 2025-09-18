@@ -1,15 +1,24 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: crowdsec firewall bouncer
-Date: Wed, 17 Sep 2025 07:18:21 +0000
-Message-ID: <358457.c3301633697@nixpkgs.nixlore.dev>
-In-Reply-To: <358457@nixpkgs.nixlore.dev>
-References: <358457@nixpkgs.nixlore.dev>
+Subject: Re: Package request: any-sync
+Date: Thu, 18 Sep 2025 15:25:12 +0000
+Message-ID: <358454.c3308115425@nixpkgs.nixlore.dev>
+In-Reply-To: <358454@nixpkgs.nixlore.dev>
+References: <358454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358457#issuecomment-3301633697
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358454#issuecomment-3308115425
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May I ask which guides you can recommend on how to write a NixOS module for nixpkgs so that I can dig into it?
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

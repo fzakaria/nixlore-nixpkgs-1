@@ -1,15 +1,28 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jupyter-themes: init at 0.20.0
-Date: Wed, 17 Sep 2025 12:18:32 +0000
-Message-ID: <417866.merged.1758111512@nixpkgs.nixlore.dev>
-In-Reply-To: <417866@nixpkgs.nixlore.dev>
-References: <417866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-toolbox: init at 1.8.0
+Date: Thu, 18 Sep 2025 17:12:18 +0000
+Message-ID: <417565.c3308625484@nixpkgs.nixlore.dev>
+In-Reply-To: <417565@nixpkgs.nixlore.dev>
+References: <417565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417866
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#issuecomment-3308625484
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a8665e3a624a01b10d10d10b819cb1a8f34ee6e.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 417565`
+Commit: `858106392bc6994895cc83a8185aba136ebfdfe0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- genai-toolbox

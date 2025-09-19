@@ -1,15 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desktoppr: init at 0.5
-Date: Fri, 19 Sep 2025 17:14:29 +0000
-Message-ID: <397284.c3313030494@nixpkgs.nixlore.dev>
-In-Reply-To: <397284@nixpkgs.nixlore.dev>
-References: <397284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: 1.30.0 -> 1.32.0
+Date: Fri, 19 Sep 2025 22:38:39 +0000
+Message-ID: <397359.c3314044423@nixpkgs.nixlore.dev>
+In-Reply-To: <397359@nixpkgs.nixlore.dev>
+References: <397359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397284#issuecomment-3313030494
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397359#issuecomment-3314044423
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright. Now I updated it to fetch the SwiftPM patch from the GitHub PR, and use `substituteInPlace` for the version fixup. I also added a version install check as a basic test the program runs and can output its version correctly.
+Done in #414699

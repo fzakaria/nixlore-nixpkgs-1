@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "elpdt852" <elpdt852@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-snapshotter: init at 0.2.0
-Date: Wed, 17 Sep 2025 10:31:08 +0000
-Message-ID: <289682.rc2355059805@nixpkgs.nixlore.dev>
-In-Reply-To: <289682.patch.f3ea5cfa6ec0@nixpkgs.nixlore.dev>
-References: <289682@nixpkgs.nixlore.dev> <289682.patch.f3ea5cfa6ec0@nixpkgs.nixlore.dev>
+Date: Fri, 19 Sep 2025 13:00:10 +0000
+Message-ID: <289682.rc2362810410@nixpkgs.nixlore.dev>
+In-Reply-To: <289682.rc2355059805@nixpkgs.nixlore.dev>
+References: <289682@nixpkgs.nixlore.dev> <289682.rc2355059805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289682#discussion_r2355059805
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289682#discussion_r2362810410
+X-GitHub-Login: elpdt852
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nix-snapshotter-lib = callPackage "${src}/package.nix" {};
 
-This is IFD, which is not allowed in Nixpkgs. It was not caught, because it is only exposed as a passthru of a derivation.
-
-@emilazy WDYT about this?
-
-(This came up in https://github.com/NixOS/nixpkgs/pull/435744#issuecomment-3300217504, because the upstream `package.nix` file needs `globset`, which was added upstream in https://github.com/pdtpartners/nix-snapshotter/commit/c738f1a16a8612dfc474a4424bacff7e89369ca3, but is not packaged in Nixpkgs)
+Apologies! Fix here: https://github.com/NixOS/nixpkgs/pull/444336/files

@@ -1,17 +1,15 @@
-From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{20,21,git}.compiler-rt: no fmv on aarch64 without libc
-Date: Thu, 18 Sep 2025 05:38:00 +0000
-Message-ID: <409265.c3305499976@nixpkgs.nixlore.dev>
-In-Reply-To: <409265@nixpkgs.nixlore.dev>
-References: <409265@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: kdePackages.breeze-icons
+Date: Fri, 19 Sep 2025 13:35:26 +0000
+Message-ID: <409153.c3312230509@nixpkgs.nixlore.dev>
+In-Reply-To: <409153@nixpkgs.nixlore.dev>
+References: <409153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409265#issuecomment-3305499976
-X-GitHub-Login: peterwaller-arm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409153#issuecomment-3312230509
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This doesn’t appear to be necessary for Darwin – should we undo it there?
-
-@emilazy  Per the diff, if `haveLibc` is always true on Darwin, it should not have any effect on Darwin, no? Can you help me parse your comment? I guess this leads to @alyssais's comment.
+I proposed a fix upstream (https://invent.kde.org/frameworks/breeze-icons/-/merge_requests/496) which got merged and released in 6.18.0. That's now in nixpkgs and indeed my local build now matches hydra.

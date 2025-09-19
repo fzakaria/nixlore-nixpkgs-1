@@ -1,17 +1,30 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] cygwin: add as a cross-compilation target, and get bash.exe to compile
-Date: Thu, 11 Sep 2025 12:16:08 +0000
-Message-ID: <354137.c3280310620@nixpkgs.nixlore.dev>
-In-Reply-To: <354137@nixpkgs.nixlore.dev>
-References: <354137@nixpkgs.nixlore.dev>
+Date: Fri, 19 Sep 2025 22:23:08 +0000
+Message-ID: <354137.rc2364670375@nixpkgs.nixlore.dev>
+In-Reply-To: <354137.rc1891471706@nixpkgs.nixlore.dev>
+References: <354137@nixpkgs.nixlore.dev> <354137.rc1891471706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354137#issuecomment-3280310620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354137#discussion_r2364670375
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started rebasing this on master, and I've got it building `pkgsCross.x86_64-cygwin.bash` again.  It's still a very messy, WIP, but I wanted to give a heads up to avoid anyone duplicating work:
+> diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+> @@ -107,6 +107,8 @@ stdenv.mkDerivation rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> +  makeFlags = [ ];
 
-https://github.com/corngood/nixpkgs/commits/cygwin-cross2
+> Please don't make the code more complicated just to avoid a mass rebuild.
+
+I agree with this sentiment, but I'm struggling with how to handle in my update of this PR.
+
+I don't want to put the whole thing through staging, because I want to prove that it has no impact on other platforms, but sometimes these attribute changes are coupled with more substantial changes.
+
+My instinct is to try to avoid rebuilds in master, and then do a cleanup change in staging afterward.
+
+Anyone know if there's been any thought put into this as a systemic problem?

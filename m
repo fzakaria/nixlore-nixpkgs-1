@@ -1,81 +1,23 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Thu, 18 Sep 2025 17:27:32 +0000
-Message-ID: <421125.c3308696430@nixpkgs.nixlore.dev>
+Date: Fri, 19 Sep 2025 10:55:22 +0000
+Message-ID: <421125.c3311739909@nixpkgs.nixlore.dev>
 In-Reply-To: <421125@nixpkgs.nixlore.dev>
 References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3308696430
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3311739909
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> does this mean it is OK?
+> It would be good to focus on the code change here.
 
-Life's all tradeoffs. I'm just the information delivery guy here. If you can find ways to make the impact smaller through sharing information, the impact might go down. Does that need to happen here? I don't know. Just want the reviewers to be aware of what's changing with the default eval cost here.
+First of all, I would say this one of the smaller concerns and this is mostly a policy question.
 
-If you want to make this less costly by default but available for use, consider placing the mechanism to enable this meta information under a config option.
+I am very sceptical that just adding computed values to `meta` based on already available information is worth it. In effect, the change presented here could be replaced by a `lib.guessPackageUrl` function. There is also no way to distinguish between manually entered or confirmed pUrls and automatically inferred ones.
 
-# Background
+The changelog entry also suggests to me that the idea here is to create the precedent that every package should have a pUrl and then expect maintainers to actually correct the entries lest their package have incorrect or at least suboptimal meta data.
 
-View the metrics for Nixpkgs evaluation over time at these URLs. These are maintained by Hydra. These are all produced from running `nix` with `NIX_SHOW_STATS=1`. See `EvalState::printStatistics` in the Nix source code for the implementation. None of these metrics are inherently meaningful on their own. Exercise caution in interpreting them as "bad" or "good".
-
-## Total repository statistics
-
-- [Lines of code in Nixpkgs](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/loc)
-- [Count of broken packages using `nix-env -qa`](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qaCountBroken)
-- [Count of packages using `nix-env -qa`](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qaCount)
-
-## Statistics about representative commands
-
-These are statistics gathered by running commands against Nixpkgs.
-
-| Name | Command |
-|------|---------|
-| `nix-env.qaDrv` | `nix-env -f /nix/store/zycrkbi3afzrdzmbgmx7wpfhkz972j49-source -qa --drv-path --meta --json` |
-| `nix-env.qa` | `nix-env -f /nix/store/zycrkbi3afzrdzmbgmx7wpfhkz972j49-source -qa` |
-| `nixos.kde` | `nix-instantiate --dry-run /nix/store/zycrkbi3afzrdzmbgmx7wpfhkz972j49-source/nixos/release.nix -A closures.kde.x86_64-linux --show-trace` |
-| `nixos.lapp` | `nix-instantiate --dry-run /nix/store/zycrkbi3afzrdzmbgmx7wpfhkz972j49-source/nixos/release.nix -A closures.lapp.x86_64-linux --show-trace` |
-| `nixos.smallContainer` | `nix-instantiate --dry-run /nix/store/zycrkbi3afzrdzmbgmx7wpfhkz972j49-source/nixos/release.nix -A closures.smallContainer.x86_64-linux --show-trace`|
-
-### Allocations performed (in bytes)
-
-This counts `envs.bytes`, `list.bytes`, `values.bytes`, and `sets.bytes` from the Nix statistics.
-
-- [nix-env.qa.allocations](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qa.allocations)
-- [nix-env.qaDrv.allocations](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qaDrv.allocations)
-- [nixos.kde.allocations](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.kde.allocations)
-- [nixos.lapp.allocations](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.lapp.allocations)
-- [nixos.smallContainer.allocations](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.smallContainer.allocations)
-
-### Maximum resident size (in number of KiB)
-
-This counts `maxresident` KiB (`%M`) from the `time` command on Linux.
-
-- [nix-env.qa.maxresident](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qa.maxresident)
-- [nix-env.qaDrv.maxresident](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qaDrv.maxresident)
-- [nixos.kde.maxresident](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.kde.maxresident)
-- [nixos.lapp.maxresident](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.lapp.maxresident)
-- [nixos.smallContainer.maxresident](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.smallContainer.maxresident)
-
-### Time taken (in seconds)
-
-This counts `cpuTime` as reported in the Nix statistics. On Linux, this resolves to [`getrusage(RUSAGE_SELF)`](https://man7.org/linux/man-pages/man2/getrusage.2.html).
-
-- [nix-env.qa.time](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qa.time)
-- [nix-env.qaDrv.time](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qaDrv.time)
-- [nixos.kde.time](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.kde.time)
-- [nixos.lapp.time](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.lapp.time)
-- [nixos.smallContainer.time](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.smallContainer.time)
-
-### Number of values
-
-This counts the total number of values allocated in Nix (see `EvalState::allocValue` in the Nix source code).
-
-- [nix-env.qa.values](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qa.values)
-- [nix-env.qaDrv.values](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nix-env.qaDrv.values)
-- [nixos.kde.values](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.kde.values)
-- [nixos.lapp.values](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.lapp.values)
-- [nixos.smallContainer.values](https://hydra.nixos.org/job/nixpkgs/trunk/metrics/metric/nixos.smallContainer.values)
+purls benefit different users of Nixpkgs to a different degree, so I'm very much concerned about the question of maintenance. Throwing around the Nixpkgs Security Tracker is hardly an argument as it isn't finished yet, doesn't use purls and it is unproven that it would need purls for anything (in fact it could *easily* do the same computation as proposed here since it is Nixpkgs specific).

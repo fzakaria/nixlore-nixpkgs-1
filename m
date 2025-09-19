@@ -1,15 +1,19 @@
-From: "fangpenlin" <fangpenlin@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add beanhub-inbox and release beanhub-cli 3 0
-Date: Thu, 18 Sep 2025 19:43:14 +0000
-Message-ID: <422249.closed.1758224594@nixpkgs.nixlore.dev>
-In-Reply-To: <422249@nixpkgs.nixlore.dev>
-References: <422249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noseyparker: fix cross, modernize
+Date: Fri, 19 Sep 2025 17:10:26 +0000
+Message-ID: <422064.r3246004868@nixpkgs.nixlore.dev>
+In-Reply-To: <422064@nixpkgs.nixlore.dev>
+References: <422064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422249
-X-GitHub-Login: fangpenlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422064#pullrequestreview-3246004868
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Thanks
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>

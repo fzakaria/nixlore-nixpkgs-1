@@ -1,15 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: init at 8.4.1
-Date: Tue, 16 Sep 2025 18:27:31 +0000
-Message-ID: <400941.merged.1758047251@nixpkgs.nixlore.dev>
-In-Reply-To: <400941@nixpkgs.nixlore.dev>
-References: <400941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] suwayomi-server: 1.1.1 -> 2.1.1867
+Date: Fri, 19 Sep 2025 14:38:33 +0000
+Message-ID: <400589.rc2363125599@nixpkgs.nixlore.dev>
+In-Reply-To: <400589.patch.57c298f8cd4b@nixpkgs.nixlore.dev>
+References: <400589@nixpkgs.nixlore.dev> <400589.patch.57c298f8cd4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400941
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400589#discussion_r2363125599
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27d01289544e6f4f40dc03fbb4a40b9f6df2e22d.
+> diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
+> @@ -42,9 +41,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    };
+>  
+>    meta = with lib; {
+> -    description = "Free and open source manga reader server that runs extensions built for Tachiyomi";
+
+the `meta` section should include a `sourceProvenance` of `[ sourceTypes.binaryBytecode ]`, see https://nixos.org/manual/nixpkgs/stable/#lib.sourceTypes.binaryBytecode

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: network.target depends on netdev service directly
-Date: Thu, 18 Sep 2025 05:54:22 +0000
-Message-ID: <421010.c3305530839@nixpkgs.nixlore.dev>
-In-Reply-To: <421010@nixpkgs.nixlore.dev>
-References: <421010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.meminfo: unstable-2022-03-25 -> 1.1.1
+Date: Sat, 20 Sep 2025 00:56:19 +0000
+Message-ID: <420810.c3314318397@nixpkgs.nixlore.dev>
+In-Reply-To: <420810@nixpkgs.nixlore.dev>
+References: <420810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421010#issuecomment-3305530839
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420810#issuecomment-3314318397
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/did-something-change-with-network-interfaces-during-the-summer/69504/3
+Should be resolved in e6a07d71580ac60690eaf195f0d7a05ffa48ebb4

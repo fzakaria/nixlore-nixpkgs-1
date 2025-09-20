@@ -1,40 +1,37 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] desktoppr: init at 0.5
-Date: Sat, 20 Sep 2025 12:11:25 +0000
-Message-ID: <397284.rc2365608874@nixpkgs.nixlore.dev>
-In-Reply-To: <397284.rc2362497025@nixpkgs.nixlore.dev>
-References: <397284@nixpkgs.nixlore.dev> <397284.rc2362497025@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 12:26:08 +0000
+Message-ID: <397284.c3314940554@nixpkgs.nixlore.dev>
+In-Reply-To: <397284@nixpkgs.nixlore.dev>
+References: <397284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397284#discussion_r2365608874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397284#issuecomment-3314940554
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/desktoppr/0001-updated-version-in-code-as-well.patch b/pkgs/by-name/de/desktoppr/0001-updated-version-in-code-as-well.patch
-> @@ -0,0 +1,25 @@
-> [...]
-> +--- a/desktoppr/main.swift
-> ++++ b/desktoppr/main.swift
-> +@@ -22,7 +22,7 @@ import Foundation
-> + import AppKit
-> + import CryptoKit
-> +
-> +-let version = "0.5b"
-> ++let version = "0.5"
+## `nixpkgs-review` result
 
-> I removed the Xcode version bump since [...] it was causing a merge conflict when I cherry picked it onto the v0.5 tag.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-In this case we could use fetchpatch with its [`includes` or `excludes` arguments](https://github.com/NixOS/nixpkgs/blob/a0959a7457327eb5a98c222d5962ff95c6a3fe3e/pkgs/build-support/fetchpatch/default.nix#L18-L19). When used, the patch is filtered using [`filterdiff`](https://www.mankier.com/1/filterdiff)'s `--include` or `--exclude` respectively.
+Command: `nixpkgs-review pr 397284`
+Commit: [`601fbe9bf0677d24ec574bea197356432d28ec70`](https://github.com/NixOS/nixpkgs/commit/601fbe9bf0677d24ec574bea197356432d28ec70) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/601fbe9bf0677d24ec574bea197356432d28ec70..pull/397284/head))
+Merge: [`1dc56a6166d12a220bb988ae627b958af95e4c44`](https://github.com/NixOS/nixpkgs/commit/1dc56a6166d12a220bb988ae627b958af95e4c44)
 
-```nix
-(fetchpatch {
-  url = "https://github.com/scriptingosx/desktoppr/commit/419363c.patch";
-  includes = [
-    "desktoppr/main.swift"
-  ];
-})
-```
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/17879702439
 
-(This would be my preference, but it's not blocking. The `substitute` patch is so trivial that it doesn't really matter which approach we take here. Either method will only last until the next version bump anyway.)
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- desktoppr
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- desktoppr

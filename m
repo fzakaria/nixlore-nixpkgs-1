@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] strongswan: 5.9.14 -> 6.0.2
-Date: Thu, 11 Sep 2025 22:07:08 +0000
-Message-ID: <362302.merged.1757628428@nixpkgs.nixlore.dev>
-In-Reply-To: <362302@nixpkgs.nixlore.dev>
-References: <362302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialious-desktop: init at 1.6.23
+Date: Sat, 20 Sep 2025 18:20:22 +0000
+Message-ID: <362445.c3315154003@nixpkgs.nixlore.dev>
+In-Reply-To: <362445@nixpkgs.nixlore.dev>
+References: <362445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362302
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362445#issuecomment-3315154003
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d72ca8ceb5f874139007b149555a1de0b1ea4fc.
+Sorry for not responding earlier, since making the PR I've lost interest in maintaining this (and kind of forgot about it until now). If anyone still wants to get this merged feel free to pick it up where I left off.

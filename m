@@ -1,23 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fixing `.override` interface stability
-Date: Sat, 20 Sep 2025 01:29:28 +0000
-Message-ID: <404946.c3314367064@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 10:22:17 +0000
+Message-ID: <404946.c3314881240@nixpkgs.nixlore.dev>
 In-Reply-To: <404946@nixpkgs.nixlore.dev>
 References: <404946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404946#issuecomment-3314367064
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404946#issuecomment-3314881240
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Preferably however `callPackage` would also expose the raw underlying package blueprint/lambda, which I know others have expressed interest in.
+Note that Option 3, "Extending the by-name interface" is already possible with what we have right now, see for example:
 
-This is a very good point, and the more convincing that it was at least brought up in Tom's linked talk (get a feeling maybe on Matrix too, but can't find). Preferably, we'd split package-discovery and package-calling into two separate phases: instead of a primitive like `packagesFromDirectoryRecursive`, producing `T = attrsOf (Derivation | T)`, we'd have a primitive `scan` producing `A = attrsOf (Constructor | A)`, and a primitive `call : A -> T`, both reusable out-of-tree
+https://github.com/NixOS/nixpkgs/blob/41239f03433fe534c51a1526bed9214ab2a3582f/pkgs/by-name/ki/kikit/package.nix#L1
 
+Aka, the overrides can be in `package.nix` and the package definition in `default.nix`.
 
-> The problem stems from the fact that if an attribute exist in the scope, then callPackage will provide it as an input arguments even if that argument has a default value.
-> This also leaves us with this footgun:
-
-Side note: this is why we have things like `{ tritonEffective ? tritonFoo, effectiveStdenv ? stdenvBar, effectiveMagma ? magma-cuda, ... }: ...`
+These suffer from the problem of not propagating `.override`, though. Related PR: #441853

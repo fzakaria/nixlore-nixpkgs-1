@@ -1,15 +1,15 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/checkmk-agent: init module, checkmk-agent: init at 2.5.0
-Date: Thu, 18 Sep 2025 15:20:35 +0000
-Message-ID: <399463.c3308090522@nixpkgs.nixlore.dev>
-In-Reply-To: <399463@nixpkgs.nixlore.dev>
-References: <399463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchYarnBerryDeps: init
+Date: Sat, 20 Sep 2025 20:33:32 +0000
+Message-ID: <399404.c3315243380@nixpkgs.nixlore.dev>
+In-Reply-To: <399404@nixpkgs.nixlore.dev>
+References: <399404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#issuecomment-3308090522
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404#issuecomment-3315243380
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@weriomat thank you for merging the update, please squash it into the initial commit for the package to adhere to commit conventions.
+Hi! Just to make this explicit, because the manual currently doesn't, are `missing-hashes.json` expected to be non-reproducible/quick-to-rot, and is that the reason we don't wrap them into another FOD?

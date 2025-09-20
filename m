@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitnet: init at 0-unstable-2025-06-03
-Date: Sat, 20 Sep 2025 10:28:50 +0000
-Message-ID: <406745.rc2365576934@nixpkgs.nixlore.dev>
+Date: Sat, 20 Sep 2025 10:45:00 +0000
+Message-ID: <406745.rc2365580768@nixpkgs.nixlore.dev>
 In-Reply-To: <406745.rc2360152434@nixpkgs.nixlore.dev>
 References: <406745@nixpkgs.nixlore.dev> <406745.rc2360152434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406745#discussion_r2365576934
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406745#discussion_r2365580768
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = {
 
-The build process create a whole bunch of binaries starting with `llama-`, I don't know which one is considered the "main" program. Probably `llama-cli`, if I had to guess.
-
-Also, at the moment none of the other binaries are installed, since I don't really know what package consumers would expect.
+If there are multiple binaries, I guess it's better not to have one. Thanks!

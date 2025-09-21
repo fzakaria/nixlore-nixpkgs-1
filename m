@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcava: 0.10.3 -> 0.10.4
-Date: Sat, 23 Aug 2025 17:20:07 +0000
-Message-ID: <400102.closed.1755969607@nixpkgs.nixlore.dev>
-In-Reply-To: <400102@nixpkgs.nixlore.dev>
-References: <400102@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.pyheif
+Date: Sun, 21 Sep 2025 19:45:18 +0000
+Message-ID: <400064.closed.1758483918@nixpkgs.nixlore.dev>
+In-Reply-To: <400064@nixpkgs.nixlore.dev>
+References: <400064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400102
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400064
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

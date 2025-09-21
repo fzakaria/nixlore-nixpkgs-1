@@ -1,47 +1,55 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Zathura: Doesn't open pdf files.
-Date: Sun, 21 Sep 2025 07:26:05 +0000
-Message-ID: <406988.c3315592193@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 07:35:17 +0000
+Message-ID: <406988.c3315610698@nixpkgs.nixlore.dev>
 In-Reply-To: <406988@nixpkgs.nixlore.dev>
 References: <406988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406988#issuecomment-3315592193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/406988#issuecomment-3315610698
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I figured out the issue: you basically broke (your) nixpkgs (instance).
+Also if you're curious how I identified this:
 
-Couple things:
-* Stop using `packageOverrides` (always use `overlays` if you need to modify your entire nixpkgs instance, `packageOverrides` is fundamentally broken and should be deprecated, it's shocking how users still manage to find out about it)
-* If you can avoid even the overlays, avoid it!
+I ran
 
+```sh
+nix derivation show \
+  $(nixos-rebuild dry-build --flake github:magnetophon/nixosConfig#nixframe 2>&1 | grep zathura)
+```
 
-https://github.com/magnetophon/nixosConfig/blob/103131cdcbe57aef21c4dd012daeeeb1b9933eb7/music.nix#L28-L36
+Noticed some funny stuff at the end:
 
-> ```nix
->     nixpkgs = {
->         config.packageOverrides = pkgs: rec {
->             guitarix = pkgs.guitarix.override { optimizationSupport = true; }; # TODO: upstream
->             plugins = [
->                 helmholtz
->                 timbreid
->                 maxlib
->                 zexy
->                 puremapping
->                 cyclone
->                 mrpeach
->             ];
-> ```
+```
+      "/nix/store/wmjylfpq3jrrqx9303sqj9jw3sv55q8d-maxlib-1.5.7.drv": {
+        "dynamicOutputs": {},
+        "outputs": [
+          "out"
+        ]
+      },
+      "/nix/store/xkirl34s5wjxqlwi0aban0ghxnj47rgj-mrpeach-1.1.drv": {
+        "dynamicOutputs": {},
+        "outputs": [
+          "out"
+        ]
+      }
+    },
+    "inputSrcs": [
+      "/nix/store/l622p70vy8k5sh7y5wizi5f2mic6ynpg-source-stdenv.sh",
+      "/nix/store/shkw4qm9qcw5sc5n1k5jznc83ny02r39-default-builder.sh"
+    ],
+    "name": "zathura-with-plugins-0.5.12",
+    "outputs": {
+      "out": {
+        "path": "/nix/store/sqs8gf1nfzfs9bs38lpqvd3da2856m3r-zathura-with-plugins-0.5.12"
+      }
+    },
+    "system": "x86_64-linux"
+  }
+}
+```
 
-Anyway, here you essentially created a thing called `pkgs.plugins`. Which means _any_ package that takes a `plugins` arg (`zathura` for example) will get fed these values, clobbering whatever they were actually expecting.
-
-https://github.com/NixOS/nixpkgs/blob/587f34fcb52003d0947396b2888b82777ad96ed5/pkgs/applications/misc/zathura/wrapper.nix#L13-L18
-
-This is also why `useMupdf` had no effect.
-
-Hence: **remove the `packageOverrides` for `plugins` entirely.**
-
-Also, next time, I suggest asking on https://discourse.nixos.org, as that's more of a help forum and will IME be far more likely to get attention on your question than here.
+And searched for this `mrpeach` in your config, leading me to one result.

@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/firewalld: init
-Date: Sat, 20 Sep 2025 21:37:34 +0000
-Message-ID: <398587.rc2365840239@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 01:12:54 +0000
+Message-ID: <398587.rc2365888911@nixpkgs.nixlore.dev>
 In-Reply-To: <398587.rc2347249559@nixpkgs.nixlore.dev>
 References: <398587@nixpkgs.nixlore.dev> <398587.rc2347249559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2365840239
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2365888911
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,18 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    # We don't use firewalld in NixOS
 > -    "-Dfirewalld_zone=false"
 
-We have:
+Hey there, my PC is an `x86_64-linux` machine and this PR did in fact cause some rebuilds for my configuration. I just let it build for a few hours on max jobs set to 4 and it went mostly smoothly.
 
-> [Eval Summary](https://github.com/NixOS/nixpkgs/actions/runs/17876870450?pr=398587) — Package: added 0, removed 0, changed 387 — Rebuild: linux 385, darwin 3 
-
-And also:
-
-> **10.rebuild-nixos-tests**: This PR causes rebuilds for all NixOS tests and should normally target the staging branches.
-
-387 rebuilds in `pkgs` isn't too bad, but a rebuild of the full nixos test suite is significant. You _may_ need to target staging.
-
-Also: I had issues building some of the reverse dependencies in https://github.com/NixOS/nixpkgs/pull/398587#issuecomment-3299267646 and https://github.com/NixOS/nixpkgs/pull/398587#issuecomment-3300415551.
-
-I'm wondering at this point if it'd be simpler to open a dedicated PR for the networkmanager package changes; otherwise this PR could get bogged down dealing with mass rebuilds and identifying issues with broken reverse dependencies.
-
-I'm also curious how others [are testing this](https://github.com/NixOS/nixpkgs/pull/398587#issuecomment-3314329898) without running into the rebuild issues.
+Seeing your comment for the `x86_64-linux`, I remember one package stalling in its test suite. I don't remember which package it was, but I think I just tried exiting and restarting the build for that package a few times. I know the tests were related to HTTP requests, but I think it was probably due to some tests being flaky.

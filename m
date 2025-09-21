@@ -1,21 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos-{rebuild; install}: rework logic; use `system.nix`
-Date: Sun, 21 Sep 2025 18:47:47 +0000
-Message-ID: <389487.c3316187375@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 20:14:05 +0000
+Message-ID: <389487.c3316237392@nixpkgs.nixlore.dev>
 In-Reply-To: <389487@nixpkgs.nixlore.dev>
 References: <389487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389487#issuecomment-3316187375
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389487#issuecomment-3316237392
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixos-rebuild is in freeze mode and shouldn't be receiving new features.
+> Ah, I didn't know about this. Thanks.
 
-Ah, I didn't know about this. Thanks.
-
-> So unless those changes are something that is going to break activation to old version, I would strong recommend this PR being dropped and reworked in nixos-rebuild-ng where all new features should go.
-
-No, it should be ok: this is a breaking change but should only affect how a configuration is evaluated.
+To be fair I don't think I openly announced this. What generally happens is that most PRs affecting `nixos-rebuild` I end up being pinged up and then I push people to port it to `nixos-rebuild-ng` if needed. This probably only happened once or twice too since nobody seems to be pushing new features to `nixos-rebuild` anyway.

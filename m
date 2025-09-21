@@ -1,15 +1,46 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "notbenj" <notbenj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proper channel for requesting new packages?
-Date: Sat, 20 Sep 2025 21:32:45 +0000
-Message-ID: <425040.c3315275271@nixpkgs.nixlore.dev>
-In-Reply-To: <425040@nixpkgs.nixlore.dev>
-References: <425040@nixpkgs.nixlore.dev>
+Subject: Re: OpenLinkHub: Unable to run as service or in general
+Date: Sun, 21 Sep 2025 10:18:27 +0000
+Message-ID: <424725.c3315898877@nixpkgs.nixlore.dev>
+In-Reply-To: <424725@nixpkgs.nixlore.dev>
+References: <424725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425040#issuecomment-3315275271
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424725#issuecomment-3315898877
+X-GitHub-Login: notbenj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also I have a feeling there should be a portal (if haven't responed to or acted apon in a fortnight then it will close, unless your package request has more thumbs up then it will increase the time like 1 week per 10 thumbs up) or something where you can request packages, not github issues and have a dedicated team managing package requests.
+I also can't use this package.
+
+When I execute `OpenLinkHub`, I get the following result:
+```
+"error":"open /home/{user}/stdout.log: permission denied","level":"warning","msg":"Failed to log to file, using default stderr","time":"2025-09-21T12:15:52+02:00"}
+{"file":"/home/{user}/dashboard.json","level":"info","msg":"Dashboard file is found, checking for any upgrade...","time":"2025-09-21T12:15:52+02:00"}
+{"file":"/home/{user}/dashboard.json","level":"info","msg":"Nothing to upgrade.","time":"2025-09-21T12:15:52+02:00"}
+{"file":"/home/{user}/database/scheduler.json","level":"info","msg":"Scheduler file is missing, creating initial one.","time":"2025-09-21T12:15:52+02:00"}
+{"file":"/home/{user}/database/scheduler.json","level":"info","msg":"Scheduler file is created.","time":"2025-09-21T12:15:52+02:00"}
+panic: open /home/{user}/database/rgb.json: no such file or directory
+
+goroutine 1 [running]:
+OpenLinkHub/src/rgb.Init()
+	OpenLinkHub/src/rgb/rgb.go:87 +0x158
+OpenLinkHub/src/controller.Start()
+	OpenLinkHub/src/controller/controller.go:31 +0x5e
+main.main()
+	OpenLinkHub/main.go:26 +0x1f
+```
+
+When I execute `sudo OpenLinkHub`, I get the following result:
+```
+panic: open /home/{user}/database/rgb.json: no such file or directory
+
+goroutine 1 [running]:
+OpenLinkHub/src/rgb.Init()
+	OpenLinkHub/src/rgb/rgb.go:87 +0x158
+OpenLinkHub/src/controller.Start()
+	OpenLinkHub/src/controller/controller.go:31 +0x5e
+main.main()
+	OpenLinkHub/main.go:26 +0x1f
+```

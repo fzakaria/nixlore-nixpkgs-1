@@ -1,27 +1,26 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] proxydetox: init at 0.12.0
-Date: Sun, 21 Sep 2025 15:47:19 +0000
-Message-ID: <409479.rc2366284722@nixpkgs.nixlore.dev>
-In-Reply-To: <409479.rc2366174751@nixpkgs.nixlore.dev>
-References: <409479@nixpkgs.nixlore.dev> <409479.rc2366174751@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 20:13:00 +0000
+Message-ID: <409479.rc2366375538@nixpkgs.nixlore.dev>
+In-Reply-To: <409479.rc2366175904@nixpkgs.nixlore.dev>
+References: <409479@nixpkgs.nixlore.dev> <409479.rc2366175904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409479#discussion_r2366284722
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409479#discussion_r2366375538
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proxydetox/package.nix b/pkgs/by-name/pr/proxydetox/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  buildFeatures = lib.optional with-negotiate "negotiate";
-> +
-> +  # To build libgssapi-sys
-> +  env.LD_LIBRARY_PATH = lib.makeLibraryPath buildInputs;
-> +
-> +  meta = {
-> +    description = ''
+> diff --git a/nixos/modules/services/networking/proxydetox.nix b/nixos/modules/services/networking/proxydetox.nix
+> @@ -0,0 +1,223 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +let
+> +  inherit (lib)
 
-I tried to change. Is now it is okay?
+Well, it's just a suggestion, not a requirement.

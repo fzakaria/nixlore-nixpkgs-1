@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apache-hop: init at 2.17.0
-Date: Sun, 21 Sep 2025 11:56:53 +0000
-Message-ID: <397937.rc2366197552@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 12:03:33 +0000
+Message-ID: <397937.rc2366199920@nixpkgs.nixlore.dev>
 In-Reply-To: <397937.rc2366188943@nixpkgs.nixlore.dev>
 References: <397937@nixpkgs.nixlore.dev> <397937.rc2366188943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397937#discussion_r2366197552
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397937#discussion_r2366199920
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # That's why we set them in `--run` rather than with `--set`.
 > +  wrapHopTool = toolName: ''
 
-You can install the script to the bin directory and start the application in the script
+Isn't `makeWrapper` there to generate scripts that do just that—incl. taking care of appropriately renaming the unwrapped executables, which I would otherwise have to take care of manually?

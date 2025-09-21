@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: darling
-Date: Mon, 15 Sep 2025 00:25:59 +0000
-Message-ID: <339985.closed.1757895959@nixpkgs.nixlore.dev>
-In-Reply-To: <339985@nixpkgs.nixlore.dev>
-References: <339985@nixpkgs.nixlore.dev>
+Subject: Re: PGP smartcard (yubikey) disappears after a while
+Date: Sun, 21 Sep 2025 18:51:48 +0000
+Message-ID: <340050.c3316190147@nixpkgs.nixlore.dev>
+In-Reply-To: <340050@nixpkgs.nixlore.dev>
+References: <340050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339985
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340050#issuecomment-3316190147
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Not sure if this is the case here, but seems like ykman conflicts with gpg's access to my yubikey. Whichever is tried first blocks the other one. This is a `scdaemon` and `pcscd` issue, I think? I just did `sudo killall -9 scdaemon gpg-agent pcscd` and my `gpg --card-status` started working again. There seem to be some similar issues/stories w.r.t these two conflicting: https://github.com/LudovicRousseau/CCID/issues/146 and https://github.com/NixOS/nixpkgs/issues/349249

@@ -1,64 +1,70 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Bring all packaging layers into a single fixpoint
-Date: Sun, 21 Sep 2025 10:22:42 +0000
-Message-ID: <273815.c3315901019@nixpkgs.nixlore.dev>
+Date: Sun, 21 Sep 2025 19:39:06 +0000
+Message-ID: <273815.c3316218327@nixpkgs.nixlore.dev>
 In-Reply-To: <273815@nixpkgs.nixlore.dev>
 References: <273815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273815#issuecomment-3315901019
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273815#issuecomment-3316218327
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One reading would be that this does introduce structured DI hints [...] "aliases".
+>  It does a bit more than aliasing, but that's ok.
 
-These are good intuitions. It does a bit more than aliasing, but that's ok.
-I think of the expressions like `pkgs.boost_180` in the example as *defaults*.
-
-> you choose the "absolute (attribute) paths" approach
-
-Absolute in a universe where `pkgs` is the origin, but many such universes exist and can be passed into this package function. For a Nixpkgs package, the expectation is of course that it's *a* `pkgs` from the monorepo, of which many exist.
-
-> rather than asking for a scope-relative "boost_180"
-
-It is possible to request `boost_180` as a `deps` dependency and then use it as the default for `boost`.
-```nix
-{
-  deps = { pkgs, boost_180, ... }: {
-    inherit (pkgs) boost_180;
-    boost = boost_180;
-  };
-# ...
-```
-
-> how would you approach subscopes such as `python3XXPackages`
-
-
-I'm not sure that a flat scope is desirable.
-If the scope is more of an overlay of sorts, it could be modeled as such.
-Otherwise, it seems better to model it as an explicit input:
+Definitely. I've been wondering (and have no answers) whether this could afford a better cross-compilation interface than `make-derivaiton.nix` inputs-sorting:
 
 ```nix
 {
-  deps = { pkgs, pythonPkgs, ... }: {
-    boost = pkgs.boost_180;
-    pythonPkgs = pkgs.python3Packages;
-    inherit (pythonPkgs) numpy pandas;
+  deps = { pkgs, buildPackages, ... }: {
+    wayland-scanner-native = buildPackages.wayland-scanner;
+    wayland-scanner-runtime = pkgs.wayland-scanner;
+    # ...
   };
-#...
+  recipe = deps@{ lib, wayland-scanner-native, wayland-scanner-runtime, ... }: {
+    # ...
+    postPatch = ''
+      substituteInPlace ... ... "${lib.getExe wayland-scanner-native}"
+    '';
+    inherit deps; # no {nativeB,b}uildInputs, sorting already done, without compromising .override:s
+  }
+}
 ```
 
-Then a scope can be implemented as
-- A separate attrset that may (or may not!) be part of `pkgs`
-- A mechanism to automatically set (override) a specific dependency attribute (such as `pythonPkgs` here)
+Side note: A day later I feel quite excited about the `{ deps, ... }: { deps = ... ; }` approach and how it almost keeps the signature of "the callpackage-able" the same as it was, but! NixOS ecosystem suggests the thought, and one cannot just dismiss it, that fixpoints and laziness are a dangerous substance which closes many inspection-visualization-diffing-debugging opportunities, compared to a very dumb but static:
 
-In Nixpkgs we'd only need to provide a default for `pythonPkgs` in packages that aren't defined as part of the python package set.
+```
+{
+  deps.wayland-scanner-native = {
+    offset = "buildHost";
+    path = [ "wayland-scanner" ];
+    constraints.version.lessThan = "...";
+  };
+}
+```
 
-> Would you present them with different global fixpoints?..
+> I'm not sure that a flat scope is desirable.
 
-Kind of? Their default is somewhat global if it's provided, and realistically those package sets are part of the "global" package set, the `pkgs` fixpoint.
+Sorry, wdym by a "flat scope"?
 
-Whether they are their own fixpoints seems like a separate discussion. Since they're part of the `pkgs` fixpoint, they could rely on that fixpoint to find themselves. Might solve some overlay vs package set interactions perhaps, idk.
-I try not to redesign everything at once, so that it's more feasible to migrate, but yes, dependency injection and package set structure do interact.
+> Otherwise, it seems better to model it as an explicit input:
+> ```nix
+>   deps = { pkgs, pythonPkgs, ... }: { ... }
+> ```
+
+Oh I really like that you brought this example here. Currently, all of our `python3XXPackages` do come with a `pythonPackages = self` attribute, which is what, I assume, you reference in the snippet. I was wondering if we could make it a standard that each "fixpoint" expose a reference to itself, and that our DI declarations may feature `pythonPackages`-relative paths, treating `pythonPackages` as a disjoint "root" in its own right. That instead of a bi-directional but linear chain, `pkgs.python3Packages.subScope.foobar` and `[subScope.newScope, python3Packages.newScope, pkgs.newScope]`, we'd have a `pythonPackages` "domain", distinct from "native" `pkgs`. Numpy's recipe's "name" would no longer be `pkgs.python3XXPackages.numpy`, but `pythonPackages.numpy`.
+
+I'm obsessing about the python example because I strongly suspect that whatever design you pick now may, if the PR is merged, unblock us or restrict us further in one particular use-case that is desperately broken in `makeScope*`s:
+
+- enter out-of-tree repo;
+- enter native "package recipes", including a library and CLI tool;
+- enter python "package recipes";
+- python packages depend on the library, each other, and `python3Packages`;
+- native packages depend on each other, and `pkgs`;
+- CLI tool also depend on python packages;
+- "package recipes" be ready for copy-pasting to Nixpkgs;
+- "python packages" not depend on python minor version;
+
+This can be hacked together by crafting a custom `newScope` crossing to a sibling subtree, but it's basically a joke.

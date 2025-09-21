@@ -1,15 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stack-client: init at 5.3.1
-Date: Sun, 21 Sep 2025 10:12:07 +0000
-Message-ID: <381572.c3315895530@nixpkgs.nixlore.dev>
-In-Reply-To: <381572@nixpkgs.nixlore.dev>
-References: <381572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add service config for hayabusa
+Date: Sun, 21 Sep 2025 20:08:44 +0000
+Message-ID: <381971.rc2366374243@nixpkgs.nixlore.dev>
+In-Reply-To: <381971.patch.e2135c8a9cad@nixpkgs.nixlore.dev>
+References: <381971@nixpkgs.nixlore.dev> <381971.patch.e2135c8a9cad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381572#issuecomment-3315895530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381971#discussion_r2366374243
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry to bother you. You can work on this PR at your leisure. Please do not mark unresolved issues as resolved prematurely.
+> diff --git a/nixos/modules/services/misc/hayabusa.nix b/nixos/modules/services/misc/hayabusa.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +let
+> +  cfg = config.services.hayabusa;
+> +in
+> +{
+> +  meta.maintainers = with lib.maintainers; [ crinklywrappr ];
+> +
+> +  options.services.hayabusa = {
+> +    enable = lib.mkEnableOption "Hayabusa, a configurable sysfetch that uses a daemon to cache sysinfo and run fast!";
+
+```suggestion
+    enable = lib.mkEnableOption "Hayabusa, a configurable system info fetcher that uses a daemon to cache system information for faster startup";
+```

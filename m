@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{pyhdfe,linearmodels}: init at {0.2.0,6.1}
-Date: Mon, 22 Sep 2025 15:11:41 +0000
-Message-ID: <421758.merged.1758553901@nixpkgs.nixlore.dev>
-In-Reply-To: <421758@nixpkgs.nixlore.dev>
-References: <421758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-full: Typst environment with a full set of Typst packages
+Date: Mon, 22 Sep 2025 20:42:29 +0000
+Message-ID: <421686.rc2370257954@nixpkgs.nixlore.dev>
+In-Reply-To: <421686.rc2332847955@nixpkgs.nixlore.dev>
+References: <421686@nixpkgs.nixlore.dev> <421686.rc2332847955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421758
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421686#discussion_r2370257954
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31cbfc64c47b0dbf6eff59a8939106c266204eff.
+> diff --git a/pkgs/by-name/ty/typst-full/package.nix b/pkgs/by-name/ty/typst-full/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  writeShellScript,
+> +  typst,
+> +}:
+> +
+> +let
+> +  typstFull = typst.withPackages (
+
+Yep!

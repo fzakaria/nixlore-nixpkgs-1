@@ -1,31 +1,30 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchgit: add git signature verification
-Date: Mon, 22 Sep 2025 21:08:46 +0000
-Message-ID: <330457.r3255069055@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 21:32:46 +0000
+Message-ID: <330457.c3321560952@nixpkgs.nixlore.dev>
 In-Reply-To: <330457@nixpkgs.nixlore.dev>
 References: <330457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330457#pullrequestreview-3255069055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330457#issuecomment-3321560952
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Picking up a comment I missed in the scrollback:
 
-A big stack of small change requests, but I want to revisit one of the key assumptions for this approach.
+> For an example of how an attack abusing signing with a one-pass approach would work, let's say I wanted to substitute `pkgs.tor` by a malicious version and it was protected by a signature as shown in the tests. I could then create a repository, containing the modified tor src, alongside an unrelated program. I would then add the unrelated program as a package to nixpkgs (it might be sufficient to get the pr built by hydra, not sure how caching works here), adding the source code to the nix cache (without any keys being checked). As a final step, I could then create a pr 'updating' tor to a new version and substituting the hash by the modified source-code's hash. It would look like the developers keys are being checked, but in effect they never are because a package with the same hash already exists in cache.
 
-From https://github.com/NixOS/nixpkgs/pull/330457#discussion_r1871014666:
+So the scenario here would be:
 
-> Usually hash updates will not be performed by maintainers but by the merge bot. Having the signature verification execute on every build ensures, that the bot updated to a signed release. I also loath verifications that are not run every rebuild but sit in the code as if they were. It should not be possible to build a `fetchGit` derivation with the correct commit/sha256 hash but an invalid signature key.
+- I create a malicious repo that can be used to build `trojan` and `tor`, where `trojan` is some benign tool, and `tor` looks like the regular `tor` package but has a malicious backdoor.
+- I get `pkgs.trojan` added to Nixpkgs, where `pkgs.trojan.src` is a FOD that fetches this repo.
+- Hydra / other unsuspecting users build `pkgs.trojan`, and therefore to pick up `pkgs.trojan.src`.
+- I update `pkgs.tor.src` to have the same FOD hash as `pkgs.trojan.src`.  Then when someone attempts to build `pkgs.tor`, it uses the code from the malicious repository that Hydra cached when it built `pkgs.trojan`.
 
-I don't think this holds. There are three scenarios I can think of:
+I think this is a plausible attack vector, but I don't think this PR protects against it: specifying GPG/SSH signatures in the `fetchgit` call wouldn't stop Nix using the cached malicious code from the local store or binary cache if the FOD hash matched.
 
-- `fetchgit` resolves to a derivation that is already realised in your local store.  In that case, no build stage will be performed, and therefore there's no chance to perform any signature checking.
-- `fetchgit` resolves to a derivation that isn't realised in your local store but is available from a substituter/binary cache. Again, no build will be performed, so there's no chance to check signatures.
-- `fetchgit` resolves to a derivation that isn't available anywhere.  In that case, Nix will attempt a build which will either complete successfully _and_ with an output that matches the given FOD hash, or it'll fail.  That's the case regardless of where the FOD hash came from, and this build step provides an opportunity to verify the hashes without needing the two-step process this PR uses.
+> A further example would be trying to build your system from scratch, only relying on nixpkgs but not trusting the cache: a one-pass approach would not (re-)verify source signatures, while a two-pass would.
 
-A single-step approach here is sufficient: if the signatures validate, we can produce the output and validate the FOD hash.  If the signatures don't validate, bail out (similar to [`requireFile`](https://nixos.org/manual/nixpkgs/unstable/#requirefile)) so no output gets produced.
-
-**Edit to add**: the approach I'd suggest is to not have a two-stage derivation, but to perform the signature checking in `NIX_PREFETCH_GIT_CHECKOUT_HOOK`.  If the signatures validate, great, carry on and finish the build. If the signatures don't validate, error out in the hook, which will cause the entire fetch to fail.
+I don't think this is true: if you build your system from scratch without using a substituter, you'd need to fetch the source code from the upstream repository, so you'd have as much chance to verify the signatures in a one-pass build as you would in a two-pass build.

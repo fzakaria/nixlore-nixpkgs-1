@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: 16.0.2 -> 17.0.0
-Date: Fri, 19 Sep 2025 07:07:39 +0000
-Message-ID: <417845.c3310927731@nixpkgs.nixlore.dev>
-In-Reply-To: <417845@nixpkgs.nixlore.dev>
-References: <417845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-toolbox: init at 1.8.0
+Date: Mon, 22 Sep 2025 18:45:39 +0000
+Message-ID: <417565.r3254588313@nixpkgs.nixlore.dev>
+In-Reply-To: <417565@nixpkgs.nixlore.dev>
+References: <417565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417845#issuecomment-3310927731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#pullrequestreview-3254588313
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #444242
+Approved.
+
+Reviewed-by: eetwas <eetwas@users.noreply.github.com>

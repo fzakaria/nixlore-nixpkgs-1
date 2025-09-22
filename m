@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
-Date: Mon, 22 Sep 2025 15:38:16 +0000
-Message-ID: <406568.rc2369062149@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 15:54:24 +0000
+Message-ID: <406568.rc2369138184@nixpkgs.nixlore.dev>
 In-Reply-To: <406568.rc2220923464@nixpkgs.nixlore.dev>
 References: <406568@nixpkgs.nixlore.dev> <406568.rc2220923464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2369062149
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2369138184
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    let
 > +      cudaPackagesUnversionedName = "cudaPackages";
 
-> (and I don't know how one would find out about misconfigurations without someone reporting an issue)
+> getting by with just overriding things like ucx as we feel 
 
-Some horrifying test that asserts on equality of pkgsCuda.cudaPackages.x matching cudaPackages.x for everything in it?
+Yeah gets problematic with the diamond deps like `tf->cudA,tf->mpi->ucx->cudB,cuda->ucx`
 
-but yeah very whack-a-mole
+> Some horrifying test that asserts on equality
+
+I think we should be able to just break cyclic dependencies, in particular the `cuda->ucx` part. I'd be in for switching from `cudaPackages.pkgs` to asserts too, as long as we manage to keep the obvious targets (torch, tf, triton?) functional...

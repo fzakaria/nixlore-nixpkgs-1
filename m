@@ -1,30 +1,27 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pycxx: fix postInstall
-Date: Mon, 22 Sep 2025 11:47:31 +0000
-Message-ID: <406664.rc2367898997@nixpkgs.nixlore.dev>
-In-Reply-To: <406664.patch.a2629e55ba74@nixpkgs.nixlore.dev>
-References: <406664@nixpkgs.nixlore.dev> <406664.patch.a2629e55ba74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
+Date: Mon, 22 Sep 2025 15:23:56 +0000
+Message-ID: <406568.rc2368989015@nixpkgs.nixlore.dev>
+In-Reply-To: <406568.rc2220923464@nixpkgs.nixlore.dev>
+References: <406568@nixpkgs.nixlore.dev> <406568.rc2220923464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406664#discussion_r2367898997
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2368989015
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysvn/default.nix b/pkgs/development/python-modules/pysvn/default.nix
-> @@ -17,6 +18,8 @@ buildPythonPackage rec {
->    version = "1.9.23";
->    pyproject = false;
+> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+> @@ -51,6 +51,36 @@ let
+> [...]
 >  
-> +  disabled = pythonAtLeast "3.13";
+> +  # We must use an instance of Nixpkgs where the CUDA package set we're building is the default; if we do not, members
+> +  # of the versioned, non-default package sets may rely on (transitively) members of the default, unversioned CUDA
+> +  # package set.
+> +  # See `Using cudaPackages.pkgs` in doc/languages-frameworks/cuda.section.md for more information.
+> +  pkgs' =
+> +    let
+> +      cudaPackagesUnversionedName = "cudaPackages";
 
-@dotlambda, why was this disabled for Python 3.13 and above?
-
-The release notes for `pysvn` ([ref](https://pysvn.sourceforge.io/)) say that v1.9.23 supports Python 3.13:
-> ## Latest Version
-> PySVN 1.9.23 supporting Subversion 1.14.4 and earlier.
-> Changes:
-> - Python 3.13 support
-> - Build binary kits for Windows and macOS
-> - No longer build svn 1.10 kits as subversion LTS is 1.14 now
+Late addition: on the ROCm side we seem to be getting by with just overriding things like ucx as we feel it's needed rather than an overlayed pkgs but I can see the stack of things to override may get increasingly difficult over time to apply; maybe we'll end up copying this approach later.

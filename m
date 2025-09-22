@@ -1,19 +1,25 @@
-From: "truita" <truita@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/perses: init
-Date: Thu, 18 Sep 2025 14:36:48 +0000
-Message-ID: <411771.r3240171455@nixpkgs.nixlore.dev>
-In-Reply-To: <411771@nixpkgs.nixlore.dev>
-References: <411771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] printrun: add missing platformdirs dependency
+Date: Mon, 22 Sep 2025 08:12:52 +0000
+Message-ID: <411882.rc2367070395@nixpkgs.nixlore.dev>
+In-Reply-To: <411882.patch.1f1123878fec@nixpkgs.nixlore.dev>
+References: <411882@nixpkgs.nixlore.dev> <411882.patch.1f1123878fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#pullrequestreview-3240171455
-X-GitHub-Login: truita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411882#discussion_r2367070395
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pr/printrun/package.nix b/pkgs/by-name/pr/printrun/package.nix
+> @@ -9,7 +10,7 @@
+>  python3Packages.buildPythonApplication rec {
+>    pname = "printrun";
+>    version = "2.2.0";
+> -  format = "setuptools";
+> +  format = "pyproject";
 
-Apart from the comment made, LGTM
-
-Reviewed-by: truita <truita@users.noreply.github.com>
+```suggestion
+  pyproject = true;
+```

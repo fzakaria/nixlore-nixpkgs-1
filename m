@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gancioPlugins.telegram-bridge: 1.0.5 -> 1.0.6
-Date: Mon, 22 Sep 2025 07:49:30 +0000
-Message-ID: <419166.c3317409476@nixpkgs.nixlore.dev>
-In-Reply-To: <419166@nixpkgs.nixlore.dev>
-References: <419166@nixpkgs.nixlore.dev>
+Subject: Re: geph5: GUI login fails with "missing field 'obfs_key'" error
+Date: Mon, 22 Sep 2025 21:24:49 +0000
+Message-ID: <419271.closed.1758576289@nixpkgs.nixlore.dev>
+In-Reply-To: <419271@nixpkgs.nixlore.dev>
+References: <419271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419166#issuecomment-3317409476
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419271
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #445164
+Closed.

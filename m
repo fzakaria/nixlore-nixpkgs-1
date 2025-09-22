@@ -1,13 +1,13 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] {_cuda.extensions,pkgsCuda,pkgsForCudaArch}: init
-Date: Mon, 22 Sep 2025 15:23:56 +0000
-Message-ID: <406568.rc2368989015@nixpkgs.nixlore.dev>
+Date: Mon, 22 Sep 2025 15:32:04 +0000
+Message-ID: <406568.rc2369032587@nixpkgs.nixlore.dev>
 In-Reply-To: <406568.rc2220923464@nixpkgs.nixlore.dev>
 References: <406568@nixpkgs.nixlore.dev> <406568.rc2220923464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2368989015
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406568#discussion_r2369032587
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    let
 > +      cudaPackagesUnversionedName = "cudaPackages";
 
-Late addition: on the ROCm side we seem to be getting by with just overriding things like ucx as we feel it's needed rather than an overlayed pkgs but I can see the stack of things to override may get increasingly difficult over time to apply; maybe we'll end up copying this approach later.
+This was done explicitly because there's no way to know all transitive dependencies have been overridden (or even over overridden correctly!). Rather than playing a never-ending game of whack-a-mole (and I don't know how one would find out about misconfigurations without someone reporting an issue) this was the best solution I could come up with. The stack has enough problems; I didn't want missing overrides in massive transitive closures to be one of them.

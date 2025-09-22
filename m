@@ -1,19 +1,15 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "liljamo" <liljamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Provide `key` attribute for anonymous modules created with mkRemovedOptionModule and mkRenamedOptionModule
-Date: Sun, 21 Sep 2025 06:28:55 +0000
-Message-ID: <398456.c3315538840@nixpkgs.nixlore.dev>
-In-Reply-To: <398456@nixpkgs.nixlore.dev>
-References: <398456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus: add http_config.http_headers
+Date: Mon, 22 Sep 2025 10:29:30 +0000
+Message-ID: <398311.c3318111387@nixpkgs.nixlore.dev>
+In-Reply-To: <398311@nixpkgs.nixlore.dev>
+References: <398311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398456#issuecomment-3315538840
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398311#issuecomment-3318111387
+X-GitHub-Login: liljamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Bump.
-
-@umbrageodotus can you please not spam in the comments of this PR. Everyone who is subscribed to this is getting notifications for your comments.
-
-More importantly: there are already people working towards getting this merged. It will be done when it's done!
+I'd like to see this merged too, because now I need to use a proxy to scrape metrics from a service that uses a custom header for auth (not `Authorization: `).

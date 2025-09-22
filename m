@@ -1,17 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ssort: disable for >=3.13
-Date: Sat, 20 Sep 2025 23:41:24 +0000
-Message-ID: <405620.c3315366977@nixpkgs.nixlore.dev>
-In-Reply-To: <405620@nixpkgs.nixlore.dev>
-References: <405620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legendsviewer-next: init at 1.2.5
+Date: Mon, 22 Sep 2025 18:49:31 +0000
+Message-ID: <405918.c3320816957@nixpkgs.nixlore.dev>
+In-Reply-To: <405918@nixpkgs.nixlore.dev>
+References: <405918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405620#issuecomment-3315366977
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405918#issuecomment-3320816957
+X-GitHub-Login: donottellmetonottellyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the package has been bumped to 0.15.0 in https://github.com/NixOS/nixpkgs/pull/424362, can this PR be closed?
-
-The build succeeds on Hydra (https://hydra.nixos.org/eval/1818694?filter=ssort&compare=1818688&full=).
+@SuperSandro2000 Could you look at this again please?

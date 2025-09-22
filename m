@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bbaserdem" <bbaserdem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: exkeymo-web
-Date: Thu, 18 Sep 2025 15:35:35 +0000
-Message-ID: <290553.closed.1758209735@nixpkgs.nixlore.dev>
-In-Reply-To: <290553@nixpkgs.nixlore.dev>
-References: <290553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: add guiPasswordFile option
+Date: Mon, 22 Sep 2025 18:30:15 +0000
+Message-ID: <290485.c3320710192@nixpkgs.nixlore.dev>
+In-Reply-To: <290485@nixpkgs.nixlore.dev>
+References: <290485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290553
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290485#issuecomment-3320710192
+X-GitHub-Login: bbaserdem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Could rest api key from a file be added to this commit? https://docs.syncthing.net/dev/rest.html Likely serves the same purpose as a password and user from keyfile.
+
+I'm on my phone right now, but can contribute to this PR or submit my own PR later.

@@ -1,15 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "ecotechie" <ecotechie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wgpu-py: 0.22.2 -> 0.23.0
-Date: Tue, 23 Sep 2025 13:15:19 +0000
-Message-ID: <425488.closed.1758633319@nixpkgs.nixlore.dev>
-In-Reply-To: <425488@nixpkgs.nixlore.dev>
-References: <425488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tabby-terminal: init at 1.0.233
+Date: Tue, 23 Sep 2025 16:27:28 +0000
+Message-ID: <425256.c3324749828@nixpkgs.nixlore.dev>
+In-Reply-To: <425256@nixpkgs.nixlore.dev>
+References: <425256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425488
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425256#issuecomment-3324749828
+X-GitHub-Login: ecotechie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there a way to run this code without it having been merged? I am finding a need to use Tabby for work. I could always spin up a VM, but that's not a great solution long term.

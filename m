@@ -1,33 +1,25 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Tue, 23 Sep 2025 13:05:15 +0000
-Message-ID: <380731.rc2372267768@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {python3Packages.}pwndbg: remove
+Date: Tue, 23 Sep 2025 13:15:03 +0000
+Message-ID: <380600.rc2372294638@nixpkgs.nixlore.dev>
+In-Reply-To: <380600.patch.4f0353c207a8@nixpkgs.nixlore.dev>
+References: <380600@nixpkgs.nixlore.dev> <380600.patch.4f0353c207a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2372267768
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380600#discussion_r2372294638
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +
-> +      wantedBy = [ "multi-user.target" ];
-> +      wants = [ "network-online.target" ];
-> +      after = [ "network-online.target" ];
-> +
-> +      environment = cfg.environment;
-> +      path =
-> +        cfg.extraPath
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1164,6 +1164,7 @@ mapAliases {
+>    protonvpn-gui_legacy = throw "protonvpn-gui_legacy source code was removed from upstream. Use protonvpn-gui instead."; # Added 2024-10-12
+>    proxmark3-rrg = proxmark3; # Added 2023-07-25
+>    psensor = throw "'psensor' has been removed due to lack of maintenance upstream. Consider using 'mission-center', 'resources' or 'monitorets' instead"; # Added 2024-09-14
+> +  pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the downstream flake that pwndbg provides instead: https://github.com/pwndbg/pwndbg"; # Added 2025-02-09
 
-The new version `0.12.10` has [support for intel GPUs](https://beszel.dev/guide/gpu#intel-gpus) now. Maybe adding a check for intel or modesetting would be appropriate and install the `intel_gpu_top` package.
-This should be enough:
-```nix
-        ++ lib.optionals ((builtins.elem "intel" config.services.xserver.videoDrivers) or (builtins.elem "modesetting" config.services.xserver.videoDrivers)) [
-          (lib.getBin pkgs.intel-gpu-tools)
-        ]
+The mentioned flake is from the source repository and therefore upstream.
+```suggestion
+  pwndbg = throw "'pwndbg' has been removed due to dependency version incompatibilities that are infeasible to maintain in nixpkgs. Use the upstream flake that pwndbg provides instead: https://github.com/pwndbg/pwndbg"; # Added 2025-02-09
 ```

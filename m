@@ -1,19 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-kubernetes: init at 0.29.0
-Date: Tue, 23 Sep 2025 08:47:42 +0000
-Message-ID: <352780.r3256900214@nixpkgs.nixlore.dev>
-In-Reply-To: <352780@nixpkgs.nixlore.dev>
-References: <352780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.saiph: init at 2.0.3
+Date: Tue, 23 Sep 2025 10:03:07 +0000
+Message-ID: <352710.rc2371792924@nixpkgs.nixlore.dev>
+In-Reply-To: <352710.rc2368569160@nixpkgs.nixlore.dev>
+References: <352710@nixpkgs.nixlore.dev> <352710.rc2368569160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352780#pullrequestreview-3256900214
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352710#discussion_r2371792924
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/saiph/default.nix b/pkgs/development/python-modules/saiph/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  ];
+> +
+> +  postPatch = ''
+> +    # Remove these constraints
+> +    substituteInPlace pyproject.toml \
+> +      --replace 'numpy = "^1"' 'numpy = ">=1"' \
+> +      --replace 'msgspec = "^0.18.5"' 'msgspec = ">=0.18.5"'
+> +  '';
 
-LGTM; if you still care about this please rebase, so that we get a new CI run.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+I’ve used pythonRelaxDeps = [true];

@@ -1,15 +1,27 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.13
-Date: Sun, 21 Sep 2025 23:15:18 +0000
-Message-ID: <418703.r3250199821@nixpkgs.nixlore.dev>
-In-Reply-To: <418703@nixpkgs.nixlore.dev>
-References: <418703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitfocus-companion: init at 4.3.4
+Date: Tue, 23 Sep 2025 04:43:37 +0000
+Message-ID: <418848.rc2371119846@nixpkgs.nixlore.dev>
+In-Reply-To: <418848.rc2351408285@nixpkgs.nixlore.dev>
+References: <418848@nixpkgs.nixlore.dev> <418848.rc2351408285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418703#pullrequestreview-3250199821
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#discussion_r2371119846
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +
+> +  env = {
+> +    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+> +    SKIP_LAUNCH_CHECK = true;
+> +    ELECTRON = 0;
+> +  };
+> +
+> +  configurePhase = ''
+
+Could you add a comment saying that?

@@ -1,27 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wild: init at 0.7.0
-Date: Tue, 23 Sep 2025 14:42:27 +0000
-Message-ID: <414558.rc2372566615@nixpkgs.nixlore.dev>
-In-Reply-To: <414558.rc2372546658@nixpkgs.nixlore.dev>
-References: <414558@nixpkgs.nixlore.dev> <414558.rc2372546658@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: drop deprecated Yubico packages
+Date: Tue, 23 Sep 2025 18:45:46 +0000
+Message-ID: <414651.c3325156758@nixpkgs.nixlore.dev>
+In-Reply-To: <414651@nixpkgs.nixlore.dev>
+References: <414651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414558#discussion_r2372566615
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414651#issuecomment-3325156758
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wild/package.nix b/pkgs/by-name/wi/wild/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "--version";
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script { };
-> +
-> +    tests = callPackage ./adapaterTest.nix { wild = finalAttrs.finalPackage; };
+Bump to my previous comment, I've been running `yubikey-manager` for 2 weeks now and have _not_ needed `yubikey-personalization` udev rules.
 
-Yeah I'm going to push a revised thingy in a moment
+Granted, my device is not even in the udev rules that this package provides, so I might never have needed them. I can't be certain for the older hardware that is listed in these udev rules though..

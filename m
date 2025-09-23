@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] postal: init at 3.5.0; nixos/postal: init module
-Date: Tue, 23 Sep 2025 18:21:47 +0000
-Message-ID: <388939.rc2373124188@nixpkgs.nixlore.dev>
-In-Reply-To: <388939.patch.0498f12d0010@nixpkgs.nixlore.dev>
-References: <388939@nixpkgs.nixlore.dev> <388939.patch.0498f12d0010@nixpkgs.nixlore.dev>
+Date: Tue, 23 Sep 2025 18:22:27 +0000
+Message-ID: <388939.rc2373125601@nixpkgs.nixlore.dev>
+In-Reply-To: <388939.patch.e0492d8a3174@nixpkgs.nixlore.dev>
+References: <388939@nixpkgs.nixlore.dev> <388939.patch.e0492d8a3174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r2373124188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r2373125601
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postal/package.nix b/pkgs/by-name/po/postal/package.nix
-> @@ -0,0 +1,113 @@
+> diff --git a/pkgs/by-name/po/postal/update.py b/pkgs/by-name/po/postal/update.py
+> @@ -0,0 +1,91 @@
 > [...]
-> +      --set GEM_HOME "${rubyEnv}/${rubyEnv.ruby.gemPath}" \
-> +      --chdir "$out/share/postal"
-> +  '';
+> +class PostalRepo:
+> +    def __init__(self, owner: str = "postalserver", repo: str = "postal"):
+> +        self.owner = owner
+> +        self.repo = repo
 > +
-> +  passthru.tests.postal = nixosTests.postal;
-> +
-> +  meta = {
-> +    description = "A fully featured open source mail delivery platform for incoming & outgoing e-mail";
+> +    @property
+> +    def latest_tag(self) -> str:
+> +        r = requests.get(
 
-```suggestion
-    description = "Fully featured open source mail delivery platform for incoming & outgoing e-mail";
-```
+That should optionally take a GITHUB_TOKEN to avoid rate limits

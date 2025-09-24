@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] satochip-utils: init at 0.4.0-beta
-Date: Tue, 23 Sep 2025 12:31:05 +0000
-Message-ID: <402608.rc2372165459@nixpkgs.nixlore.dev>
-In-Reply-To: <402608.patch.d9b65240445b@nixpkgs.nixlore.dev>
-References: <402608@nixpkgs.nixlore.dev> <402608.patch.d9b65240445b@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 17:31:27 +0000
+Message-ID: <402608.rc2376529060@nixpkgs.nixlore.dev>
+In-Reply-To: <402608.rc2372146918@nixpkgs.nixlore.dev>
+References: <402608@nixpkgs.nixlore.dev> <402608.rc2372146918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402608#discussion_r2372165459
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402608#discussion_r2376529060
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/satochip-utils/package.nix b/pkgs/by-name/sa/satochip-utils/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/development/python-modules/pycryptotools/default.nix b/pkgs/development/python-modules/pycryptotools/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +  ];
+> +  base58,
+> +}:
 > +
-> +  build-system = [ python3Packages.setuptools ];
+> +buildPythonPackage rec {
+> +  pname = "pycryptotools";
+> +  version = "0.3.1";
 > +
-> +  postInstall = ''
-> +    # Install all source files to $out/lib/satochip-utils so that imports work
-> +    mkdir -p $out/lib/satochip-utils
-> +    cp -r * $out/lib/satochip-utils/
+> +  src = fetchPypi {
 
-This doesn't sound like a good idea. Can we ask upstream how it's supposed to be installed?
+Asked for it : https://github.com/Toporin/pybitcointools/issues/1

@@ -1,15 +1,15 @@
-From: "daemonfire300" <daemonfire300@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/selinux: init
-Date: Tue, 23 Sep 2025 11:02:19 +0000
-Message-ID: <396177.c3323516312@nixpkgs.nixlore.dev>
-In-Reply-To: <396177@nixpkgs.nixlore.dev>
-References: <396177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.13.8 -> 2.14.3
+Date: Wed, 24 Sep 2025 14:10:28 +0000
+Message-ID: <396195.c3328704939@nixpkgs.nixlore.dev>
+In-Reply-To: <396195@nixpkgs.nixlore.dev>
+References: <396195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#issuecomment-3323516312
-X-GitHub-Login: daemonfire300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396195#issuecomment-3328704939
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, is this still being worked on and do you need any help with it? @RossComputerGuy
+It looks like we might be able to build libxml2 with `--with-legacy` to significantly reduce the ABI breakage. We could consider doing that in `libxml2` itself and adding the symlink hack. Or we could introduce a new "legacy" package that does it to protect most users from the edge cases.

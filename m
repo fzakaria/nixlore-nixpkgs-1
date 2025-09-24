@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "isker" <isker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-signing-helper: 1.6.0 -> 1.7.1
-Date: Mon, 22 Sep 2025 22:17:12 +0000
-Message-ID: <415198.merged.1758579432@nixpkgs.nixlore.dev>
-In-Reply-To: <415198@nixpkgs.nixlore.dev>
-References: <415198@nixpkgs.nixlore.dev>
+Subject: Re: invidious: Stopped working with inv-sig-helper?
+Date: Wed, 24 Sep 2025 01:21:57 +0000
+Message-ID: <415116.c3326087868@nixpkgs.nixlore.dev>
+In-Reply-To: <415116@nixpkgs.nixlore.dev>
+References: <415116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415198
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415116#issuecomment-3326087868
+X-GitHub-Login: isker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4bd93f846bccd8dbadb27039877824daacd3d50.
+Maybe we now need a new issue to track moving to invidious companion?  The inv-sig-helper repo is archived.
+
+https://github.com/iv-org/invidious-companion

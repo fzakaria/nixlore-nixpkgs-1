@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.saiph: init at 2.0.3
-Date: Tue, 23 Sep 2025 22:01:30 +0000
-Message-ID: <352710.merged.1758664890@nixpkgs.nixlore.dev>
-In-Reply-To: <352710@nixpkgs.nixlore.dev>
-References: <352710@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_ansible-language-server_1.2.1_=E2=86=92_1.2?= =?utf-8?q?.3?=
+Date: Wed, 24 Sep 2025 16:02:29 +0000
+Message-ID: <352585.c3329672504@nixpkgs.nixlore.dev>
+In-Reply-To: <352585@nixpkgs.nixlore.dev>
+References: <352585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352710
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352585#issuecomment-3329672504
+X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 323765fa0fa42bd09014552e9ae6354c37775697.
+It is deprecated now: https://github.com/ansible/ansible-language-server
+
+@mweinelt

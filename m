@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tomlq:_0.1.6_=E2=86=92_0.2.2?=
-Date: Wed, 24 Sep 2025 01:44:43 +0000
-Message-ID: <390198.c3326147706@nixpkgs.nixlore.dev>
-In-Reply-To: <390198@nixpkgs.nixlore.dev>
-References: <390198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foldit: init at 52
+Date: Wed, 24 Sep 2025 18:37:51 +0000
+Message-ID: <390321.rc2376725396@nixpkgs.nixlore.dev>
+In-Reply-To: <390321.rc2367787403@nixpkgs.nixlore.dev>
+References: <390321@nixpkgs.nixlore.dev> <390321.rc2367787403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390198#issuecomment-3326147706
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390321#discussion_r2376725396
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please rebase again?
+> diff --git a/pkgs/by-name/fo/foldit/package.nix b/pkgs/by-name/fo/foldit/package.nix
+> @@ -0,0 +1,177 @@
+> [...]
+> +    inherit pname version meta;
+> +    passthru.updateScript = ./update.sh;
+> +  }
+> +  // {
+> +    x86_64-linux = linuxArgs;
+> +    x86_64-darwin = darwinArgs;
+> +  }
+> +  .${stdenv.hostPlatform.system} or { }
+
+I reverted this `throw` just to make GitHub Actions checks pass.

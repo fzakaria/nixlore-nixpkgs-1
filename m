@@ -1,29 +1,27 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
-Date: Wed, 24 Sep 2025 12:31:58 +0000
-Message-ID: <423867.rc2375632811@nixpkgs.nixlore.dev>
-In-Reply-To: <423867.patch.b0cb5d3e8f52@nixpkgs.nixlore.dev>
-References: <423867@nixpkgs.nixlore.dev> <423867.patch.b0cb5d3e8f52@nixpkgs.nixlore.dev>
+Date: Wed, 24 Sep 2025 12:34:06 +0000
+Message-ID: <423867.rc2375640768@nixpkgs.nixlore.dev>
+In-Reply-To: <423867.patch.23d92890e0d3@nixpkgs.nixlore.dev>
+References: <423867@nixpkgs.nixlore.dev> <423867.patch.23d92890e0d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#discussion_r2375632811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#discussion_r2375640768
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dawarich.nix b/nixos/modules/services/web-apps/dawarich.nix
-> @@ -0,0 +1,744 @@
+> diff --git a/pkgs/by-name/da/dawarich/package.nix b/pkgs/by-name/da/dawarich/package.nix
+> @@ -0,0 +1,128 @@
 > [...]
-> +        );
+> +  REDIS_URL = ""; # build error if not defined
+> +  TAILWINDCSS_INSTALL_DIR = "${tailwindcss_3}/bin";
 > +
-> +        services.postgresql = lib.mkIf databaseActuallyCreateLocally {
-> +          enable = true;
-> +          extensions = ps: with ps; [ postgis ];
-> +          ensureUsers = [
-> +            {
-> +              name = cfg.database.name;
+> +  nativeBuildInputs = [
+> +    nodejs
+> +    npmHooks.npmConfigHook
+> +    finalAttrs.dawarichGems
+> +    finalAttrs.dawarichGems.wrappedRuby
 
-```suggestion
-              inherit (cfg.database) name;
-```
+double?

@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cockpit-machines
-Date: Thu, 18 Sep 2025 16:00:52 +0000
-Message-ID: <287644.closed.1758211252@nixpkgs.nixlore.dev>
-In-Reply-To: <287644@nixpkgs.nixlore.dev>
-References: <287644@nixpkgs.nixlore.dev>
+Subject: Re: k3s: GPU Passthrough for Nvidia / AMD / Intel
+Date: Thu, 25 Sep 2025 05:09:16 +0000
+Message-ID: <288037.c3332168631@nixpkgs.nixlore.dev>
+In-Reply-To: <288037@nixpkgs.nixlore.dev>
+References: <288037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287644
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288037#issuecomment-3332168631
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@Xnyle [your comment](https://github.com/NixOS/nixpkgs/issues/288037#issuecomment-3236524720) helped me get Nvidia GPU passthrough working in my cluster, thank you!
+
+Tried to document everything relevant in this MR: https://github.com/NixOS/nixpkgs/pull/445944
+
+Would love feedback from anyone in this thread. :smile:

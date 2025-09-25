@@ -1,43 +1,25 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.types.submodule: deprecate the submodule family
-Date: Thu, 25 Sep 2025 15:06:56 +0000
-Message-ID: <377718.c3334642950@nixpkgs.nixlore.dev>
+Date: Thu, 25 Sep 2025 15:45:23 +0000
+Message-ID: <377718.c3334814227@nixpkgs.nixlore.dev>
 In-Reply-To: <377718@nixpkgs.nixlore.dev>
 References: <377718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377718#issuecomment-3334642950
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377718#issuecomment-3334814227
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Arguably a submodule is not a module but a _configuration_, so I would suggest _subconfiguration_ if we were to rename it.
-> 
-> Agreed, if a little verbose.
+Submodules are fundamentally a bit of a weird type.
 
-I don't agree. Is this idea representing the implementation or is it what the user interacts with?
+- The _definitions_ are modules.
+- The _merge_ imports them into a configuration (`evalModules` or `extendModules`).
+- The _final value_ is **not** a module; it's the result of evaluating the modules as a configuration (and taking its `config`).
 
-What is the difference between a module and a submodule for a user?
+...So the appropriate name depends on which aspect you wish to describe: Should the name describe the definitions? Or should it describe the final value? Or should it represent the whole thing end-to-end?
 
-```nix
-# A module
-{
-   imports = [];
-   config = {};
-   options  = {};
-}
-```
+In my mind, "submodule" represents the definitions well, but it obfuscates what the final value is.
 
-vs a submodule
-
-```nix
-# A submodule
-{
-   imports = [];
-   config = {};
-   options  = {};
-}
-```
-
-But maybe i understand this wrong, what is the difference?
+I think "sub-configuration" better represents the whole type end-to-end, but I still worry it could be overly verbose or too much jargon.

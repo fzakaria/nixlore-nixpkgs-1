@@ -1,17 +1,43 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legal-reference-extraction: init at 0-unstable-2021-01-19
-Date: Sun, 21 Sep 2025 23:00:57 +0000
-Message-ID: <377634.c3316321387@nixpkgs.nixlore.dev>
-In-Reply-To: <377634@nixpkgs.nixlore.dev>
-References: <377634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.types.submodule: deprecate the submodule family
+Date: Thu, 25 Sep 2025 15:06:56 +0000
+Message-ID: <377718.c3334642950@nixpkgs.nixlore.dev>
+In-Reply-To: <377718@nixpkgs.nixlore.dev>
+References: <377718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377634#issuecomment-3316321387
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377718#issuecomment-3334642950
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the history (https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+drop+gm6k+is%3Aclosed), it looks like the maintainer entry was removed as a part of some longer-running campaign (since 2023) against the maintainer, where varying (often wrong and/or misrepresenting) reasons were claimed by varying people with commit privileges in order to justify removal. No cases are visible where the maintainer would have actually been acting against maintainer responsibilities. So, this seems to be more of a personal or political issue that would mandate moderation.
+> > Arguably a submodule is not a module but a _configuration_, so I would suggest _subconfiguration_ if we were to rename it.
+> 
+> Agreed, if a little verbose.
 
-In order to not deprive the community of contributions from enthusiastic maintainers, it seems to be reasonable to first resolve the aforementioned issue, so the package can be merged with proper maintainer information.
+I don't agree. Is this idea representing the implementation or is it what the user interacts with?
+
+What is the difference between a module and a submodule for a user?
+
+```nix
+# A module
+{
+   imports = [];
+   config = {};
+   options  = {};
+}
+```
+
+vs a submodule
+
+```nix
+# A submodule
+{
+   imports = [];
+   config = {};
+   options  = {};
+}
+```
+
+But maybe i understand this wrong, what is the difference?

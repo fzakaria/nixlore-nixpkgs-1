@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 3.28.0 -> 3.29.1
-Date: Thu, 25 Sep 2025 10:21:00 +0000
-Message-ID: <423491.closed.1758795660@nixpkgs.nixlore.dev>
-In-Reply-To: <423491@nixpkgs.nixlore.dev>
-References: <423491@nixpkgs.nixlore.dev>
+Subject: Re: picoscope: fails to open Fatal Unhandled Exception
+Date: Thu, 25 Sep 2025 12:55:54 +0000
+Message-ID: <423343.c3333809421@nixpkgs.nixlore.dev>
+In-Reply-To: <423343@nixpkgs.nixlore.dev>
+References: <423343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423491
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423343#issuecomment-3333809421
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> [@martinfarnan](https://github.com/martinfarnan) Can you take my flake.nix and update the default.nix accordingly and make a pull request?
+
+I've gone ahead and done this: #446030

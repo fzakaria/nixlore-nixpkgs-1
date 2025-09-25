@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desktoppr: init at 0.5
-Date: Tue, 23 Sep 2025 18:14:19 +0000
-Message-ID: <397284.merged.1758651259@nixpkgs.nixlore.dev>
-In-Reply-To: <397284@nixpkgs.nixlore.dev>
-References: <397284@nixpkgs.nixlore.dev>
+Subject: Re: pnpn.fetchDeps: fetchDeps not rebuilding when packages updated for workspace package
+Date: Thu, 25 Sep 2025 18:03:06 +0000
+Message-ID: <397412.c3335288435@nixpkgs.nixlore.dev>
+In-Reply-To: <397412@nixpkgs.nixlore.dev>
+References: <397412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397284
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397412#issuecomment-3335288435
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a747a0efb26879423105e5c8c19e1cd1db69d2e.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/override-npmdepshash-for-ui-in-sunshine-package/69773/1

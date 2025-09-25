@@ -1,26 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxydetox: init at 0.12.0
-Date: Sun, 21 Sep 2025 20:13:00 +0000
-Message-ID: <409479.rc2366375538@nixpkgs.nixlore.dev>
-In-Reply-To: <409479.rc2366175904@nixpkgs.nixlore.dev>
-References: <409479@nixpkgs.nixlore.dev> <409479.rc2366175904@nixpkgs.nixlore.dev>
+Subject: Re: postgresql16Packages.postgis: enabling postgis_raster extension fails and crashes postgresql
+Date: Thu, 25 Sep 2025 12:09:03 +0000
+Message-ID: <409210.c3333639454@nixpkgs.nixlore.dev>
+In-Reply-To: <409210@nixpkgs.nixlore.dev>
+References: <409210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409479#discussion_r2366375538
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409210#issuecomment-3333639454
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/proxydetox.nix b/nixos/modules/services/networking/proxydetox.nix
-> @@ -0,0 +1,223 @@
-> +{
-> +  config,
-> +  lib,
-> +  pkgs,
-> +  ...
-> +}:
-> +let
-> +  inherit (lib)
+Actually, I cannot any more with this config:
 
-Well, it's just a suggestion, not a requirement.
+```
+  config.services.postgresql = {
+    enable = true;
+    extensions = (ps: with ps; [ postgis ]);
+    ensureDatabases = [ config.mine.common.user ]; 
+    ensureUsers = [{ 
+      name = config.mine.common.user;
+      ensureDBOwnership = true;
+      ensureClauses.superuser = true;
+    }];
+    authentication = pkgs.lib.mkOverride 10 ''
+      #type database  DBuser    address       auth-method
+      local all       all                     peer
+      host  all       all  127.0.0.1/32  scram-sha-256
+      host  all       all  ::1/128       scram-sha-256
+    '';
+  };
+```
+@madsamjp can you still reproduce on your side?

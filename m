@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclPackages.tcl-lmdb: init at 0.5.0
-Date: Mon, 22 Sep 2025 04:02:56 +0000
-Message-ID: <403399.r3250519682@nixpkgs.nixlore.dev>
-In-Reply-To: <403399@nixpkgs.nixlore.dev>
-References: <403399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tenacity: 9.1.2 -> 9.1.4
+Date: Thu, 25 Sep 2025 13:08:21 +0000
+Message-ID: <403127.c3333910646@nixpkgs.nixlore.dev>
+In-Reply-To: <403127@nixpkgs.nixlore.dev>
+References: <403127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403399#pullrequestreview-3250519682
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403127#issuecomment-3333910646
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Please squash.

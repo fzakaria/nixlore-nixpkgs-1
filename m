@@ -1,15 +1,29 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mealie: add extraOptions to allow setting trusted proxies
-Date: Wed, 24 Sep 2025 08:50:41 +0000
-Message-ID: <408843.c3327273867@nixpkgs.nixlore.dev>
-In-Reply-To: <408843@nixpkgs.nixlore.dev>
-References: <408843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow customizing fetchurl hashedMirrors
+Date: Thu, 25 Sep 2025 09:20:32 +0000
+Message-ID: <409010.rc2378397065@nixpkgs.nixlore.dev>
+In-Reply-To: <409010.rc2373671668@nixpkgs.nixlore.dev>
+References: <409010@nixpkgs.nixlore.dev> <409010.rc2373671668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408843#issuecomment-3327273867
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409010#discussion_r2378397065
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@litchipi I'm only able to review PRs, similar to yourself. [Repository committers](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#practical-contributing-advice) are the ones who can pull the trigger to merge (like @h7x4 - thank you!).
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -7,12 +7,10 @@
+> [...]
+>    cacert ? null,
+>    rewriteURL,
+> +  mirrors,
+>  }:
+>  
+>  let
+> -
+> -  mirrors = import ./mirrors.nix;
+
+> Hopefully nobody did that, but if they did it's a free good error message, and at the same time prevents people from trying to make mirror://hashedMirrors/... work.
+
+Unless I'm missing something, this change would have no effect on `mirror://hashedMirrors`; we would have to separate the two entirely (which I'm in favor of).

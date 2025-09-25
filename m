@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Doosty" <Doosty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos-{rebuild; install}: rework logic; use `system.nix`
-Date: Sun, 21 Sep 2025 20:14:05 +0000
-Message-ID: <389487.c3316237392@nixpkgs.nixlore.dev>
-In-Reply-To: <389487@nixpkgs.nixlore.dev>
-References: <389487@nixpkgs.nixlore.dev>
+Subject: Re: `steam`: Steam doesn't work with gamemode
+Date: Thu, 25 Sep 2025 23:58:44 +0000
+Message-ID: <389142.c3336280509@nixpkgs.nixlore.dev>
+In-Reply-To: <389142@nixpkgs.nixlore.dev>
+References: <389142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389487#issuecomment-3316237392
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389142#issuecomment-3336280509
+X-GitHub-Login: Doosty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, I didn't know about this. Thanks.
-
-To be fair I don't think I openly announced this. What generally happens is that most PRs affecting `nixos-rebuild` I end up being pinged up and then I push people to port it to `nixos-rebuild-ng` if needed. This probably only happened once or twice too since nobody seems to be pushing new features to `nixos-rebuild` anyway.
+I have the same `libgamemode.so` errors in lutris but it does not get fixed by doing the `lutris.override{extraPkgs {gamemode}}` thing.

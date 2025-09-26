@@ -1,24 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/device-tree: support out-of-tree device
-Date: Wed, 03 Sep 2025 13:02:06 +0000
-Message-ID: <403746.rc2318911743@nixpkgs.nixlore.dev>
-In-Reply-To: <403746.rc2318865024@nixpkgs.nixlore.dev>
-References: <403746@nixpkgs.nixlore.dev> <403746.rc2318865024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobase: init at 7.7.0
+Date: Fri, 26 Sep 2025 15:16:14 +0000
+Message-ID: <403638.c3339125475@nixpkgs.nixlore.dev>
+In-Reply-To: <403638@nixpkgs.nixlore.dev>
+References: <403638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403746#discussion_r2318911743
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403638#issuecomment-3339125475
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -769,6 +769,16 @@ in
->          '';
->        };
->  
-> +      loadDeviceTree = mkOption {
+I genuinely don't understand the value of this package. This isn't anything executable and we only do `buildNpm*` for packages, so this has ZERO value.
 
-In fact, this option is more than a expilict declaration of using deviceTree command in grub.cfg.
-You see i did not use the option name installDeviceTree as systemd-boot do.
-There is case we put /boot in the same disk partition of /nix/store, so there's no need for grub to copy kernel/initrd/dtb to EFI partition.
+I really hope there's a good explanation, because otherwise I'll drop it over in #379542 because it has a sodium-native.node in its closure that wrongly requires an executable stack and I'm not going to patch behind questionable stuff like this.

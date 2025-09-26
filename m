@@ -1,15 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/rustical: init module
-Date: Fri, 26 Sep 2025 05:20:09 +0000
-Message-ID: <424188.c3336816657@nixpkgs.nixlore.dev>
-In-Reply-To: <424188@nixpkgs.nixlore.dev>
-References: <424188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-{jdk, jre}: init
+Date: Fri, 26 Sep 2025 07:40:30 +0000
+Message-ID: <424105.closed.1758872430@nixpkgs.nixlore.dev>
+In-Reply-To: <424105@nixpkgs.nixlore.dev>
+References: <424105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424188#issuecomment-3336816657
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424105
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @poperigby Merge confliction.
+Closed without merging.

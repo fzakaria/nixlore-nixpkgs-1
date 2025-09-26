@@ -1,17 +1,27 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: picoscope: fails to open Fatal Unhandled Exception
-Date: Thu, 25 Sep 2025 12:55:54 +0000
-Message-ID: <423343.c3333809421@nixpkgs.nixlore.dev>
-In-Reply-To: <423343@nixpkgs.nixlore.dev>
-References: <423343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gemini-cli-nightly: init at 0.1.9-unstable-2025-07-08
+Date: Fri, 26 Sep 2025 18:09:50 +0000
+Message-ID: <423498.rc2383132345@nixpkgs.nixlore.dev>
+In-Reply-To: <423498.patch.8b5ecc954604@nixpkgs.nixlore.dev>
+References: <423498@nixpkgs.nixlore.dev> <423498.patch.8b5ecc954604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423343#issuecomment-3333809421
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423498#discussion_r2383132345
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@martinfarnan](https://github.com/martinfarnan) Can you take my flake.nix and update the default.nix accordingly and make a pull request?
+> diff --git a/pkgs/by-name/ge/gemini-cli-nightly/package.nix b/pkgs/by-name/ge/gemini-cli-nightly/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  cacert,
+> +  curl,
+> +  gnused,
+> +  jq,
+> +  nix-prefetch-github,
+> +  prefetch-npm-deps,
+> +  gitUpdater,
+> +  ...
 
-I've gone ahead and done this: #446030
+Nit: I think this can be removed

@@ -1,16 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-editor: init at 0-unstable-2025-06-09
-Date: Tue, 23 Sep 2025 11:14:08 +0000
-Message-ID: <416137.c3323552440@nixpkgs.nixlore.dev>
-In-Reply-To: <416137@nixpkgs.nixlore.dev>
-References: <416137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sabnzbd: module settings, secrets management
+Date: Fri, 26 Sep 2025 17:55:51 +0000
+Message-ID: <416165.rc2383101893@nixpkgs.nixlore.dev>
+In-Reply-To: <416165.patch.e962dc508fd2@nixpkgs.nixlore.dev>
+References: <416165@nixpkgs.nixlore.dev> <416165.patch.e962dc508fd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416137#issuecomment-3323552440
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2383101893
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest is using rust nightly due to rust-gpu & rustc_codegen_spirv
-Best to use https://github.com/GraphiteEditor/Graphite/blob/master/.nix/flake.nix for now
+> diff --git a/nixos/modules/services/networking/sabnzbd/default.nix b/nixos/modules/services/networking/sabnzbd/default.nix
+> @@ -0,0 +1,546 @@
+> [...]
+> +          set -euo pipefail
+> +
+> +          ${lib.toShellVar "files" files}
+> +
+> +          ${lib.getExe (pkgs.python3.withPackages (py: [ py.configobj ]))} \
+> +            ${./config_merge.py} \
+> +            "''${files[@]}" | \
+> +          install -D -m ${if cfg.allowConfigWrite then "600" else "400"} \
+
+This should be really done with systemd-tmpfiles.

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent-metrics: 5.9.13 -> 5.10.0
-Date: Thu, 25 Sep 2025 10:22:24 +0000
-Message-ID: <424256.closed.1758795744@nixpkgs.nixlore.dev>
-In-Reply-To: <424256@nixpkgs.nixlore.dev>
-References: <424256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/rustical: init module
+Date: Fri, 26 Sep 2025 05:20:09 +0000
+Message-ID: <424188.c3336816657@nixpkgs.nixlore.dev>
+In-Reply-To: <424188@nixpkgs.nixlore.dev>
+References: <424188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424256
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424188#issuecomment-3336816657
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ping @poperigby Merge confliction.

@@ -1,17 +1,15 @@
-From: "fractal-l" <fractal-l@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telegram-desktop: WebApp crashes whole app
-Date: Thu, 25 Sep 2025 19:23:16 +0000
-Message-ID: <424868.c3335619691@nixpkgs.nixlore.dev>
-In-Reply-To: <424868@nixpkgs.nixlore.dev>
-References: <424868@nixpkgs.nixlore.dev>
+Subject: Re: OpenLinkHub: Unable to run as service or in general
+Date: Fri, 26 Sep 2025 03:24:08 +0000
+Message-ID: <424725.c3336642113@nixpkgs.nixlore.dev>
+In-Reply-To: <424725@nixpkgs.nixlore.dev>
+References: <424725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424868#issuecomment-3335619691
-X-GitHub-Login: fractal-l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424725#issuecomment-3336642113
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-okay, thanks
-now i got the thing
-closing my PR as not related and can't repro
+@notbenj https://github.com/FreshlyBakedCake/Patisserie/blob/940505258279fe07f19b2a0de08a98b3dbd2ffe7/modules/nixos/cooling/OpenLinkHub/default.nix#L10 You can refer to this for solution. I would add it to nixos module later (about several days.)

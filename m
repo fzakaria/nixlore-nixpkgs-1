@@ -1,25 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: pkgs.zfs -> config.boot.zfs.package
-Date: Tue, 02 Sep 2025 14:32:55 +0000
-Message-ID: <401016.rc2316284395@nixpkgs.nixlore.dev>
-In-Reply-To: <401016.patch.7b695c5ddc73@nixpkgs.nixlore.dev>
-References: <401016@nixpkgs.nixlore.dev> <401016.patch.7b695c5ddc73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.dask: 2025.7.0 -> 2025.9.0, python3Packages.distributed: 2025.7.0 -> 2025.9.0
+Date: Fri, 26 Sep 2025 12:19:59 +0000
+Message-ID: <401045.c3338418939@nixpkgs.nixlore.dev>
+In-Reply-To: <401045@nixpkgs.nixlore.dev>
+References: <401045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401016#discussion_r2316284395
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401045#issuecomment-3338418939
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -691,8 +691,8 @@ in
->        zfsPackage = mkOption {
->          type = types.package;
->          internal = true;
-> -        default = pkgs.zfs;
-> -        defaultText = literalExpression "pkgs.zfs";
-> +        default = config.boot.zfs.package;
-> +        defaultText = literalExpression "config.boot.zfs.package";
-
-I can see the argument that, for GRUB, having the newest possible is preferable, since I believe this could make older generations with newer ZFS unbootable. Curious if others have thoughts.
+I have moved everything in #429815.

@@ -1,27 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nvme-rs: init
-Date: Fri, 26 Sep 2025 23:59:35 +0000
-Message-ID: <410730.rc2383695726@nixpkgs.nixlore.dev>
-In-Reply-To: <410730.patch.74a08886b1ae@nixpkgs.nixlore.dev>
-References: <410730@nixpkgs.nixlore.dev> <410730.patch.74a08886b1ae@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 00:00:09 +0000
+Message-ID: <410730.r3274249963@nixpkgs.nixlore.dev>
+In-Reply-To: <410730@nixpkgs.nixlore.dev>
+References: <410730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410730#discussion_r2383695726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410730#pullrequestreview-3274249963
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/nvme-rs.nix b/nixos/modules/services/system/nvme-rs.nix
-> @@ -0,0 +1,204 @@
-> [...]
-> +    enable = lib.mkEnableOption "nvme-rs, a monitoring service";
-> +
-> +    package = lib.mkPackageOption pkgs "nvme-rs" { };
-> +
-> +    settings = lib.mkOption {
-> +      type = types.submodule {
-> +        freeformType = settingsFormat.type;
-> +        options = {
+Not totally sure why I was pinged here 😅 but FWIW our [new package guidelines](https://github.com/NixOS/nixpkgs/blob/eeb12bd734acc270f419bd91936ebec41689026a/pkgs/README.md#quick-start-to-adding-a-package) don’t have any strict prohibition against adding software you wrote yourself, as long as it satisfies “How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small. A good estimate is checking upstream issues and pull requests, or other software repositories.” and the other criteria.
 
-In the spirit of [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md), it may be worth considering whether every setting here needs its own separate option. This is not a blocker, though; just some general advice for writing NixOS modules.
+I would personally generally discourage it for two reasons:
+
+1. Someone else being interested in adding and maintaining the package is a good proxy for whether it’s popular enough to be worth adding.
+
+2. Package maintainers can serve an important intermediate role between upstream and users. For instance, our packages sometimes disable features we consider user‐hostile that upstream would prefer to leave on. A package maintainer who is not the upstream maintainer can better act on behalf of the users, and I think that’s a good thing.
+
+I don’t think it’s inherently a blocker, though, especially if the software does something reasonably general‐purpose and the person adding the package is and will keep it actively maintained.
+
+All that said, it seems a separate matter to this PR – if the question is about whether to keep a package maintained by its upstream, adding a NixOS module or not doesn’t affect that. Since we have no policy against a package like this, I don’t think it needs discussing here unless someone feels strongly enough about it to open a PR dropping the package.
+
+I don’t feel qualified to leave a full review and I’ll leave handling this PR to the existing reviewers, but I’ve commented on two things I noticed.

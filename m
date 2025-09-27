@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd: fewer empty lines in generated config
-Date: Wed, 24 Sep 2025 04:51:36 +0000
-Message-ID: <392527.merged.1758689496@nixpkgs.nixlore.dev>
-In-Reply-To: <392527@nixpkgs.nixlore.dev>
-References: <392527@nixpkgs.nixlore.dev>
+Subject: Re: nixos/etc: file content missing in generated erofs when using overlay
+Date: Sat, 27 Sep 2025 14:42:28 +0000
+Message-ID: <392109.closed.1758984148@nixpkgs.nixlore.dev>
+In-Reply-To: <392109@nixpkgs.nixlore.dev>
+References: <392109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392527
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392109
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2f5e64c284c2802028f63fed8a60b5923a756f3c.
+Closed as not planned.

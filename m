@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hsd: 7.0.1 -> 8.0.0
-Date: Thu, 25 Sep 2025 10:23:19 +0000
-Message-ID: <421606.closed.1758795799@nixpkgs.nixlore.dev>
-In-Reply-To: <421606@nixpkgs.nixlore.dev>
-References: <421606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/hddfancontrol: loosen pwmPaths and disks types to str, nixos/hddtemp: allow command substitution for drives
+Date: Sat, 27 Sep 2025 17:00:59 +0000
+Message-ID: <421862.c3341919853@nixpkgs.nixlore.dev>
+In-Reply-To: <421862@nixpkgs.nixlore.dev>
+References: <421862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421606
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421862#issuecomment-3341919853
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@benley (i also forgot about this)

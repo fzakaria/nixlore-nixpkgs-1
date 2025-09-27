@@ -1,13 +1,13 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Fri, 26 Sep 2025 20:29:53 +0000
-Message-ID: <388463.rc2383432695@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 18:46:01 +0000
+Message-ID: <388463.rc2384277974@nixpkgs.nixlore.dev>
 In-Reply-To: <388463.rc2305115961@nixpkgs.nixlore.dev>
 References: <388463@nixpkgs.nixlore.dev> <388463.rc2305115961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2383432695
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2384277974
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # the control flow.
 > +        (concatMapAttrsStringSep "\n" (key: value: "  ${key} = ${value}") cfg.pluginSettings)
 
-I'm still a little confused by the Sieve option situation, but I found that I had to manually add pigeonhole to environment.systemPackages and had to enable sieve for lmtp. So apparently it doesn't really work without having Sieve enabled?
+ah yeah now that you mention it I recall similar behavior in my testing... doesn't sound like a bug but maybe something that we can document more?

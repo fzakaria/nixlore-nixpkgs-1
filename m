@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlTestHook: add sandbox profile for Darwin
-Date: Sun, 07 Sep 2025 03:01:11 +0000
-Message-ID: <383377.c3263407535@nixpkgs.nixlore.dev>
-In-Reply-To: <383377@nixpkgs.nixlore.dev>
-References: <383377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hired: init at 0.14.3
+Date: Sat, 27 Sep 2025 15:59:17 +0000
+Message-ID: <383410.r3275001201@nixpkgs.nixlore.dev>
+In-Reply-To: <383410@nixpkgs.nixlore.dev>
+References: <383410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383377#issuecomment-3263407535
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383410#pullrequestreview-3275001201
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Completely missed the ping here.
+Approved.
 
-FWIW, I think allowing SysV IPC in the sandbox is [not a great idea](https://github.com/NixOS/nixpkgs/pull/431202#issuecomment-3193168883), unless it can be restricted further, which would require more research. Is there a way to get Postgres to… not do that?
+Reviewed-by: qweered <qweered@users.noreply.github.com>

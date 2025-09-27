@@ -1,13 +1,13 @@
-From: "Zaczero" <Zaczero@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python314: init at 3.14.0a1
-Date: Sat, 27 Sep 2025 17:46:39 +0000
-Message-ID: <348940.rc2384260398@nixpkgs.nixlore.dev>
-In-Reply-To: <348940.patch.8044c0cc0aec@nixpkgs.nixlore.dev>
-References: <348940@nixpkgs.nixlore.dev> <348940.patch.8044c0cc0aec@nixpkgs.nixlore.dev>
+Date: Sat, 27 Sep 2025 18:19:42 +0000
+Message-ID: <348940.rc2384269894@nixpkgs.nixlore.dev>
+In-Reply-To: <348940.rc2384260398@nixpkgs.nixlore.dev>
+References: <348940@nixpkgs.nixlore.dev> <348940.rc2384260398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348940#discussion_r2384260398
-X-GitHub-Login: Zaczero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348940#discussion_r2384269894
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  python314FreeThreading = python314.override {
 > +    pythonAttr = "python313FreeThreading";
 
-Is there any reason for this to point to 313 version?
+I can only guess at this point.

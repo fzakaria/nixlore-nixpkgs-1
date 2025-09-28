@@ -1,27 +1,19 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] lib.modules: init types checkAndMerge to allow adding 'valueMeta'
-Date: Sun, 14 Sep 2025 04:45:51 +0000
-Message-ID: <391544.rc2347117587@nixpkgs.nixlore.dev>
-In-Reply-To: <391544.rc2347082491@nixpkgs.nixlore.dev>
-References: <391544@nixpkgs.nixlore.dev> <391544.rc2347082491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interception-k2k: init at 0-unstable-2024-11-06
+Date: Sun, 28 Sep 2025 06:46:57 +0000
+Message-ID: <391534.r3275555242@nixpkgs.nixlore.dev>
+In-Reply-To: <391534@nixpkgs.nixlore.dev>
+References: <391534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391544#discussion_r2347117587
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391534#pullrequestreview-3275555242
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -1383,17 +1414,50 @@ let
-> [...]
-> +                    rec {
-> +                      valueMeta = {
-> +                        inherit headError;
-> +                      };
-> +                      headError = {
-> +                        message = "The option `${showOption loc}` is neither a value of type `${t1.description}` nor `${t2.description}`, Definition values: ${showDefs defs}";
-> +                      };
-> +                      value = abort "(t.merge.v2 defs).value must only be accessed when `.headError == null`. This is a bug in code that consumes a module system type.";
+Approved.
 
-In this case, it was a `nullOr oneOf ...`, but yeah, `attrsOf` fixes it.
+Same comment for repo = pname, otherwise lgtm
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>

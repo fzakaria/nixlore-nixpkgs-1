@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.13.8 -> 2.14.3
-Date: Wed, 24 Sep 2025 16:06:09 +0000
-Message-ID: <396195.c3329694010@nixpkgs.nixlore.dev>
-In-Reply-To: <396195@nixpkgs.nixlore.dev>
-References: <396195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pros-cli: init at 3.5.5
+Date: Sun, 28 Sep 2025 06:36:55 +0000
+Message-ID: <396371.c3342381733@nixpkgs.nixlore.dev>
+In-Reply-To: <396371@nixpkgs.nixlore.dev>
+References: <396371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396195#issuecomment-3329694010
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396371#issuecomment-3342381733
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already did. It's libxml2_13.
+Maintainers commit should be first, init package is second

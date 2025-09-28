@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Zen Browser
-Date: Sun, 28 Sep 2025 04:02:09 +0000
-Message-ID: <327982.closed.1759032129@nixpkgs.nixlore.dev>
+Date: Sun, 28 Sep 2025 05:07:58 +0000
+Message-ID: <327982.c3342295947@nixpkgs.nixlore.dev>
 In-Reply-To: <327982@nixpkgs.nixlore.dev>
 References: <327982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-3342295947
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Fair enough. I am aware that there's a PR, but I figured the PR will close this issue once it's merged, since it's semantically wrong to mark this as "not planned."

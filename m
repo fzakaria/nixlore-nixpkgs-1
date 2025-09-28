@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Anderssorby" <Anderssorby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restish: 0.20.0 -> 0.21.0
-Date: Sat, 20 Sep 2025 07:47:43 +0000
-Message-ID: <415468.closed.1758354463@nixpkgs.nixlore.dev>
-In-Reply-To: <415468@nixpkgs.nixlore.dev>
-References: <415468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
+Date: Sun, 28 Sep 2025 13:03:42 +0000
+Message-ID: <415364.rc2385757138@nixpkgs.nixlore.dev>
+In-Reply-To: <415364.rc2147807679@nixpkgs.nixlore.dev>
+References: <415364@nixpkgs.nixlore.dev> <415364.rc2147807679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415468
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2385757138
+X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/pennylane/default.nix b/pkgs/development/python-modules/pennylane/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    repo = "pennylane";
+> +    tag = "v${version}";
+> +    hash = "sha256-jJJOZ+VUO3oxi5O65QxnxMn8mzwlEBGe1Kgz2WdtcfQ=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  doCheck = false;
+
+Reenabled.

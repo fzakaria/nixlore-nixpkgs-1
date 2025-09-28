@@ -1,27 +1,16 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chart-doc-gen: init at 0.5.0
-Date: Sat, 27 Sep 2025 15:58:03 +0000
-Message-ID: <414240.rc2384225996@nixpkgs.nixlore.dev>
-In-Reply-To: <414240.patch.ffa15070cd4f@nixpkgs.nixlore.dev>
-References: <414240@nixpkgs.nixlore.dev> <414240.patch.ffa15070cd4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onedrive: 2.5.5 -> 2.5.6
+Date: Sun, 28 Sep 2025 16:50:26 +0000
+Message-ID: <414269.c3343872509@nixpkgs.nixlore.dev>
+In-Reply-To: <414269@nixpkgs.nixlore.dev>
+References: <414269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414240#discussion_r2384225996
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414269#issuecomment-3343872509
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chart-doc-gen/package.nix b/pkgs/by-name/ch/chart-doc-gen/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "kubepack";
-> +    repo = "chart-doc-gen";
-> +    tag = "v${version}";
-> +    hash = "sha256-iEI0W5806BvIpEwkI7TdApzqqRFQFfjRn7EI1c59N8U=";
-> +  };
-> +
-
-Add nix-update-script
+Successfully created backport PR for `release-25.05`:
+- #446941

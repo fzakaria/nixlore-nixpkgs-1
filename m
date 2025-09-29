@@ -1,28 +1,30 @@
-From: "Squalmals" <Squalmals@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jdk24: openjdk-24.0.1+9 build failure on java.lang.IllegalArgumentException duplicate element jdk.jsobject
-Date: Tue, 23 Sep 2025 23:32:39 +0000
-Message-ID: <412283.c3325887652@nixpkgs.nixlore.dev>
-In-Reply-To: <412283@nixpkgs.nixlore.dev>
-References: <412283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandsifter: init at 1.0.0-unstable-2024-12-13
+Date: Mon, 29 Sep 2025 21:05:17 +0000
+Message-ID: <412335.rc2389272894@nixpkgs.nixlore.dev>
+In-Reply-To: <412335.patch.4289fea85ec9@nixpkgs.nixlore.dev>
+References: <412335@nixpkgs.nixlore.dev> <412335.patch.4289fea85ec9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412283#issuecomment-3325887652
-X-GitHub-Login: Squalmals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412335#discussion_r2389272894
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to solve this issue in my dev env flake by using `wrapProgram` from makeWrapper to wrap the java and javac binaries with the `--upgrade-module-path` argument mentioned in the [JFX24 release notes page](https://github.com/openjdk/jfx24u/blob/master/doc-files/release-notes-24.md#the-jdkjsobject-module-is-now-included-with-javafx) linked by @msgilligan . With this workaround, JDK24 compiles correctly with JFX support.
+> diff --git a/pkgs/by-name/sa/sandsifter/package.nix b/pkgs/by-name/sa/sandsifter/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  capstone,
+> +  python312,
+> +}:
+> +
+> +let
+> +  pythonEnv = python312.withPackages (ps: with ps; [ ps.capstone ]);
 
-```
-jdkWithFX = pkgs.jdk24.overrideAttrs (old: {
-        enableJavaFX = true;
-        buildInputs = old.buildInputs ++ [ pkgs.makeWrapper ];
-        postFixup = ''
-          wrapProgram $out/bin/java \
-            --add-flags "--upgrade-module-path ${pkgs.openjfx24}/lib"
-          wrapProgram $out/bin/javac \
-            --add-flags "--upgrade-module-path ${pkgs.openjfx24}/lib"
-        '';
-      });
+Is there a reason to be `python312`? 
+```suggestion
+  pythonEnv = python3.withPackages (ps: with ps; [ ps.capstone ]);
 ```

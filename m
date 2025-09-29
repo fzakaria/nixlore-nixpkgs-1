@@ -1,15 +1,17 @@
-From: "non-bin" <non-bin@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspell.dictionaries: correct en-science license
-Date: Tue, 23 Sep 2025 01:36:09 +0000
-Message-ID: <367070.closed.1758591369@nixpkgs.nixlore.dev>
-In-Reply-To: <367070@nixpkgs.nixlore.dev>
-References: <367070@nixpkgs.nixlore.dev>
+Subject: Re: yeoman doesn't work
+Date: Mon, 29 Sep 2025 19:59:53 +0000
+Message-ID: <367282.c3348833922@nixpkgs.nixlore.dev>
+In-Reply-To: <367282@nixpkgs.nixlore.dev>
+References: <367282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367070
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367282#issuecomment-3348833922
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems as if I missed the fixes annotation in the PR back then.
+
+Sorry.

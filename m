@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fusesoc: Updated to 2.4.3
-Date: Wed, 24 Sep 2025 10:54:22 +0000
-Message-ID: <419605.r3262300493@nixpkgs.nixlore.dev>
-In-Reply-To: <419605@nixpkgs.nixlore.dev>
-References: <419605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
+Date: Mon, 29 Sep 2025 01:58:46 +0000
+Message-ID: <419593.c3344592101@nixpkgs.nixlore.dev>
+In-Reply-To: <419593@nixpkgs.nixlore.dev>
+References: <419593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419605#pullrequestreview-3262300493
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#issuecomment-3344592101
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please squash your commits. The commit message should be `fusesoc: 2.2.1 -> 2.4.3`.
+I'm coming back to this and I think I'm actually going to move this into `python-modules` instead of `by-name`, as plugins seem to require it as a python dependency.

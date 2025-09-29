@@ -1,22 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvme-rs: init
-Date: Sat, 27 Sep 2025 11:18:08 +0000
-Message-ID: <410730.c3341539428@nixpkgs.nixlore.dev>
-In-Reply-To: <410730@nixpkgs.nixlore.dev>
-References: <410730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glabels: fix build by applying custom fix
+Date: Mon, 29 Sep 2025 12:00:01 +0000
+Message-ID: <410804.c3346550720@nixpkgs.nixlore.dev>
+In-Reply-To: <410804@nixpkgs.nixlore.dev>
+References: <410804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410730#issuecomment-3341539428
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410804#issuecomment-3346550720
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While new modules meet the backport criteria, we are close to releasing another stable, so you might reconsider getting this into 25.05.
-
-Hi,
-
-I think you're right.
-It's best to skip version 25.05.
-
-Best Regards
+As per the discussion and decision in #443513, I'm closing this PR because the package is no longer available in Nixpkgs.

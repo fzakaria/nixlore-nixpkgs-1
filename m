@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] photoprism: 250321-57590c48b -> 250426-27ec7a128
-Date: Sat, 27 Sep 2025 21:58:59 +0000
-Message-ID: <407100.r3275157665@nixpkgs.nixlore.dev>
-In-Reply-To: <407100@nixpkgs.nixlore.dev>
-References: <407100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] penpot-desktop: 0.13.1 -> 0.18.1
+Date: Mon, 29 Sep 2025 21:50:45 +0000
+Message-ID: <407337.c3349175302@nixpkgs.nixlore.dev>
+In-Reply-To: <407337@nixpkgs.nixlore.dev>
+References: <407337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407100#pullrequestreview-3275157665
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407337#issuecomment-3349175302
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test seems to pass, but i'm not sure if it tests tensorflow. Does the AI features work for you?
+Successfully created backport PR for `release-25.05`:
+- #447314

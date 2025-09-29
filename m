@@ -1,15 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lim/formats: support multi-doc YAML output
-Date: Tue, 09 Sep 2025 11:39:07 +0000
-Message-ID: <353081.closed.1757417947@nixpkgs.nixlore.dev>
-In-Reply-To: <353081@nixpkgs.nixlore.dev>
-References: <353081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rhino: 1.7R2 -> 1.7.15, various improvements
+Date: Mon, 29 Sep 2025 15:28:37 +0000
+Message-ID: <353254.c3347651881@nixpkgs.nixlore.dev>
+In-Reply-To: <353254@nixpkgs.nixlore.dev>
+References: <353254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353081
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353254#issuecomment-3347651881
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by https://github.com/NixOS/nixpkgs/pull/424548

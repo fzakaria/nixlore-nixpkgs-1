@@ -1,27 +1,15 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Sun, 28 Sep 2025 09:17:43 +0000
-Message-ID: <388463.rc2385166938@nixpkgs.nixlore.dev>
-In-Reply-To: <388463.rc2305115961@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev> <388463.rc2305115961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] leancrypto: init at 1.9.1, gnutls: build with leancrypto for PQC
+Date: Mon, 29 Sep 2025 17:49:23 +0000
+Message-ID: <388091.c3348262056@nixpkgs.nixlore.dev>
+In-Reply-To: <388091@nixpkgs.nixlore.dev>
+References: <388091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2385166938
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388091#issuecomment-3348262056
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -105,107 +109,205 @@ let
-> [...]
-> +          quota_status_overquota = "552 5.2.2 Mailbox is full"
-> +          quota_storage_grace = 10 M
-> +        '')
-> +
-> +        # General plugin settings:
-> +        # - sieve is mostly generated here, refer to `pluginSettings` to follow
-> +        # the control flow.
-> +        (concatMapAttrsStringSep "\n" (key: value: "  ${key} = ${value}") cfg.pluginSettings)
-
-those changes were introduced back in https://github.com/NixOS/nixpkgs/pull/387642 iirc
+leancrypto as used by gnutls should not rely on ASN.1 routines of leancrypto. It only uses the random number generator code and implementations of PQC algorithms. While I'm also not really happy with this situation, it looks like a suitable way to me to use the package for leancrypto as proposed above in the meantime until nettle gains more features or leancrypto relicenses more of its code (e.g. Red Hat recently granted BSD licenses to its code in leancrypto https://github.com/smuellerDD/leancrypto/commit/2d37afb686d9275cdb7ccd15e7bae02a79c2a75a). Only one file (ASN.1 helper code) stays under GPL 2.0 only at the moment.

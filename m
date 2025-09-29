@@ -1,27 +1,29 @@
 From: "MatthieuBarthel" <MatthieuBarthel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] postal: init at 3.5.0; nixos/postal: init module
-Date: Thu, 25 Sep 2025 14:57:41 +0000
-Message-ID: <388939.rc2379461770@nixpkgs.nixlore.dev>
-In-Reply-To: <388939.rc2373147383@nixpkgs.nixlore.dev>
-References: <388939@nixpkgs.nixlore.dev> <388939.rc2373147383@nixpkgs.nixlore.dev>
+Date: Mon, 29 Sep 2025 14:38:57 +0000
+Message-ID: <388939.rc2388236906@nixpkgs.nixlore.dev>
+In-Reply-To: <388939.rc2373140320@nixpkgs.nixlore.dev>
+References: <388939@nixpkgs.nixlore.dev> <388939.rc2373140320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r2379461770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r2388236906
 X-GitHub-Login: MatthieuBarthel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postal.nix b/nixos/modules/services/mail/postal.nix
-> @@ -0,0 +1,537 @@
+> diff --git a/nixos/modules/services/mail/postal.md b/nixos/modules/services/mail/postal.md
+> @@ -0,0 +1,112 @@
 > [...]
-> +              description = "The default bind address the web server should listen on unless overriden by the BIND_ADDRESS environment variable";
-> +            };
-> +          };
+> +  };
 > +
-> +          worker = {
-> +            default_health_server_port = mkOption {
-> +              type = types.port;
-> +              default = 10130;
+> +  # needed because we changed the certificate group owner
+> +  users.users.nginx.extraGroups = [ "postal" ];
+> +}
+> +```
+> +
+> +Create the initial user using the cli:
 
-I changed it to 33130 (looks to offer a good free range for multi-workers), tell me if you know a better port :)
+After consideration I'm still not sure it's worth it, there is quite a few imperative steps to do to finalise the installation and have emails working (in the app and with DNS configuration). I'll wait for your feedback before proceeding further.
+
+I think I addressed all your points, I will rebase the branch and wait for your feedback. Thanks again for your help!

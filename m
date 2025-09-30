@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hddfancontrol: loosen pwmPaths and disks types to str, nixos/hddtemp: allow command substitution for drives
-Date: Sun, 28 Sep 2025 15:27:12 +0000
-Message-ID: <421862.merged.1759073232@nixpkgs.nixlore.dev>
-In-Reply-To: <421862@nixpkgs.nixlore.dev>
-References: <421862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-full: Typst environment with a full set of Typst packages
+Date: Tue, 30 Sep 2025 08:11:05 +0000
+Message-ID: <421686.c3350558387@nixpkgs.nixlore.dev>
+In-Reply-To: <421686@nixpkgs.nixlore.dev>
+References: <421686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421862
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421686#issuecomment-3350558387
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dad7e8f4747877c708962d11419718aca1644ae8.
+It was not modified as I suggested.

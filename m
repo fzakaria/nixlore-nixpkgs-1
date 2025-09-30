@@ -1,26 +1,58 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: generic: if `$NIX_BUILD_SHELL` is not bash, setup failed by shopt
-Date: Tue, 30 Sep 2025 20:41:08 +0000
-Message-ID: <415487.c3353737280@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 20:53:00 +0000
+Message-ID: <415487.c3353768853@nixpkgs.nixlore.dev>
 In-Reply-To: <415487@nixpkgs.nixlore.dev>
 References: <415487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415487#issuecomment-3353737280
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415487#issuecomment-3353768853
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would consider this a bug.
 
-I also use zsh, and it has taken me probably a year and a half (including a [discourse post](https://discourse.nixos.org/t/cant-run-nix-shell-in-scripts-rm-not-found/46587) where nobody could help me) to figure out why I can't use nix-shell in scripts, and it's taken until (finally) now to find a real solution to this problem. I only discovered this issue through a google search after I decided to look into it again.
+> I also use zsh, and it has taken me probably a year and a half (including a [discourse post](https://discourse.nixos.org/t/cant-run-nix-shell-in-scripts-rm-not-found/46587) where nobody could help me) to figure out why I can't use nix-shell in scripts,
 
-I have used [`chisui/zsh-nix-shell`](https://github.com/chisui/zsh-nix-shell) (a zsh plugin) to solve related issues when trying to use `nix-shell` in interactive zsh prompts. If it's possible to build compatibility layers (like this) to make nix-shell work with shells other than bash, would it be possible to make something that works for all shells?
+Can't reproduce. I've used zsh for 15 years and it works just fine.
+```
+$ ./test.sh 
+trace: evaluation warning: undeclared Nixpkgs option set: config.allowUnfreePredicate
+trace: evaluation warning: undeclared Nixpkgs option set: config.allowUnfreePredicate
+hello
 
-I don't think it should be this easy to break nix-shell. If nothing can change and this is the only way to do this, we should at least add some error messages that indicate what is wrong. Anything would be better than an internal error about `rm` not existing.
 
-Thanks @ncaq for posting this!
+$ bat test.sh
+───────┬─────────────────────────────────────────────
+       │ File: test.sh
+───────┼─────────────────────────────────────────────
+   1   │ #!/usr/bin/env nix-shell
+   2   │ #!nix-shell -i bash -p bash
+   3   │ 
+   4   │ echo hello
+   5   │ 
+───────┴─────────────────────────────────────────────
 
+$ printenv SHELL            
+/run/current-system/sw/bin/zsh
+```
+It's also irrelevant to this issue as this issue is about setting `NIX_BUILD_SHELL`.
 
-> PS: I should also note that my initial problem is slightly different than the one described in this issue. I am on NixOS and I have zsh set as my user shell. My problem was initially that I couldn't use `nix-shell` in shell scripts (through the nix-shell command, as well as the [nix-shell shebang](https://nixos.wiki/wiki/Nix-shell_shebang)), despite being able to use it outside of them just fine (this was because I had `chisui/zsh-nix-shell`, but I didn't make the connection at the time). Now that I know about the `NIX_BUILD_SHELL` environment variable, I can set it to `bash` before I run scripts that use a `nix-shell` shebang, or I can set it inside scripts that run a command or two through `nix-shell`.
+But this issue should be moved to the nix repo, as nixpkgs doesn't do much with `NIX_BUILD_SHELL`:
+
+https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20NIX_BUILD_SHELL&type=code
+
+While nix does:
+
+https://github.com/NixOS/nix/blob/d76dc2406f1d4108fb459fa61d181c5dcaf0e751/src/nix/nix-build/nix-build.cc#L462
+
+Still, it's not a bug because `nix-shell` is designed to work with bash, not every shell. If you choose to put an incompatible shell in `NIX_BUILD_SHELL` that's on you.
+
+Even the code comment above that explicitly mentions that bash is expected.
+```cpp
+        /* Figure out what bash shell to use. If $NIX_BUILD_SHELL
+           is not set, then build bashInteractive from
+           <nixpkgs>. */
+        auto shell = getEnv("NIX_BUILD_SHELL");
+```

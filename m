@@ -1,28 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] micropython: fix cross
-Date: Tue, 30 Sep 2025 08:06:56 +0000
-Message-ID: <407238.c3350540229@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 11:38:43 +0000
+Message-ID: <407238.r3284232475@nixpkgs.nixlore.dev>
 In-Reply-To: <407238@nixpkgs.nixlore.dev>
 References: <407238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407238#issuecomment-3350540229
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407238#pullrequestreview-3284232475
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+aarch64-linux cross builds successfully
 
-Command: `nixpkgs-review pr 407238 --package pkgsCross.riscv64.micropython --package pkgsCross.aarch64-multiplatform.micropython`
-Commit: `06f463ab73596b776390160d537eac4e21063db9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pkgsCross.aarch64-multiplatform.micropython
-- pkgsCross.riscv64.micropython
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,23 +1,28 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] micropython: fix cross
-Date: Tue, 30 Sep 2025 07:50:29 +0000
-Message-ID: <407238.rc2390205282@nixpkgs.nixlore.dev>
-In-Reply-To: <407238.patch.c1c39904a2d6@nixpkgs.nixlore.dev>
-References: <407238@nixpkgs.nixlore.dev> <407238.patch.c1c39904a2d6@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 08:06:56 +0000
+Message-ID: <407238.c3350540229@nixpkgs.nixlore.dev>
+In-Reply-To: <407238@nixpkgs.nixlore.dev>
+References: <407238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407238#discussion_r2390205282
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407238#issuecomment-3350540229
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/micropython/package.nix b/pkgs/by-name/mi/micropython/package.nix
-> @@ -44,6 +45,31 @@ stdenv.mkDerivation rec {
->        hash = "sha256-Sllp/iWWEhykMJ3HALw5KzR4ta22120Jcl51JZCkZE0=";
->      })
->    ];
+## `nixpkgs-review` result
 
-```suggestion
-```
-Otherwise it doesn't parse. (Sorry for the late review, I was rather busy the last few months..)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407238 --package pkgsCross.riscv64.micropython --package pkgsCross.aarch64-multiplatform.micropython`
+Commit: `06f463ab73596b776390160d537eac4e21063db9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pkgsCross.aarch64-multiplatform.micropython
+- pkgsCross.riscv64.micropython

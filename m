@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] starpu: init at 1.4.7
-Date: Thu, 25 Sep 2025 13:27:15 +0000
-Message-ID: <384975.rc2379093204@nixpkgs.nixlore.dev>
-In-Reply-To: <384975.rc2379077327@nixpkgs.nixlore.dev>
-References: <384975@nixpkgs.nixlore.dev> <384975.rc2379077327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
+Date: Tue, 30 Sep 2025 21:00:02 +0000
+Message-ID: <384728.c3353790076@nixpkgs.nixlore.dev>
+In-Reply-To: <384728@nixpkgs.nixlore.dev>
+References: <384728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384975#discussion_r2379093204
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#issuecomment-3353790076
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/starpu/package.nix b/pkgs/by-name/st/starpu/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +  buildInputs =
-> +    [
-> +      libuuid
-> +      libX11
-> +      fftw
-> +      fftwFloat
-> +      hwloc
-
-There are also some R scripts in `$out/bin`, but they do not have shebang lines at the start
+May we merge this if no other review comments? It works for now and I won't hesitate if someone updates it in the future (using `writableDirWrapper` for example). Seems like other similar PR-s will be stale about forever.

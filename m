@@ -1,15 +1,32 @@
-From: "vaisriv" <vaisriv@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastf1: init at 3.6.0
-Date: Mon, 29 Sep 2025 15:23:40 +0000
-Message-ID: <418309.c3347630557@nixpkgs.nixlore.dev>
-In-Reply-To: <418309@nixpkgs.nixlore.dev>
-References: <418309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionbalance: init at 0.2.4
+Date: Tue, 30 Sep 2025 18:30:55 +0000
+Message-ID: <418363.rc2392484789@nixpkgs.nixlore.dev>
+In-Reply-To: <418363.patch.4e11ddec246d@nixpkgs.nixlore.dev>
+References: <418363@nixpkgs.nixlore.dev> <418363.patch.4e11ddec246d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418309#issuecomment-3347630557
-X-GitHub-Login: vaisriv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418363#discussion_r2392484789
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased onto master (and ran `nix fmt`). once reviews are done, i shall squash commits into one single 'init fastf1...'
+> diff --git a/pkgs/by-name/on/onionbalance/package.nix b/pkgs/by-name/on/onionbalance/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  lib,
+> +  python313Packages,
+> +  fetchFromGitLab,
+> +}:
+> +
+> +python313Packages.buildPythonPackage rec {
+> +  pname = "onionbalance";
+> +  version = "0.2.4";
+
+```suggestion
+  version = "0.2.4";
+
+  pyproject = true;
+```
+This is recommended for new Python packages. Also, consider using `buildPythonApplication`, since this is just a binary.

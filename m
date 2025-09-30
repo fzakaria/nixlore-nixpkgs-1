@@ -1,27 +1,16 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/perses: init
-Date: Sat, 27 Sep 2025 12:48:25 +0000
-Message-ID: <411771.rc2384123606@nixpkgs.nixlore.dev>
-In-Reply-To: <411771.rc2384057133@nixpkgs.nixlore.dev>
-References: <411771@nixpkgs.nixlore.dev> <411771.rc2384057133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: fix aider-chat's flake8 lint invocation for python
+Date: Tue, 30 Sep 2025 04:03:57 +0000
+Message-ID: <411827.c3349863041@nixpkgs.nixlore.dev>
+In-Reply-To: <411827@nixpkgs.nixlore.dev>
+References: <411827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#discussion_r2384123606
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411827#issuecomment-3349863041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/perses.nix b/nixos/modules/services/monitoring/perses.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +      description = ''
-> +        Perses Web interface port.
-> +      '';
-> +    };
-> +
-> +    listenAddress = mkOption {
-> +      type = types.str;
-> +      default = "127.0.0.1";
-
-Keeping it empty should result in ":port" in the settings which would then default to localhost on v6 and v4
+Successfully created backport PR for `release-25.05`:
+- #447377

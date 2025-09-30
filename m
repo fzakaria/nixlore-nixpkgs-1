@@ -1,13 +1,13 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/postfix: modernize, cleanup
-Date: Tue, 30 Sep 2025 14:58:45 +0000
-Message-ID: <416840.rc2391928073@nixpkgs.nixlore.dev>
-In-Reply-To: <416840.patch.7f52135a59b6@nixpkgs.nixlore.dev>
-References: <416840@nixpkgs.nixlore.dev> <416840.patch.7f52135a59b6@nixpkgs.nixlore.dev>
+Date: Tue, 30 Sep 2025 15:15:29 +0000
+Message-ID: <416840.rc2391982746@nixpkgs.nixlore.dev>
+In-Reply-To: <416840.rc2391928073@nixpkgs.nixlore.dev>
+References: <416840@nixpkgs.nixlore.dev> <416840.rc2391928073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416840#discussion_r2391928073
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416840#discussion_r2391982746
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.mkRenamedOptionModule
 > +      [ "services" "postfix" "networkStyle" ]
 
-Hi, there's a mistake here.
-```suggestion
-      [ "services" "postfix" "networksStyle" ]
-```
+Fixed in https://github.com/NixOS/nixpkgs/pull/447496

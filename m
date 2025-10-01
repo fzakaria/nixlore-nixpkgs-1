@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onionbalance: init at 0.2.4
-Date: Tue, 30 Sep 2025 18:31:07 +0000
-Message-ID: <418363.rc2392485187@nixpkgs.nixlore.dev>
-In-Reply-To: <418363.patch.4e11ddec246d@nixpkgs.nixlore.dev>
-References: <418363@nixpkgs.nixlore.dev> <418363.patch.4e11ddec246d@nixpkgs.nixlore.dev>
+Date: Wed, 01 Oct 2025 07:19:35 +0000
+Message-ID: <418363.rc2393675098@nixpkgs.nixlore.dev>
+In-Reply-To: <418363.rc2392485187@nixpkgs.nixlore.dev>
+References: <418363@nixpkgs.nixlore.dev> <418363.rc2392485187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418363#discussion_r2392485187
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418363#discussion_r2393675098
+X-GitHub-Login: ForgottenBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "onion-services/onionbalance";
 > +    rev = "36938bf60cc71745fc9ac7b44a79ec9c06ac620e";
 
-Why not fetch a tagged release?
+because I didn't know any better actually!
+fixed btw

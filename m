@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ZaneA" <ZaneA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.livisi: add meta.changelog
-Date: Mon, 29 Sep 2025 16:31:31 +0000
-Message-ID: <420674.merged.1759163491@nixpkgs.nixlore.dev>
-In-Reply-To: <420674@nixpkgs.nixlore.dev>
-References: <420674@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: freeimage
+Date: Wed, 01 Oct 2025 06:13:24 +0000
+Message-ID: <420975.c3354892662@nixpkgs.nixlore.dev>
+In-Reply-To: <420975@nixpkgs.nixlore.dev>
+References: <420975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420674
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420975#issuecomment-3354892662
+X-GitHub-Login: ZaneA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37010ce0ab8db8fbc8f8610ff9c17c409431d6b1.
+Perhaps this freeimage 3.18 compatible fork could be useful here? https://github.com/agruzdev/FreeImageRe (just came across this issue trying to use TrenchBroom today after some months)

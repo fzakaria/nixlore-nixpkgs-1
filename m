@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sokai" <sokai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: goose
-Date: Thu, 18 Sep 2025 16:00:39 +0000
-Message-ID: <378090.closed.1758211239@nixpkgs.nixlore.dev>
-In-Reply-To: <378090@nixpkgs.nixlore.dev>
-References: <378090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nocodb: init
+Date: Wed, 01 Oct 2025 11:12:11 +0000
+Message-ID: <378544.c3355839579@nixpkgs.nixlore.dev>
+In-Reply-To: <378544@nixpkgs.nixlore.dev>
+References: <378544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378090
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544#issuecomment-3355839579
+X-GitHub-Login: sokai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+_JFYI_ @[nocodb/nocodb](https://github.com/nocodb/nocodb):
+> we no longer have the dev who used to do nix with us. And we plan to remove nix support unfortunately. [ref](https://github.com/nocodb/nocodb/issues/12278#issuecomment-3287988169)

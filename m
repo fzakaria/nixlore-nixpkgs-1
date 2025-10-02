@@ -1,15 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.consul: 1.1.0 -> 1.6.0, use fork from criteo
-Date: Mon, 29 Sep 2025 15:18:58 +0000
-Message-ID: <425021.c3347608270@nixpkgs.nixlore.dev>
-In-Reply-To: <425021@nixpkgs.nixlore.dev>
-References: <425021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: add python3 for routel script
+Date: Thu, 02 Oct 2025 08:51:02 +0000
+Message-ID: <424834.c3359946151@nixpkgs.nixlore.dev>
+In-Reply-To: <424834@nixpkgs.nixlore.dev>
+References: <424834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425021#issuecomment-3347608270
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424834#issuecomment-3359946151
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please let me know if it is preferred to just deprecate `consul` and make a new `py-consul` pkg (the upstream name)  instead of switching the existing (but dead) pkg. The python package would still be imported as `consul`.
+Is it really worth pulling in python as a dependency for a script that does nothing but output formatting?
+This is an issue for interpreter-less systems. 
+Maybe we can put it in a separate output, or revert and let people provide python via path environment?

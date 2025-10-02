@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tlsrouter: init
-Date: Thu, 02 Oct 2025 06:58:19 +0000
-Message-ID: <390619.c3359456363@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 15:55:44 +0000
+Message-ID: <390619.c3361973609@nixpkgs.nixlore.dev>
 In-Reply-To: <390619@nixpkgs.nixlore.dev>
 References: <390619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390619#issuecomment-3359456363
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390619#issuecomment-3361973609
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5907
+Is it feasible to allow specifying options in a way that's not just a long block of text? [RFC 42 suggests using structural settings](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md), but the config file format here looks pretty custom so maybe it's not easy.

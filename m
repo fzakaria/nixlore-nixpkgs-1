@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sddm: add example for option sddm.theme
-Date: Wed, 01 Oct 2025 22:17:08 +0000
-Message-ID: <418223.merged.1759357028@nixpkgs.nixlore.dev>
-In-Reply-To: <418223@nixpkgs.nixlore.dev>
-References: <418223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsarctl: 4.0.4.3 -> 4.2.0-SNAPSHOT
+Date: Thu, 02 Oct 2025 19:56:53 +0000
+Message-ID: <418117.closed.1759435013@nixpkgs.nixlore.dev>
+In-Reply-To: <418117@nixpkgs.nixlore.dev>
+References: <418117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418223
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418117
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bdedde60acda8419dfda298817b3d32c12f3c56.
+Closed without merging.

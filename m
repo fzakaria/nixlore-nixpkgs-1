@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: automatic-ripping-machine
-Date: Wed, 24 Sep 2025 16:13:39 +0000
-Message-ID: <370710.closed.1758730419@nixpkgs.nixlore.dev>
-In-Reply-To: <370710@nixpkgs.nixlore.dev>
-References: <370710@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: deco (source gone)
+Date: Thu, 02 Oct 2025 01:26:26 +0000
+Message-ID: <370880.closed.1759368386@nixpkgs.nixlore.dev>
+In-Reply-To: <370880@nixpkgs.nixlore.dev>
+References: <370880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370710
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370880
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed.

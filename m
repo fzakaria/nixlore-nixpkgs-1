@@ -1,18 +1,20 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Thu, 02 Oct 2025 15:36:11 +0000
-Message-ID: <421125.r3295225345@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 17:10:10 +0000
+Message-ID: <421125.c3362218481@nixpkgs.nixlore.dev>
 In-Reply-To: <421125@nixpkgs.nixlore.dev>
 References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#pullrequestreview-3295225345
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3362218481
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be great if the Perl/CPAN changes could be split into a separate PR, due to:
+> I agree this is the case, but I do not think this is a problem here. I think of this similarly to the 'website' metadata URL: this has the website of the upstream software, not of the package 'in nixpkgs'.
 
-- Concerns about the required `cpan_id` parameter in the CPAN pURL spec (as described in this issue, needs to be discussed on the CPAN side)
-- The large update of `perl-packages` can cause conflicts with pending and upcoming changes in `perl-updates` for 25.11. (@marcusramberg)
+@raboof well the distinction is a nixpkgs package isn't going to have it's very own website, but it can have (and hopefully will in the future have) it's own pURL. It's accurate to describe the meta.website as the website for the upstream software.
+The pURL of the upstream software or source should truthfully be where the source code is developed as the "source of truth" for lack of a better term. The main language repository is a sensible place to look for relation but not every ecosystem has a main language repo.
+
+Say there's a project that has official artifacts pushed to NPM and they have an official Flatpak too. Would the referential `pURL` be the npm one or the flatpak one? It makes much more sense to be where the source code came from.

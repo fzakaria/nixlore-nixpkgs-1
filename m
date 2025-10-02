@@ -1,29 +1,51 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Thu, 02 Oct 2025 08:15:37 +0000
-Message-ID: <421125.c3359785883@nixpkgs.nixlore.dev>
+Date: Thu, 02 Oct 2025 11:30:21 +0000
+Message-ID: <421125.c3360714164@nixpkgs.nixlore.dev>
 In-Reply-To: <421125@nixpkgs.nixlore.dev>
 References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3359785883
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3360714164
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-General feedback:
-* Thank you for working on this!
-* The ability for maintainers to specify pURL identifiers for packages seems good and noncontroversial
-* The changes to e.g. `nix-generate-from-cpan.pl` to populate those seems good and noncontroversial
-* For the use case of an SBOM/vulnerability/license scanner, it is uncontroversial you'd want to auto-derive pURLs: a software can be known under various pURLs, and the fact that it uses GitHub as a forge does not mean the `github` pURL type is the preferred one, but you want to include it in your search.
-* I want to echo @arianvp's comment at https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3302648016 on what a great SBOM could look like, combining specific derivation-specific knowledge with more generic identifiers for wider matching.
-* What makes this PR hard to judge, I think, is whether the auto-derivation should happen 'in Nix' or in the SBOM generator (or equivalent software). In a perfect world, the SBOM generator could efficiently scan nixpkgs and perform the auto-derivation: that'd minimize the impact on nixpkgs and maximize the flexibility for those scanners to evolve more advanced ways to auto-derive more pURLs. You mention this PR will make this auto-derivation an order of magnitude more efficient (from double-digits minutes to 'pretty much instant'). It might be good to summarize why that is the case (I see @alyssais is also just asking for it above ;) ). I *think* the key/answer here is this PR exposes an interface on the meta of the _fetchers_, which makes it possible for the meta on the _package_ to extract that information from the `src` which is currently not typically accessible at that stage - but likely you can confirm / articulate this better ;) .
+I've posted some thoughts in the matrix and I'll provide them in a collapsed section but I'll try refine things here:
 
-I think see the value in this PR, but weighing the additional load this puts on nixpkgs to the improved ability to produce software inventories is hard. I haven't looked at the hydra numbers (nor am I confident I could meaningfully interpret them)...
+Firstly, thanks for trying to push forward pURL in nixpkgs. I truly believe pURL can be a better solution than CPE and I want it to expand and be used better.
 
-More detailed points:
-* Perhaps `meta.identifiers.purlParts` should be an array as well? Or could the maintainer put those in `purls`? I was a bit confused by the documentation calling this a 'readonly' attribute, what does that mean here?
-* In the documentation for `meta.identifiers.purls` you mention putting vendored dependencies into this attribute. I'm not convinced we should not recommend that - I agree the lack of insight into vendored dependencies is a problem, but this seems like a premature stab at how to solve it.
+My biggest problem here is `python313Packages.pandas` just doesn't equal `pkg:pypi/pandas`.
+The biggest strength of pURL is it more clearly defines what it's referring to than CPE and doesn't need centralized management.
+Just saying the pURL of our packages is a different package is a misuse of pURL.
 
-More high-level comment/mini-rant: in a few places you mention 'giving back' to the community by flagging security issues to maintainers. I have no doubt that _you_ are careful to be helpful and separate the false positives from legitimate issues, but in other places "big corpo's flooding open source projects with false positive 'findings' and pressuring them to 'fix' them" is a big problem. Let's please normalize 'giving back' by not just flagging issues, but actually allocating the engineering time to contribute fixes ;) .
+Now I do understand the reason why. If a vuln is raised against `pkg:pypi/pandas` it can be handy to naively map vulns to `python313Packages.pandas` for scanners etc. I can see this fitting into the https://github.com/Nix-Security-WG/nix-security-tracker story.
+
+A truly accurate application of pURL would be to raise the vuln against `pkg:github/pandas-dev/pandas@x.y.z` not the pypi package, then have a mapping between `pypi`, `deb`, `rpm`, `nix`, to the source `pkg:github/...`.
+Luckily this is something nix is almost perfect for. But because other ecosystems aren't quite as easy to compute backwards the actual source it's clear why many current usages just point to repos like `pypi`.
+
+---
+
+If we add this as a `centralizedEquivalentPurl` or `langRepoPurl` (name probably needs work) I can get behind this, but the actual `meta.identifiers.purl` must be that of the artefact which may be along the lines of[^1] `pkg:nix/python313Packages.pandas@x.y.z?drvpath=/nix/store/zzzzzzzzzzzzz2y72b9qwi01sz62nhyk-pandas-x.y.z.drv&output=out`
+
+[^1]: https://github.com/package-url/purl-spec/pull/314
+
+---
+
+matrix message (covers a lot of similar ground)
+I'd say my problem with this pURL implementation is `python312.pkgs.pip-tools` != `pkg:pypi/pip-tools`
+That refers to the artefact that lives in pypi. If we're just fetching a prebuilt wheel off pypi that'd be a closer match but it's still not quite accurate.
+There's a nix/nixpkgs pURL being proposed but still in the works.
+
+My understanding of a proper application of pURL for artefacts and vulns is the specific artefacts from pypi, debian, nixpkgs are identified with their own pURLs, there's a mapping between them and their dependencies e.g. `pkg:github/org/repo`
+Vulns are raised against `pkg:github/org/repo` and because all those specific releases/artefacts point to that source we know they're vulnerable, unless there's patching in which case you'd produce a VEX attestation or something to specify why the vuln doesn't apply.
+
+The problem with the current nixpkgs implementation, and many current usages of pURL e.g. OSV is they tie vulnerabilities to the resulting artefact which defeats the major benefit of pURL and can often make it worse than CPE (which it shouldn't be)
+With CPE you'd have some centrally managed reference to something we might call a piece of software, every package would say "yeah this package matches that CPE" and you'd be able to identify vulns.
+The problem is if you pin a vuln to `pkg:pypi/pip-tools` do you also apply it to `pkg:deb/debian/pip-tools`? and `pkg:rpm/fedora/curl`? Or do you just infer `pkg:deb/debian/pip-tools` has some kind of relationship/similarity to `pkg:pypi/pip-tools` so just treat them the same?
+Like the reality is for lots of our python packages they pretty much have nothing to do with pypi, we grab the source directly off GitHub and build them ourselves with our own stack. For PyPi in many cases the release is built by the maintainers on their machines or CI then pushed up to PyPi by them.
+
+A good example is I was recently packaging Garak, I grabbed the source, it was using pyproject.toml and said in that config it wanted setuptools, build the project, job done. That's probably very similar to what's in PyPi right? Well they were actually using flit to do their builds they were uploading to PyPi. So in an imaginary scenario where flit was comped and putting malicious stuff in releases `pkg:pypi/garak` would be compromised but a `pkg:nix/nixpkgs/garak` or `pkg:github/nvidia/garak` wouldn't be.
+
+IMO major power of pURL is a common pattern for referring to things and the ability to pin vulns to the actual component that's vulnerable. If there's something wrong with the software project, tie it to the src, if it's a problem with the debian build process tie it only to the deb, you can have the same for nixpkgs (I only lean on debian since there's actually a pURL spec for debs)

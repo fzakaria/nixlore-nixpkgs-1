@@ -1,15 +1,15 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "suominen" <suominen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris: Cannot run winetricks: error loading libadwaita-1.so.0
-Date: Wed, 01 Oct 2025 21:54:29 +0000
-Message-ID: <410677.c3358297396@nixpkgs.nixlore.dev>
-In-Reply-To: <410677@nixpkgs.nixlore.dev>
-References: <410677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvi: Fix build by applying Debian patches and enabling wide chars
+Date: Thu, 02 Oct 2025 09:54:21 +0000
+Message-ID: <410629.c3360233091@nixpkgs.nixlore.dev>
+In-Reply-To: <410629@nixpkgs.nixlore.dev>
+References: <410629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410677#issuecomment-3358297396
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410629#issuecomment-3360233091
+X-GitHub-Login: suominen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue on e9f00bd8, specifically for the `wine-ge-*` runners.
+I'm using `nvi` daily: it is my primary editor. It would be nice to get this merged, so that I don't need to maintain a forked version of it.

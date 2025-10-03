@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/libvirtd: Make all OVMF images from QEMU package available
-Date: Fri, 03 Oct 2025 00:28:19 +0000
-Message-ID: <421549.c3363712728@nixpkgs.nixlore.dev>
-In-Reply-To: <421549@nixpkgs.nixlore.dev>
-References: <421549@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 06:53:00 +0000
+Message-ID: <421549.rc2400973667@nixpkgs.nixlore.dev>
+In-Reply-To: <421549.patch.e744158bf0d6@nixpkgs.nixlore.dev>
+References: <421549@nixpkgs.nixlore.dev> <421549.patch.e744158bf0d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#issuecomment-3363712728
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#discussion_r2400973667
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -116,11 +78,28 @@ let
+>        };
+>  
+>        ovmf = mkOption {
+> -        type = ovmfModule;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2571
+Maybe I missed somthing, but we could just do `(mkRemovedOptionModule [ "virtualisation" "libvirtd" "ovmf" ])` and remove the module entirely? I think the assertion will anyway make the evaluation fail if this option is not set.
+
+This would also mean we can get rid of the assertion.

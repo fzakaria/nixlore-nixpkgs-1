@@ -1,20 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Thu, 02 Oct 2025 17:10:10 +0000
-Message-ID: <421125.c3362218481@nixpkgs.nixlore.dev>
-In-Reply-To: <421125@nixpkgs.nixlore.dev>
-References: <421125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/libvirtd: Make all OVMF images from QEMU package available
+Date: Fri, 03 Oct 2025 00:28:19 +0000
+Message-ID: <421549.c3363712728@nixpkgs.nixlore.dev>
+In-Reply-To: <421549@nixpkgs.nixlore.dev>
+References: <421549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3362218481
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#issuecomment-3363712728
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree this is the case, but I do not think this is a problem here. I think of this similarly to the 'website' metadata URL: this has the website of the upstream software, not of the package 'in nixpkgs'.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@raboof well the distinction is a nixpkgs package isn't going to have it's very own website, but it can have (and hopefully will in the future have) it's own pURL. It's accurate to describe the meta.website as the website for the upstream software.
-The pURL of the upstream software or source should truthfully be where the source code is developed as the "source of truth" for lack of a better term. The main language repository is a sensible place to look for relation but not every ecosystem has a main language repo.
-
-Say there's a project that has official artifacts pushed to NPM and they have an official Flatpak too. Would the referential `pURL` be the npm one or the flatpak one? It makes much more sense to be where the source code came from.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2571

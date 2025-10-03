@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libressl_3_{6,7,8}: drop
-Date: Fri, 03 Oct 2025 08:54:02 +0000
-Message-ID: <419383.c3364847298@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 09:04:34 +0000
+Message-ID: <419383.c3364878079@nixpkgs.nixlore.dev>
 In-Reply-To: <419383@nixpkgs.nixlore.dev>
 References: <419383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419383#issuecomment-3364847298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419383#issuecomment-3364878079
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

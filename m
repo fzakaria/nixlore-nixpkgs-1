@@ -1,17 +1,24 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-session: properly update all environment variables for session
-Date: Mon, 29 Sep 2025 20:23:05 +0000
-Message-ID: <419493.c3348913710@nixpkgs.nixlore.dev>
-In-Reply-To: <419493@nixpkgs.nixlore.dev>
-References: <419493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libressl_3_{6,7,8}: drop
+Date: Fri, 03 Oct 2025 08:54:02 +0000
+Message-ID: <419383.c3364847298@nixpkgs.nixlore.dev>
+In-Reply-To: <419383@nixpkgs.nixlore.dev>
+References: <419383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419493#issuecomment-3348913710
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419383#issuecomment-3364847298
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the right place to fix it is upstream. Otherwise we'll be introducing exactly the same bug that caused it to be reverted upstream.
+Backport failed for `release-25.05`, because it was unable to cherry-pick the commit(s).
 
-Missed this reply before approving. From what I understand, the upstream issue was caused by not having a fallback if dbus wasn't running, but in this patch we do. I think this should fix should be upstreamed, but is still worth patching in the meantime. The current behavior IMO causes very unexpected issues, like mentioned with the xdg portal and startup applications.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.05
+git worktree add -d .worktree/backport-419383-to-release-25.05 origin/release-25.05
+cd .worktree/backport-419383-to-release-25.05
+git switch --create backport-419383-to-release-25.05
+git cherry-pick -x 332a5130e4ca343fd7482c6f9c077e7859c4e082 45bbfd7c49617fa7d100b08d9e76b8000857f4b1
+```

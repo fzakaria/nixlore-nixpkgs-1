@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.music-assistant-models: 1.1.51 -> 1.1.68
-Date: Sun, 21 Sep 2025 21:58:52 +0000
-Message-ID: <405450.c3316288950@nixpkgs.nixlore.dev>
+Date: Fri, 03 Oct 2025 00:07:36 +0000
+Message-ID: <405450.c3363671412@nixpkgs.nixlore.dev>
 In-Reply-To: <405450@nixpkgs.nixlore.dev>
 References: <405450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405450#issuecomment-3316288950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405450#issuecomment-3363671412
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.music-assistant-models is: Models used by M
 
 meta.homepage for python3Packages.music-assistant-models is: https://github.com/music-assistant/models
 
-meta.changelog for python3Packages.music-assistant-models is: https://github.com/music-assistant/models/blob/1.1.58/CHANGELOG.md
+meta.changelog for python3Packages.music-assistant-models is: https://github.com/music-assistant/models/blob/1.1.60/CHANGELOG.md
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -35,8 +35,8 @@ meta.changelog for python3Packages.music-assistant-models is: https://github.com
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 1.1.58 with grep in /nix/store/vc8ylkk9my5l37jlz3y5g8fjvsfqlrz6-python3.13-music-assistant-models-1.1.58
-- found 1.1.58 in filename of file in /nix/store/vc8ylkk9my5l37jlz3y5g8fjvsfqlrz6-python3.13-music-assistant-models-1.1.58
+- found 1.1.60 with grep in /nix/store/jhjjpdz7120bm2n21s6p3g3fik6z7y06-python3.13-music-assistant-models-1.1.60
+- found 1.1.60 in filename of file in /nix/store/jhjjpdz7120bm2n21s6p3g3fik6z7y06-python3.13-music-assistant-models-1.1.60
 
 ---
 
@@ -59,7 +59,7 @@ python313Packages.music-assistant-models
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/vc8ylkk9my5l37jlz3y5g8fjvsfqlrz6-python3.13-music-assistant-models-1.1.58 \
+nix-store -r /nix/store/jhjjpdz7120bm2n21s6p3g3fik6z7y06-python3.13-music-assistant-models-1.1.60 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -71,16 +71,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.music-assistant-models https://github.com/r-ryantm/nixpkgs/archive/7a3a43c66f48d24d6b22f8adc1907e159de182e6.tar.gz
+nix-build -A python3Packages.music-assistant-models https://github.com/r-ryantm/nixpkgs/archive/7aae17ace583168ee0ec5d20e9a2cb7f14a68437.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/7a3a43c66f48d24d6b22f8adc1907e159de182e6#python3Packages.music-assistant-models
+nix build github:r-ryantm/nixpkgs/7aae17ace583168ee0ec5d20e9a2cb7f14a68437#python3Packages.music-assistant-models
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/vc8ylkk9my5l37jlz3y5g8fjvsfqlrz6-python3.13-music-assistant-models-1.1.58
-ls -la /nix/store/vc8ylkk9my5l37jlz3y5g8fjvsfqlrz6-python3.13-music-assistant-models-1.1.58/bin
+ls -la /nix/store/jhjjpdz7120bm2n21s6p3g3fik6z7y06-python3.13-music-assistant-models-1.1.60
+ls -la /nix/store/jhjjpdz7120bm2n21s6p3g3fik6z7y06-python3.13-music-assistant-models-1.1.60/bin
 ```
 ---
 
@@ -98,7 +98,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review`
-Commit: `7a3a43c66f48d24d6b22f8adc1907e159de182e6`
+Commit: `7aae17ace583168ee0ec5d20e9a2cb7f14a68437`
 
 ---
 ### `x86_64-linux`

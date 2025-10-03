@@ -1,15 +1,15 @@
-From: "smelc" <smelc@users.noreply.github.com>
+From: "berybin" <berybin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ubelt: 1.3.6 -> 1.3.7
-Date: Wed, 17 Sep 2025 09:47:26 +0000
-Message-ID: <417891.c3302193210@nixpkgs.nixlore.dev>
-In-Reply-To: <417891@nixpkgs.nixlore.dev>
-References: <417891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: fix footprints to reference 3D models using the .stpZ extension instead of .step
+Date: Fri, 03 Oct 2025 01:53:34 +0000
+Message-ID: <417999.closed.1759456414@nixpkgs.nixlore.dev>
+In-Reply-To: <417999@nixpkgs.nixlore.dev>
+References: <417999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417891#issuecomment-3302193210
-X-GitHub-Login: smelc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417999
+X-GitHub-Login: berybin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @SuperSandro2000 :heart:
+Closed without merging.

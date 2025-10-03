@@ -1,15 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "cactushydrocodone" <cactushydrocodone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beef: init at 0.43.5
-Date: Thu, 18 Sep 2025 20:40:14 +0000
-Message-ID: <344933.closed.1758228014@nixpkgs.nixlore.dev>
-In-Reply-To: <344933@nixpkgs.nixlore.dev>
-References: <344933@nixpkgs.nixlore.dev>
+Subject: Re: github-desktop login is broken
+Date: Fri, 03 Oct 2025 18:49:11 +0000
+Message-ID: <344911.c3366844763@nixpkgs.nixlore.dev>
+In-Reply-To: <344911@nixpkgs.nixlore.dev>
+References: <344911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344933
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344911#issuecomment-3366844763
+X-GitHub-Login: cactushydrocodone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I found the solution to my problem.
+> 
+> I set the xdg's mime with a systemd user script to chromium browser. Discord used to hijack http and https mimes. Now I can open any website links without issues from any application.
+
+Could you post your solution here? Would love to have a workaround for this....

@@ -1,25 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "bmrips" <bmrips@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autobase: init at 7.7.0
-Date: Fri, 26 Sep 2025 15:46:43 +0000
-Message-ID: <403638.c3339293195@nixpkgs.nixlore.dev>
-In-Reply-To: <403638@nixpkgs.nixlore.dev>
-References: <403638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fzf-tab-completion: init at 0-unstable-2026-01-31
+Date: Sat, 04 Oct 2025 06:58:17 +0000
+Message-ID: <403580.c3367974249@nixpkgs.nixlore.dev>
+In-Reply-To: <403580@nixpkgs.nixlore.dev>
+References: <403580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403638#issuecomment-3339293195
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403580#issuecomment-3367974249
+X-GitHub-Login: bmrips
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the reasoning behind packaging this and other similar components is explained in [this comment](https://github.com/NixOS/nixpkgs/pull/404422#issuecomment-2862153786), which was perhaps a bit too hopeful at the time.
-
-I agree with you that these libraries aren't providing any value at the moment and we haven't gotten to making them work together, so feel free to drop it if you think that's the best course of action.
-
-We can re-introduce them later after we figure out how to properly compose them (if that's even needed at all).
-
-Here are the other packages from the same project (`Hypermachines`) that you can also drop:
-- corestore
-- hyperblobs
-- hypercore
-- hyperswarm
+@phanirithvij From my point of view, the PR is complete. Do you think it is ready to be merged?

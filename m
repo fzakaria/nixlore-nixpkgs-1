@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Blender: Disable assert abort as is expected in blender release builds.
-Date: Thu, 18 Sep 2025 14:10:19 +0000
-Message-ID: <385913.c3307683015@nixpkgs.nixlore.dev>
-In-Reply-To: <385913@nixpkgs.nixlore.dev>
-References: <385913@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_samba_4.20.4_=E2=86=92_4.21.4?=
+Date: Sat, 04 Oct 2025 15:20:02 +0000
+Message-ID: <385564.c3368338158@nixpkgs.nixlore.dev>
+In-Reply-To: <385564@nixpkgs.nixlore.dev>
+References: <385564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385913#issuecomment-3307683015
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385564#issuecomment-3368338158
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI https://github.com/NixOS/nixpkgs/pull/443142 changes to defer to `blender_release.cmake`.
+- [samba: 4.20.8 -> 4.22.3](https://github.com/NixOS/nixpkgs/commit/9ef8e5d463302408da7860ef2f445836a72fff79)

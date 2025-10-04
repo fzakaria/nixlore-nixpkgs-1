@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libkrun-efi: init at 1.15.1, krunkit: init at 1.0.0 (Supersedes #416870)
-Date: Wed, 01 Oct 2025 07:42:33 +0000
-Message-ID: <417062.c3355145837@nixpkgs.nixlore.dev>
-In-Reply-To: <417062@nixpkgs.nixlore.dev>
-References: <417062@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_agda_2.7.0.1_=E2=86=92_2.8.0-rc3?=
+Date: Sat, 04 Oct 2025 14:39:21 +0000
+Message-ID: <417293.closed.1759588761@nixpkgs.nixlore.dev>
+In-Reply-To: <417293@nixpkgs.nixlore.dev>
+References: <417293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417062#issuecomment-3355145837
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417293
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just checking: the commits are attributed to an email address that's not associated with your GitHub account. Is that intentional?
+Closed.

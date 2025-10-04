@@ -1,27 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] navidrome: introduce plugin infrastructure
-Date: Wed, 01 Oct 2025 08:55:40 +0000
-Message-ID: <424464.rc2393897826@nixpkgs.nixlore.dev>
-In-Reply-To: <424464@nixpkgs.nixlore.dev>
-References: <424464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foks: init at 0.1.7
+Date: Sat, 04 Oct 2025 13:16:29 +0000
+Message-ID: <424406.rc2403970556@nixpkgs.nixlore.dev>
+In-Reply-To: <424406.rc2328639225@nixpkgs.nixlore.dev>
+References: <424406@nixpkgs.nixlore.dev> <424406.rc2328639225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r2393897826
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424406#discussion_r2403970556
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10657,12 +10657,12 @@ self: super: with self; {
+> diff --git a/pkgs/by-name/fo/foks/package.nix b/pkgs/by-name/fo/foks/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
->  
->    openaiauth = callPackage ../development/python-modules/openaiauth { };
->  
-> -  openai-agents = callPackage ../development/python-modules/openai-agents { };
-> -
->    openant = callPackage ../development/python-modules/openant { };
->  
->    openapi-core = callPackage ../development/python-modules/openapi-core { };
+> +    hash = "sha256-BeDhq+963G7OA164HcBJ8njfwPhRbMxPuckk7V538WI=";
+> +  };
+> +
+> +  vendorHash = "sha256-8/SVOWMoCfeiuH2As2cC/HLRs1WQIQ4/Ko1olXDq6bo=";
+> +
+> +  postPatch = ''
+> +    cd ./server/web/templates
+> +    ${templFoks}/bin/templ generate
 
-This change is unrelated to your PR, please remove it from the changeset.
+CC @terrorbyte

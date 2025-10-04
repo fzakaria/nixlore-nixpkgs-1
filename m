@@ -1,19 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] klassy: init at 6.4.breeze6.4.0
-Date: Sat, 04 Oct 2025 04:37:56 +0000
-Message-ID: <318772.r3301557318@nixpkgs.nixlore.dev>
+Date: Sat, 04 Oct 2025 09:45:38 +0000
+Message-ID: <318772.c3368076861@nixpkgs.nixlore.dev>
 In-Reply-To: <318772@nixpkgs.nixlore.dev>
 References: <318772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318772#pullrequestreview-3301557318
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318772#issuecomment-3368076861
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've been using it for a while now, works for both 6.3, and 6.4 with these changes! :)
-
-Reviewed-by: andre4ik3 <andre4ik3@users.noreply.github.com>
+Just removed the Qt 5 variant since Plasma 5 has already been :crab:'d in 25.11, which does make my life a lot easier

@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] photoprism: 250321-57590c48b -> 250426-27ec7a128
-Date: Thu, 02 Oct 2025 18:59:22 +0000
-Message-ID: <407100.merged.1759431562@nixpkgs.nixlore.dev>
-In-Reply-To: <407100@nixpkgs.nixlore.dev>
-References: <407100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nix-prefetch-scripts: add nix-prefetch-fossil
+Date: Sat, 04 Oct 2025 08:43:31 +0000
+Message-ID: <407091.c3368030837@nixpkgs.nixlore.dev>
+In-Reply-To: <407091@nixpkgs.nixlore.dev>
+References: <407091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407100
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407091#issuecomment-3368030837
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afd64ceb0a6525bebcffec8c3e1b969d43cb7063.
+@toastal addressed your comments, let me know what you think.

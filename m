@@ -1,15 +1,186 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "sparky3387" <sparky3387@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-applet-caffeine: init at 2025-09-29
-Date: Thu, 02 Oct 2025 16:03:14 +0000
-Message-ID: <418845.merged.1759420994@nixpkgs.nixlore.dev>
-In-Reply-To: <418845@nixpkgs.nixlore.dev>
-References: <418845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.13
+Date: Sat, 04 Oct 2025 11:38:28 +0000
+Message-ID: <418703.c3368150758@nixpkgs.nixlore.dev>
+In-Reply-To: <418703@nixpkgs.nixlore.dev>
+References: <418703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418845
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418703#issuecomment-3368150758
+X-GitHub-Login: sparky3387
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dfebf18e7c9ca1c5b3077141e9b2ca52c9d03d2.
+Can you update your pull request to latest version please?
+
+```
+{
+  lib,
+  stdenv,
+  fetchurl,
+  fetchFromGitHub,
+  rustPlatform,
+
+  pkg-config,
+  makeBinaryWrapper,
+  desktop-file-utils,
+  librsvg,
+
+  openssl,
+  glib,
+  gtk3,
+
+  libayatana-appindicator,
+  jellyfin-ffmpeg, # stremio docs: "We use a specific version of ffmpeg-jellyfin"
+  nodejs,
+}:
+let
+  # if updating this package, make sure this matches
+  # the version specified in Cargo.toml's package.metadata.server
+  server = fetchurl rec {
+    pname = "stremio-server";
+    version = "4.20.12";
+    url = "https://dl.strem.io/server/v${version}/desktop/server.js";
+    hash = "sha256-P6X0RCAPgXayiMmhr5tvuuioj379XsWrY0rEdKf4cpM=";
+    meta.license = lib.licenses.unfree;
+  };
+  os = if stdenv.hostPlatform.isDarwin then "macos" else stdenv.hostPlatform.parsed.kernel.name;
+in
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "stremio-service";
+  version = "0.1.14";
+
+  src = fetchFromGitHub {
+    owner = "Stremio";
+    repo = "stremio-service";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-4obaXigimKb32rNSxuVkWa4VDMnia34I8X4Hk+/ViM8=";
+  };
+
+  nativeBuildInputs = [
+    pkg-config
+    makeBinaryWrapper
+    desktop-file-utils
+    librsvg
+  ];
+  buildInputs = [
+    openssl
+    gtk3.dev
+    glib
+  ];
+
+  cargoHash = "sha256-tcYog6F9budMedzF/EtoNt6xyQDO+QOQyY2+4UpI0B4=";
+  buildFeatures = [
+    "offline-build"
+    "bundled"
+  ];
+
+  postPatch = ''
+    # fix desktop file path
+    substituteInPlace ./src/constants.rs \
+      --replace-fail "/usr/share/applications" "${placeholder "out"}/share/applications";
+  '';
+
+  preBuild = ''
+    # run pre-build checks
+    # check for server.js version mismatch
+    server_version=$(sed -n '/package.metadata.server/,$p' Cargo.toml | grep -m 1 'version =' | awk -F'"' '{print $2}');
+    if [ "$server_version" != "v${server.version}" ]; then
+      echo "Server version mismatch: expected $server_version, got v${server.version}"
+      exit 1
+    fi
+
+    # replace binary nodejs/ffmpeg with symlinks to the system versions
+    rm -rf ./resources/bin/${os}/{ffmpeg,ffprobe,stremio-runtime}
+    ln -s ${jellyfin-ffmpeg}/bin/ffmpeg ./resources/bin/${os}/ffmpeg
+    ln -s ${jellyfin-ffmpeg}/bin/ffprobe ./resources/bin/${os}/ffprobe
+    ln -s ${nodejs}/bin/node ./resources/bin/${os}/stremio-runtime
+
+    # create server.js symlink and server_version.txt
+    ln -s ${server} ./resources/bin/${os}/server.js
+    echo "v${server.version}" > ./resources/bin/${os}/server_version.txt
+  '';
+
+  dontCargoInstall = true;
+  installPhase =
+    let
+      cargoTarget = stdenv.hostPlatform.rust.cargoShortTarget;
+    in
+    ''
+      runHook preInstall
+
+      # install desktop/icon files
+      mkdir -p $out/share/{applications,metainfo}
+      install -Dm 644 \
+        ./resources/com.stremio.service.desktop \
+        $out/share/applications/com.stremio.service.desktop;
+      install -Dm 644 \
+        ./resources/com.stremio.service.metainfo.xml \
+        $out/share/metainfo/com.stremio.service.metainfo.xml;
+      install -Dm 644 \
+        ./resources/com.stremio.service.svg \
+        $out/share/icons/hicolor/scalable/apps/com.stremio.service.svg;
+
+      # render non-scalable icons
+      for size in 16 32 64 128 256; do
+        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+        rsvg-convert \
+          -w $size -h $size \
+          ./resources/com.stremio.service.svg \
+          -o $out/share/icons/hicolor/"$size"x"$size"/apps/com.stremio.service.png
+      done
+
+      # patch desktop file
+      desktop-file-edit \
+        --set-key="Exec" --set-value="stremio-service" \
+        --set-key="TryExec" --set-value="stremio-service" \
+        $out/share/applications/com.stremio.service.desktop
+
+      # install data directory (/share/stremio-service)
+      mkdir -p $out/{bin,share/stremio-service}
+      cp -r ./resources/bin/${os}/* $out/share/stremio-service
+      install -Dm 755 \
+        ./target/${cargoTarget}/release/stremio-service \
+        $out/share/stremio-service/stremio-service;
+      install -Dm 644 ./LICENSE.md $out/share/stremio-service/LICENSE.md;
+
+      # create /bin wrapper
+      makeBinaryWrapper \
+        $out/share/stremio-service/stremio-service \
+        $out/bin/stremio-service \
+        --add-flags "--skip-updater" \
+        --set NODE_ENV production \
+        --prefix LD_LIBRARY_PATH : "${
+          lib.makeLibraryPath [
+            libayatana-appindicator
+          ]
+        }";
+
+      runHook postInstall
+    '';
+
+  checkFlags = [
+    # failing
+    "--skip=copyright"
+  ];
+
+  passthru = {
+    inherit server;
+  };
+
+  meta = {
+    mainProgram = "stremio-service";
+    description = "Modern media center that gives you the freedom to watch everything you want (Service only)";
+    homepage = "https://www.stremio.com/";
+    license = with lib.licenses; [
+      gpl2Only
+      unfree # server.js is unfree
+    ];
+    maintainers = with lib.maintainers; [
+      griffi-gh
+    ];
+    platforms = with lib.platforms; linux ++ darwin;
+  };
+})
+```

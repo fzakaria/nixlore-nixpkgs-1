@@ -1,13 +1,13 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] delugia-code: init at v2404.23
-Date: Sun, 28 Sep 2025 07:14:53 +0000
-Message-ID: <389348.rc2384785720@nixpkgs.nixlore.dev>
-In-Reply-To: <389348.patch.226872e2a4f8@nixpkgs.nixlore.dev>
-References: <389348@nixpkgs.nixlore.dev> <389348.patch.226872e2a4f8@nixpkgs.nixlore.dev>
+Date: Sat, 04 Oct 2025 21:19:35 +0000
+Message-ID: <389348.rc2404172326@nixpkgs.nixlore.dev>
+In-Reply-To: <389348.rc2384785720@nixpkgs.nixlore.dev>
+References: <389348@nixpkgs.nixlore.dev> <389348.rc2384785720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389348#discussion_r2384785720
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389348#discussion_r2404172326
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = [ lib.maintainers.evythedemon ];
 > +    platforms = lib.platforms.all;
 
-Does not seem to build on darwin https://github.com/qweered/nixpkgs-review-gha/actions/runs/18070841154/job/51420379486
+i don't really understand the error. it complains about some url being gone. not sure this is specific to darwin, nor that there's anything wrong with the `package.nix`. i just tested it again and it still works on NixOS

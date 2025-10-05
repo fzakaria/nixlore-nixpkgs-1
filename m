@@ -1,19 +1,22 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/chromium: simple option to install chromium system-wide
-Date: Sun, 05 Oct 2025 08:46:50 +0000
-Message-ID: <394028.c3368870518@nixpkgs.nixlore.dev>
-In-Reply-To: <394028@nixpkgs.nixlore.dev>
-References: <394028@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2025 09:19:30 +0000
+Message-ID: <394028.rc2404377803@nixpkgs.nixlore.dev>
+In-Reply-To: <394028.patch.d2a134d5ca6b@nixpkgs.nixlore.dev>
+References: <394028@nixpkgs.nixlore.dev> <394028.patch.d2a134d5ca6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394028#issuecomment-3368870518
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394028#discussion_r2404377803
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Per my prior review, https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2511.section.md still needs to be updated.
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -26,6 +26,8 @@
 > 
-> That aside, since none of the options are renamed, and the old behavior is preserved as @networkException requested by setting the default `package` to `null`, there should be no breaking changes. Happy to approve this once the release notes are updated.
+> +- Chrome/Chromium and their derived browsers are now made available as [programs.chromium](#opt-programs.chromium) along with several configuration options.
 
-Hello eclaire, I hope I'm not making any mistakes with the release notes entry. Please let me know if there's anything else to do. :)
+```suggestion
+- Chrome/Chromium and their derived browsers can now be installed by setting [programs.chromium.package](#opt-programs.chromium.package).
+```

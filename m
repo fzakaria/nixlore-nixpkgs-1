@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs-lib.formats: add mkStructuredType
-Date: Sun, 05 Oct 2025 14:25:18 +0000
-Message-ID: <372501.c3369094519@nixpkgs.nixlore.dev>
-In-Reply-To: <372501@nixpkgs.nixlore.dev>
-References: <372501@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2025 14:35:24 +0000
+Message-ID: <372501.rc2404513920@nixpkgs.nixlore.dev>
+In-Reply-To: <372501.rc2404499474@nixpkgs.nixlore.dev>
+References: <372501@nixpkgs.nixlore.dev> <372501.rc2404499474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372501#issuecomment-3369094519
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372501#discussion_r2404513920
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nvm, I just saw that nullability just moved from `baseType` into `valueType`.
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -126,27 +126,42 @@ optionalAttrs allowAliases aliases
+>  
+>    php = (import ./formats/php/default.nix { inherit lib pkgs; }).format;
+>  
+> +  /*
+> +    Creates a structured value type suitable for serialization formats.
+> +
+> +    Parameters:
+> +    - typeName: String describing the format (e.g. "JSON", "YAML", "XML")
+
+https://github.com/NixOS/nixpkgs/pull/448871

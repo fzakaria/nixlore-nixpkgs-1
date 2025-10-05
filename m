@@ -1,13 +1,13 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/perses: init
-Date: Sat, 04 Oct 2025 16:03:44 +0000
-Message-ID: <411771.rc2404068469@nixpkgs.nixlore.dev>
+Date: Sun, 05 Oct 2025 07:33:34 +0000
+Message-ID: <411771.rc2404330937@nixpkgs.nixlore.dev>
 In-Reply-To: <411771.rc2400404690@nixpkgs.nixlore.dev>
 References: <411771@nixpkgs.nixlore.dev> <411771.rc2400404690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#discussion_r2404068469
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#discussion_r2404330937
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      type = types.str;
 > +      default = "";
 
-see https://github.com/NixOS/nixpkgs/pull/411771#discussion_r2384123606
+Maybe a comment could be added to the description, explaining the default?

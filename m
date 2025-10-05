@@ -1,20 +1,15 @@
-From: "acuteaangle" <acuteaangle@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pigg
-Date: Thu, 18 Sep 2025 17:16:08 +0000
-Message-ID: <332740.c3308642420@nixpkgs.nixlore.dev>
-In-Reply-To: <332740@nixpkgs.nixlore.dev>
-References: <332740@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: mention nixf-tidy in contributing guide
+Date: Sun, 05 Oct 2025 08:59:48 +0000
+Message-ID: <332695.closed.1759654788@nixpkgs.nixlore.dev>
+In-Reply-To: <332695@nixpkgs.nixlore.dev>
+References: <332695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332740#issuecomment-3308642420
-X-GitHub-Login: acuteaangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nixpkgs is no longer accepting package requests via Issues
-
-Excuse me, what?
-Did I miss the discussion on this somewhere?
-
-A package request existing is the primary tool I use to know whether it is worth polishing up the packages I have made for personal use for Nixpkgs.
+Closed.

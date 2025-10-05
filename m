@@ -1,17 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pass index to submodule if using listOf
-Date: Fri, 03 Oct 2025 19:34:20 +0000
-Message-ID: <356194.c3366971568@nixpkgs.nixlore.dev>
-In-Reply-To: <356194@nixpkgs.nixlore.dev>
-References: <356194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ipa: Add default and fallback shell
+Date: Sun, 05 Oct 2025 19:55:33 +0000
+Message-ID: <356269.r3302520005@nixpkgs.nixlore.dev>
+In-Reply-To: <356269@nixpkgs.nixlore.dev>
+References: <356269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356194#issuecomment-3366971568
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356269#pullrequestreview-3302520005
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomeon not sure if you have seen this pr: https://github.com/NixOS/nixpkgs/pull/445774
+Approved.
 
-Forgot to link it to this issue.
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>

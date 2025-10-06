@@ -1,28 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gz-tools: set setup-hook for plugins; sdformat: init at 16.1.0
-Date: Sun, 07 Sep 2025 02:02:30 +0000
-Message-ID: <432526.rc2328440628@nixpkgs.nixlore.dev>
-In-Reply-To: <432526.patch.a247a53e0bd2@nixpkgs.nixlore.dev>
-References: <432526@nixpkgs.nixlore.dev> <432526.patch.a247a53e0bd2@nixpkgs.nixlore.dev>
+Subject: Re: Restic doesn't break stale locks
+Date: Mon, 06 Oct 2025 12:09:36 +0000
+Message-ID: <267690.c3371326889@nixpkgs.nixlore.dev>
+In-Reply-To: <267690@nixpkgs.nixlore.dev>
+References: <267690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432526#discussion_r2328440628
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267690#issuecomment-3371326889
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250907020230.yi0TjyzoIPtP4RAC2LB0KyvScy1fL7nFBvI6Cw0crn0@z>
 
-> diff --git a/pkgs/by-name/sd/sdformat/package.nix b/pkgs/by-name/sd/sdformat/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  cmakeFlags = [
-> +    "-DUSE_INTERNAL_URDF=ON"
-> +    "-DBUILD_TESTING=ON"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Simulation Description Format (SDF) parser and description files";
-> +    homepage = "http://sdformat.org/";
+My restic backups break every now and then because stale lock files are around, perhaps from an unexpected container/VM reboot.
 
-Huh, I guess this doesn't support https
+Other restic processs are no problem because in NixOS restic is run in dedicated systemd services.

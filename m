@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docuseal: init at 2.1.7
-Date: Mon, 29 Sep 2025 22:46:30 +0000
-Message-ID: <266880.c3349299942@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 16:41:34 +0000
+Message-ID: <266880.r3305937360@nixpkgs.nixlore.dev>
 In-Reply-To: <266880@nixpkgs.nixlore.dev>
 References: <266880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880#issuecomment-3349299942
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880#pullrequestreview-3305937360
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey @MatthewCroughan would you please be so kind a review this again?
+Changes requested.
+
+This is looking great, sorry it took so long to review, can you update to 2.1.7 which is the latest upstream release and see that tests pass?

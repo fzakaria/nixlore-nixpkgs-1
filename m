@@ -1,17 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docuseal: init at 2.1.7
-Date: Mon, 06 Oct 2025 16:41:34 +0000
-Message-ID: <266880.r3305937360@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 22:27:00 +0000
+Message-ID: <266880.c3374475924@nixpkgs.nixlore.dev>
 In-Reply-To: <266880@nixpkgs.nixlore.dev>
 References: <266880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880#pullrequestreview-3305937360
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880#issuecomment-3374475924
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@MatthewCroughan  because there is a new dependency in `2.0.1`... i decided to first commit it so you could review it better. the new `wrapProgram` is not ideal, but i see no alternative way currently.
 
-This is looking great, sorry it took so long to review, can you update to 2.1.7 which is the latest upstream release and see that tests pass?
+I will squash it if you confirm the changes. And then we can merge them.

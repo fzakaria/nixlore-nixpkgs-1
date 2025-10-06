@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-ext-applet-external-monitor-brightness: init at 0.0.1-unstable-2025-08-05
-Date: Thu, 02 Oct 2025 16:02:53 +0000
-Message-ID: <421030.merged.1759420973@nixpkgs.nixlore.dev>
-In-Reply-To: <421030@nixpkgs.nixlore.dev>
-References: <421030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: 6.1.7 -> 7.7.5
+Date: Mon, 06 Oct 2025 17:11:38 +0000
+Message-ID: <420698.c3372903369@nixpkgs.nixlore.dev>
+In-Reply-To: <420698@nixpkgs.nixlore.dev>
+References: <420698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421030
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420698#issuecomment-3372903369
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79306bc30db097442702e8adacce28493120200f.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/447776.

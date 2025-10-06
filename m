@@ -1,19 +1,15 @@
-From: "Michal-Atlas" <Michal-Atlas@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lem: init at 2.2.0
-Date: Fri, 03 Oct 2025 19:06:42 +0000
-Message-ID: <409769.c3366886372@nixpkgs.nixlore.dev>
-In-Reply-To: <409769@nixpkgs.nixlore.dev>
-References: <409769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp3Plugins.resynthesizer3: init at 3.0
+Date: Mon, 06 Oct 2025 18:49:55 +0000
+Message-ID: <409962.c3373370655@nixpkgs.nixlore.dev>
+In-Reply-To: <409962@nixpkgs.nixlore.dev>
+References: <409962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409769#issuecomment-3366886372
-X-GitHub-Login: Michal-Atlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409962#issuecomment-3373370655
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought this [functional Lem flake](https://github.com/Michal-Atlas/lem-flake) might interest you. It `nix run`s lem 2.2.0 in SDL2 and Ncurses mode.
-
-Tried to make it as simple as possible, it's honestly a bit hacked together but it works well and you can install extra packages into Lem's environment after the fact since that's required to "install extensions" into it.
-
-Hope it helps, I might have a crack at a nixpkgs version later.
+I realized some of the entries in the `menu:` comment were incorrect, I forced push a corrected list.

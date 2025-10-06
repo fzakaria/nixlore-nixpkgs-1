@@ -1,19 +1,16 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/mautrix-whatsapp: broken config generation
-Date: Mon, 22 Sep 2025 14:35:22 +0000
-Message-ID: <407670.c3319443036@nixpkgs.nixlore.dev>
-In-Reply-To: <407670@nixpkgs.nixlore.dev>
-References: <407670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
+Date: Mon, 06 Oct 2025 08:36:30 +0000
+Message-ID: <407738.c3370501690@nixpkgs.nixlore.dev>
+In-Reply-To: <407738@nixpkgs.nixlore.dev>
+References: <407738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407670#issuecomment-3319443036
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#issuecomment-3370501690
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I just found this issue.
-
-The config fix (thanks a lot @Kabbone ) should be backported, since a mautrix-whatsapp package update was backported which broke the module.
-
-See https://github.com/NixOS/nixpkgs/pull/420722#issuecomment-3314821789 and the later comments for more details.
+Now that `llvmPackages` is at `21` in `master` it also broke `cvise`. Proposed a workaround as:
+- https://github.com/NixOS/nixpkgs/pull/445714

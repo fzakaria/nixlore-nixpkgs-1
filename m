@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: Add meta.sourceProvenance requirement
-Date: Fri, 03 Oct 2025 18:34:22 +0000
-Message-ID: <425478.merged.1759516462@nixpkgs.nixlore.dev>
-In-Reply-To: <425478@nixpkgs.nixlore.dev>
-References: <425478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tt-rss-plugin-markasread: init at 2022-07-05
+Date: Mon, 06 Oct 2025 15:33:33 +0000
+Message-ID: <425189.c3372333715@nixpkgs.nixlore.dev>
+In-Reply-To: <425189@nixpkgs.nixlore.dev>
+References: <425189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425478
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425189#issuecomment-3372333715
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d2ec70aba635d8906409d683154d9013d929a41.
+closing because [tt-rss was removed](https://github.com/NixOS/nixpkgs/pull/448401)

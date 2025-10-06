@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anarch: fix and enable strictDeps build
-Date: Mon, 06 Oct 2025 11:16:37 +0000
-Message-ID: <412487.rc2405763318@nixpkgs.nixlore.dev>
+Date: Mon, 06 Oct 2025 14:41:51 +0000
+Message-ID: <412487.rc2406739674@nixpkgs.nixlore.dev>
 In-Reply-To: <412487.rc2118166154@nixpkgs.nixlore.dev>
 References: <412487@nixpkgs.nixlore.dev> <412487.rc2118166154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412487#discussion_r2405763318
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412487#discussion_r2406739674
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,9 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    SDL2
 
-Using `sdl2-config` of the build platform is error-prone, since it provides the location of the build platform libraries, not the cross libraries.
-For example
-```
-$ sdl2-config --libs
--L/nix/store/abm8r4b23958zn5l0isnqb0xy1z20q8y-sdl2-compat-2.32.56/lib -lSDL2
-```
+You're right, thanks for explaining.
+
+TIL that dev outputs of `buildInputs` [use build machine shebangs](https://github.com/NixOS/nixpkgs/blob/2f39ef8220975e4d3f1545ea1fdb19033feb8cc9/pkgs/build-support/setup-hooks/patch-shebangs.sh#L163). This was unclear to me beforehand.

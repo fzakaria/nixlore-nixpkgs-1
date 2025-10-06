@@ -1,29 +1,22 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow customizing fetchurl hashedMirrors
-Date: Thu, 25 Sep 2025 09:20:32 +0000
-Message-ID: <409010.rc2378397065@nixpkgs.nixlore.dev>
-In-Reply-To: <409010.rc2373671668@nixpkgs.nixlore.dev>
-References: <409010@nixpkgs.nixlore.dev> <409010.rc2373671668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpng: add a hook for libpng-config users
+Date: Mon, 06 Oct 2025 11:22:42 +0000
+Message-ID: <408783.rc2405797107@nixpkgs.nixlore.dev>
+In-Reply-To: <408783.rc2169807442@nixpkgs.nixlore.dev>
+References: <408783@nixpkgs.nixlore.dev> <408783.rc2169807442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409010#discussion_r2378397065
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408783#discussion_r2405797107
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-> @@ -7,12 +7,10 @@
-> [...]
->    cacert ? null,
->    rewriteURL,
-> +  mirrors,
->  }:
->  
->  let
-> -
-> -  mirrors = import ./mirrors.nix;
+> diff --git a/pkgs/development/libraries/libpng/setup-hook.sh b/pkgs/development/libraries/libpng/setup-hook.sh
+> @@ -0,0 +1,4 @@
+> +libpngConfigToPATH() {
+> +    PATH="@dev@/bin:$PATH"
+> +}
+> +postHooks+=(libpngConfigToPATH)
 
-> Hopefully nobody did that, but if they did it's a free good error message, and at the same time prevents people from trying to make mirror://hashedMirrors/... work.
-
-Unless I'm missing something, this change would have no effect on `mirror://hashedMirrors`; we would have to separate the two entirely (which I'm in favor of).
+No, adding `libpng` to `nativeBuildInputs` would be counterproductive, since then the `libpng-config` will be for the build platform.

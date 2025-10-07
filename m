@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wallpaper-engine-kde-plugin (for both Plasma 5 and Plasma 6)
-Date: Thu, 18 Sep 2025 16:15:00 +0000
-Message-ID: <330926.closed.1758212100@nixpkgs.nixlore.dev>
-In-Reply-To: <330926@nixpkgs.nixlore.dev>
-References: <330926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: fix stop behavior
+Date: Tue, 07 Oct 2025 07:10:01 +0000
+Message-ID: <330574.c3375500775@nixpkgs.nixlore.dev>
+In-Reply-To: <330574@nixpkgs.nixlore.dev>
+References: <330574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330926
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330574#issuecomment-3375500775
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+May revisit later.

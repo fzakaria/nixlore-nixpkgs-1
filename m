@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] buildPythonPackage: Enable direct attribute overriding via overrideAttrs (the non-staging ones)
-Date: Sun, 05 Oct 2025 01:20:55 +0000
-Message-ID: <376372.merged.1759627255@nixpkgs.nixlore.dev>
-In-Reply-To: <376372@nixpkgs.nixlore.dev>
-References: <376372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wike: fix gnome shell search integration
+Date: Tue, 07 Oct 2025 20:30:13 +0000
+Message-ID: <376292.closed.1759869013@nixpkgs.nixlore.dev>
+In-Reply-To: <376292@nixpkgs.nixlore.dev>
+References: <376292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376372
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376292
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbeacf1b40207b74fede8a8f97a7d6bcf8beee67.
+Closed without merging.

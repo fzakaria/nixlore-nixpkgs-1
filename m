@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
-Date: Fri, 03 Oct 2025 23:36:50 +0000
-Message-ID: <332296.rc2403575797@nixpkgs.nixlore.dev>
-In-Reply-To: <332296.rc2219960992@nixpkgs.nixlore.dev>
-References: <332296@nixpkgs.nixlore.dev> <332296.rc2219960992@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 02:30:47 +0000
+Message-ID: <332296.rc2409164752@nixpkgs.nixlore.dev>
+In-Reply-To: <332296.rc2403575516@nixpkgs.nixlore.dev>
+References: <332296@nixpkgs.nixlore.dev> <332296.rc2403575516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r2403575797
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r2409164752
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
-> @@ -0,0 +1,227 @@
+> diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
+> @@ -0,0 +1,111 @@
 > [...]
-> +        path = [
-> +          pkgs.ipset
-> +          pkgs.iptables
-> +        ];
-> +      };
+> +    libnetfilter_queue
+> +    libnfnetlink
+> +  ];
 > +
-> +      # Sync with: src/web/otbr-web.service.in
-> +      otbr-web = {
+> +  postInstall = ''
+> +    mkdir -p $out/bin
+> +    echo "PWD: "$(pwd)
+> +    echo "SRC: ${src}"
 
-bump
+Fixed, pushed fixup commits that can be rebased when ready

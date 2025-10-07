@@ -1,16 +1,15 @@
-From: "sokai" <sokai@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nocodb: init
-Date: Wed, 01 Oct 2025 11:12:11 +0000
-Message-ID: <378544.c3355839579@nixpkgs.nixlore.dev>
-In-Reply-To: <378544@nixpkgs.nixlore.dev>
-References: <378544@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.python312Packages.pygobject3
+Date: Tue, 07 Oct 2025 04:02:09 +0000
+Message-ID: <378447.c3375106990@nixpkgs.nixlore.dev>
+In-Reply-To: <378447@nixpkgs.nixlore.dev>
+References: <378447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378544#issuecomment-3355839579
-X-GitHub-Login: sokai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378447#issuecomment-3375106990
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_JFYI_ @[nocodb/nocodb](https://github.com/nocodb/nocodb):
-> we no longer have the dev who used to do nix with us. And we plan to remove nix support unfortunately. [ref](https://github.com/nocodb/nocodb/issues/12278#issuecomment-3287988169)
+#449349 fixes this

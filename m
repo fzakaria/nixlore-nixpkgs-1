@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cxxopts: 3.2.1 -> 3.3.1
-Date: Tue, 07 Oct 2025 01:11:11 +0000
-Message-ID: <411129.closed.1759799471@nixpkgs.nixlore.dev>
-In-Reply-To: <411129@nixpkgs.nixlore.dev>
-References: <411129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-ui-server: init at 2.43.2
+Date: Tue, 07 Oct 2025 11:05:32 +0000
+Message-ID: <411164.c3376397142@nixpkgs.nixlore.dev>
+In-Reply-To: <411164@nixpkgs.nixlore.dev>
+References: <411164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411129
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411164#issuecomment-3376397142
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yep, that's it - then the not on here can handle version bumps.

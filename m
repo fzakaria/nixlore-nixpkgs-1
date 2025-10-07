@@ -1,27 +1,17 @@
-From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-nm: patch IPsec strongswan binary path
-Date: Tue, 07 Oct 2025 20:35:20 +0000
-Message-ID: <337447.rc2411841309@nixpkgs.nixlore.dev>
-In-Reply-To: <337447.rc2036707752@nixpkgs.nixlore.dev>
-References: <337447@nixpkgs.nixlore.dev> <337447.rc2036707752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.hardcaml: init at v0.17
+Date: Tue, 07 Oct 2025 22:56:46 +0000
+Message-ID: <337528.c3378975826@nixpkgs.nixlore.dev>
+In-Reply-To: <337528@nixpkgs.nixlore.dev>
+References: <337528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337447#discussion_r2411841309
-X-GitHub-Login: AchmadFathoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337528#issuecomment-3378975826
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/plasma/plasma-nm/default.nix b/pkgs/kde/plasma/plasma-nm/default.nix
-> @@ -6,13 +6,14 @@
-> [...]
->  mkKdeDerivation {
->    pname = "plasma-nm";
->  
->    patches = [
-> -    (replaceVars ./0002-openvpn-binary-path.patch {
-> -      inherit openvpn;
-> +    (replaceVars ./0000-binary-path.patch {
-> +      inherit openvpn strongswan;
+> Hi @jleightcap, is the draft status intendend?
 
-The result of this pr is .so file and `warpPorgram` wont work as in `postFixup` I see in this repo. Do you have more concrete example? Should I use `postPatch` instead?
+correct, I'm picking this back up a year later and its current state is incomplete.

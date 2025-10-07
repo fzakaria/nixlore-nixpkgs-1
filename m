@@ -1,26 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zettlr: 3.4.4 -> 3.6.0
-Date: Mon, 06 Oct 2025 16:42:11 +0000
-Message-ID: <414585.c3372760107@nixpkgs.nixlore.dev>
-In-Reply-To: <414585@nixpkgs.nixlore.dev>
-References: <414585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: add an "extraArgs" option
+Date: Tue, 07 Oct 2025 08:21:45 +0000
+Message-ID: <414825.c3375734408@nixpkgs.nixlore.dev>
+In-Reply-To: <414825@nixpkgs.nixlore.dev>
+References: <414825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414585#issuecomment-3372760107
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414825#issuecomment-3375734408
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello @luftmensch-luftmensch,
-> 
-> There is an issue with formatting that is making the CI fail, it is suggesting to run the following :
-> 
-> ```
->  Please format them by going to the Nixpkgs root directory and running one of:
->   nix-shell --run treefmt
->   nix develop --command treefmt
->   nix fmt
-> ```
-
-Applied suggestion
+PR needs rebasing for it to be mergable; doesn't seem to be much interest though so i'll rather just close it.

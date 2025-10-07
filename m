@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nwjs: process_memory_range.cc(75) read out of range
-Date: Tue, 30 Sep 2025 21:22:57 +0000
-Message-ID: <387111.c3353849673@nixpkgs.nixlore.dev>
-In-Reply-To: <387111@nixpkgs.nixlore.dev>
-References: <387111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: add `CMD` override support to `streamNixShellImage`
+Date: Tue, 07 Oct 2025 17:36:18 +0000
+Message-ID: <387173.c3377894755@nixpkgs.nixlore.dev>
+In-Reply-To: <387173@nixpkgs.nixlore.dev>
+References: <387173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387111#issuecomment-3353849673
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387173#issuecomment-3377894755
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On it.
+@ofborg build nixosTests.docker-tools-nix-shell

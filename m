@@ -1,15 +1,17 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] temporal-ui-server: init at 2.43.2
-Date: Tue, 07 Oct 2025 11:05:32 +0000
-Message-ID: <411164.c3376397142@nixpkgs.nixlore.dev>
+Date: Tue, 07 Oct 2025 15:10:42 +0000
+Message-ID: <411164.c3377366256@nixpkgs.nixlore.dev>
 In-Reply-To: <411164@nixpkgs.nixlore.dev>
 References: <411164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411164#issuecomment-3376397142
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411164#issuecomment-3377366256
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, that's it - then the not on here can handle version bumps.
+> Yep, that's it - then the not on here can handle version bumps.
+
+Thanks. This is now added.

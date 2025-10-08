@@ -1,15 +1,15 @@
-From: "kenshineto" <kenshineto@users.noreply.github.com>
+From: "geodic" <geodic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: The Unofficial Homestuck Collection
-Date: Fri, 26 Sep 2025 02:18:29 +0000
-Message-ID: <368721.closed.1758853109@nixpkgs.nixlore.dev>
-In-Reply-To: <368721@nixpkgs.nixlore.dev>
-References: <368721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networking: make setting up dhcpcd with networkmanager more straightforward
+Date: Wed, 08 Oct 2025 19:44:23 +0000
+Message-ID: <368571.closed.1759952663@nixpkgs.nixlore.dev>
+In-Reply-To: <368571@nixpkgs.nixlore.dev>
+References: <368571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368721
-X-GitHub-Login: kenshineto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368571
+X-GitHub-Login: geodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

@@ -1,15 +1,15 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] by-name: Batch 1 of rev -> tag migration.
-Date: Wed, 08 Oct 2025 21:38:46 +0000
-Message-ID: <397774.closed.1759959526@nixpkgs.nixlore.dev>
-In-Reply-To: <397774@nixpkgs.nixlore.dev>
-References: <397774@nixpkgs.nixlore.dev>
+Subject: Re: Gdk-Message: 16:33:02.145: Unable to load col-resize from the cursor theme
+Date: Wed, 08 Oct 2025 23:35:10 +0000
+Message-ID: <397954.closed.1759966510@nixpkgs.nixlore.dev>
+In-Reply-To: <397954@nixpkgs.nixlore.dev>
+References: <397954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397954
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

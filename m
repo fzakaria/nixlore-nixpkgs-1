@@ -1,12 +1,12 @@
 From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] plasticscm-{theme,client-{core,gui}}: init at 11.0.16.9791
-Date: Wed, 08 Oct 2025 12:17:03 +0000
-Message-ID: <416436.rc2413664419@nixpkgs.nixlore.dev>
-In-Reply-To: <416436.rc2408297228@nixpkgs.nixlore.dev>
-References: <416436@nixpkgs.nixlore.dev> <416436.rc2408297228@nixpkgs.nixlore.dev>
+Date: Wed, 08 Oct 2025 12:19:35 +0000
+Message-ID: <416436.rc2413670695@nixpkgs.nixlore.dev>
+In-Reply-To: <416436.rc2408414021@nixpkgs.nixlore.dev>
+References: <416436@nixpkgs.nixlore.dev> <416436.rc2408414021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416436#discussion_r2413664419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416436#discussion_r2413670695
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/pl/plasticscm-client-core-unwrapped/package.nix b/pkgs/by-name/pl/plasticscm-client-core-unwrapped/package.nix
 > @@ -0,0 +1,54 @@
 > [...]
-> +    cp -r opt usr/{share,bin} $out
+> +  stdenvNoCC,
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "plasticscm-client-core-unwrapped";
+> +  version = "11.0.16.9656";
 > +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://www.plasticscm.com";
-> +    description = "A Software Configuration Management system from Unity that tracks changes to source code and any digital asset over time";
+> +  src = fetchurl {
+> +    url = "https://www.plasticscm.com/plasticrepo/stable/debian/amd64/plasticscm-client-core_${finalAttrs.version}_amd64.deb";
 
-Or even `SCM by Unity for game development`?
+You are probably right. Especially since you have the vision of cleanly representing the debian packages in the unwrapped variants.

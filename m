@@ -1,28 +1,20 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Wed, 08 Oct 2025 10:58:11 +0000
-Message-ID: <380731.c3380970748@nixpkgs.nixlore.dev>
+Date: Wed, 08 Oct 2025 19:08:39 +0000
+Message-ID: <380731.c3382858351@nixpkgs.nixlore.dev>
 In-Reply-To: <380731@nixpkgs.nixlore.dev>
 References: <380731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#issuecomment-3380970748
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#issuecomment-3382858351
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The documentation of the [`virtualisation.podman.dockerSocket.enable`](https://search.nixos.org/options?channel=unstable&query=virtualisation.podman) option states
-> 
-> > Users must be in the `podman` group in order to connect. As with Docker, members of this group can gain root access.
+I just tested it, and it works like a charm with your code : 
+`oct. 08 21:05:23 jonquille beszel-agent[149083]: 2025/10/08 21:05:23 DEBUG Containers data="[0xc000210850 0xc0001143f0 0xc0001b7030 0xc0001b70a0 0xc000210bd0 0xc000390460]"`
 
-Should be reading the documentation more 😂 
-Then something like 
-```nix
-SupplementaryGroups = 
-  lib.optionals config.virtualisation.docker.enable [ "docker" ] ++
-  lib.optionals (config.virtualisation.podman.enable && config.virtualisation.podman.dockerSocket.enable) [ "podman" ];
-```
+I also tested to set `SupplementaryGroups = [ ];` and the value is just ignored in the systemd service, so perfect!
 
-I am not sure how it will behave if the list is empty. @hatch01 maybe you can test it?
-P.S. the snippet above isn't tested in production! tweaks may be needed!
+Just maybe to anticipate, with the pr https://github.com/henrygd/beszel/pull/1153 we will probably have the same issue but for systemd rights.

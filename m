@@ -1,27 +1,29 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] zotero{,-beta}: refactor & update
-Date: Wed, 08 Oct 2025 09:24:27 +0000
-Message-ID: <409474.rc2413198346@nixpkgs.nixlore.dev>
-In-Reply-To: <409474.rc2413195698@nixpkgs.nixlore.dev>
-References: <409474@nixpkgs.nixlore.dev> <409474.rc2413195698@nixpkgs.nixlore.dev>
+Date: Wed, 08 Oct 2025 10:23:00 +0000
+Message-ID: <409474.rc2413380245@nixpkgs.nixlore.dev>
+In-Reply-To: <409474.patch.b51f443dbfd8@nixpkgs.nixlore.dev>
+References: <409474@nixpkgs.nixlore.dev> <409474.patch.b51f443dbfd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409474#discussion_r2413198346
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409474#discussion_r2413380245
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotero-beta/package.nix b/pkgs/by-name/zo/zotero-beta/package.nix
-> @@ -1,131 +1,35 @@
+> diff --git a/pkgs/by-name/zo/zotero-beta/darwin.nix b/pkgs/by-name/zo/zotero-beta/darwin.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> -    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> -    license = licenses.agpl3Only;
-> -    platforms = [ "x86_64-linux" ];
-> -    maintainers = with maintainers; [
-> +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-> +    license = lib.licenses.agpl3Only;
-> +    platforms = [
-> +      "x86_64-linux"
+> +  src,
+> +  meta,
+> +  stdenv,
+> +  fetchurl,
+> +  undmg,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-Nice catch.
+```suggestion
+stdenv.mkDerivation {
+```

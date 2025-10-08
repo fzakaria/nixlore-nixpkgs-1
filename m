@@ -1,27 +1,36 @@
-From: "evysgarden" <evysgarden@users.noreply.github.com>
+From: "sandipndev" <sandipndev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delugia-code: init at v2404.23
-Date: Sat, 04 Oct 2025 21:19:35 +0000
-Message-ID: <389348.rc2404172326@nixpkgs.nixlore.dev>
-In-Reply-To: <389348.rc2384785720@nixpkgs.nixlore.dev>
-References: <389348@nixpkgs.nixlore.dev> <389348.rc2384785720@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation.oci-containers.containers: podman rootless not working
+Date: Wed, 08 Oct 2025 04:01:33 +0000
+Message-ID: <389088.c3379482882@nixpkgs.nixlore.dev>
+In-Reply-To: <389088@nixpkgs.nixlore.dev>
+References: <389088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389348#discussion_r2404172326
-X-GitHub-Login: evysgarden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389088#issuecomment-3379482882
+X-GitHub-Login: sandipndev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/delugia-code/package.nix b/pkgs/by-name/de/delugia-code/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  '';
-> +  meta = {
-> +    description = "Cascadia Code with Nerd Fonts";
-> +    homepage = "https://github.com/adam7/delugia-code";
-> +    changelog = "https://github.com/adam7/delugia-code/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ lib.maintainers.evythedemon ];
-> +    platforms = lib.platforms.all;
+I hopped in this issue, finally this configuration in Nixos worked for me:
+```nix
+virtualisation = {
+  containers.enable = true;
+  podman = {
+    enable = true;
+    dockerCompat = true;
+    defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
+  };
+};
 
-i don't really understand the error. it complains about some url being gone. not sure this is specific to darwin, nor that there's anything wrong with the `package.nix`. i just tested it again and it still works on NixOS
+users.users.<USERNAME> = { # replace `<USERNAME>` with the actual username
+
+  # NOTICE THIS PART
+  subUidRanges = [ { startUid = 100000; count = 65536; } ];
+  subGidRanges = [ { startGid = 100000; count = 65536; } ];
+
+  extraGroups = [
+    "podman"
+  ];
+}
+```

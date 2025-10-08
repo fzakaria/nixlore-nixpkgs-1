@@ -1,17 +1,27 @@
-From: "mjschwenne" <mjschwenne@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vl-convert-python
-Date: Tue, 07 Oct 2025 21:48:43 +0000
-Message-ID: <422253.c3378824699@nixpkgs.nixlore.dev>
-In-Reply-To: <422253@nixpkgs.nixlore.dev>
-References: <422253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] prometheus-mktxp-exporter NixOS module init + mktxp bump
+Date: Wed, 08 Oct 2025 03:34:35 +0000
+Message-ID: <422550.rc2412416263@nixpkgs.nixlore.dev>
+In-Reply-To: <422550.patch.ae74d48e5ea2@nixpkgs.nixlore.dev>
+References: <422550@nixpkgs.nixlore.dev> <422550.patch.ae74d48e5ea2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422253#issuecomment-3378824699
-X-GitHub-Login: mjschwenne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422550#discussion_r2412416263
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would seem that whatever was causing this as been resolved, and the hydra builds are now succeeding starting from August 25th. In my case, I just needed to update the commit nixpkgs was looking at. 
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mktxp.nix b/nixos/modules/services/monitoring/prometheus/exporters/mktxp.nix
+> @@ -0,0 +1,236 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  serviceOpts = {
+> +    # The `mktxp` CLI requires `which` to properly initialize
+> +    # https://github.com/akpw/mktxp/blob/f2299ee5c264bb1a3d1d2bb781a4e63495e9c641/mktxp/cli/options.py#L233
+> +    path = [ pkgs.which ];
 
-I'm not sure if this issue should be closed, but just wanted to share this in case anybody else finds this issue.
+This should probably be added in a wrapper to the package.

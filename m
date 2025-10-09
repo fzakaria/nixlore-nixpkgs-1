@@ -1,13 +1,13 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrypted: init at 0.139.0
-Date: Sun, 05 Oct 2025 19:07:42 +0000
-Message-ID: <404971.closed.1759691262@nixpkgs.nixlore.dev>
-In-Reply-To: <404971@nixpkgs.nixlore.dev>
-References: <404971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild-ng: implement --transfer-mode flag
+Date: Thu, 09 Oct 2025 20:59:00 +0000
+Message-ID: <404789.closed.1760043540@nixpkgs.nixlore.dev>
+In-Reply-To: <404789@nixpkgs.nixlore.dev>
+References: <404789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404971
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404789
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

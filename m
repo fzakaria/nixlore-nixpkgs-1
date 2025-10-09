@@ -1,15 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.cadwyn: init at 5.4.4
-Date: Wed, 08 Oct 2025 17:46:07 +0000
-Message-ID: <393351.c3382599365@nixpkgs.nixlore.dev>
-In-Reply-To: <393351@nixpkgs.nixlore.dev>
-References: <393351@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: improve Package setup hooks
+Date: Thu, 09 Oct 2025 13:29:30 +0000
+Message-ID: <393496.c3385903413@nixpkgs.nixlore.dev>
+In-Reply-To: <393496@nixpkgs.nixlore.dev>
+References: <393496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393351#issuecomment-3382599365
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393496#issuecomment-3385903413
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of #434461
+Is there anything set up to generate documentation from the hooks themselves or is it still based in markdown files that must be edited separately?

@@ -1,19 +1,19 @@
 From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Fri, 10 Oct 2025 13:03:18 +0000
-Message-ID: <421125.r3323064745@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 13:06:48 +0000
+Message-ID: <421125.c3389989441@nixpkgs.nixlore.dev>
 In-Reply-To: <421125@nixpkgs.nixlore.dev>
 References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#pullrequestreview-3323064745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3389989441
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> > Also a general question: shouldn't PURL be copied from src by default in the generic mkDerivation?
+>
+> there is mkDerivation.src and mkDerivation.srcs, For the sake of performance I would like to specify/pass it through only, where i know that it will have an effect and where it is required. Do you see it reasonable to have this for simple derivations like runCommand? I don't
 
-> I implemented all of your optimizations in https://github.com/NixOS/nixpkgs/commit/1f173d017207dc039a1c2494fd88c20d757d864c, however the optimizations leads to infinite recursion everywhere, since maintainers self-reference themself in drv.src, so drv.src.rev == drv.version.
-
-This seems very strange, `version` is fixed, so it shouldn't pose a problem for self-references. But if it doesn't work now, we can fix it later (if ever).
+Derivations without `src`/`srcs` would just not get any PURL set. I just thought we could get GitHub PURLs "for free" for many packages outside Go/Python/Ruby that fetch sources from GitHub.

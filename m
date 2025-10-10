@@ -1,15 +1,15 @@
-From: "AimPizza" <AimPizza@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todo-md-rs: init at 1.0.0
-Date: Wed, 01 Oct 2025 08:58:16 +0000
-Message-ID: <342321.closed.1759309096@nixpkgs.nixlore.dev>
-In-Reply-To: <342321@nixpkgs.nixlore.dev>
-References: <342321@nixpkgs.nixlore.dev>
+Subject: Re: zfxtop is packaged for Darwin, but does not work
+Date: Fri, 10 Oct 2025 08:09:26 +0000
+Message-ID: <342548.closed.1760083766@nixpkgs.nixlore.dev>
+In-Reply-To: <342548@nixpkgs.nixlore.dev>
+References: <342548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342321
-X-GitHub-Login: AimPizza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342548
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

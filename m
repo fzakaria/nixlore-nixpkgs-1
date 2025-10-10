@@ -1,31 +1,22 @@
-From: "pombredanne" <pombredanne@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Fri, 10 Oct 2025 14:59:37 +0000
-Message-ID: <421125.rc2420697291@nixpkgs.nixlore.dev>
-In-Reply-To: <421125.patch.81dc446ee362@nixpkgs.nixlore.dev>
-References: <421125@nixpkgs.nixlore.dev> <421125.patch.81dc446ee362@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 14:59:57 +0000
+Message-ID: <421125.c3390632977@nixpkgs.nixlore.dev>
+In-Reply-To: <421125@nixpkgs.nixlore.dev>
+References: <421125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#discussion_r2420697291
-X-GitHub-Login: pombredanne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3390632977
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -319,3 +319,22 @@ A readonly attribute that concatenates all CPE parts in one string.
-> [...]
-> +
-> +### Package URL {#sec-meta-identifiers-purl}
-> +
-> +[Package URL](https://github.com/package-url/purl-spec) (pURL) is a specification to reliably identify and locate software packages. Through identification of software packages, additional (non-major) use cases are e.g. software license cross-verification via third party databases or initial vulnerability response management. Package URL's default to the mkDerivation.src, as the original consumed software package is the single point of truth.
-> +
-> +#### `meta.identifiers.purlParts` {#var-meta-identifiers-purlParts}
-> +
-> +This attribute contains an attribute set of all parts of the pURL for this package.
+> > > Also a general question: shouldn't PURL be copied from src by default in the generic mkDerivation?
+> > 
+> > 
+> > there is mkDerivation.src and mkDerivation.srcs, For the sake of performance I would like to specify/pass it through only, where i know that it will have an effect and where it is required. Do you see it reasonable to have this for simple derivations like runCommand? I don't
+> 
+> Derivations without `src`/`srcs` would just not get any PURL set. I just thought we could get GitHub PURLs "for free" for many packages outside Go/Python/Ruby that fetch sources from GitHub.
 
-```suggestion
-This attribute contains an attribute set of all parts of the PURL for this package.
-```
-
-The PURL community has spoken and they want to use all uppercase ;)
+@YorikSar ok, i gave it one more try through mkderivation directly. If you think this is a better approach, lets do it

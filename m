@@ -1,15 +1,17 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weylus: unstable-2022-06-07 -> 0.11.4-unstable-2025-02-24; modernize derivation; move to by-name
-Date: Wed, 08 Oct 2025 08:40:53 +0000
-Message-ID: <391603.c3380415119@nixpkgs.nixlore.dev>
-In-Reply-To: <391603@nixpkgs.nixlore.dev>
-References: <391603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/picom: refactor
+Date: Fri, 10 Oct 2025 05:20:33 +0000
+Message-ID: <391600.c3388330190@nixpkgs.nixlore.dev>
+In-Reply-To: <391600@nixpkgs.nixlore.dev>
+References: <391600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391603#issuecomment-3380415119
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391600#issuecomment-3388330190
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KSJ2000 this should already be done, right? Can I close this PR?
+Hi, i know this is a very old PR and its almost messed up now but I'm trying to fix everything. Please let me know if I make any mistakes. I'm a still learner :)
+
+Reviews and feedback is appreciated :))

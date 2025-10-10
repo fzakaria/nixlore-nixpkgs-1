@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot emulate appimages via binfmt
-Date: Mon, 29 Sep 2025 16:01:57 +0000
-Message-ID: <321654.closed.1759161717@nixpkgs.nixlore.dev>
-In-Reply-To: <321654@nixpkgs.nixlore.dev>
-References: <321654@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.linux
+Date: Fri, 10 Oct 2025 17:27:59 +0000
+Message-ID: <321667.c3391390389@nixpkgs.nixlore.dev>
+In-Reply-To: <321667@nixpkgs.nixlore.dev>
+References: <321667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321654
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321667#issuecomment-3391390389
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+It builds for me on master, closing.

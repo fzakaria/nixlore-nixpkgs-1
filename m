@@ -1,16 +1,36 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvmPackages: llvmPackages_19 -> llvmPackages_21
-Date: Mon, 06 Oct 2025 08:36:30 +0000
-Message-ID: <407738.c3370501690@nixpkgs.nixlore.dev>
-In-Reply-To: <407738@nixpkgs.nixlore.dev>
-References: <407738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qsv: enable all features, qsvlite: init
+Date: Fri, 10 Oct 2025 09:40:34 +0000
+Message-ID: <407590.c3389101048@nixpkgs.nixlore.dev>
+In-Reply-To: <407590@nixpkgs.nixlore.dev>
+References: <407590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407738#issuecomment-3370501690
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407590#issuecomment-3389101048
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that `llvmPackages` is at `21` in `master` it also broke `cvise`. Proposed a workaround as:
-- https://github.com/NixOS/nixpkgs/pull/445714
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 407590`
+Commit: `c3c8508e552a31fb0bd26d960e110c82305b1ace`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qsv
+- qsvlite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qsv
+- qsvlite

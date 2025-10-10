@@ -1,21 +1,30 @@
 From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Fri, 10 Oct 2025 08:55:31 +0000
-Message-ID: <421125.c3388956134@nixpkgs.nixlore.dev>
-In-Reply-To: <421125@nixpkgs.nixlore.dev>
-References: <421125@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 09:04:18 +0000
+Message-ID: <421125.rc2419008691@nixpkgs.nixlore.dev>
+In-Reply-To: <421125.rc2416956320@nixpkgs.nixlore.dev>
+References: <421125@nixpkgs.nixlore.dev> <421125.rc2416956320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3388956134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#discussion_r2419008691
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also a general question: shouldn't PURL be copied from `src` by default in the generic mkDerivation?
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -190,7 +185,15 @@ lib.makeOverridable (
+>              "FETCHGIT_HTTP_PROXIES"
+>            ];
+>  
+> -        inherit preferLocalBuild meta allowedRequisites;
+> +        inherit preferLocalBuild allowedRequisites;
+> +
+> +        meta = meta // {
+> +          identifiers.purlParts = {
 
-there is mkDerivation.src and mkDerivation.srcs, For the sake of performance I would like to specify/pass it through only, where i know that it will have an effect and where it is required. Do you see it reasonable to have this for simple derivations like runCommand? I don't
+as of today there are just 2 identifiers: CPE and pURL.
 
-I implemented all of your optimizations in 1f173d017207dc039a1c2494fd88c20d757d864c, however the optimizations leads to infinite recursion everywhere, since maintainers self-reference themself in drv.src, so drv.src.rev == drv.version. This means the identifiers need to get picked on purpose. The recursion problem is IMHO another reason that implementation in mkderivation does not make sense.
+CPE requires a drv.version to work properly, which drv.src can not provide all the time - only pURL left.
 
-The ruby part and the fetchFromGithub still make sense, they are incorporated.
+We should try to make it as fast as possible, without supporting unnecessary use cases. If the user would like to specify a custom pURL, he should not be enabled to do this through drv.src but should set this on the drv directly which is exposed. the identifier here should be left immutable, a new use case can re-evaluate this.

@@ -1,27 +1,21 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Fri, 10 Oct 2025 13:49:24 +0000
-Message-ID: <380731.rc2420312649@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.rc2418241972@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.rc2418241972@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 15:59:49 +0000
+Message-ID: <380731.c3390932282@nixpkgs.nixlore.dev>
+In-Reply-To: <380731@nixpkgs.nixlore.dev>
+References: <380731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2420312649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#issuecomment-3390932282
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +        # adds ability to monitor docker/podman containers
-> +        SupplementaryGroups =
-> +          lib.optionals config.virtualisation.docker.enable [ "docker" ]
-> +          ++ lib.optionals (
-> +            config.virtualisation.podman.enable && config.virtualisation.podman.dockerSocket.enable
-> +          ) [ "podman" ];
-> +
-> +        DynamicUser = true;
+> and I proposed to use `tempfs` instead of `yes` for the `ProtectHome` attribute.
 
-No, it just tells systemd how to name the dynamically created user
+This would still lead to the service reporting 0 disk usage for the home directories, right? The `tmpfs` option just mounts a freshly created empty tmpfs over `/home`.
+
+> A possibility is also to make it `read-only`, but I am not sure how much it would differ from not enabling the option at all.
+
+[Upstream seems to suggest that this is the intended way to do it](https://github.com/henrygd/beszel/blob/dbf3f942476c6a24e189ae9d524511346caa9285/supplemental/debian/beszel-agent.service#L19)

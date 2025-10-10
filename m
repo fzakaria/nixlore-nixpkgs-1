@@ -1,19 +1,27 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] stdenv: pURL implementation
-Date: Fri, 10 Oct 2025 13:06:48 +0000
-Message-ID: <421125.c3389989441@nixpkgs.nixlore.dev>
-In-Reply-To: <421125@nixpkgs.nixlore.dev>
-References: <421125@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 13:11:18 +0000
+Message-ID: <421125.rc2420105840@nixpkgs.nixlore.dev>
+In-Reply-To: <421125.rc2419953123@nixpkgs.nixlore.dev>
+References: <421125@nixpkgs.nixlore.dev> <421125.rc2419953123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#issuecomment-3389989441
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421125#discussion_r2420105840
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Also a general question: shouldn't PURL be copied from src by default in the generic mkDerivation?
->
-> there is mkDerivation.src and mkDerivation.srcs, For the sake of performance I would like to specify/pass it through only, where i know that it will have an effect and where it is required. Do you see it reasonable to have this for simple derivations like runCommand? I don't
+> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+> @@ -155,12 +167,17 @@ lib.makeOverridable (
+> [...]
+>        // {
+>          inherit name;
+> +
+> +        # fetchurl / fetchzip is not a function, but fetchurlBoot is - ensure that the parameter is accepted and passed through
+> +        ${
+> +          if (!builtins.isFunction fetcher || (builtins.functionArgs fetcher) ? meta) then "meta" else null
+> +        } =
+> +          newMeta;
 
-Derivations without `src`/`srcs` would just not get any PURL set. I just thought we could get GitHub PURLs "for free" for many packages outside Go/Python/Ruby that fetch sources from GitHub.
+it was based on https://nixos.wiki/wiki/Enterprise where someone may overwrite fetchurl. If you do not see it necessary, i will remove it

@@ -1,15 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_5_4.configfile: fix build for aarch64
-Date: Tue, 30 Sep 2025 06:55:08 +0000
-Message-ID: <375078.merged.1759215308@nixpkgs.nixlore.dev>
-In-Reply-To: <375078@nixpkgs.nixlore.dev>
-References: <375078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switcheroo-control: fix gobject introspection error
+Date: Fri, 10 Oct 2025 18:25:47 +0000
+Message-ID: <375411.rc2421602632@nixpkgs.nixlore.dev>
+In-Reply-To: <375411.rc2120905978@nixpkgs.nixlore.dev>
+References: <375411@nixpkgs.nixlore.dev> <375411.rc2120905978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375078
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375411#discussion_r2421602632
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 11a47157d81e33bf1628083a63860bd7bc55af42.
+> diff --git a/pkgs/by-name/sw/switcheroo-control/package.nix b/pkgs/by-name/sw/switcheroo-control/package.nix
+> @@ -28,6 +29,7 @@ python3Packages.buildPythonApplication rec {
+>      ninja
+>      meson
+>      pkg-config
+> +    wrapGAppsNoGuiHook
+>    ];
+
+@caniko @taha-yassine PR authors cannot merge their own PRs (usually) in this repository. Only some people have the right.

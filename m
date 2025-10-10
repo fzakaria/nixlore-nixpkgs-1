@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Fri, 10 Oct 2025 00:26:36 +0000
-Message-ID: <380731.rc2418238070@nixpkgs.nixlore.dev>
+Date: Fri, 10 Oct 2025 00:28:38 +0000
+Message-ID: <380731.rc2418239907@nixpkgs.nixlore.dev>
 In-Reply-To: <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
 References: <380731@nixpkgs.nixlore.dev> <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2418238070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2418239907
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
 > @@ -0,0 +1,114 @@
 > [...]
-> +        Extra packages to add to beszel path (such as nvidia-smi or rocm-smi).
-> +      '';
-> +    };
-> +  };
 > +
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services.beszel-agent = {
-> +      description = "Beszel Agent";
+> +  options.services.beszel.agent = {
+> +    enable = lib.mkEnableOption "beszel agent";
+> +    package = lib.mkPackageOption pkgs "beszel" { };
+> +    openFirewall = lib.mkEnableOption "Open the firewall port (default 45876).";
+> +
+> +    environment = lib.mkOption {
+> +      type = lib.types.attrs;
 
 ```suggestion
-      description = "Beszel Server Monitoring Agent";
+      type = lib.types.attrsOf lib.types.str;
 ```

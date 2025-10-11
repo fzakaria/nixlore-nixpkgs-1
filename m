@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pros-cli: init at 3.5.5
-Date: Sun, 28 Sep 2025 06:36:55 +0000
-Message-ID: <396371.c3342381733@nixpkgs.nixlore.dev>
-In-Reply-To: <396371@nixpkgs.nixlore.dev>
-References: <396371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
+Date: Sat, 11 Oct 2025 16:51:36 +0000
+Message-ID: <396451.c3393496623@nixpkgs.nixlore.dev>
+In-Reply-To: <396451@nixpkgs.nixlore.dev>
+References: <396451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396371#issuecomment-3342381733
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#issuecomment-3393496623
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainers commit should be first, init package is second
+@winterqt Are you fine with me taking over the PR? I would like to rebase it, leverage treefmt and deal with the remaining changes so we can hopefully merge it.

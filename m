@@ -1,29 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tinyproxy: fix config generation handling of strings
-Date: Sat, 11 Oct 2025 20:48:33 +0000
-Message-ID: <411151.rc2423127063@nixpkgs.nixlore.dev>
-In-Reply-To: <411151.patch.27dad21fff34@nixpkgs.nixlore.dev>
-References: <411151@nixpkgs.nixlore.dev> <411151.patch.27dad21fff34@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 21:43:16 +0000
+Message-ID: <411151.rc2423146849@nixpkgs.nixlore.dev>
+In-Reply-To: <411151.rc2423126942@nixpkgs.nixlore.dev>
+References: <411151@nixpkgs.nixlore.dev> <411151.rc2423126942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411151#discussion_r2423127063
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411151#discussion_r2423146849
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/tinyproxy.nix b/nixos/modules/services/networking/tinyproxy.nix
-> @@ -45,16 +40,16 @@ in
->        enable = mkEnableOption "Tinyproxy daemon";
->        package = mkPackageOption pkgs "tinyproxy" { };
->        settings = mkOption {
-> -        description = "Configuration for [tinyproxy](https://tinyproxy.github.io/).";
-> +        description = "Configuration for [tinyproxy](https://tinyproxy.github.io/). Note that whether a string-like value needs to double-quoted varies for each configuration option, and, unless specified explicitly here needs to be manually wrapped.";
+> @@ -86,8 +81,9 @@ in
+>                Filter = mkOption {
+>                  type = types.nullOr types.path;
+>                  default = null;
+> +                apply = val: if val != null then "\"${val}\"" else val;
+>                  description = ''
+> -                  Tinyproxy supports filtering of web sites based on URLs or domains. This option specifies the location of the file containing the filter rules, one rule per line.
+> +                  Tinyproxy supports filtering of web sites based on URLs or domains. This option specifies the location of the file containing the filter rules, one rule per line. The filename will be quoted.
 
-```suggestion
-        description = ''
-          Configuration for [tinyproxy](https://tinyproxy.github.io/).
-
-          Note that whether a string-like value needs to double-quoted varies for each configuration option, and, unless specified explicitly here needs to be manually wrapped.
-        '';
-```
+Thanks for the review. Rebased and amended in both suggestions.

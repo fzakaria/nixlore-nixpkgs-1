@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] datalad: 1.2.1 -> 1.2.2, add missing runtime dependency, remove obsolete substitution, add maintainer
-Date: Sun, 05 Oct 2025 13:41:33 +0000
-Message-ID: <387986.c3369066976@nixpkgs.nixlore.dev>
-In-Reply-To: <387986@nixpkgs.nixlore.dev>
-References: <387986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libvirtd: generate firmware json for ovmf
+Date: Sat, 11 Oct 2025 10:24:54 +0000
+Message-ID: <387785.c3393155653@nixpkgs.nixlore.dev>
+In-Reply-To: <387785@nixpkgs.nixlore.dev>
+References: <387785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#issuecomment-3369066976
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387785#issuecomment-3393155653
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind squashing the last commit into `datalad: add git-annex to PATH in wrapper`?
+Got fixed in the meantime:
+- https://github.com/NixOS/nixpkgs/issues/378894#issuecomment-3040247131
+- https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/99

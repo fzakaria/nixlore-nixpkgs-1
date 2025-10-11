@@ -1,13 +1,13 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lmms: 1.2.2 -> 0-unstable-2025-01-28
-Date: Sat, 11 Oct 2025 08:45:38 +0000
-Message-ID: <377643.rc2422621576@nixpkgs.nixlore.dev>
-In-Reply-To: <377643.patch.1e6acfb058a0@nixpkgs.nixlore.dev>
-References: <377643@nixpkgs.nixlore.dev> <377643.patch.1e6acfb058a0@nixpkgs.nixlore.dev>
+Date: Sat, 11 Oct 2025 09:13:53 +0000
+Message-ID: <377643.rc2422645556@nixpkgs.nixlore.dev>
+In-Reply-To: <377643.rc2422621576@nixpkgs.nixlore.dev>
+References: <377643@nixpkgs.nixlore.dev> <377643.rc2422621576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377643#discussion_r2422621576
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377643#discussion_r2422645556
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  lmms = libsForQt5.callPackage ../applications/audio/lmms {
 
-Where is the new lmms added?
+under `pkgs/by-name/lm/lmms` is the derivation. it automatically gets a package named `lmms` that way.

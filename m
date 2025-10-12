@@ -1,13 +1,13 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Sun, 12 Oct 2025 15:51:49 +0000
-Message-ID: <380731.rc2424425312@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 15:58:06 +0000
+Message-ID: <380731.rc2424443668@nixpkgs.nixlore.dev>
 In-Reply-To: <380731.rc2424220951@nixpkgs.nixlore.dev>
 References: <380731@nixpkgs.nixlore.dev> <380731.rc2424220951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424425312
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424443668
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = lib.mkIf cfg.enable {
 > +    systemd.services.beszel-agent = {
 
-Yes, it needs to be set (and is pretty much the only important config). However, it is technically a secret value, so `KEY` should be passed via here.
+I'm not entirely sure what you mean by "here", are you referring to the environment file? In any case, I really think it would be nice to communicate to the module user in some way that this piece of config really needs to be set. Either via a separate unset option `keyFile` that just sets the environment variable for them and makes the module system force them to configure it, via some piece of a `description` where the user is likely to see the notice, or via a `meta.doc` file.

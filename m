@@ -1,13 +1,13 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Sun, 12 Oct 2025 16:07:32 +0000
-Message-ID: <380731.rc2424468274@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 16:09:13 +0000
+Message-ID: <380731.rc2424472365@nixpkgs.nixlore.dev>
 In-Reply-To: <380731.rc2424220951@nixpkgs.nixlore.dev>
 References: <380731@nixpkgs.nixlore.dev> <380731.rc2424220951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424468274
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424472365
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = lib.mkIf cfg.enable {
 > +    systemd.services.beszel-agent = {
 
-Separate options are one way, but maybe keep the config consistent if we can, since we already have a way of configuring it via the environment option. Hence I would propose to just remove the `KEY` and `TOKEN` options above.
-But I agree, maybe just keep the file options to avoid promoting insecure practices.
+Probably no need to expose `EXTRA_FILESYSTEMS` unless we have a sane default for it or expect most users to want to set it.

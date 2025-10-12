@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Sun, 12 Oct 2025 14:35:10 +0000
-Message-ID: <380731.rc2424220951@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 15:51:49 +0000
+Message-ID: <380731.rc2424425312@nixpkgs.nixlore.dev>
+In-Reply-To: <380731.rc2424220951@nixpkgs.nixlore.dev>
+References: <380731@nixpkgs.nixlore.dev> <380731.rc2424220951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424220951
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424425312
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = lib.mkIf cfg.enable {
 > +    systemd.services.beszel-agent = {
 
-A lot of the setup scripts and docs really seems to suggest that the agent wants a `KEY`/`KEY_FILE` of some sort. Since you've been dogfooding this for a while, I assume you set this in the environment file maybe?
-
-Do you think it's important enough to warrant a separate option? Or at least a piece of documentation or description telling downstream module users to set it?
+Yes, it needs to be set (and is pretty much the only important config). However, it is technically a secret value, so `KEY` should be passed via here.

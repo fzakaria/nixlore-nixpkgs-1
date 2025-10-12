@@ -1,35 +1,29 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Sun, 12 Oct 2025 14:28:28 +0000
-Message-ID: <380731.rc2424204449@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.patch.5dbf685defee@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.patch.5dbf685defee@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 14:35:10 +0000
+Message-ID: <380731.rc2424220951@nixpkgs.nixlore.dev>
+In-Reply-To: <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
+References: <380731@nixpkgs.nixlore.dev> <380731.patch.f5d45f349977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424204449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424220951
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/beszel-hub.nix b/nixos/modules/services/monitoring/beszel-hub.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
+> @@ -0,0 +1,114 @@
 > [...]
-> +      description = "beszel hub";
+> +      description = ''
+> +        Extra packages to add to beszel path (such as nvidia-smi or rocm-smi).
+> +      '';
+> +    };
+> +  };
 > +
-> +      wantedBy = [ "multi-user.target" ];
-> +      wants = [ "network-online.target" ];
-> +      after = [ "network-online.target" ];
-> +      environment = cfg.environment;
-> +
-> +      serviceConfig = {
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.services.beszel-agent = {
 
-This seems like it needs to run migration scripts on updates.
+A lot of the setup scripts and docs really seems to suggest that the agent wants a `KEY`/`KEY_FILE` of some sort. Since you've been dogfooding this for a while, I assume you set this in the environment file maybe?
 
-```suggestion
-      serviceConfig = {
-        ExecStartPre = [
-          "${cfg.package}/bin/beszel-hub migrate up"
-          "${cfg.package}/bin/beszel-hub history-sync"
-        ];
-```
+Do you think it's important enough to warrant a separate option? Or at least a piece of documentation or description telling downstream module users to set it?

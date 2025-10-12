@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Sun, 12 Oct 2025 16:05:07 +0000
-Message-ID: <380731.rc2424462156@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 16:07:32 +0000
+Message-ID: <380731.rc2424468274@nixpkgs.nixlore.dev>
 In-Reply-To: <380731.rc2424220951@nixpkgs.nixlore.dev>
 References: <380731@nixpkgs.nixlore.dev> <380731.rc2424220951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424462156
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424468274
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  config = lib.mkIf cfg.enable {
 > +    systemd.services.beszel-agent = {
 
-I don't mind exposing those options through `environment` as a submodule, that's a clean way to do it. But yeah, probably don't need to declare more options than we need to either.
-
-The freeformtype should likely be `attrsOf str` here as well.
+Separate options are one way, but maybe keep the config consistent if we can, since we already have a way of configuring it via the environment option. Hence I would propose to just remove the `KEY` and `TOKEN` options above.
+But I agree, maybe just keep the file options to avoid promoting insecure practices.

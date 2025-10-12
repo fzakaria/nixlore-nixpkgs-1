@@ -1,56 +1,34 @@
-From: "isker" <isker@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: invidious: Stopped working with inv-sig-helper?
-Date: Sat, 11 Oct 2025 16:25:16 +0000
-Message-ID: <415116.c3393474338@nixpkgs.nixlore.dev>
-In-Reply-To: <415116@nixpkgs.nixlore.dev>
-References: <415116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
+Date: Sun, 12 Oct 2025 08:13:51 +0000
+Message-ID: <415184.rc2423399202@nixpkgs.nixlore.dev>
+In-Reply-To: <415184.patch.6b27e449f90d@nixpkgs.nixlore.dev>
+References: <415184@nixpkgs.nixlore.dev> <415184.patch.6b27e449f90d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415116#issuecomment-3393474338
-X-GitHub-Login: isker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2423399202
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to make things "work" by running invidious companion in docker, following the [installation instructions](https://docs.invidious.io/installation/). Obviously not a generally acceptable solution, but for me, it's better than nothing.
+> diff --git a/pkgs/development/python-modules/snappy/default.nix b/pkgs/development/python-modules/snappy/default.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Studying the topology and geometry of 3-manifolds, with a focus on hyperbolic structures";
+> +    changelog = "https://snappy.computop.org/news.html";
+> +    mainProgram = "SnapPy";
+> +    homepage = "https://snappy.computop.org";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = with lib.maintainers; [ noiioiu ];
 
-NixOS config looks like:
-```nix
-  services.invidious = {
-    # [...]
-
-    # Turn this off. It's replaced by invidious companion.
-    sig-helper.enable = false;
-    settings = {
-      # [...]
-
-      # Add these settings:
-      invidious_companion = [
-        {
-          private_url = "http://localhost:8282/companion";
-        }
-      ];
-      # Generate as per https://docs.invidious.io/installation/
-      invidious_companion_key = invidiousCompanionSecret;
-    };
-  };
-  # Run invidious companion in a docker container until deno packages are supported in
-  # nixpkgs. Ref:
-  # https://github.com/NixOS/nixpkgs/issues/415116#issuecomment-3326087868
-  virtualisation.docker.enable = true;
-  virtualisation.oci-containers = {
-    backend = "docker";
-    containers = {
-      invidious-companion = {
-        image = "quay.io/invidious/invidious-companion:latest";
-        ports = ["127.0.0.1:8282:8282"];
-        volumes = [
-          "companioncache:/var/tmp/youtubei.js:rw"
-        ];
-        environment = {
-          # Same as configured on invidious above.
-          SERVER_SECRET_KEY = invidiousCompanionSecret;
-        };
-      };
-    };
+```suggestion
+    maintainers = with lib.maintainers; [
+      noiioiu
+      alejo7797
+    ];
 ```
+Can I be added as a maintainer of SnapPy? Bringing it up because https://github.com/NixOS/nixpkgs/pull/435440 got merged!
+You'll have to drop some of the commits in this PR since they were included in that one.

@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-container: Conform to ShellCheck
-Date: Sun, 12 Oct 2025 18:11:12 +0000
-Message-ID: <384207.rc2424735005@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 18:12:32 +0000
+Message-ID: <384207.rc2424737972@nixpkgs.nixlore.dev>
 In-Reply-To: <384207.rc2424597159@nixpkgs.nixlore.dev>
 References: <384207@nixpkgs.nixlore.dev> <384207.rc2424597159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384207#discussion_r2424735005
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384207#discussion_r2424737972
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -      --setenv HOST_PORT="$HOST_PORT" \
 > +      --setenv PRIVATE_NETWORK="''${PRIVATE_NETWORK-}" \
 
-This is how you escape `$` in double quoted strings in nix, so that `PRIVATE_NETWORK` is not interpreted as a nix variable but as a bash variable.
-
-The rendered string would look like `--setenv PRIVATE_NETWORK="${PRIVATE_NETWORK-}" \`
+They escape `$` which otherwise causes the variable to be parsed as a nix string interpolation instead of being passed to bash. So it's load-bearing here.
+It wasn't there before because the `{}` weren't there.

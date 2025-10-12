@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Sun, 12 Oct 2025 16:10:04 +0000
-Message-ID: <380731.rc2424474521@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 16:13:05 +0000
+Message-ID: <380731.rc2424483346@nixpkgs.nixlore.dev>
 In-Reply-To: <380731.rc2424220951@nixpkgs.nixlore.dev>
 References: <380731@nixpkgs.nixlore.dev> <380731.rc2424220951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424474521
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424483346
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = lib.mkIf cfg.enable {
 > +    systemd.services.beszel-agent = {
 
-On a second note, any chance the key could be provisioned programmatically somehow? Or is it one of those things where you just have to use the GUI? It would be kinda nice to have a nixos test for all of this...
-
-Edit: found https://github.com/henrygd/beszel/blob/1e32d136506f44f191164c857f730b675adb3812/internal/hub/hub.go#L271 and https://github.com/henrygd/beszel/blob/1e32d136506f44f191164c857f730b675adb3812/internal/hub/hub.go#L224-L227, I'll see if I can cook up something (unless anyone else wants to have a go at it)
+It's an ssh pubkey that is visible from hub's web-ui.

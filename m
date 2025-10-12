@@ -1,23 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atlauncher: 3.4.38.2 -> 3.4.40.1
-Date: Sun, 12 Oct 2025 00:08:15 +0000
-Message-ID: <418670.c3393754477@nixpkgs.nixlore.dev>
-In-Reply-To: <418670@nixpkgs.nixlore.dev>
-References: <418670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udp-over-tcp: init at 0.4.0 (+ nixos/udp-over-tcp)
+Date: Sun, 12 Oct 2025 17:07:32 +0000
+Message-ID: <418826.rc2424609961@nixpkgs.nixlore.dev>
+In-Reply-To: <418826.patch.b5fff63550c8@nixpkgs.nixlore.dev>
+References: <418826@nixpkgs.nixlore.dev> <418826.patch.b5fff63550c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418670#issuecomment-3393754477
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418826#discussion_r2424609961
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/udp-over-tcp.nix b/nixos/modules/services/networking/udp-over-tcp.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +        ExecStart = "${lib.getExe' cfg.package type} " + lib.escapeShellArgs (buildCmdline listen conf);
+> +      };
+> +    };
+> +  };
+> +
+> +  buildCommonCmdline =
+> +    listen: conf:
+> +    lib.optionals (conf.recvBufferSize != null) [
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 418670`
-Commit: [`ee35c4fb7d8251c262f6c21d0d04f2e073b40196`](https://github.com/NixOS/nixpkgs/commit/ee35c4fb7d8251c262f6c21d0d04f2e073b40196) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee35c4fb7d8251c262f6c21d0d04f2e073b40196..pull/418670/head))
-Merge: [`79c0f743b13f4f26cb9acc88a196c9f5178e1145`](https://github.com/NixOS/nixpkgs/commit/79c0f743b13f4f26cb9acc88a196c9f5178e1145)
-
-Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18436341948
+Maybe consider using `zipListsWith` with a list of conditions and a list of lists on the other side. And you supply a lambda that returns the optional list.

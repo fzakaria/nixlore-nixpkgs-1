@@ -1,19 +1,31 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/xen: init guest-agent module
-Date: Sat, 11 Oct 2025 19:43:55 +0000
-Message-ID: <341129.r3327558316@nixpkgs.nixlore.dev>
-In-Reply-To: <341129@nixpkgs.nixlore.dev>
-References: <341129@nixpkgs.nixlore.dev>
+Date: Sun, 12 Oct 2025 12:33:02 +0000
+Message-ID: <341129.rc2423851880@nixpkgs.nixlore.dev>
+In-Reply-To: <341129.patch.12797f613455@nixpkgs.nixlore.dev>
+References: <341129@nixpkgs.nixlore.dev> <341129.patch.12797f613455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341129#pullrequestreview-3327558316
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341129#discussion_r2423851880
+X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/xen-domU.nix b/nixos/modules/virtualisation/xen-domU.nix
+> @@ -1,23 +1,107 @@
+> [...]
+> +      };
+> +    }
+> +    (mkIf (!agentOnly) {
+> +      boot = {
+> +        # PV/PVH guests are booted by the hypervisor, so we don't need a bootloader.
+> +        loader.grub.device = optionalString isPV "nodev";
+> +        # PV/PVH guests don't need a kernel or initrd, as they're provided by Xen.
+> +        kernel.enable = isHVM;
 
-looks good; I don't have the setup to test locally
+Not the case when PvGrub/PvhGrub is used.
 
-Reviewed-by: matdibu <matdibu@users.noreply.github.com>
+If PvGrub/PvhGrub is used, Xen only provides the Grub bin as a "kernel" and then Grub will search for the existence of `grub.cfg` and load the kernel accordingly.
+
+Also, we might have a similar situation for OVMF in the near future—I believe Vates is working on the PVH-kernel variant of OVMF (as mentioned [here](https://xcp-ng.org/forum/topic/10862/early-testable-pvh-support)).

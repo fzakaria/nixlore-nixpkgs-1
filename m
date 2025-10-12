@@ -1,19 +1,23 @@
-From: "benbot" <benbot@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_trenchbroom_2025.2_=E2=86=92_2025.3?=
-Date: Fri, 10 Oct 2025 12:56:38 +0000
-Message-ID: <418877.c3389943195@nixpkgs.nixlore.dev>
-In-Reply-To: <418877@nixpkgs.nixlore.dev>
-References: <418877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atlauncher: 3.4.38.2 -> 3.4.40.1
+Date: Sun, 12 Oct 2025 00:08:15 +0000
+Message-ID: <418670.c3393754477@nixpkgs.nixlore.dev>
+In-Reply-To: <418670@nixpkgs.nixlore.dev>
+References: <418670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418877#issuecomment-3389943195
-X-GitHub-Login: benbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418670#issuecomment-3393754477
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Jayman2000 you can permit insecure packages in order to install trenchbroom yourself, but it seems like they very recently disabled libjpeg_turbo, so there's now 2 issues with using trenchbroom in nix.
+## `nixpkgs-review` result
 
-I opt for the flatpak version nowadays :\
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/NixOS/nixpkgs/commit/608422bd4ba434d02278602bc74c46d10bfde2ba
+Command: `nixpkgs-review pr 418670`
+Commit: [`ee35c4fb7d8251c262f6c21d0d04f2e073b40196`](https://github.com/NixOS/nixpkgs/commit/ee35c4fb7d8251c262f6c21d0d04f2e073b40196) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee35c4fb7d8251c262f6c21d0d04f2e073b40196..pull/418670/head))
+Merge: [`79c0f743b13f4f26cb9acc88a196c9f5178e1145`](https://github.com/NixOS/nixpkgs/commit/79c0f743b13f4f26cb9acc88a196c9f5178e1145)
+
+Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18436341948

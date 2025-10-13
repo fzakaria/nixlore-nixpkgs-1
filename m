@@ -1,15 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: non-deterministic java apps
-Date: Tue, 23 Sep 2025 06:39:11 +0000
-Message-ID: <278518.c3322624282@nixpkgs.nixlore.dev>
-In-Reply-To: <278518@nixpkgs.nixlore.dev>
-References: <278518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add speakeasy-cli package
+Date: Mon, 13 Oct 2025 00:42:09 +0000
+Message-ID: <278467.c3395538064@nixpkgs.nixlore.dev>
+In-Reply-To: <278467@nixpkgs.nixlore.dev>
+References: <278467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278518#issuecomment-3322624282
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278467#issuecomment-3395538064
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt Gradle 9 produces "reproducible archives" by default: https://docs.gradle.org/9.0.0/release-notes.html#archive-tasks-produce-reproducible-archives-by-default
+> Thanks, @arthsmn, for all the comments and pointers, this was a learning experience for me! Unfortunately, I'm not in a position to be able to maintain or keep with the software up to date for this PR, I'll defer this to the folks that own the actual project to decide if they want to expand into the nixpkgs world. For now, I'm closing this PR 😢
+
+You know what, I will work on it then and I will make it ~~better by compiling it from source~~ (Can't closed sourced parts). Cause this stops my business [`DigitalBrewStudios`](https://digitalbrewstudios.com) from working on sdks for one of it's products which I can't say yet.

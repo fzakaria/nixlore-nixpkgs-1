@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tomlq:_0.1.6_=E2=86=92_0.2.2?=
-Date: Thu, 02 Oct 2025 08:07:43 +0000
-Message-ID: <390198.merged.1759392463@nixpkgs.nixlore.dev>
-In-Reply-To: <390198@nixpkgs.nixlore.dev>
-References: <390198@nixpkgs.nixlore.dev>
+Subject: Re: nixos/weechat: non-default `root` fails because no HOME for screen
+Date: Mon, 13 Oct 2025 06:06:58 +0000
+Message-ID: <390443.c3395984009@nixpkgs.nixlore.dev>
+In-Reply-To: <390443@nixpkgs.nixlore.dev>
+References: <390443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390198
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390443#issuecomment-3395984009
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e648b5d0f05267b0980db5b70a992c6815ce347d.
+I opened a PR #451570 to revert the change, since I think it has completely broken the weechat service. :/

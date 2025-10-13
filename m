@@ -1,13 +1,13 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.mason: unbreak
-Date: Mon, 13 Oct 2025 17:09:16 +0000
-Message-ID: <425403.rc2426888948@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 17:12:40 +0000
+Message-ID: <425403.rc2426895686@nixpkgs.nixlore.dev>
 In-Reply-To: <425403.rc2426826050@nixpkgs.nixlore.dev>
 References: <425403@nixpkgs.nixlore.dev> <425403.rc2426826050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425403#discussion_r2426888948
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425403#discussion_r2426895686
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,9 @@ Content-Transfer-Encoding: 8bit
 > -#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable.bin git -I nixpkgs=.
 > +#! nix-shell -i bash -p coreutils haskellPackages.cabal2nix-unstable.bin nixfmt git -I nixpkgs=.
 
-That doesn't sound right to me but I've removed that commit as requested.
+> That doesn't sound right to me
+
+You can read more about it in:
+- https://github.com/NixOS/nixpkgs/pull/433588
+- https://github.com/NixOS/nixpkgs/commit/b68cc636d3d150925699486e3122a1d8da4e4984
+- https://github.com/NixOS/nixpkgs/pull/425068

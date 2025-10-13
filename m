@@ -1,27 +1,16 @@
-From: "mobid" <mobid@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
-Date: Thu, 09 Oct 2025 17:07:07 +0000
-Message-ID: <410234.rc2417413366@nixpkgs.nixlore.dev>
-In-Reply-To: <410234.rc2416333448@nixpkgs.nixlore.dev>
-References: <410234@nixpkgs.nixlore.dev> <410234.rc2416333448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: Add option for non-compressed 3D libraries
+Date: Mon, 13 Oct 2025 05:54:38 +0000
+Message-ID: <410513.c3395961557@nixpkgs.nixlore.dev>
+In-Reply-To: <410513@nixpkgs.nixlore.dev>
+References: <410513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#discussion_r2417413366
-X-GitHub-Login: mobid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410513#issuecomment-3395961557
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/g-/g-golf/package.nix b/pkgs/by-name/g-/g-golf/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  doCheck = true;
-> +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    libtool
-> +    gnumake
-> +    gcc
-
-Thanks. Fixed.
+Ping @evils 
+I'd like to know if this is a go/no-go before I do a rebase again.

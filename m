@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: Allow disabling initial admin user creation on Nextcloud >= 32
-Date: Sun, 12 Oct 2025 18:32:16 +0000
-Message-ID: <418378.rc2424764295@nixpkgs.nixlore.dev>
-In-Reply-To: <418378.patch.e739c5d78db4@nixpkgs.nixlore.dev>
-References: <418378@nixpkgs.nixlore.dev> <418378.patch.e739c5d78db4@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 07:57:48 +0000
+Message-ID: <418378.rc2425487194@nixpkgs.nixlore.dev>
+In-Reply-To: <418378.rc2424764295@nixpkgs.nixlore.dev>
+References: <418378@nixpkgs.nixlore.dev> <418378.rc2424764295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418378#discussion_r2424764295
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418378#discussion_r2425487194
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          {
 > +            assertion = cfg.config.adminuser != null || cfg.config.adminpassFile == null;
 
-I think this is way easier to understand when using the equivalent implication `adminuser == null -> adminpassFile == null`.
+We already had this discussion above and my argument was that the error messages are a bit nicer, but I can also change it if you want.
 
-One question (doesn't necessarily need to be addressed in this PR): how are we going forward with this? Should we make the option defaults maybe depend on system.stateVersion or something? I'd like to see adminpassFile go.
+Why do you want to get rid of adminpassFile?

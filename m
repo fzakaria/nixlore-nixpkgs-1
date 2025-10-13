@@ -1,15 +1,19 @@
-From: "Vortriz" <Vortriz@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rstudio: fails to launch
-Date: Tue, 30 Sep 2025 11:16:27 +0000
-Message-ID: <422962.c3351474075@nixpkgs.nixlore.dev>
-In-Reply-To: <422962@nixpkgs.nixlore.dev>
-References: <422962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portfolio_rs: init at 0.6.0
+Date: Mon, 13 Oct 2025 07:35:56 +0000
+Message-ID: <422709.r3330301221@nixpkgs.nixlore.dev>
+In-Reply-To: <422709@nixpkgs.nixlore.dev>
+References: <422709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422962#issuecomment-3351474075
-X-GitHub-Login: Vortriz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422709#pullrequestreview-3330301221
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I too faced this issue, rstudio version `2025.09.0+387`.
+Approved.
+
+Tested, works for me
+
+Reviewed-by: cyclic-pentane <cyclic-pentane@users.noreply.github.com>

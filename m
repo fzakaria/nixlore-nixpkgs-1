@@ -1,19 +1,16 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "MRDGH2821" <MRDGH2821@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Pangolin stack
-Date: Mon, 06 Oct 2025 01:00:48 +0000
-Message-ID: <400124.c3369601715@nixpkgs.nixlore.dev>
+Date: Mon, 13 Oct 2025 07:56:27 +0000
+Message-ID: <400124.c3396295456@nixpkgs.nixlore.dev>
 In-Reply-To: <400124@nixpkgs.nixlore.dev>
 References: <400124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400124#issuecomment-3369601715
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400124#issuecomment-3396295456
+X-GitHub-Login: MRDGH2821
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Daviey, @nikhilmaddirala and anyone else watching this:
-
-If you'd like to be involved in Pangolin-on-NixOS' development, I would recommend taking a look at and testing/reviewing these two PRs:
-1. https://github.com/NixOS/nixpkgs/pull/437073
-2. https://github.com/NixOS/nixpkgs/pull/445279
+Is there any example nix module config for fosrl-pangolin?
+I have been trying to set it up with [secrets provided by sops-nix](https://github.com/MRDGH2821/nix-config), but I'm not able to.

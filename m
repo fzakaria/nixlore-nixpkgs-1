@@ -1,27 +1,15 @@
-From: "lordkekz" <lordkekz@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/syncthing: Add apiKeyFile option (#401745)
-Date: Fri, 26 Sep 2025 19:00:42 +0000
-Message-ID: <401900.rc2383241543@nixpkgs.nixlore.dev>
-In-Reply-To: <401900.rc2380453779@nixpkgs.nixlore.dev>
-References: <401900@nixpkgs.nixlore.dev> <401900.rc2380453779@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Faugus-Launcher
+Date: Tue, 14 Oct 2025 12:39:55 +0000
+Message-ID: <401569.closed.1760445595@nixpkgs.nixlore.dev>
+In-Reply-To: <401569@nixpkgs.nixlore.dev>
+References: <401569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401900#discussion_r2383241543
-X-GitHub-Login: lordkekz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401569
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -251,6 +251,25 @@ let
-> [...]
-> +        lib.optionalString (cfg.apiKeyFile != null) ''
-> +          # apiKey is part of gui section. We need to merge it because
-> +          # otherwise the other gui options would get cleared.
-> +          new_apiKey=$(cat ${lib.escapeShellArg cfg.apiKeyFile})
-> +          initial_guiConfig=$(echo ${
-> +            lib.escapeShellArg (builtins.toJSON (if cleanedConfig ? gui then cleanedConfig.gui else { }))
-> +          })
-> +          updated_guiConfig=$(echo $initial_guiConfig | ${jq} ".apiKey = \"$new_apiKey\"")
-
-Fixed it.
+Closed.

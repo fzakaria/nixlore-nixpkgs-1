@@ -1,25 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tinyproxy: fix config generation handling of strings
-Date: Sat, 11 Oct 2025 21:43:16 +0000
-Message-ID: <411151.rc2423146849@nixpkgs.nixlore.dev>
-In-Reply-To: <411151.rc2423126942@nixpkgs.nixlore.dev>
-References: <411151@nixpkgs.nixlore.dev> <411151.rc2423126942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-ui-server: init at 2.43.2
+Date: Tue, 14 Oct 2025 17:30:24 +0000
+Message-ID: <411164.c3402927590@nixpkgs.nixlore.dev>
+In-Reply-To: <411164@nixpkgs.nixlore.dev>
+References: <411164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411151#discussion_r2423146849
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411164#issuecomment-3402927590
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tinyproxy.nix b/nixos/modules/services/networking/tinyproxy.nix
-> @@ -86,8 +81,9 @@ in
->                Filter = mkOption {
->                  type = types.nullOr types.path;
->                  default = null;
-> +                apply = val: if val != null then "\"${val}\"" else val;
->                  description = ''
-> -                  Tinyproxy supports filtering of web sites based on URLs or domains. This option specifies the location of the file containing the filter rules, one rule per line.
-> +                  Tinyproxy supports filtering of web sites based on URLs or domains. This option specifies the location of the file containing the filter rules, one rule per line. The filename will be quoted.
-
-Thanks for the review. Rebased and amended in both suggestions.
+@jpds At this moment I am again not sure what to do to move this forward. Do you have any advice? Thanks!

@@ -1,30 +1,15 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemctl status reports system running "since" unix epochish (55 years ago)
-Date: Fri, 26 Sep 2025 22:30:56 +0000
-Message-ID: <394889.c3340692574@nixpkgs.nixlore.dev>
-In-Reply-To: <394889@nixpkgs.nixlore.dev>
-References: <394889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-sitter: add wasm feature
+Date: Tue, 14 Oct 2025 12:48:56 +0000
+Message-ID: <394870.c3401646134@nixpkgs.nixlore.dev>
+In-Reply-To: <394870@nixpkgs.nixlore.dev>
+References: <394870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394889#issuecomment-3340692574
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394870#issuecomment-3401646134
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this is related, but the `uptime` from `coreutils` is broken for me:
-
-```bash
-$ nix shell nixpkgs#procps
-
-$ uptime
- 05:28:49 up 1 min,  2 users,  load average: 0.38, 0.21, 0.08
-
-$ nix shell nixpkgs#coreutils
-
-$ uptime
- 05:29:33  up ???? days ??:??,  2 users,  load average: 0.58, 0.27, 0.11
-
-$ cat /proc/uptime
-209.96 3717.16
-```
+the treesitter feature could be submitted separately to treesitter maintainers. Unless upstream enables wasm by default, there is no reason for us to do so. I wouldn't mind enabling wasm by default on https://github.com/nix-community/neovim-nightly-overlay/ though (if other maintainers agree).

@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "izelnakri" <izelnakri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metabase: 0.54.1 -> 0.56.5
-Date: Wed, 17 Sep 2025 06:25:05 +0000
-Message-ID: <382687.merged.1758090305@nixpkgs.nixlore.dev>
-In-Reply-To: <382687@nixpkgs.nixlore.dev>
-References: <382687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] intel-npu-driver: init at 1.26.0
+Date: Tue, 14 Oct 2025 23:46:22 +0000
+Message-ID: <382756.c3403997655@nixpkgs.nixlore.dev>
+In-Reply-To: <382756@nixpkgs.nixlore.dev>
+References: <382756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382687
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382756#issuecomment-3403997655
+X-GitHub-Login: izelnakri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8acfb45923cb8c2513a03007d9a419054a0e4081.
+> LGTM with those two notes
+
+@SuperSandro2000 it seems all notes are applied. Could you "approve" this PR? Hope to get this merged to unstable soon.
+
+Also: @osbm

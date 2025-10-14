@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zax71" <zax71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: STM32CubeProgrammer
-Date: Thu, 18 Sep 2025 16:14:46 +0000
-Message-ID: <355181.closed.1758212086@nixpkgs.nixlore.dev>
-In-Reply-To: <355181@nixpkgs.nixlore.dev>
-References: <355181@nixpkgs.nixlore.dev>
+Subject: Re: gscan2pdf : Build failed (perl5.38.2-gscan2pdf-2.13.3)
+Date: Tue, 14 Oct 2025 20:23:50 +0000
+Message-ID: <355168.c3403493785@nixpkgs.nixlore.dev>
+In-Reply-To: <355168@nixpkgs.nixlore.dev>
+References: <355168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355181
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355168#issuecomment-3403493785
+X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I have reproduced a similar error very recently. It's only just started happening, maybe it's something to do with CMake 4 in #445447?

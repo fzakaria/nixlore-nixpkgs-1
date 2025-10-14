@@ -1,17 +1,15 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-container: Conform to ShellCheck
-Date: Sun, 12 Oct 2025 19:10:03 +0000
-Message-ID: <384207.r3329368789@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 02:34:18 +0000
+Message-ID: <384207.merged.1760409258@nixpkgs.nixlore.dev>
 In-Reply-To: <384207@nixpkgs.nixlore.dev>
 References: <384207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384207#pullrequestreview-3329368789
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384207
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jbgi <jbgi@users.noreply.github.com>
+Merged into master as 49c2264dbee9b19d875bb748a139348b7b757aa0.

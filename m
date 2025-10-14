@@ -1,15 +1,24 @@
-From: "TudbuT" <TudbuT@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: cubyz
-Date: Tue, 14 Oct 2025 06:38:58 +0000
-Message-ID: <363653.c3400324588@nixpkgs.nixlore.dev>
+Date: Tue, 14 Oct 2025 06:41:08 +0000
+Message-ID: <363653.c3400334557@nixpkgs.nixlore.dev>
 In-Reply-To: <363653@nixpkgs.nixlore.dev>
 References: <363653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363653#issuecomment-3400324588
-X-GitHub-Login: TudbuT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363653#issuecomment-3400334557
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i would try to package this, but for now i can only do a fhs based blob package. i will attempt to make it work with the vendored zig etc this or next week and report back. current fhs based thing is [here](https://git.tudbut.de/tudbut/cubyz-nix) and is currently installed on my system working flawlessly.
+Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
+
+As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
+
+[community]: https://nixos.org/community
+[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
+[Matrix]: https://matrix.to/#/#dev:nixos.org
+[Discourse]: https://discourse.nixos.org/c/dev/14

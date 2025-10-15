@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docuseal: init at 2.1.7
-Date: Mon, 13 Oct 2025 09:52:17 +0000
-Message-ID: <266880.c3396702760@nixpkgs.nixlore.dev>
-In-Reply-To: <266880@nixpkgs.nixlore.dev>
-References: <266880@nixpkgs.nixlore.dev>
+Subject: Re: EOL package DigitalBitBox -> Replace with BitBox App
+Date: Wed, 15 Oct 2025 02:30:59 +0000
+Message-ID: <266846.c3404286706@nixpkgs.nixlore.dev>
+In-Reply-To: <266846@nixpkgs.nixlore.dev>
+References: <266846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880#issuecomment-3396702760
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266846#issuecomment-3404286706
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caused minor eval test failure. Proposed the fix as:
-- https://github.com/NixOS/nixpkgs/pull/451620
+Bitbox is packaged in nixpkgs now

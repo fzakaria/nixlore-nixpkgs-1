@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/glance: allow specifying secret settings
-Date: Wed, 15 Oct 2025 10:39:18 +0000
-Message-ID: <395551.rc2432073679@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 10:43:14 +0000
+Message-ID: <395551.rc2432086899@nixpkgs.nixlore.dev>
 In-Reply-To: <395551.rc2432051218@nixpkgs.nixlore.dev>
 References: <395551@nixpkgs.nixlore.dev> <395551.rc2432051218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395551#discussion_r2432073679
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395551#discussion_r2432086899
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          + pkgs.writeShellScript "glance-start-pre" ''
 > +            install -m 600 -o $USER ${settingsFile} ${mergedSettingsFile}
 
-This is a known issue: https://github.com/NixOS/nixpkgs/issues/409348
-
-If you can reproduce it consistently with the current setup but not without this change, that would be a good step in solving it.
+It happened once or twice on a system reboot, maybe just rebooting enough times will trigger this issue

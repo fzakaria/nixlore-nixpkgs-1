@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.python-wayland-extra: init at 0.7.0, python3Packages.streamcontroller-streamdeck: init at 0.1.5, Streamcontroller: 1.5.0-beta.8 -> 1.5.0-beta.12
-Date: Wed, 15 Oct 2025 23:11:45 +0000
-Message-ID: <416567.rc2434187591@nixpkgs.nixlore.dev>
-In-Reply-To: <416567.patch.04c2037a7799@nixpkgs.nixlore.dev>
-References: <416567@nixpkgs.nixlore.dev> <416567.patch.04c2037a7799@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 23:12:22 +0000
+Message-ID: <416567.rc2434188366@nixpkgs.nixlore.dev>
+In-Reply-To: <416567.patch.6e6773c86287@nixpkgs.nixlore.dev>
+References: <416567@nixpkgs.nixlore.dev> <416567.patch.6e6773c86287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416567#discussion_r2434187591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416567#discussion_r2434188366
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-wayland-extra/default.nix b/pkgs/development/python-modules/python-wayland-extra/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/python-modules/streamcontroller-streamdeck/default.nix b/pkgs/development/python-modules/streamcontroller-streamdeck/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +  };
+> +  replaceVars,
+> +  pkgs,
+> +}:
 > +
-> +  build-system = [ hatchling ];
-> +
-> +  dependencies = [
-> +    black
-> +    lxml
-> +    pytest
+> +buildPythonPackage rec {
+> +  pname = "streamcontroller_streamdeck";
+> +  version = "0.1.5";
+> +  format = "setuptools";
 
-pytest is supposed to be run through pytestCheckHook
+```suggestion
+  pyproject = true;
+```
+pyproject has a fallback to setuptools and we want to use it everywhere.

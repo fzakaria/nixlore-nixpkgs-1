@@ -1,15 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libvirtd: generate firmware json for ovmf
-Date: Sat, 11 Oct 2025 10:24:54 +0000
-Message-ID: <387785.closed.1760178294@nixpkgs.nixlore.dev>
-In-Reply-To: <387785@nixpkgs.nixlore.dev>
-References: <387785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] datalad: 1.2.1 -> 1.2.2, add missing runtime dependency, remove obsolete substitution, add maintainer
+Date: Wed, 15 Oct 2025 16:09:28 +0000
+Message-ID: <387986.c3407245340@nixpkgs.nixlore.dev>
+In-Reply-To: <387986@nixpkgs.nixlore.dev>
+References: <387986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387785
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387986#issuecomment-3407245340
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems like `datalad: 1.2.0 -> 1.2.1` got dropped, was this intentional?

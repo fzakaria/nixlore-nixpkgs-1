@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc/rl-2511: announce projected `x86_64-darwin` deprecation
-Date: Wed, 15 Oct 2025 16:22:35 +0000
-Message-ID: <415566.closed.1760545355@nixpkgs.nixlore.dev>
+Date: Wed, 15 Oct 2025 16:22:37 +0000
+Message-ID: <415566.reopened.1760545357@nixpkgs.nixlore.dev>
 In-Reply-To: <415566@nixpkgs.nixlore.dev>
 References: <415566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

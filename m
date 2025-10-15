@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_amdvlk_2025.Q1.3_=E2=86=92_2025.Q2.1?=
-Date: Wed, 15 Oct 2025 03:03:00 +0000
-Message-ID: <405224.closed.1760497380@nixpkgs.nixlore.dev>
-In-Reply-To: <405224@nixpkgs.nixlore.dev>
-References: <405224@nixpkgs.nixlore.dev>
+Subject: Re: systemd: As of v257, transfer definitions should have the '.transfer' extension.
+Date: Wed, 15 Oct 2025 09:24:47 +0000
+Message-ID: <405074.c3405439014@nixpkgs.nixlore.dev>
+In-Reply-To: <405074@nixpkgs.nixlore.dev>
+References: <405074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405224
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405074#issuecomment-3405439014
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This was fixed in https://github.com/NixOS/nixpkgs/commit/7b981efa880d3e78beb56df4caaf2240ffee7461

@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchgit: add git signature verification
-Date: Tue, 07 Oct 2025 18:55:05 +0000
-Message-ID: <330457.c3378299641@nixpkgs.nixlore.dev>
-In-Reply-To: <330457@nixpkgs.nixlore.dev>
-References: <330457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.kaleido: init at 0.2.1
+Date: Wed, 15 Oct 2025 19:33:14 +0000
+Message-ID: <330071.reopened.1760556794@nixpkgs.nixlore.dev>
+In-Reply-To: <330071@nixpkgs.nixlore.dev>
+References: <330071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330457#issuecomment-3378299641
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330071
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to the SC election, I haven't had a chance to look at this. I appreciate your continued patience. I do want to land it.
+Reopened.

@@ -1,15 +1,15 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nfs-utils,rpcbind: enable PIE hardening
-Date: Tue, 07 Oct 2025 09:04:20 +0000
-Message-ID: <411916.closed.1759827860@nixpkgs.nixlore.dev>
-In-Reply-To: <411916@nixpkgs.nixlore.dev>
-References: <411916@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_cmake_3.31.6_=E2=86=92_4.0.2?=
+Date: Wed, 15 Oct 2025 03:09:09 +0000
+Message-ID: <411720.closed.1760497749@nixpkgs.nixlore.dev>
+In-Reply-To: <411720@nixpkgs.nixlore.dev>
+References: <411720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411916
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411720
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

@@ -1,15 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python312Packages.wandb` build failure on x86_64-linux as of `9e273e5e`
-Date: Sat, 19 Apr 2025 15:31:42 +0000
-Message-ID: <353051.closed.1745076702@nixpkgs.nixlore.dev>
-In-Reply-To: <353051@nixpkgs.nixlore.dev>
-References: <353051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uefi build support
+Date: Thu, 16 Oct 2025 01:44:13 +0000
+Message-ID: <353050.closed.1760579053@nixpkgs.nixlore.dev>
+In-Reply-To: <353050@nixpkgs.nixlore.dev>
+References: <353050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353051
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353050
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

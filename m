@@ -1,22 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] lib/types: add `record` (simplified submodule)
-Date: Sun, 28 Sep 2025 14:28:54 +0000
-Message-ID: <334680.c3343559690@nixpkgs.nixlore.dev>
-In-Reply-To: <334680@nixpkgs.nixlore.dev>
-References: <334680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: init addTmateBreakpoint
+Date: Thu, 16 Oct 2025 15:15:03 +0000
+Message-ID: <334924.c3411406437@nixpkgs.nixlore.dev>
+In-Reply-To: <334924@nixpkgs.nixlore.dev>
+References: <334924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#issuecomment-3343559690
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334924#issuecomment-3411406437
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth since we need to move `optional` itself out of `mkField` 
-Should we use `mkOption` instead ? (Would reduce the amount of things added, and avoid adding a new term)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-But this also requires handling of  `readOnly` and `apply`
-
-Those are handled by `evalOptionValue` not sure if we want that. We could probably also use `mergeModules` (or `evalOptionValue` or handle everything ourselves in the `merge` function of the record type?
-
-Or we could explicitly exclude the apply and readonly features? I would expect at least readOnly to remain supported?
+https://discourse.nixos.org/t/nix-connecting-to-the-sandbox/70922/4

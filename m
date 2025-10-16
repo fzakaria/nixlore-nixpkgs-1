@@ -1,15 +1,15 @@
-From: "tshakah" <tshakah@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoscope: 7.1.17-1r17318 -> 7.1.46-1r4685
-Date: Tue, 07 Oct 2025 11:59:19 +0000
-Message-ID: <379388.closed.1759838359@nixpkgs.nixlore.dev>
-In-Reply-To: <379388@nixpkgs.nixlore.dev>
-References: <379388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] foundationdb: make operational on nixos
+Date: Thu, 16 Oct 2025 12:07:10 +0000
+Message-ID: <379091.c3410582165@nixpkgs.nixlore.dev>
+In-Reply-To: <379091@nixpkgs.nixlore.dev>
+References: <379091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379388
-X-GitHub-Login: tshakah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091#issuecomment-3410582165
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I won't be able to follow up on this, closing PR. @onny and @PaulGrandperrin thanks for your input on this. If I can help with one of your PRs on the topic feel free to tag me and I'll do the best I can.

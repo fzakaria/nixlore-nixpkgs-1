@@ -1,17 +1,29 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
-Date: Wed, 08 Oct 2025 01:37:59 +0000
-Message-ID: <332296.c3379272898@nixpkgs.nixlore.dev>
-In-Reply-To: <332296@nixpkgs.nixlore.dev>
-References: <332296@nixpkgs.nixlore.dev>
+Date: Thu, 16 Oct 2025 15:22:15 +0000
+Message-ID: <332296.rc2436452386@nixpkgs.nixlore.dev>
+In-Reply-To: <332296.patch.0c4c97066d55@nixpkgs.nixlore.dev>
+References: <332296@nixpkgs.nixlore.dev> <332296.patch.0c4c97066d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#issuecomment-3379272898
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r2436452386
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since this issue: #445447 I think you need to add "-DCMAKE_POLICY_VERSION_MINIMUM=3.5" to the package (or maybe update it if it's already fixed upstream).
+> diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
+> @@ -0,0 +1,227 @@
+> [...]
+> +    interfaceName = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "wpan0";
+> +      description = "The network interface to create for thread packets";
+> +    };
+> +
+> +    logLevel = lib.mkOption {
+> +      type = lib.types.enum [
 
-Thanks! Rebased with master and the added minimum version (upstream isn't fixed yet).
+```suggestion
+      type = lib.types.enum (lib.attrNames logLevelMappings);
+```

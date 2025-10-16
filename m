@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pince: init at 0.4.4
-Date: Sun, 12 Oct 2025 00:17:21 +0000
-Message-ID: <400559.c3393759948@nixpkgs.nixlore.dev>
-In-Reply-To: <400559@nixpkgs.nixlore.dev>
-References: <400559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] godot_4{_3,_4}{,-mono}: add source build of export template
+Date: Thu, 16 Oct 2025 22:24:50 +0000
+Message-ID: <400897.c3413101078@nixpkgs.nixlore.dev>
+In-Reply-To: <400897@nixpkgs.nixlore.dev>
+References: <400897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400559#issuecomment-3393759948
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400897#issuecomment-3413101078
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Cargo.lock file was included is for the libptrscan dependency, which did not get any new commits since last time.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/confusion-about-godot3-export-templates-vs-godot-4-export-templates/61767/2

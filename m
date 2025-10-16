@@ -1,17 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.mistralai: init at 1.7.0
-Date: Mon, 14 Jul 2025 08:45:53 +0000
-Message-ID: <407954.r3015359295@nixpkgs.nixlore.dev>
-In-Reply-To: <407954@nixpkgs.nixlore.dev>
-References: <407954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: 5.0.23 -> 5.1.1
+Date: Thu, 16 Oct 2025 09:46:52 +0000
+Message-ID: <407979.c3410066658@nixpkgs.nixlore.dev>
+In-Reply-To: <407979@nixpkgs.nixlore.dev>
+References: <407979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407954#pullrequestreview-3015359295
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407979#issuecomment-3410066658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Successfully created backport PR for `release-25.05`:
+- #452533

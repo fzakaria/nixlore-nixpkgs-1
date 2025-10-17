@@ -1,23 +1,15 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "OriginalJohann" <OriginalJohann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raysession: add legacy-cgi dependency to fix runtime error on start
-Date: Sun, 12 Oct 2025 11:52:56 +0000
-Message-ID: <424559.c3394246170@nixpkgs.nixlore.dev>
-In-Reply-To: <424559@nixpkgs.nixlore.dev>
-References: <424559@nixpkgs.nixlore.dev>
+Subject: Re: OpenLinkHub: Unable to run as service or in general
+Date: Fri, 17 Oct 2025 08:25:23 +0000
+Message-ID: <424725.c3414396859@nixpkgs.nixlore.dev>
+In-Reply-To: <424725@nixpkgs.nixlore.dev>
+References: <424725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424559#issuecomment-3394246170
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424725#issuecomment-3414396859
+X-GitHub-Login: OriginalJohann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-> 
-> Command: `nixpkgs-review pr 424559` Commit: [`1f010285ae0b50d845acd6ba3229d2da136fe488`](https://github.com/NixOS/nixpkgs/commit/1f010285ae0b50d845acd6ba3229d2da136fe488) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f010285ae0b50d845acd6ba3229d2da136fe488..pull/424559/head)) Merge: [`13d5223caac5e31f7c5d6abb8bd24bfddb912b02`](https://github.com/NixOS/nixpkgs/commit/13d5223caac5e31f7c5d6abb8bd24bfddb912b02)
-> 
-> Logs: https://github.com/Sigmanificient/nixpkgs-review-gha/actions/runs/18436327320
-
-This seems to be a result of GitHub Actions no longer having the eval results on which packages get a rebuild, not on the changes being faulty
+Hello @Bot-wxt1221. I tried using any of these suggested solutions, including your pull request but get an error, that e.g. /nix/store/qwkddgyh1zry8vqrfzfha3pj068n8g1s-openlinkhub-0.6.5/share/OpenLinkHub/static does not exist. There is only a bin/OpenLinkHub inside of the nix store and that one is empty. Is there a way to fix this?

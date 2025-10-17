@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.*: allow opting in to using lld as the linker
-Date: Thu, 16 Oct 2025 17:08:50 +0000
-Message-ID: <416089.c3411834355@nixpkgs.nixlore.dev>
-In-Reply-To: <416089@nixpkgs.nixlore.dev>
-References: <416089@nixpkgs.nixlore.dev>
+Subject: Re: styluslabs-write: fails to launch on x86_64-linux
+Date: Fri, 17 Oct 2025 00:17:25 +0000
+Message-ID: <416488.c3413319047@nixpkgs.nixlore.dev>
+In-Reply-To: <416488@nixpkgs.nixlore.dev>
+References: <416488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416089#issuecomment-3411834355
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416488#issuecomment-3413319047
+X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once the bfd patch described [here](https://trofi.github.io/posts/340-profiling-binutils-linkers-in-nixpkgs.html) has been released or applied in Nixpkgs, we can justifiably remove the gold conditionals. (The lld performance improvements compared to even ld.gold are still pretty juicy.)
+I also have this issue, with nixpkgs at commit 3cbe716e2346710d6e1f7c559363d14e11c32a43.
+However `styluslabs-write-bin` runs as expected.
+
+The error I see is:
+```
+Write rb13572e
+Fontconfig warning: using without calling FcInit()
+nvg2: 8 x 2 threads
+Segmentation fault         (core dumped) Write
+```
+And similarly, no window opens.
+
+This needs to be resolved before implementing https://github.com/NixOS/nixpkgs/issues/437075.

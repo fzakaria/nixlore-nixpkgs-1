@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "radimkrcmar" <radimkrcmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst-full: Typst environment with a full set of Typst packages
-Date: Thu, 16 Oct 2025 21:28:42 +0000
-Message-ID: <421686.c3412926965@nixpkgs.nixlore.dev>
-In-Reply-To: <421686@nixpkgs.nixlore.dev>
-References: <421686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc15: fix cross compiler builds
+Date: Fri, 17 Oct 2025 08:57:34 +0000
+Message-ID: <422046.c3414513518@nixpkgs.nixlore.dev>
+In-Reply-To: <422046@nixpkgs.nixlore.dev>
+References: <422046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421686#issuecomment-3412926965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422046#issuecomment-3414513518
+X-GitHub-Login: radimkrcmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just merged the typst package update PR which also touched the update script, probably with the same change. Can you anyway rebase to have a clean history?
+Fixed by https://github.com/NixOS/nixpkgs/pull/445308.

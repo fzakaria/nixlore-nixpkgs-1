@@ -1,27 +1,25 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ocamlPackages: fix eval and let ci check that it still evals
-Date: Sat, 18 Oct 2025 19:51:31 +0000
-Message-ID: <406555.rc2442573082@nixpkgs.nixlore.dev>
-In-Reply-To: <406555.rc2442570310@nixpkgs.nixlore.dev>
-References: <406555@nixpkgs.nixlore.dev> <406555.rc2442570310@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 20:14:34 +0000
+Message-ID: <406555.rc2442585156@nixpkgs.nixlore.dev>
+In-Reply-To: <406555.rc2442568895@nixpkgs.nixlore.dev>
+References: <406555@nixpkgs.nixlore.dev> <406555.rc2442568895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406555#discussion_r2442573082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406555#discussion_r2442585156
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -469,16 +469,30 @@ let
-> [...]
->            else
-> -            throw "dune_2 is not available for OCaml ${ocaml.version}";
-> +            {
-> +              inherit (pkgs.dune_2) version pname name;
-> +              meta = pkgs.dune_2.meta // {
-> +                broken = true;
-> +              };
-> +            };
+> diff --git a/pkgs/development/ocaml-modules/labltk/default.nix b/pkgs/development/ocaml-modules/labltk/default.nix
+> @@ -81,10 +81,12 @@ let
+>          version = "8.06.15";
+>          sha256 = "sha256-I/y5qr5sasCtlrwxL/Lex79rg0o4tzDMBmQY7MdpU2w=";
+>        };
+> +      broken = mkNewParam {
+> +        version = null;
+> +        sha256 = null;
+> +      };
 
-as i added those other packages depended on those specific attr key to exist
+This was an eval fix from before I marked the package as broken.

@@ -1,27 +1,28 @@
-From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
+From: "cgahr" <cgahr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: styluslabs-write: fails to launch on x86_64-linux
-Date: Fri, 17 Oct 2025 00:17:25 +0000
-Message-ID: <416488.c3413319047@nixpkgs.nixlore.dev>
-In-Reply-To: <416488@nixpkgs.nixlore.dev>
-References: <416488@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos/Technitium_DNS_Server:_=E2=80=9Caccess_denied?= =?utf-8?q?=E2=80=9D_at_/var/lib/technitium-dns-server?=
+Date: Sat, 18 Oct 2025 22:09:27 +0000
+Message-ID: <416320.c3418871094@nixpkgs.nixlore.dev>
+In-Reply-To: <416320@nixpkgs.nixlore.dev>
+References: <416320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416488#issuecomment-3413319047
-X-GitHub-Login: Coda-Coda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416320#issuecomment-3418871094
+X-GitHub-Login: cgahr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this issue, with nixpkgs at commit 3cbe716e2346710d6e1f7c559363d14e11c32a43.
-However `styluslabs-write-bin` runs as expected.
+> Compiling ghc llvm clang almost every bisect is just way too much for running a test then discard right away... I search around and found this PR: [#383225](https://github.com/NixOS/nixpkgs/pull/383225) which fixes the problem. In the meantime you just do this in your configuration.nix:
+> 
+> ```
+> systemd.services.technitium-dns-server.serviceConfig = {
+>         WorkingDirectory = lib.mkForce null;
+>         BindPaths = lib.mkForce null;
+> };
+> ```
 
-The error I see is:
-```
-Write rb13572e
-Fontconfig warning: using without calling FcInit()
-nvg2: 8 x 2 threads
-Segmentation fault         (core dumped) Write
-```
-And similarly, no window opens.
+Is there a similar workaround for nixOS version `25.05`?
 
-This needs to be resolved before implementing https://github.com/NixOS/nixpkgs/issues/437075.
+EDIT: nevermind, I put `serviceConfig` under `services.technitium-dns-server` instead of `systemd.services.technitium-dns-server`.
+
+I can confirm that the systemd service now starts correctly.

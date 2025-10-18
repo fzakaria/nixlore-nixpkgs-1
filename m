@@ -1,26 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib.formats: add mkStructuredType
-Date: Sun, 05 Oct 2025 14:35:24 +0000
-Message-ID: <372501.rc2404513920@nixpkgs.nixlore.dev>
-In-Reply-To: <372501.rc2404499474@nixpkgs.nixlore.dev>
-References: <372501@nixpkgs.nixlore.dev> <372501.rc2404499474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envision: add report-url.patch
+Date: Sat, 18 Oct 2025 20:22:36 +0000
+Message-ID: <372283.rc2442588291@nixpkgs.nixlore.dev>
+In-Reply-To: <372283.patch.f74d9a3c8ded@nixpkgs.nixlore.dev>
+References: <372283@nixpkgs.nixlore.dev> <372283.patch.f74d9a3c8ded@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372501#discussion_r2404513920
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372283#discussion_r2442588291
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -126,27 +126,42 @@ optionalAttrs allowAliases aliases
->  
->    php = (import ./formats/php/default.nix { inherit lib pkgs; }).format;
->  
-> +  /*
-> +    Creates a structured value type suitable for serialization formats.
-> +
-> +    Parameters:
-> +    - typeName: String describing the format (e.g. "JSON", "YAML", "XML")
+> diff --git a/pkgs/by-name/en/envision/package.nix b/pkgs/by-name/en/envision/package.nix
+> @@ -17,7 +17,14 @@ buildFHSEnv {
+> [...]
+> -    [ pkgs.envision-unwrapped ]
+> +    [
+> +      (pkgs.envision-unwrapped.overrideAttrs (finalAttrs: {
+> +        patches = (finalAttrs.patches or [ ]) ++ [
+> +          # Add link to tracking issue when there's a missing dependency
+> +          ./report-url.patch
+> +        ];
+> +      }))
 
-https://github.com/NixOS/nixpkgs/pull/448871
+IMO this should be part of `envision-unwrapped` and merely conditional with a derivation arg (something like `withWrapperPatches`)

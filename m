@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] navidrome: introduce plugin infrastructure
-Date: Sat, 18 Oct 2025 18:42:33 +0000
-Message-ID: <424464.rc2442550367@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 21:06:49 +0000
+Message-ID: <424464.rc2442601882@nixpkgs.nixlore.dev>
 In-Reply-To: <424464.rc2441736407@nixpkgs.nixlore.dev>
 References: <424464@nixpkgs.nixlore.dev> <424464.rc2441736407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r2442550367
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r2442601882
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# Builds plugins from the navidrome example folder
 > +buildGo124Module rec {
 
-hmm, not quite sure how to do that, have any tips?
+Easiest way is probably to just set `passthru.buildGoModule = buildGo124Module` in the `navidrome` package, and then call `pkgs.navidrome.buildGoModule` here.

@@ -1,29 +1,44 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] navidrome: introduce plugin infrastructure
-Date: Sat, 18 Oct 2025 07:24:26 +0000
-Message-ID: <424464.rc2441735820@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 07:25:07 +0000
+Message-ID: <424464.rc2441736126@nixpkgs.nixlore.dev>
 In-Reply-To: <424464@nixpkgs.nixlore.dev>
 References: <424464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r2441735820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r2441736126
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/navidrome/plugins/main-repo-plugin-builder.nix b/pkgs/by-name/na/navidrome/plugins/main-repo-plugin-builder.nix
+> diff --git a/pkgs/by-name/na/navidrome/plugins/example-builder.nix b/pkgs/by-name/na/navidrome/plugins/example-builder.nix
 > @@ -0,0 +1,27 @@
 > [...]
-> +  buildGo124Module,
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  navidrome,
-> +}:
+> +  buildPhase = ''
+> +    GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o plugin.wasm ./plugins/examples/${pname}/...
+> +  '';
 > +
-> +# Builds plugins from the navidrome example folder
+> +  installPhase = ''
+> +    DEST=$out/share/plugins/${pname}
+> +    install -m 755 -Dt $out/share/${pname} plugin.wasm plugins/examples/${pname}/manifest.json
+> +  '';
 
-`example-builder` is a bad name, and this comment does a lot of heavy lifting to make up for it. My instant assumption is that this file itself would be an example of how to build a plugin, not a builder for plugins that upstream considers examples.
+```suggestion
+  buildPhase = ''
+    runHook preBuild
+    
+    GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared -o plugin.wasm ./plugins/examples/${pname}/...
+    
+    runHook postBuild
+  '';
 
-Could it be renamed to something like `main-repo-plugin-builder` or similar?
+  installPhase = ''
+    runHook preInstall
+    
+    DEST=$out/share/plugins/${pname}
+    install -m 755 -Dt $out/share/${pname} plugin.wasm plugins/examples/${pname}/manifest.json
+    
+    runHook postInstall
+  '';
+```

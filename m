@@ -1,12 +1,12 @@
 From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ubpm: 1.10.0 -> 1.12.0
-Date: Sat, 18 Oct 2025 01:00:51 +0000
-Message-ID: <395973.rc2441494657@nixpkgs.nixlore.dev>
-In-Reply-To: <395973.patch.e8b5367aa9b0@nixpkgs.nixlore.dev>
-References: <395973@nixpkgs.nixlore.dev> <395973.patch.e8b5367aa9b0@nixpkgs.nixlore.dev>
+Date: Sat, 18 Oct 2025 01:05:10 +0000
+Message-ID: <395973.rc2441496170@nixpkgs.nixlore.dev>
+In-Reply-To: <395973.rc2441494657@nixpkgs.nixlore.dev>
+References: <395973@nixpkgs.nixlore.dev> <395973.rc2441494657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395973#discussion_r2441494657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395973#discussion_r2441496170
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-XymrRkN7dBc0174D3wigRj682kI4SQNy+d7TCuGcRbE=";
 >    };
 
-```suggestion
-    fetchSubmodules = true;
-  };
-```
+Enable `fetchSubmodules` because upstream switched from directly vendoring `hidapi` to using it as a Git `submodule` in this [commit](https://codeberg.org/LazyT/ubpm/commit/ff5fb04572584f22c7ca79cc9836d43c620aea99). This change was introduced after version 1.10.0, as shown in the [change log](https://codeberg.org/LazyT/ubpm/compare/1.10.0...master).

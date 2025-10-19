@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/xen: init guest-agent module
-Date: Mon, 13 Oct 2025 09:39:29 +0000
-Message-ID: <341129.rc2425723715@nixpkgs.nixlore.dev>
-In-Reply-To: <341129.patch.12797f613455@nixpkgs.nixlore.dev>
-References: <341129@nixpkgs.nixlore.dev> <341129.patch.12797f613455@nixpkgs.nixlore.dev>
+Date: Sun, 19 Oct 2025 01:51:09 +0000
+Message-ID: <341129.rc2442717854@nixpkgs.nixlore.dev>
+In-Reply-To: <341129.rc2425723715@nixpkgs.nixlore.dev>
+References: <341129@nixpkgs.nixlore.dev> <341129.rc2425723715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341129#discussion_r2425723715
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341129#discussion_r2442717854
+X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    services.timesyncd.enable = false;
 > +  };
 
-@ElvishJerricco: Is it okay if this runs in the graphical ISO? The modules shouldn't do anything outside of a domU, but I don't know about `timesyncd`.
+I think the logic that disables `timesyncd` should also be removed. It's another piece of early implementation that Eelco left us, and it gives me a container vibe, where the hypervisor is used for isolation and the Dom0 and DomUs are managed by the same person. However, it's also possible that the DomU system is bought as a cloud server, in which case the user has no access to Dom0 and cannot always trust that the SA of Dom0 has provided a correct time or has NTP configured properly.

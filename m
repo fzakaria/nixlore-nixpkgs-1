@@ -1,27 +1,21 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/beszel: init
-Date: Sun, 12 Oct 2025 18:03:26 +0000
-Message-ID: <380731.rc2424718043@nixpkgs.nixlore.dev>
-In-Reply-To: <380731.rc2424715246@nixpkgs.nixlore.dev>
-References: <380731@nixpkgs.nixlore.dev> <380731.rc2424715246@nixpkgs.nixlore.dev>
+Subject: Re: Ceph PyO3 tracking issue
+Date: Sun, 19 Oct 2025 18:08:49 +0000
+Message-ID: <380823.c3419851156@nixpkgs.nixlore.dev>
+In-Reply-To: <380823@nixpkgs.nixlore.dev>
+References: <380823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380731#discussion_r2424718043
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380823#issuecomment-3419851156
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/beszel-hub.nix b/nixos/modules/services/monitoring/beszel-hub.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +
-> +        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-> +        WorkingDirectory = cfg.dataDir;
-> +        StateDirectory = baseNameOf cfg.dataDir;
-> +        RuntimeDirectory = baseNameOf cfg.dataDir;
-> +        ReadWritePaths = cfg.dataDir;
-> +
-> +        DynamicUser = true;
+Adding to this discussion, `ceph` is already experiencing another build failure in `staging-next` (https://hydra.nixos.org/build/310250393; see https://github.com/NixOS/nixpkgs/pull/451118#issuecomment-3416737603).
 
-While we're at it, did you create your superuser through the cli tool, or is there some other way around?
+A possible fix would be to simply disable the memory leak test in the cryptography package, which was done in v42.0.3. However, since `ceph` uses cryptography `v40.0.1`, I'm not sure if it would handle the memory leak properly (cryptography has changed much of its code to use `rust-openssl` in more recent versions). 
+
+Using a more recent version of `cryptography` would be the best option, as they are tested against more recent versions of OpenSSL, but it appears that without a fix for this PyO3 issue, that would be difficult to achieve.
+
+EDIT: I've created https://github.com/NixOS/nixpkgs/pull/453581. According to an OpenSSL contributor (https://github.com/openssl/openssl/pull/28945#issue-3526273488), the memory leak reports seem to be false positives caused by the leak checkers.

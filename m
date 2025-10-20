@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.bind: Run named-checkconf on config file
-Date: Fri, 17 Oct 2025 20:11:46 +0000
-Message-ID: <389406.merged.1760731906@nixpkgs.nixlore.dev>
-In-Reply-To: <389406@nixpkgs.nixlore.dev>
-References: <389406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesta-viewer: init at 3.5.8
+Date: Mon, 20 Oct 2025 14:01:49 +0000
+Message-ID: <389345.rc2445117380@nixpkgs.nixlore.dev>
+In-Reply-To: <389345.patch.3e1f6d207f76@nixpkgs.nixlore.dev>
+References: <389345@nixpkgs.nixlore.dev> <389345.patch.3e1f6d207f76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389406
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389345#discussion_r2445117380
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95ad093e5c0dca957d792899cdcfdb890e7fd82b.
+> diff --git a/pkgs/by-name/ve/vesta-viewer/package.nix b/pkgs/by-name/ve/vesta-viewer/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +    ];
+> +    buildInputs = [
+> +      glib
+> +      libGL
+> +      libGLU
+> +      libgcc
+> +      gtk3
+> +      gtk2
+
+Do we really need gtk2?

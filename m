@@ -1,15 +1,27 @@
-From: "scribblemaniac" <scribblemaniac@users.noreply.github.com>
+From: "noiioiu" <noiioiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pencil2d: enforced media plugin runtime dependencies
-Date: Thu, 16 Oct 2025 09:09:31 +0000
-Message-ID: <415260.c3409921995@nixpkgs.nixlore.dev>
-In-Reply-To: <415260@nixpkgs.nixlore.dev>
-References: <415260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
+Date: Mon, 20 Oct 2025 18:02:18 +0000
+Message-ID: <415184.rc2445737640@nixpkgs.nixlore.dev>
+In-Reply-To: <415184.rc2423399202@nixpkgs.nixlore.dev>
+References: <415184@nixpkgs.nixlore.dev> <415184.rc2423399202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415260#issuecomment-3409921995
-X-GitHub-Login: scribblemaniac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2445737640
+X-GitHub-Login: noiioiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on this? I tested and I am still encountering the last issue described with NixOS 25.05.811259.a493e93b4a25. Let me know if there is any other information I can provide to help track down the problem with the audio playback.
+> diff --git a/pkgs/development/python-modules/snappy/default.nix b/pkgs/development/python-modules/snappy/default.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Studying the topology and geometry of 3-manifolds, with a focus on hyperbolic structures";
+> +    changelog = "https://snappy.computop.org/news.html";
+> +    mainProgram = "SnapPy";
+> +    homepage = "https://snappy.computop.org";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = with lib.maintainers; [ noiioiu ];
+
+Yes.

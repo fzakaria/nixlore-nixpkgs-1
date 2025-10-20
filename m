@@ -1,22 +1,21 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regina-normal: init at 7.4.1
-Date: Mon, 20 Oct 2025 22:39:16 +0000
-Message-ID: <423945.rc2446286378@nixpkgs.nixlore.dev>
-In-Reply-To: <423945.rc2445761401@nixpkgs.nixlore.dev>
-References: <423945@nixpkgs.nixlore.dev> <423945.rc2445761401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/espanso: provide required capabilities for espanso-wayland
+Date: Mon, 20 Oct 2025 23:40:36 +0000
+Message-ID: <423931.c3424127979@nixpkgs.nixlore.dev>
+In-Reply-To: <423931@nixpkgs.nixlore.dev>
+References: <423931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423945#discussion_r2446286378
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423931#issuecomment-3424127979
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -15853,6 +15853,8 @@ self: super: with self; {
->  
->    regex = callPackage ../development/python-modules/regex { };
->  
-> +  regina-normal = toPythonModule (pkgs.regina-normal.override { python3 = python; });
+Thanks for the review!
 
-There are no python packages that depend on regina-rexx, so it should be fine.
+> it was already working for me on Hyprland with with the home-manager module
+
+Interesting -- I'll need to look again, I only use the hm module on Darwin, but I don't see why it would work through HM; I would expect Wayland to fail there as well due to the lack of capabilities etc.
+
+As to only applying the wrapper on Wayland -- that was just because they're only required on Wayland. Figured X11 users might not want the small incremental security cost of an extra capabilities-enabled binary on their system if it didn't give them any extra functionality.

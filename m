@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "zorrobert" <zorrobert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/syncthing: declare ignore patterns (resolves #268282)
-Date: Tue, 14 Oct 2025 16:55:41 +0000
-Message-ID: <353770.rc2429856961@nixpkgs.nixlore.dev>
-In-Reply-To: <353770.patch.7a223b26858a@nixpkgs.nixlore.dev>
-References: <353770@nixpkgs.nixlore.dev> <353770.patch.7a223b26858a@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 19:03:39 +0000
+Message-ID: <353770.rc2445862089@nixpkgs.nixlore.dev>
+In-Reply-To: <353770.rc2429856961@nixpkgs.nixlore.dev>
+References: <353770@nixpkgs.nixlore.dev> <353770.rc2429856961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353770#discussion_r2429856961
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353770#discussion_r2445862089
+X-GitHub-Login: zorrobert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +                          Patterns set using the WebUI will be overridden if you define this option.
 > +                          If you want to override the ignore patterns to be empty, use `ignorePatterns = []`.
 
+I think it is a good idea to tell the user that just removing the option won't remove the patterns from syncthing. I would describe the problem a bit more, what do you think of the following?
+
 ```suggestion
                           If you want to override the ignore patterns to be empty, use `ignorePatterns = []`.
-                          Deleting the `ignorePatterns` of a folder will set it to the default `null` value,
-                          which means the patterns are not handled by the module at all.
+                          Deleting the `ignorePatterns` option will not remove the patterns from Syncthing automatically
+                          because patterns are only handled by the module if this option is defined. Either use 
+                          `ignorePatterns = []` before deleting the option or remove the patterns afterwards using the WebUI.
 ```

@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sewer56" <Sewer56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: stash-box
-Date: Thu, 18 Sep 2025 15:26:15 +0000
-Message-ID: <367763.closed.1758209175@nixpkgs.nixlore.dev>
-In-Reply-To: <367763@nixpkgs.nixlore.dev>
-References: <367763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: use DWARF exception handling for i686-w64-mingw32
+Date: Mon, 20 Oct 2025 11:35:06 +0000
+Message-ID: <367564.r3356148318@nixpkgs.nixlore.dev>
+In-Reply-To: <367564@nixpkgs.nixlore.dev>
+References: <367564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367763
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367564#pullrequestreview-3356148318
+X-GitHub-Login: Sewer56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: Sewer56 <Sewer56@users.noreply.github.com>

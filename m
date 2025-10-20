@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fritzing: 1.0.4 -> 1.0.5
-Date: Sun, 19 Oct 2025 18:56:11 +0000
-Message-ID: <404723.merged.1760900171@nixpkgs.nixlore.dev>
-In-Reply-To: <404723@nixpkgs.nixlore.dev>
-References: <404723@nixpkgs.nixlore.dev>
+Subject: Re: teamviewer: incoming connection (Windows -> NixOS) doesn't work
+Date: Mon, 20 Oct 2025 10:37:28 +0000
+Message-ID: <404645.c3421523252@nixpkgs.nixlore.dev>
+In-Reply-To: <404645@nixpkgs.nixlore.dev>
+References: <404645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404723
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404645#issuecomment-3421523252
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c284e9998e756a200504c26b7b180c05387b1650.
+I'm also seeing this on a session between 2 NixOS machines, using Wayland, btw.

@@ -1,27 +1,16 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glance: allow specifying secret settings
-Date: Wed, 15 Oct 2025 10:43:14 +0000
-Message-ID: <395551.rc2432086899@nixpkgs.nixlore.dev>
-In-Reply-To: <395551.rc2432051218@nixpkgs.nixlore.dev>
-References: <395551@nixpkgs.nixlore.dev> <395551.rc2432051218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openra: release-20231010 -> release-20250330, init bleed, add updateScript
+Date: Mon, 20 Oct 2025 18:08:58 +0000
+Message-ID: <395209.c3423206835@nixpkgs.nixlore.dev>
+In-Reply-To: <395209@nixpkgs.nixlore.dev>
+References: <395209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395551#discussion_r2432086899
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395209#issuecomment-3423206835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/glance.nix b/nixos/modules/services/web-apps/glance.nix
-> @@ -102,13 +123,41 @@ in
-> [...]
-> +            '';
-> +            secretReplacements = concatMapStrings mkSecretReplacement secretPaths;
->            in
-> -          "${getExe cfg.package} --config ${glance-yaml}";
-> +          # Use "+" to run as root because the secrets may not be accessible to glance
-> +          "+"
-> +          + pkgs.writeShellScript "glance-start-pre" ''
-> +            install -m 600 -o $USER ${settingsFile} ${mergedSettingsFile}
-
-It happened once or twice on a system reboot, maybe just rebooting enough times will trigger this issue
+Successfully created backport PR for `release-25.05`:
+- #453934

@@ -1,24 +1,27 @@
-From: "alexandre-abrioux" <alexandre-abrioux@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker: Missing forward rules for custom bridge network
-Date: Tue, 14 Oct 2025 20:21:41 +0000
-Message-ID: <417641.c3403484920@nixpkgs.nixlore.dev>
-In-Reply-To: <417641@nixpkgs.nixlore.dev>
-References: <417641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zabbix: override php version for zabbix 6
+Date: Mon, 20 Oct 2025 13:43:34 +0000
+Message-ID: <417602.rc2445066383@nixpkgs.nixlore.dev>
+In-Reply-To: <417602.patch.f18e8bfe9052@nixpkgs.nixlore.dev>
+References: <417602@nixpkgs.nixlore.dev> <417602.patch.f18e8bfe9052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417641#issuecomment-3403484920
-X-GitHub-Login: alexandre-abrioux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417602#discussion_r2445066383
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same issue with Docker containers not being able to access host services. My setup is based on NixOS 25.05. The solution from @anoadragon453 did not work in my case, resulting in the following error during `nixos-rebuild`:
-> firewall-reload[135540]: iptables: Bad rule (does a matching rule exist in that chain...
+> diff --git a/nixos/modules/services/web-apps/zabbix.nix b/nixos/modules/services/web-apps/zabbix.nix
+> @@ -280,6 +280,8 @@ in
+>      services.phpfpm.pools.zabbix = {
+>        inherit user;
+>        group = config.services.${cfg.frontend}.group;
+> +      phpPackage =
+> +        if cfg.package == pkgs.zabbix.web then pkgs.php83 else config.services.phpfpm.phpPackage;
 
-But thanks to him, I found another solution. What works for me is:
-```nix
-networking.firewall.trustedInterfaces = [ "br+" ];
+```suggestion
+      phpPackage =
+        if cfg.package == pkgs.zabbix.web then pkgs.php83 else pkgs.php84;
 ```
-See https://search.nixos.org/options?channel=25.05&query=trustedInterfaces
-
-Thanks to the precious help in this thread :pray:
+to not ugprade to 8.5 on accident

@@ -1,31 +1,33 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/bitcraze: init, cfclient: init at 2023.6
-Date: Mon, 13 Oct 2025 14:08:57 +0000
-Message-ID: <346413.rc2426469524@nixpkgs.nixlore.dev>
-In-Reply-To: <346413.patch.cb71b32fe963@nixpkgs.nixlore.dev>
-References: <346413@nixpkgs.nixlore.dev> <346413.patch.cb71b32fe963@nixpkgs.nixlore.dev>
+Date: Mon, 20 Oct 2025 04:59:41 +0000
+Message-ID: <346413.rc2443817203@nixpkgs.nixlore.dev>
+In-Reply-To: <346413.patch.b5ed246500ca@nixpkgs.nixlore.dev>
+References: <346413@nixpkgs.nixlore.dev> <346413.patch.b5ed246500ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346413#discussion_r2426469524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346413#discussion_r2443817203
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cfclient/default.nix b/pkgs/development/python-modules/cfclient/default.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/nixos/modules/hardware/bitcraze.nix b/nixos/modules/hardware/bitcraze.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +  version = "2023.6";
-> +  format = "setuptools";
-> +  disabled = pythonOlder "3.7";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "bitcraze";
-> +    repo = "crazyflie-clients-python";
-> +    rev = version;
-
-Same for the other packages
+> +  options.hardware.bitcraze = {
+> +    enable = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
+> +      description = ''
+> +        Bitcraze Crazyflie udev rules and ensure 'plugdev' group exists.
+> +                This is a prerequisite to using Bitcraze Crazyflie devices without being root, since Bitcraze Crazyflie USB descriptors will be owned by plugdev through udev.
+> +      '';
 
 ```suggestion
-    tag = version;
+      description = ''
+        Whether to install Bitcraze Crazyflie udev rules and ensure `plugdev` group exists.
+        
+        This is a prerequisite to using Bitcraze Crazyflie devices without being root, since Bitcraze Crazyflie USB descriptors will be owned by `plugdev` through udev.
+      '';
 ```

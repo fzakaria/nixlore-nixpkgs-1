@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MartinLoeper" <MartinLoeper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everforest-cursors: init at 3212590527
-Date: Mon, 20 Oct 2025 20:21:56 +0000
-Message-ID: <413378.merged.1760991716@nixpkgs.nixlore.dev>
-In-Reply-To: <413378@nixpkgs.nixlore.dev>
-References: <413378@nixpkgs.nixlore.dev>
+Subject: Re: Fetching npm deps from multiple lock files
+Date: Tue, 21 Oct 2025 08:19:34 +0000
+Message-ID: <413487.c3425364677@nixpkgs.nixlore.dev>
+In-Reply-To: <413487@nixpkgs.nixlore.dev>
+References: <413487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413378
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413487#issuecomment-3425364677
+X-GitHub-Login: MartinLoeper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d6d13e1dbd86d783be5babf6c1a80684a6f8cfc.
+Is there a way to take into account npm-shrinkwrap.json instead of package-lock.json. That is something I tried to do because the following project e.g. only has the former one: https://github.com/pnp/cli-microsoft365

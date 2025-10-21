@@ -1,17 +1,15 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/cli: add toCommandLine
-Date: Sun, 19 Oct 2025 08:06:13 +0000
-Message-ID: <404233.r3354086476@nixpkgs.nixlore.dev>
+Date: Tue, 21 Oct 2025 06:17:09 +0000
+Message-ID: <404233.c3424875989@nixpkgs.nixlore.dev>
 In-Reply-To: <404233@nixpkgs.nixlore.dev>
 References: <404233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404233#pullrequestreview-3354086476
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404233#issuecomment-3424875989
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gabyx <gabyx@users.noreply.github.com>
+@hsjobeki could you have a look?

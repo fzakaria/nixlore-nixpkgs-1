@@ -1,21 +1,37 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/espanso: provide required capabilities for espanso-wayland
-Date: Mon, 20 Oct 2025 23:40:36 +0000
-Message-ID: <423931.c3424127979@nixpkgs.nixlore.dev>
-In-Reply-To: <423931@nixpkgs.nixlore.dev>
-References: <423931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack-link: init at 0.2.4
+Date: Tue, 21 Oct 2025 14:56:39 +0000
+Message-ID: <423607.c3427123005@nixpkgs.nixlore.dev>
+In-Reply-To: <423607@nixpkgs.nixlore.dev>
+References: <423607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423931#issuecomment-3424127979
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423607#issuecomment-3427123005
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review!
+## `nixpkgs-review` result
 
-> it was already working for me on Hyprland with with the home-manager module
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Interesting -- I'll need to look again, I only use the hm module on Darwin, but I don't see why it would work through HM; I would expect Wayland to fail there as well due to the lack of capabilities etc.
+Command: `nixpkgs-review pr 423607`
+Commit: [`65b57dca0f4a5a2299b4b4208494e6ae44a3ae8b`](https://github.com/NixOS/nixpkgs/commit/65b57dca0f4a5a2299b4b4208494e6ae44a3ae8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65b57dca0f4a5a2299b4b4208494e6ae44a3ae8b..pull/423607/head))
+Merge: [`d04aaaef09f87ac6eb3b09304ebfebb4217dd6ec`](https://github.com/NixOS/nixpkgs/commit/d04aaaef09f87ac6eb3b09304ebfebb4217dd6ec)
 
-As to only applying the wrapper on Wayland -- that was just because they're only required on Wayland. Figured X11 users might not want the small incremental security cost of an extra capabilities-enabled binary on their system if it didn't give them any extra functionality.
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/18687830888
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jack-link
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jack-link

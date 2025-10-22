@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxKernel.packages.new-lg4ff: 0-unstable-2024-11-25 -> 0.5.0
-Date: Sun, 19 Oct 2025 06:58:35 +0000
-Message-ID: <411809.c3419269883@nixpkgs.nixlore.dev>
-In-Reply-To: <411809@nixpkgs.nixlore.dev>
-References: <411809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/perses: init
+Date: Wed, 22 Oct 2025 09:51:36 +0000
+Message-ID: <411771.rc2451315031@nixpkgs.nixlore.dev>
+In-Reply-To: <411771.rc2400404690@nixpkgs.nixlore.dev>
+References: <411771@nixpkgs.nixlore.dev> <411771.rc2400404690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411809#issuecomment-3419269883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#discussion_r2451315031
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.05`:
-- #453448
+> diff --git a/nixos/modules/services/monitoring/perses.nix b/nixos/modules/services/monitoring/perses.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +      description = ''
+> +        Perses Web interface port.
+> +      '';
+> +    };
+> +
+> +    listenAddress = mkOption {
+> +      type = types.str;
+> +      default = "";
+
+Comment added.

@@ -1,15 +1,32 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: improve scalability - reduce superfluous unit activations
-Date: Wed, 22 Oct 2025 11:29:08 +0000
-Message-ID: <422076.c3431912768@nixpkgs.nixlore.dev>
-In-Reply-To: <422076@nixpkgs.nixlore.dev>
-References: <422076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib/types.nix: implement getSubOptions for either
+Date: Wed, 22 Oct 2025 16:09:50 +0000
+Message-ID: <422272.c3433174589@nixpkgs.nixlore.dev>
+In-Reply-To: <422272@nixpkgs.nixlore.dev>
+References: <422272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422076#issuecomment-3431912768
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272#issuecomment-3433174589
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While testing nixos-unstable for the 25.11 release, I ran into an issue with the changes from this PR: https://github.com/NixOS/nixpkgs/pull/454526 Please take a look, I think it's worth fixing.
+What i meant with `docsModel / docsType`.
+
+Something along these lines:
+
+```nix
+# New type, or other solution that allows for user defined and formally correct abort criteria
+recursiveJson = types.namedUnion "json" [
+  types.str
+  types.number
+  (types.attrsOf (types.typePlug recursiveJson))  # Explicit recursion marker; docs generation returns the name, instead of the type
+  (types.listOf (types.typePlug recursiveJson))   # Explicit recursion marker
+];
+```
+
+This is just an idea; and is probably the other extreme, forcing Users to control their own recursive types, because the cannot safely be traversed.
+
+For this PR, i would probably expect to add some tests, to ensure we don't cause downstream breakages.
+Before going ahead i'd still like to ask @infinisil  or @roberth as they are working much longer with the module system than me about their opinion on this pr.

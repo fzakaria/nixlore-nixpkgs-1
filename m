@@ -1,15 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] qt5: cross compile with a clean separation of build and host binaries
-Date: Thu, 11 Sep 2025 21:20:10 +0000
-Message-ID: <267311.c3282671938@nixpkgs.nixlore.dev>
-In-Reply-To: <267311@nixpkgs.nixlore.dev>
-References: <267311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
+Date: Wed, 22 Oct 2025 14:03:11 +0000
+Message-ID: <267296.rc2452218942@nixpkgs.nixlore.dev>
+In-Reply-To: <267296.rc1412848874@nixpkgs.nixlore.dev>
+References: <267296@nixpkgs.nixlore.dev> <267296.rc1412848874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311#issuecomment-3282671938
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#discussion_r2452218942
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aside: if the concern was around rebuilds when trying to test this locally, you can always target `staging` but use `staging-next` as the merge base - which ensures the basic stuff is already built.
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -30,13 +33,17 @@ let
+> [...]
+> -      if builtins.isAttrs result then result
+> -      else if builtins.isFunction result then {
+> -        inherit overridePythonAttrs;
+> -        __functor = self: result;
+> -      }
+> -      else result);
+> +    if builtins.isAttrs result then result
+> +      // lib.optionalAttrs (result ? overrideAttrs) { overrideAttrs = fdrv: overrideResult (drv: drv.overrideAttrs fdrv); }
+
+`.` and `or` have a higher precedence than function application, but not `?`. The parentheses around the predicate _are_ needed.

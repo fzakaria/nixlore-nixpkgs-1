@@ -1,30 +1,41 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Enable `stdenv` customization through `(buildPython*.override { inherit stdenv; })`
-Date: Wed, 22 Oct 2025 23:11:18 +0000
-Message-ID: <271762.rc2453547373@nixpkgs.nixlore.dev>
-In-Reply-To: <271762.patch.3a4c37457b69@nixpkgs.nixlore.dev>
-References: <271762@nixpkgs.nixlore.dev> <271762.patch.3a4c37457b69@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 23:24:59 +0000
+Message-ID: <271762.rc2453565939@nixpkgs.nixlore.dev>
+In-Reply-To: <271762.rc2453541274@nixpkgs.nixlore.dev>
+References: <271762@nixpkgs.nixlore.dev> <271762.rc2453541274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2453547373
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2453565939
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-> @@ -314,6 +314,9 @@
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -45,21 +45,44 @@ let
+> [...]
+>      };
 >  
->  - `emacs` now disables the GC mark trace buffer by default. This improves GC performance by 5%, but can make GC issues harder to debug. This is configurable with `withGcMarkTrace`.
->  
-> +- Passing `stdenv` to `buildPythonPackage` or `buildPythonApplication` has been deprecated and will trigger an error in a future release.
-> +  Instead, you should _override_ the python build helper, e.g., `(buildPythonPackage.override { stdenv = customStdenv; })`.
-> +
+> +  overrideStdenvCompat =
+> +    f:
+> +    lib.setFunctionArgs (
+> +      args:
+> +      if args ? stdenv then
+> +        lib.warnIf (lib.oldestSupportedReleaseIsAtLeast 2511) ''
 
-Should this link to `#overriding-python-build-helpers`?
+> That's not _quite_ right.
 
+Oops!
 
-```suggestion
-  See [](#overriding-python-build-helpers).
+> I would rephrase to either:
+> 
+> > Once Nixpkgs 25.11 is the oldest supported release,
+> 
+> or
+> 
+> > On Nixpkgs >= 26.05,
+> 
+> The former is more accurate, if overly technical. The latter is simpler, but could be slightly confusing during the initial part of the 26.05 cycle, when 25.05 is still the oldest supported release.
 
-```
+IIRC, we used to call it "After Nixpkgs 25.11 branch-off". Is it suitable here?

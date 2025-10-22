@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/opentelemetry-collector: use systemd service script option
-Date: Sat, 18 Oct 2025 06:17:37 +0000
-Message-ID: <395925.rc2441639609@nixpkgs.nixlore.dev>
-In-Reply-To: <395925.patch.015b25f6b8e1@nixpkgs.nixlore.dev>
-References: <395925@nixpkgs.nixlore.dev> <395925.patch.015b25f6b8e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs/wrapper.nix: link included executables by their resolved paths
+Date: Wed, 22 Oct 2025 11:56:53 +0000
+Message-ID: <395705.c3432001189@nixpkgs.nixlore.dev>
+In-Reply-To: <395705@nixpkgs.nixlore.dev>
+References: <395705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395925#discussion_r2441639609
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395705#issuecomment-3432001189
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/opentelemetry-collector.nix b/nixos/modules/services/monitoring/opentelemetry-collector.nix
-> @@ -60,29 +60,29 @@ in
-> [...]
-> -          WorkingDirectory = "%S/opentelemetry-collector";
-> -          StateDirectory = "opentelemetry-collector";
-> -          SupplementaryGroups = [
-> -            # allow to read the systemd journal for opentelemetry-collector
-> -            "systemd-journal"
-> -          ];
-> -        };
-> +        "${getExe opentelemetry-collector} --config=file:${conf} $1";
+ight, hello from the ~~future~~ October 2025, `lib.getExe prettier` is not a symlink anymore, nor is `lib.getExe bash-language-server` (the only other JS-based editing tool i could think of), so the exact tools i cared about aren't problematic anymore. on the other hand, `lndir` still keeps relative links.
 
-I don't see how this would work. The command ends up being written into a bash wrapper that gets written to `ExecStart` instead of the command being placed there directly. If you could append arguments behind that script in `ExecStart` via some flag in `systemctl`, it would be the same as if you appended those arguments directly to the command, no? Or am I missing something?
+is this patch still relevant?

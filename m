@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Enable `stdenv` customization through `(buildPython*.override { inherit stdenv; })`
-Date: Wed, 22 Oct 2025 22:28:09 +0000
-Message-ID: <271762.rc2453492946@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 22:29:28 +0000
+Message-ID: <271762.rc2453494806@nixpkgs.nixlore.dev>
 In-Reply-To: <271762.rc2453482620@nixpkgs.nixlore.dev>
 References: <271762@nixpkgs.nixlore.dev> <271762.rc2453482620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2453492946
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2453494806
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  stdenv = stdenv';
 
-> gets rebuild reminds me that removing the `stdenv` argument changes the derivation arguments even though the semantics are the same.
+> Looks like the `stdenv` was being accessed via `rec` before, so other uses need to be updated to use `stdenv'` directly, e.g.:
+> 
+> https://github.com/ShamrockLee/nixpkgs/blob/54170644c9a252b078994022a4a8a7063c4d51b9/pkgs/development/python-modules/torch/source/default.nix#L321
 
-That's not the case, `stdenv` was already listed under `cleanAttrs`, so it was never used as an actual derivation attr:
-https://github.com/NixOS/nixpkgs/blob/75b33be4e9389d5a818ce77b652f6d8ce6ac75da/pkgs/development/interpreters/python/mk-python-derivation.nix#L100-L113
-
-See my prior comment for why your patch caused rebuilds (TL;DR blame `rec`)
+That's also part of the reason.

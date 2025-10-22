@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Enable `stdenv` customization through `(buildPython*.override { inherit stdenv; })`
-Date: Wed, 22 Oct 2025 22:21:57 +0000
-Message-ID: <271762.rc2453482620@nixpkgs.nixlore.dev>
-In-Reply-To: <271762.patch.7cf8ffb32a4e@nixpkgs.nixlore.dev>
-References: <271762@nixpkgs.nixlore.dev> <271762.patch.7cf8ffb32a4e@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 22:26:17 +0000
+Message-ID: <271762.rc2453490233@nixpkgs.nixlore.dev>
+In-Reply-To: <271762.rc2453482620@nixpkgs.nixlore.dev>
+References: <271762@nixpkgs.nixlore.dev> <271762.rc2453482620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2453482620
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2453490233
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,17 +24,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  stdenv = stdenv';
 
-Interestingly, this seems to have triggered a rebuild:
+I tried to add the `python3Packages.torch` migration as an example, but the fact that `python3Packages.torchWithCuda` gets rebuild reminds me that removing the `stdenv` argument changes the derivation arguments even though the semantics are the same.
 
- Changed packages (4)
-- [nixpkgs-manual](https://search.nixos.org/packages?channel=unstable&show=nixpkgs-manual&from=0&size=50&sort=relevance&type=packages&query=nixpkgs-manual)
-- [opensplatWithCuda](https://search.nixos.org/packages?channel=unstable&show=opensplatWithCuda&from=0&size=50&sort=relevance&type=packages&query=opensplatWithCuda)
-- [python312Packages.torchWithCuda](https://search.nixos.org/packages?channel=unstable&show=python312Packages.torchWithCuda&from=0&size=50&sort=relevance&type=packages&query=python312Packages.torchWithCuda)
-- [python313Packages.torchWithCuda](https://search.nixos.org/packages?channel=unstable&show=python313Packages.torchWithCuda&from=0&size=50&sort=relevance&type=packages&query=python313Packages.torchWithCuda)
-
-Looks like `stdenv` was being accessed via `rec` before, so other uses need to be updated to explicitly use `stdenv'`, e.g.:
-
-- https://github.com/ShamrockLee/nixpkgs/blob/54170644c9a252b078994022a4a8a7063c4d51b9/pkgs/development/python-modules/torch/source/default.nix#L321
-- https://github.com/ShamrockLee/nixpkgs/blob/54170644c9a252b078994022a4a8a7063c4d51b9/pkgs/development/python-modules/torch/source/default.nix#L374
-- https://github.com/ShamrockLee/nixpkgs/blob/54170644c9a252b078994022a4a8a7063c4d51b9/pkgs/development/python-modules/torch/source/default.nix#L458
-- ...etc
+I'll place `stdenv` into `excludeDrvArgNames` in a subsequent PR and do tree-wide migration after said PR is merged. This way we could keep this PR and the migration PRs rebuild-free. I'll also drop the `python3Packages.torch` migration for now.

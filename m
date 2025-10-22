@@ -1,13 +1,13 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "samschlegel" <samschlegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] discord: fix krisp by using fhsEnv on linux
-Date: Wed, 22 Oct 2025 12:18:09 +0000
-Message-ID: <424232.rc2451892616@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 15:08:12 +0000
+Message-ID: <424232.rc2452436324@nixpkgs.nixlore.dev>
 In-Reply-To: <424232.rc2199705768@nixpkgs.nixlore.dev>
 References: <424232@nixpkgs.nixlore.dev> <424232.rc2199705768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424232#discussion_r2451892616
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424232#discussion_r2452436324
+X-GitHub-Login: samschlegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        --no-sandbox \
 > +        --disable-gpu-sandbox \
 
-Hey, I tried running the binary directly from your PR `result/bin/Discord`, removed those two flags and it seemed to run just fine? I'm not sure if they changed anything but your PR works for me. When was the application crashing for you?
+I know there was an electron upgrade recently so perhaps that fixed things? I've actually moved back to a fedora base + home-manager so if you want to make that change then go for it

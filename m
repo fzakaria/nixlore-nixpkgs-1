@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "rbtmcl" <rbtmcl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers/scripts/remove-old-aliases: handle more complex cases
-Date: Sun, 12 Oct 2025 00:55:37 +0000
-Message-ID: <414664.r3327743802@nixpkgs.nixlore.dev>
-In-Reply-To: <414664@nixpkgs.nixlore.dev>
-References: <414664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: add opt-in qt6 support
+Date: Wed, 22 Oct 2025 15:47:11 +0000
+Message-ID: <414613.closed.1761148031@nixpkgs.nixlore.dev>
+In-Reply-To: <414613@nixpkgs.nixlore.dev>
+References: <414613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414664#pullrequestreview-3327743802
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414613
+X-GitHub-Login: rbtmcl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.

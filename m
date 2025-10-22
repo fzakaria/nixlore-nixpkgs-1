@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Enable `stdenv` customization through `(buildPython*.override { inherit stdenv; })`
-Date: Wed, 22 Oct 2025 13:55:39 +0000
-Message-ID: <271762.rc2452194653@nixpkgs.nixlore.dev>
-In-Reply-To: <271762.patch.e05528c65f1c@nixpkgs.nixlore.dev>
-References: <271762@nixpkgs.nixlore.dev> <271762.patch.e05528c65f1c@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 19:28:35 +0000
+Message-ID: <271762.rc2453144612@nixpkgs.nixlore.dev>
+In-Reply-To: <271762.rc2452194653@nixpkgs.nixlore.dev>
+References: <271762@nixpkgs.nixlore.dev> <271762.rc2452194653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2452194653
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2453144612
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      override = lib.mirrorFunctionArgs f.override (fdrv: makeOverridablePythonPackage (f.override fdrv));
 > +    };
 
-(Reviewed in https://github.com/NixOS/nixpkgs/pull/366593)
+Addressed and rebased.

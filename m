@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Enable `stdenv` customization through `(buildPython*.override { inherit stdenv; })`
-Date: Wed, 22 Oct 2025 23:24:59 +0000
-Message-ID: <271762.rc2453565939@nixpkgs.nixlore.dev>
+Date: Wed, 22 Oct 2025 23:45:16 +0000
+Message-ID: <271762.rc2453592387@nixpkgs.nixlore.dev>
 In-Reply-To: <271762.rc2453541274@nixpkgs.nixlore.dev>
 References: <271762@nixpkgs.nixlore.dev> <271762.rc2453541274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2453565939
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271762#discussion_r2453592387
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,18 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +      if args ? stdenv then
 > +        lib.warnIf (lib.oldestSupportedReleaseIsAtLeast 2511) ''
 
-> That's not _quite_ right.
+> IIRC, we used to call it "After Nixpkgs 25.11 branch-off". Is it suitable here?
 
-Oops!
+That's accurate enough, with the same caveats as "on nixpkgs >= 26.05".
 
-> I would rephrase to either:
-> 
-> > Once Nixpkgs 25.11 is the oldest supported release,
-> 
-> or
-> 
-> > On Nixpkgs >= 26.05,
-> 
-> The former is more accurate, if overly technical. The latter is simpler, but could be slightly confusing during the initial part of the 26.05 cycle, when 25.05 is still the oldest supported release.
+The oldest supported release doesn't change _immediately_ after branch off because there is a grace period where we have three supported releases (unstable 26.05, beta 25.11, & deprecated 25.05).
 
-IIRC, we used to call it "After Nixpkgs 25.11 branch-off". Is it suitable here?
+But it's up to you how in-depth you want your commit message to be. I would sign off either.

@@ -1,15 +1,24 @@
-From: "siddharth-narayan" <siddharth-narayan@users.noreply.github.com>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_quantum: init at 3.3.2
-Date: Wed, 15 Oct 2025 23:48:50 +0000
-Message-ID: <364167.c3408659143@nixpkgs.nixlore.dev>
-In-Reply-To: <364167@nixpkgs.nixlore.dev>
-References: <364167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoho-mail-desktop: init at 1.7.1
+Date: Wed, 22 Oct 2025 17:39:12 +0000
+Message-ID: <364133.rc2452839926@nixpkgs.nixlore.dev>
+In-Reply-To: <364133.patch.d03158154119@nixpkgs.nixlore.dev>
+References: <364133@nixpkgs.nixlore.dev> <364133.patch.d03158154119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#issuecomment-3408659143
-X-GitHub-Login: siddharth-narayan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364133#discussion_r2452839926
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thillux is there anything you'd like me to do to get this merged?
+> diff --git a/pkgs/by-name/zo/zoho-mail-desktop/package.nix b/pkgs/by-name/zo/zoho-mail-desktop/package.nix
+> @@ -0,0 +1,38 @@
+> +{
+> +  lib,
+> +  appimageTools,
+> +  fetchurl,
+> +}:
+> +appimageTools.wrapType2 rec {
+
+use `finalAttrs` pattern

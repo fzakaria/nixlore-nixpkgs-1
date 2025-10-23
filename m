@@ -1,30 +1,17 @@
-From: "jonhermansen" <jonhermansen@users.noreply.github.com>
+From: "Iceburgino" <Iceburgino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/libvirtd: Make all OVMF images from QEMU package available
-Date: Wed, 22 Oct 2025 23:24:53 +0000
-Message-ID: <421549.c3434525093@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 08:55:30 +0000
+Message-ID: <421549.c3435819203@nixpkgs.nixlore.dev>
 In-Reply-To: <421549@nixpkgs.nixlore.dev>
 References: <421549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#issuecomment-3434525093
-X-GitHub-Login: jonhermansen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#issuecomment-3435819203
+X-GitHub-Login: Iceburgino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iceburgino Removing the ovmf attribute should fix evaluation.
+@jonhermansen It seems it was my mistake, it works fine. My mistake was using an older (previous) configuration. Sorry for bothering everyone.
 
-Can you post the context from your config?
-
-This works fine for me, on master branch:
-
-```nix
-  virtualisation.libvirtd = {
-    enable = true;
-    qemu = {
-      package = pkgs.qemu_kvm;
-      runAsRoot = true;
-      swtpm.enable = true;
-    };
-  };
-```
+Purely from an unfamiliar user perspective, though, are these overrides for hardware TPM I had necessary now that there is no OVMF submodule? I  am asking in case anyone stumbles  on this thread and has the same overrides enabled.

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.bdanmaku: init at 0-unstable-2025-01-15
-Date: Mon, 20 Oct 2025 14:05:21 +0000
-Message-ID: <421630.merged.1760969121@nixpkgs.nixlore.dev>
-In-Reply-To: <421630@nixpkgs.nixlore.dev>
-References: <421630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-full: Typst environment with a full set of Typst packages
+Date: Thu, 23 Oct 2025 16:01:43 +0000
+Message-ID: <421686.c3437825564@nixpkgs.nixlore.dev>
+In-Reply-To: <421686@nixpkgs.nixlore.dev>
+References: <421686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421630
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421686#issuecomment-3437825564
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d168bd45062d65b23de13ba637037f360e917a5.
+> I just merged the typst package update PR which also touched the update script, probably with the same change. Can you anyway rebase to have a clean history?
+
+Yep, just rebased!

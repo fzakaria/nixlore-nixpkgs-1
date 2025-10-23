@@ -1,16 +1,27 @@
-From: "mschuwalow" <mschuwalow@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localectl list-locales has empty output
-Date: Thu, 23 Oct 2025 10:49:46 +0000
-Message-ID: <267101.c3436270402@nixpkgs.nixlore.dev>
-In-Reply-To: <267101@nixpkgs.nixlore.dev>
-References: <267101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
+Date: Thu, 23 Oct 2025 11:50:57 +0000
+Message-ID: <267296.rc2454862398@nixpkgs.nixlore.dev>
+In-Reply-To: <267296.rc2452289710@nixpkgs.nixlore.dev>
+References: <267296@nixpkgs.nixlore.dev> <267296.rc2452289710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267101#issuecomment-3436270402
-X-GitHub-Login: mschuwalow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#discussion_r2454862398
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As another argument for fixing this, cosmic desktop relies on localectl to populate the available locales:
-https://github.com/pop-os/cosmic-settings/blob/2a3d0691c74aa7ed2900c9ff6dea60df6124f53f/cosmic-settings/src/pages/time/region.rs#L799-L803
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -14,26 +14,40 @@ let
+> [...]
+> +        # Change the result of the function call by applying g to it
+> +        overrideResult = g: makeOverridablePythonPackage (mirrorArgs (args: g (f args))) origArgs;
+>        in
+>        if builtins.isAttrs result then
+>          result
+> +        // lib.optionalAttrs (result ? overrideAttrs) {
+> +          overrideAttrs = fdrv: overrideResult (drv: drv.overrideAttrs fdrv);
+> +        }
+
+Done.

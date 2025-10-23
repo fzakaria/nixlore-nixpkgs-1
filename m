@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opensearch: 3.5.0 -> 3.10.1
-Date: Fri, 17 Oct 2025 20:13:05 +0000
-Message-ID: <405763.c3416955892@nixpkgs.nixlore.dev>
+Date: Thu, 23 Oct 2025 20:13:41 +0000
+Message-ID: <405763.c3438955127@nixpkgs.nixlore.dev>
 In-Reply-To: <405763@nixpkgs.nixlore.dev>
 References: <405763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405763#issuecomment-3416955892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405763#issuecomment-3438955127
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,8 +33,8 @@ meta.homepage for opensearch is: https://github.com/opensearch-project/OpenSearc
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 3.3.0 with grep in /nix/store/9fikfwndnrpff4lgzypk3bym548pf9n3-opensearch-3.3.0
-- found 3.3.0 in filename of file in /nix/store/9fikfwndnrpff4lgzypk3bym548pf9n3-opensearch-3.3.0
+- found 3.3.1 with grep in /nix/store/69rb5j6m3xnn5n6caxhann1j5jkfyy8w-opensearch-3.3.1
+- found 3.3.1 in filename of file in /nix/store/69rb5j6m3xnn5n6caxhann1j5jkfyy8w-opensearch-3.3.1
 
 ---
 
@@ -53,7 +53,7 @@ opensearch
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/9fikfwndnrpff4lgzypk3bym548pf9n3-opensearch-3.3.0 \
+nix-store -r /nix/store/69rb5j6m3xnn5n6caxhann1j5jkfyy8w-opensearch-3.3.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A opensearch https://github.com/r-ryantm/nixpkgs/archive/1188dbb7eec90e50b2b8d4741acb691858241ad4.tar.gz
+nix-build -A opensearch https://github.com/r-ryantm/nixpkgs/archive/a9ecf15795b4e81ad27c505965283ad3f522ce62.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/1188dbb7eec90e50b2b8d4741acb691858241ad4#opensearch
+nix build github:r-ryantm/nixpkgs/a9ecf15795b4e81ad27c505965283ad3f522ce62#opensearch
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/9fikfwndnrpff4lgzypk3bym548pf9n3-opensearch-3.3.0
-ls -la /nix/store/9fikfwndnrpff4lgzypk3bym548pf9n3-opensearch-3.3.0/bin
+ls -la /nix/store/69rb5j6m3xnn5n6caxhann1j5jkfyy8w-opensearch-3.3.1
+ls -la /nix/store/69rb5j6m3xnn5n6caxhann1j5jkfyy8w-opensearch-3.3.1/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `1188dbb7eec90e50b2b8d4741acb691858241ad4`
+Commit: `a9ecf15795b4e81ad27c505965283ad3f522ce62`
 
 ---
 ### `x86_64-linux`

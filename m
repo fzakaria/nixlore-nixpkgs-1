@@ -1,52 +1,25 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lib/types.nix: implement getSubOptions for either
-Date: Thu, 23 Oct 2025 08:27:22 +0000
-Message-ID: <422272.c3435721128@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 10:54:29 +0000
+Message-ID: <422272.c3442496420@nixpkgs.nixlore.dev>
 In-Reply-To: <422272@nixpkgs.nixlore.dev>
 References: <422272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272#issuecomment-3435721128
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272#issuecomment-3442496420
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On the counterside merging options using `recursiveUpdate` could probably lead to suprises.
+> with either (and derived types such as oneOf) it is possible to create recursive types.
 
-I don't merge using `recursiveUpdate`, I merge using `recursiveUpdateUntil` that stops as soon as either side is an option definition. This way if you have something like
+It is perfectly possible to create recursive types without `either`.
 
-```nix
-types.either (submodule {
-  options.foo.bar.baz = mkOption {
-    type = types.str;
-    description = "A string option in foo.bar.";
-  };
-  options.foo.bar.corge = mkOption {
-    type = types.int;
-    description = "An int option in foo.bar.";
-  };
-}) (submodule {
-  options.foo.bar.qux = mkOption {
-    type = types.int;
-    description = "An int option in foo.bar.";
-  };
-  options.foo.bar.corge.grault = mkOption {
-    type = types.str;
-    description = "A string option in foo.bar.corge.";
-  };
-})
-```
+In fact, most types in `pkgs/pkgs-lib/formats.nix` are recursive, they just don't have any sub-options and they override their type `description` with a fixed value, so it doesn't need any further handling.
 
-then `getSubOptions []` will return
+> In case of those reursive types there is no formally correct way to stop / break on a certain point. Thats why we didn't implement `getSubOptions` historically i think.
 
-```nix
-{
-  foo.bar = {
-    baz = …; # option from first submodule
-    qux = …; # option from second submodule
-    corge = …; # option from first submodule
-    # foo.bar.corge.grault is missing since foo.bar.corge took precedence
-  };
-}
-```
+As with other recursive types, it is down to whoever is declaring the recursive type or option to handle it correctly, either by overriding `getSubOptions` or setting `visible = "shallow"`.
+
+I believe the only reason `getSubOptions` hasn't been added to `either` is because it is difficult to do so without breaking end-user code that assumes it doesn't need to handle recursion itself.

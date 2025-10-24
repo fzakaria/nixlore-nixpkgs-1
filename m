@@ -1,39 +1,17 @@
 From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tree-sitter-grammars: refactor grammar sources
-Date: Fri, 24 Oct 2025 14:36:52 +0000
-Message-ID: <408414.rc2460808943@nixpkgs.nixlore.dev>
-In-Reply-To: <408414.patch.9bfc2e203bf0@nixpkgs.nixlore.dev>
-References: <408414@nixpkgs.nixlore.dev> <408414.patch.9bfc2e203bf0@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 14:37:11 +0000
+Message-ID: <408414.r3376959709@nixpkgs.nixlore.dev>
+In-Reply-To: <408414@nixpkgs.nixlore.dev>
+References: <408414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408414#discussion_r2460808943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408414#pullrequestreview-3376959709
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
-> @@ -0,0 +1,771 @@
-> [...]
-> +    hash = "sha256-/fmg7DfVX62F3sEovFaMs4dTA4rvPexOdQop3257op4=";
-> +  };
-> +
-> +  gemini = {
-> +    version = "0.1.0";
-> +    url = "github:blessanabraham/tree-sitter-gemini";
-> +    hash = "sha256-grWpLh5ozSUct5sSI8M8qnWy72b7ruRuhOpoyswvJuU=";
-> +  };
+I'd still love to get this merged! Checked out your branch and rebased it on the latest master locally, a few comments for problems I ran into.
 
-I had to change this to the manually supplied src:
-```
-  gemini = {
-    version = "0.1.0";
-    src = fetchFromGitHub {
-      owner = "blessanabraham";
-      repo = "tree-sitter-gemini";
-      rev = "0.1.0";
-      hash = "sha256-grWpLh5ozSUct5sSI8M8qnWy72b7ruRuhOpoyswvJuU=";
-    };
-  };
-```
-Because the tag is literally `0.1.0` rather than `v0.1.0`, not sure if we could avoid using the escape hatch to the fetcher.
+Edit: here's a patch for all the changes I made for a successful bulk update & build, in case it helps: https://gist.github.com/nekowinston/07b7dadae814e8e86fb298c5c7890949

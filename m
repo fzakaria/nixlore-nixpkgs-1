@@ -1,15 +1,17 @@
-From: "Alan-Chen99" <Alan-Chen99@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Dafny: make dafny use version of z3 specified in install instruction
-Date: Sun, 05 Oct 2025 04:21:31 +0000
-Message-ID: <404049.closed.1759638091@nixpkgs.nixlore.dev>
-In-Reply-To: <404049@nixpkgs.nixlore.dev>
-References: <404049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rsync: init module
+Date: Fri, 24 Oct 2025 21:52:11 +0000
+Message-ID: <403759.r3379004843@nixpkgs.nixlore.dev>
+In-Reply-To: <403759@nixpkgs.nixlore.dev>
+References: <403759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404049
-X-GitHub-Login: Alan-Chen99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403759#pullrequestreview-3379004843
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

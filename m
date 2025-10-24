@@ -1,13 +1,13 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "juliuskreutz" <juliuskreutz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zoho-mail-desktop: init at 1.7.1
-Date: Fri, 24 Oct 2025 12:47:36 +0000
-Message-ID: <364133.rc2460281736@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 12:49:19 +0000
+Message-ID: <364133.rc2460289882@nixpkgs.nixlore.dev>
 In-Reply-To: <364133.rc2459544975@nixpkgs.nixlore.dev>
 References: <364133@nixpkgs.nixlore.dev> <364133.rc2459544975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364133#discussion_r2460281736
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364133#discussion_r2460289882
+X-GitHub-Login: juliuskreutz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postInstall
 > +  '';
 
-yeah seems like you're right. doing `cp -r ${extracted}/usr/* $out/` is fine then i guess
+Alright! Will make the changes when I get the time. 
+
+Thank you for all the suggestions, they are very helpful.

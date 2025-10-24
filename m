@@ -1,30 +1,29 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lib/types.nix: implement getSubOptions for either
-Date: Fri, 24 Oct 2025 16:02:37 +0000
-Message-ID: <422272.rc2461139142@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 16:06:05 +0000
+Message-ID: <422272.rc2461148934@nixpkgs.nixlore.dev>
 In-Reply-To: <422272.patch.8895863b02ad@nixpkgs.nixlore.dev>
 References: <422272@nixpkgs.nixlore.dev> <422272.patch.8895863b02ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272#discussion_r2461139142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272#discussion_r2461148934
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/types.nix b/lib/types.nix
-> @@ -1407,6 +1410,32 @@ let
->                t2
->              ];
->            };
-> +          # We have to be really careful of recursively-defined types here. either is the type used
-> +          # to allow finitely-sized values for recursively-defined types, so we have to put limits
-> +          # on how we recurse when looking for submodules. To that end, we'll look for submodule
-> +          # children, and only recurse into either itself. This means `either str submodule` will
-> +          # work, and `either str (attrsOf submodule)` won't, but that's better than nothing.
+> @@ -1367,6 +1367,9 @@ let
+>        # Either value of type `t1` or `t2`.
+>        either =
+>          t1: t2:
+> +        let
+> +          isEitherOrSubmodule = t: t.name == "either" || t.name == "submodule";
 
-Personally I disagree with this comment.
+A cleaner way to write this would be:
 
-I _do_ think `either` should try to detect new cases of unhandled recursion, so that it can warn/throw a helpful error message.
+```suggestion
+          isEitherOrSubmodule = t: elem t.name [ "either" "submodule" ];
+```
 
-But I _don't_ think there should be fundamental limits put in place for which sub types should be recursed into. And I _don't_ think `either` should be considered special when it comes to recursion.
+However, as per my comment on the comment below, I don't think these special cases should exist _at all_.

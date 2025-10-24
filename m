@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
-Date: Thu, 23 Oct 2025 21:54:19 +0000
-Message-ID: <267296.rc2457536001@nixpkgs.nixlore.dev>
-In-Reply-To: <267296.patch.ca6c0900829c@nixpkgs.nixlore.dev>
-References: <267296@nixpkgs.nixlore.dev> <267296.patch.ca6c0900829c@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 15:25:32 +0000
+Message-ID: <267296.rc2461017944@nixpkgs.nixlore.dev>
+In-Reply-To: <267296.rc2457536001@nixpkgs.nixlore.dev>
+References: <267296@nixpkgs.nixlore.dev> <267296.rc2457536001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#discussion_r2457536001
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#discussion_r2461017944
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +        # Change the result of the function call by applying `transform` to it
 > +        overrideResult = transform: makeOverridablePythonPackage (args: transform (f args)) origArgs;
 
-Nit: "override result" is a noun that doesn't really convey that this is a function; it sounds more like a static value. I guess it could mean "override the result", but I interpreted it as "the result of overriding".
+> "override result" is a noun
 
-We could name it something like "wrapOverride" or "applyTransform"?
+I read it as "override  (v.) the result (n.)", which is a common pattern for function names.
+
+`applyTransform` is nice. In my local `makeOverridableGeneric`, I use `construct` to name `f`, `update` to name the argument updating function (`overrideWith` here is equivalent to `newArgs: update newArgs origArgs`), and `transform` to name what `overrideResult` take.
+
+The drawback of `applyTransform` is that it makes the "result transformation" part less obvious.

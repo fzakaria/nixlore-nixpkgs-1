@@ -1,45 +1,36 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] lib/types: add `record` (simplified submodule)
-Date: Fri, 24 Oct 2025 10:38:10 +0000
-Message-ID: <334680.c3442441221@nixpkgs.nixlore.dev>
+Date: Fri, 24 Oct 2025 10:55:37 +0000
+Message-ID: <334680.c3442500890@nixpkgs.nixlore.dev>
 In-Reply-To: <334680@nixpkgs.nixlore.dev>
 References: <334680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#issuecomment-3442441221
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#issuecomment-3442500890
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Short note for this PR: Add tests for recursive records. 
+> Q: how far do we need to support these recursive types? I.e. through `getSubOptions`
 
-Key difference: submodules dont have optional options. records can be fully optional.
+I think `visible = "shallow"` (and `visible = false`) handle that fine for other infinitely-recursive type structures.
 
--> This opens them up for defining (infinite) recursive types. That describe both finite and infinite values.
+It's already possible to have infinitely recursive submodule-option trees; I've done this myself a few times where I have tree structures, e.g.:
+https://github.com/nix-community/nixvim/blob/ecb75f49d10fe2823b0822e4e95e53f80e426742/docs/modules/page.nix#L12-L23
 
-Usually recursive types have some kind of terminator, i.e. `nullOr recursion` then `null` acts as a terminator to stop the recursion.
-`{ }` empty sets can currently be used as terminators (`attrsOf`, `empty submodule`); submodules with options cannot be used because their options are required to exist. With records that changes. 
-A practical type can be defined using only `record` where the absence of a key terminates recursion.
-Example
+Additionally, most `pkgs/pkgs-lib/formats.nix` types are recursive. They handle it by overriding their type `description` (since they don't typically have sub-options anyway).
 
+> Should we use `mkOption` instead ? (Would reduce the amount of things added, and avoid adding a new term)
+> 
+> But this also requires handling of `readOnly` and `apply`
+
+The [original implementation](https://github.com/NixOS/nixpkgs/pull/257511) did that and just had some assertions that unsupported features were not used:
 ```nix
-treeType = record { 
-  optional.child =  treeType;
-  required.payload = types.str;
-};
-# --- example finite value ---
-treeValue = {
-   child = { payload = "child"; } # absence of a further child
-   payload = "parent";
-}
-# --- example infinite value ---
-treeValue = {
-   child = { payload = "child"; child = treeValue; } # self reference
-   payload = "parent";
-}
+if value._type or null != "option" then
+  throw "Record field `${lib.escapeNixIdentifier name}` must be declared with `mkOption`."
+else if value?apply then
+  throw "In field ${lib.escapeNixIdentifier name} records do not support options with `apply`"
+else if value?readOnly then
+  throw "In field ${lib.escapeNixIdentifier name} records do not support options with `readOnly`"
 ```
-
-Q: how far do we need to support these recursive types? I.e. through `getSubOptions`
-
-Similar/related to: #422272

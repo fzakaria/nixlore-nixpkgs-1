@@ -1,24 +1,22 @@
-From: "ToyVo" <ToyVo@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.6.3 -> 0.7.1
-Date: Wed, 22 Oct 2025 13:01:46 +0000
-Message-ID: <407060.r3365697885@nixpkgs.nixlore.dev>
-In-Reply-To: <407060@nixpkgs.nixlore.dev>
-References: <407060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty-graphics: init at 0.15.1
+Date: Fri, 24 Oct 2025 13:00:42 +0000
+Message-ID: <407258.c3443047233@nixpkgs.nixlore.dev>
+In-Reply-To: <407258@nixpkgs.nixlore.dev>
+References: <407258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407060#pullrequestreview-3365697885
-X-GitHub-Login: ToyVo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407258#issuecomment-3443047233
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@VuiMuich @afh I only now noticed this PR because I was looking at https://github.com/NixOS/nixpkgs/pull/453142
 
-recently tested this pr with optimizing the web bundle
-```bash
-nix shell github:nixos/nixpkgs?ref=pull/407060/head#dioxus-cli github:nixos/nixpkgs/nixos-unstable#wasm-bindgen-cli_0_2_104
-dx build --package fullstack-hello-world-example --release
-```
-the example being built is here https://github.com/DioxusLabs/dioxus/tree/v0.7.0-rc.3/examples/07-fullstack/hello-world
+One thing that's a bit of an issue here, is that now I'm also listed as a maintainer of the alacritty-graphics fork, even though I don't use that.
+I am wondering if we should just have two derivations altogether so that we have two sets of meta, etc, since I am not really able to test the fork when I update alacritty, and the version seems to regularly lag behind.
 
-Reviewed-by: ToyVo <ToyVo@users.noreply.github.com>
+The fact that the build steps for both are identical, is kind of accidental, and nothing guarantees that the fork won't introduce different features, tests to be ignored, dependencies, etc. At which point I wouldn't want to have the single nix expression become a huge mess of conditionals.
+
+WDYT?

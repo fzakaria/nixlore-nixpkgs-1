@@ -1,15 +1,23 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Thu, 23 Oct 2025 11:51:39 +0000
-Message-ID: <371092.c3436525248@nixpkgs.nixlore.dev>
-In-Reply-To: <371092@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udisk2: build with btrfs and lvm2
+Date: Fri, 24 Oct 2025 14:35:47 +0000
+Message-ID: <371278.rc2460803953@nixpkgs.nixlore.dev>
+In-Reply-To: <371278.rc1932822021@nixpkgs.nixlore.dev>
+References: <371278@nixpkgs.nixlore.dev> <371278.rc1932822021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#issuecomment-3436525248
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371278#discussion_r2460803953
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will update to latest master soon, as there's a important security fix
+> diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
+> @@ -35,6 +35,8 @@
+>    nilfs-utils,
+>    ntfs3g,
+>    nixosTests,
+> +  libiscsi,
+> +  libconfig
+
+Done.

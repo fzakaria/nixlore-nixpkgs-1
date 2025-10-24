@@ -1,15 +1,15 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsduck: fix sporadic test failures on Darwin
-Date: Thu, 23 Oct 2025 09:18:35 +0000
-Message-ID: <416483.closed.1761211115@nixpkgs.nixlore.dev>
-In-Reply-To: <416483@nixpkgs.nixlore.dev>
-References: <416483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.*: allow opting in to using lld as the linker
+Date: Fri, 24 Oct 2025 06:34:52 +0000
+Message-ID: <416089.c3441314386@nixpkgs.nixlore.dev>
+In-Reply-To: <416089@nixpkgs.nixlore.dev>
+References: <416089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416483
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416089#issuecomment-3441314386
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Why this pr keeps popping up in recently updated though seemingly nothing changes in it?

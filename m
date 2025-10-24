@@ -1,15 +1,19 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/espanso: provide required capabilities for espanso-wayland
-Date: Thu, 23 Oct 2025 20:19:57 +0000
-Message-ID: <423931.c3438978382@nixpkgs.nixlore.dev>
-In-Reply-To: <423931@nixpkgs.nixlore.dev>
-References: <423931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack-link: init at 0.2.4
+Date: Fri, 24 Oct 2025 22:42:46 +0000
+Message-ID: <423607.r3379114059@nixpkgs.nixlore.dev>
+In-Reply-To: <423607@nixpkgs.nixlore.dev>
+References: <423607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423931#issuecomment-3438978382
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423607#pullrequestreview-3379114059
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobvanderlinden it is definitely failing for me with Arch on wayland (sway) with a home-manager-only setup. Still working on getting Hyprland to run -- darn nvidia GPU issues.
+Approved.
+
+Somehow my prior approval didn't stick?
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>

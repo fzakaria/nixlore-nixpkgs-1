@@ -1,17 +1,18 @@
-From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
+From: "Peter3579" <Peter3579@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst-full: Typst environment with a full set of Typst packages
-Date: Thu, 23 Oct 2025 16:01:43 +0000
-Message-ID: <421686.c3437825564@nixpkgs.nixlore.dev>
-In-Reply-To: <421686@nixpkgs.nixlore.dev>
-References: <421686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slycot: init at 0.7.0
+Date: Sat, 25 Oct 2025 16:37:42 +0000
+Message-ID: <421765.c3446886861@nixpkgs.nixlore.dev>
+In-Reply-To: <421765@nixpkgs.nixlore.dev>
+References: <421765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421686#issuecomment-3437825564
-X-GitHub-Login: cherrypiejam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#issuecomment-3446886861
+X-GitHub-Login: Peter3579
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just merged the typst package update PR which also touched the update script, probably with the same change. Can you anyway rebase to have a clean history?
+4 tests fail which should not. I raised an issue upstream: https://github.com/python-control/Slycot/issues/251
+Proceeding with these test-fails and installing slycot will cause 170 tests to fail in the control package.
 
-Yep, just rebased!
+Any ideas how to fix this are welcome.

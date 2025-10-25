@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.*: allow opting in to using lld as the linker
-Date: Fri, 24 Oct 2025 06:34:52 +0000
-Message-ID: <416089.c3441314386@nixpkgs.nixlore.dev>
-In-Reply-To: <416089@nixpkgs.nixlore.dev>
-References: <416089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/buffybox: split into unl0kr and buffyboard
+Date: Sat, 25 Oct 2025 17:44:21 +0000
+Message-ID: <416430.c3446955870@nixpkgs.nixlore.dev>
+In-Reply-To: <416430@nixpkgs.nixlore.dev>
+References: <416430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416089#issuecomment-3441314386
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416430#issuecomment-3446955870
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why this pr keeps popping up in recently updated though seemingly nothing changes in it?
+This PR is gonna be counterproductive given that f0rmz is now also a thing

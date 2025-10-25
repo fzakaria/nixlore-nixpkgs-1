@@ -1,42 +1,36 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/librechat: init module
-Date: Sat, 25 Oct 2025 18:12:55 +0000
-Message-ID: <412668.rc2462977699@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 18:16:09 +0000
+Message-ID: <412668.rc2462979107@nixpkgs.nixlore.dev>
 In-Reply-To: <412668.patch.d7fa95990fd8@nixpkgs.nixlore.dev>
 References: <412668@nixpkgs.nixlore.dev> <412668.patch.d7fa95990fd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412668#discussion_r2462977699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412668#discussion_r2462979107
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/librechat.nix b/nixos/modules/services/web-apps/librechat.nix
-> @@ -0,0 +1,188 @@
-> [...]
-> +in
+> diff --git a/nixos/tests/librechat.nix b/nixos/tests/librechat.nix
+> @@ -0,0 +1,30 @@
 > +{
-> +  options.services.librechat = {
-> +    enable = lib.mkEnableOption "the LibreChat server";
-> +    package = lib.mkPackageOption pkgs "librechat" { };
-> +    openFirewall = lib.mkEnableOption null // {
-> +      description = "Whether to open the port in the firewall.";
-> +    };
+> +  name = "librechat";
+> +
+> +  nodes.machine = {
+> +    # Run this test with NIXPKGS_ALLOW_UNFREE=1
 
-I think this is somewhat ugly and it requires knowing the internal implementation of `mkEnableOption`, and I don't see similar usage in nixpkgs.
-
-For `openFirewall` in other modules there are some uses of `mkEnableOption`, but the majority uses `mkOption`, even though it's more verbose, I think we should stick to that.
-
-cc @pluiedev (https://github.com/NixOS/nixpkgs/pull/412668#discussion_r2120830912)
-
-
+This doesn't error out without `NIXPKGS_ALLOW_UNFREE=1` and automated tools like r-ryantm can run the tests on a package update.
 ```suggestion
-    openFirewall = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      description = ''
-        Whether to open the port in the firewall.
-      '';
-    };
+  node.pkgsReadOnly = false;
+
+  nodes.machine =
+    { lib, ... }:
+    {
+      nixpkgs.config.allowUnfreePredicate =
+        pkg:
+        builtins.elem (lib.getName pkg) [
+          "mongodb"
+        ];
+        
 ```

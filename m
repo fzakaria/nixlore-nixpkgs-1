@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iofq" <iofq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oink: restart oink.service on failure
-Date: Thu, 16 Oct 2025 20:53:41 +0000
-Message-ID: <408622.merged.1760648021@nixpkgs.nixlore.dev>
-In-Reply-To: <408622@nixpkgs.nixlore.dev>
-References: <408622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] katrain: init at v1.17.0
+Date: Sat, 25 Oct 2025 06:42:57 +0000
+Message-ID: <408590.c3446006389@nixpkgs.nixlore.dev>
+In-Reply-To: <408590@nixpkgs.nixlore.dev>
+References: <408590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408622
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408590#issuecomment-3446006389
+X-GitHub-Login: iofq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 421699ffd37cbec92cae2cf756489acd1b8dbfec.
+Hello @eetwas @pilz0 
+
+I've rebased and updated versions on this, and it's still passing all my testing, including the flake test in https://github.com/NixOS/nixpkgs/pull/408590#issuecomment-3105503519
+
+Would you be willing to review this again so we can get it to the finish line?
+
+Much appreciated!

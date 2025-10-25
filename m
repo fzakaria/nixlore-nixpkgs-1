@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfium-binaries: 7363 -> 7643
-Date: Mon, 13 Oct 2025 07:03:36 +0000
-Message-ID: <397006.c3396117092@nixpkgs.nixlore.dev>
+Date: Sat, 25 Oct 2025 07:46:30 +0000
+Message-ID: <397006.c3446110414@nixpkgs.nixlore.dev>
 In-Reply-To: <397006@nixpkgs.nixlore.dev>
 References: <397006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3396117092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3446110414
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7087...chromium%2F7469)
+- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7087...chromium%2F7483)
 
 ###### Impact
 
@@ -33,8 +33,8 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7469 with grep in /nix/store/6yzfrcvpf0chdj6mdhlx3hs7z4rz2g7d-pdfium-binaries-7469
-- found 7469 in filename of file in /nix/store/6yzfrcvpf0chdj6mdhlx3hs7z4rz2g7d-pdfium-binaries-7469
+- found 7483 with grep in /nix/store/1mw5sklrksw7lbph7zkpacwz6k8jclif-pdfium-binaries-7483
+- found 7483 in filename of file in /nix/store/1mw5sklrksw7lbph7zkpacwz6k8jclif-pdfium-binaries-7483
 
 ---
 
@@ -99,7 +99,7 @@ unstructured-api
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/6yzfrcvpf0chdj6mdhlx3hs7z4rz2g7d-pdfium-binaries-7469 \
+nix-store -r /nix/store/1mw5sklrksw7lbph7zkpacwz6k8jclif-pdfium-binaries-7483 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -111,16 +111,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/a3a2d1bf1327d860fadfa896a40cdcb6a15121e1.tar.gz
+nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/9fb48bef9a8dce8c827695c9610b882687916a7a.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/a3a2d1bf1327d860fadfa896a40cdcb6a15121e1#pdfium-binaries
+nix build github:r-ryantm/nixpkgs/9fb48bef9a8dce8c827695c9610b882687916a7a#pdfium-binaries
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/6yzfrcvpf0chdj6mdhlx3hs7z4rz2g7d-pdfium-binaries-7469
-ls -la /nix/store/6yzfrcvpf0chdj6mdhlx3hs7z4rz2g7d-pdfium-binaries-7469/bin
+ls -la /nix/store/1mw5sklrksw7lbph7zkpacwz6k8jclif-pdfium-binaries-7483
+ls -la /nix/store/1mw5sklrksw7lbph7zkpacwz6k8jclif-pdfium-binaries-7483/bin
 ```
 ---
 
@@ -138,33 +138,10 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `a3a2d1bf1327d860fadfa896a40cdcb6a15121e1`
+Commit: `9fb48bef9a8dce8c827695c9610b882687916a7a`
 
 ---
 ### `x86_64-linux`
-
-  :x: 20 packages failed to build:
-
-- docling (python313Packages.docling)
-- docling-serve (python313Packages.docling-serve)
-- docling-serve.dist (python313Packages.docling-serve.dist)
-- docling.dist (python313Packages.docling.dist)
-- python312Packages.docling
-- python312Packages.docling-jobkit
-- python312Packages.docling-jobkit.dist
-- python312Packages.docling-mcp
-- python312Packages.docling-mcp.dist
-- python312Packages.docling-serve
-- python312Packages.docling-serve.dist
-- python312Packages.docling.dist
-- python312Packages.llama-index-readers-docling
-- python312Packages.llama-index-readers-docling.dist
-- python313Packages.docling-jobkit
-- python313Packages.docling-jobkit.dist
-- python313Packages.docling-mcp
-- python313Packages.docling-mcp.dist
-- python313Packages.llama-index-readers-docling
-- python313Packages.llama-index-readers-docling.dist
 
   :white_check_mark: 39 packages built:
 

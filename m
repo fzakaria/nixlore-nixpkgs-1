@@ -1,19 +1,18 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jack-link: init at 0.2.4
-Date: Fri, 24 Oct 2025 22:42:46 +0000
-Message-ID: <423607.r3379114059@nixpkgs.nixlore.dev>
-In-Reply-To: <423607@nixpkgs.nixlore.dev>
-References: <423607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
+Date: Sun, 26 Oct 2025 14:32:11 +0000
+Message-ID: <423867.c3448591745@nixpkgs.nixlore.dev>
+In-Reply-To: <423867@nixpkgs.nixlore.dev>
+References: <423867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423607#pullrequestreview-3379114059
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#issuecomment-3448591745
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This should now be ready. I'm just waiting on #454194 before removing the draft status.
+I'll be deploying in my production instance to ensure everything still works, but local testing looked fine.
 
-Somehow my prior approval didn't stick?
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Reviews are welcome!

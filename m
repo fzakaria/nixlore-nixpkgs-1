@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] selenium-manager: 4.40.0 -> 4.47.0
-Date: Mon, 20 Oct 2025 22:18:11 +0000
-Message-ID: <394073.c3423935283@nixpkgs.nixlore.dev>
+Date: Sun, 26 Oct 2025 23:29:42 +0000
+Message-ID: <394073.c3449011181@nixpkgs.nixlore.dev>
 In-Reply-To: <394073@nixpkgs.nixlore.dev>
 References: <394073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394073#issuecomment-3423935283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394073#issuecomment-3449011181
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,16 +31,16 @@ meta.homepage for selenium-manager is: https://github.com/SeleniumHQ/selenium
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.37.0 with grep in /nix/store/n3dv1v9y7ybcffma2f4bx6r4qni9bdhz-selenium-manager-4.37.0
-- found 4.37.0 in filename of file in /nix/store/n3dv1v9y7ybcffma2f4bx6r4qni9bdhz-selenium-manager-4.37.0
+- found 4.38.0 with grep in /nix/store/bqgg0n6v86phmswgynj892ripkdns3jn-selenium-manager-4.38.0
+- found 4.38.0 in filename of file in /nix/store/bqgg0n6v86phmswgynj892ripkdns3jn-selenium-manager-4.38.0
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-3570 total rebuild path(s)
+3575 total rebuild path(s)
 
-3570 package rebuild(s)
+3575 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -99,7 +99,7 @@ datalad-gooey
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/n3dv1v9y7ybcffma2f4bx6r4qni9bdhz-selenium-manager-4.37.0 \
+nix-store -r /nix/store/bqgg0n6v86phmswgynj892ripkdns3jn-selenium-manager-4.38.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -111,22 +111,22 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A selenium-manager https://github.com/r-ryantm/nixpkgs/archive/4eb4ad0528897072e5490dcc08c01e541c3fccc9.tar.gz
+nix-build -A selenium-manager https://github.com/r-ryantm/nixpkgs/archive/ea9fed4ded519135f6752148dc564ab0bc4c0b2d.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/4eb4ad0528897072e5490dcc08c01e541c3fccc9#selenium-manager
+nix build github:r-ryantm/nixpkgs/ea9fed4ded519135f6752148dc564ab0bc4c0b2d#selenium-manager
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/n3dv1v9y7ybcffma2f4bx6r4qni9bdhz-selenium-manager-4.37.0
-ls -la /nix/store/n3dv1v9y7ybcffma2f4bx6r4qni9bdhz-selenium-manager-4.37.0/bin
+ls -la /nix/store/bqgg0n6v86phmswgynj892ripkdns3jn-selenium-manager-4.38.0
+ls -la /nix/store/bqgg0n6v86phmswgynj892ripkdns3jn-selenium-manager-4.38.0/bin
 ```
 ---
 
 ### Pre-merge build results
 
-NixPkgs review skipped
+Nixpkgs review skipped
 
 ---
 

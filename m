@@ -1,62 +1,45 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
-Date: Sun, 26 Oct 2025 07:27:03 +0000
-Message-ID: <267296.rc2463234027@nixpkgs.nixlore.dev>
-In-Reply-To: <267296.rc2457536001@nixpkgs.nixlore.dev>
-References: <267296@nixpkgs.nixlore.dev> <267296.rc2457536001@nixpkgs.nixlore.dev>
+Date: Sun, 26 Oct 2025 07:29:51 +0000
+Message-ID: <267296.rc2463234808@nixpkgs.nixlore.dev>
+In-Reply-To: <267296.patch.ca6c0900829c@nixpkgs.nixlore.dev>
+References: <267296@nixpkgs.nixlore.dev> <267296.patch.ca6c0900829c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#discussion_r2463234027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#discussion_r2463234808
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-> @@ -14,27 +14,24 @@ let
+> diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+> @@ -296,13 +296,59 @@ let
 > [...]
-> -          }) (_: origArgs)
-> -        );
-> -        result = f args;
-> -        overrideWith = newArgs: args // (if pkgs.lib.isFunction newArgs then newArgs args else newArgs);
-> +        result = f origArgs;
-> +        overrideWith = newArgs: origArgs // lib.toFunction newArgs origArgs;
-> +        # Change the result of the function call by applying `transform` to it
-> +        overrideResult = transform: makeOverridablePythonPackage (args: transform (f args)) origArgs;
+> +        expected = true;
+> +      };
+> +      overrideAttrs-overridePythonAttrs-test-commutation = {
+> +        expr =
+> +          (applyOverridePythonAttrs (overrideAttrsFooBar python-package-stub))
+> +          == (overrideAttrsFooBar (applyOverridePythonAttrs python-package-stub));
+>          expected = true;
+>        };
 
-Playing around with this locally, I actually find it more readable when we _inline_ these functions as:
-```nix
-{
-  overridePythonAttrs =
-    newArgs: makeOverridablePythonPackage f (origArgs // lib.toFunction newArgs origArgs);
-  overrideAttrs =
-    newArgs: makeOverridablePythonPackage (args: (f args).overrideAttrs newArgs) origArgs;
-}
-```
+Suggestion for an additional test case:
 
-I also tried generalizing the concept of wrapping a result with `makeOverridablePythonPackage`:
 ```nix
-let
-  result = f origArgs;
-  wrap =
-    {
-      apply ? f,
-      args ? origArgs,
-    }:
-    makeOverridablePythonPackage apply args;
-in
-result
-// {
-  overridePythonAttrs =
-    newArgs:
-    wrap {
-      args = origArgs // lib.toFunction newArgs origArgs;
-    };
-  overrideAttrs =
-    newArgs:
-    wrap {
-      apply = args: (f args).overrideAttrs newArgs;
-    };
-}
+chain-of-overrides =
+  let
+    expected = lib.genAttrs [ "a" "b" "c" "d" ] lib.id;
+    result = lib.pipe python-package-stub [
+      (p: p.overrideAttrs { inherit (expected) a; })
+      (p: p.overridePythonAttrs { inherit (expected) b; })
+      (p: p.overrideAttrs { inherit (expected) c; })
+      (p: p.overridePythonAttrs { inherit (expected) d; })
+      (builtins.intersectAttrs expected)
+    ];
+  in
+  {
+    expr = expected == result;
+    expected = true;
+  };
 ```
-but I think the inline approach is simpler.

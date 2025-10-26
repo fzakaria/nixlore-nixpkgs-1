@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: netbsd-headers
-Date: Sun, 19 Oct 2025 14:42:30 +0000
-Message-ID: <412190.closed.1760884950@nixpkgs.nixlore.dev>
-In-Reply-To: <412190@nixpkgs.nixlore.dev>
-References: <412190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{karma,pgbouncer}: use cfg.package instead of global pkgs
+Date: Sun, 26 Oct 2025 16:41:43 +0000
+Message-ID: <412435.r3381215478@nixpkgs.nixlore.dev>
+In-Reply-To: <412435@nixpkgs.nixlore.dev>
+References: <412435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412190
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412435#pullrequestreview-3381215478
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

@@ -1,15 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Peronia" <Peronia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.linux
-Date: Fri, 10 Oct 2025 17:27:59 +0000
-Message-ID: <321667.closed.1760117279@nixpkgs.nixlore.dev>
-In-Reply-To: <321667@nixpkgs.nixlore.dev>
-References: <321667@nixpkgs.nixlore.dev>
+Subject: Re: Settings/layout is re-ordered when building which causes the frontend to behave different than expected.
+Date: Sun, 26 Oct 2025 01:53:50 +0000
+Message-ID: <321803.c3447930879@nixpkgs.nixlore.dev>
+In-Reply-To: <321803@nixpkgs.nixlore.dev>
+References: <321803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321667
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321803#issuecomment-3447930879
+X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I tried your solution @bahmrockk, but that doesn't work really.
+When I use the list way (what you suggested) my yaml looks like that:
+```
+layout:
+- Links:
+    columns: 2
+    header: false
+    style: row
+- Netzwerk:
+  - nestedHalbeBreite10:
+      columns: 2
+      header: false
+      style: row
+```
+And homepage doesn't display the nested groups correkt (ignoring the layout).
+When I use the layout without list, it ts randomized but the `-` in the yaml are missing and the nested groups lokks good.
+I think at the time you had the problem, this feature didn't exist. Do you have any hints how to solve this?

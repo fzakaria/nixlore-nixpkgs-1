@@ -1,21 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
-Date: Sun, 26 Oct 2025 19:32:01 +0000
-Message-ID: <396451.r3381337251@nixpkgs.nixlore.dev>
+Date: Sun, 26 Oct 2025 21:09:01 +0000
+Message-ID: <396451.c3448926478@nixpkgs.nixlore.dev>
 In-Reply-To: <396451@nixpkgs.nixlore.dev>
 References: <396451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#pullrequestreview-3381337251
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#issuecomment-3448926478
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Typo fixed, thanks!
 
-LGTM; thank you!
-
-Found a typo in the commit message of the second commit: "Explainations" -> "Explanations".
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+The recent changes done on the CI have helped quite a lot to make this as straightforward as possible :green_heart:

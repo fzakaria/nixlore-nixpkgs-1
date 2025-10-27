@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
-Date: Mon, 27 Oct 2025 11:34:43 +0000
-Message-ID: <423867.c3450831609@nixpkgs.nixlore.dev>
-In-Reply-To: <423867@nixpkgs.nixlore.dev>
-References: <423867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack-link: init at 0.2.4
+Date: Mon, 27 Oct 2025 13:02:40 +0000
+Message-ID: <423607.c3451177672@nixpkgs.nixlore.dev>
+In-Reply-To: <423607@nixpkgs.nixlore.dev>
+References: <423607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#issuecomment-3450831609
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423607#issuecomment-3451177672
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: deployed on my infrastructure, seems to work fine with my existing data at first glance!
+@NixOS/nixpkgs-merge-bot merge

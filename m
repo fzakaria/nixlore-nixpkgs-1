@@ -1,32 +1,63 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] lib/types.nix: implement getSubOptions for either
-Date: Mon, 27 Oct 2025 12:51:41 +0000
-Message-ID: <422272.rc2465550290@nixpkgs.nixlore.dev>
-In-Reply-To: <422272.rc2461139142@nixpkgs.nixlore.dev>
-References: <422272@nixpkgs.nixlore.dev> <422272.rc2461139142@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 23:49:30 +0000
+Message-ID: <422272.c3453836109@nixpkgs.nixlore.dev>
+In-Reply-To: <422272@nixpkgs.nixlore.dev>
+References: <422272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272#discussion_r2465550290
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272#issuecomment-3453836109
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -1407,6 +1410,32 @@ let
->                t2
->              ];
->            };
-> +          # We have to be really careful of recursively-defined types here. either is the type used
-> +          # to allow finitely-sized values for recursively-defined types, so we have to put limits
-> +          # on how we recurse when looking for submodules. To that end, we'll look for submodule
-> +          # children, and only recurse into either itself. This means `either str submodule` will
-> +          # work, and `either str (attrsOf submodule)` won't, but that's better than nothing.
+Yeah unless we have good reason to believe nobody actually uses such recursive types that would be broken, we really should avoid such potentially breaking changes. It's really discouraging to be met with random infinite recursions for a NixOS update.
 
-As i have written down in my [other comment](https://github.com/NixOS/nixpkgs/pull/422272#issuecomment-3450558514)
+Here's a quick draft of a recursion-limit based, backwards/forwards-compatible `getSubOptions`:
 
-A possible solution: deprecate/change `getSubOptions` or maybe introduce a more powerful alternative to it and build that with recursive types and extensibility in mind.
+```diff
+diff --git a/lib/types.nix b/lib/types.nix
+index 4e20492909c7..f6c3cd11c799 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -99,6 +99,12 @@ let
+       }is accessed, use `${lib.optionalString (loc != null) "type."}nestedTypes.elemType` instead.
+     '' payload.elemType;
+ 
++  # Before getSubOptions.v2, no recursion limit could be specified, so we need to assume one
++  subOptionsv1Limit = 5;
++  subOptions =
++    type: args:
++    if type.getSubOptions ? v2 then type.getSubOptions.v2 args else type.getSubOptions args.prefix;
++
+   checkDefsForError =
+     check: loc: defs:
+     let
+@@ -728,7 +734,20 @@ let
+           emptyValue = {
+             value = [ ];
+           };
+-          getSubOptions = prefix: elemType.getSubOptions (prefix ++ [ "*" ]);
++          getSubOptions = {
++            __functor =
++              self: prefix:
++              self.v2 {
++                inherit prefix;
++                limit = subOptionsv1Limit;
++              };
++            v2 =
++              { prefix, limit }:
++              subOptions elemType {
++                prefix = prefix ++ [ "*" ];
++                limit = limit - 1;
++              };
++          };
+           getSubModules = elemType.getSubModules;
+           substSubModules = m: listOf (elemType.substSubModules m);
+           functor = (elemTypeFunctor name { inherit elemType; }) // {
+```
 
-Giving types more control over docs generation is probably generally a good idea. And can be done in a non-breaking way.
+Note that `subOptionsv1Limit` can be set quite high: We don't care if docs blow up, as long as no infinite recursion is produced and we're not missing documentation.
 
-For example we could introduce a new `getDocOptions` that takes more arguments than `getSubOptions` given it exists it is called for docs generation instead.
+But yeah some explicit recursion type would probably be even better, though harder to get right.

@@ -1,27 +1,19 @@
 From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/xen: init guest-agent module
-Date: Mon, 27 Oct 2025 10:25:07 +0000
-Message-ID: <341129.rc2465140927@nixpkgs.nixlore.dev>
-In-Reply-To: <341129.patch.12797f613455@nixpkgs.nixlore.dev>
-References: <341129@nixpkgs.nixlore.dev> <341129.patch.12797f613455@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 10:48:44 +0000
+Message-ID: <341129.r3382761793@nixpkgs.nixlore.dev>
+In-Reply-To: <341129@nixpkgs.nixlore.dev>
+References: <341129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341129#discussion_r2465140927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341129#pullrequestreview-3382761793
 X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/xen-domU.nix b/nixos/modules/virtualisation/xen-domU.nix
-> @@ -1,23 +1,63 @@
-> [...]
-> -  services.timesyncd.enable = false;
-> +    boot = {
-> +      kernelParams = [ "console=hvc0" ];
-> +      kernelModules = [
-> +        "9pnet_xen"
-> +        "xen_wdt"
-> +        "drm_xen_front"
-> +        "snd_xen_front"
+So far I can confirm that the guest agent works, and I can see information like IP address on Dom0 via `xenstore-ls`.
 
-These four are added by us, but why? I know `xen_wdt` should be in `boot.kernelModules`, or otherwise `/dev/watchdog*` won't exist if we later need to arm the watchdog and ping it. How about `9pnet_xen`, `drm_xen_front` and `snd_xen_front`?
+Sorry for the late response, I had a bad week and I thought I would use my weekend trying to prove these modules can work, and figuring out if they can be autoloaded instead of enforced. However, some of them require setups which we don't have yet (TPM stubdom for vTPM?), and after struggling to make p9 work, I thought I'd better leave my opinion here and request for comments: does anyone know how to deploy these modules' corresponding feature, or are they needed in current setups if any (like, Qubes)?
+
+Meanwhile, I’m also okay with merging this as a baseline and iterating later.

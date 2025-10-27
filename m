@@ -1,15 +1,15 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: plasma-desktop/kwin: kwin crashing on login
-Date: Sat, 25 Oct 2025 10:16:29 +0000
-Message-ID: <420137.c3446506135@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 22:47:16 +0000
+Message-ID: <420137.closed.1761605236@nixpkgs.nixlore.dev>
 In-Reply-To: <420137@nixpkgs.nixlore.dev>
 References: <420137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420137#issuecomment-3446506135
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420137
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My errors are gone as well after the update.
+Closed.

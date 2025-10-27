@@ -1,13 +1,13 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
-Date: Mon, 27 Oct 2025 08:14:08 +0000
-Message-ID: <396451.rc2464755957@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 08:15:09 +0000
+Message-ID: <396451.rc2464758168@nixpkgs.nixlore.dev>
 In-Reply-To: <396451.rc2464336234@nixpkgs.nixlore.dev>
 References: <396451@nixpkgs.nixlore.dev> <396451.rc2464336234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2464755957
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2464758168
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >            token: ${{ steps.app-token.outputs.token }}
 > +          persist-credentials: false
 
-Arf sorry about that, at least it makes hidden dependency visible.
+No worries, fixed in https://github.com/NixOS/nixpkgs/pull/456114 - works.

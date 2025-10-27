@@ -1,24 +1,23 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
-Date: Mon, 27 Oct 2025 03:16:42 +0000
-Message-ID: <396451.rc2464336234@nixpkgs.nixlore.dev>
+Date: Mon, 27 Oct 2025 03:22:16 +0000
+Message-ID: <396451.rc2464340892@nixpkgs.nixlore.dev>
 In-Reply-To: <396451.patch.65bb095948c3@nixpkgs.nixlore.dev>
 References: <396451@nixpkgs.nixlore.dev> <396451.patch.65bb095948c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2464336234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2464340892
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -40,6 +40,7 @@ jobs:
->          with:
->            ref: ${{ github.event.pull_request.head.sha }}
->            token: ${{ steps.app-token.outputs.token }}
+> diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+> @@ -32,6 +35,8 @@ jobs:
+>            permission-pull-requests: write
+>  
+>        - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+> +        with:
 > +          persist-credentials: false
 
-We'll have to monitor in case any workflow was actually relying on the checkout action configuring git credentials.
-
-Here, we explicitly pass a token to the backport action, so _hopefully_ it uses that when pushing (not _just_ when creating the PR).
+Similar to the backport workflow, we pass a token to devmasx/merge-branch in this workflow. Hopefully, that action uses it correctly, without relying on impure git config.

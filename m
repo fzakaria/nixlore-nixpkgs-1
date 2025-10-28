@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Allow disabling initial admin user creation on Nextcloud >= 32
-Date: Mon, 27 Oct 2025 11:31:21 +0000
-Message-ID: <418378.c3450820282@nixpkgs.nixlore.dev>
-In-Reply-To: <418378@nixpkgs.nixlore.dev>
-References: <418378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_latest-libre: 19812 -> 19835
+Date: Tue, 28 Oct 2025 12:38:17 +0000
+Message-ID: <418293.c3456271094@nixpkgs.nixlore.dev>
+In-Reply-To: <418293@nixpkgs.nixlore.dev>
+References: <418293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418378#issuecomment-3450820282
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418293#issuecomment-3456271094
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm so this is a bit more complex than I like, because it's an interaction between the stateVersion and package version. I think we can just save the removal for 26.05, because nextcloud31 will be removed at that point.
-
-Since I forgot to respond: that's fine by me.
+Successfully created backport PR for `release-25.05`:
+- #456441

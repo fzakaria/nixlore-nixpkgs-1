@@ -1,15 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/buffybox: split into unl0kr and buffyboard
-Date: Sat, 25 Oct 2025 17:44:21 +0000
-Message-ID: <416430.closed.1761414261@nixpkgs.nixlore.dev>
-In-Reply-To: <416430@nixpkgs.nixlore.dev>
-References: <416430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `lib.debug.throwTestFailures`: init
+Date: Tue, 28 Oct 2025 18:08:34 +0000
+Message-ID: <416207.c3457822358@nixpkgs.nixlore.dev>
+In-Reply-To: <416207@nixpkgs.nixlore.dev>
+References: <416207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416430
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416207#issuecomment-3457822358
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased again, I'd really love to get this merged.

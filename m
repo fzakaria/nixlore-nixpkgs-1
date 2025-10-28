@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.clldutils: 3.21.0 -> 3.24.2
-Date: Sun, 26 Oct 2025 03:01:10 +0000
-Message-ID: <420728.rc2463171293@nixpkgs.nixlore.dev>
-In-Reply-To: <420728.rc2463170301@nixpkgs.nixlore.dev>
-References: <420728@nixpkgs.nixlore.dev> <420728.rc2463170301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] stdenv: allow preserving meta fields in derivation
+Date: Tue, 28 Oct 2025 19:56:39 +0000
+Message-ID: <420575.rc2470870155@nixpkgs.nixlore.dev>
+In-Reply-To: <420575.rc2205846212@nixpkgs.nixlore.dev>
+References: <420575@nixpkgs.nixlore.dev> <420575.rc2205846212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420728#discussion_r2463171293
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420575#discussion_r2470870155
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clldutils/default.nix b/pkgs/development/python-modules/clldutils/default.nix
-> @@ -22,21 +22,21 @@
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -750,21 +761,36 @@ let
 > [...]
->  
-> -  nativeBuildInputs = [ setuptools ];
-> +  build-system = [ setuptools ];
->  
-> -  propagatedBuildInputs = [
-> +  dependencies = [
->      attrs
-> +    bibtexparser_2
+> +          optAttr = name: optionalAttrs (builtins.hasAttr name attrs) { ${name} = attrs.${name}; };
+> +          # For convenience, include some useful attributes (if present) plus existing meta attrSet.
+> +          nonMetaAttributes = [
+> +            "name"
+> +            "pname"
+> +            "version"
+> +          ];
+> +          meta = foldl' (acc: x: acc // optAttr x) { } nonMetaAttributes // attrs.meta or { };
 
-fixed in https://github.com/NixOS/nixpkgs/pull/455704
+Replaced with a single `filterAttrs` call.

@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiftool: add missing dependencies
-Date: Fri, 24 Oct 2025 00:21:22 +0000
-Message-ID: <368911.c3440036019@nixpkgs.nixlore.dev>
-In-Reply-To: <368911@nixpkgs.nixlore.dev>
-References: <368911@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tome4
+Date: Tue, 28 Oct 2025 17:14:23 +0000
+Message-ID: <368887.closed.1761671663@nixpkgs.nixlore.dev>
+In-Reply-To: <368887@nixpkgs.nixlore.dev>
+References: <368887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368911#issuecomment-3440036019
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368887
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's an update without adding dependencies: https://github.com/NixOS/nixpkgs/pull/455075
-Though I do think it would be valuable to add those.
+Closed.

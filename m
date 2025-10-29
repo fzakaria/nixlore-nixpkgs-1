@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/clamav: add ClamAV on-access scanner support
-Date: Wed, 29 Oct 2025 00:24:36 +0000
-Message-ID: <375635.rc2471422671@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 07:35:17 +0000
+Message-ID: <375635.rc2471997113@nixpkgs.nixlore.dev>
 In-Reply-To: <375635.rc2403893875@nixpkgs.nixlore.dev>
 References: <375635@nixpkgs.nixlore.dev> <375635.rc2403893875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375635#discussion_r2471422671
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375635#discussion_r2471997113
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SocketGroup = clamavGroup;
 > +      };
 
-Is this resolved?
+Yes, this is fixed in the last commit

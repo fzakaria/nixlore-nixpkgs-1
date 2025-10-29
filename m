@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "skwig" <skwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] freelens-bin: init at 1.6.1
-Date: Wed, 29 Oct 2025 16:54:20 +0000
-Message-ID: <407120.rc2474257600@nixpkgs.nixlore.dev>
-In-Reply-To: <407120.patch.a52c90da61a0@nixpkgs.nixlore.dev>
-References: <407120@nixpkgs.nixlore.dev> <407120.patch.a52c90da61a0@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 20:17:34 +0000
+Message-ID: <407120.rc2475263436@nixpkgs.nixlore.dev>
+In-Reply-To: <407120.rc2474257600@nixpkgs.nixlore.dev>
+References: <407120@nixpkgs.nixlore.dev> <407120.rc2474257600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407120#discussion_r2474257600
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407120#discussion_r2475263436
+X-GitHub-Login: skwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  extraInstallCommands = ''
 > +    wrapProgram $out/bin/freelens-bin --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
 
-I think you replaced this on accident. It should probably be this:
-
-
-```suggestion
-    wrapProgram $out/bin/freelens --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
-```
+`appimageTools.wrapType2` actually produces a binary at `$out/bin/${pname}`, so `$out/bin/freelens-bin` was correct. But that would make the final binary be `freelens-bin`. I've fixed it with a `mv` beforehand, so the final binary can stay as `freelens` and the `.desktop` file can also stay as-is.

@@ -1,17 +1,17 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beekeeper-studio: 5.3.4 -> 5.5.3, add darwin support
-Date: Sun, 26 Oct 2025 16:22:34 +0000
-Message-ID: <416866.r3381204507@nixpkgs.nixlore.dev>
-In-Reply-To: <416866@nixpkgs.nixlore.dev>
-References: <416866@nixpkgs.nixlore.dev>
+Subject: Re: ruby pkgs: Source locally installed gems is ignoring because it is missing extensions
+Date: Wed, 29 Oct 2025 17:58:45 +0000
+Message-ID: <416743.c3462891911@nixpkgs.nixlore.dev>
+In-Reply-To: <416743@nixpkgs.nixlore.dev>
+References: <416743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416866#pullrequestreview-3381204507
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416743#issuecomment-3462891911
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+as far as i can see, the 25.11. default ruby 3.3.9 is broken at all and incompatible with openssl 3.6: https://github.com/NixOS/nixpkgs/issues/456753
 
-Reviewed-by: Alexnortung <Alexnortung@users.noreply.github.com>
+The 3.4 ruby was bumped recently and therefore maybe solve this particular issue? The 3.3.9 is old and there is 3.3.10 already

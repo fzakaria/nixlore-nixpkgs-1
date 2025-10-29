@@ -1,27 +1,32 @@
-From: "skwig" <skwig@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] freelens-bin: init at 1.6.1
-Date: Sun, 26 Oct 2025 22:09:40 +0000
-Message-ID: <407120.rc2464133227@nixpkgs.nixlore.dev>
-In-Reply-To: <407120.rc2464115601@nixpkgs.nixlore.dev>
-References: <407120@nixpkgs.nixlore.dev> <407120.rc2464115601@nixpkgs.nixlore.dev>
+Date: Wed, 29 Oct 2025 16:54:20 +0000
+Message-ID: <407120.rc2474257600@nixpkgs.nixlore.dev>
+In-Reply-To: <407120.patch.a52c90da61a0@nixpkgs.nixlore.dev>
+References: <407120@nixpkgs.nixlore.dev> <407120.patch.a52c90da61a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407120#discussion_r2464133227
-X-GitHub-Login: skwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407120#discussion_r2474257600
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freelens/package.nix b/pkgs/by-name/fr/freelens/package.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/by-name/fr/freelens-bin/linux.nix b/pkgs/by-name/fr/freelens-bin/linux.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ skwig ];
-> +    platforms = builtins.attrNames sources;
-> +  };
+> +    src
+> +    meta
+> +    ;
 > +
-> +in
-> +if stdenv.hostPlatform.isDarwin then
-> +  callPackage ./darwin.nix {
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  extraInstallCommands = ''
+> +    wrapProgram $out/bin/freelens-bin --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
 
-replaced with a `import`
+I think you replaced this on accident. It should probably be this:
+
+
+```suggestion
+    wrapProgram $out/bin/freelens --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+```

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixVersions.nix_2_26: init at 2.26.1
-Date: Sat, 25 Oct 2025 11:58:30 +0000
-Message-ID: <375856.c3446593831@nixpkgs.nixlore.dev>
-In-Reply-To: <375856@nixpkgs.nixlore.dev>
-References: <375856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/clamav: add ClamAV on-access scanner support
+Date: Wed, 29 Oct 2025 00:24:36 +0000
+Message-ID: <375635.rc2471422671@nixpkgs.nixlore.dev>
+In-Reply-To: <375635.rc2403893875@nixpkgs.nixlore.dev>
+References: <375635@nixpkgs.nixlore.dev> <375635.rc2403893875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375856#issuecomment-3446593831
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375635#discussion_r2471422671
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/security/clamav.nix b/nixos/modules/services/security/clamav.nix
+> @@ -216,11 +234,24 @@ in
+> [...]
+> +      wantedBy = [ "sockets.target" ];
+> +      listenStreams = [
+> +        cfg.daemon.settings.LocalSocket
+> +      ];
+> +      socketConfig = {
+> +        SocketUser = clamavUser;
+> +        SocketGroup = clamavGroup;
+> +      };
 
-https://discourse.nixos.org/t/flakes-blocker-for-org-users-github-ratelimit-and-need-for-flake-mirroring/58058/41
+Is this resolved?

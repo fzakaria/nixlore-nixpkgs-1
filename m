@@ -1,27 +1,17 @@
-From: "ewancg" <ewancg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] teamspeak3: modernise
-Date: Mon, 27 Oct 2025 05:06:15 +0000
-Message-ID: <354161.rc2464438625@nixpkgs.nixlore.dev>
-In-Reply-To: <354161.rc1832192085@nixpkgs.nixlore.dev>
-References: <354161@nixpkgs.nixlore.dev> <354161.rc1832192085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/services.openvpn: add package option
+Date: Wed, 29 Oct 2025 12:21:54 +0000
+Message-ID: <354301.r3393045097@nixpkgs.nixlore.dev>
+In-Reply-To: <354301@nixpkgs.nixlore.dev>
+References: <354301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r2464438625
-X-GitHub-Login: ewancg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354301#pullrequestreview-3393045097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
-> @@ -0,0 +1,143 @@
-> [...]
-> +      genericName = "TeamSpeak";
-> +      categories = [ "Network" ];
-> +    })
-> +  ];
-> +
-> +  qtWrapperArgs = [
-> +    # wayland is currently broken, remove when TS3 fixes that
-> +    "--set QT_QPA_PLATFORM xcb"
+Approved.
 
-I don't know of an appropriate place to make the issue
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

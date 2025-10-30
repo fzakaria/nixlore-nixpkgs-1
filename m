@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "utopiatopia" <utopiatopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opencv4Full: init at 4.12.0
-Date: Wed, 29 Oct 2025 20:28:53 +0000
-Message-ID: <357067.merged.1761769733@nixpkgs.nixlore.dev>
-In-Reply-To: <357067@nixpkgs.nixlore.dev>
-References: <357067@nixpkgs.nixlore.dev>
+Subject: Re: cemu-ti segfaults with Qt 6.8
+Date: Thu, 30 Oct 2025 05:01:40 +0000
+Message-ID: <357141.closed.1761800500@nixpkgs.nixlore.dev>
+In-Reply-To: <357141@nixpkgs.nixlore.dev>
+References: <357141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357067
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357141
+X-GitHub-Login: utopiatopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 764375d1518702290b746ae1eb64777ec39bfdd9.
+Closed.

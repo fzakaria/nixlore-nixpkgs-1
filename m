@@ -1,15 +1,22 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "miskatul-anwar" <miskatul-anwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stardust-xr-non-spatial-input: Init at 0-unstable-2024-06-01
-Date: Thu, 30 Oct 2025 02:19:34 +0000
-Message-ID: <325064.closed.1761790774@nixpkgs.nixlore.dev>
-In-Reply-To: <325064@nixpkgs.nixlore.dev>
-References: <325064@nixpkgs.nixlore.dev>
+Subject: Re: Missing gmenu and gtop library gnome extension problem
+Date: Thu, 30 Oct 2025 03:12:48 +0000
+Message-ID: <325497.c3465953737@nixpkgs.nixlore.dev>
+In-Reply-To: <325497@nixpkgs.nixlore.dev>
+References: <325497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325064
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325497#issuecomment-3465953737
+X-GitHub-Login: miskatul-anwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**I’m experiencing the same issue:**
+
+It seems the `GMenu` typelib is missing or not being detected, which breaks the gnome arc menu extension
+
+ ```
+  Requiring GMenu, version none: Typelib file for namespace 'GMenu' (any version) not found
+ ```
+Has anyone been able to solve this or found a working workaround?

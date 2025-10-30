@@ -1,15 +1,17 @@
-From: "QuietSeeker" <QuietSeeker@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ducker: init at 0.0.3
-Date: Sat, 25 Oct 2025 13:16:05 +0000
-Message-ID: <323004.c3446692950@nixpkgs.nixlore.dev>
-In-Reply-To: <323004@nixpkgs.nixlore.dev>
-References: <323004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/mpd: Add a settings option per RFC42
+Date: Thu, 30 Oct 2025 13:13:02 +0000
+Message-ID: <322766.c3467929453@nixpkgs.nixlore.dev>
+In-Reply-To: <322766@nixpkgs.nixlore.dev>
+References: <322766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323004#issuecomment-3446692950
-X-GitHub-Login: QuietSeeker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322766#issuecomment-3467929453
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated this to v0.5.3 in https://github.com/NixOS/nixpkgs/pull/455513
+There are too many merge commits here, and there's merge conflict. I have applied RFC 42 more thoroughly in:
+
+- https://github.com/NixOS/nixpkgs/pull/456989

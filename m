@@ -1,15 +1,17 @@
-From: "utopiatopia" <utopiatopia@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cemu-ti segfaults with Qt 6.8
-Date: Thu, 30 Oct 2025 05:01:40 +0000
-Message-ID: <357141.closed.1761800500@nixpkgs.nixlore.dev>
-In-Reply-To: <357141@nixpkgs.nixlore.dev>
-References: <357141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opencv4Full: init at 4.12.0
+Date: Thu, 30 Oct 2025 22:44:27 +0000
+Message-ID: <357067.c3470526224@nixpkgs.nixlore.dev>
+In-Reply-To: <357067@nixpkgs.nixlore.dev>
+References: <357067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357141
-X-GitHub-Login: utopiatopia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357067#issuecomment-3470526224
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Ideally https://cuda-maintainers.cachix.org/ can cache it maybe? I don't quite understand the current situation with CUDA.
+
+Hiii... For the latest updates cf. https://discourse.nixos.org/t/nix-flox-nvidia-opening-up-cuda-redistribution-on-nix/69189/ and https://github.com/nixos-cuda/infra/

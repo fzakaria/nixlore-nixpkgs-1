@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rhino: 1.7R2 -> 1.7.15, various improvements
-Date: Mon, 29 Sep 2025 15:28:42 +0000
-Message-ID: <353254.closed.1759159722@nixpkgs.nixlore.dev>
-In-Reply-To: <353254@nixpkgs.nixlore.dev>
-References: <353254@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_listmonk_3.0.0_=E2=86=92_4.0.1?=
+Date: Thu, 30 Oct 2025 22:08:21 +0000
+Message-ID: <353103.closed.1761862101@nixpkgs.nixlore.dev>
+In-Reply-To: <353103@nixpkgs.nixlore.dev>
+References: <353103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353254
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353103
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

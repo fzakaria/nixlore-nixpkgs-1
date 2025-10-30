@@ -1,25 +1,18 @@
-From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
+From: "overcome-glue-move" <overcome-glue-move@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/libvirtd: no internet on `networking.nftables.enable`
-Date: Tue, 21 Oct 2025 17:21:24 +0000
-Message-ID: <416031.c3428015043@nixpkgs.nixlore.dev>
-In-Reply-To: <416031@nixpkgs.nixlore.dev>
-References: <416031@nixpkgs.nixlore.dev>
+Subject: Re: path-of-building: does not render on Wayland
+Date: Thu, 30 Oct 2025 23:52:17 +0000
+Message-ID: <416014.c3470737190@nixpkgs.nixlore.dev>
+In-Reply-To: <416014@nixpkgs.nixlore.dev>
+References: <416014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416031#issuecomment-3428015043
-X-GitHub-Login: folliehiyuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416014#issuecomment-3470737190
+X-GitHub-Login: overcome-glue-move
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use this in my own NixOS configuration. The 2nd block is only needed if you also set `networking.firewall.filterForward = true`. You don't need to trust the interface.
+I had the same issue, also on Nvidia drivers tried with stable first (570.195.03), then upgraded to unstable (580.95.05) - that does not seem to have changed anything.
 
-```nix
-networking.firewall.interfaces."virbr*".allowedTCPPorts = [ 53 ];
-networking.firewall.interfaces."virbr*".allowedUDPPorts = [ 53 67 547 ];
-
-networking.firewall.extraForwardRules = ''
-  iifname "virbr*" oifname { eth0, wlan0 } accept
-  oifname "virbr*" iifname { eth0, wlan0 } accept
-'';
-```
+But then I solved it by running it with
+`QT_QPA_PLATFORM=xcb pobfrontend`

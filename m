@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NicoWeio" <NicoWeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciidoctor: update and migrate to by-name
-Date: Thu, 30 Oct 2025 07:29:35 +0000
-Message-ID: <406200.closed.1761809375@nixpkgs.nixlore.dev>
-In-Reply-To: <406200@nixpkgs.nixlore.dev>
-References: <406200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aw-watcher-media-player: init at 1.1.1
+Date: Fri, 31 Oct 2025 00:32:55 +0000
+Message-ID: <406459.c3470825934@nixpkgs.nixlore.dev>
+In-Reply-To: <406459@nixpkgs.nixlore.dev>
+References: <406459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406200
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406459#issuecomment-3470825934
+X-GitHub-Login: NicoWeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixes #381286 btw

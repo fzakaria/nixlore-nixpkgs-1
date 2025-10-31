@@ -1,15 +1,27 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wpsoffice-365: init at 12.8.2.18605
-Date: Sun, 26 Oct 2025 01:51:40 +0000
-Message-ID: <353985.c3447930113@nixpkgs.nixlore.dev>
-In-Reply-To: <353985@nixpkgs.nixlore.dev>
-References: <353985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbird: rework server and include new component
+Date: Fri, 31 Oct 2025 02:57:22 +0000
+Message-ID: <354032.rc2480017304@nixpkgs.nixlore.dev>
+In-Reply-To: <354032.patch.e9b138453b96@nixpkgs.nixlore.dev>
+References: <354032@nixpkgs.nixlore.dev> <354032.patch.e9b138453b96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353985#issuecomment-3447930113
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#discussion_r2480017304
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The download package for Linux x64 on the [WPS 365 official website](https://365.wps.cn/home) has been changed to `wps-office_12.1.2.22550.AK.preload.sw_amd64.deb`, version 12.1.2.22550. Compared to `wpsoffice-cn`, this seems to be an outdated package. Additionally, WPS 365 performs no significantly differently from wpsoffice-cn on Linux. Therefore, would it be appropriate to close this pull request?
+> diff --git a/nixos/modules/services/networking/netbird/proxy.nix b/nixos/modules/services/networking/netbird/proxy.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +          client_body_timeout 1d;
+> +
+> +          grpc_pass grpc://${cfg.signalAddress};
+> +          grpc_read_timeout 1d;
+> +          grpc_send_timeout 1d;
+> +          grpc_socket_keepalive on;
+> +        '';
+> +        locations."/relay".extraConfig = ''
+
+That doesn't seem right to always host relay on the same host as the control plane, I think it should be split into a different option that is possible to enable without the management/signal

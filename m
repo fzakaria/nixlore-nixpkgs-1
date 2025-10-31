@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `lib.debug.throwTestFailures`: init
-Date: Tue, 28 Oct 2025 18:40:39 +0000
-Message-ID: <416207.c3457977945@nixpkgs.nixlore.dev>
-In-Reply-To: <416207@nixpkgs.nixlore.dev>
-References: <416207@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.kio (and more): kwallet dependency, should it be excluded?
+Date: Fri, 31 Oct 2025 00:13:52 +0000
+Message-ID: <416527.c3470770876@nixpkgs.nixlore.dev>
+In-Reply-To: <416527@nixpkgs.nixlore.dev>
+References: <416527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416207#issuecomment-3457977945
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416527#issuecomment-3470770876
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The only real question (AIUI) is "does anything consume e.g. `lib/path/tests/unit.nix` and expect it to be a particular format?"
+For anyone running into this kind of thing on 25.05, at least be aware that it's fixed on unstable, so it should be back to normal in 25.11.
 
-No, I don't think so. If you can run `nix-build ci -A lib-tests` without error by default (and with error if you make any of the tests break), then all is good.
+Why was the kde ecosystem using `nix-support/propagated-user-env-packages` in such a scattershot manner in the first place? Its use seems fundamentally contrary to nix packaging principles. I can understand maybe the occasional exception, but it definitely shouldn't be used freely like this.

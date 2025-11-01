@@ -1,27 +1,18 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "gilest" <gilest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Sat, 25 Oct 2025 10:52:27 +0000
-Message-ID: <371092.rc2462716766@nixpkgs.nixlore.dev>
-In-Reply-To: <371092.rc2401287986@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev> <371092.rc2401287986@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nvidia: intermittent suspend resume failure on proprietary drivers due to systemd freezing
+Date: Sat, 01 Nov 2025 23:12:54 +0000
+Message-ID: <371058.c3476948201@nixpkgs.nixlore.dev>
+In-Reply-To: <371058@nixpkgs.nixlore.dev>
+References: <371058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r2462716766
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371058#issuecomment-3476948201
+X-GitHub-Login: gilest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
-> @@ -54,6 +54,18 @@ lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
-> [...]
-> ++ lib.optionalString withoutTargetLibc ''
-> +  for i in */configure.ac; do
-> +    pushd "$(dirname "$i")"
-> +    echo "Running autoreconf in $PWD"
-> +    autoconf -f
-> +    popd
-> +  done
-> +''
+Also had to set `SYSTEMD_SLEEP_FREEZE_USER_SESSIONS` to `false` to fix suspend with:
 
-Sure that would be better, and could get reviewed by more people that way.
+- 3060 Ti and proprietary drivers
+- Cosmic DE with Wayland

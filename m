@@ -1,15 +1,29 @@
-From: "sapphire-arches" <sapphire-arches@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cynthion: build FPGA bitstreams
-Date: Thu, 30 Oct 2025 09:27:23 +0000
-Message-ID: <418303.c3466904153@nixpkgs.nixlore.dev>
-In-Reply-To: <418303@nixpkgs.nixlore.dev>
-References: <418303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastf1: init at 3.6.0
+Date: Sat, 01 Nov 2025 06:41:11 +0000
+Message-ID: <418309.rc2483157161@nixpkgs.nixlore.dev>
+In-Reply-To: <418309.patch.f04dd1871e5d@nixpkgs.nixlore.dev>
+References: <418309@nixpkgs.nixlore.dev> <418309.patch.f04dd1871e5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418303#issuecomment-3466904153
-X-GitHub-Login: sapphire-arches
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418309#discussion_r2483157161
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry it took me so long to get back to this. Rebased on top of my `sby` update so that needs to be merged first. This fixes build problems from upstream by disabling a couple of platforms which isn't great but can be reverted by the next update.
+> diff --git a/pkgs/development/python-modules/fastf1/default.nix b/pkgs/development/python-modules/fastf1/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "fastf1";
+> +  version = "3.6.0";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.9";
+
+```suggestion
+```
+We don't have such old versions anyway.

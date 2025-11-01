@@ -1,15 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gerrit: Allow configuring Gerrit specific directories
-Date: Sun, 05 Oct 2025 15:13:05 +0000
-Message-ID: <349017.closed.1759677185@nixpkgs.nixlore.dev>
-In-Reply-To: <349017@nixpkgs.nixlore.dev>
-References: <349017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: add support for experimental jit compilation
+Date: Sat, 01 Nov 2025 14:12:12 +0000
+Message-ID: <348786.c3476406435@nixpkgs.nixlore.dev>
+In-Reply-To: <348786@nixpkgs.nixlore.dev>
+References: <348786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349017
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348786#issuecomment-3476406435
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased.

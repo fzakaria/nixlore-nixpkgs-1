@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "willyanUBK" <willyanUBK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam-lancache-prefill: init at 3.3.0
-Date: Thu, 30 Oct 2025 23:04:52 +0000
-Message-ID: <420791.merged.1761865492@nixpkgs.nixlore.dev>
-In-Reply-To: <420791@nixpkgs.nixlore.dev>
-References: <420791@nixpkgs.nixlore.dev>
+Subject: Re: firefox: prints in color despite selecting black and white
+Date: Sun, 02 Nov 2025 19:03:57 +0000
+Message-ID: <420739.c3478193871@nixpkgs.nixlore.dev>
+In-Reply-To: <420739@nixpkgs.nixlore.dev>
+References: <420739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420791
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420739#issuecomment-3478193871
+X-GitHub-Login: willyanUBK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f1d507fa9e49dcdb63aac4ac4ef2743dc3c6671.
+I stumbled upon this issue while searching on google, even though this is on NixOS repo, this is also happening to me on Windows 11 with an old HP Deskjet printer.

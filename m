@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitty-themes: 0-unstable-2024-08-14 -> 0-unstable-2025-10-24
-Date: Thu, 23 Oct 2025 22:11:07 +0000
-Message-ID: <338691.c3439421793@nixpkgs.nixlore.dev>
+Date: Sun, 02 Nov 2025 11:34:32 +0000
+Message-ID: <338691.c3477887664@nixpkgs.nixlore.dev>
 In-Reply-To: <338691@nixpkgs.nixlore.dev>
 References: <338691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338691#issuecomment-3439421793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338691#issuecomment-3477887664
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for kitty-themes is: https://github.com/kovidgoyal/kitty-themes
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/kovidgoyal/kitty-themes/compare/cdf1ed4134815f58727f8070f997552f86b58892...b52b91134687c8869d8f87e665d5f5dec8140d10)
+- [Compare changes on GitHub](https://github.com/kovidgoyal/kitty-themes/compare/cdf1ed4134815f58727f8070f997552f86b58892...6af4bcd7244a20ce4a0244c9128003473b97f319)
 
 ###### Impact
 
@@ -33,7 +33,7 @@ meta.homepage for kitty-themes is: https://github.com/kovidgoyal/kitty-themes
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0-unstable-2025-10-21 in filename of file in /nix/store/zzarrjci9h79044igxfv6g5jrcynimvk-kitty-themes-0-unstable-2025-10-21
+- found 0-unstable-2025-10-24 in filename of file in /nix/store/jhb470y0jm8m2lnfhya8a9qkb895wfwj-kitty-themes-0-unstable-2025-10-24
 
 ---
 
@@ -52,7 +52,7 @@ kitty-themes
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/zzarrjci9h79044igxfv6g5jrcynimvk-kitty-themes-0-unstable-2025-10-21 \
+nix-store -r /nix/store/jhb470y0jm8m2lnfhya8a9qkb895wfwj-kitty-themes-0-unstable-2025-10-24 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -64,16 +64,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A kitty-themes https://github.com/r-ryantm/nixpkgs/archive/76f9a8729a4a5bb6e12874ce55fb0ce67a802e4e.tar.gz
+nix-build -A kitty-themes https://github.com/r-ryantm/nixpkgs/archive/627521697820299ed84178a9b5c60870f820bb8c.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/76f9a8729a4a5bb6e12874ce55fb0ce67a802e4e#kitty-themes
+nix build github:r-ryantm/nixpkgs/627521697820299ed84178a9b5c60870f820bb8c#kitty-themes
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/zzarrjci9h79044igxfv6g5jrcynimvk-kitty-themes-0-unstable-2025-10-21
-ls -la /nix/store/zzarrjci9h79044igxfv6g5jrcynimvk-kitty-themes-0-unstable-2025-10-21/bin
+ls -la /nix/store/jhb470y0jm8m2lnfhya8a9qkb895wfwj-kitty-themes-0-unstable-2025-10-24
+ls -la /nix/store/jhb470y0jm8m2lnfhya8a9qkb895wfwj-kitty-themes-0-unstable-2025-10-24/bin
 ```
 ---
 
@@ -91,7 +91,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `76f9a8729a4a5bb6e12874ce55fb0ce67a802e4e`
+Commit: `627521697820299ed84178a9b5c60870f820bb8c`
 
 ---
 ### `x86_64-linux`

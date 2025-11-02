@@ -1,15 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Sat, 01 Nov 2025 06:09:28 +0000
-Message-ID: <376299.c3475833269@nixpkgs.nixlore.dev>
-In-Reply-To: <376299@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: allow user to provide version info
+Date: Sun, 02 Nov 2025 16:39:36 +0000
+Message-ID: <376435.c3478093336@nixpkgs.nixlore.dev>
+In-Reply-To: <376435@nixpkgs.nixlore.dev>
+References: <376435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#issuecomment-3475833269
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376435#issuecomment-3478093336
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will continue this pr. Finish this off and then do building bun from source.
+Maintainer ping
+@rafaelrc7
+@herberteuler

@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] espanso: adding packages from espanso/hub as plugins
-Date: Tue, 21 Oct 2025 17:36:59 +0000
-Message-ID: <403156.closed.1761068219@nixpkgs.nixlore.dev>
-In-Reply-To: <403156@nixpkgs.nixlore.dev>
-References: <403156@nixpkgs.nixlore.dev>
+Subject: Re: iina: open from finder closes files immediately
+Date: Sun, 02 Nov 2025 15:12:28 +0000
+Message-ID: <403084.c3478035356@nixpkgs.nixlore.dev>
+In-Reply-To: <403084@nixpkgs.nixlore.dev>
+References: <403084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403156
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403084#issuecomment-3478035356
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ok-nick this still apply or can be closed?

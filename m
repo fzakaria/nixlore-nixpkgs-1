@@ -1,22 +1,23 @@
-From: "Multipixelone" <Multipixelone@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrgb: 0.9 -> 1.0rc1
-Date: Tue, 30 Sep 2025 23:58:29 +0000
-Message-ID: <381881.c3354166026@nixpkgs.nixlore.dev>
-In-Reply-To: <381881@nixpkgs.nixlore.dev>
-References: <381881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: add option to automatically generate self-signed cert
+Date: Sun, 02 Nov 2025 21:46:11 +0000
+Message-ID: <381636.c3478394888@nixpkgs.nixlore.dev>
+In-Reply-To: <381636@nixpkgs.nixlore.dev>
+References: <381636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381881#issuecomment-3354166026
-X-GitHub-Login: Multipixelone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381636#issuecomment-3478394888
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only change that needs to be made to get 1.0rc2 to build is to add:
+Looking at this again, I explained it badly.
 
-``
-    substituteInPlace OpenRGB.pro \
-      --replace-fail "/etc/systemd/system" "$out/etc/systemd/system"
-``
+Kanidm throws a warning if the ssl cert is writable by the current user OR if it's possible for the current user to make the file writable (ex: `/path/to/certs/private.key` has perms `r--------` but `/path/to/certs` has perms `rwx------`, then it complains because the perms on `private.key` can be modified)
 
-I'm not sure if this is the most idiomatic way to write this, so I am just leaving it here so someone with more knowledge can improve and add it to the PR once the full release is made upstream :-)
+Thus, the only way to make a cert file that satisfies kanidm is to create it with a different user.
+
+This could be `users.users.kanidm-cert-generator`, but given that the service isn't exposed (doesn't parse any network packets and such), running it as root seems fine.
+
+Alternatively, we just decide to ignore the error. IMO it's pretty silly, I don't think the cert being writable is an issue at all, since it's not shared with any other services.

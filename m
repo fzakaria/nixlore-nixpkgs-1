@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: Allow disabling initial admin user creation on Nextcloud >= 32
-Date: Mon, 03 Nov 2025 18:37:53 +0000
-Message-ID: <418378.rc2487491367@nixpkgs.nixlore.dev>
+Date: Mon, 03 Nov 2025 19:31:45 +0000
+Message-ID: <418378.rc2487626657@nixpkgs.nixlore.dev>
 In-Reply-To: <418378.rc2487385900@nixpkgs.nixlore.dev>
 References: <418378@nixpkgs.nixlore.dev> <418378.rc2487385900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418378#discussion_r2487491367
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418378#discussion_r2487626657
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        type = lib.types.str;
 > +        type = lib.types.nullOr lib.types.str;
 
-Yeah, that makes sense. I guess there's no good solution.
-Anyway, `default = null` would be nice.
+We're planning to just remove these options for 26.05, since these values are only used during the installation and the username and password are never updated later on.

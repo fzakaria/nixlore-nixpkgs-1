@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: atlassian-cli: unable to install package
-Date: Sat, 01 Nov 2025 19:46:44 +0000
-Message-ID: <419539.closed.1762026404@nixpkgs.nixlore.dev>
-In-Reply-To: <419539@nixpkgs.nixlore.dev>
-References: <419539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-lmstudio: init at 0.2.1
+Date: Mon, 03 Nov 2025 17:27:56 +0000
+Message-ID: <419464.c3481697764@nixpkgs.nixlore.dev>
+In-Reply-To: <419464@nixpkgs.nixlore.dev>
+References: <419464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419464#issuecomment-3481697764
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Yeah, sorry, but it's quite hard to get upstream to either release my patches or give me enough access to get the patches out. 
+
+I already have repo owner state, but not yet pypi rights.... upstream seems very distracted....

@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "PlasmaPower" <PlasmaPower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
-Date: Sun, 02 Nov 2025 18:56:27 +0000
-Message-ID: <390624.rc2484955834@nixpkgs.nixlore.dev>
-In-Reply-To: <390624.rc1999773588@nixpkgs.nixlore.dev>
-References: <390624@nixpkgs.nixlore.dev> <390624.rc1999773588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: fix unicode support
+Date: Mon, 03 Nov 2025 03:24:39 +0000
+Message-ID: <390887.c3478773655@nixpkgs.nixlore.dev>
+In-Reply-To: <390887@nixpkgs.nixlore.dev>
+References: <390887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#discussion_r2484955834
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390887#issuecomment-3478773655
+X-GitHub-Login: PlasmaPower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/oci/default.nix b/pkgs/build-support/oci/default.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +      be the output of a `dockerTools.buildImage` call.
-> +    - `name` (string): The name of the resulting OCI image. If not provided, the name of the
-> +      Docker-style tarball will be used (with the `.tar.gz` suffix removed).
-> +    - `outputFormat` (string): The format of the resulting OCI image. Must be one of:
-> +      - `directory`: The output will be an OCI directory.
-> +      - `tarball`: The output will be a tarball of an OCI directory.
-> +  */
-> +  toOCIImage =
+ZHF: #457852
 
-@msanft Let me know if this is helping.
+Has a trivial merge conflict right now. I've confirmed it fixes the libtinfo build.

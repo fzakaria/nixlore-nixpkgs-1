@@ -1,20 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ted: enable on darwin
-Date: Fri, 31 Oct 2025 23:32:54 +0000
-Message-ID: <413439.r3406584732@nixpkgs.nixlore.dev>
-In-Reply-To: <413439@nixpkgs.nixlore.dev>
-References: <413439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] umap: init at 3.4.0
+Date: Mon, 03 Nov 2025 12:57:16 +0000
+Message-ID: <413335.c3480394837@nixpkgs.nixlore.dev>
+In-Reply-To: <413335@nixpkgs.nixlore.dev>
+References: <413335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413439#pullrequestreview-3406584732
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413335#issuecomment-3480394837
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Potentially a target for squashing. Especially the last commit.
-Save for that LGTM
-
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+Hi! Thanks for the addition. Can you add the @NixOS/geospatial team in the meta please?

@@ -1,21 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/tests/incus: migrate test suite to runTestOn modules
-Date: Sun, 02 Nov 2025 15:07:23 +0000
-Message-ID: <401937.c3478031518@nixpkgs.nixlore.dev>
-In-Reply-To: <401937@nixpkgs.nixlore.dev>
-References: <401937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.rospkg: init at 1.6.0
+Date: Tue, 04 Nov 2025 21:08:00 +0000
+Message-ID: <401730.r3418638878@nixpkgs.nixlore.dev>
+In-Reply-To: <401730@nixpkgs.nixlore.dev>
+References: <401730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401937#issuecomment-3478031518
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401730#pullrequestreview-3418638878
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your first commit is a pretty big chunk. But you keep refactoring it with new abstractions that I would have expected to come earlier, to reduce the churn in each following commit.
+Approved.
 
-Sorry, I started off with some of the simple porting and only later added the new abstractions. Will try and think ahead next time.
-
-> That being said, I like how much testing we do for Incus/LXC and only have a few questions. I ran the thing, and it took me 13 minutes, probably due to copying stuff around.
-
-From a cold run? 13 minutes seems reasonable as it has to build a couple images and the tests itself. In hindsight my timings are from subsequent runs.
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

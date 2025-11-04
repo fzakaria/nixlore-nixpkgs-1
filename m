@@ -1,17 +1,20 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] metis: 5.1.0 -> 5.2.1; gklib: init at 5.1.1-unstable-2023-03-27
-Date: Thu, 18 Sep 2025 16:07:23 +0000
-Message-ID: <318147.r3240723729@nixpkgs.nixlore.dev>
-In-Reply-To: <318147@nixpkgs.nixlore.dev>
-References: <318147@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell -p is broken when using nixpkgs.lib.nixosSystem
+Date: Tue, 04 Nov 2025 12:20:15 +0000
+Message-ID: <318300.c3485704251@nixpkgs.nixlore.dev>
+In-Reply-To: <318300@nixpkgs.nixlore.dev>
+References: <318300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318147#pullrequestreview-3240723729
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318300#issuecomment-3485704251
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It can be turned off, it's not unconditional.
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+```
+nixpkgs.flake.setFlakeRegistry = false;
+nixpkgs.flake.setNixPath = false;
+```

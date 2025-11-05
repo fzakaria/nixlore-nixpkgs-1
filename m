@@ -1,27 +1,37 @@
 From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] suwayomi-server: refactor; suwayomi-webui: init at 20251230.01
-Date: Wed, 05 Nov 2025 15:19:38 +0000
-Message-ID: <404187.rc2495029514@nixpkgs.nixlore.dev>
-In-Reply-To: <404187.rc2493996483@nixpkgs.nixlore.dev>
-References: <404187@nixpkgs.nixlore.dev> <404187.rc2493996483@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 15:20:55 +0000
+Message-ID: <404187.c3491854449@nixpkgs.nixlore.dev>
+In-Reply-To: <404187@nixpkgs.nixlore.dev>
+References: <404187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404187#discussion_r2495029514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404187#issuecomment-3491854449
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
-> @@ -1,59 +1,166 @@
-> [...]
-> +        comment = "Free and open source manga reader";
-> +        exec = meta.mainProgram;
-> +        terminal = false;
-> +        icon = pname;
-> +        startupWMClass = pname;
-> +        categories = [ "Utility" ];
-> +        # suwayomi-server currently doesn't
-> +        # support the tachiyomi scheme :(
-
-Indeed I wasn't aware of this: I don't see any issue right now on the upstream repo so I think it's better just to remove this comment and add the `mimeTypes` field when ready
+Even without the NixOS module I currently  have trouble with the resulting binary that outputs:
+```
+16:20:19.658 [Thread-0] INFO suwayomi.tachidesk.server.ServerSetup -- Starting Android Main Loop
+16:20:19.726 [main] ERROR suwayomi.tachidesk.server.ServerSetup -- unhandled exception
+java.lang.ExceptionInInitializerError: null
+        at suwayomi.tachidesk.server.ServerSetupKt.applicationSetup(ServerSetup.kt:180)
+        at suwayomi.tachidesk.MainKt.main(Main.kt:14)
+        at suwayomi.tachidesk.MainKt.main(Main.kt)
+Caused by: com.typesafe.config.ConfigException$Missing: merge of hardcoded value,compat-reference.conf @ jar:file:/nix/store/686w1s9279q85zdcrqs3lglgi4plg267-suwayomi-server-2.1.1867/share/suwayomi-server/Suwayomi-Server-v2.1.1867.jar!/compat-reference.conf: 1: No configuration setting found for key 'server'
+        at com.typesafe.config.impl.SimpleConfig.findKeyOrNull(SimpleConfig.java:157)
+        at com.typesafe.config.impl.SimpleConfig.findKey(SimpleConfig.java:150)
+        at com.typesafe.config.impl.SimpleConfig.findOrNull(SimpleConfig.java:177)
+        at com.typesafe.config.impl.SimpleConfig.find(SimpleConfig.java:189)
+        at com.typesafe.config.impl.SimpleConfig.find(SimpleConfig.java:194)
+        at com.typesafe.config.impl.SimpleConfig.getString(SimpleConfig.java:251)
+        at xyz.nulldev.ts.config.LoggingKt.debugLogsEnabled(Logging.kt:139)
+        at xyz.nulldev.ts.config.ConfigManager.loadConfigs(ConfigManager.kt:84)
+        at xyz.nulldev.ts.config.ConfigManager.<init>(ConfigManager.kt:30)
+        at xyz.nulldev.ts.config.GlobalConfigManager.<init>(ConfigManager.kt:180)
+        at xyz.nulldev.ts.config.GlobalConfigManager.<clinit>(ConfigManager.kt)
+        ... 3 common frames omitted
+```
+at each execution

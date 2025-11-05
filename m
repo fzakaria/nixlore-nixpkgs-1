@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wild: init at 0.7.0
-Date: Tue, 04 Nov 2025 16:58:18 +0000
-Message-ID: <414558.c3487048361@nixpkgs.nixlore.dev>
-In-Reply-To: <414558@nixpkgs.nixlore.dev>
-References: <414558@nixpkgs.nixlore.dev>
+Date: Wed, 05 Nov 2025 02:40:12 +0000
+Message-ID: <414558.rc2492640070@nixpkgs.nixlore.dev>
+In-Reply-To: <414558.rc2491317942@nixpkgs.nixlore.dev>
+References: <414558@nixpkgs.nixlore.dev> <414558.rc2491317942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414558#issuecomment-3487048361
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414558#discussion_r2492640070
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(But also thank you for splitting out the test, that is definitely good.)
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -335,6 +335,25 @@ rec {
+> [...]
+> +      let
+> +        bintools = stdenv.cc.bintools.override {
+> +          extraBuildCommands = ''
+> +            wrap ld.wild ${../build-support/bintools-wrapper/ld-wrapper.sh} ${pkgs.buildPackages.wild}/bin/wild
+> +            wrap ${stdenv.cc.bintools.targetPrefix}ld.wild ${../build-support/bintools-wrapper/ld-wrapper.sh} ${pkgs.buildPackages.wild}/bin/wild
+> +            wrap ${stdenv.cc.bintools.targetPrefix}ld ${../build-support/bintools-wrapper/ld-wrapper.sh} ${pkgs.buildPackages.wild}/bin/wild
+> +          '';
+> +        };
+
+Oh, you were referring to the adapter. Yeah this is required.

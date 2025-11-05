@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "gjhenrique" <gjhenrique@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gdk-Message: 16:33:02.145: Unable to load col-resize from the cursor theme
-Date: Wed, 08 Oct 2025 23:35:10 +0000
-Message-ID: <397954.closed.1759966510@nixpkgs.nixlore.dev>
-In-Reply-To: <397954@nixpkgs.nixlore.dev>
-References: <397954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add onelogin and onelogin-aws-assume-role python libraries
+Date: Wed, 05 Nov 2025 11:05:38 +0000
+Message-ID: <397946.closed.1762340738@nixpkgs.nixlore.dev>
+In-Reply-To: <397946@nixpkgs.nixlore.dev>
+References: <397946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397954
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397946
+X-GitHub-Login: gjhenrique
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

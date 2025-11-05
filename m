@@ -1,27 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-stringmatching: fixes
-Date: Sun, 26 Oct 2025 03:32:51 +0000
-Message-ID: <403716.rc2463178085@nixpkgs.nixlore.dev>
-In-Reply-To: <403716.rc2463174752@nixpkgs.nixlore.dev>
-References: <403716@nixpkgs.nixlore.dev> <403716.rc2463174752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: works out of the box
+Date: Wed, 05 Nov 2025 12:01:31 +0000
+Message-ID: <403991.c3490822945@nixpkgs.nixlore.dev>
+In-Reply-To: <403991@nixpkgs.nixlore.dev>
+References: <403991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403716#discussion_r2463178085
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403991#issuecomment-3490822945
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-stringmatching/default.nix b/pkgs/development/python-modules/py-stringmatching/default.nix
-> @@ -1,30 +1,40 @@
-> [...]
-> +    setuptools
-> +    cython
-> +  ];
->  
-> -  propagatedBuildInputs = [
-> -    numpy
-> +  dependencies = [
-> +    numpy_1
-
-Thank you.
+I think this is resolved, please correct me if I am wrong

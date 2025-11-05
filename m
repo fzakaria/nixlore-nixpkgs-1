@@ -1,27 +1,15 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/clamav: add ClamAV on-access scanner support
-Date: Wed, 29 Oct 2025 07:35:17 +0000
-Message-ID: <375635.rc2471997113@nixpkgs.nixlore.dev>
-In-Reply-To: <375635.rc2403893875@nixpkgs.nixlore.dev>
-References: <375635@nixpkgs.nixlore.dev> <375635.rc2403893875@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: switch --flake fails on Out of Memory Silently
+Date: Wed, 05 Nov 2025 14:50:43 +0000
+Message-ID: <375725.c3491655980@nixpkgs.nixlore.dev>
+In-Reply-To: <375725@nixpkgs.nixlore.dev>
+References: <375725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375635#discussion_r2471997113
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375725#issuecomment-3491655980
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/clamav.nix b/nixos/modules/services/security/clamav.nix
-> @@ -216,11 +234,24 @@ in
-> [...]
-> +      wantedBy = [ "sockets.target" ];
-> +      listenStreams = [
-> +        cfg.daemon.settings.LocalSocket
-> +      ];
-> +      socketConfig = {
-> +        SocketUser = clamavUser;
-> +        SocketGroup = clamavGroup;
-> +      };
-
-Yes, this is fixed in the last commit
+I will close this issue since `nixos-rebuild-ng` is now the default and it is fixed there.

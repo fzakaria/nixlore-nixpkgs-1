@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] changedetection-io: 0.49.4 -> 0.50.39
-Date: Thu, 30 Oct 2025 09:59:24 +0000
-Message-ID: <401277.c3467075270@nixpkgs.nixlore.dev>
+Date: Thu, 06 Nov 2025 05:33:01 +0000
+Message-ID: <401277.c3495155507@nixpkgs.nixlore.dev>
 In-Reply-To: <401277@nixpkgs.nixlore.dev>
 References: <401277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401277#issuecomment-3467075270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401277#issuecomment-3495155507
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for changedetection-io is: Self-hosted free open source website
 
 meta.homepage for changedetection-io is: https://github.com/dgtlmoon/changedetection.io
 
-meta.changelog for changedetection-io is: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.50.35
+meta.changelog for changedetection-io is: https://github.com/dgtlmoon/changedetection.io/releases/tag/0.50.39
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for changedetection-io is: https://github.com/dgtlmoon/changedete
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.50.35 with grep in /nix/store/y68lrsd2fwfypirkzp1zrk87k9kcxyqq-changedetection-io-0.50.35
-- found 0.50.35 in filename of file in /nix/store/y68lrsd2fwfypirkzp1zrk87k9kcxyqq-changedetection-io-0.50.35
+- found 0.50.39 with grep in /nix/store/iw6jif90ng5g3i1snkyvnqxvc1avqf43-changedetection-io-0.50.39
+- found 0.50.39 in filename of file in /nix/store/iw6jif90ng5g3i1snkyvnqxvc1avqf43-changedetection-io-0.50.39
 
 ---
 
@@ -53,7 +53,7 @@ changedetection-io
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/y68lrsd2fwfypirkzp1zrk87k9kcxyqq-changedetection-io-0.50.35 \
+nix-store -r /nix/store/iw6jif90ng5g3i1snkyvnqxvc1avqf43-changedetection-io-0.50.39 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A changedetection-io https://github.com/r-ryantm/nixpkgs/archive/f03ae25c2930ea48fb31a31fc31d8f86bf1858c1.tar.gz
+nix-build -A changedetection-io https://github.com/r-ryantm/nixpkgs/archive/d2899931b7325ffc0c56442b593055536b8774b2.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/f03ae25c2930ea48fb31a31fc31d8f86bf1858c1#changedetection-io
+nix build github:r-ryantm/nixpkgs/d2899931b7325ffc0c56442b593055536b8774b2#changedetection-io
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/y68lrsd2fwfypirkzp1zrk87k9kcxyqq-changedetection-io-0.50.35
-ls -la /nix/store/y68lrsd2fwfypirkzp1zrk87k9kcxyqq-changedetection-io-0.50.35/bin
+ls -la /nix/store/iw6jif90ng5g3i1snkyvnqxvc1avqf43-changedetection-io-0.50.39
+ls -la /nix/store/iw6jif90ng5g3i1snkyvnqxvc1avqf43-changedetection-io-0.50.39/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `f03ae25c2930ea48fb31a31fc31d8f86bf1858c1`
+Commit: `d2899931b7325ffc0c56442b593055536b8774b2`
 
 ---
 ### `x86_64-linux`
@@ -109,7 +109,7 @@ Commit: `f03ae25c2930ea48fb31a31fc31d8f86bf1858c1`
 cc @MikaelFangel for [testing](https://github.com/nix-community/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
 
 > [!TIP]
-> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs-merge-bot).
+> As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
 

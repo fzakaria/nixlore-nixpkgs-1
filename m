@@ -1,31 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
-Date: Mon, 27 Oct 2025 15:04:32 +0000
-Message-ID: <396451.rc2466035481@nixpkgs.nixlore.dev>
-In-Reply-To: <396451.rc2465719488@nixpkgs.nixlore.dev>
-References: <396451@nixpkgs.nixlore.dev> <396451.rc2465719488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] uboot: alias board-specific raspberry pi aarch64 builds to generic build
+Date: Thu, 06 Nov 2025 09:17:29 +0000
+Message-ID: <396156.c3496084124@nixpkgs.nixlore.dev>
+In-Reply-To: <396156@nixpkgs.nixlore.dev>
+References: <396156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2466035481
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396156#issuecomment-3496084124
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/zizmor.yml b/.github/zizmor.yml
-> @@ -0,0 +1,12 @@
-> [...]
-> +# instead of adding ignore comments. Note that zizmor cannot ignore by line-within-a-string, so
-> +# there are some ignore items that encompass multiple problems within one `run` block. An issue
-> +# tracking this is at https://github.com/woodruffw/zizmor/issues/648.
-> +#
-> +# For more info, see the documentation: https://woodruffw.github.io/zizmor/usage/#ignoring-results
-> +
-> +rules:
-> +  dangerous-triggers:
+Can you please squash the two commits into one?
+Also I think
+```
+ubootRaspberryPiArm64: init
 
-We will very likely have more `workflow_run` and also `issue_comment` soon. All of which are giving access to secrets, yes.
-
-The default assumption for everything in CI *must* be that it will run in these contexts, where elevated permissions are possible and secrets are available.
-
-To put it differently: Of the 16 workflow files we have, only *two* workflow files can be considered "safe" according to the "dangerous triggers" definition. All other 14 workflow files have access to secrets and permissions.
+Add a single build of U-Boot supporting all armv8 based Raspberry Pi variants, such as the RPi 4 model B, in AArch64 (64-bit) mode.
+See: https://docs.u-boot.org/en/latest/board/broadcom/raspberrypi.html
+```
+as the commit message would be better. What do you think?

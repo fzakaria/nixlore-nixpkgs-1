@@ -1,31 +1,15 @@
-From: "ngkz" <ngkz@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: mitigate broken ASLR on >=2MB libraries
-Date: Sat, 13 Sep 2025 01:50:21 +0000
-Message-ID: <288073.c3287362709@nixpkgs.nixlore.dev>
-In-Reply-To: <288073@nixpkgs.nixlore.dev>
-References: <288073@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.torch: package NNPACK separately
+Date: Thu, 06 Nov 2025 15:05:37 +0000
+Message-ID: <288140.c3497696233@nixpkgs.nixlore.dev>
+In-Reply-To: <288140@nixpkgs.nixlore.dev>
+References: <288140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288073#issuecomment-3287362709
-X-GitHub-Login: ngkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288140#issuecomment-3497696233
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Princemachiavelli i dont have time to deal with this.  
-it is still broken on i686 kernels even after patch but no one use NixOS on i686 systems and there is still 20-bit entropy on x86-64 systems anyway
-
-https://www.openwall.com/lists/oss-security/2024/07/08/3
-
-i use this workaround
-```
-  boot.kernel.sysctl = mkMerge [
-    # increase ASLR entropy
-    (if (pkgs.stdenv.hostPlatform.system == "x86_64-linux") then
-      {
-        "vm.mmap_rnd_bits" = 32;
-        "vm.mmap_rnd_compat_bits" = 16;
-      }
-    else builtins.throw "unknown system")
-  ];
-```
+Related: https://github.com/NixOS/nixpkgs/commit/6274357d059c3d52d615c1b8f415bf4a2a884fc1 (part of https://github.com/NixOS/nixpkgs/pull/367695), patches and configures NNPACK inside the `torch` derivation.

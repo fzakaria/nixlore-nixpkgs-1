@@ -1,15 +1,15 @@
-From: "m0tholith" <m0tholith@users.noreply.github.com>
+From: "galderz" <galderz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plymouth-superhot-theme: init at 0.1.0-unstable-2025-05-01
-Date: Thu, 06 Nov 2025 06:31:38 +0000
-Message-ID: <403368.closed.1762410698@nixpkgs.nixlore.dev>
-In-Reply-To: <403368@nixpkgs.nixlore.dev>
-References: <403368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] temurin-{,jre-}bin-23: drop, open{jdk,jfx}23: drop
+Date: Thu, 06 Nov 2025 17:56:30 +0000
+Message-ID: <403247.c3498641180@nixpkgs.nixlore.dev>
+In-Reply-To: <403247@nixpkgs.nixlore.dev>
+References: <403247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403368
-X-GitHub-Login: m0tholith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403247#issuecomment-3498641180
+X-GitHub-Login: galderz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks @leona-ya

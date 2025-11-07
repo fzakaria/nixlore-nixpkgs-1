@@ -1,19 +1,15 @@
-From: "liljamo" <liljamo@users.noreply.github.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hare: 0.24.2 -> 0.25.2
-Date: Thu, 06 Nov 2025 13:15:11 +0000
-Message-ID: <425169.c3497217200@nixpkgs.nixlore.dev>
-In-Reply-To: <425169@nixpkgs.nixlore.dev>
-References: <425169@nixpkgs.nixlore.dev>
+Subject: Re: gitversion: build is defective
+Date: Fri, 07 Nov 2025 21:22:27 +0000
+Message-ID: <425327.c3505032647@nixpkgs.nixlore.dev>
+In-Reply-To: <425327@nixpkgs.nixlore.dev>
+References: <425327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425169#issuecomment-3497217200
-X-GitHub-Login: liljamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425327#issuecomment-3505032647
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> rather than ignoring the warning with compiler flags, it might be better to apply commit [`31df27c26e026f3d934759f0e7b3ff105e7bf74c`](https://git.sr.ht/~sircmpwn/harec/commit/31df27c26e026f3d934759f0e7b3ff105e7bf74c), as a patch. this commit silences a few gcc warnings with very minor code changes
-
-Hey, thanks for the note, applied!
-
-As for the rest of this PR, I'm hoping to have time soon to check if all(/most) hare programs in nixpkgs have updated to address the breaking changes.
+The GitVersion 5.12 Nix build seems to work fine, and I’ve successfully built .NET projects such as [Mutagen-Modding/Spriggit](https://github.com/Mutagen-Modding/Spriggit) depending on it. I was wondering if we should reintroduce it and lock the version to 5.12, or if it’s not aligned with the current policies.

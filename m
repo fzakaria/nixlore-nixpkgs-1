@@ -1,19 +1,60 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.rospkg: init at 1.6.0
-Date: Fri, 07 Nov 2025 10:46:08 +0000
-Message-ID: <401730.rc2502747516@nixpkgs.nixlore.dev>
-In-Reply-To: <401730.rc2217352103@nixpkgs.nixlore.dev>
-References: <401730@nixpkgs.nixlore.dev> <401730.rc2217352103@nixpkgs.nixlore.dev>
+Date: Fri, 07 Nov 2025 10:50:10 +0000
+Message-ID: <401730.c3501844222@nixpkgs.nixlore.dev>
+In-Reply-To: <401730@nixpkgs.nixlore.dev>
+References: <401730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401730#discussion_r2502747516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401730#issuecomment-3501844222
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rospkg/setup-hook.sh b/pkgs/development/python-modules/rospkg/setup-hook.sh
-> @@ -0,0 +1 @@
-> +export ROS_OS_OVERRIDE=nixos
+## `nixpkgs-review` result
 
-Thanks for trying. I have never had to use it, that's why I was initially surprised. All good!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 401730`
+Commit: `2b0fb592f10efe58179119efcbe538bd94a64fc4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rospkg
+- python312Packages.rospkg.dist
+- python313Packages.rospkg
+- python313Packages.rospkg.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rospkg
+- python312Packages.rospkg.dist
+- python313Packages.rospkg
+- python313Packages.rospkg.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rospkg
+- python312Packages.rospkg.dist
+- python313Packages.rospkg
+- python313Packages.rospkg.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.rospkg
+- python312Packages.rospkg.dist
+- python313Packages.rospkg
+- python313Packages.rospkg.dist

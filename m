@@ -1,15 +1,15 @@
-From: "OsiPog" <OsiPog@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: System path fails to build when switching to a configuration
-Date: Tue, 28 Oct 2025 09:21:15 +0000
-Message-ID: <349816.c3455402578@nixpkgs.nixlore.dev>
-In-Reply-To: <349816@nixpkgs.nixlore.dev>
-References: <349816@nixpkgs.nixlore.dev>
+Subject: Re: How to remove base packages?
+Date: Fri, 07 Nov 2025 12:59:00 +0000
+Message-ID: <349852.c3502412878@nixpkgs.nixlore.dev>
+In-Reply-To: <349852@nixpkgs.nixlore.dev>
+References: <349852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349816#issuecomment-3455402578
-X-GitHub-Login: OsiPog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349852#issuecomment-3502412878
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just got this error too.
+You can now remove any core package after https://github.com/NixOS/nixpkgs/pull/432630

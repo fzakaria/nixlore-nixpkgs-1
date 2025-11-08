@@ -1,12 +1,12 @@
 From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] linger-users: Fix strict shell checks, fix for mutable users
-Date: Sat, 08 Nov 2025 17:37:28 +0000
-Message-ID: <363209.rc2507036896@nixpkgs.nixlore.dev>
-In-Reply-To: <363209.rc2498025489@nixpkgs.nixlore.dev>
-References: <363209@nixpkgs.nixlore.dev> <363209.rc2498025489@nixpkgs.nixlore.dev>
+Date: Sat, 08 Nov 2025 17:41:02 +0000
+Message-ID: <363209.rc2507038346@nixpkgs.nixlore.dev>
+In-Reply-To: <363209.rc2498058175@nixpkgs.nixlore.dev>
+References: <363209@nixpkgs.nixlore.dev> <363209.rc2498058175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363209#discussion_r2507036896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363209#discussion_r2507038346
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
 > @@ -893,29 +893,46 @@ in
 > [...]
->            ''
-> +            ${lib.strings.toShellVars { inherit lingeringUserNames nonLingeringUserNames; }}
+> -            ls | sort | comm -3 -2 ${lingeringUsersFile} - | xargs -r ${pkgs.systemd}/bin/loginctl  enable-linger
 > +
-> +            user_configured () {
-> +                # Use `id` to check if the user exists rather than checking the
-> +                # NixOS configuration, as it may be that the user has been
-> +                # manually configured, which is permitted if users.mutableUsers
-> +                # is false (the default).
+> +            if (( ''${#nonLingeringUserNames[*]} > 0 )); then
+> +                ${pkgs.systemd}/bin/loginctl disable-linger "''${nonLingeringUserNames[@]}"
+> +            fi
+> +            if (( ''${#lingeringUserNames[*]} > 0 )); then
+> +                ${pkgs.systemd}/bin/loginctl enable-linger "''${lingeringUserNames[@]}"
+> +            fi
 
-Good spot, thank you!
+This is already covered in https://github.com/NixOS/nixpkgs/pull/363209/commits/675fa069058ad3b90c92651a4d76ee8c0da58e57.

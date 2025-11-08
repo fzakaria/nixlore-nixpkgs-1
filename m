@@ -1,15 +1,17 @@
-From: "loicreynier" <loicreynier@users.noreply.github.com>
+From: "acuteaura" <acuteaura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gitversion: build is defective
-Date: Fri, 07 Nov 2025 21:22:27 +0000
-Message-ID: <425327.c3505032647@nixpkgs.nixlore.dev>
+Date: Sat, 08 Nov 2025 19:32:01 +0000
+Message-ID: <425327.c3506823259@nixpkgs.nixlore.dev>
 In-Reply-To: <425327@nixpkgs.nixlore.dev>
 References: <425327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425327#issuecomment-3505032647
-X-GitHub-Login: loicreynier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425327#issuecomment-3506823259
+X-GitHub-Login: acuteaura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GitVersion 5.12 Nix build seems to work fine, and I’ve successfully built .NET projects such as [Mutagen-Modding/Spriggit](https://github.com/Mutagen-Modding/Spriggit) depending on it. I was wondering if we should reintroduce it and lock the version to 5.12, or if it’s not aligned with the current policies.
+You can always fetchTree [an old commit ](https://www.nixhub.io/packages/gitversion) or make a flake/NUR package. Unless you also want to package dependent tools for nixpkgs.
+
+Nixpkgs seems a little starved for resources and [old versions do get dropped if they're unfixable](https://github.com/NixOS/nixpkgs/issues/418681). What this package really needs is someone who can dig down into the interaction between the code and the builder. My guess is that the code somehow breaks if the executable is in the wrong place or has wrong permissions - not that the build itself is broken.

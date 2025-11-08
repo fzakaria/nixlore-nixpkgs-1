@@ -1,15 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2025.04.21.00 -> 2025.06.16.00
-Date: Wed, 24 Sep 2025 05:34:31 +0000
-Message-ID: <302140.closed.1758692071@nixpkgs.nixlore.dev>
-In-Reply-To: <302140@nixpkgs.nixlore.dev>
-References: <302140@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_plugdata_0.8.0_=E2=86=92_0.8.3?=
+Date: Sat, 08 Nov 2025 17:20:58 +0000
+Message-ID: <302541.c3506732587@nixpkgs.nixlore.dev>
+In-Reply-To: <302541@nixpkgs.nixlore.dev>
+References: <302541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302140
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302541#issuecomment-3506732587
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm trying to package https://github.com/DatanoiseTV/spice-oss and am running into the same ``undefined reference to `juce:`` errors.
+How did you fix those, @l1npengtul ?

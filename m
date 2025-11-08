@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gitbutler_0.14.19_=E2=86=92_0.14.35?=
-Date: Thu, 06 Nov 2025 15:33:11 +0000
-Message-ID: <419314.closed.1762443191@nixpkgs.nixlore.dev>
-In-Reply-To: <419314@nixpkgs.nixlore.dev>
-References: <419314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.caldav: 1.6.0 -> 2.0.1
+Date: Sat, 08 Nov 2025 23:56:36 +0000
+Message-ID: <419455.closed.1762646196@nixpkgs.nixlore.dev>
+In-Reply-To: <419455@nixpkgs.nixlore.dev>
+References: <419455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419314
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419455
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

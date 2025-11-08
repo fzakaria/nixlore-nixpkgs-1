@@ -1,17 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: clip exporter fails
-Date: Fri, 07 Nov 2025 23:33:18 +0000
-Message-ID: <404146.c3505376322@nixpkgs.nixlore.dev>
-In-Reply-To: <404146@nixpkgs.nixlore.dev>
-References: <404146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suwayomi-server: refactor; suwayomi-webui: init at 20251230.01
+Date: Sat, 08 Nov 2025 10:11:09 +0000
+Message-ID: <404187.c3506369698@nixpkgs.nixlore.dev>
+In-Reply-To: <404187@nixpkgs.nixlore.dev>
+References: <404187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404146#issuecomment-3505376322
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404187#issuecomment-3506369698
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [2025-11-08 00:21:31] libav: Hardware does not support image size 5120x1440 (constraints: width 64-4096 height 64-4096).
-
-Is the issue here. Your screen is too big for your GPU to encode.
+I finally fixed the config issue. For some reason the `parseResource()` method on the `ConfigFactory` class does not behave like it should. I changed it to load the files from `$out/share/suwayomi-server` instead. It creates and migrates the files like it's supposed to now.

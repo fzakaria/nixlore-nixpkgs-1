@@ -1,27 +1,33 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
-Date: Wed, 29 Oct 2025 20:56:13 +0000
-Message-ID: <415184.rc2475441643@nixpkgs.nixlore.dev>
-In-Reply-To: <415184.rc2314470460@nixpkgs.nixlore.dev>
-References: <415184@nixpkgs.nixlore.dev> <415184.rc2314470460@nixpkgs.nixlore.dev>
+Date: Sun, 09 Nov 2025 04:54:17 +0000
+Message-ID: <415184.rc2507605436@nixpkgs.nixlore.dev>
+In-Reply-To: <415184.patch.0fa084b39071@nixpkgs.nixlore.dev>
+References: <415184@nixpkgs.nixlore.dev> <415184.patch.0fa084b39071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2475441643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2507605436
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snappy/default.nix b/pkgs/development/python-modules/snappy/default.nix
-> @@ -0,0 +1,123 @@
+> diff --git a/pkgs/by-name/tk/tkgl/package.nix b/pkgs/by-name/tk/tkgl/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +  ];
+> +    hash = "sha256-AA5LZGhMTWmTZqI/wtycUYLsUe9BwO3voGMS7vGlCM0=";
+> +  };
 > +
 > +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace-fail "/usr/include/GL" "${libGL.dev}/include/GL"
-> +    substituteInPlace python/app_menus.py \
-> +      --replace-fail "os.path.join(os.path.dirname(snappy_dir), 'doc')" \
-> +                     "os.path.join('${placeholder "doc"}', 'share', 'doc', '$name', 'html')"
+> +    substituteInPlace configure.ac \
+> +      --replace-fail "-arch x86_64 -arch arm64" ""
+> +  '';
+> +
 
-I think this can be removed now with the symlink in the `postInstallSphinx` phase
+```suggestion
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace configure.ac \
+      --replace-fail "-arch x86_64 -arch arm64" ""
+  '';
+```
+Am I right that this is only required for the build to run under Darwin?

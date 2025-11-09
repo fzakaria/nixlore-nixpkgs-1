@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
-Date: Sat, 08 Nov 2025 22:11:57 +0000
-Message-ID: <390624.rc2507286080@nixpkgs.nixlore.dev>
-In-Reply-To: <390624.patch.69308a87138a@nixpkgs.nixlore.dev>
-References: <390624@nixpkgs.nixlore.dev> <390624.patch.69308a87138a@nixpkgs.nixlore.dev>
+Date: Sun, 09 Nov 2025 08:18:19 +0000
+Message-ID: <390624.rc2507693713@nixpkgs.nixlore.dev>
+In-Reply-To: <390624.rc2507286080@nixpkgs.nixlore.dev>
+References: <390624@nixpkgs.nixlore.dev> <390624.rc2507286080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#discussion_r2507286080
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#discussion_r2507693713
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +rec {
 
-What would it take to get rid of this `rec`?
+I stuffed `toOCIImage` and `mkDockerToolsDropin` in a let-binding now. Is that preferrable?

@@ -1,22 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: disable CMAKE_COMPILE_WARNING_AS_ERROR
-Date: Sat, 08 Nov 2025 02:08:47 +0000
-Message-ID: <348088.rc2505973437@nixpkgs.nixlore.dev>
-In-Reply-To: <348088.patch.3362fa44d790@nixpkgs.nixlore.dev>
-References: <348088@nixpkgs.nixlore.dev> <348088.patch.3362fa44d790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] azure-sdk-for-cpp: init at various versions
+Date: Sun, 09 Nov 2025 10:43:55 +0000
+Message-ID: <348202.rc2507866049@nixpkgs.nixlore.dev>
+In-Reply-To: <348202.rc2494755181@nixpkgs.nixlore.dev>
+References: <348202@nixpkgs.nixlore.dev> <348202.rc2494755181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348088#discussion_r2505973437
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r2507866049
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-> @@ -146,6 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
->    '';
->  
->    cmakeFlags = [
-> +    "-DCMAKE_COMPILE_WARNING_AS_ERROR=OFF"
+> diff --git a/pkgs/development/libraries/azure-sdk-for-cpp/default.nix b/pkgs/development/libraries/azure-sdk-for-cpp/default.nix
 
-`--compile-no-warning-as-error` instead?
+Thanks for these suggestions.
+
+I opted to keep the dedicated scope, as these packages are strongly related to each other. I'm not using `makeScopeWithSplicing'`, because all packages in the set are only used with `{propagated,}buildInputs`.

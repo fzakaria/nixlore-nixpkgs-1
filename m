@@ -1,19 +1,15 @@
-From: "koibtw" <koibtw@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoho-mail-desktop: init at 1.7.1
-Date: Sat, 25 Oct 2025 23:46:53 +0000
-Message-ID: <364133.r3380360277@nixpkgs.nixlore.dev>
-In-Reply-To: <364133@nixpkgs.nixlore.dev>
-References: <364133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl_quantum: init at 3.3.2
+Date: Sun, 09 Nov 2025 08:47:15 +0000
+Message-ID: <364167.c3507722202@nixpkgs.nixlore.dev>
+In-Reply-To: <364167@nixpkgs.nixlore.dev>
+References: <364167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364133#pullrequestreview-3380360277
-X-GitHub-Login: koibtw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364167#issuecomment-3507722202
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: koibtw <koibtw@users.noreply.github.com>
+Please rename to something like openssl-oqs, as OpenSSL already has upstream PQC support and the name should be no false distinguisher here.

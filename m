@@ -1,17 +1,28 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] linger-users: Fix strict shell checks, fix for mutable users
-Date: Mon, 10 Nov 2025 08:45:42 +0000
-Message-ID: <363209.r3441647408@nixpkgs.nixlore.dev>
-In-Reply-To: <363209@nixpkgs.nixlore.dev>
-References: <363209@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 09:43:41 +0000
+Message-ID: <363209.rc2509599365@nixpkgs.nixlore.dev>
+In-Reply-To: <363209.patch.531d3a9a45e8@nixpkgs.nixlore.dev>
+References: <363209@nixpkgs.nixlore.dev> <363209.patch.531d3a9a45e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363209#pullrequestreview-3441647408
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363209#discussion_r2509599365
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -455,16 +461,22 @@ let
+>          };
+>  
+>          linger = mkOption {
+> -          type = types.bool;
+> -          default = false;
+> +          type = types.nullOr types.bool;
+> +          example = true;
+> +          default = if versionOlder stateVersion "26.11" then false else null;
 
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+```suggestion
+          default = if versionOlder stateVersion "25.11" then false else null;
+```

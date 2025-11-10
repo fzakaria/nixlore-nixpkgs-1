@@ -1,15 +1,15 @@
 From: "lordkekz" <lordkekz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/syncthing: Add apiKeyFile option (#401745)
-Date: Mon, 10 Nov 2025 12:25:15 +0000
-Message-ID: <401900.reopened.1762777515@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 12:25:34 +0000
+Message-ID: <401900.c3511313469@nixpkgs.nixlore.dev>
 In-Reply-To: <401900@nixpkgs.nixlore.dev>
 References: <401900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401900#issuecomment-3511313469
 X-GitHub-Login: lordkekz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Rebased again.

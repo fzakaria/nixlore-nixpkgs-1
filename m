@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfium-binaries: 7363 -> 7643
-Date: Tue, 04 Nov 2025 09:01:17 +0000
-Message-ID: <397006.c3484722659@nixpkgs.nixlore.dev>
+Date: Mon, 10 Nov 2025 23:48:42 +0000
+Message-ID: <397006.c3514378368@nixpkgs.nixlore.dev>
 In-Reply-To: <397006@nixpkgs.nixlore.dev>
 References: <397006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3484722659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3514378368
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7087...chromium%2F7506)
+- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7087...chromium%2F7520)
 
 ###### Impact
 
@@ -33,16 +33,16 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7506 with grep in /nix/store/2npljqc8bbv88j3h76nsk19flm2drnlz-pdfium-binaries-7506
-- found 7506 in filename of file in /nix/store/2npljqc8bbv88j3h76nsk19flm2drnlz-pdfium-binaries-7506
+- found 7520 with grep in /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520
+- found 7520 in filename of file in /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-34 total rebuild path(s)
+41 total rebuild path(s)
 
-34 package rebuild(s)
+41 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -54,6 +54,13 @@ docling-serve
 docuseal
 pdfium-binaries
 pdfium-binaries-v8
+pkgsRocm.crewai
+pkgsRocm.python3Packages.crewai
+pkgsRocm.python3Packages.layoutparser
+pkgsRocm.python3Packages.pdfplumber
+pkgsRocm.python3Packages.unstructured-inference
+pkgsRocm.tocpdf
+pkgsRocm.unstructured-api
 python312Packages.crewai
 python312Packages.docling
 python312Packages.docling-jobkit
@@ -85,7 +92,7 @@ unstructured-api
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/2npljqc8bbv88j3h76nsk19flm2drnlz-pdfium-binaries-7506 \
+nix-store -r /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -97,16 +104,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/d6bb360456222dabfaea0d87ba490204a7b104e2.tar.gz
+nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/a10b4eacd0b436f267285633165f4383a7674b96.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/d6bb360456222dabfaea0d87ba490204a7b104e2#pdfium-binaries
+nix build github:r-ryantm/nixpkgs/a10b4eacd0b436f267285633165f4383a7674b96#pdfium-binaries
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/2npljqc8bbv88j3h76nsk19flm2drnlz-pdfium-binaries-7506
-ls -la /nix/store/2npljqc8bbv88j3h76nsk19flm2drnlz-pdfium-binaries-7506/bin
+ls -la /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520
+ls -la /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520/bin
 ```
 ---
 
@@ -124,7 +131,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `d6bb360456222dabfaea0d87ba490204a7b104e2`
+Commit: `a10b4eacd0b436f267285633165f4383a7674b96`
 
 ---
 ### `x86_64-linux`

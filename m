@@ -1,21 +1,21 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "dhkolf" <dhkolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/filesystems: fix special file-systems for systemd-nspawn
-Date: Fri, 17 Oct 2025 22:21:40 +0000
-Message-ID: <345899.c3417409895@nixpkgs.nixlore.dev>
-In-Reply-To: <345899@nixpkgs.nixlore.dev>
-References: <345899@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dkjson
+Date: Mon, 10 Nov 2025 19:26:17 +0000
+Message-ID: <345965.c3513533483@nixpkgs.nixlore.dev>
+In-Reply-To: <345965@nixpkgs.nixlore.dev>
+References: <345965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345899#issuecomment-3417409895
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345965#issuecomment-3513533483
+X-GitHub-Login: dhkolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 I think this has broken my setup where I'm setting `nixpkgs = someOldNixpkgs` in a nixos container, as now it cannot evaluate without:
+I randomly noticed this issue, I am aware it is already pretty old.
 
-```
-       >
-       >        error: The option `containers.craterMatthew.boot.isNspawnContainer' does not exist. Definition values:
-       >        - In `/nix/store/i5b37k1kib0yfdks2nzqgzksfpbihvp9-source/nixos/modules/virtualisation/nixos-containers.nix': true
-```
+- My local file, the file I downloaded from LuaRocks and the file I downloaded from my own website all have the hash `JOjNO+uRwchh63uz+8m9QYu/+a1KpdBHGBYlgjajFTI=`.
+- The file for 2.8 is a static file.
+- HTTPS is now (finally) active, in the next rockspec (which I will likely upload once Lua 5.5 is released) I will update the source URL to use HTTPS.
+
+If there is anything I can do to help, please let me know (unfortunately I am not yet familiar with Nix).

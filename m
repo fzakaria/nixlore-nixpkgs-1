@@ -1,17 +1,17 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "zierf" <zierf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [egl, nvidia] `osu-lazer` returns `libEGL warning: egl: failed to create dri2 screen`
-Date: Sat, 01 Nov 2025 17:08:03 +0000
-Message-ID: <372135.c3476564190@nixpkgs.nixlore.dev>
-In-Reply-To: <372135@nixpkgs.nixlore.dev>
-References: <372135@nixpkgs.nixlore.dev>
+Subject: Re: Lutris can't run games with ProtonGE installed from ProtonUpQt
+Date: Tue, 11 Nov 2025 07:15:02 +0000
+Message-ID: <372422.c3515298481@nixpkgs.nixlore.dev>
+In-Reply-To: <372422@nixpkgs.nixlore.dev>
+References: <372422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372135#issuecomment-3476564190
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372422#issuecomment-3515298481
+X-GitHub-Login: zierf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it has to be something wrong with packaging, as `osu-lazer` (no -bin) works correctly under `SDL_VIDEODRIVER=wayland`, it doesn't fallback to vulkan.
+I just happened to stumble upon a [post in the Lutris forum](https://forums.lutris.net/t/lutris-cant-use-proton-anymore/21606/19), which also dealt with the problem of UMU not working.
 
-can confirm this behaviour. the built package does work fine.
+It's possible that this is also a problem with execution rights from older Lutris versions, which could be solved by setting the correct permissions on `~/.local/share/lutris/runtime/umu/umu_run.py` or by deleting the Lutris configuration and initializing them with a newer version. So maybe also check the rights after creating some symlinks without recreating the folder first.

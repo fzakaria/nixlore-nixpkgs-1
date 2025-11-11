@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] field-monitor: init at 49.1
-Date: Thu, 06 Nov 2025 16:32:47 +0000
-Message-ID: <392984.reopened.1762446767@nixpkgs.nixlore.dev>
-In-Reply-To: <392984@nixpkgs.nixlore.dev>
-References: <392984@nixpkgs.nixlore.dev>
+Subject: Re: Steam: failed to create vulkan instance (Nvidia)(x86_64)
+Date: Tue, 11 Nov 2025 11:50:21 +0000
+Message-ID: <393003.c3516507149@nixpkgs.nixlore.dev>
+In-Reply-To: <393003@nixpkgs.nixlore.dev>
+References: <393003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392984
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393003#issuecomment-3516507149
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closing as the solution is installing Steam through `programs.steam.enable = true;` instead of just adding `pkgs.steam` to your system / home packages.

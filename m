@@ -1,23 +1,16 @@
 From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: add extraSecrets option
-Date: Tue, 11 Nov 2025 21:34:58 +0000
-Message-ID: <394136.rc2515905431@nixpkgs.nixlore.dev>
-In-Reply-To: <394136.rc2513966235@nixpkgs.nixlore.dev>
-References: <394136@nixpkgs.nixlore.dev> <394136.rc2513966235@nixpkgs.nixlore.dev>
+Date: Wed, 12 Nov 2025 14:09:51 +0000
+Message-ID: <394136.c3522135909@nixpkgs.nixlore.dev>
+In-Reply-To: <394136@nixpkgs.nixlore.dev>
+References: <394136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394136#discussion_r2515905431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394136#issuecomment-3522135909
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -383,6 +391,19 @@ in
->        '';
->        example = "/mnt/nextcloud-file";
->      };
-> +    extraSecrets = lib.mkOption {
-> +      type = lib.types.attrsOf lib.types.str;
-
-Adjusted
+Something I didn't consider yet, but that will probably be useful in the future: We should also be able to handle and set nested keys, as they can be used for secrets too. Just because we don't have an example right now, doesn't mean it can't happen.
+We can postpone it though, as @kraftnix' use-case will work with this and mine in https://github.com/NixOS/nixpkgs/pull/460529 will also work just fine.

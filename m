@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ted: enable on darwin
-Date: Sun, 09 Nov 2025 02:00:16 +0000
-Message-ID: <413439.merged.1762653616@nixpkgs.nixlore.dev>
-In-Reply-To: <413439@nixpkgs.nixlore.dev>
-References: <413439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] umap: init at 3.4.0
+Date: Wed, 12 Nov 2025 08:42:37 +0000
+Message-ID: <413335.c3520721815@nixpkgs.nixlore.dev>
+In-Reply-To: <413335@nixpkgs.nixlore.dev>
+References: <413335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413439
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413335#issuecomment-3520721815
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98df998d3e4a23d675aa26e41c96f737d93ed7cd.
+Version 3.4.0 builds, but I have not manually tested it yet.

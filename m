@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dex-oidc: 2.42.0 -> 2.43.0
-Date: Tue, 11 Nov 2025 05:14:45 +0000
-Message-ID: <409114.c3515029384@nixpkgs.nixlore.dev>
-In-Reply-To: <409114@nixpkgs.nixlore.dev>
-References: <409114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.marshmallow: 3.26.1 -> 4.0.0
+Date: Wed, 12 Nov 2025 01:40:15 +0000
+Message-ID: <409223.closed.1762911615@nixpkgs.nixlore.dev>
+In-Reply-To: <409223@nixpkgs.nixlore.dev>
+References: <409223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409114#issuecomment-3515029384
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409223
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm "no PR failures" appears stuck, maybe due to the age of the PR. Do we bypass?
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: Add "Ignore Patterns" option to Syncthing folders
-Date: Tue, 21 Oct 2025 12:45:04 +0000
-Message-ID: <268282.closed.1761050704@nixpkgs.nixlore.dev>
-In-Reply-To: <268282@nixpkgs.nixlore.dev>
-References: <268282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zram: add recommendedSysctlSettings
+Date: Thu, 13 Nov 2025 10:32:08 +0000
+Message-ID: <268121.c3527084136@nixpkgs.nixlore.dev>
+In-Reply-To: <268121@nixpkgs.nixlore.dev>
+References: <268121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268282
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268121#issuecomment-3527084136
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/351002

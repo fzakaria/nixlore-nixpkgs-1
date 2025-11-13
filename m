@@ -1,25 +1,19 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubpm: 1.10.0 -> 1.12.0
-Date: Sat, 18 Oct 2025 01:13:00 +0000
-Message-ID: <395973.r3352426248@nixpkgs.nixlore.dev>
-In-Reply-To: <395973@nixpkgs.nixlore.dev>
-References: <395973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: allow only valid names in the Nickname option
+Date: Thu, 13 Nov 2025 14:23:29 +0000
+Message-ID: <396009.c3528064333@nixpkgs.nixlore.dev>
+In-Reply-To: <396009@nixpkgs.nixlore.dev>
+References: <396009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395973#pullrequestreview-3352426248
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396009#issuecomment-3528064333
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+rebased onto master and fixed the commit message:
 
-The build is currently failing due to the following issue:
-
-> WARNING: Failure to find: ../../../../shared/hidapi/linux/hid.c
-
-The reason this occurs is that upstream transitioned from directly vendoring `hidapi` to using it as a Git `submodule` in this [commit](https://codeberg.org/LazyT/ubpm/commit/ff5fb04572584f22c7ca79cc9836d43c620aea99).
-
-This change was introduced after version 1.10.0, as shown in the [change log](https://codeberg.org/LazyT/ubpm/compare/1.10.0...master), and is therefore relevant to this update.
-
-Since some time has passed since this PR was opened, upstream has released v1.13.0. I recommend updating the PR to track this newer version.
+```
+git range-diff b741a0216ae71c11b722cf0af52f3c38c0d52d69 6773ee4fd3fd688916dc68457dd4c2f0c8a02ba3 88b69de507a014694e2a0f0bf86e0992901f6eb6
+```

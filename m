@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: QIDISlicer
-Date: Thu, 18 Sep 2025 15:26:45 +0000
-Message-ID: <336869.closed.1758209205@nixpkgs.nixlore.dev>
-In-Reply-To: <336869@nixpkgs.nixlore.dev>
-References: <336869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphqurl: add updateScript and testVersion
+Date: Thu, 13 Nov 2025 07:40:32 +0000
+Message-ID: <336950.rc2522050907@nixpkgs.nixlore.dev>
+In-Reply-To: <336950.rc1838154137@nixpkgs.nixlore.dev>
+References: <336950@nixpkgs.nixlore.dev> <336950.rc1838154137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336869
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336950#discussion_r2522050907
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/gr/graphqurl/package.nix b/pkgs/by-name/gr/graphqurl/package.nix
+> @@ -18,6 +21,15 @@ buildNpmPackage rec {
+>  
+>    dontNpmBuild = true;
+>  
+> +  passthru = {
+> +    updateScript = gitUpdater { rev-prefix = "v"; };
+
+Thanks! You are absolutely right (I swear I'm not an AI :sweat_smile: ). Fixed, after a year...

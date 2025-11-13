@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.marshmallow: 3.26.1 -> 4.0.0
-Date: Wed, 12 Nov 2025 01:40:15 +0000
-Message-ID: <409223.closed.1762911615@nixpkgs.nixlore.dev>
-In-Reply-To: <409223@nixpkgs.nixlore.dev>
-References: <409223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dex-oidc: 2.42.0 -> 2.43.0
+Date: Thu, 13 Nov 2025 15:24:11 +0000
+Message-ID: <409114.merged.1763047451@nixpkgs.nixlore.dev>
+In-Reply-To: <409114@nixpkgs.nixlore.dev>
+References: <409114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409223
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409114
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6b95ad81abe911341469a21175be1557a67d0c63.

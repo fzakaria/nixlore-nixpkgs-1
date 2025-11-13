@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.screenkey-nvim: init at 2.4.2
-Date: Wed, 05 Nov 2025 11:56:12 +0000
-Message-ID: <382003.closed.1762343772@nixpkgs.nixlore.dev>
-In-Reply-To: <382003@nixpkgs.nixlore.dev>
-References: <382003@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_pandoc=5F3=5F6_3.6_=E2=86=92_3.6.3?=
+Date: Thu, 13 Nov 2025 09:22:24 +0000
+Message-ID: <381996.c3526697129@nixpkgs.nixlore.dev>
+In-Reply-To: <381996@nixpkgs.nixlore.dev>
+References: <381996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382003
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381996#issuecomment-3526697129
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This has happened long ago.

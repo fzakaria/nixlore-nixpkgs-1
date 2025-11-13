@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io: 0.49.4 -> 0.50.39
-Date: Fri, 07 Nov 2025 04:23:48 +0000
-Message-ID: <401277.closed.1762489428@nixpkgs.nixlore.dev>
-In-Reply-To: <401277@nixpkgs.nixlore.dev>
-References: <401277@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: COSMIC tests failing on `aarch64-linux`
+Date: Thu, 13 Nov 2025 08:01:09 +0000
+Message-ID: <401485.c3526215298@nixpkgs.nixlore.dev>
+In-Reply-To: <401485@nixpkgs.nixlore.dev>
+References: <401485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401277
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401485#issuecomment-3526215298
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This was an issue with `cosmic-comp` and was fixed by a commit with kms + software rendering and included in Beta 1. Closing as this is resolved.

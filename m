@@ -1,15 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "cacfd3a" <cacfd3a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixStatic (bash: Argument list too long)
-Date: Mon, 10 Nov 2025 10:36:41 +0000
-Message-ID: <357949.c3510759705@nixpkgs.nixlore.dev>
-In-Reply-To: <357949@nixpkgs.nixlore.dev>
-References: <357949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/couchdb: Add support for additional config files
+Date: Thu, 13 Nov 2025 19:15:27 +0000
+Message-ID: <358006.c3529324161@nixpkgs.nixlore.dev>
+In-Reply-To: <358006@nixpkgs.nixlore.dev>
+References: <358006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357949#issuecomment-3510759705
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358006#issuecomment-3529324161
+X-GitHub-Login: cacfd3a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is still relevant. `pkgs.nixStatic` still fails to build.
+> This allows users to set the Admin Password via secrets
+
+@kusold Could you share an example config to illustrate that? I can't find any documentation on how to fill this structure.

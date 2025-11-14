@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eetwas" <eetwas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.6.3 -> 0.7.1
-Date: Fri, 14 Nov 2025 00:25:50 +0000
-Message-ID: <407060.merged.1763079950@nixpkgs.nixlore.dev>
-In-Reply-To: <407060@nixpkgs.nixlore.dev>
-References: <407060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-6_2: init at 6.2.5
+Date: Fri, 14 Nov 2025 10:05:22 +0000
+Message-ID: <407143.r3464116922@nixpkgs.nixlore.dev>
+In-Reply-To: <407143@nixpkgs.nixlore.dev>
+References: <407143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407060
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407143#pullrequestreview-3464116922
+X-GitHub-Login: eetwas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fe060bf07b26ef0f9d74d533351664954c80064.
+Approved.
+
+lgtm
+
+Reviewed-by: eetwas <eetwas@users.noreply.github.com>

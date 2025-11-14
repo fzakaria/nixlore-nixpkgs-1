@@ -1,17 +1,15 @@
-From: "matt2718" <matt2718@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix help links mangled
-Date: Wed, 12 Nov 2025 16:52:03 +0000
-Message-ID: <355548.c3522919375@nixpkgs.nixlore.dev>
-In-Reply-To: <355548@nixpkgs.nixlore.dev>
-References: <355548@nixpkgs.nixlore.dev>
+Subject: Re: gscan2pdf : Build failed (perl5.38.2-gscan2pdf-2.13.3)
+Date: Fri, 14 Nov 2025 19:59:02 +0000
+Message-ID: <355168.c3534357910@nixpkgs.nixlore.dev>
+In-Reply-To: <355168@nixpkgs.nixlore.dev>
+References: <355168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355548#issuecomment-3522919375
-X-GitHub-Login: matt2718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355168#issuecomment-3534357910
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also experiencing this issue with nix 2.32.3 on a cluster running SUSE Linux Enterprise 15. But on my laptop, running Arch, it works fine. I'm using a single-user install from the same tarball on both systems (I'm using a chroot-ed /nix on the cluster, but on the laptop, reinstalling nix this way makes no difference).
-
-The error persists in alacritty, xterm, gnome-terminal, and urxvt, as well as both bash and zsh.
+Please also test and approve this backport pull request for 25.05: https://github.com/NixOS/nixpkgs/pull/461292

@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torch: allow lazy loading libnvrtc
-Date: Thu, 13 Nov 2025 14:55:57 +0000
-Message-ID: <297590.closed.1763045757@nixpkgs.nixlore.dev>
-In-Reply-To: <297590@nixpkgs.nixlore.dev>
-References: <297590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diagon: init at 1.1.158
+Date: Fri, 14 Nov 2025 14:04:26 +0000
+Message-ID: <297736.c3532959452@nixpkgs.nixlore.dev>
+In-Reply-To: <297736@nixpkgs.nixlore.dev>
+References: <297736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297590
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297736#issuecomment-3532959452
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please fix commit message.

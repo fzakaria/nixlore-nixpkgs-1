@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenvAdapters.extendMkDerivationArgs: move from let-in
-Date: Thu, 13 Nov 2025 14:50:19 +0000
-Message-ID: <350350.c3528182473@nixpkgs.nixlore.dev>
-In-Reply-To: <350350@nixpkgs.nixlore.dev>
-References: <350350@nixpkgs.nixlore.dev>
+Subject: Re: Module request: Clamav real-time protection OnAccessScan
+Date: Fri, 14 Nov 2025 16:47:59 +0000
+Message-ID: <350437.closed.1763138879@nixpkgs.nixlore.dev>
+In-Reply-To: <350437@nixpkgs.nixlore.dev>
+References: <350437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350350#issuecomment-3528182473
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350437
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been stale for a while, I'll revisit if the need arises again. Also I suspect some bits might have been already exposed in the meantime
+Closed.

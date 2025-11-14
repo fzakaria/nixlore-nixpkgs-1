@@ -1,17 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPluginsUpdater: rewrite to use nupd
-Date: Thu, 13 Nov 2025 15:13:40 +0000
-Message-ID: <380691.c3528284967@nixpkgs.nixlore.dev>
-In-Reply-To: <380691@nixpkgs.nixlore.dev>
-References: <380691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: bind /nix as read-write
+Date: Fri, 14 Nov 2025 11:32:15 +0000
+Message-ID: <381032.c3532311572@nixpkgs.nixlore.dev>
+In-Reply-To: <381032@nixpkgs.nixlore.dev>
+References: <381032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380691#issuecomment-3528284967
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381032#issuecomment-3532311572
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Many other packages set the homepage to the source repo if there's no official website, so I think using the repo URL if no homepage is provided would be fine.
-
-Done!
+I think using FHSEnv in this manner could be a supported use-case but I'd then rather like to see a builder that bind-mounts all required rw paths like shown above.

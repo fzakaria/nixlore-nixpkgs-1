@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] taskbook: init at 0.3.0
-Date: Fri, 14 Nov 2025 09:46:25 +0000
-Message-ID: <410126.rc2526766505@nixpkgs.nixlore.dev>
-In-Reply-To: <410126.patch.6b5ef122d075@nixpkgs.nixlore.dev>
-References: <410126@nixpkgs.nixlore.dev> <410126.patch.6b5ef122d075@nixpkgs.nixlore.dev>
+Date: Fri, 14 Nov 2025 17:29:17 +0000
+Message-ID: <410126.rc2528348042@nixpkgs.nixlore.dev>
+In-Reply-To: <410126.rc2526766505@nixpkgs.nixlore.dev>
+References: <410126@nixpkgs.nixlore.dev> <410126.rc2526766505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410126#discussion_r2526766505
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410126#discussion_r2528348042
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    cp ${./package-lock.json} package-lock.json
 
-Could you also fetch this file as a patch from your PR? This will help reduce some repo size
+Changed it to use `fetchpatch2`, since I got a PR upstream waiting for merge

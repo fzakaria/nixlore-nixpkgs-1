@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 2024.8.5191 -> 2025.0.5296
-Date: Thu, 30 Oct 2025 07:48:36 +0000
-Message-ID: <411943.c3466502726@nixpkgs.nixlore.dev>
-In-Reply-To: <411943@nixpkgs.nixlore.dev>
-References: <411943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/perses: init
+Date: Sat, 15 Nov 2025 15:14:31 +0000
+Message-ID: <411771.c3536580365@nixpkgs.nixlore.dev>
+In-Reply-To: <411771@nixpkgs.nixlore.dev>
+References: <411771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411943#issuecomment-3466502726
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#issuecomment-3536580365
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/456929 !
-
-Thank you !!!
+Anything missing to get this merged?

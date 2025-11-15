@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profiles/hardened: deprecate profile
-Date: Tue, 21 Oct 2025 02:15:15 +0000
-Message-ID: <383438.c3424403908@nixpkgs.nixlore.dev>
-In-Reply-To: <383438@nixpkgs.nixlore.dev>
-References: <383438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svix-cli: 0.21.1 -> 1.58.1
+Date: Sat, 15 Nov 2025 23:36:10 +0000
+Message-ID: <383440.c3537088168@nixpkgs.nixlore.dev>
+In-Reply-To: <383440@nixpkgs.nixlore.dev>
+References: <383440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383438#issuecomment-3424403908
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383440#issuecomment-3537088168
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deprecation, considering there is a side project that do his job much better (nix-mineral)
+closing because of long standing merge conflict. Feel free to fix and re-open.

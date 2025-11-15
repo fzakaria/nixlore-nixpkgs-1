@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] taskbook: init at 0.3.0
-Date: Sat, 15 Nov 2025 06:08:52 +0000
-Message-ID: <410126.rc2529636306@nixpkgs.nixlore.dev>
+Date: Sat, 15 Nov 2025 06:26:14 +0000
+Message-ID: <410126.rc2529645387@nixpkgs.nixlore.dev>
 In-Reply-To: <410126.rc2526766505@nixpkgs.nixlore.dev>
 References: <410126@nixpkgs.nixlore.dev> <410126.rc2526766505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410126#discussion_r2529636306
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410126#discussion_r2529645387
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    cp ${./package-lock.json} package-lock.json
 
-Sorry, it was a wrong suggestion, I thought it was merged. Please revert this
+All good :+1:

@@ -1,25 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "simonlearnscoding" <simonlearnscoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vintagestory: modernize
-Date: Wed, 12 Nov 2025 19:54:34 +0000
-Message-ID: <420002.rc2519606762@nixpkgs.nixlore.dev>
-In-Reply-To: <420002.patch.cdfe9595794d@nixpkgs.nixlore.dev>
-References: <420002@nixpkgs.nixlore.dev> <420002.patch.cdfe9595794d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
+Date: Sat, 15 Nov 2025 16:18:18 +0000
+Message-ID: <419593.c3536640218@nixpkgs.nixlore.dev>
+In-Reply-To: <419593@nixpkgs.nixlore.dev>
+References: <419593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420002#discussion_r2519606762
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#issuecomment-3536640218
+X-GitHub-Login: simonlearnscoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-> @@ -116,4 +119,4 @@ stdenv.mkDerivation rec {
->      ];
->      mainProgram = "vintagestory";
->    };
-> -}
-> +})
-
-I noticed that the `meta.platforms` is specified as `lib.platforms.linux`, but it packages the x86_64-linux binary.
-
-Should it be specified as `[ "x86_64-linux" ]` instead?
+hey guys has any progress been made on this PR? plover is broken for me too

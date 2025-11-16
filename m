@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] esbuild: 0.27.2 -> 0.28.2
-Date: Sun, 09 Nov 2025 13:05:35 +0000
-Message-ID: <423375.c3508287937@nixpkgs.nixlore.dev>
+Date: Sun, 16 Nov 2025 09:49:43 +0000
+Message-ID: <423375.c3538470637@nixpkgs.nixlore.dev>
 In-Reply-To: <423375@nixpkgs.nixlore.dev>
 References: <423375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423375#issuecomment-3508287937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423375#issuecomment-3538470637
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for esbuild is: Extremely fast JavaScript bundler
 
 meta.homepage for esbuild is: https://esbuild.github.io
 
-meta.changelog for esbuild is: https://github.com/evanw/esbuild/blob/v0.26.0/CHANGELOG.md
+meta.changelog for esbuild is: https://github.com/evanw/esbuild/blob/v0.27.0/CHANGELOG.md
 
 ###### Updates performed
 - Golang update
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/evanw/esbuild/releases/tag/v0.26.0)
+- [Release on GitHub](https://github.com/evanw/esbuild/releases/tag/v0.27.0)
 
-- [Compare changes on GitHub](https://github.com/evanw/esbuild/compare/v0.25.5...v0.26.0)
+- [Compare changes on GitHub](https://github.com/evanw/esbuild/compare/v0.25.5...v0.27.0)
 
 ###### Impact
 
@@ -37,8 +37,8 @@ meta.changelog for esbuild is: https://github.com/evanw/esbuild/blob/v0.26.0/CHA
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.26.0 with grep in /nix/store/plsf5vvw08p3q8cl3c62lxkdvla3y2iy-esbuild-0.26.0
-- found 0.26.0 in filename of file in /nix/store/plsf5vvw08p3q8cl3c62lxkdvla3y2iy-esbuild-0.26.0
+- found 0.27.0 with grep in /nix/store/pya3f59nynrw1m499vgsx5wz638n96bp-esbuild-0.27.0
+- found 0.27.0 in filename of file in /nix/store/pya3f59nynrw1m499vgsx5wz638n96bp-esbuild-0.27.0
 
 ---
 
@@ -81,7 +81,7 @@ windmill
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/plsf5vvw08p3q8cl3c62lxkdvla3y2iy-esbuild-0.26.0 \
+nix-store -r /nix/store/pya3f59nynrw1m499vgsx5wz638n96bp-esbuild-0.27.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -93,16 +93,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A esbuild https://github.com/r-ryantm/nixpkgs/archive/075e714152eeb11ca8e96c661a31bb53e8ffd283.tar.gz
+nix-build -A esbuild https://github.com/r-ryantm/nixpkgs/archive/7c701e2418d1c756494b0ab11aa2e53c52615736.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/075e714152eeb11ca8e96c661a31bb53e8ffd283#esbuild
+nix build github:r-ryantm/nixpkgs/7c701e2418d1c756494b0ab11aa2e53c52615736#esbuild
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/plsf5vvw08p3q8cl3c62lxkdvla3y2iy-esbuild-0.26.0
-ls -la /nix/store/plsf5vvw08p3q8cl3c62lxkdvla3y2iy-esbuild-0.26.0/bin
+ls -la /nix/store/pya3f59nynrw1m499vgsx5wz638n96bp-esbuild-0.27.0
+ls -la /nix/store/pya3f59nynrw1m499vgsx5wz638n96bp-esbuild-0.27.0/bin
 ```
 ---
 
@@ -115,57 +115,7 @@ This gives evidence on whether the upgrade will break dependent packages.
 Note sometimes packages show up as _failed to build_ independent of the
 change, simply because they are already broken on the target branch.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `075e714152eeb11ca8e96c661a31bb53e8ffd283`
-
----
-### `x86_64-linux`
-
-  :x: 23 packages failed to build:
-
-- deno
-- era
-- gleam
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- silverbullet
-- vimPlugins.ddc-filter-matcher_head
-- vimPlugins.ddc-filter-sorter_rank
-- vimPlugins.ddc-fuzzy
-- vimPlugins.ddc-source-around
-- vimPlugins.ddc-source-file
-- vimPlugins.ddc-source-lsp
-- vimPlugins.ddc-ui-native
-- vimPlugins.ddc-ui-pum
-- vimPlugins.ddc-vim
-- vimPlugins.denops-vim
-- vimPlugins.peek-nvim
-- vimPlugins.vim-pluto
-- windmill
-
-  :white_check_mark: 13 packages built:
-
-- ankiAddons.review-heatmap
-- anubis
-- claude-code-router
-- esbuild
-- firezone-server (firezone-server-domain)
-- firezone-server-api
-- firezone-server-web
-- fosrl-pangolin
-- opcua-commander
-- pinchflat
-- plausible
-- rescript-language-server
-- vscode-extensions.rust-lang.rust-analyzer
+:warning: nixpkgs-review took longer than 180m and timed out
 
 ---
 

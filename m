@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/librenms: add phpOptions
-Date: Fri, 14 Nov 2025 21:43:26 +0000
-Message-ID: <415935.c3534710309@nixpkgs.nixlore.dev>
-In-Reply-To: <415935@nixpkgs.nixlore.dev>
-References: <415935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pycrdt-websocket: 0.15.5 -> 0.16.0
+Date: Sun, 16 Nov 2025 08:36:35 +0000
+Message-ID: <415782.c3538414737@nixpkgs.nixlore.dev>
+In-Reply-To: <415782@nixpkgs.nixlore.dev>
+References: <415782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415935#issuecomment-3534710309
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415782#issuecomment-3538414737
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you link to the wrong branch or something? I can't see the changes on your Gitea instance.
-
-I did not generate a perma link. Now I linked one.
-
-> The settings are recommended on the upstream project so it makes sense to add them. They didn't crash my system either so far :)
-
-👍🏼
+Superseded by #461008.

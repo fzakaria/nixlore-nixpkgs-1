@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfium-binaries: 7363 -> 7643
-Date: Mon, 10 Nov 2025 23:48:42 +0000
-Message-ID: <397006.c3514378368@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 17:48:28 +0000
+Message-ID: <397006.c3543143625@nixpkgs.nixlore.dev>
 In-Reply-To: <397006@nixpkgs.nixlore.dev>
 References: <397006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3514378368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3543143625
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7087...chromium%2F7520)
+- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7363...chromium%2F7529)
 
 ###### Impact
 
@@ -33,8 +33,8 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7520 with grep in /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520
-- found 7520 in filename of file in /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520
+- found 7529 with grep in /nix/store/mzgq27il5b29pjqlp36ynz867rnj61ij-pdfium-binaries-7529
+- found 7529 in filename of file in /nix/store/mzgq27il5b29pjqlp36ynz867rnj61ij-pdfium-binaries-7529
 
 ---
 
@@ -92,7 +92,7 @@ unstructured-api
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520 \
+nix-store -r /nix/store/mzgq27il5b29pjqlp36ynz867rnj61ij-pdfium-binaries-7529 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -104,16 +104,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/a10b4eacd0b436f267285633165f4383a7674b96.tar.gz
+nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/b59c9cc834851769eac9cb3cb8d31df8117358f2.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/a10b4eacd0b436f267285633165f4383a7674b96#pdfium-binaries
+nix build github:r-ryantm/nixpkgs/b59c9cc834851769eac9cb3cb8d31df8117358f2#pdfium-binaries
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520
-ls -la /nix/store/1hwin1fxa4qrccc4q2q2anny1q43qgks-pdfium-binaries-7520/bin
+ls -la /nix/store/mzgq27il5b29pjqlp36ynz867rnj61ij-pdfium-binaries-7529
+ls -la /nix/store/mzgq27il5b29pjqlp36ynz867rnj61ij-pdfium-binaries-7529/bin
 ```
 ---
 
@@ -131,7 +131,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `a10b4eacd0b436f267285633165f4383a7674b96`
+Commit: `b59c9cc834851769eac9cb3cb8d31df8117358f2`
 
 ---
 ### `x86_64-linux`

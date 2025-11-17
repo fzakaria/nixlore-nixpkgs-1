@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pycrdt-websocket: 0.15.5 -> 0.16.0
-Date: Sun, 16 Nov 2025 08:36:35 +0000
-Message-ID: <415782.closed.1763282195@nixpkgs.nixlore.dev>
-In-Reply-To: <415782@nixpkgs.nixlore.dev>
-References: <415782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/librenms: add phpOptions
+Date: Mon, 17 Nov 2025 22:25:50 +0000
+Message-ID: <415935.merged.1763418350@nixpkgs.nixlore.dev>
+In-Reply-To: <415935@nixpkgs.nixlore.dev>
+References: <415935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415782
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415935
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 673fc4a6be0e02f2db232d720740e77f448f0b95.

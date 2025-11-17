@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] starship-sf64: init at 2.0.0
-Date: Mon, 17 Nov 2025 20:01:22 +0000
-Message-ID: <395865.rc2535359968@nixpkgs.nixlore.dev>
-In-Reply-To: <395865.patch.05fcd5e64fc9@nixpkgs.nixlore.dev>
-References: <395865@nixpkgs.nixlore.dev> <395865.patch.05fcd5e64fc9@nixpkgs.nixlore.dev>
+Date: Mon, 17 Nov 2025 22:43:53 +0000
+Message-ID: <395865.rc2535733829@nixpkgs.nixlore.dev>
+In-Reply-To: <395865.rc2535359968@nixpkgs.nixlore.dev>
+References: <395865@nixpkgs.nixlore.dev> <395865.rc2535359968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395865#discussion_r2535359968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395865#discussion_r2535733829
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +      yaml-cpp_src = fetchFromGitHub {
 
-Why not use the one from nixpkgs?
+These games tend to have specific deps. It fails with our spdlog, but builds ok now with our yaml-cpp, which I've updated.

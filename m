@@ -1,15 +1,15 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jadx -- kotlin-dsl 4.5.0 missing from deps.json
-Date: Fri, 14 Nov 2025 08:26:00 +0000
-Message-ID: <342162.c3531554739@nixpkgs.nixlore.dev>
-In-Reply-To: <342162@nixpkgs.nixlore.dev>
-References: <342162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _2ship2harkinian: 1.0.2 -> 3.0.1
+Date: Mon, 17 Nov 2025 20:03:35 +0000
+Message-ID: <342171.merged.1763409815@nixpkgs.nixlore.dev>
+In-Reply-To: <342171@nixpkgs.nixlore.dev>
+References: <342171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342162#issuecomment-3531554739
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342171
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jadx is building fine now. Are you still experiencing an issue?
+Merged into master as d34b2590608c08da72ee6220cbe3343a2d2e186d.

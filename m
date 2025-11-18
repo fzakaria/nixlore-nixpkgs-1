@@ -1,27 +1,27 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
-Date: Tue, 18 Nov 2025 12:18:15 +0000
-Message-ID: <423867.rc2537939401@nixpkgs.nixlore.dev>
-In-Reply-To: <423867.rc2535299010@nixpkgs.nixlore.dev>
-References: <423867@nixpkgs.nixlore.dev> <423867.rc2535299010@nixpkgs.nixlore.dev>
+Date: Tue, 18 Nov 2025 15:47:43 +0000
+Message-ID: <423867.rc2538721506@nixpkgs.nixlore.dev>
+In-Reply-To: <423867.rc2535323249@nixpkgs.nixlore.dev>
+References: <423867@nixpkgs.nixlore.dev> <423867.rc2535323249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#discussion_r2537939401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#discussion_r2538721506
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/dawarich/package.nix b/pkgs/by-name/da/dawarich/package.nix
-> @@ -0,0 +1,167 @@
+> diff --git a/nixos/modules/services/web-apps/dawarich.nix b/nixos/modules/services/web-apps/dawarich.nix
+> @@ -0,0 +1,729 @@
 > [...]
-> +  gemset ? import ./gemset.nix,
-> +  sources ? lib.importJSON ./sources.json,
-> +  unpatchedSource ? fetchFromGitHub {
-> +    owner = "Freika";
-> +    repo = "dawarich";
-> +    tag = sources.version;
-> +    inherit (sources) hash;
-> +  },
+> +            SyslogIdentifier = "dawarich-init-dirs";
+> +            # System Call Filtering
+> +            SystemCallFilter = [ "~@resources" ] ++ systemCallFilter;
+> +          }
+> +          // cfgService;
+> +
+> +          after = [ "network.target" ];
+> +        };
 
-I'm not sure what you mean by inlining. Do you mean putting it into `src.src`? We moved it out so that it can be easily patched if needed: https://github.com/NixOS/nixpkgs/pull/423867#discussion_r2532254678
+Can systemd-tmpfiles create files with contents from a command's output? I think it's only possible with static content, no?

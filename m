@@ -1,20 +1,15 @@
-From: "httpdev" <httpdev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] davinci-resolve and davinci-resolve-studio: fix panel support and add missing applications
-Date: Sun, 16 Nov 2025 19:24:10 +0000
-Message-ID: <370719.c3539163154@nixpkgs.nixlore.dev>
-In-Reply-To: <370719@nixpkgs.nixlore.dev>
-References: <370719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 5.13 -> 6.0-alpha.3
+Date: Tue, 18 Nov 2025 19:27:41 +0000
+Message-ID: <370839.c3549248384@nixpkgs.nixlore.dev>
+In-Reply-To: <370839@nixpkgs.nixlore.dev>
+References: <370839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370719#issuecomment-3539163154
-X-GitHub-Login: httpdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370839#issuecomment-3549248384
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amarshall
-@jshcmpbll
-@XBagon
-@orivej
-
-Would it be possible to have another look? I'd be happy to join the maintainers team if that helps.
+Can you fix the CI? I think a fully working program is better than a half broken but on a stable version.

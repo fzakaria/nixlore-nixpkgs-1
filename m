@@ -1,19 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "MoltenMonster" <MoltenMonster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
-Date: Tue, 18 Nov 2025 21:14:41 +0000
-Message-ID: <347353.c3549530987@nixpkgs.nixlore.dev>
+Date: Wed, 19 Nov 2025 00:02:59 +0000
+Message-ID: <347353.c3549957612@nixpkgs.nixlore.dev>
 In-Reply-To: <347353@nixpkgs.nixlore.dev>
 References: <347353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#issuecomment-3549530987
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#issuecomment-3549957612
+X-GitHub-Login: MoltenMonster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should take this into this thread:
-
-https://discourse.nixos.org/t/setting-up-the-linkwarden-service/72085/3
-
-this GitHub issue is not great for tech support questions like this.
+Yeah I made that thread, I was hoping the PR devs would know exactly what the issue is.

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: cctv-viewer
-Date: Thu, 18 Sep 2025 16:15:16 +0000
-Message-ID: <299402.closed.1758212116@nixpkgs.nixlore.dev>
-In-Reply-To: <299402@nixpkgs.nixlore.dev>
-References: <299402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: Fix systemd-vconsole-setup
+Date: Wed, 19 Nov 2025 16:28:01 +0000
+Message-ID: <299456.c3553621379@nixpkgs.nixlore.dev>
+In-Reply-To: <299456@nixpkgs.nixlore.dev>
+References: <299456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299402
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299456#issuecomment-3553621379
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Is this PR still relevant?

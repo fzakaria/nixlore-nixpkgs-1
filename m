@@ -1,15 +1,15 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusion-pixel-font: init at 2025.03.14
-Date: Thu, 20 Nov 2025 03:34:36 +0000
-Message-ID: <409029.closed.1763609676@nixpkgs.nixlore.dev>
-In-Reply-To: <409029@nixpkgs.nixlore.dev>
-References: <409029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_5: 1.5.0 -> 1.6.3
+Date: Thu, 20 Nov 2025 13:40:08 +0000
+Message-ID: <409031.c3558122740@nixpkgs.nixlore.dev>
+In-Reply-To: <409031@nixpkgs.nixlore.dev>
+References: <409031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409029
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409031#issuecomment-3558122740
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This change makes no sense.

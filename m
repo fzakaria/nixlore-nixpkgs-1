@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Occasionally cuda stops working
-Date: Mon, 17 Nov 2025 02:56:22 +0000
-Message-ID: <348769.c3539753368@nixpkgs.nixlore.dev>
-In-Reply-To: <348769@nixpkgs.nixlore.dev>
-References: <348769@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: citrix_workspace
+Date: Thu, 20 Nov 2025 07:49:53 +0000
+Message-ID: <348868.c3556413734@nixpkgs.nixlore.dev>
+In-Reply-To: <348868@nixpkgs.nixlore.dev>
+References: <348868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348769#issuecomment-3539753368
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348868#issuecomment-3556413734
+X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+https://github.com/NixOS/nixpkgs/issues/348868#issuecomment-2429273888
+same error...
 
-https://discourse.nixos.org/t/nixos-hard-locks-driving-my-crazy/72210/7
+https://github.com/user-attachments/assets/27274822-7912-4872-97f0-f6a421c5dbb4
+
+https://github.com/NixOS/nixpkgs/issues/348868#issuecomment-2493184870
+504

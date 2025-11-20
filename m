@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fizz: 2025.10.13.00 -> 2025.12.22.00
-Date: Thu, 13 Nov 2025 07:54:47 +0000
-Message-ID: <386019.c3526180065@nixpkgs.nixlore.dev>
+Date: Thu, 20 Nov 2025 00:12:56 +0000
+Message-ID: <386019.c3555157461@nixpkgs.nixlore.dev>
 In-Reply-To: <386019@nixpkgs.nixlore.dev>
 References: <386019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386019#issuecomment-3526180065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386019#issuecomment-3555157461
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for fizz is: C++14 implementation of the TLS-1.3 standard
 
 meta.homepage for fizz is: https://github.com/facebookincubator/fizz
 
-meta.changelog for fizz is: https://github.com/facebookincubator/fizz/releases/tag/v2025.11.10.00
+meta.changelog for fizz is: https://github.com/facebookincubator/fizz/releases/tag/v2025.11.17.00
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,16 +33,16 @@ meta.changelog for fizz is: https://github.com/facebookincubator/fizz/releases/t
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2025.11.10.00 with grep in /nix/store/38zjdr2mxra011abdbh16kn7sjw29za9-fizz-2025.11.10.00-bin
-- found 2025.11.10.00 in filename of file in /nix/store/38zjdr2mxra011abdbh16kn7sjw29za9-fizz-2025.11.10.00-bin
+- found 2025.11.17.00 with grep in /nix/store/q69l0rva6rwr7ghrpbz6mvkm7a40gldy-fizz-2025.11.17.00-bin
+- found 2025.11.17.00 in filename of file in /nix/store/q69l0rva6rwr7ghrpbz6mvkm7a40gldy-fizz-2025.11.17.00-bin
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-3531 total rebuild path(s)
+3539 total rebuild path(s)
 
-3531 package rebuild(s)
+3539 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -101,7 +101,7 @@ duply
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/38zjdr2mxra011abdbh16kn7sjw29za9-fizz-2025.11.10.00-bin \
+nix-store -r /nix/store/q69l0rva6rwr7ghrpbz6mvkm7a40gldy-fizz-2025.11.17.00-bin \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -113,16 +113,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A fizz https://github.com/r-ryantm/nixpkgs/archive/2fa42ddfefa906c519f7c1d45bb0f4b5232ac8dd.tar.gz
+nix-build -A fizz https://github.com/r-ryantm/nixpkgs/archive/b88bc5684fa25d86532181346b91ac93bc3ba985.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/2fa42ddfefa906c519f7c1d45bb0f4b5232ac8dd#fizz
+nix build github:r-ryantm/nixpkgs/b88bc5684fa25d86532181346b91ac93bc3ba985#fizz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/38zjdr2mxra011abdbh16kn7sjw29za9-fizz-2025.11.10.00-bin
-ls -la /nix/store/38zjdr2mxra011abdbh16kn7sjw29za9-fizz-2025.11.10.00-bin/bin
+ls -la /nix/store/q69l0rva6rwr7ghrpbz6mvkm7a40gldy-fizz-2025.11.17.00-bin
+ls -la /nix/store/q69l0rva6rwr7ghrpbz6mvkm7a40gldy-fizz-2025.11.17.00-bin/bin
 ```
 ---
 

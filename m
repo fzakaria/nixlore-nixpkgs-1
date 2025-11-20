@@ -1,19 +1,17 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add Hetzner Cloud image builder
-Date: Fri, 07 Nov 2025 14:41:57 +0000
-Message-ID: <375551.c3502957690@nixpkgs.nixlore.dev>
+Date: Thu, 20 Nov 2025 10:37:28 +0000
+Message-ID: <375551.c3557191179@nixpkgs.nixlore.dev>
 In-Reply-To: <375551@nixpkgs.nixlore.dev>
 References: <375551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375551#issuecomment-3502957690
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375551#issuecomment-3557191179
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the fallback again, because I realized `networking.useDHCP = true` (the NixOS default) is fine for this. The default NixOS DHCP config also works fine if only IPv4 is required on the primary interface, so I made `networking.useNetworkd = true` a lower `lib.mkDefault` priority, allowing opt-out.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-We've been using this for a while now without issues. Perhaps this can still make the 25.11 release cycle?
-
-(The CI failures appear to be Cachix service failures)
+https://discourse.nixos.org/t/nixos-hetzner-image/60030/23

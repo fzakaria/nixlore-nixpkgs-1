@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python-qemu-qmp
-Date: Thu, 18 Sep 2025 16:15:10 +0000
-Message-ID: <314829.closed.1758212110@nixpkgs.nixlore.dev>
-In-Reply-To: <314829@nixpkgs.nixlore.dev>
-References: <314829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interception-tools: apply patch that fix udevmon
+Date: Thu, 20 Nov 2025 08:45:46 +0000
+Message-ID: <314654.r3486376873@nixpkgs.nixlore.dev>
+In-Reply-To: <314654@nixpkgs.nixlore.dev>
+References: <314654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314829
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314654#pullrequestreview-3486376873
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: shelvacu <shelvacu@users.noreply.github.com>

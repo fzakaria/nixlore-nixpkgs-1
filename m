@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boringssl: unstable-2024-09-20 -> 0.20250415.0
-Date: Thu, 06 Nov 2025 16:21:17 +0000
-Message-ID: <393230.c3498172194@nixpkgs.nixlore.dev>
-In-Reply-To: <393230@nixpkgs.nixlore.dev>
-References: <393230@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: nmap
+Date: Thu, 20 Nov 2025 00:51:30 +0000
+Message-ID: <393521.c3555259050@nixpkgs.nixlore.dev>
+In-Reply-To: <393521@nixpkgs.nixlore.dev>
+References: <393521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393230#issuecomment-3498172194
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393521#issuecomment-3555259050
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #453894
+Can someone post the diffoscope output? I can't reproduce on my end.

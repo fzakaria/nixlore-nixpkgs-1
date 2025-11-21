@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] php85: init at 8.5.1
-Date: Fri, 21 Nov 2025 09:16:46 +0000
-Message-ID: <422308.rc2549059133@nixpkgs.nixlore.dev>
+Date: Fri, 21 Nov 2025 09:23:55 +0000
+Message-ID: <422308.rc2549078467@nixpkgs.nixlore.dev>
 In-Reply-To: <422308.rc2549047285@nixpkgs.nixlore.dev>
 References: <422308@nixpkgs.nixlore.dev> <422308.rc2549047285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422308#discussion_r2549059133
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422308#discussion_r2549078467
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -                  text = "${type}=${ext}/lib/php/extensions/${extName}.so";
 > +                  text = lib.optionalString (lib.pathExists "${ext}/lib/php/extensions/${extName}.so") "${type}=${ext}/lib/php/extensions/${extName}.so";
 
-Yeah, that sounds reasonable.
+Done! Feel free to suggest a better name for the attribute and I'll update accordingly.

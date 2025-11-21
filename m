@@ -1,15 +1,16 @@
-From: "masrlinu" <masrlinu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_apx-gui:_Failed_to_execute_child_process_=E2=80=9Capx?= =?utf-8?q?=E2=80=9D:_Failed_to_execve:_No_such_file_or_directory_(1)?=
-Date: Wed, 19 Nov 2025 13:38:02 +0000
-Message-ID: <412294.c3552760897@nixpkgs.nixlore.dev>
-In-Reply-To: <412294@nixpkgs.nixlore.dev>
-References: <412294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: 0.34.0 -> 0.35.0
+Date: Fri, 21 Nov 2025 13:20:44 +0000
+Message-ID: <412393.c3563006375@nixpkgs.nixlore.dev>
+In-Reply-To: <412393@nixpkgs.nixlore.dev>
+References: <412393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412294#issuecomment-3552760897
-X-GitHub-Login: masrlinu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412393#issuecomment-3563006375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe PR https://github.com/NixOS/nixpkgs/pull/461436 will solve it?
+Successfully created backport PR for `release-25.05`:
+- #463745

@@ -1,13 +1,13 @@
-From: "noiioiu" <noiioiu@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.snappy: init at 3.2
-Date: Sat, 22 Nov 2025 17:06:40 +0000
-Message-ID: <415184.rc2553250357@nixpkgs.nixlore.dev>
-In-Reply-To: <415184.rc2553234691@nixpkgs.nixlore.dev>
-References: <415184@nixpkgs.nixlore.dev> <415184.rc2553234691@nixpkgs.nixlore.dev>
+Date: Sat, 22 Nov 2025 20:00:00 +0000
+Message-ID: <415184.rc2553328737@nixpkgs.nixlore.dev>
+In-Reply-To: <415184.rc2553236529@nixpkgs.nixlore.dev>
+References: <415184@nixpkgs.nixlore.dev> <415184.rc2553236529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2553250357
-X-GitHub-Login: noiioiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415184#discussion_r2553328737
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/snappy/default.nix b/pkgs/development/python-modules/snappy/default.nix
 > @@ -0,0 +1,132 @@
 > [...]
-> +      hash = "sha256-RsuwaR+7UrVTKlPwQeHblTAN++La7b9BSMdFcJSiX5Q=";
-> +    })
-> +  ];
+> +    mkdir -p $out/share
+> +    cp -r freedesktop/share/{applications,icons} $out/share
+> +  '';
 > +
-> +  postPatch =
-> +    lib.optionalString stdenv.hostPlatform.isLinux ''
-> +      substituteInPlace setup.py \
-> +        --replace-fail "/usr/include/GL" "${libGL.dev}/include/GL"
+> +  sphinxRoot = "doc_src";
+> +
+> +  postInstallSphinx = ''
+> +    ln -s ''${!outputDoc}/share/doc/$name/html $out/${python.sitePackages}/snappy/doc
 
-This has already been merged, should the change be a new pull request?
+Is using `$outputDoc` discouraged?

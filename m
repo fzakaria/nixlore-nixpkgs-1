@@ -1,15 +1,15 @@
-From: "MoltenMonster" <MoltenMonster@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
-Date: Wed, 19 Nov 2025 00:02:59 +0000
-Message-ID: <347353.c3549957612@nixpkgs.nixlore.dev>
-In-Reply-To: <347353@nixpkgs.nixlore.dev>
-References: <347353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steamctl: init at 0.9.5
+Date: Sun, 23 Nov 2025 18:35:17 +0000
+Message-ID: <347186.closed.1763922917@nixpkgs.nixlore.dev>
+In-Reply-To: <347186@nixpkgs.nixlore.dev>
+References: <347186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#issuecomment-3549957612
-X-GitHub-Login: MoltenMonster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347186
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I made that thread, I was hoping the PR devs would know exactly what the issue is.
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: neovim-unwrapped
-Date: Fri, 21 Nov 2025 09:22:08 +0000
-Message-ID: <402822.c3562126967@nixpkgs.nixlore.dev>
-In-Reply-To: <402822@nixpkgs.nixlore.dev>
-References: <402822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mfcl3730cdn{lpr,cupswrapper}: init at 1.0.2-0
+Date: Sun, 23 Nov 2025 22:38:00 +0000
+Message-ID: <402915.c3568415650@nixpkgs.nixlore.dev>
+In-Reply-To: <402915@nixpkgs.nixlore.dev>
+References: <402915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402822#issuecomment-3562126967
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402915#issuecomment-3568415650
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, we do use a luajit that should have deterministic hash tables for codegen (https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ne/neovim-unwrapped/package.nix#L80) since #208103 - perhaps that got broken somewhere?
+Hello, I don't need those packages anymore, so I'm closing it as nobody else seems to be interested in them.

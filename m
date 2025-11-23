@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-x11-550.78
-Date: Tue, 11 Nov 2025 11:56:48 +0000
-Message-ID: <341844.closed.1762862208@nixpkgs.nixlore.dev>
-In-Reply-To: <341844@nixpkgs.nixlore.dev>
-References: <341844@nixpkgs.nixlore.dev>
+Subject: Re: Reaper's "Show REAPER resource path in finder/explorer" button is non-functional
+Date: Sun, 23 Nov 2025 10:07:37 +0000
+Message-ID: <341752.c3567755750@nixpkgs.nixlore.dev>
+In-Reply-To: <341752@nixpkgs.nixlore.dev>
+References: <341752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341844
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341752#issuecomment-3567755750
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Finally digging into this and I don't think I have a better solution than @pancaek . I was hoping to get the right version of swell somehow to make sure the result is compatible, but there's not enough information to go on to figure out what's included in the reaper build. So the next best thing is to patch libswell and replace it.

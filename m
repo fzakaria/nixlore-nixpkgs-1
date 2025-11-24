@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] splice.nix: make `pkgs` `splicedPackages`
-Date: Mon, 27 Oct 2025 08:50:57 +0000
-Message-ID: <349316.c3450122016@nixpkgs.nixlore.dev>
-In-Reply-To: <349316@nixpkgs.nixlore.dev>
-References: <349316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellarium: make qtwebengine an optional dependency
+Date: Mon, 24 Nov 2025 13:43:28 +0000
+Message-ID: <349497.rc2556343430@nixpkgs.nixlore.dev>
+In-Reply-To: <349497.patch.548b5cde6cf3@nixpkgs.nixlore.dev>
+References: <349497@nixpkgs.nixlore.dev> <349497.patch.548b5cde6cf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349316#issuecomment-3450122016
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349497#discussion_r2556343430
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on this again in #456138.
+> diff --git a/pkgs/by-name/st/stellarium/package.nix b/pkgs/by-name/st/stellarium/package.nix
+
+It was added here!

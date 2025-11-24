@@ -1,16 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib/types.nix: implement getSubOptions for either
-Date: Sun, 23 Nov 2025 07:40:31 +0000
-Message-ID: <422272.c3567586340@nixpkgs.nixlore.dev>
-In-Reply-To: <422272@nixpkgs.nixlore.dev>
-References: <422272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkdown: init at 1.6.1
+Date: Mon, 24 Nov 2025 15:12:22 +0000
+Message-ID: <422160.c3571273182@nixpkgs.nixlore.dev>
+In-Reply-To: <422160@nixpkgs.nixlore.dev>
+References: <422160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422272#issuecomment-3567586340
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422160#issuecomment-3571273182
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you could make it an explicit throw, you could catch that with tryEval. And then it could be made non-breaking. So i think you should change 'optionAttrsetToDocList' as well to make it non-breaking. It could print a warning about omited options from docs, rather than failing completely.
-Preserving the current behavior in case of incompatible type trees.
+Bump, would still like this. I'm just waiting for a committer to review/merge!

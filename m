@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update contact info for ilarvne
-Date: Mon, 03 Nov 2025 07:53:22 +0000
-Message-ID: <397735.c3479301359@nixpkgs.nixlore.dev>
-In-Reply-To: <397735@nixpkgs.nixlore.dev>
-References: <397735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome-secrets: 10.4 -> 11.1.1
+Date: Mon, 24 Nov 2025 15:46:11 +0000
+Message-ID: <397715.closed.1763999171@nixpkgs.nixlore.dev>
+In-Reply-To: <397715@nixpkgs.nixlore.dev>
+References: <397715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397735#issuecomment-3479301359
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397715
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still relevant, @ilarvne?
+Closed without merging.

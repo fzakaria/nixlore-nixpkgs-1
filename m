@@ -1,15 +1,27 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] field-monitor: init at 49.1
-Date: Sun, 23 Nov 2025 17:28:44 +0000
-Message-ID: <392984.c3568175902@nixpkgs.nixlore.dev>
-In-Reply-To: <392984@nixpkgs.nixlore.dev>
-References: <392984@nixpkgs.nixlore.dev>
+Date: Mon, 24 Nov 2025 18:51:13 +0000
+Message-ID: <392984.rc2557355427@nixpkgs.nixlore.dev>
+In-Reply-To: <392984.patch.aaacd1509fc4@nixpkgs.nixlore.dev>
+References: <392984@nixpkgs.nixlore.dev> <392984.patch.aaacd1509fc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392984#issuecomment-3568175902
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392984#discussion_r2557355427
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the app to version [v49.1](https://github.com/theCapypara/field-monitor/releases/tag/v49.1).
+> diff --git a/pkgs/by-name/fi/field-monitor/package.nix b/pkgs/by-name/fi/field-monitor/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    appstream-glib
+> +    wrapGAppsHook4
+> +    blueprint-compiler
+> +    libxml2
+> +    spice-protocol
+> +    spice-gtk
+> +    usbredir
+> +    libepoxy
+
+You are sure we want the libraries in nativeBuildInputs?

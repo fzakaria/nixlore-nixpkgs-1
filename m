@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkdown: init at 1.6.1
-Date: Mon, 24 Nov 2025 15:12:22 +0000
-Message-ID: <422160.c3571273182@nixpkgs.nixlore.dev>
-In-Reply-To: <422160@nixpkgs.nixlore.dev>
-References: <422160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/backrest: init
+Date: Mon, 24 Nov 2025 17:24:37 +0000
+Message-ID: <422093.c3571920447@nixpkgs.nixlore.dev>
+In-Reply-To: <422093@nixpkgs.nixlore.dev>
+References: <422093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422160#issuecomment-3571273182
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422093#issuecomment-3571920447
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump, would still like this. I'm just waiting for a committer to review/merge!
+Definitely interested in seeing this PR merged.
+
+Anything still missing?

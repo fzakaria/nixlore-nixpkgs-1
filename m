@@ -1,15 +1,15 @@
-From: "fehnomenal" <fehnomenal@users.noreply.github.com>
+From: "GiulioCocconi" <GiulioCocconi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prisma,prisma-engines: 6.7.0 -> 6.10.1
-Date: Thu, 06 Nov 2025 15:01:27 +0000
-Message-ID: <420364.closed.1762441287@nixpkgs.nixlore.dev>
-In-Reply-To: <420364@nixpkgs.nixlore.dev>
-References: <420364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openmodelica: v1.18.0 -> v1.25.1
+Date: Tue, 25 Nov 2025 19:36:17 +0000
+Message-ID: <420403.c3577283206@nixpkgs.nixlore.dev>
+In-Reply-To: <420403@nixpkgs.nixlore.dev>
+References: <420403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420364
-X-GitHub-Login: fehnomenal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420403#issuecomment-3577283206
+X-GitHub-Login: GiulioCocconi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any update?

@@ -1,15 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: 2.9.5 -> 2.10.2
-Date: Sun, 02 Nov 2025 18:10:08 +0000
-Message-ID: <391513.closed.1762107008@nixpkgs.nixlore.dev>
-In-Reply-To: <391513@nixpkgs.nixlore.dev>
-References: <391513@nixpkgs.nixlore.dev>
+Subject: Re: nixos/xdg: fails to lauch portals on niri wm
+Date: Tue, 25 Nov 2025 21:52:00 +0000
+Message-ID: <391489.c3577729848@nixpkgs.nixlore.dev>
+In-Reply-To: <391489@nixpkgs.nixlore.dev>
+References: <391489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391513
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391489#issuecomment-3577729848
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+FWIW I was using ligthdm and switched to SSDM and that solved a few issues I had.

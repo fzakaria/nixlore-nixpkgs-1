@@ -1,27 +1,21 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
-Date: Tue, 25 Nov 2025 18:03:31 +0000
-Message-ID: <338267.rc2560943770@nixpkgs.nixlore.dev>
-In-Reply-To: <338267.patch.1af96feded78@nixpkgs.nixlore.dev>
-References: <338267@nixpkgs.nixlore.dev> <338267.patch.1af96feded78@nixpkgs.nixlore.dev>
+Date: Tue, 25 Nov 2025 18:06:16 +0000
+Message-ID: <338267.r3506211743@nixpkgs.nixlore.dev>
+In-Reply-To: <338267@nixpkgs.nixlore.dev>
+References: <338267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#discussion_r2560943770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#pullrequestreview-3506211743
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -390,22 +511,24 @@ let
-> [...]
-> +      }
-> +    else {
-> +      unfree = hasUnfreeLicense attrs;
-> +      nonSource = hasNonSourceProvenance attrs;
-> +      broken = isMarkedBroken attrs;
-> +      unsupported = hasUnsupportedPlatform attrs;
-> +      insecure = isMarkedInsecure attrs;
-> +    } // (
+Changes requested.
 
-This seems wrong, `checkValidity` shouldn't output such attributes
+I'm finally getting to review this, the tests are looking pretty good, thanks for making progress on that!
+
+There's some minor issues I've spotted, but other than that I also agree with @adisbladis that there's some work to do regarding performance.
+
+@AkechiShiro I'll work on this a bit and push my changes to this branch, I hope that's okay :)

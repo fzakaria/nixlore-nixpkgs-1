@@ -1,15 +1,15 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: build from source
-Date: Wed, 19 Nov 2025 10:35:20 +0000
-Message-ID: <360270.closed.1763548520@nixpkgs.nixlore.dev>
-In-Reply-To: <360270@nixpkgs.nixlore.dev>
-References: <360270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-gnome: add missing nautilus dependency
+Date: Tue, 25 Nov 2025 19:09:18 +0000
+Message-ID: <360101.c3577164812@nixpkgs.nixlore.dev>
+In-Reply-To: <360101@nixpkgs.nixlore.dev>
+References: <360101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360270
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360101#issuecomment-3577164812
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+When this is merged, should https://github.com/NixOS/nixpkgs/pull/461501 be reverted?

@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: avoid qt&kde dev dependencies when build with kdeIntegration
-Date: Sun, 23 Nov 2025 21:26:54 +0000
-Message-ID: <338498.c3568352714@nixpkgs.nixlore.dev>
-In-Reply-To: <338498@nixpkgs.nixlore.dev>
-References: <338498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
+Date: Tue, 25 Nov 2025 17:50:05 +0000
+Message-ID: <338267.rc2560909352@nixpkgs.nixlore.dev>
+In-Reply-To: <338267.patch.1af96feded78@nixpkgs.nixlore.dev>
+References: <338267@nixpkgs.nixlore.dev> <338267.patch.1af96feded78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338498#issuecomment-3568352714
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#discussion_r2560909352
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They have that extra https://github.com/LibreOffice/core/blob/02b0772b31fe83f8dc5c6f196a82aea77a8db34f/configure.ac#L14252 and the same check https://github.com/LibreOffice/core/blob/02b0772b31fe83f8dc5c6f196a82aea77a8db34f/configure.ac#L14264-L14270
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -328,6 +392,13 @@ let
+> [...]
+>      insecure = bool;
+> +    # This is checked in more detail further down
+> +    problems = attrsOf (attrsOf any);
+> +    problemTypes = {
+> +      kind = enum problemKindsManual;
+> +      message = str;
+> +      urls = listOf str;
+> +    };
+
+This should be moved, this here would be for adding `meta.problemTypes =` support.

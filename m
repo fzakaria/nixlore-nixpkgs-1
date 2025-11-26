@@ -1,15 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove Gradle 7 due to deprecation
-Date: Thu, 13 Nov 2025 22:46:36 +0000
-Message-ID: <358845.c3530038561@nixpkgs.nixlore.dev>
-In-Reply-To: <358845@nixpkgs.nixlore.dev>
-References: <358845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstdcxx5: remove
+Date: Wed, 26 Nov 2025 11:54:00 +0000
+Message-ID: <358909.c3580964569@nixpkgs.nixlore.dev>
+In-Reply-To: <358909@nixpkgs.nixlore.dev>
+References: <358909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358845#issuecomment-3530038561
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358909#issuecomment-3580964569
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#458546 unpins gradle in fastddsgen and makes it compatible with gradle8 and gradle9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/build-package-that-require-libstdcxx5/72414/2

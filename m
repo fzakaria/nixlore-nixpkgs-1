@@ -1,15 +1,16 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "JustAlternate" <JustAlternate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/espanso: provide required capabilities for espanso-wayland
-Date: Thu, 20 Nov 2025 21:56:41 +0000
-Message-ID: <423931.merged.1763675801@nixpkgs.nixlore.dev>
-In-Reply-To: <423931@nixpkgs.nixlore.dev>
-References: <423931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
+Date: Wed, 26 Nov 2025 10:36:44 +0000
+Message-ID: <423867.c3580689093@nixpkgs.nixlore.dev>
+In-Reply-To: <423867@nixpkgs.nixlore.dev>
+References: <423867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423931
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#issuecomment-3580689093
+X-GitHub-Login: JustAlternate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4ee7c28bf4e5f5724c0d571bb400971878d5b9c.
+Thank you for this package, I hope this can reach master soon ! 
+:+1:

@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: distrobox: nvidia-cdi-hook fails with error code 1
-Date: Sun, 16 Nov 2025 14:12:02 +0000
-Message-ID: <411150.closed.1763302322@nixpkgs.nixlore.dev>
-In-Reply-To: <411150@nixpkgs.nixlore.dev>
-References: <411150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-package-selection: init at 0.2.10
+Date: Wed, 26 Nov 2025 16:54:05 +0000
+Message-ID: <411183.merged.1764176045@nixpkgs.nixlore.dev>
+In-Reply-To: <411183@nixpkgs.nixlore.dev>
+References: <411183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411150
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411183
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5a2cd6300007e1a4b80fd17b6a489725d36e26d2.

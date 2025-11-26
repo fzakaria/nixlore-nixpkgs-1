@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unicode-paracode: 2.9 -> 3.2.1, make it work with Python 3.13, add test
-Date: Wed, 26 Nov 2025 16:45:38 +0000
-Message-ID: <420887.c3582210257@nixpkgs.nixlore.dev>
-In-Reply-To: <420887@nixpkgs.nixlore.dev>
-References: <420887@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 16:46:22 +0000
+Message-ID: <420887.rc2565725147@nixpkgs.nixlore.dev>
+In-Reply-To: <420887.patch.71798e6078cf@nixpkgs.nixlore.dev>
+References: <420887@nixpkgs.nixlore.dev> <420887.patch.71798e6078cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420887#issuecomment-3582210257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420887#discussion_r2565725147
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase, again.
+> diff --git a/pkgs/by-name/un/unicode-paracode/package.nix b/pkgs/by-name/un/unicode-paracode/package.nix
+> @@ -8,15 +8,17 @@
+>  }:
+>  
+>  python3Packages.buildPythonApplication rec {
+> +  # We want `pname = "unicode"` so that `nix run nixpkgs#unicode-paracode -- z` runs the `unicode` binary.
+
+```suggestion
+```
+This is wrong, please set meta.mainProgram to unicode to achieve the same result.

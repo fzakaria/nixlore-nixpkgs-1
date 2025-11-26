@@ -1,15 +1,17 @@
-From: "jpwilliams" <jpwilliams@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
-Date: Fri, 21 Nov 2025 00:36:39 +0000
-Message-ID: <414522.c3560796381@nixpkgs.nixlore.dev>
-In-Reply-To: <414522@nixpkgs.nixlore.dev>
-References: <414522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: add zfs.mountRecursively option
+Date: Wed, 26 Nov 2025 11:52:24 +0000
+Message-ID: <414197.c3580959645@nixpkgs.nixlore.dev>
+In-Reply-To: <414197@nixpkgs.nixlore.dev>
+References: <414197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#issuecomment-3560796381
-X-GitHub-Login: jpwilliams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414197#issuecomment-3580959645
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything else we need to do to get this in?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2658

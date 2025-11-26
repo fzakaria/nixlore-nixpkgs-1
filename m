@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unicode-paracode: 2.9 -> 3.2.1, make it work with Python 3.13, add test
-Date: Wed, 26 Nov 2025 16:46:22 +0000
-Message-ID: <420887.rc2565725147@nixpkgs.nixlore.dev>
+Date: Wed, 26 Nov 2025 16:46:27 +0000
+Message-ID: <420887.rc2565725455@nixpkgs.nixlore.dev>
 In-Reply-To: <420887.patch.71798e6078cf@nixpkgs.nixlore.dev>
 References: <420887@nixpkgs.nixlore.dev> <420887.patch.71798e6078cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420887#discussion_r2565725147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420887#discussion_r2565725455
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,8 @@ Content-Transfer-Encoding: 8bit
 >  
 >  python3Packages.buildPythonApplication rec {
 > +  # We want `pname = "unicode"` so that `nix run nixpkgs#unicode-paracode -- z` runs the `unicode` binary.
+>    pname = "unicode";
 
 ```suggestion
+  pname = "unicode-paracode";
 ```
-This is wrong, please set meta.mainProgram to unicode to achieve the same result.

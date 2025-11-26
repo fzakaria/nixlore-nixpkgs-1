@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.mkDerivation: inputDerivation: fix for __structuredAttrs = true
-Date: Fri, 21 Nov 2025 23:49:43 +0000
-Message-ID: <368226.c3565018100@nixpkgs.nixlore.dev>
-In-Reply-To: <368226@nixpkgs.nixlore.dev>
-References: <368226@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager doesn't start on boot
+Date: Wed, 26 Nov 2025 11:50:43 +0000
+Message-ID: <368262.c3580954252@nixpkgs.nixlore.dev>
+In-Reply-To: <368262@nixpkgs.nixlore.dev>
+References: <368262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368226#issuecomment-3565018100
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368262#issuecomment-3580954252
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oddly enough, `inputDerivation` with `__structuredAttrs` appears broken to me even with this PR. Here's a fix: https://github.com/NixOS/nixpkgs/pull/463882
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/resolved-no-network-connectivity-on-boot/57854/3

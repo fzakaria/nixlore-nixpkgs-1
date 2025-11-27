@@ -1,21 +1,15 @@
-From: "noahzuch" <noahzuch@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nss-cacert fails to build with extra cert
-Date: Thu, 25 Sep 2025 14:26:48 +0000
-Message-ID: <309623.c3334442220@nixpkgs.nixlore.dev>
-In-Reply-To: <309623@nixpkgs.nixlore.dev>
-References: <309623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add support for soft-reboot
+Date: Thu, 27 Nov 2025 18:38:14 +0000
+Message-ID: <309911.c3587008780@nixpkgs.nixlore.dev>
+In-Reply-To: <309911@nixpkgs.nixlore.dev>
+References: <309911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309623#issuecomment-3334442220
-X-GitHub-Login: noahzuch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#issuecomment-3587008780
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A workaround would be to use:
-```
-security.pki.certificates = [
-    (builtins.readFile <ca_file_path>)
-  ];
-```
-This reads the ca file directly into the configuration file and it does not have to be loaded when merging the certs.
+still waiting

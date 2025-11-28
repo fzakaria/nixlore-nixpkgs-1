@@ -1,15 +1,20 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "MoritzR" <MoritzR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: 5.13 -> 6.0-alpha.3
-Date: Tue, 25 Nov 2025 14:06:29 +0000
-Message-ID: <370839.c3575825917@nixpkgs.nixlore.dev>
-In-Reply-To: <370839@nixpkgs.nixlore.dev>
-References: <370839@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fints2ledger
+Date: Fri, 28 Nov 2025 22:03:41 +0000
+Message-ID: <370759.c3590610006@nixpkgs.nixlore.dev>
+In-Reply-To: <370759@nixpkgs.nixlore.dev>
+References: <370759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370839#issuecomment-3575825917
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370759#issuecomment-3590610006
+X-GitHub-Login: MoritzR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/460635 Basically we have to do this because old jdk versions are dropped.
+@devurandom I just stumbled upon this by accident.
+I have a flake.nix in the repository for some month now.
+Not sure if this tool is big enough to be in nixpkgs, you can use the flake though.
+
+You can install it via `nix profile install github:MoritzR/fints2ledger`.
+I personally have added ` {home.packages = [inputs.fints2ledger.packages.${linux.system}.default];}` as a home-manager module for my systems.

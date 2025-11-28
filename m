@@ -1,15 +1,15 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: use passthru instead of // to expose rev and friends; fetchgit: support adding extra passthru values
-Date: Fri, 28 Nov 2025 11:12:49 +0000
-Message-ID: <370432.closed.1764328369@nixpkgs.nixlore.dev>
-In-Reply-To: <370432@nixpkgs.nixlore.dev>
-References: <370432@nixpkgs.nixlore.dev>
+Subject: Re: fetchFromGitHub: use passthru instead of // to support overrideAttrs
+Date: Fri, 28 Nov 2025 11:13:17 +0000
+Message-ID: <370418.c3588924378@nixpkgs.nixlore.dev>
+In-Reply-To: <370418@nixpkgs.nixlore.dev>
+References: <370418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370418#issuecomment-3588924378
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed via #456751

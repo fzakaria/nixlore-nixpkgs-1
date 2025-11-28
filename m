@@ -1,15 +1,18 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fadein: init at 5.0.13
-Date: Fri, 28 Nov 2025 20:52:49 +0000
-Message-ID: <416572.c3590424236@nixpkgs.nixlore.dev>
-In-Reply-To: <416572@nixpkgs.nixlore.dev>
-References: <416572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: Allow UsePAM being null
+Date: Fri, 28 Nov 2025 22:58:46 +0000
+Message-ID: <417055.c3590668047@nixpkgs.nixlore.dev>
+In-Reply-To: <417055@nixpkgs.nixlore.dev>
+References: <417055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416572#issuecomment-3590424236
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417055#issuecomment-3590668047
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(closed for now at least, because my archive.org snapshots seem to have disappeared, I might revisit this if I can think of an alternative way to handle the source)
+> It would be nice to avoid future regressions. Consider adding a test for this case to our OpenSSH tests. We already have one for UsePAM=false:
+
+@tomfitzhenry I finally revisited this PR and realized that by changing the current test, we catch such a regression (because it's an eval error).
+It also effectively doesn't reduce test coverage compared to before, as running with PAM explicitly disabled should be the same to when the package is compiled without support for it.

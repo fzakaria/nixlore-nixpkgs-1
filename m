@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromGitHub: use passthru instead of // to support overrideAttrs
-Date: Thu, 27 Nov 2025 03:04:10 +0000
-Message-ID: <370418.c3584025884@nixpkgs.nixlore.dev>
-In-Reply-To: <370418@nixpkgs.nixlore.dev>
-References: <370418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: use passthru instead of // to expose rev and friends; fetchgit: support adding extra passthru values
+Date: Fri, 28 Nov 2025 11:12:49 +0000
+Message-ID: <370432.c3588922141@nixpkgs.nixlore.dev>
+In-Reply-To: <370432@nixpkgs.nixlore.dev>
+References: <370432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370418#issuecomment-3584025884
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370432#issuecomment-3588922141
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomaSajt Now that #456751 is merged. Could we close this issue?
+Superseded by #456751

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundlerApp: compress man pages
-Date: Wed, 26 Nov 2025 08:33:01 +0000
-Message-ID: <419503.merged.1764145981@nixpkgs.nixlore.dev>
-In-Reply-To: <419503@nixpkgs.nixlore.dev>
-References: <419503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.{idea,pycharm}-community-src: 2025.1.1.1 -> 2025.1.2
+Date: Sat, 29 Nov 2025 18:16:50 +0000
+Message-ID: <419284.c3591847768@nixpkgs.nixlore.dev>
+In-Reply-To: <419284@nixpkgs.nixlore.dev>
+References: <419284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419503
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419284#issuecomment-3591847768
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1ded47e7f71d83621f2129b33db523ac919023b9.
+Thanks! Sorry for not reviewing this, it has now been replaced by: #466331

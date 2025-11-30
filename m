@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slint-tr-extractor: init at 1.12.1
-Date: Sun, 23 Nov 2025 04:08:34 +0000
-Message-ID: <423433.merged.1763870914@nixpkgs.nixlore.dev>
-In-Reply-To: <423433@nixpkgs.nixlore.dev>
-References: <423433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beancount-ing-diba: Do not propagate build inputs
+Date: Sun, 30 Nov 2025 02:21:01 +0000
+Message-ID: <423410.r3520910174@nixpkgs.nixlore.dev>
+In-Reply-To: <423410@nixpkgs.nixlore.dev>
+References: <423410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423433
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423410#pullrequestreview-3520910174
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83880faf48f31f679229b91f58909ebd6fe6c540.
+Approved.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>

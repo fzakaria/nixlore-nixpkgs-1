@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gccNGPackages: init
-Date: Sun, 30 Nov 2025 10:15:55 +0000
-Message-ID: <414299.rc2573565059@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 18:41:33 +0000
+Message-ID: <414299.rc2574501968@nixpkgs.nixlore.dev>
 In-Reply-To: <414299.rc2573260397@nixpkgs.nixlore.dev>
 References: <414299@nixpkgs.nixlore.dev> <414299.rc2573260397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2573565059
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2574501968
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,19 +24,6 @@ Content-Transfer-Encoding: 8bit
 > ++  if (c_file_name) {
 > ++    is_cross_compiler = strncmp(basename(c_file_name), target_machine, strlen(target_machine)) == 0;
 
-```diff
-diff --git a/pkgs/development/compilers/gcc/ng/15/gcc/fix-collect2-paths.diff b/pkgs/development/compilers/gcc/ng/15/gcc/fix-collect2-paths.diff
-index 1fac49766044..eed303ae4a0b 100644
---- a/pkgs/development/compilers/gcc/ng/15/gcc/fix-collect2-paths.diff
-+++ b/pkgs/development/compilers/gcc/ng/15/gcc/fix-collect2-paths.diff
-@@ -155,7 +155,7 @@ index 268ac378b9c..8a5c606075a 100644
- +    c_file_name = p;
- +
- +  if (c_file_name) {
--+    is_cross_compiler = strncmp(basename(c_file_name), target_machine, strlen(target_machine)) == 0;
-++    is_cross_compiler = strncmp(lbasename(c_file_name), target_machine, strlen(target_machine)) == 0;
- +  }
- +
- +  for (i = 0; i < USE_LD_MAX; i++)
-```
-this does indeed fix the build fwiw
+> I was building `netbsd.fts` on llvm-native musl against #463395, and that failed to include `ssp/ssp.h`. There might be more things going on, but i figured i'd just try and see what happens if i give it ssp.
+
+I don't think we even use GCC NG currently by default so this would probably be a problem with regular GCC.

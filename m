@@ -1,16 +1,15 @@
-From: "phfroidmont" <phfroidmont@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Use require_once to load override.config.php
-Date: Thu, 20 Nov 2025 13:15:09 +0000
-Message-ID: <403434.c3558001958@nixpkgs.nixlore.dev>
-In-Reply-To: <403434@nixpkgs.nixlore.dev>
-References: <403434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add nodePackages.openapi-typescript
+Date: Sun, 30 Nov 2025 06:42:21 +0000
+Message-ID: <403154.c3592280557@nixpkgs.nixlore.dev>
+In-Reply-To: <403154@nixpkgs.nixlore.dev>
+References: <403154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403434#issuecomment-3558001958
-X-GitHub-Login: phfroidmont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403154#issuecomment-3592280557
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue.
-When a user tries to login for the first time using oauth, nextcloud does read `override.config.php` twice.
+Here's the documentation for the recommended way to create new pnpm packages: https://nixos.org/manual/nixpkgs/unstable/#javascript-pnpm

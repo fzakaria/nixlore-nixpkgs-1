@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gccNGPackages: init
-Date: Sun, 30 Nov 2025 00:07:51 +0000
-Message-ID: <414299.rc2573260397@nixpkgs.nixlore.dev>
-In-Reply-To: <414299.patch.e51bc1ab23bb@nixpkgs.nixlore.dev>
-References: <414299@nixpkgs.nixlore.dev> <414299.patch.e51bc1ab23bb@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 06:41:28 +0000
+Message-ID: <414299.rc2573464021@nixpkgs.nixlore.dev>
+In-Reply-To: <414299.rc2573260397@nixpkgs.nixlore.dev>
+References: <414299@nixpkgs.nixlore.dev> <414299.rc2573260397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2573260397
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2573464021
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,31 +24,14 @@ Content-Transfer-Encoding: 8bit
 > ++  if (c_file_name) {
 > ++    is_cross_compiler = strncmp(basename(c_file_name), target_machine, strlen(target_machine)) == 0;
 
-Uh oh - there is issues here!
+(I don't know anything about `gccNGPackages`). `gcc` uses `lbasename()` from local `libiberty.a` in a few places. Might work here as is.
 
-for one, `basename` requires `#include <libgen.h>`. On glibc, you are lucky and this is implicitly already included. On musl, well, its completely broken.
+I wonder why you need `libssp`. Just to make sure it builds? Otherwise `musl` should use it's facility to implement `ssp` primitives: https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/configure.ac;h=b6d9608d5994f559fe7b1ccd1deb86a530195615;hb=HEAD#l6949
 
-According to the manpage:
 ```
-basename(3)                                                  Library Functions Manual                                                  basename(3)
-
-NAME
-       basename, dirname - parse pathname components
-
-LIBRARY
-       Standard C library (libc, -lc)
-
-SYNOPSIS
-       #include <libgen.h>
-
-       char *dirname(char *path);
-       char *basename(char *path);
+        *-*-musl*)
+          # All versions of musl provide stack protector
+          gcc_cv_libc_provides_ssp=yes;;
 ```
-Another issue:
-https://github.com/gcc-mirror/gcc/blob/1b306039ac49f8ad91ca71d3de3150a3c9fa792a/gcc/collect2.cc#L221
-```C
-const char *c_file_name;		/* pathname of gcc */
-```
-`c_file_name` is const, meaning you can't just call `basename` and expect things to work. Ordinarily i would suggest just adding a `strdup`, but turns out `strdup` is poisoned here.
 
-As it stands, `pkgsMusl.gccNGPackages_15.libssp` (what i actually wanted to build) is broken indirectly, i suspect `pkgsMusl.gccNGPackages_15.gccNoLibgcc` is the attrpath to the smallest reproducer.
+But there are probably some target-specific caveats like 32-bit `x86`, 32-bit `ppc` and `mips`.

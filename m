@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "moneroexamples" <moneroexamples@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] plasticscm-{theme,client-{core,gui}}: init at 11.0.16.9791
-Date: Sun, 23 Nov 2025 20:55:07 +0000
-Message-ID: <416436.merged.1763931307@nixpkgs.nixlore.dev>
-In-Reply-To: <416436@nixpkgs.nixlore.dev>
-References: <416436@nixpkgs.nixlore.dev>
+Subject: Re: waypipe: vulkan application crashes
+Date: Sun, 30 Nov 2025 04:05:59 +0000
+Message-ID: <416495.c3592172800@nixpkgs.nixlore.dev>
+In-Reply-To: <416495@nixpkgs.nixlore.dev>
+References: <416495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416436
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416495#issuecomment-3592172800
+X-GitHub-Login: moneroexamples
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 466424bb8dd9e186dede64ac030aa3c8cf32f63a.
+Firefox also crashes when used through waypipe. Disabling GPU solves the problem:
+
+```
+waypipe --no-gpu ssh  user@host  firefox
+```

@@ -1,13 +1,13 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gccNGPackages: init
-Date: Sun, 30 Nov 2025 06:41:28 +0000
-Message-ID: <414299.rc2573464021@nixpkgs.nixlore.dev>
+Date: Sun, 30 Nov 2025 10:04:17 +0000
+Message-ID: <414299.rc2573557723@nixpkgs.nixlore.dev>
 In-Reply-To: <414299.rc2573260397@nixpkgs.nixlore.dev>
 References: <414299@nixpkgs.nixlore.dev> <414299.rc2573260397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2573464021
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414299#discussion_r2573557723
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,8 @@ Content-Transfer-Encoding: 8bit
 > ++  if (c_file_name) {
 > ++    is_cross_compiler = strncmp(basename(c_file_name), target_machine, strlen(target_machine)) == 0;
 
-(I don't know anything about `gccNGPackages`). `gcc` uses `lbasename()` from local `libiberty.a` in a few places. Might work here as is.
+> I wonder why you need `libssp`. Just to make sure it builds? Otherwise `musl` should use it's facility to implement `ssp` primitives:
 
-I wonder why you need `libssp`. Just to make sure it builds? Otherwise `musl` should use it's facility to implement `ssp` primitives: https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/configure.ac;h=b6d9608d5994f559fe7b1ccd1deb86a530195615;hb=HEAD#l6949
+I was building `netbsd.fts` on llvm-native musl against https://github.com/NixOS/nixpkgs/pull/463395, and that failed to include `ssp/ssp.h`. There might be more things going on, but i figured i'd just try and see what happens if i give it ssp.
 
-```
-        *-*-musl*)
-          # All versions of musl provide stack protector
-          gcc_cv_libc_provides_ssp=yes;;
-```
-
-But there are probably some target-specific caveats like 32-bit `x86`, 32-bit `ppc` and `mips`.
+But even then, gcc 15 ng *should* work on musl, even if my use case here turns out to be bogus and some other issue.

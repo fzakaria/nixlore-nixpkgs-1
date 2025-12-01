@@ -1,8 +1,8 @@
 From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wip: Refactor and fix-up `syncall` package.
-Date: Sat, 29 Nov 2025 18:52:52 +0000
-Message-ID: <398943.closed.1764442372@nixpkgs.nixlore.dev>
+Date: Mon, 01 Dec 2025 21:49:34 +0000
+Message-ID: <398943.reopened.1764625774@nixpkgs.nixlore.dev>
 In-Reply-To: <398943@nixpkgs.nixlore.dev>
 References: <398943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

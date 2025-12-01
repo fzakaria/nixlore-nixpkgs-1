@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wger
-Date: Thu, 18 Sep 2025 15:26:26 +0000
-Message-ID: <357565.closed.1758209186@nixpkgs.nixlore.dev>
-In-Reply-To: <357565@nixpkgs.nixlore.dev>
-References: <357565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] add github action to build packages
+Date: Mon, 01 Dec 2025 09:39:37 +0000
+Message-ID: <357690.closed.1764581977@nixpkgs.nixlore.dev>
+In-Reply-To: <357690@nixpkgs.nixlore.dev>
+References: <357690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357565
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357690
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wemeet: Crash on wayland when camera activated
-Date: Wed, 26 Nov 2025 12:17:09 +0000
-Message-ID: <421983.c3581052242@nixpkgs.nixlore.dev>
-In-Reply-To: <421983@nixpkgs.nixlore.dev>
-References: <421983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wallabag: init
+Date: Mon, 01 Dec 2025 19:11:06 +0000
+Message-ID: <421809.c3598431839@nixpkgs.nixlore.dev>
+In-Reply-To: <421809@nixpkgs.nixlore.dev>
+References: <421809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421983#issuecomment-3581052242
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421809#issuecomment-3598431839
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This did not resolve https://github.com/NixOS/nixpkgs/issues/421983.
+i just switched to readeck

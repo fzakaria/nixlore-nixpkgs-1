@@ -1,21 +1,15 @@
-From: "sigprof" <sigprof@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: Add appdirs to propagatedBuildInputs
-Date: Sun, 30 Nov 2025 12:55:38 +0000
-Message-ID: <412129.r3521276992@nixpkgs.nixlore.dev>
-In-Reply-To: <412129@nixpkgs.nixlore.dev>
-References: <412129@nixpkgs.nixlore.dev>
+Subject: Re: grafana: cross-compilation x86-64 -> aarch64 fails
+Date: Mon, 01 Dec 2025 01:16:41 +0000
+Message-ID: <412386.closed.1764551801@nixpkgs.nixlore.dev>
+In-Reply-To: <412386@nixpkgs.nixlore.dev>
+References: <412386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412129#pullrequestreview-3521276992
-X-GitHub-Login: sigprof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412386
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The problem which this PR fixes had also been reported in #436315, but that issue was closed by the reporter on the basis that it did not affect the upstream version of QMK, only some older forks.  Unfortunately, some manufacturers publish their modified versions of QMK firmware only in the form of some not really maintained fork, therefore increasing compatibility with such forks may make sense, especially when the change is really trivial.
-
-The only potential issue is that [the `appdirs` module](https://github.com/ActiveState/appdirs) is deprecated by its upstream, so at some point it would probably be removed from Nixpkgs; but from a quick search there seems to be around 100 users of that package in Nixpkgs, so it's not quite dead yet.
-
-Reviewed-by: sigprof <sigprof@users.noreply.github.com>
+Closed.

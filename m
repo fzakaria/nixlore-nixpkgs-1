@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nwf" <nwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: eclipse-tracecompass
-Date: Mon, 18 Aug 2025 11:14:39 +0000
-Message-ID: <382144.c3196222995@nixpkgs.nixlore.dev>
-In-Reply-To: <382144@nixpkgs.nixlore.dev>
-References: <382144@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.powernv.boost
+Date: Mon, 01 Dec 2025 11:24:43 +0000
+Message-ID: <382179.c3596006329@nixpkgs.nixlore.dev>
+In-Reply-To: <382179@nixpkgs.nixlore.dev>
+References: <382179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382144#issuecomment-3196222995
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382179#issuecomment-3596006329
+X-GitHub-Login: nwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
-
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+It looks like upstream fixed this in 1.89?  https://github.com/boostorg/charconv/pull/278 /   https://github.com/boostorg/charconv/commit/3554bc1008cd27e3f0918e1cea1d55959ad28906

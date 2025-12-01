@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-test-result: init at 0.3.8
-Date: Thu, 27 Nov 2025 13:12:21 +0000
-Message-ID: <411078.merged.1764249141@nixpkgs.nixlore.dev>
-In-Reply-To: <411078@nixpkgs.nixlore.dev>
-References: <411078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {,nixos/}pocket-id: 0.53.0 -> 1.1.0
+Date: Mon, 01 Dec 2025 23:08:49 +0000
+Message-ID: <411229.c3599357137@nixpkgs.nixlore.dev>
+In-Reply-To: <411229@nixpkgs.nixlore.dev>
+References: <411229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411078
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411229#issuecomment-3599357137
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a80af600b770cc4ca137054419f48083072a3c99.
+Introduced minor release notes typo in link format. Proposed the fix as:
+- https://github.com/NixOS/nixpkgs/pull/466968

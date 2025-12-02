@@ -1,17 +1,15 @@
-From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma-nm: patch IPsec strongswan binary path
-Date: Tue, 02 Dec 2025 10:49:10 +0000
-Message-ID: <337447.c3601401989@nixpkgs.nixlore.dev>
+Date: Tue, 02 Dec 2025 10:55:05 +0000
+Message-ID: <337447.c3601425807@nixpkgs.nixlore.dev>
 In-Reply-To: <337447@nixpkgs.nixlore.dev>
 References: <337447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337447#issuecomment-3601401989
-X-GitHub-Login: AchmadFathoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337447#issuecomment-3601425807
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why staging?
-https://github.com/NixOS/nixpkgs/pull/466975#pullrequestreview-3527895081
-Honestly I don't know if that apply here.
+This PR does not cause a mass rebuild, so it has no reason to target staging.

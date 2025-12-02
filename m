@@ -1,15 +1,15 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monaspace: fails to install properly on nixos
-Date: Fri, 28 Nov 2025 14:32:25 +0000
-Message-ID: <418809.closed.1764340345@nixpkgs.nixlore.dev>
-In-Reply-To: <418809@nixpkgs.nixlore.dev>
-References: <418809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udp-over-tcp: init at 0.4.0 (+ nixos/udp-over-tcp)
+Date: Tue, 02 Dec 2025 20:09:18 +0000
+Message-ID: <418826.c3603774147@nixpkgs.nixlore.dev>
+In-Reply-To: <418826@nixpkgs.nixlore.dev>
+References: <418826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418809
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418826#issuecomment-3603774147
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 May I ask you to take another look at this?

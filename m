@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma-nm: patch IPsec strongswan binary path
-Date: Tue, 02 Dec 2025 10:11:57 +0000
-Message-ID: <337447.closed.1764670317@nixpkgs.nixlore.dev>
+Date: Tue, 02 Dec 2025 10:11:58 +0000
+Message-ID: <337447.reopened.1764670318@nixpkgs.nixlore.dev>
 In-Reply-To: <337447@nixpkgs.nixlore.dev>
 References: <337447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

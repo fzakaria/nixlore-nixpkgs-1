@@ -1,43 +1,33 @@
-From: "jgus" <jgus@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: docker: nvidia container runtime (`--gpus all`) broken on NixOS 25.05
-Date: Tue, 02 Dec 2025 03:00:40 +0000
-Message-ID: <419597.c3599952604@nixpkgs.nixlore.dev>
+Date: Tue, 02 Dec 2025 12:58:39 +0000
+Message-ID: <419597.c3601910522@nixpkgs.nixlore.dev>
 In-Reply-To: <419597@nixpkgs.nixlore.dev>
 References: <419597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419597#issuecomment-3599952604
-X-GitHub-Login: jgus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419597#issuecomment-3601910522
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this expected to be fixed in 25.11? I've just updated (and rebooted, etc) and `--device=nvidia.com/gpu=all` still works for me, but `--gpus=all` does not:
+@jgus Yes, it is supported in 25.11. For the `--gpus` switch to be available you need to enable the `enableNvidia` support:
 
-```
-[root@d1:/etc/nixos]# nvidia-smi -L
-GPU 0: Quadro P4000 (UUID: GPU-35f1dd5f-a7af-1980-58e4-61bec60811dd)
-GPU 1: Quadro P400 (UUID: GPU-818986fd-d17e-ec14-11af-fdf2968d3e75)
-
-[root@d1:/etc/nixos]# docker run --rm --device=nvidia.com/gpu=all -it ubuntu:latest nvidia-smi -L
-GPU 0: Quadro P4000 (UUID: GPU-35f1dd5f-a7af-1980-58e4-61bec60811dd)
-GPU 1: Quadro P400 (UUID: GPU-818986fd-d17e-ec14-11af-fdf2968d3e75)
-
-[root@d1:/etc/nixos]# docker run --rm --gpus=all -it ubuntu:latest nvidia-smi -L
-docker: Error response from daemon: could not select device driver "" with capabilities: [[gpu]]
-
-Run 'docker run --help' for more information
+```nix
+virtualisation.docker.enableNvidia = true;
+hardware.graphics.enable32Bit = true;
 ```
 
-Is there some additional configuration or something I'm missing? Here's the (I believe) relevant lines of my config:
+However, in your settings there are things that are redundant (they don't harm though)
 
 ```
-  nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.cudaSupport = true;
-  services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.graphics.enable = true;
-  hardware.nvidia.open = false;
-  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.stable;
-  hardware.nvidia-container-toolkit.enable = true;
-  virtualisation.docker.daemon.settings.features.cdi = true;
+nixpkgs.config.allowUnfree = true;
+nixpkgs.config.cudaSupport = true;
+services.xserver.videoDrivers = [ "nvidia" ];  # redundant
+hardware.graphics.enable = true;
+hardware.nvidia.open = false;
+hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.stable;
+hardware.nvidia-container-toolkit.enable = true;
+virtualisation.docker.daemon.settings.features.cdi = true; # redundant
 ```

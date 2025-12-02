@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sebastianrasor" <sebastianrasor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp3Plugins.resynthesizer3: init at 3.0
-Date: Wed, 26 Nov 2025 11:54:39 +0000
-Message-ID: <409962.c3580966601@nixpkgs.nixlore.dev>
-In-Reply-To: <409962@nixpkgs.nixlore.dev>
-References: <409962@nixpkgs.nixlore.dev>
+Subject: Re: [NixOS] Suspend not working on Lenovo ThinkPad L510
+Date: Tue, 02 Dec 2025 23:54:45 +0000
+Message-ID: <409934.c3604432655@nixpkgs.nixlore.dev>
+In-Reply-To: <409934@nixpkgs.nixlore.dev>
+References: <409934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409962#issuecomment-3580966601
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409934#issuecomment-3604432655
+X-GitHub-Login: sebastianrasor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm experiencing a similar issue on Framework Laptop 12
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2665
+Setting `systemd.services.systemd-suspend.serviceConfig.Environment = "SYSTEMD_SLEEP_FREEZE_USER_SESSIONS=0";` seems to have fixed the issue for me

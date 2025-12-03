@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "this system does not support the kernel namespaces that are required for sandboxing" when running in nspawn
-Date: Mon, 01 Dec 2025 18:28:47 +0000
-Message-ID: <405256.c3598206235@nixpkgs.nixlore.dev>
-In-Reply-To: <405256@nixpkgs.nixlore.dev>
-References: <405256@nixpkgs.nixlore.dev>
+Subject: Re: nixos/stalwart-mail: systemd service conflicts with postfix
+Date: Wed, 03 Dec 2025 02:25:02 +0000
+Message-ID: <405233.closed.1764728702@nixpkgs.nixlore.dev>
+In-Reply-To: <405233@nixpkgs.nixlore.dev>
+References: <405233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405256#issuecomment-3598206235
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405233
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/missing-kernel-namespaces-that-are-required-for-sandboxing-when-rebuilding-for-a-remote-rasberry-pi-3b/72651/23
+Closed.

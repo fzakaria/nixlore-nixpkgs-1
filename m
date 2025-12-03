@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clangd issues with clang and clang-tools package.
-Date: Fri, 31 Oct 2025 10:04:42 +0000
-Message-ID: <308482.c3472262544@nixpkgs.nixlore.dev>
-In-Reply-To: <308482@nixpkgs.nixlore.dev>
-References: <308482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/xkb: extract from xserver
+Date: Wed, 03 Dec 2025 16:33:06 +0000
+Message-ID: <308475.c3607736200@nixpkgs.nixlore.dev>
+In-Reply-To: <308475@nixpkgs.nixlore.dev>
+References: <308475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308482#issuecomment-3472262544
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475#issuecomment-3607736200
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/clang-clang-and-clangd-cant-find-headers-even-with-compile-commands-json/54657/10
+Would love to see progress on this. Needs rebase

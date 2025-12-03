@@ -1,15 +1,15 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] udp-over-tcp: init at 0.4.0 (+ nixos/udp-over-tcp)
-Date: Tue, 02 Dec 2025 20:09:18 +0000
-Message-ID: <418826.c3603774147@nixpkgs.nixlore.dev>
-In-Reply-To: <418826@nixpkgs.nixlore.dev>
-References: <418826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.13
+Date: Wed, 03 Dec 2025 14:58:44 +0000
+Message-ID: <418703.c3607272772@nixpkgs.nixlore.dev>
+In-Reply-To: <418703@nixpkgs.nixlore.dev>
+References: <418703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418826#issuecomment-3603774147
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418703#issuecomment-3607272772
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 May I ask you to take another look at this?
+Superseded by #460557

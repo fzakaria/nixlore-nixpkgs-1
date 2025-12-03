@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wangle: 2025.10.13.00 -> 2025.12.01.00
-Date: Thu, 27 Nov 2025 01:12:36 +0000
-Message-ID: <386075.c3583793690@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 09:31:46 +0000
+Message-ID: <386075.c3605903020@nixpkgs.nixlore.dev>
 In-Reply-To: <386075@nixpkgs.nixlore.dev>
 References: <386075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386075#issuecomment-3583793690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386075#issuecomment-3605903020
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,15 +31,15 @@ meta.homepage for wangle is: https://github.com/facebook/wangle
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2025.11.24.00 in filename of file in /nix/store/0m1zwg7mqhamcmlw47pwrq4rfnn3y909-wangle-2025.11.24.00
+- found 2025.12.01.00 in filename of file in /nix/store/l817dp2xx68875irj9gp5349ysb9ss0d-wangle-2025.12.01.00
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-3504 total rebuild path(s)
+3517 total rebuild path(s)
 
-3504 package rebuild(s)
+3517 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -98,7 +98,7 @@ dvc
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/0m1zwg7mqhamcmlw47pwrq4rfnn3y909-wangle-2025.11.24.00 \
+nix-store -r /nix/store/l817dp2xx68875irj9gp5349ysb9ss0d-wangle-2025.12.01.00 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -110,16 +110,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A wangle https://github.com/r-ryantm/nixpkgs/archive/884a62873789b672d7d00f9ffde116d98ac72686.tar.gz
+nix-build -A wangle https://github.com/r-ryantm/nixpkgs/archive/e1caca2c74b177cd2f374527652e7150247f9437.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/884a62873789b672d7d00f9ffde116d98ac72686#wangle
+nix build github:r-ryantm/nixpkgs/e1caca2c74b177cd2f374527652e7150247f9437#wangle
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/0m1zwg7mqhamcmlw47pwrq4rfnn3y909-wangle-2025.11.24.00
-ls -la /nix/store/0m1zwg7mqhamcmlw47pwrq4rfnn3y909-wangle-2025.11.24.00/bin
+ls -la /nix/store/l817dp2xx68875irj9gp5349ysb9ss0d-wangle-2025.12.01.00
+ls -la /nix/store/l817dp2xx68875irj9gp5349ysb9ss0d-wangle-2025.12.01.00/bin
 ```
 ---
 

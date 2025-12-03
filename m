@@ -1,19 +1,26 @@
-From: "JohnHH" <JohnHH@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mythtv: Metadata lookup scripts not provided
-Date: Wed, 03 Dec 2025 19:15:31 +0000
-Message-ID: <403460.c3608434163@nixpkgs.nixlore.dev>
+Date: Wed, 03 Dec 2025 20:15:51 +0000
+Message-ID: <403460.c3608664895@nixpkgs.nixlore.dev>
 In-Reply-To: <403460@nixpkgs.nixlore.dev>
 References: <403460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403460#issuecomment-3608434163
-X-GitHub-Login: JohnHH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403460#issuecomment-3608664895
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not using nixpkgs, but had a similar issue on Gentoo. The issue there was that the python bindings were not generated. In my case, this was because the python pip and wheel packages were not installed before compiling mythtv. I'm not sure if this is the problem here, but might worth looking at.
+Yes, looks like that could be it.
 
-If the build output when building mythtv includes this message: WARNING: disabling Python bindings; missing pip, wheel
+From https://hydra.nixos.org/build/313854010/nixlog/1:
 
-then, this is the same issue.
+```
+WARNING: disabling Python bindings; missing Python 3.8 or greater
+WARNING: disabling Python bindings; missing MySQLdb
+WARNING: disabling Python bindings; missing lxml
+WARNING: disabling Python bindings; missing requests
+```
+
+Should be easy to fix I think, but out of time right now.

@@ -1,47 +1,30 @@
-From: "StealthBadger747" <StealthBadger747@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/headplane: init module, 0.6.1
-Date: Wed, 03 Dec 2025 22:46:26 +0000
-Message-ID: <398667.rc2586852540@nixpkgs.nixlore.dev>
-In-Reply-To: <398667.rc2566370156@nixpkgs.nixlore.dev>
-References: <398667@nixpkgs.nixlore.dev> <398667.rc2566370156@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 15:32:25 +0000
+Message-ID: <398667.rc2589549192@nixpkgs.nixlore.dev>
+In-Reply-To: <398667.patch.aee6662b429c@nixpkgs.nixlore.dev>
+References: <398667@nixpkgs.nixlore.dev> <398667.patch.aee6662b429c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#discussion_r2586852540
-X-GitHub-Login: StealthBadger747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#discussion_r2589549192
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headplane.nix b/nixos/modules/services/networking/headplane.nix
-> @@ -0,0 +1,439 @@
+> diff --git a/pkgs/by-name/he/headplane/package.nix b/pkgs/by-name/he/headplane/package.nix
+> @@ -0,0 +1,125 @@
 > [...]
-> +                public_url = mkOption {
-> +                  type = types.nullOr types.str;
-> +                  default = null;
-> +                  description = "Public URL if different. This affects certain parts of the web UI.";
-> +                  example = "https://headscale.example.com";
-> +                };
-> +
-> +                config_path = mkOption {
+> +    mainProgram = "headplane";
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +      "i686-linux"
+> +      "x86_64-darwin"
+> +      "aarch64-darwin"
+> +    ];
 
-Great PR. I'm really glad the UX is being solved for this.
-
-Doing this was not an intuitive way of accomplishing it:
-
+```suggestion
+    platforms = lib.platforms.linux + lib.platforms.darwin;
 ```
-headplane = {
-  headscale = {
-    url = "https://${headscale_fqdn}";
-    config_path = "${(pkgs.formats.yaml {}).generate "headscale.yml" (
-      lib.recursiveUpdate
-      config.services.headscale.settings
-      {
-        tls_cert_path = "/dev/null";
-        tls_key_path = "/dev/null";
-        policy.path = "/dev/null";
-      }
-    )}";
-    config_strict = true;
-  };
-};
-```
+For our purposes this is that

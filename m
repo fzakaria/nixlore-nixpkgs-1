@@ -1,18 +1,17 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgres fails to start when template database with collation version mismatch is needed at startup
-Date: Wed, 03 Dec 2025 12:48:49 +0000
-Message-ID: <318777.c3606701745@nixpkgs.nixlore.dev>
-In-Reply-To: <318777@nixpkgs.nixlore.dev>
-References: <318777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klassy: init at 6.4.breeze6.4.0
+Date: Thu, 04 Dec 2025 00:59:58 +0000
+Message-ID: <318772.r3537458779@nixpkgs.nixlore.dev>
+In-Reply-To: <318772@nixpkgs.nixlore.dev>
+References: <318772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318777#issuecomment-3606701745
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318772#pullrequestreview-3537458779
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't really would like to pin a glib myself, as that probably has issues with newer compilers or breaks something somewhere 
-else.
+Approved.
 
-It's not pinning glib, only the collation part of glib (which might still not be what you want and would differ from the current behavior, hence I would propose to add it behind an option to the postgres package). But I don't have time to implement this myself, but thought I leave the idea here, if someone else wants to give it a go.
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>

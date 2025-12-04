@@ -1,13 +1,13 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/chromium: simple option to install chromium system-wide
-Date: Thu, 04 Dec 2025 18:38:22 +0000
-Message-ID: <394028.closed.1764873502@nixpkgs.nixlore.dev>
-In-Reply-To: <394028@nixpkgs.nixlore.dev>
-References: <394028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tuya-vacuum: init at 0.1.9
+Date: Thu, 04 Dec 2025 22:39:01 +0000
+Message-ID: <394045.closed.1764887941@nixpkgs.nixlore.dev>
+In-Reply-To: <394045@nixpkgs.nixlore.dev>
+References: <394045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394028
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394045
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

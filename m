@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beancount-ing-diba: Do not propagate build inputs
-Date: Sun, 30 Nov 2025 09:33:43 +0000
-Message-ID: <423410.c3592393369@nixpkgs.nixlore.dev>
-In-Reply-To: <423410@nixpkgs.nixlore.dev>
-References: <423410@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: inetutils
+Date: Thu, 04 Dec 2025 09:21:30 +0000
+Message-ID: <423347.c3611053985@nixpkgs.nixlore.dev>
+In-Reply-To: <423347@nixpkgs.nixlore.dev>
+References: <423347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423410#issuecomment-3592393369
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423347#issuecomment-3611053985
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lol. I messed up hard haha... what I linked above is actually the package we're talking about here. Meh.
+Let's close until contradicted.

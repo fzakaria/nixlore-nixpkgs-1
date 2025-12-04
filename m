@@ -1,15 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: androidenv: documentation on aapt via `GRADLE_OPTS` is wrong/does not work
-Date: Sat, 29 Nov 2025 06:34:32 +0000
-Message-ID: <402297.c3591045735@nixpkgs.nixlore.dev>
+Date: Thu, 04 Dec 2025 16:53:11 +0000
+Message-ID: <402297.c3613218921@nixpkgs.nixlore.dev>
 In-Reply-To: <402297@nixpkgs.nixlore.dev>
 References: <402297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402297#issuecomment-3591045735
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402297#issuecomment-3613218921
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update here, we've mostly solved this in unstable with #449037. We now just use the normal Gradle wrapper (gradlew) that everyone expects Gradle to use, which takes GRADLE_OPTS.
+Until #449037 lands, passing `$GRADLE_OPTS` as args seems to work, e.g.:
+
+```sh
+gradle assembleDebug -Dorg.gradle.project.android.aapt2FromMavenOverride=$ANDROID_SDK_ROOT/build-tools/36.0.0/aapt2
+```

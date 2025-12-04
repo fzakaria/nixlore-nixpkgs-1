@@ -1,27 +1,18 @@
-From: "ewancg" <ewancg@users.noreply.github.com>
+From: "nobodyinperson" <nobodyinperson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] teamspeak3: modernise
-Date: Fri, 07 Nov 2025 21:53:38 +0000
-Message-ID: <354161.rc2505654858@nixpkgs.nixlore.dev>
-In-Reply-To: <354161.rc1832192085@nixpkgs.nixlore.dev>
-References: <354161@nixpkgs.nixlore.dev> <354161.rc1832192085@nixpkgs.nixlore.dev>
+Subject: Re: Can't call a program `log`
+Date: Thu, 04 Dec 2025 22:27:41 +0000
+Message-ID: <354057.c3614575100@nixpkgs.nixlore.dev>
+In-Reply-To: <354057@nixpkgs.nixlore.dev>
+References: <354057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r2505654858
-X-GitHub-Login: ewancg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354057#issuecomment-3614575100
+X-GitHub-Login: nobodyinperson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
-> @@ -0,0 +1,143 @@
-> [...]
-> +      genericName = "TeamSpeak";
-> +      categories = [ "Network" ];
-> +    })
-> +  ];
-> +
-> +  qtWrapperArgs = [
-> +    # wayland is currently broken, remove when TS3 fixes that
-> +    "--set QT_QPA_PLATFORM xcb"
+I made a video about this issue a while ago:
 
-I'm not sure what will be different, but I've made the issue: https://github.com/NixOS/nixpkgs/issues/459583
+YouTube: https://www.youtube.com/watch?v=ujwvIVknADI
+Fediverse: https://tube.tchncs.de/w/eNv8EnHTEYsfTouud1RzX8

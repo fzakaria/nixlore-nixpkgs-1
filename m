@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-esr-115-unwrapped: drop
-Date: Sun, 26 Oct 2025 03:55:11 +0000
-Message-ID: <348318.c3447989413@nixpkgs.nixlore.dev>
-In-Reply-To: <348318@nixpkgs.nixlore.dev>
-References: <348318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] craftos-pc: add update script, use regular buildPhase, install headers into $dev
+Date: Fri, 05 Dec 2025 17:58:59 +0000
+Message-ID: <348367.c3617924223@nixpkgs.nixlore.dev>
+In-Reply-To: <348367@nixpkgs.nixlore.dev>
+References: <348367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348318#issuecomment-3447989413
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348367#issuecomment-3617924223
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was around the original end of life date for 115esr, but then they extended it (twice IIRC) for EOL operationg systems.
-
-https://blog.mozilla.org/futurereleases/2025/09/04/firefox-esr-115-support-for-windows-7-8-and-8-1-and-old-mac-os-versions-extended-until-march-2026/
-
-Maintaining one more Firefox build isn't free, so I chose not to.
+I'm trying to use nix-update instead, but I ran into a hiccup: https://github.com/Mic92/nix-update/issues/512

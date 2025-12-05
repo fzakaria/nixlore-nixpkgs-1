@@ -1,26 +1,27 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mythtv: Metadata lookup scripts not provided
-Date: Wed, 03 Dec 2025 20:15:51 +0000
-Message-ID: <403460.c3608664895@nixpkgs.nixlore.dev>
-In-Reply-To: <403460@nixpkgs.nixlore.dev>
-References: <403460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fitparse: init at 1.2.0; garmin-grafana: init at 0.3.0
+Date: Fri, 05 Dec 2025 15:03:42 +0000
+Message-ID: <403107.rc2592998893@nixpkgs.nixlore.dev>
+In-Reply-To: <403107.rc2328703911@nixpkgs.nixlore.dev>
+References: <403107@nixpkgs.nixlore.dev> <403107.rc2328703911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403460#issuecomment-3608664895
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403107#discussion_r2592998893
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, looks like that could be it.
+> diff --git a/pkgs/by-name/ga/garmin-grafana/package.nix b/pkgs/by-name/ga/garmin-grafana/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    python-dotenv
+> +  ];
+> +
+> +  doCheck = false; # there are no tests
+> +
+> +  dontCheckRuntimeDeps = true;
+> +
+> +  passthru.grafana-dashboard = "${src}/Grafana_Dashboard/Garmin-Grafana-Dashboard.json"; # can be provisioned to Grafana
 
-From https://hydra.nixos.org/build/313854010/nixlog/1:
-
-```
-WARNING: disabling Python bindings; missing Python 3.8 or greater
-WARNING: disabling Python bindings; missing MySQLdb
-WARNING: disabling Python bindings; missing lxml
-WARNING: disabling Python bindings; missing requests
-```
-
-Should be easy to fix I think, but out of time right now.
+Good idea! Done :+1:

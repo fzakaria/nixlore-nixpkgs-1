@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbclPackages.cl-project: add skeleton.asd to output
-Date: Wed, 26 Nov 2025 11:49:29 +0000
-Message-ID: <363325.c3580950332@nixpkgs.nixlore.dev>
-In-Reply-To: <363325@nixpkgs.nixlore.dev>
-References: <363325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add option to enable iotop with delayacct tracking in kernel
+Date: Fri, 05 Dec 2025 21:12:46 +0000
+Message-ID: <363452.c3618619369@nixpkgs.nixlore.dev>
+In-Reply-To: <363452@nixpkgs.nixlore.dev>
+References: <363452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363325#issuecomment-3580950332
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363452#issuecomment-3618619369
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2654
+It's been nearly a year, I'm still very interested in seeing this merged

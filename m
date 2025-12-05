@@ -1,15 +1,23 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwjs, nwjs084: added versioning for the nwjs package
-Date: Mon, 01 Dec 2025 23:05:29 +0000
-Message-ID: <310809.c3599344851@nixpkgs.nixlore.dev>
-In-Reply-To: <310809@nixpkgs.nixlore.dev>
-References: <310809@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice: dark mode does not work
+Date: Fri, 05 Dec 2025 11:33:15 +0000
+Message-ID: <310578.c3616521203@nixpkgs.nixlore.dev>
+In-Reply-To: <310578@nixpkgs.nixlore.dev>
+References: <310578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310809#issuecomment-3599344851
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310578#issuecomment-3616521203
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do I correctly understand: To get inav-configurator (especially older versions) up and running, we need a (potentially too) old nwjs version? I would like to see the work ([5 open PRs by now and since for quite some time](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+inav-configurator)) from @ilya-epifanov bear some fruit. Is there any way forward?
+I have some issue too (NixOS v 25.11, Libreoffice v 25.2.6.2) :
+
+https://github.com/user-attachments/assets/af18956a-6690-484f-a212-7bb3f9038507
+
+https://github.com/user-attachments/assets/3133b8bb-a3fa-4617-9220-8f95e909eeb6
+
+However, some icons aren't displaying there text properly (most are ok) :
+
+https://github.com/user-attachments/assets/03a5ab1b-1e44-4b74-8f58-ca2a1643eb15

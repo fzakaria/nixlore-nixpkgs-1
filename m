@@ -1,21 +1,17 @@
-From: "snoopdouglas" <snoopdouglas@users.noreply.github.com>
+From: "lucascool12" <lucascool12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker[-compose]: docker-compose fails to find or use installed docker plugins such as buildx
-Date: Tue, 02 Dec 2025 10:56:58 +0000
-Message-ID: <424333.c3601432440@nixpkgs.nixlore.dev>
-In-Reply-To: <424333@nixpkgs.nixlore.dev>
-References: <424333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foks: init at 0.1.7
+Date: Sat, 06 Dec 2025 10:57:22 +0000
+Message-ID: <424406.c3619916984@nixpkgs.nixlore.dev>
+In-Reply-To: <424406@nixpkgs.nixlore.dev>
+References: <424406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424333#issuecomment-3601432440
-X-GitHub-Login: snoopdouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424406#issuecomment-3619916984
+X-GitHub-Login: lucascool12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to still be a problem in 25.11:
+> I'd purposefully avoided the symlink on the submodules because it didn't appear to do anything that was useful for packaging, but was there a specific reason that you think this was required?
 
-```
-~/R/p (main) > docker compose build
-WARN[0000] Docker Compose is configured to build using Bake, but buildx isn't installed
-[...]
-```
+Yes, the symlink is required in order to to use the foks remote helper for git.

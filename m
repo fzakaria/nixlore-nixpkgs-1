@@ -1,17 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "simon-bueler" <simon-bueler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: Allow UsePAM being null
-Date: Fri, 05 Dec 2025 11:46:00 +0000
-Message-ID: <417055.c3616559714@nixpkgs.nixlore.dev>
-In-Reply-To: <417055@nixpkgs.nixlore.dev>
-References: <417055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-wayland-extra: init at 0.7.0, python3Packages.streamcontroller-streamdeck: init at 0.1.5, Streamcontroller: 1.5.0-beta.8 -> 1.5.0-beta.12
+Date: Sat, 06 Dec 2025 14:56:07 +0000
+Message-ID: <416567.c3620519860@nixpkgs.nixlore.dev>
+In-Reply-To: <416567@nixpkgs.nixlore.dev>
+References: <416567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417055#issuecomment-3616559714
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416567#issuecomment-3620519860
+X-GitHub-Login: simon-bueler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the initrd has some OpenSSH integration. I suspect this PR is unrelated, but I'll check.
-
-I checked. sshd's UsePAM option won't influence the initrd SSH. The initrd SSH has "UsePAM no" hard-coded.
+@SuperSandro2000 would be great if you find some time to review again

@@ -1,15 +1,28 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ant: use upstream launcher script
-Date: Fri, 05 Dec 2025 16:59:02 +0000
-Message-ID: <364094.c3617724879@nixpkgs.nixlore.dev>
-In-Reply-To: <364094@nixpkgs.nixlore.dev>
-References: <364094@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 15:35:20 +0000
+Message-ID: <364094.rc2595040952@nixpkgs.nixlore.dev>
+In-Reply-To: <364094.rc1879225054@nixpkgs.nixlore.dev>
+References: <364094@nixpkgs.nixlore.dev> <364094.rc1879225054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364094#issuecomment-3617724879
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364094#discussion_r2595040952
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed merge conflicts. I also changed `--set` in our `makeWrapper` to `--set-default`, so people can override these variables if they need to.
+> diff --git a/pkgs/by-name/an/ant/package.nix b/pkgs/by-name/an/ant/package.nix
+> @@ -11,6 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    pname = "ant";
+>    version = "1.10.15";
+>  
+> +  buildInputs = [ jre ];
+
+> From the [Ant homepage](https://ant.apache.org/):
+> 
+> > Ant can also be used effectively to build non Java applications, for instance C or C++ applications.
+> 
+> Because of this, I don't think we should include JDK by default.
+
+I agree to this, since this tool isn't just building java I think it should be up to the user via overriding so add a couple overides like `javaSupport ? true` enabled by default, but add others as well.

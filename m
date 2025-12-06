@@ -1,15 +1,18 @@
-From: "simon-bueler" <simon-bueler@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.python-wayland-extra: init at 0.7.0, python3Packages.streamcontroller-streamdeck: init at 0.1.5, Streamcontroller: 1.5.0-beta.8 -> 1.5.0-beta.12
-Date: Sat, 06 Dec 2025 14:56:07 +0000
-Message-ID: <416567.c3620519860@nixpkgs.nixlore.dev>
-In-Reply-To: <416567@nixpkgs.nixlore.dev>
-References: <416567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: Allow UsePAM being null
+Date: Sat, 06 Dec 2025 19:46:30 +0000
+Message-ID: <417055.c3621054282@nixpkgs.nixlore.dev>
+In-Reply-To: <417055@nixpkgs.nixlore.dev>
+References: <417055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416567#issuecomment-3620519860
-X-GitHub-Login: simon-bueler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417055#issuecomment-3621054282
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 would be great if you find some time to review again
+@tomfitzhenry
+
+Thanks for checking! I changed the NixOS tests to add a copy of the openssh-no-pam test, but with `UsePAM = null`. I also added a check that fails if the `Unsupported option UsePAM` line is logged by sshd.
+This leads to some duplication (between no-pam and null-pam tests), so I'm open to hear additional feedback to avoid this or other improvements.

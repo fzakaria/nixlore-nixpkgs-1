@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pandoc=5F3=5F6_3.6_=E2=86=92_3.6.3?=
-Date: Thu, 13 Nov 2025 09:22:24 +0000
-Message-ID: <381996.closed.1763025744@nixpkgs.nixlore.dev>
-In-Reply-To: <381996@nixpkgs.nixlore.dev>
-References: <381996@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_micromamba_1.5.8_=E2=86=92_2.0.5?=
+Date: Sat, 06 Dec 2025 07:19:04 +0000
+Message-ID: <381974.c3619681090@nixpkgs.nixlore.dev>
+In-Reply-To: <381974@nixpkgs.nixlore.dev>
+References: <381974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381996
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381974#issuecomment-3619681090
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in https://github.com/NixOS/nixpkgs/pull/465610

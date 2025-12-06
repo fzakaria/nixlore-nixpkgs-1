@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] azure-sdk-for-cpp: init at various versions
-Date: Tue, 18 Nov 2025 23:34:40 +0000
-Message-ID: <348202.rc2539952288@nixpkgs.nixlore.dev>
+Date: Sat, 06 Dec 2025 15:52:36 +0000
+Message-ID: <348202.rc2595056534@nixpkgs.nixlore.dev>
 In-Reply-To: <348202.rc2507986836@nixpkgs.nixlore.dev>
 References: <348202@nixpkgs.nixlore.dev> <348202.rc2507986836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r2539952288
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r2595056534
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [
 
-Should be moved out of `pkgs/by-name` yeah.
+Moved to `/pkgs/development/libraries/azure-sdk-for-cpp` now.

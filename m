@@ -1,27 +1,21 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: Add option for non-compressed 3D libraries
-Date: Sat, 06 Dec 2025 08:40:58 +0000
-Message-ID: <410513.rc2594662477@nixpkgs.nixlore.dev>
-In-Reply-To: <410513.rc2274599803@nixpkgs.nixlore.dev>
-References: <410513@nixpkgs.nixlore.dev> <410513.rc2274599803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cs50: init at 9.4.0
+Date: Sun, 07 Dec 2025 13:13:14 +0000
+Message-ID: <410240.r3549276148@nixpkgs.nixlore.dev>
+In-Reply-To: <410240@nixpkgs.nixlore.dev>
+References: <410240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410513#discussion_r2594662477
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410240#pullrequestreview-3549276148
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/libraries.nix b/pkgs/applications/science/electronics/kicad/libraries.nix
-> @@ -24,9 +26,16 @@ let
-> [...]
->  
-> -      postInstall = lib.optional (name == "packages3d") ''
-> -        find $out -type f -name '*.step' | parallel 'stepreduce {} {} && zip -9 {.}.stpZ {} && rm {}'
-> -      '';
-> +      postInstall = lib.optionalString (name == "packages3d") (
-> +        lib.concatStringsSep "\n" (
-> +          lib.optional (with3dCompressed && !with3d) ''
-> +            find $out -type f -name '*.step' | parallel 'stepreduce {} {} && zip -9 {.}.stpZ {} && rm {}'
+Approved.
 
-Since there has not been any more feedback here I'm marking this as resolved.
+Thanks!
+
+Diff looks good and it builds after rebasing to master.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

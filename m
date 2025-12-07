@@ -1,15 +1,29 @@
-From: "shokerplz" <shokerplz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cloudflare-ddns: init at 1.15.1
-Date: Sat, 22 Nov 2025 12:04:20 +0000
-Message-ID: <394668.c3566657031@nixpkgs.nixlore.dev>
-In-Reply-To: <394668@nixpkgs.nixlore.dev>
-References: <394668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
+Date: Sun, 07 Dec 2025 17:49:49 +0000
+Message-ID: <394621.rc2596476061@nixpkgs.nixlore.dev>
+In-Reply-To: <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
+References: <394621@nixpkgs.nixlore.dev> <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394668#issuecomment-3566657031
-X-GitHub-Login: shokerplz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2596476061
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done: https://github.com/NixOS/nixpkgs/pull/463976
+> diff --git a/nixos/modules/services/web-apps/spliit.nix b/nixos/modules/services/web-apps/spliit.nix
+> @@ -0,0 +1,245 @@
+> [...]
+> +    };
+> +
+> +    host = mkOption {
+> +      type = lib.types.str;
+> +      description = "Domain on which nginx will serve Spliit";
+> +    };
+> +
+> +    secretFile = mkOption {
+
+```suggestion
+    environmentFile = mkOption {
+```

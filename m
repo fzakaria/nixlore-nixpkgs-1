@@ -1,27 +1,29 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] azure-sdk-for-cpp: init at various versions
-Date: Sun, 07 Dec 2025 18:24:14 +0000
-Message-ID: <348202.rc2596500951@nixpkgs.nixlore.dev>
-In-Reply-To: <348202.rc2596386693@nixpkgs.nixlore.dev>
-References: <348202@nixpkgs.nixlore.dev> <348202.rc2596386693@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 18:33:20 +0000
+Message-ID: <348202.rc2596506025@nixpkgs.nixlore.dev>
+In-Reply-To: <348202.rc2596372225@nixpkgs.nixlore.dev>
+References: <348202@nixpkgs.nixlore.dev> <348202.rc2596372225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r2596500951
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r2596506025
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/azure-sdk-for-cpp/core-amqp.nix b/pkgs/development/libraries/azure-sdk-for-cpp/core-amqp.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/development/libraries/azure-sdk-for-cpp/default.nix b/pkgs/development/libraries/azure-sdk-for-cpp/default.nix
+> @@ -0,0 +1,66 @@
 > [...]
-> +    core
-> +    c-shared-utility
-> +    macro-utils-c
-> +    umock-c
-> +  ];
-> +
-> +  env = {
-> +    AZURE_SDK_DISABLE_AUTO_VCPKG = 1;
+> +        license = lib.licenses.mit;
+> +        maintainers = [ lib.maintainers.tobim ];
+> +        platforms = lib.platforms.all;
+> +      };
+> +    }
+> +    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+> +      inherit apple-sdk;
+> +    }
 
-I believe setting env variables to 1 for turning something on is much more common than any other value, and the value that nixlang `true` translates to in the build environment is not immediately obvious to the reader. Therefore I'd prefer keeping it as `1`.
+I mean, the package definition expects the `apple-sdk` *input attribute* no matter what the host platform is, and `callPackage` will always find one to fill in. `callPackage` currently takes the inherited `self.apple-sdk` if available and falls back to `pkgs.apple-sdk` if not.
+
+You said in the implementation comment that the inheritance is to facilitate dependency overriding. As `self.apple-sdk` is conditionally provided, users wilk have to check its availability when calling `overrideScope`. We can eliminate such complexity by inheriting `apple-sdk` unconditionally.

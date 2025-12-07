@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] azure-sdk-for-cpp: init at various versions
-Date: Sun, 07 Dec 2025 13:26:48 +0000
-Message-ID: <348202.rc2596308589@nixpkgs.nixlore.dev>
-In-Reply-To: <348202.patch.651d15c226bd@nixpkgs.nixlore.dev>
-References: <348202@nixpkgs.nixlore.dev> <348202.patch.651d15c226bd@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 14:21:14 +0000
+Message-ID: <348202.rc2596343000@nixpkgs.nixlore.dev>
+In-Reply-To: <348202.rc2596308589@nixpkgs.nixlore.dev>
+References: <348202@nixpkgs.nixlore.dev> <348202.rc2596308589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r2596308589
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r2596343000
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    umock-c
 > +  ];
 
-`propagatedBuildInputs` should be avoided in most cases and should only be used to workaround build system's limitation.
+> Is that the reason why you are using it?
 
-A typical use case is when a package provides some CMake/pkg-config configuration which, when used by other packages, expects certain indirect dependencies to be present. Is that the reason why you are using it?
-
-```suggestion
-  buildInputs = [
-    core
-    c-shared-utility
-    macro-utils-c
-    umock-c
-  ];
-```
+Precisely. For example `messaging-eventhubs` doesn't list any of those as direct dependencies, but fails to configure if they are not present transitively.

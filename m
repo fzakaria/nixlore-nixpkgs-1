@@ -1,33 +1,34 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] udp-over-tcp: init at 0.4.0 (+ nixos/udp-over-tcp)
-Date: Sun, 07 Dec 2025 11:32:24 +0000
-Message-ID: <418826.rc2596247848@nixpkgs.nixlore.dev>
-In-Reply-To: <418826.patch.9df284940994@nixpkgs.nixlore.dev>
-References: <418826@nixpkgs.nixlore.dev> <418826.patch.9df284940994@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 16:27:50 +0000
+Message-ID: <418826.c3622459765@nixpkgs.nixlore.dev>
+In-Reply-To: <418826@nixpkgs.nixlore.dev>
+References: <418826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418826#discussion_r2596247848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418826#issuecomment-3622459765
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ud/udp-over-tcp/package.nix b/pkgs/by-name/ud/udp-over-tcp/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  cargoHash = "sha256-s72C+7q56dSwrmkUBy871rF1MvPkhg8780S+dN/ETh0=";
-> +  cargoBuildFlags = [
-> +    "--bins"
-> +    "--features"
-> +    "clap"
-> +  ];
-> +
+## `nixpkgs-review` result
 
-Could you maybe add a short nixos test for this package and add them to a passthru here? This would help a lot when we have to test future updates.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-  passthru.tests = {
-    inherit (nixosTests) udp-over-tcp;
-  };
+Command: `nixpkgs-review pr 418826`
+Commit: `9df28494099473be099da418e4ef09d6d0a72d2b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- udp-over-tcp
+
+Tests succeed:
+```
+# nix-build -A nixosTests.udp-over-tcp
+(finished: cleanup, in 0.02 seconds)
+/nix/store/sn238w69q3jmap59018ylv6plvy1akvy-vm-test-run-udp-over-tcp
 ```

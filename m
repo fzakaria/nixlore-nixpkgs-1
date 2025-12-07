@@ -1,15 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] azure-sdk-for-cpp: init at various versions
-Date: Sun, 07 Dec 2025 22:34:18 +0000
-Message-ID: <348202.r3549621788@nixpkgs.nixlore.dev>
-In-Reply-To: <348202@nixpkgs.nixlore.dev>
-References: <348202@nixpkgs.nixlore.dev>
+Date: Sun, 07 Dec 2025 23:46:42 +0000
+Message-ID: <348202.rc2596711368@nixpkgs.nixlore.dev>
+In-Reply-To: <348202.rc2596372225@nixpkgs.nixlore.dev>
+References: <348202@nixpkgs.nixlore.dev> <348202.rc2596372225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#pullrequestreview-3549621788
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348202#discussion_r2596711368
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here are all the `moveToOutput` suggestions.
+> diff --git a/pkgs/development/libraries/azure-sdk-for-cpp/default.nix b/pkgs/development/libraries/azure-sdk-for-cpp/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +        license = lib.licenses.mit;
+> +        maintainers = [ lib.maintainers.tobim ];
+> +        platforms = lib.platforms.all;
+> +      };
+> +    }
+> +    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+> +      inherit apple-sdk;
+> +    }
+
+Thanks for the explanation. I moved it up now.

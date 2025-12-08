@@ -1,17 +1,15 @@
-From: "baizhu945" <baizhu945@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RuntimeError: The Secret Service daemon is neither running nor activatable through D-Bus
-Date: Mon, 08 Dec 2025 06:13:07 +0000
-Message-ID: <280203.c3625164706@nixpkgs.nixlore.dev>
-In-Reply-To: <280203@nixpkgs.nixlore.dev>
-References: <280203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-testing-small: 9.0-2025-02-21 -> 9.0-2026-01-08
+Date: Mon, 08 Dec 2025 06:55:54 +0000
+Message-ID: <280181.c3625294476@nixpkgs.nixlore.dev>
+In-Reply-To: <280181@nixpkgs.nixlore.dev>
+References: <280181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280203#issuecomment-3625164706
-X-GitHub-Login: baizhu945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280181#issuecomment-3625294476
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For those not wanting to run kwallet or _shudder_ gnome-keyring for testing, keepassxc has an easy secret service integration.
-
-Can you teach me how to fix it in details ? I encounter the same issue in Arch Linux. Thanks very much.
+https://github.com/NixOS/nixpkgs/pull/458106 should be merged first so this does not cause a conflict. That PR has been waiting long enough.

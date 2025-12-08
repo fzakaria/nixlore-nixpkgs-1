@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: cs50 (python package)
-Date: Sun, 07 Dec 2025 15:57:02 +0000
-Message-ID: <410233.closed.1765123022@nixpkgs.nixlore.dev>
-In-Reply-To: <410233@nixpkgs.nixlore.dev>
-References: <410233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: Add option for non-compressed 3D libraries
+Date: Mon, 08 Dec 2025 07:00:04 +0000
+Message-ID: <410513.c3625304260@nixpkgs.nixlore.dev>
+In-Reply-To: <410513@nixpkgs.nixlore.dev>
+References: <410513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410233
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410513#issuecomment-3625304260
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/460055

@@ -2,14 +2,14 @@ From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] karakeep: module tweaks and added module test
 Date: Tue, 09 Dec 2025 10:45:05 +0000
-Message-ID: <412414.c3631550069@nixpkgs.nixlore.dev>
+Message-ID: <412414.closed.1765277105@nixpkgs.nixlore.dev>
 In-Reply-To: <412414@nixpkgs.nixlore.dev>
 References: <412414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412414#issuecomment-3631550069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412414
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split out the tests to https://github.com/NixOS/nixpkgs/pull/469254, will split out some other changes if that merges.
+Closed without merging.

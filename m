@@ -1,15 +1,15 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Tue, 09 Dec 2025 15:44:30 +0000
-Message-ID: <376299.c3632939109@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 16:41:17 +0000
+Message-ID: <376299.c3633207801@nixpkgs.nixlore.dev>
 In-Reply-To: <376299@nixpkgs.nixlore.dev>
 References: <376299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#issuecomment-3632939109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#issuecomment-3633207801
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't work because it can't unpack the tar.
+Works but it will need improving, I need reviews.

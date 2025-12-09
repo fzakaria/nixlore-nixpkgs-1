@@ -1,32 +1,19 @@
-From: "seb26" <seb26@users.noreply.github.com>
+From: "reinux" <reinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Emergency mode needs to provide network access
-Date: Mon, 08 Dec 2025 18:37:18 +0000
-Message-ID: <295773.c3628512227@nixpkgs.nixlore.dev>
+Date: Tue, 09 Dec 2025 21:57:34 +0000
+Message-ID: <295773.c3634453376@nixpkgs.nixlore.dev>
 In-Reply-To: <295773@nixpkgs.nixlore.dev>
 References: <295773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295773#issuecomment-3628512227
-X-GitHub-Login: seb26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295773#issuecomment-3634453376
+X-GitHub-Login: reinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's quite disappointing when you make a remote change to a nixos system, but then during `nixos-rebuild switch` and the first reboot, it fails for a reason unknown at that time, and I can't reach it without KVM or physical access. 
+More broadly, low-budget open source projects seem to be plauged by a class of bugs which [will most certainly be catastrophic for a large number of people someday](https://github.com/home-assistant/core/issues/137787), but that no one wants to address because they aren't immediate concerns save for a small proportion of people who happen to be bit by it early.
 
-In these situations there are no clues during any of those earlier processes, such as during `nixos-rebuild build` or lint/validation, because of the nature of whatever the issue is.
+I imagine part of the problem is a result of resource constraints, but I think it's also a cultural issue where the churn in this industry is so fast that a lot of organizations have simply given up building anything to last.
 
-In my case a zfs disk is blocking boot and it forces nixos into emergency mode.
-
-(I am fairly certain that any other OS would just continue to boot... And of course there are systemd options to avoid the mount blocking... but still the point remains, unexpected blocking issues...)
-
-Once in emergency mode I can access a root shell to repair, where `ip link set up` and `ip addr add` are available to use.
-
-Which suggests that the emergency mode is capable of networking... Or at least the repair shell is...
-
-And good thing too, because if I make a change to /etc/nixos/*.nix in order to attempt resolution, a subsequent `nixos-rebuild build` may request HTTP packages from nixos.org!!
-
-I just wish that either:
-
-- the OS would continue to boot (but I think that's out of the scope of this) and implement the configuration's networking
-- the OS had an opinionated option to request DHCP when inside emergency mode
+As much as I'd like to, I simply cannot, in good conscience, use or recommend using nixos in production environments as long as this problem persists.

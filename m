@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Sun, 07 Dec 2025 22:39:46 +0000
-Message-ID: <391520.c3623647099@nixpkgs.nixlore.dev>
-In-Reply-To: <391520@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev>
+Subject: Re: Feat: support providing a secret file to frp service
+Date: Wed, 10 Dec 2025 22:16:54 +0000
+Message-ID: <391108.closed.1765405014@nixpkgs.nixlore.dev>
+In-Reply-To: <391108@nixpkgs.nixlore.dev>
+References: <391108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-3623647099
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391108
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now might be a good time to rebase/ attempt a merge if you have the time.
+Closed.

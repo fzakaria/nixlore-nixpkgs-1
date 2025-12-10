@@ -1,17 +1,25 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
-Date: Wed, 10 Dec 2025 11:38:30 +0000
-Message-ID: <267296.c3636672490@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 14:48:40 +0000
+Message-ID: <267296.r3562932374@nixpkgs.nixlore.dev>
 In-Reply-To: <267296@nixpkgs.nixlore.dev>
 References: <267296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#issuecomment-3636672490
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#pullrequestreview-3562932374
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if it's okay to backport this PR, especially after the `makeOverridablePythonAttrs` refactoring (https://github.com/NixOS/nixpkgs/pull/267296#discussion_r2452289710).
+Approved.
 
-It should fix `<pkg>.overridePythonAttrs` and enable split tests implemented with `<pkg>.overrideAttrs` due to `buildPythonPackage`'s lack of fixed-point attribute support. PR #469544 is an example of such pattern.
+> I wonder if it's okay to backport this PR
+
+I believe this should be fine to backport. It doesn't do anything too crazy.
+
+---
+
+Diff LGTM.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Wed, 10 Dec 2025 20:48:26 +0000
-Message-ID: <376299.rc2608163591@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.rc2607884065@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.rc2607884065@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 20:51:35 +0000
+Message-ID: <376299.rc2608171509@nixpkgs.nixlore.dev>
+In-Reply-To: <376299.rc2607879244@nixpkgs.nixlore.dev>
+References: <376299@nixpkgs.nixlore.dev> <376299.rc2607879244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2608163591
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2608171509
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cu/cup-docker/package.nix b/pkgs/by-name/cu/cup-docker/package.nix
 > @@ -20,36 +20,37 @@ let
 > [...]
-> +    bunDeps = bun.fetchDeps {
-> +      inherit (finalAttrs)
-> +        pname
-> +        version
-> +        src
-> +        sourceRoot
-> +        ;
-> +      hash = "sha256-CzQXdx2nLHHd9Fjiu4P5V5uFuhBkpzGyTBqhlLehtIw=";
+> -      substituteInPlace node_modules/.bin/{vite,tsc} \
+> -        --replace-fail "/usr/bin/env node" "${nodejs-slim_latest}/bin/node"
+> -      runHook postConfigure
+> -    '';
+> +
+>      buildPhase = ''
+>        runHook preBuild
+> +
 
-I built it on this (PR) branch so i wouldn't expect something changing on the nixpkgs side.
+The spaces are there for readability reasons. It's commonly throughout nixpkgs recently, which I don't have a specific reason to why we shouldn't use it.

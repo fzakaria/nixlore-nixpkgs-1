@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/urlwatch: init module
-Date: Wed, 10 Dec 2025 10:51:53 +0000
-Message-ID: <423275.rc2606168138@nixpkgs.nixlore.dev>
-In-Reply-To: <423275.patch.99ab16481b23@nixpkgs.nixlore.dev>
-References: <423275@nixpkgs.nixlore.dev> <423275.patch.99ab16481b23@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 10:52:08 +0000
+Message-ID: <423275.rc2606169103@nixpkgs.nixlore.dev>
+In-Reply-To: <423275.rc2606168138@nixpkgs.nixlore.dev>
+References: <423275@nixpkgs.nixlore.dev> <423275.rc2606168138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423275#discussion_r2606168138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423275#discussion_r2606169103
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      script = ''
 > +        ${lib.getExe cfg.package} --urls ${urlsFile} --config ${configurationFile} --cache $STATE_DIRECTORY/cache
 
-Would be cool to have the configuration also be able to be provided as a file, as it can contain credentials.
+Also would be cool to be able to override the cache location in case people want to use Redis.

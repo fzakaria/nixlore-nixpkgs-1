@@ -1,15 +1,27 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some applications in gnome-shell have black border when not maximized
-Date: Tue, 25 Nov 2025 21:01:52 +0000
-Message-ID: <353588.closed.1764104512@nixpkgs.nixlore.dev>
-In-Reply-To: <353588@nixpkgs.nixlore.dev>
-References: <353588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 1.7.7 -> 2.0.0
+Date: Wed, 10 Dec 2025 12:55:21 +0000
+Message-ID: <354002.rc2606559862@nixpkgs.nixlore.dev>
+In-Reply-To: <354002.rc1843846895@nixpkgs.nixlore.dev>
+References: <354002@nixpkgs.nixlore.dev> <354002.rc1843846895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353588
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354002#discussion_r2606559862
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ne/nerdctl/package.nix b/pkgs/by-name/ne/nerdctl/package.nix
+> @@ -54,7 +68,22 @@ buildGoModule rec {
+> [...]
+> +      "armv7l-linux"
+> +
+> +      "powerpc64le-linux"
+> +      "riscv64-linux"
+> +      "s390x-linux"
+> +
+> +      "x86_64-freebsd"
+> +    ];
+
+Those are tier 3 or tier 4 platforms and for applications we really do not care much about them.

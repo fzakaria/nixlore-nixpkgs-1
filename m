@@ -1,32 +1,21 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.consul: 1.1.0 -> 1.6.0, use fork from criteo
-Date: Wed, 10 Dec 2025 11:42:24 +0000
-Message-ID: <425021.c3636686584@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 11:50:16 +0000
+Message-ID: <425021.r3562168686@nixpkgs.nixlore.dev>
 In-Reply-To: <425021@nixpkgs.nixlore.dev>
 References: <425021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425021#issuecomment-3636686584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425021#pullrequestreview-3562168686
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Please let me know if it is preferred to just deprecate consul and make a new py-consul pkg (the upstream name) instead of switching the existing (but dead) pkg. The python package would still be imported as consul.
 
-Command: `nixpkgs-review pr 425021`
-Commit: `0b6d34a718e8ca39244ca3c87438b05820c730c9`
+I think this is the preferred method if the name and branding is very similar, judging from previous switch-to-fork merges. It is still referenced by `python3Packages.consul`, so no need to add rename aliases.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- patroni
-- patroni.dist
-- python312Packages.consul
-- python312Packages.consul.dist
-- python313Packages.consul
-- python313Packages.consul.dist
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

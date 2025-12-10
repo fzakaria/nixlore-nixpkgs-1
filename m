@@ -1,13 +1,13 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Wed, 10 Dec 2025 20:43:52 +0000
-Message-ID: <376299.rc2608152486@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 20:48:26 +0000
+Message-ID: <376299.rc2608163591@nixpkgs.nixlore.dev>
 In-Reply-To: <376299.rc2607884065@nixpkgs.nixlore.dev>
 References: <376299@nixpkgs.nixlore.dev> <376299.rc2607884065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2608152486
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2608163591
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ;
 > +      hash = "sha256-CzQXdx2nLHHd9Fjiu4P5V5uFuhBkpzGyTBqhlLehtIw=";
 
-It should be reproducible as it's a tar unless some dependency changed the tar?
-
-CC @getchoo
+I built it on this (PR) branch so i wouldn't expect something changing on the nixpkgs side.

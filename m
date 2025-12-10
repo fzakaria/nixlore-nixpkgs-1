@@ -1,15 +1,21 @@
-From: "Peter3579" <Peter3579@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slycot: init at 0.7.0
-Date: Mon, 08 Dec 2025 09:01:47 +0000
-Message-ID: <421765.c3625779701@nixpkgs.nixlore.dev>
-In-Reply-To: <421765@nixpkgs.nixlore.dev>
-References: <421765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-sysinfo: init at 0-unstable-2025-07-05
+Date: Wed, 10 Dec 2025 11:18:15 +0000
+Message-ID: <422047.r3562040566@nixpkgs.nixlore.dev>
+In-Reply-To: <422047@nixpkgs.nixlore.dev>
+References: <422047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#issuecomment-3625779701
-X-GitHub-Login: Peter3579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422047#pullrequestreview-3562040566
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone with label permissions add `needs-reviewer`? Anybody willing to review this Python package?
+Approved.
+
+Thanks!
+
+Builds fine and diff looks good.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

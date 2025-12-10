@@ -1,15 +1,29 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Wed, 10 Dec 2025 19:05:27 +0000
-Message-ID: <376299.r3564078900@nixpkgs.nixlore.dev>
-In-Reply-To: <376299@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 20:43:52 +0000
+Message-ID: <376299.rc2608152486@nixpkgs.nixlore.dev>
+In-Reply-To: <376299.rc2607884065@nixpkgs.nixlore.dev>
+References: <376299@nixpkgs.nixlore.dev> <376299.rc2607884065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#pullrequestreview-3564078900
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2608152486
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/cu/cup-docker/package.nix b/pkgs/by-name/cu/cup-docker/package.nix
+> @@ -20,36 +20,37 @@ let
+> [...]
+> +    bunDeps = bun.fetchDeps {
+> +      inherit (finalAttrs)
+> +        pname
+> +        version
+> +        src
+> +        sourceRoot
+> +        ;
+> +      hash = "sha256-CzQXdx2nLHHd9Fjiu4P5V5uFuhBkpzGyTBqhlLehtIw=";
+
+It should be reproducible as it's a tar unless some dependency changed the tar?
+
+CC @getchoo

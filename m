@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/udev: verify udev rules with udevadm
-Date: Tue, 09 Dec 2025 18:58:42 +0000
-Message-ID: <406284.c3633814186@nixpkgs.nixlore.dev>
-In-Reply-To: <406284@nixpkgs.nixlore.dev>
-References: <406284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/windowManager.*: remove with lib, add package option
+Date: Wed, 10 Dec 2025 16:11:59 +0000
+Message-ID: <406398.c3637852874@nixpkgs.nixlore.dev>
+In-Reply-To: <406398@nixpkgs.nixlore.dev>
+References: <406398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406284#issuecomment-3633814186
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406398#issuecomment-3637852874
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/udev-regression-recommended-way-for-udev-rules/73061/3
+although not a good idea, Xmonad and Ragnar already had package options :see_no_evil: yall 3 were just the only maintainers among these

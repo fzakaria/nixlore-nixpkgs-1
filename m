@@ -1,15 +1,21 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] copyparty: init at 1.18.0
-Date: Wed, 03 Dec 2025 08:53:44 +0000
-Message-ID: <422127.closed.1764752024@nixpkgs.nixlore.dev>
-In-Reply-To: <422127@nixpkgs.nixlore.dev>
-References: <422127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-weather: init at 0-unstable-2025-08-23
+Date: Wed, 10 Dec 2025 11:14:02 +0000
+Message-ID: <422056.r3562026141@nixpkgs.nixlore.dev>
+In-Reply-To: <422056@nixpkgs.nixlore.dev>
+References: <422056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422127
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422056#pullrequestreview-3562026141
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Thanks!
+
+Builds fine and diff looks good (basically identical to other cosmic applets).
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

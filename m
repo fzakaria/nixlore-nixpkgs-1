@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "boldandbusted" <boldandbusted@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tshock: 5.2.3 -> 5.2.4
-Date: Mon, 08 Dec 2025 20:34:08 +0000
-Message-ID: <416460.merged.1765226048@nixpkgs.nixlore.dev>
-In-Reply-To: <416460@nixpkgs.nixlore.dev>
-References: <416460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_streamcontroller_1.5.0-beta.8_=E2=86=92_1.5?= =?utf-8?q?.0-beta.11?=
+Date: Wed, 10 Dec 2025 04:17:04 +0000
+Message-ID: <416461.c3635307437@nixpkgs.nixlore.dev>
+In-Reply-To: <416461@nixpkgs.nixlore.dev>
+References: <416461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416460
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416461#issuecomment-3635307437
+X-GitHub-Login: boldandbusted
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f90900fdfb294e66f7c4ef71437e0961fa2018a4.
+streamcontroller-1.5.0-beta.12 is out. (see https://github.com/StreamController/StreamController/releases/tag/1.5.0-beta.12) Thanks! :)

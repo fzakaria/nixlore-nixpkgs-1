@@ -1,21 +1,15 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cosmic-ext-applet-weather: init at 0-unstable-2025-08-23
-Date: Wed, 10 Dec 2025 11:14:02 +0000
-Message-ID: <422056.r3562026141@nixpkgs.nixlore.dev>
+Date: Wed, 10 Dec 2025 11:19:13 +0000
+Message-ID: <422056.merged.1765365553@nixpkgs.nixlore.dev>
 In-Reply-To: <422056@nixpkgs.nixlore.dev>
 References: <422056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422056#pullrequestreview-3562026141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422056
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Builds fine and diff looks good (basically identical to other cosmic applets).
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into master as bf81c85398c19eb53b79e54514cb31f59f15e235.

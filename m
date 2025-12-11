@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromGitHub: use passthru instead of // to support overrideAttrs
-Date: Fri, 28 Nov 2025 11:13:17 +0000
-Message-ID: <370418.closed.1764328397@nixpkgs.nixlore.dev>
-In-Reply-To: <370418@nixpkgs.nixlore.dev>
-References: <370418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speakeasy-cli: init at 1.5.0
+Date: Thu, 11 Dec 2025 15:29:34 +0000
+Message-ID: <370293.closed.1765466974@nixpkgs.nixlore.dev>
+In-Reply-To: <370293@nixpkgs.nixlore.dev>
+References: <370293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370418
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370293
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

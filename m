@@ -1,17 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] supercollider: build with wayland; various cleanup
-Date: Mon, 08 Dec 2025 23:47:00 +0000
-Message-ID: <406662.c3629524864@nixpkgs.nixlore.dev>
-In-Reply-To: <406662@nixpkgs.nixlore.dev>
-References: <406662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Thu, 11 Dec 2025 07:10:49 +0000
+Message-ID: <406725.c3640557942@nixpkgs.nixlore.dev>
+In-Reply-To: <406725@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406662#issuecomment-3629524864
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-3640557942
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've merged a previous Pr that added wyaland support already (https://github.com/NixOS/nixpkgs/pull/462061) but if you can rebase this to pass CI, I could merge.
+> What are the blockers/status of this project? Could a minimal viable version be shipped soon?
 
-Note there is also an upgrade going on https://github.com/NixOS/nixpkgs/pull/462565
+yeah it seems to have found itself lodged in "ready for review" for quite some time now..
+
+in the meantime I intend to update it with latest changes from NordVPN sometime next week. thank you everyone for your patience.

@@ -1,15 +1,26 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/onlyoffice: add wopi setting
-Date: Wed, 10 Dec 2025 14:50:02 +0000
-Message-ID: <417590.c3637452295@nixpkgs.nixlore.dev>
-In-Reply-To: <417590@nixpkgs.nixlore.dev>
-References: <417590@nixpkgs.nixlore.dev>
+Date: Thu, 11 Dec 2025 12:48:38 +0000
+Message-ID: <417590.rc2610462323@nixpkgs.nixlore.dev>
+In-Reply-To: <417590.rc2594669059@nixpkgs.nixlore.dev>
+References: <417590@nixpkgs.nixlore.dev> <417590.rc2594669059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417590#issuecomment-3637452295
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417590#discussion_r2610462323
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think a `git rebase origin/nixos-unstable` of the `issue-417587` branch and then a `push -u -f` should do it
+> diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+> @@ -80,6 +80,8 @@ in
+>        default = "amqp://guest:guest@localhost:5672";
+>        description = "The Rabbitmq in amqp URI style OnlyOffice should connect to.";
+>      };
+> +
+> +    wopi = lib.mkEnableOption "Enable WOPI support";
+
+```suggestion
+    wopi = lib.mkEnableOption "WOPI support";
+```
+mkEnableOption already prepends `Whether to enable`

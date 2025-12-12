@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 1.7.7 -> 2.0.0
-Date: Wed, 10 Dec 2025 15:14:41 +0000
-Message-ID: <354002.closed.1765379681@nixpkgs.nixlore.dev>
-In-Reply-To: <354002@nixpkgs.nixlore.dev>
-References: <354002@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages311.bugwarrior not working
+Date: Fri, 12 Dec 2025 03:41:27 +0000
+Message-ID: <353713.closed.1765510887@nixpkgs.nixlore.dev>
+In-Reply-To: <353713@nixpkgs.nixlore.dev>
+References: <353713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354002
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353713
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

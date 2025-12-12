@@ -1,13 +1,13 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Fri, 12 Dec 2025 09:33:29 +0000
-Message-ID: <376299.rc2613552970@nixpkgs.nixlore.dev>
+Date: Fri, 12 Dec 2025 10:00:33 +0000
+Message-ID: <376299.rc2613634623@nixpkgs.nixlore.dev>
 In-Reply-To: <376299.rc2607884065@nixpkgs.nixlore.dev>
 References: <376299@nixpkgs.nixlore.dev> <376299.rc2607884065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2613552970
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2613634623
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        ;
 > +      hash = "sha256-CzQXdx2nLHHd9Fjiu4P5V5uFuhBkpzGyTBqhlLehtIw=";
 
-Your `tar` invocation *is* reproducible. I'd bet the issue is that whatever you're feeding into tar (the result of calling `bun install ...`) is *not* always the same thing.
+> Your `tar` invocation _is_ reproducible. I'd bet the issue is that whatever you're feeding into tar (the result of calling `bun install ...`) is _not_ always the same thing.
+
+It should be as it freezes the lockfile so I am a bit confused.

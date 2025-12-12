@@ -1,15 +1,16 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `<pkg>.overridePythonAttrs` doesn't work together with `<pkg>.overrideAttrs`
-Date: Wed, 10 Dec 2025 19:12:04 +0000
-Message-ID: <267293.closed.1765393924@nixpkgs.nixlore.dev>
-In-Reply-To: <267293@nixpkgs.nixlore.dev>
-References: <267293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
+Date: Fri, 12 Dec 2025 08:29:14 +0000
+Message-ID: <267296.c3645465101@nixpkgs.nixlore.dev>
+In-Reply-To: <267296@nixpkgs.nixlore.dev>
+References: <267296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267293
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#issuecomment-3645465101
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-25.11`:
+- #470091

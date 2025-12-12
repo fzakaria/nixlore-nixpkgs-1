@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vimPlugins.nvim-treesitter.tests.check-queries
-Date: Wed, 05 Nov 2025 21:57:02 +0000
-Message-ID: <333372.closed.1762379822@nixpkgs.nixlore.dev>
-In-Reply-To: <333372@nixpkgs.nixlore.dev>
-References: <333372@nixpkgs.nixlore.dev>
+Subject: Re: vulkan-cts: --deqp-vk-library-path=... unreliable (sensitive to LD_LIBRARY_PATH).
+Date: Fri, 12 Dec 2025 11:58:01 +0000
+Message-ID: <333523.c3646191500@nixpkgs.nixlore.dev>
+In-Reply-To: <333523@nixpkgs.nixlore.dev>
+References: <333523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333372
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333523#issuecomment-3646191500
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed in #459433

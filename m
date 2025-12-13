@@ -1,15 +1,15 @@
-From: "Squawkykaka" <Squawkykaka@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: add ensureUsers.*.passwordFile option
-Date: Wed, 26 Nov 2025 23:44:12 +0000
-Message-ID: <326306.c3583561717@nixpkgs.nixlore.dev>
-In-Reply-To: <326306@nixpkgs.nixlore.dev>
-References: <326306@nixpkgs.nixlore.dev>
+Subject: Re: .NET 6/7 are EOL
+Date: Sat, 13 Dec 2025 19:46:59 +0000
+Message-ID: <326335.c3649748528@nixpkgs.nixlore.dev>
+In-Reply-To: <326335@nixpkgs.nixlore.dev>
+References: <326335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326306#issuecomment-3583561717
-X-GitHub-Login: Squawkykaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326335#issuecomment-3649748528
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there an update on this? or has this effort been discontinued?
+@gepbird https://github.com/NixOS/nixpkgs/pull/470522

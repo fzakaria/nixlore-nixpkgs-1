@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "crasm" <crasm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] asio: 1.24.0 -> 1.36.0
-Date: Fri, 05 Dec 2025 12:03:03 +0000
-Message-ID: <414478.c3616609987@nixpkgs.nixlore.dev>
-In-Reply-To: <414478@nixpkgs.nixlore.dev>
-References: <414478@nixpkgs.nixlore.dev>
+Subject: Re: util-linux: X-mount.subdir option causing errors in stage-1 and systemd-remount-fs
+Date: Sat, 13 Dec 2025 02:37:56 +0000
+Message-ID: <414402.c3648782202@nixpkgs.nixlore.dev>
+In-Reply-To: <414402@nixpkgs.nixlore.dev>
+References: <414402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414478#issuecomment-3616609987
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414402#issuecomment-3648782202
+X-GitHub-Login: crasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3Q
+I believe this is resolved now. I’ve been mounting a bcachefs impermanence setup with X-mount.subdir subvolumes on nixos-unstable.

@@ -1,29 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
-Date: Thu, 11 Dec 2025 06:23:42 +0000
-Message-ID: <394621.rc2609331916@nixpkgs.nixlore.dev>
-In-Reply-To: <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
-References: <394621@nixpkgs.nixlore.dev> <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamcmd: support x86_64-darwin
+Date: Sat, 13 Dec 2025 02:01:54 +0000
+Message-ID: <394695.r3574081481@nixpkgs.nixlore.dev>
+In-Reply-To: <394695@nixpkgs.nixlore.dev>
+References: <394695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2609331916
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394695#pullrequestreview-3574081481
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/spliit.nix b/nixos/modules/services/web-apps/spliit.nix
-> @@ -0,0 +1,223 @@
-> [...]
-> +      ];
-> +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        StateDirectory = "spliit";
-> +        ExecStart = lib.getExe cfg.package;
-> +        Restart = "always";
-> +        LoadCredential = lib.optional (cfg.environmentFile != null) "${cfg.environmentFile}";
+Approved.
 
-```suggestion
-        EnvironmentFile = cfg.environmentFile;
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

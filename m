@@ -1,13 +1,13 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sane-backends: 1.2.1 -> 1.3.1
-Date: Thu, 11 Dec 2025 15:02:55 +0000
-Message-ID: <328459.rc2610940399@nixpkgs.nixlore.dev>
+Date: Sun, 14 Dec 2025 17:25:27 +0000
+Message-ID: <328459.rc2617343342@nixpkgs.nixlore.dev>
 In-Reply-To: <328459.rc1690322885@nixpkgs.nixlore.dev>
 References: <328459@nixpkgs.nixlore.dev> <328459.rc1690322885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328459#discussion_r2610940399
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328459#discussion_r2617343342
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +    # Do not create lock dir in install phase
 > +    sed -i '/^install-lockpath:/!b;n;c\       # pass' backend/Makefile.am
 
-@onny @symphorien Short ping to figure out what the `!b;n;c\` does.
+experimentally it removes the line following install-lockpath
+
+```
+$  echo $'context\ninstall-lockpath: dependency\n\trule\ncontext' | sed '/^install-lockpath:/!b;n;c\ '
+context
+install-lockpath: dependency
+ 
+context
+```

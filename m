@@ -1,15 +1,15 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ipa: fix proper hostname handling
-Date: Fri, 14 Nov 2025 18:05:50 +0000
-Message-ID: <274560.closed.1763143550@nixpkgs.nixlore.dev>
-In-Reply-To: <274560@nixpkgs.nixlore.dev>
-References: <274560@nixpkgs.nixlore.dev>
+Subject: Re: Add more thumbnailers to GNOME
+Date: Sun, 14 Dec 2025 04:45:51 +0000
+Message-ID: <275046.closed.1765687551@nixpkgs.nixlore.dev>
+In-Reply-To: <275046@nixpkgs.nixlore.dev>
+References: <275046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274560
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275046
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

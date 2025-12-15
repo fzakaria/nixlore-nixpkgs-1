@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmp-library: init at 3.0.0
-Date: Thu, 11 Dec 2025 01:28:44 +0000
-Message-ID: <405747.closed.1765416524@nixpkgs.nixlore.dev>
-In-Reply-To: <405747@nixpkgs.nixlore.dev>
-References: <405747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dangerzone: init at 0.9.1
+Date: Mon, 15 Dec 2025 16:14:22 +0000
+Message-ID: <405920.c3656477890@nixpkgs.nixlore.dev>
+In-Reply-To: <405920@nixpkgs.nixlore.dev>
+References: <405920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405747
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405920#issuecomment-3656477890
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I don't currently have the time to make progress on this PR. Upstream seems happy to collaborate with anyone who does; please coordinate on the upstream issue: https://github.com/freedomofpress/dangerzone/issues/1372

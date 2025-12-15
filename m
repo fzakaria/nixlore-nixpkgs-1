@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] compiler-rt: enable build of libatomic
-Date: Mon, 15 Dec 2025 10:17:05 +0000
-Message-ID: <398520.c3654853847@nixpkgs.nixlore.dev>
+Date: Mon, 15 Dec 2025 10:35:47 +0000
+Message-ID: <398520.c3654932053@nixpkgs.nixlore.dev>
 In-Reply-To: <398520@nixpkgs.nixlore.dev>
 References: <398520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398520#issuecomment-3654853847
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398520#issuecomment-3654932053
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think this is a good idea. Can I do anything to help?
+Open a new PR with the comments addressed and the merge conflict fixed?

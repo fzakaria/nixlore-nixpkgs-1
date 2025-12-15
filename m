@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/etc: don't recurse into /etc to cleanup symlinks
-Date: Thu, 02 Oct 2025 21:37:41 +0000
-Message-ID: <314192.c3363238869@nixpkgs.nixlore.dev>
-In-Reply-To: <314192@nixpkgs.nixlore.dev>
-References: <314192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] qobuz-downloader: init at 1.0.32
+Date: Mon, 15 Dec 2025 17:14:03 +0000
+Message-ID: <314416.closed.1765818843@nixpkgs.nixlore.dev>
+In-Reply-To: <314416@nixpkgs.nixlore.dev>
+References: <314416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314192#issuecomment-3363238869
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314416
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First off, there's no concrete plans to change the default for now.
-
-But yes, we would need to think about what to do with such issues.
+Closed without merging.

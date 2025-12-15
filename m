@@ -1,48 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cli-tips: 0-unstable-2025-02-03 -> 0-unstable-2025-06-13
-Date: Wed, 10 Dec 2025 09:42:45 +0000
-Message-ID: <420560.c3636209934@nixpkgs.nixlore.dev>
-In-Reply-To: <420560@nixpkgs.nixlore.dev>
-References: <420560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-qmljs: init
+Date: Mon, 15 Dec 2025 22:06:18 +0000
+Message-ID: <420833.c3657804879@nixpkgs.nixlore.dev>
+In-Reply-To: <420833@nixpkgs.nixlore.dev>
+References: <420833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420560#issuecomment-3636209934
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420833#issuecomment-3657804879
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 420560`
-Commit: `05fa4107175fd712cf4b13083024f80c0db06dae`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cli-tips
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cli-tips
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cli-tips
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cli-tips
+planning to merge https://github.com/NixOS/nixpkgs/pull/408414 first, then this one.

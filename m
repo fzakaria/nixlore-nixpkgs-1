@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] versionCheckHook: Default `versionCheckProgram` to `mainProgram`
-Date: Mon, 01 Dec 2025 17:33:44 +0000
-Message-ID: <412768.c3597918523@nixpkgs.nixlore.dev>
-In-Reply-To: <412768@nixpkgs.nixlore.dev>
-References: <412768@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rocm_6.3.3_=E2=86=92_6.4.1?=
+Date: Mon, 15 Dec 2025 02:24:38 +0000
+Message-ID: <412640.c3652634192@nixpkgs.nixlore.dev>
+In-Reply-To: <412640@nixpkgs.nixlore.dev>
+References: <412640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412768#issuecomment-3597918523
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412640#issuecomment-3652634192
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/430810 is there for people to pick up if they would like to move to `mainProgram` being outside of `meta`, FWIW.
+Closing because it seems resolved.

@@ -1,18 +1,36 @@
-From: "ahydronous" <ahydronous@users.noreply.github.com>
+From: "kolypto" <kolypto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document: The behavior of `NIXOS_OZONE_WL` is a bit unnatural and undocumented
-Date: Thu, 02 Oct 2025 14:18:16 +0000
-Message-ID: <291051.c3361436312@nixpkgs.nixlore.dev>
-In-Reply-To: <291051@nixpkgs.nixlore.dev>
-References: <291051@nixpkgs.nixlore.dev>
+Subject: Re: pcscd NOT authorized for action: access_pcsc
+Date: Mon, 15 Dec 2025 23:47:05 +0000
+Message-ID: <290926.c3658072634@nixpkgs.nixlore.dev>
+In-Reply-To: <290926@nixpkgs.nixlore.dev>
+References: <290926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291051#issuecomment-3361436312
-X-GitHub-Login: ahydronous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290926#issuecomment-3658072634
+X-GitHub-Login: kolypto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`WAYLAND_DISPLAY` should automatically be set/exported to your env variables by your compositor.
-You can check this with `env | grep -i "wayland_display"`, which will usually be `WAYLAND_DISPLAY=wayland-0`.
+Solution:
 
-Presumably, the checking for this env variable being set is done so that if you launch into an X11 session with your config but have `NIXOS_OZONE_WL=1`, you don't have applications erroneously trying to launch with Wayland context.
+Save this to `/etc/polkit-1/rules.d/99-pcscd.rules`:
+
+```
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.debian.pcsc-lite.access_card") {
+        return polkit.Result.YES;
+    }
+});
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.debian.pcsc-lite.access_pcsc") {
+        return polkit.Result.YES;
+    }
+});
+```
+
+And restart polkit:
+
+```console
+$ systemctl restart polkit.service
+```

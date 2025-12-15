@@ -1,15 +1,15 @@
-From: "NicolaiRuckel" <NicolaiRuckel@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonvpn-gui: issues connecting to VPN regardless of protocal.
-Date: Sat, 06 Dec 2025 21:51:23 +0000
-Message-ID: <425431.c3621266521@nixpkgs.nixlore.dev>
-In-Reply-To: <425431@nixpkgs.nixlore.dev>
-References: <425431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.25.6 -> 0.25.9
+Date: Mon, 15 Dec 2025 15:48:08 +0000
+Message-ID: <425361.c3656353619@nixpkgs.nixlore.dev>
+In-Reply-To: <425361@nixpkgs.nixlore.dev>
+References: <425361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425431#issuecomment-3621266521
-X-GitHub-Login: NicolaiRuckel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425361#issuecomment-3656353619
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I had the same problem and adding the Networkmanager plugin helped me as well at least for the OpenVPN options. Is there a way to make it work for Wireguard as well?
+Superseded by #439337.

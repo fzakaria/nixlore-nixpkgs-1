@@ -1,13 +1,13 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocm_6.3.3_=E2=86=92_6.4.1?=
-Date: Mon, 15 Dec 2025 02:24:38 +0000
-Message-ID: <412640.closed.1765765478@nixpkgs.nixlore.dev>
-In-Reply-To: <412640@nixpkgs.nixlore.dev>
-References: <412640@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.plugins: Why was pycharm-community removed from all the plugins in plugins.json?
+Date: Mon, 15 Dec 2025 10:17:21 +0000
+Message-ID: <412715.closed.1765793841@nixpkgs.nixlore.dev>
+In-Reply-To: <412715@nixpkgs.nixlore.dev>
+References: <412715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412640
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412715
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

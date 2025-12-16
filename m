@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: Add `withJava` option
-Date: Sat, 13 Dec 2025 01:40:58 +0000
-Message-ID: <371883.merged.1765590058@nixpkgs.nixlore.dev>
-In-Reply-To: <371883@nixpkgs.nixlore.dev>
-References: <371883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wifiman: init at 1.2.8
+Date: Tue, 16 Dec 2025 07:07:43 +0000
+Message-ID: <371556.c3659129637@nixpkgs.nixlore.dev>
+In-Reply-To: <371556@nixpkgs.nixlore.dev>
+References: <371556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371883
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371556#issuecomment-3659129637
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe2f6f8baa15665f5fb38e99e13ae438c925b6d6.
+Update: 1.2.8 has officially released.
+
+https://community.ui.com/releases/WiFiman-Desktop-1-2-8/a461e7ac-9472-4228-b451-a6b0a02c345d

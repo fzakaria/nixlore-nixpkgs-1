@@ -1,27 +1,22 @@
-From: "js6pak" <js6pak@users.noreply.github.com>
+From: "matkijahenkilo" <matkijahenkilo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gpu-screen-recorder-ui: init at 1.12.2
-Date: Mon, 10 Nov 2025 21:01:10 +0000
-Message-ID: <369574.rc2511957347@nixpkgs.nixlore.dev>
-In-Reply-To: <369574.rc2403892539@nixpkgs.nixlore.dev>
-References: <369574@nixpkgs.nixlore.dev> <369574.rc2403892539@nixpkgs.nixlore.dev>
+Date: Tue, 16 Dec 2025 22:00:07 +0000
+Message-ID: <369574.c3662597347@nixpkgs.nixlore.dev>
+In-Reply-To: <369574@nixpkgs.nixlore.dev>
+References: <369574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#discussion_r2511957347
-X-GitHub-Login: js6pak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#issuecomment-3662597347
+X-GitHub-Login: matkijahenkilo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gpu-screen-recorder-ui.nix b/nixos/modules/programs/gpu-screen-recorder-ui.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  cfg = config.programs.gpu-screen-recorder-ui;
-> +  package = cfg.package.override {
-> +    inherit (config.security) wrapperDir;
-> +  };
-> +in
-> +{
-> +  options = {
-> +    programs.gpu-screen-recorder-ui = {
+The NIXOS_OZONE_WL variable has some weird interactions with this package, it seems.
+when setting it to true for the session or an specific application like Discord, it disables the possibility of writing anything in text boxes, it's just possible to erase what's inside of it already. When noting using this variable at all, GSR-UI works without any issues. Also dunno if it's of great relevance but the cursor also duplicates
 
-Current `programs.gpu-screen-recorder`/`programs.gpu-screen-recorder-ui` modules are really only for the setuid wrappers, so an alternative frontend wouldn't have a reason to reuse it. Like in my mind, what you are suggesting would be akin to adding a `programs.ffmpeg.{vlc,mpv}.enable`.
+(running this on kde plasma wayland, GSR 5.8.1, GSR-UI 1.8.0)
+
+https://github.com/user-attachments/assets/461132df-3671-46cd-90f5-c1f743c945f5
+
+I absolutely love this program, thank you for packaging it!

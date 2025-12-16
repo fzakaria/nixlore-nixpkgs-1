@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312.pkgs.gensim
-Date: Tue, 02 Dec 2025 20:50:13 +0000
-Message-ID: <352593.closed.1764708613@nixpkgs.nixlore.dev>
-In-Reply-To: <352593@nixpkgs.nixlore.dev>
-References: <352593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pymupdf: bundle `mupdf` package
+Date: Tue, 16 Dec 2025 18:30:57 +0000
+Message-ID: <352845.c3661868498@nixpkgs.nixlore.dev>
+In-Reply-To: <352845@nixpkgs.nixlore.dev>
+References: <352845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352593
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352845#issuecomment-3661868498
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I can't mark it as draft, so closing this as an alternative fix was made. see https://github.com/NixOS/nixpkgs/pull/412508 (ref https://github.com/NixOS/nixpkgs/issues/332384#issuecomment-3661844630)
+
+do re-open if something can still be improved.

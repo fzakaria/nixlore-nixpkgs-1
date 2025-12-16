@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sowdowdow" <sowdowdow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/stalwart-mail: systemd service conflicts with postfix
-Date: Wed, 03 Dec 2025 02:25:02 +0000
-Message-ID: <405233.closed.1764728702@nixpkgs.nixlore.dev>
-In-Reply-To: <405233@nixpkgs.nixlore.dev>
-References: <405233@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_synology-drive-client_3.5.1-16101_=E2=86=92?= =?utf-8?q?_3.5.2-16111?=
+Date: Tue, 16 Dec 2025 11:36:59 +0000
+Message-ID: <405152.c3660096433@nixpkgs.nixlore.dev>
+In-Reply-To: <405152@nixpkgs.nixlore.dev>
+References: <405152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405233
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405152#issuecomment-3660096433
+X-GitHub-Login: sowdowdow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What about the [4.0.1-17885](https://www.synology.com/en-uk/releaseNote/SynologyDriveClient) release ?

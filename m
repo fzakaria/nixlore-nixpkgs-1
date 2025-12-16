@@ -1,15 +1,17 @@
-From: "redianthus" <redianthus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ocamlPackages.awa: 0.5.1 -> 0.5.2
-Date: Mon, 08 Dec 2025 15:21:20 +0000
-Message-ID: <414639.closed.1765207280@nixpkgs.nixlore.dev>
-In-Reply-To: <414639@nixpkgs.nixlore.dev>
-References: <414639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/kutt: init module
+Date: Tue, 16 Dec 2025 00:20:29 +0000
+Message-ID: <415055.c3658139759@nixpkgs.nixlore.dev>
+In-Reply-To: <415055@nixpkgs.nixlore.dev>
+References: <415055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414639
-X-GitHub-Login: redianthus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415055#issuecomment-3658139759
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6170

@@ -1,19 +1,21 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.streaming-form-data: 1.13.0 -> 1.19.1
-Date: Sat, 13 Dec 2025 17:40:35 +0000
-Message-ID: <415656.r3574488046@nixpkgs.nixlore.dev>
-In-Reply-To: <415656@nixpkgs.nixlore.dev>
-References: <415656@nixpkgs.nixlore.dev>
+Subject: Re: tree-sitter: remove C++ support for external scanners
+Date: Wed, 17 Dec 2025 18:54:41 +0000
+Message-ID: <415851.c3666720797@nixpkgs.nixlore.dev>
+In-Reply-To: <415851@nixpkgs.nixlore.dev>
+References: <415851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415656#pullrequestreview-3574488046
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415851#issuecomment-3666720797
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Vue (ikatyang/tree-sitter-vue/91fe2754796cd8fba5f229505a23fa08f3546c06), still exists in current release.
 
-LGTM
+https://github.com/tree-sitter-grammars/tree-sitter-vue is a fork of this one, and is the Vue grammar nvim-treesitter uses. The forked version no longer has the C++ scanner!
 
-Reviewed-by: zhaofengli <zhaofengli@users.noreply.github.com>
+~~Same with https://github.com/tree-sitter-grammars/tree-sitter-yaml, also a fork of the original and no more C++ scanner.~~ **Edit:** Looks like this one has already happened in #441864!
+
+That makes updating the HCL grammar and updating Neorg _upstream_ the remaining issues?

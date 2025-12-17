@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zelda64recomp: init at 1.2.2
-Date: Thu, 11 Dec 2025 02:38:59 +0000
-Message-ID: <313013.merged.1765420739@nixpkgs.nixlore.dev>
-In-Reply-To: <313013@nixpkgs.nixlore.dev>
-References: <313013@nixpkgs.nixlore.dev>
+Subject: Re: Missing package license on unstable: cudaPackages.* are now unfree
+Date: Wed, 17 Dec 2025 01:10:13 +0000
+Message-ID: <312766.c3663127070@nixpkgs.nixlore.dev>
+In-Reply-To: <312766@nixpkgs.nixlore.dev>
+References: <312766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313013
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312766#issuecomment-3663127070
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e058e0965fa55f90a3c8d48c9469d53055ad5ec.
+As part of #437723, the redistributable packages now use licenses from `_cuda.lib.licenses`: https://github.com/NixOS/nixpkgs/blob/ecfbac72895306f54ac6c597e82b98f6d1f55de0/pkgs/development/cuda-modules/_cuda/lib/licenses.nix. You can try adding them to `config.allowlistedLicenses`.

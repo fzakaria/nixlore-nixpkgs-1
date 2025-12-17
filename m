@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: crowdsec firewall bouncer
-Date: Sun, 02 Nov 2025 16:59:12 +0000
-Message-ID: <358457.closed.1762102752@nixpkgs.nixlore.dev>
-In-Reply-To: <358457@nixpkgs.nixlore.dev>
-References: <358457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: new registries.settings option, deprecate others
+Date: Wed, 17 Dec 2025 21:27:17 +0000
+Message-ID: <358180.c3667258404@nixpkgs.nixlore.dev>
+In-Reply-To: <358180@nixpkgs.nixlore.dev>
+References: <358180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358457
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358180#issuecomment-3667258404
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've rebased, and migrated the release notes to 26.05. @NixOS/podman can I ask you to review, when you have time?

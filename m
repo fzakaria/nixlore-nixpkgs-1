@@ -1,23 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unwritten style guides should be written
-Date: Fri, 12 Dec 2025 23:03:21 +0000
-Message-ID: <387072.c3648445764@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 06:48:57 +0000
+Message-ID: <387072.c3663908547@nixpkgs.nixlore.dev>
 In-Reply-To: <387072@nixpkgs.nixlore.dev>
 References: <387072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-3648445764
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-3663908547
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Using lint-staged fixes this.
-> 
-> How? Is this something we could implement in treefmt itself?
+> That is where the speed-up comes from: only running treefmt on the changed files.
 
-`treefmt` (without arguments) runs the configured formatters on the entire tree, unless it's cached. The way that I have it set up, `lint-staged` ends up running a command like `treefmt -- pkgs/by-name/fo/foo/package.nix nixos/modules/programs/foo.nix`, i.e., it only runs the formatters on the changed files.
-
-That is where the speed-up comes from: only running treefmt on the changed files. For first-time contributors, there's nothing that can be done on on treefmt's side to improve this: there is no way to cache if it hasn't been run.
-
-For worktrees, perhaps something could be done? I think making the cache global and solely content-addressed (i.e. make the path of the file being checked irrelevant) would do it. But I'm sure there'd be a performance tradeoff there.
+that's exactly how pre-commit (or its rewrite prek) works. the only moment of caution would be not to use `treefmt-nix`'s check, because it adds the entire repo in the store: https://github.com/numtide/treefmt-nix/blob/5b4ee75aeefd1e2d5a1cc43cf6ba65eba75e83e4/module-options.nix#L276

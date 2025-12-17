@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Nostr console
-Date: Thu, 18 Sep 2025 15:43:12 +0000
-Message-ID: <264427.closed.1758210192@nixpkgs.nixlore.dev>
-In-Reply-To: <264427@nixpkgs.nixlore.dev>
-References: <264427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
+Date: Wed, 17 Dec 2025 18:10:33 +0000
+Message-ID: <264454.c3666565370@nixpkgs.nixlore.dev>
+In-Reply-To: <264454@nixpkgs.nixlore.dev>
+References: <264454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264427
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#issuecomment-3666565370
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Superseded by #442904

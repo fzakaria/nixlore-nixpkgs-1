@@ -1,30 +1,51 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "MarvinJWendt" <MarvinJWendt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: nodejs_22 on darwin
-Date: Mon, 08 Dec 2025 23:28:21 +0000
-Message-ID: <350410.c3629471118@nixpkgs.nixlore.dev>
+Date: Wed, 17 Dec 2025 13:54:48 +0000
+Message-ID: <350410.c3665471093@nixpkgs.nixlore.dev>
 In-Reply-To: <350410@nixpkgs.nixlore.dev>
 References: <350410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410#issuecomment-3629471118
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410#issuecomment-3665471093
+X-GitHub-Login: MarvinJWendt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing some more failed tests on latest unstable https://github.com/NixOS/nixpkgs/commit/f61125a668a320878494449750330ca58b78c557 
-
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.6.0, macOS 15.6.1`
-```
+Same for me, but with node 25.2.1 (unstable nixpkgs):
 
 ```
 Failed tests:
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-22.21.1.drv-0/node-v22.21.1/test/parallel/test-fs-stat-bigint.js
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-22.21.1.drv-0/node-v22.21.1/test/parallel/test-inspector-ip-detection.js
-out/Release/node --expose-gc --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-22.21.1.drv-0/node-v22.21.1/test/parallel/test-net-connect-memleak.js
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nixbuild-nodejs-22.21.1.drv-0/node-v22.21.1/test/parallel/test-dgram-udp6-link-local-address.js
+out/Release/node /nix/var/nix/builds/nix-3542-441566659/node-v25.2.1/test/parallel/test-dgram-udp6-link-local-address.js
+out/Release/node /nix/var/nix/builds/nix-3542-441566659/node-v25.2.1/test/parallel/test-inspector-ip-detection.js
+make: *** [Makefile:589: test-ci-js] Error 1
 ```
 
-Here is the build output: [logs.txt](https://github.com/user-attachments/files/24043070/logs.txt)
+```
+not ok 4571 parallel/test-dgram-udp6-link-local-address
+  ---
+  duration_ms: 361102.79800
+  severity: fail
+  exitcode: -15
+  stack: |-
+    timeout
+```
+
+
+```
+not ok 4638 parallel/test-inspector-ip-detection
+  ---
+  duration_ms: 360145.00800
+  severity: fail
+  exitcode: -15
+  stack: |-
+    timeout
+    [test] Testing /json/list
+    [err] Debugger listening on ws://0.0.0.0:62839/14ff66b7-1c0f-424b-ad42-1de071e16ade
+    [err] For help, see: https://nodejs.org/en/docs/inspector
+    [err] 
+```
+
+---
+
+[log.txt](https://github.com/user-attachments/files/24214657/log.txt)

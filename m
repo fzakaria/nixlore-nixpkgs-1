@@ -1,15 +1,15 @@
-From: "ebrensi" <ebrensi@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.formats.toml has large closure
-Date: Thu, 04 Dec 2025 04:39:04 +0000
-Message-ID: <387673.c3610087588@nixpkgs.nixlore.dev>
-In-Reply-To: <387673@nixpkgs.nixlore.dev>
-References: <387673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-cpp: init at 0.23.4
+Date: Wed, 17 Dec 2025 18:06:11 +0000
+Message-ID: <387939.c3666550243@nixpkgs.nixlore.dev>
+In-Reply-To: <387939@nixpkgs.nixlore.dev>
+References: <387939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387673#issuecomment-3610087588
-X-GitHub-Login: ebrensi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387939#issuecomment-3666550243
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running into this as well.  I just want to create a toml file from an attrset and it's spending 10+ minutes building stuff.  I would think this is a relatively straightforward thing.  It's even building `coreutils` from source.  And `ffmpeg-headless` really? Just to make a `toml` file?
+@dadada can you confirm that #320783 (merged a month after this was created fwiw) resolves this issue without the need for this pull request?

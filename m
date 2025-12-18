@@ -1,51 +1,19 @@
-From: "MarvinJWendt" <MarvinJWendt@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: nodejs_22 on darwin
-Date: Wed, 17 Dec 2025 13:54:48 +0000
-Message-ID: <350410.c3665471093@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 00:17:51 +0000
+Message-ID: <350410.c3667676897@nixpkgs.nixlore.dev>
 In-Reply-To: <350410@nixpkgs.nixlore.dev>
 References: <350410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410#issuecomment-3665471093
-X-GitHub-Login: MarvinJWendt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410#issuecomment-3667676897
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same for me, but with node 25.2.1 (unstable nixpkgs):
+Something looks a little strange:
 
-```
-Failed tests:
-out/Release/node /nix/var/nix/builds/nix-3542-441566659/node-v25.2.1/test/parallel/test-dgram-udp6-link-local-address.js
-out/Release/node /nix/var/nix/builds/nix-3542-441566659/node-v25.2.1/test/parallel/test-inspector-ip-detection.js
-make: *** [Makefile:589: test-ci-js] Error 1
-```
+https://github.com/NixOS/nixpkgs/pull/445791 was merged but has a CI build for darwin that still hasn't started and that would likely fail if it ran due to failing tests as per above. I'm also hitting this issue on 25.11.
 
-```
-not ok 4571 parallel/test-dgram-udp6-link-local-address
-  ---
-  duration_ms: 361102.79800
-  severity: fail
-  exitcode: -15
-  stack: |-
-    timeout
-```
-
-
-```
-not ok 4638 parallel/test-inspector-ip-detection
-  ---
-  duration_ms: 360145.00800
-  severity: fail
-  exitcode: -15
-  stack: |-
-    timeout
-    [test] Testing /json/list
-    [err] Debugger listening on ws://0.0.0.0:62839/14ff66b7-1c0f-424b-ad42-1de071e16ade
-    [err] For help, see: https://nodejs.org/en/docs/inspector
-    [err] 
-```
-
----
-
-[log.txt](https://github.com/user-attachments/files/24214657/log.txt)
+https://github.com/NixOS/nixpkgs/runs/51233385998

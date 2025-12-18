@@ -1,19 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unwritten style guides should be written
-Date: Thu, 18 Dec 2025 08:13:53 +0000
-Message-ID: <387072.c3668960650@nixpkgs.nixlore.dev>
+Date: Thu, 18 Dec 2025 08:53:16 +0000
+Message-ID: <387072.c3669162480@nixpkgs.nixlore.dev>
 In-Reply-To: <387072@nixpkgs.nixlore.dev>
 References: <387072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-3668960650
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-3669162480
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > That is where the speed-up comes from: only running treefmt on the changed files.
-> 
-> that's exactly how pre-commit (or its rewrite prek) works. the only moment of caution would be not to use `treefmt-nix`'s check, because it adds the entire repo in the store: [numtide/treefmt-nix@`5b4ee75`/module-options.nix#L276](https://github.com/numtide/treefmt-nix/blob/5b4ee75aeefd1e2d5a1cc43cf6ba65eba75e83e4/module-options.nix#L276)
+> Would the git-hooks.nix work?
 
-Would the git-hooks.nix work?
+it's just a Nix wrapper for pre-commit, with a shellHook to install git hooks and a gcrooted config, BUT, unlike Treefmt-nix, it still [doesn't support](https://github.com/cachix/git-hooks.nix/issues/61) flakeless substitution of your own instance of `pkgs`
+
+but, since all formatters are already combined under Treefmt, we can just set up it as a Pre-commit check (`git-hooks.nix` has a preset) and add `pre-commit install` to our shellHook

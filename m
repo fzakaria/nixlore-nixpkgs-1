@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update org-nvim tree sitter grammar
-Date: Thu, 18 Dec 2025 18:40:36 +0000
-Message-ID: <403455.c3671671577@nixpkgs.nixlore.dev>
-In-Reply-To: <403455@nixpkgs.nixlore.dev>
-References: <403455@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Siril_1.2.6_=E2=86=92_1.4.0-beta1?=
+Date: Fri, 19 Dec 2025 02:46:00 +0000
+Message-ID: <403409.closed.1766112360@nixpkgs.nixlore.dev>
+In-Reply-To: <403409@nixpkgs.nixlore.dev>
+References: <403409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403455#issuecomment-3671671577
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403409
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There has been some refacto of the treesitter infra, this now needs to be updated at pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+Closed.

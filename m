@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linphone recording does not work, possibly due to no mkv support in mediastreamer2
-Date: Wed, 08 Oct 2025 15:33:27 +0000
-Message-ID: <292373.closed.1759937607@nixpkgs.nixlore.dev>
-In-Reply-To: <292373@nixpkgs.nixlore.dev>
-References: <292373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] New option to apply device tree overlays at runtime.
+Date: Fri, 19 Dec 2025 16:18:39 +0000
+Message-ID: <292530.r3599187096@nixpkgs.nixlore.dev>
+In-Reply-To: <292530@nixpkgs.nixlore.dev>
+References: <292530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292373
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292530#pullrequestreview-3599187096
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Redhawk18 <Redhawk18@users.noreply.github.com>

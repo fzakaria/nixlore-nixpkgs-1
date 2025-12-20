@@ -1,19 +1,40 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] glibc: 2.40-66 -> 2.42-47
-Date: Mon, 15 Dec 2025 17:11:42 +0000
-Message-ID: <379542.c3656744554@nixpkgs.nixlore.dev>
-In-Reply-To: <379542@nixpkgs.nixlore.dev>
-References: <379542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fex: init module
+Date: Sat, 20 Dec 2025 02:03:24 +0000
+Message-ID: <379544.c3677216513@nixpkgs.nixlore.dev>
+In-Reply-To: <379544@nixpkgs.nixlore.dev>
+References: <379544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542#issuecomment-3656744554
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379544#issuecomment-3677216513
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and it's now hitting more and more distros here and there 🙁
+Does patchelf in aarch64-linux works for x86_64-linux elf libraries .e.g thouse GuestThunks? Should Works.
 
-This is what I have rn with links to the mailing list, but a friend told me it fails to build on ppc host. I don't think I care enough about that specifically, but it is an indication that maybe it is still broken on some target archs as well and I don't have the bandwidth to test this week.
+Got most things work under legacyPackages.x86_64-linux.mesa-demos when configured with 
+```
+  virtualisation.fex = {
+    enable = true;
+    addToNixSandbox = false;
+    extraPackages =
+      ps: with ps; [
+        stdenv.cc.cc
+        xorg.libX11
+        xorg.libxcb
+        xorg.libXrandr
+        xorg.libXrender
+        xorg.xorgproto
+      ];
+    guestPackageSets = [ inputs.nixpkgs.legacyPackages.x86_64-linux ];
+  };
+```
+while also
+```
+cp $guestPath/libVDSO-guest.so $out/$guestPath 
+```
+in wrapThunk of fex module
 
-https://github.com/qemu/qemu/compare/v10.1.2...dramforever:qemu:add-termios2
+however vulkaninfo from  legacyPackages.x86_64-linux.vulkan-tools still segfault

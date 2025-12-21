@@ -1,19 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] stdenv/freebsd: fixes from staging
-Date: Sun, 21 Dec 2025 04:56:05 +0000
-Message-ID: <415174.c3678455414@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2025 05:10:01 +0000
+Message-ID: <415174.c3678463707@nixpkgs.nixlore.dev>
 In-Reply-To: <415174@nixpkgs.nixlore.dev>
 References: <415174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415174#issuecomment-3678455414
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415174#issuecomment-3678463707
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I noticed these problems when working on #414321 and #414573. You might want to merge `master` into `staging-next` to double check that I didn't cause any further breakage with those.
-> 
-> libiconv seems to be broken on freebsd, looks like it may have been caused by #414573.
+Can you please test this diff? I've found it fixes the infinite recursion but I don't know if it has other knock-on effects (for example, introducing dependencies in the final stdenv on the bootstrap tools)
 
-@Ericson2314 Could I bother you to take a look at this please, I'm not really sure what to do with it besides just reverting your change for freebsd.
+```diff
+diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
+index db991403ece0..6f19db02f373 100644
+--- a/pkgs/stdenv/freebsd/default.nix
++++ b/pkgs/stdenv/freebsd/default.nix
+@@ -589,7 +589,10 @@ in
+       __bootstrapArchive = bootstrapArchive;
+       fetchurl = prevStage.fetchurlReal;
+       freebsd = super.freebsd.overrideScope (
+-        self': super': { localesPrev = prevStage.freebsd.localesReal; }
++        self': super': {
++          localesPrev = prevStage.freebsd.localesReal;
++          libc = prevStage.freebsd.libc;
++        }
+       );
+     };
+   })
+```

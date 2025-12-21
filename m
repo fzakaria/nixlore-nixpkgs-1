@@ -1,17 +1,15 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.nsd.vscode-epics: init at 1.1.0
-Date: Fri, 19 Dec 2025 15:28:45 +0000
-Message-ID: <355941.r3599028284@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2025 13:45:11 +0000
+Message-ID: <355941.merged.1766324711@nixpkgs.nixlore.dev>
 In-Reply-To: <355941@nixpkgs.nixlore.dev>
 References: <355941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355941#pullrequestreview-3599028284
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355941
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>
+Merged into master as bdebce31492e188c18b6cbd508b5002994273b0e.

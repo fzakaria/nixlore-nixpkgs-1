@@ -1,15 +1,15 @@
-From: "meanwhile131" <meanwhile131@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wxedid: init at 0.0.33
-Date: Sun, 21 Dec 2025 10:52:25 +0000
-Message-ID: <345711.reopened.1766314345@nixpkgs.nixlore.dev>
-In-Reply-To: <345711@nixpkgs.nixlore.dev>
-References: <345711@nixpkgs.nixlore.dev>
+Subject: Re: Vento Treesitter grammar crashes Neovim
+Date: Sun, 21 Dec 2025 17:15:39 +0000
+Message-ID: <345923.c3679109941@nixpkgs.nixlore.dev>
+In-Reply-To: <345923@nixpkgs.nixlore.dev>
+References: <345923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345711
-X-GitHub-Login: meanwhile131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345923#issuecomment-3679109941
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+i suspect this is not valid anymore. Reopen if you can still reproduce the issue

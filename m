@@ -1,23 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/paperless:_Update_PrivateNetwork_in_case_?= =?utf-8?q?of_using_SQLite_for_pa=E2=80=A6?=
-Date: Thu, 11 Dec 2025 01:51:51 +0000
-Message-ID: <388414.c3639692761@nixpkgs.nixlore.dev>
-In-Reply-To: <388414@nixpkgs.nixlore.dev>
-References: <388414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Sun, 21 Dec 2025 10:26:56 +0000
+Message-ID: <388463.rc2637732912@nixpkgs.nixlore.dev>
+In-Reply-To: <388463.patch.5e7df67feab6@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev> <388463.patch.5e7df67feab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388414#issuecomment-3639692761
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2637732912
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So do we just hope users are not going to set silly settings in environmentFile ? If so maybe a warning should be added in the doc ?
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -287,6 +397,25 @@ in
+>    options.services.dovecot2 = {
+>      enable = mkEnableOption "the dovecot 2.x POP3/IMAP server";
+>  
+> +    package = mkPackageOption pkgs "dovecot" { } // {
+> +      default =
+> +        if versionAtLeast config.system.stateVersion "25.11" then pkgs.dovecot else pkgs.dovecot_2_3;
 
-paperless does not have a dedicated doc to my knowledge. 
-
----
-
-I think it should be good enough ™️ but it also only brings a small improvmement. 
-
-Did you check if this impacts tika/gotenberg?
+Pretty sure this (and the other comparisons) should target 26.05 now, no?

@@ -1,33 +1,23 @@
-From: "swsammy" <swsammy@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onlyoffice-desktopeditors: installed fonts not listed
-Date: Sat, 20 Dec 2025 12:05:19 +0000
-Message-ID: <373521.c3677770212@nixpkgs.nixlore.dev>
-In-Reply-To: <373521@nixpkgs.nixlore.dev>
-References: <373521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-media-player: fix StartupWMClass/icon
+Date: Sun, 21 Dec 2025 14:30:12 +0000
+Message-ID: <373539.c3678842752@nixpkgs.nixlore.dev>
+In-Reply-To: <373539@nixpkgs.nixlore.dev>
+References: <373539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373521#issuecomment-3677770212
-X-GitHub-Login: swsammy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373539#issuecomment-3678842752
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> rigged this up:
-> 
-> # in configuration.nix
-> 
-> # onlyoffice has trouble with symlinks: https://github.com/ONLYOFFICE/DocumentServer/issues/1859
-> system.userActivationScripts = {
->   copy-fonts-local-share = {
->     text = ''
->       rm -rf ~/.local/share/fonts
->       mkdir -p ~/.local/share/fonts
->       cp ${pkgs.corefonts}/share/fonts/truetype/* ~/.local/share/fonts/
->       chmod 544 ~/.local/share/fonts
->       chmod 444 ~/.local/share/fonts/*
->     '';
->   };
-> };
-> adding more fonts (provided they're in nixpkgs), is a matter of adding extra `cp ...` lines
+This is fixed in NixOS 25.11 (in GNOME).
 
-You're a legend. Thanks for that
+It seems jellyfin-desktop (the new program name) doesn't log this warning anymore:
+
+```
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+```
+
+That means the upstream StartupWMClass= value works as is.

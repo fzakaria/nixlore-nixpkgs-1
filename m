@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aspell: fix wrap aspell with data-dirs
-Date: Sun, 21 Dec 2025 14:20:53 +0000
-Message-ID: <411500.closed.1766326853@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2025 14:20:57 +0000
+Message-ID: <411500.reopened.1766326857@nixpkgs.nixlore.dev>
 In-Reply-To: <411500@nixpkgs.nixlore.dev>
 References: <411500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

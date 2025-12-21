@@ -1,15 +1,15 @@
-From: "dniku" <dniku@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
-Date: Fri, 28 Nov 2025 12:22:45 +0000
-Message-ID: <278704.c3589134036@nixpkgs.nixlore.dev>
-In-Reply-To: <278704@nixpkgs.nixlore.dev>
-References: <278704@nixpkgs.nixlore.dev>
+Subject: Re: nvim-treesitter-context is broken on current 23.11
+Date: Sun, 21 Dec 2025 16:51:06 +0000
+Message-ID: <279013.c3679087766@nixpkgs.nixlore.dev>
+In-Reply-To: <279013@nixpkgs.nixlore.dev>
+References: <279013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#issuecomment-3589134036
-X-GitHub-Login: dniku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279013#issuecomment-3679087766
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given @PatrickDaG having approved these changes, @Triton171 would you be happy to proceed with merging?
+closing as too old

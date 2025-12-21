@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Phanpy
-Date: Tue, 02 Sep 2025 15:33:31 +0000
-Message-ID: <315218.closed.1756827211@nixpkgs.nixlore.dev>
-In-Reply-To: <315218@nixpkgs.nixlore.dev>
-References: <315218@nixpkgs.nixlore.dev>
+Subject: Re: blueman: blueman-manager fails to activate via D-BUS
+Date: Sun, 21 Dec 2025 20:07:07 +0000
+Message-ID: <315173.c3679385648@nixpkgs.nixlore.dev>
+In-Reply-To: <315173@nixpkgs.nixlore.dev>
+References: <315173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315218
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315173#issuecomment-3679385648
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I dont see it anymore either. Closing

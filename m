@@ -1,17 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Anderssorby" <Anderssorby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_nvim-treesitter_`master`_branch_=E2=86=92_`?= =?utf-8?q?main=3F`_branch?=
-Date: Sun, 14 Dec 2025 21:00:57 +0000
-Message-ID: <415438.c3652129782@nixpkgs.nixlore.dev>
-In-Reply-To: <415438@nixpkgs.nixlore.dev>
-References: <415438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
+Date: Sun, 21 Dec 2025 20:22:07 +0000
+Message-ID: <415364.rc2638082944@nixpkgs.nixlore.dev>
+In-Reply-To: <415364.rc2147809013@nixpkgs.nixlore.dev>
+References: <415364@nixpkgs.nixlore.dev> <415364.rc2147809013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415438#issuecomment-3652129782
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2638082944
+X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree Marc, I was just posting about this in our nixvim chat because I came across it while testing https://github.com/NixOS/nixpkgs/pull/470251 and was gonna start working on migrating it. 
+> diff --git a/pkgs/development/python-modules/pennylane/default.nix b/pkgs/development/python-modules/pennylane/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  build-system = [ setuptools ];
+> +
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "pennylane" ];
+> +
+> +  pythonRemoveDeps = [
+> +    "pennylane-lightning"
 
-EDIT: Unless someone has worked through it already and has stuff PR ready.
+It is now fixed, using a binary distribution for now.

@@ -1,15 +1,15 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: fix rust-lld wrapper argument quoting
-Date: Wed, 10 Dec 2025 17:10:18 +0000
-Message-ID: <390475.c3638115058@nixpkgs.nixlore.dev>
-In-Reply-To: <390475@nixpkgs.nixlore.dev>
-References: <390475@nixpkgs.nixlore.dev>
+Subject: Re: bazel_7: aarch64-darwin build broken with enableNixHacks, necessary for buildBazelPackage
+Date: Sun, 21 Dec 2025 03:53:14 +0000
+Message-ID: <390395.c3678421355@nixpkgs.nixlore.dev>
+In-Reply-To: <390395@nixpkgs.nixlore.dev>
+References: <390395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390475#issuecomment-3638115058
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390395#issuecomment-3678421355
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we backport this in NixOS 25.11 maybe?
+I was trying to package tcmalloc and i ran into this issue. I also can't use bazel_8 because of https://github.com/NixOS/nixpkgs/issues/446225

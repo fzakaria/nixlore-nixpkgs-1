@@ -1,15 +1,15 @@
-From: "LoganBarnett" <LoganBarnett@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dness: init at 0.5.7
-Date: Wed, 10 Dec 2025 00:52:43 +0000
-Message-ID: <411007.c3634897952@nixpkgs.nixlore.dev>
-In-Reply-To: <411007@nixpkgs.nixlore.dev>
-References: <411007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-appraiser: init at 0.2.6, vscode-extensions.washan.cargo-appraiser: init at 0.2.2
+Date: Sun, 21 Dec 2025 10:22:36 +0000
+Message-ID: <410618.c3678667786@nixpkgs.nixlore.dev>
+In-Reply-To: <410618@nixpkgs.nixlore.dev>
+References: <410618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411007#issuecomment-3634897952
-X-GitHub-Login: LoganBarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410618#issuecomment-3678667786
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased atop master and corrected the conflict with the `maintainers-list.nix` file.  What are the chances I'd have to do that twice in the same PR?!  (across many months... 😅 )
+After building vsix, it might be better to use vscode-utils.buildVscodeExtension.

@@ -1,8 +1,8 @@
 From: "meanwhile131" <meanwhile131@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wxedid: init at 0.0.33
-Date: Sat, 20 Dec 2025 18:59:11 +0000
-Message-ID: <345711.closed.1766257151@nixpkgs.nixlore.dev>
+Date: Sun, 21 Dec 2025 10:52:25 +0000
+Message-ID: <345711.reopened.1766314345@nixpkgs.nixlore.dev>
 In-Reply-To: <345711@nixpkgs.nixlore.dev>
 References: <345711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

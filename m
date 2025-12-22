@@ -1,15 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.25.6 -> 0.25.9
-Date: Mon, 15 Dec 2025 15:48:08 +0000
-Message-ID: <425361.closed.1765813688@nixpkgs.nixlore.dev>
-In-Reply-To: <425361@nixpkgs.nixlore.dev>
-References: <425361@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: nextcloud-setup/networking circular dependency
+Date: Mon, 22 Dec 2025 11:08:27 +0000
+Message-ID: <425417.c3681605418@nixpkgs.nixlore.dev>
+In-Reply-To: <425417@nixpkgs.nixlore.dev>
+References: <425417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425361
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425417#issuecomment-3681605418
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixing nixos-container networking is basically https://github.com/NixOS/nixpkgs/issues/69414, nothing actionable in here. Closing.

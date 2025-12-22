@@ -1,21 +1,19 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix kmscon module
-Date: Thu, 04 Dec 2025 16:56:21 +0000
-Message-ID: <391574.c3613234270@nixpkgs.nixlore.dev>
-In-Reply-To: <391574@nixpkgs.nixlore.dev>
-References: <391574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/picom: refactor
+Date: Mon, 22 Dec 2025 10:07:25 +0000
+Message-ID: <391600.c3681352413@nixpkgs.nixlore.dev>
+In-Reply-To: <391600@nixpkgs.nixlore.dev>
+References: <391600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#issuecomment-3613234270
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391600#issuecomment-3681352413
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Development of `kmscon` seem to have gone back to https://github.com/kmscon/kmscon. And so did `libtsm` https://github.com/kmscon/libtsm.
-> 
-> The PRs you were waiting for all got merged and released in `v9.2.0`: https://github.com/kmscon/kmscon/releases/tag/v9.2.0; an hotfix was also released today https://github.com/kmscon/kmscon/releases/tag/v9.2.1.
-> 
-> Latest tag for `libtsm`: https://github.com/kmscon/libtsm/releases/tag/v4.3.0.
 
-I am aware of it, I would prefer to wait around for the seat issue to be solved and then pull and backport
+
+> Sorry, but I don't see any difference since the last time: you are still removing some options and their descriptions, changing types to less specific ones and the PR is not formatted with `treefmt`. If you want to modernise the module, great, but please start over again.
+
+Hi, Apologies for the late response and thanks for the candid feedback. I understand the concerns regarding regressions and type safety. I have started over to ensure that no existing options or descriptions are lost, and that all types remain as specific as they were in the original module.

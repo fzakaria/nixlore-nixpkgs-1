@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stardust-xr-flatland: 0-unstable-2024-04-13 -> 0.50.1-unstable-2026-03-01
-Date: Tue, 09 Dec 2025 20:56:11 +0000
-Message-ID: <354780.c3634253863@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 20:43:15 +0000
+Message-ID: <354780.c3684098168@nixpkgs.nixlore.dev>
 In-Reply-To: <354780@nixpkgs.nixlore.dev>
 References: <354780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354780#issuecomment-3634253863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354780#issuecomment-3684098168
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for stardust-xr-flatland is: https://stardustxr.org
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/stardustxr/flatland/compare/b3b0f29c4ea1b82c96cf9de507837bf15a5e4c0e...10cf122d5c1ab9125562563eafe9e56dec10b674)
+- [Compare changes on GitHub](https://github.com/stardustxr/flatland/compare/b3b0f29c4ea1b82c96cf9de507837bf15a5e4c0e...e1e5ae83a71891660037d399184264e411c1100a)
 
 ###### Impact
 
@@ -33,8 +33,8 @@ meta.homepage for stardust-xr-flatland is: https://stardustxr.org
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.50.0-unstable-2025-12-06 with grep in /nix/store/m3npk6gh47fjn0apl6m9fg2fdihjl1df-stardust-xr-flatland-0.50.0-unstable-2025-12-06
-- found 0.50.0-unstable-2025-12-06 in filename of file in /nix/store/m3npk6gh47fjn0apl6m9fg2fdihjl1df-stardust-xr-flatland-0.50.0-unstable-2025-12-06
+- found 0.50.0-unstable-2025-12-17 with grep in /nix/store/qpaf9g8hg666a2ik7a8md5923ggg2gxk-stardust-xr-flatland-0.50.0-unstable-2025-12-17
+- found 0.50.0-unstable-2025-12-17 in filename of file in /nix/store/qpaf9g8hg666a2ik7a8md5923ggg2gxk-stardust-xr-flatland-0.50.0-unstable-2025-12-17
 
 ---
 
@@ -53,7 +53,7 @@ stardust-xr-flatland
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/m3npk6gh47fjn0apl6m9fg2fdihjl1df-stardust-xr-flatland-0.50.0-unstable-2025-12-06 \
+nix-store -r /nix/store/qpaf9g8hg666a2ik7a8md5923ggg2gxk-stardust-xr-flatland-0.50.0-unstable-2025-12-17 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A stardust-xr-flatland https://github.com/r-ryantm/nixpkgs/archive/c9e57515c94041f792b192929efd5ae443ac52c0.tar.gz
+nix-build -A stardust-xr-flatland https://github.com/r-ryantm/nixpkgs/archive/4131ee09bc6554f3ed050acb0941d2aabf1e11bd.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/c9e57515c94041f792b192929efd5ae443ac52c0#stardust-xr-flatland
+nix build github:r-ryantm/nixpkgs/4131ee09bc6554f3ed050acb0941d2aabf1e11bd#stardust-xr-flatland
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/m3npk6gh47fjn0apl6m9fg2fdihjl1df-stardust-xr-flatland-0.50.0-unstable-2025-12-06
-ls -la /nix/store/m3npk6gh47fjn0apl6m9fg2fdihjl1df-stardust-xr-flatland-0.50.0-unstable-2025-12-06/bin
+ls -la /nix/store/qpaf9g8hg666a2ik7a8md5923ggg2gxk-stardust-xr-flatland-0.50.0-unstable-2025-12-17
+ls -la /nix/store/qpaf9g8hg666a2ik7a8md5923ggg2gxk-stardust-xr-flatland-0.50.0-unstable-2025-12-17/bin
 ```
 ---
 
@@ -87,7 +87,19 @@ This gives evidence on whether the upgrade will break dependent packages.
 Note sometimes packages show up as _failed to build_ independent of the
 change, simply because they are already broken on the target branch.
 
-:x: nixpkgs-review failed
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
+Commit: `4131ee09bc6554f3ed050acb0941d2aabf1e11bd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stardust-xr-flatland
 
 ---
 

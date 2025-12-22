@@ -1,24 +1,16 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] php85: init at 8.5.1
-Date: Mon, 22 Dec 2025 21:18:21 +0000
-Message-ID: <422308.c3684214731@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 21:40:11 +0000
+Message-ID: <422308.c3684273183@nixpkgs.nixlore.dev>
 In-Reply-To: <422308@nixpkgs.nixlore.dev>
 References: <422308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422308#issuecomment-3684214731
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422308#issuecomment-3684273183
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding fixes it:
-```
-{
- name = "uri";
- includeInPHPIniFile = false;
- buildInputs = [
-   lexborForPHP
- ];
-}
-```
+Can you elaborate why this is needed, then?
+It seems wrong to me to have a pretty much empty derivation output. To me, this still looks like either a red herring or a side-effect of this change. Happy to be proven wrong, I'm mostly confused by this part.

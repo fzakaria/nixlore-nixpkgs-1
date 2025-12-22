@@ -1,29 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbus-cxx: init at 2.6.1
-Date: Mon, 22 Dec 2025 15:58:02 +0000
-Message-ID: <417589.rc2640378916@nixpkgs.nixlore.dev>
-In-Reply-To: <417589.patch.89f56d4b736a@nixpkgs.nixlore.dev>
-References: <417589@nixpkgs.nixlore.dev> <417589.patch.89f56d4b736a@nixpkgs.nixlore.dev>
+Date: Mon, 22 Dec 2025 15:58:19 +0000
+Message-ID: <417589.r3604655029@nixpkgs.nixlore.dev>
+In-Reply-To: <417589@nixpkgs.nixlore.dev>
+References: <417589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417589#discussion_r2640378916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417589#pullrequestreview-3604655029
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/db/dbus-cxx/package.nix b/pkgs/by-name/db/dbus-cxx/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    "-GNinja"
-> +  ];
-> +
-> +  buildInputs = [ libsigcxx30 ];
-> +
-> +  meta = {
-> +    homepage = "https://github.com/dbus-cxx/dbus-cxx";
-> +    description = "DBus-cxx provides an object-oriented interface to DBus";
-
-```suggestion
-    description = "Object-oriented interface to DBus";
-```
+I wonder which package are you going to use this for?

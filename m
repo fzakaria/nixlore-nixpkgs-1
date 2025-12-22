@@ -1,29 +1,15 @@
-From: "miguelpduarte" <miguelpduarte@users.noreply.github.com>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wezterm: crash when displaying Unicode characters
-Date: Tue, 16 Dec 2025 16:09:43 +0000
-Message-ID: <384729.c3661313349@nixpkgs.nixlore.dev>
-In-Reply-To: <384729@nixpkgs.nixlore.dev>
-References: <384729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
+Date: Mon, 22 Dec 2025 07:56:51 +0000
+Message-ID: <384728.c3680907941@nixpkgs.nixlore.dev>
+In-Reply-To: <384728@nixpkgs.nixlore.dev>
+References: <384728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384729#issuecomment-3661313349
-X-GitHub-Login: miguelpduarte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#issuecomment-3680907941
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wezterm/wezterm/issues/6731 Has more info actually. Seems to be related to code-signing. Better error handling was probably introduced in the meantime to handle this case.
-
----
-
-In any case, for anyone that does not wish to switch to `homebrew`-based installations of `wezterm`, this works around the issue by not spawning a notification at all ([docs](https://wezterm.org/config/lua/config/warn_about_missing_glyphs.html)):
-
-```
-config.warn_about_missing_glyphs = false
-```
-
-This works for both the older and newer version I listed above - the command no longer crashes the old version, and the error logs no longer show up for the newer version.
-
----
-
-Also, as per comments from the maintainer in the linked issue, I do not think that the "upstream fix" will be done - so this workaround seems like the best option, unfortunately.
+There is another attempt https://gist.github.com/chayleaf/a8ad389e520e58b885779e051450707e. It features exposed options for selecting which renderers to build and others.

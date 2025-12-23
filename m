@@ -1,19 +1,21 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: winetricks: not working on WoW64 wine build, detection mechanism fails due to wrapper scripts
-Date: Fri, 19 Dec 2025 15:38:37 +0000
-Message-ID: <338367.c3675528682@nixpkgs.nixlore.dev>
-In-Reply-To: <338367@nixpkgs.nixlore.dev>
-References: <338367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
+Date: Tue, 23 Dec 2025 17:00:26 +0000
+Message-ID: <338267.c3687339842@nixpkgs.nixlore.dev>
+In-Reply-To: <338267@nixpkgs.nixlore.dev>
+References: <338267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338367#issuecomment-3675528682
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267#issuecomment-3687339842
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> warning: wine cmd.exe /c echo '%AppData%' returned empty string, error message ""
-> ```
+I've now optimised this as far as I think is reasonably possible. Performance is still a bit worse than before, but much better now. Check the [automatic performance report](https://github.com/NixOS/nixpkgs/actions/runs/20466544518?pr=338267#summary-58811922543) for details.
 
-That should be https://github.com/Winetricks/winetricks/issues/2084
+I've also adjusted the error messages slightly, while making sure that the tests still pass.
+
+Now the only thing that's left imo are:
+- Clean up the code and address some TODOs
+- Make sure RFC 127 actually works out well in practice, not sure if that was ever done before

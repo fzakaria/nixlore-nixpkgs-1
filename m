@@ -1,15 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] OneAPI Packages
-Date: Fri, 12 Dec 2025 15:46:39 +0000
-Message-ID: <367722.c3647096825@nixpkgs.nixlore.dev>
-In-Reply-To: <367722@nixpkgs.nixlore.dev>
-References: <367722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs: merge lists inside config
+Date: Tue, 23 Dec 2025 11:43:24 +0000
+Message-ID: <368051.c3686351601@nixpkgs.nixlore.dev>
+In-Reply-To: <368051@nixpkgs.nixlore.dev>
+References: <368051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367722#issuecomment-3647096825
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368051#issuecomment-3686351601
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`oneTBB` is actually packaged already, it was just under the name `tbb_2022` [until recently](https://github.com/NixOS/nixpkgs/commit/28afe52ccdec366a1afd6e642ecd24cbb39c9294)
+@SuperSandro2000 I did try to write some unit tests for this functionality and found it surprisingly hard. I would love for us to combine efforts and I do not really care what the resulting attribute is called.

@@ -1,13 +1,13 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop: mic and cam not working on element call
-Date: Thu, 27 Nov 2025 08:48:30 +0000
-Message-ID: <378794.closed.1764233310@nixpkgs.nixlore.dev>
-In-Reply-To: <378794@nixpkgs.nixlore.dev>
-References: <378794@nixpkgs.nixlore.dev>
+Subject: Re: foundationdb: segmentation faults in stable (24.11) and unstable, and issues in service module
+Date: Wed, 24 Dec 2025 04:51:51 +0000
+Message-ID: <378888.closed.1766551911@nixpkgs.nixlore.dev>
+In-Reply-To: <378888@nixpkgs.nixlore.dev>
+References: <378888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378794
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378888
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

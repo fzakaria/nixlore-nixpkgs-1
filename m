@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FredeHoey" <FredeHoey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbus-cxx: init at 2.6.1
-Date: Wed, 24 Dec 2025 08:34:04 +0000
-Message-ID: <417589.rc2645133091@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 08:41:15 +0000
+Message-ID: <417589.rc2645146530@nixpkgs.nixlore.dev>
 In-Reply-To: <417589.rc2645093646@nixpkgs.nixlore.dev>
 References: <417589@nixpkgs.nixlore.dev> <417589.rc2645093646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417589#discussion_r2645133091
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417589#discussion_r2645146530
+X-GitHub-Login: FredeHoey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ libsigcxx30 ];
 
-put `buildInputs` under `nativeBuildInputs`
+For the tests?

@@ -1,27 +1,31 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "RuiRojo" <RuiRojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Sun, 21 Dec 2025 21:38:04 +0000
-Message-ID: <376299.rc2638130044@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.rc2607884065@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.rc2607884065@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica: `webdoc = false` is broken?
+Date: Wed, 24 Dec 2025 08:09:12 +0000
+Message-ID: <376429.c3689032165@nixpkgs.nixlore.dev>
+In-Reply-To: <376429@nixpkgs.nixlore.dev>
+References: <376429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2638130044
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376429#issuecomment-3689032165
+X-GitHub-Login: RuiRojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cup-docker/package.nix b/pkgs/by-name/cu/cup-docker/package.nix
-> @@ -20,36 +20,37 @@ let
-> [...]
-> +    bunDeps = bun.fetchDeps {
-> +      inherit (finalAttrs)
-> +        pname
-> +        version
-> +        src
-> +        sourceRoot
-> +        ;
-> +      hash = "sha256-CzQXdx2nLHHd9Fjiu4P5V5uFuhBkpzGyTBqhlLehtIw=";
+Adding this to generic.nix before the `runHook postInstall` line seems to make it work for me.
 
-Probably fixed it in https://github.com/Eveeifyeve/nixpkgs/pull/2
+```
+docBundleDir="$TMPDIR/Unix/.bundle/Unix/Files"
+    if [ -d "$docBundleDir" ]; then
+      rm -rf "$out/libexec/Mathematica/Documentation"
+      shopt -s nullglob
+      for comp in Documentation Messages Usage Paclets Manifest; do
+        for tarball in "$docBundleDir/''${comp}.M-LINUX-Documentation."*/contents.tar.xz; do
+          tar -xJf "$tarball" -C "$out/libexec/Mathematica"
+        done
+      done
+      shopt -u nullglob
+    fi
+```
+
+(thank GPT 5.2)

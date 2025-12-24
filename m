@@ -1,15 +1,28 @@
-From: "FredeHoey" <FredeHoey@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbus-cxx: init at 2.6.1
-Date: Tue, 23 Dec 2025 17:29:43 +0000
-Message-ID: <417589.c3687430396@nixpkgs.nixlore.dev>
-In-Reply-To: <417589@nixpkgs.nixlore.dev>
-References: <417589@nixpkgs.nixlore.dev>
+Date: Wed, 24 Dec 2025 08:11:08 +0000
+Message-ID: <417589.rc2645090604@nixpkgs.nixlore.dev>
+In-Reply-To: <417589.patch.89f56d4b736a@nixpkgs.nixlore.dev>
+References: <417589@nixpkgs.nixlore.dev> <417589.patch.89f56d4b736a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417589#issuecomment-3687430396
-X-GitHub-Login: FredeHoey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417589#discussion_r2645090604
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I'll give that a shot
+> diff --git a/pkgs/by-name/db/dbus-cxx/package.nix b/pkgs/by-name/db/dbus-cxx/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  fetchFromGitHub,
+> +  lib,
+> +  stdenv,
+> +  cmake,
+> +  ninja,
+> +  pkg-config,
+> +  libsigcxx30,
+> +  doCheck ? stdenv.hostPlatform == stdenv.buildPlatform,
+
+```suggestion
+```

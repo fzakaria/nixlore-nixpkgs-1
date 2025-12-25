@@ -1,21 +1,15 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: citrix_workspace
-Date: Thu, 20 Nov 2025 07:49:53 +0000
-Message-ID: <348868.c3556413734@nixpkgs.nixlore.dev>
-In-Reply-To: <348868@nixpkgs.nixlore.dev>
-References: <348868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.plugins: add buf
+Date: Thu, 25 Dec 2025 11:56:45 +0000
+Message-ID: <348991.c3691367578@nixpkgs.nixlore.dev>
+In-Reply-To: <348991@nixpkgs.nixlore.dev>
+References: <348991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348868#issuecomment-3556413734
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348991#issuecomment-3691367578
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/348868#issuecomment-2429273888
-same error...
-
-https://github.com/user-attachments/assets/27274822-7912-4872-97f0-f6a421c5dbb4
-
-https://github.com/NixOS/nixpkgs/issues/348868#issuecomment-2493184870
-504
+We have decided to remove plugins from nixpkgs. See: https://github.com/NixOS/nixpkgs/blob/09af4be64e17250eb36d280ec22855c0953e75af/doc/release-notes/rl-2605.section.md?plain=1#L34-L37

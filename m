@@ -1,13 +1,13 @@
-From: "Rubikoid" <Rubikoid@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openthread-border-router: init at unstable-2024-10-18
-Date: Tue, 23 Dec 2025 01:45:21 +0000
-Message-ID: <332296.rc2641687032@nixpkgs.nixlore.dev>
-In-Reply-To: <332296.patch.0c4c97066d55@nixpkgs.nixlore.dev>
-References: <332296@nixpkgs.nixlore.dev> <332296.patch.0c4c97066d55@nixpkgs.nixlore.dev>
+Date: Fri, 26 Dec 2025 19:12:12 +0000
+Message-ID: <332296.rc2648574591@nixpkgs.nixlore.dev>
+In-Reply-To: <332296.rc2641687032@nixpkgs.nixlore.dev>
+References: <332296@nixpkgs.nixlore.dev> <332296.rc2641687032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r2641687032
-X-GitHub-Login: Rubikoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296#discussion_r2648574591
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ];
 > +          CapabilityBoundingSet = "";
 
-There is a problem with these restrictions.
-
-According to https://github.com/openthread/ot-br-posix/blob/main/src/web/web-service/ot_client.cpp#L94, otbr-web connects to daemon over AF_UNIX, to socket in `/run/openthread-wpan0.sock`
+Thanks for testing! I've tested and updated the otbr-web service.

@@ -1,15 +1,15 @@
-From: "omares" <omares@users.noreply.github.com>
+From: "monosans" <monosans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrypted: init at 0.139.0
-Date: Thu, 25 Dec 2025 12:08:20 +0000
-Message-ID: <404971.c3691377422@nixpkgs.nixlore.dev>
-In-Reply-To: <404971@nixpkgs.nixlore.dev>
-References: <404971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: add *bin files
+Date: Fri, 26 Dec 2025 05:10:32 +0000
+Message-ID: <405024.c3692129646@nixpkgs.nixlore.dev>
+In-Reply-To: <405024@nixpkgs.nixlore.dev>
+References: <405024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404971#issuecomment-3691377422
-X-GitHub-Login: omares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405024#issuecomment-3692129646
+X-GitHub-Login: monosans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @dtomvan for your work/insights provided via this PR! Even though it was  not merged, it enabled me to update my personal implementation based on your insights.
+Fixed in <https://github.com/NixOS/nixpkgs/commit/45a604dd52f204e8bd8ab86a6a1921f1f588fc7b>

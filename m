@@ -1,15 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: add *bin files
-Date: Fri, 26 Dec 2025 18:08:40 +0000
-Message-ID: <405024.closed.1766772520@nixpkgs.nixlore.dev>
-In-Reply-To: <405024@nixpkgs.nixlore.dev>
-References: <405024@nixpkgs.nixlore.dev>
+Subject: Re: teamviewer: incoming connection (Windows -> NixOS) doesn't work
+Date: Sat, 27 Dec 2025 19:23:23 +0000
+Message-ID: <404645.c3694172537@nixpkgs.nixlore.dev>
+In-Reply-To: <404645@nixpkgs.nixlore.dev>
+References: <404645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405024
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404645#issuecomment-3694172537
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+FYI, tried today on 25.11 with Teamviewer `15.71.4`, still exact the same issue 😬

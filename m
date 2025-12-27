@@ -1,15 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/kmscon: prevents entering the desktop environment
-Date: Mon, 15 Dec 2025 20:56:18 +0000
-Message-ID: <385497.c3657573334@nixpkgs.nixlore.dev>
-In-Reply-To: <385497@nixpkgs.nixlore.dev>
-References: <385497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stegsolve: 1.3 -> 1.3.1
+Date: Sat, 27 Dec 2025 17:34:48 +0000
+Message-ID: <385223.c3694114959@nixpkgs.nixlore.dev>
+In-Reply-To: <385223@nixpkgs.nixlore.dev>
+References: <385223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385497#issuecomment-3657573334
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385223#issuecomment-3694114959
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used to have the problem, but it has now disappeared. I didn't change anything to my kmscon setup, just re-enabled it in a specialisation as suggested by @dweee . I'm using `linuxPackages_latest`.
+Rebased, @emilytrau could you do a review here? Changing it to an OSS license would be nice :)

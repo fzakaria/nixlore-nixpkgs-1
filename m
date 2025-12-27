@@ -1,19 +1,21 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `update_installed_extensions.sh` will ALWAYS fail with the redhat.java (and possibly others) extensions
-Date: Tue, 23 Sep 2025 06:18:07 +0000
-Message-ID: <329271.c3322577141@nixpkgs.nixlore.dev>
-In-Reply-To: <329271@nixpkgs.nixlore.dev>
-References: <329271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscriptenPackages.gmp: init; emscriptenPackages.mpfr: init
+Date: Sat, 27 Dec 2025 23:23:01 +0000
+Message-ID: <329163.r3614461063@nixpkgs.nixlore.dev>
+In-Reply-To: <329163@nixpkgs.nixlore.dev>
+References: <329163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329271#issuecomment-3322577141
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329163#pullrequestreview-3614461063
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah after some toiling with VSCode and their undocumented API I managed to produce a workaround at my repo for this issue. It ended up being quite instructive, to say the least.
+Changes requested.
 
-As for removing the script, I think that's a good idea. Unless there is someone willing to maintain it, it's just old cruft that doesn't work.
+From https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 
-I might be willing to PR my package into Nixpkgs as a replacement, but it's not ready for everyone.
+> Please do not introduce new uses of `overrideAttrs` or `overridePythonAttrs` in Nixpkgs. These functions are useful for out-of-tree code because they allow easy overriding a package without changing its source in Nixpkgs, but when contributing to Nixpkgs you can change the source of other packages. So instead of using the escape hatch that is overriding, you should try to provide proper support for the functionality you need, in ways that are visible and can be understood and accounted for by the maintainers of the patched package
+
+These changes should mostly be in the `.nix` files for `gmp` and `mpfr`

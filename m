@@ -1,24 +1,52 @@
-From: "biscotty666" <biscotty666@users.noreply.github.com>
+From: "pdg137" <pdg137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rstudio: fails to launch
-Date: Thu, 11 Dec 2025 16:08:45 +0000
-Message-ID: <422962.c3642654068@nixpkgs.nixlore.dev>
-In-Reply-To: <422962@nixpkgs.nixlore.dev>
-References: <422962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] js8call: 2.2.0 -> 2.3.1
+Date: Sat, 27 Dec 2025 07:31:18 +0000
+Message-ID: <422981.c3693792967@nixpkgs.nixlore.dev>
+In-Reply-To: <422981@nixpkgs.nixlore.dev>
+References: <422981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422962#issuecomment-3642654068
-X-GitHub-Login: biscotty666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422981#issuecomment-3693792967
+X-GitHub-Login: pdg137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My rstudio always kicks out similar errors, but FWIW it is currently working on my system, both unstable and 25.11 versions. `nix shell nixpkgs#rstudio`, eg., gives the following errors before launching normally (I follow unstable). 
+Hello, thanks for helping maintain this package. I have been unable to get the nixos-25.11 build of js8call 2.3.1 to work. Everything about it seems great - it controls my G90, receives audio, and decodes - BUT there's no audio output at all, ever. I've tried various audio devices (USB and default built-in audio) and running both on a NixOS 25.11 laptop with KDE and WSL2 Linux on a completely different computer. Clicking "Tune" or "CQ" never produces any audio, no matter what I try.
+
+I tried on the v2.2.0 from nixos-25.05 and clicking "Tune" produces a loud tone every time, when set to any device.
+
+Here is the specific shell.nix I'm using for testing:
+
+```nix
+let
+  nixpkgs = fetchTarball {
+    name = "nixpkgs";
+
+    # nixos-25.04 from 2025-12-26
+    # js8call v2.2.0
+    url = "https://github.com/NixOS/nixpkgs/archive/fd0ca39.tar.gz";
+    sha256 = "0jm040pl8p40nld00z55l6zxwnzaigx8xxkp559d24pzl3n0vs0d";
+
+    # NOT working nixos-25.11 from 2025-11-30:
+    # js8call v2.3.1
+    #url = "https://github.com/NixOS/nixpkgs/archive/d542db7.tar.gz";
+    #sha256 = "0x6wjmpzxrrlmwwq8v3znpyr1qs5m1vf9bdgwwlq0lr5fl8l4v67";
+  };
+  pkgs = import nixpkgs {};
+in
+  pkgs.mkShell {
+    packages = [ pkgs.js8call ];
+  }
+```
+
+I'm not sure whether it's relevant, but the 2.3.1 version prints these errors immediately on startup:
 
 ```
-[558316:1211/090520.568163:ERROR:ui/gl/init/gl_factory.cc:103] Requested GL implementation (gl=none,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=default)].
-[558316:1211/090520.568879:ERROR:components/viz/service/main/viz_main_impl.cc:184] Exiting GPU process due to errors during initialization
-/bin/sh: line 1: /usr/bin/which: No such file or directory
-[558365:1211/090520.878461:ERROR:ui/gl/init/gl_factory.cc:103] Requested GL implementation (gl=none,angle=none) not found in allowed implementations: [(gl=egl-angle,angle=default)].
-[558365:1211/090520.880569:ERROR:components/viz/service/main/viz_main_impl.cc:184] Exiting GPU process due to errors during initialization
-[558354:1211/090521.056844:ERROR:gpu/ipc/client/command_buffer_proxy_impl.cc:127] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
+qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
 ```
+
+Please let me know if there's anything I can try to fix it or to improve the package! It would be great to get 2.3.1 working, especially since 2.2.0 does not support my radio :)
+
+EDIT: It works on the precise version of this PR, https://github.com/NixOS/nixpkgs/pull/422981/commits/4693d31ff12c423e66f52eb10073e2eee6056600. So I can go with that for now, but it would be good to get nixos-25.11 fixed.

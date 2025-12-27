@@ -1,17 +1,27 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hardware: add ST-Link udev rules
-Date: Sat, 27 Dec 2025 23:55:56 +0000
-Message-ID: <371538.c3694305876@nixpkgs.nixlore.dev>
-In-Reply-To: <371538@nixpkgs.nixlore.dev>
-References: <371538@nixpkgs.nixlore.dev>
+Date: Sat, 27 Dec 2025 23:56:35 +0000
+Message-ID: <371538.rc2649387537@nixpkgs.nixlore.dev>
+In-Reply-To: <371538.rc2649262175@nixpkgs.nixlore.dev>
+References: <371538@nixpkgs.nixlore.dev> <371538.rc2649262175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371538#issuecomment-3694305876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371538#discussion_r2649387537
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this is required
+> diff --git a/nixos/modules/hardware/stlink.nix b/nixos/modules/hardware/stlink.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +      default = "root";
+> +      example = "nobody";
+> +      description = "Owner of ST-Link devices";
+> +    };
+> +    group = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "plugdev";
+> +      example = "nobody";
 
-Yup, must have missed that tickbox.
+I'll probably just remove the example then.

@@ -1,17 +1,27 @@
-From: "sorz" <sorz@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: secure admin API
-Date: Wed, 24 Dec 2025 14:58:49 +0000
-Message-ID: <389055.c3690033108@nixpkgs.nixlore.dev>
-In-Reply-To: <389055@nixpkgs.nixlore.dev>
-References: <389055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
+Date: Sun, 28 Dec 2025 11:49:37 +0000
+Message-ID: <388679.rc2649652933@nixpkgs.nixlore.dev>
+In-Reply-To: <388679.rc2136057166@nixpkgs.nixlore.dev>
+References: <388679@nixpkgs.nixlore.dev> <388679.rc2136057166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389055#issuecomment-3690033108
-X-GitHub-Login: sorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#discussion_r2649652933
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A less intrusive way maybe just setting `RuntimeDirectory=caddy` and `environment.CADDY_ADMIN = "/run/caddy/admin.sock"` on its systemd service. 
+> diff --git a/pkgs/by-name/wa/waterfox/package.nix b/pkgs/by-name/wa/waterfox/package.nix
+> @@ -0,0 +1,212 @@
+> [...]
+> +    downloadPage = "https://github.com/BrowserWorks/Waterfox";
+> +    changelog = "https://github.com/BrowserWorks/Waterfox/releases/tag/${version}";
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    license = lib.licenses.mpl20;
+> +    platforms = [ "x86_64-linux" ];
+> +    maintainers = with lib.maintainers; [
+> +      joyfulcat
+> +    ];
 
-Environment variable `CADDY_ADMIN` just change the default setting, which make caddy server safe by default. And if user want to or have already set `admin` in anywhere, Caddyfile or JSON, they can do it and the change of default setting won't affect them.
+so this means that there is no one who's willing to take responsibility to actively manage this package?

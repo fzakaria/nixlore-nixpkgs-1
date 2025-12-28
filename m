@@ -1,19 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] [staging] perl-updates post 25.11
-Date: Sun, 30 Nov 2025 15:37:35 +0000
-Message-ID: <349743.c3592706732@nixpkgs.nixlore.dev>
-In-Reply-To: <349743@nixpkgs.nixlore.dev>
-References: <349743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lenovo-legion: format version string, change comment
+Date: Sun, 28 Dec 2025 02:53:42 +0000
+Message-ID: <349682.closed.1766890422@nixpkgs.nixlore.dev>
+In-Reply-To: <349682@nixpkgs.nixlore.dev>
+References: <349682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349743#issuecomment-3592706732
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349682
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> texinfoInteractive regressed in checkPhase.
->
-> Newer git versions of texinfo, since https://cgit.git.savannah.gnu.org/cgit/texinfo.git/commit/?id=89efb9bc5d, build sucecssfully, but that change doesn't backport cleanly.
-
-This should fix it for <= 7.2 https://github.com/NixOS/nixpkgs/pull/466589
+Closed without merging.

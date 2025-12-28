@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirtd: Make all OVMF images from QEMU package available
-Date: Wed, 17 Dec 2025 18:15:21 +0000
-Message-ID: <421549.c3666581299@nixpkgs.nixlore.dev>
-In-Reply-To: <421549@nixpkgs.nixlore.dev>
-References: <421549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.sphinx-bootstrap-theme: init at 0.8.1
+Date: Sun, 28 Dec 2025 23:45:24 +0000
+Message-ID: <421149.closed.1766965524@nixpkgs.nixlore.dev>
+In-Reply-To: <421149@nixpkgs.nixlore.dev>
+References: <421149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421549#issuecomment-3666581299
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421149
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/plans-to-make-it-possible-to-use-custom-ovmf-builds-again/73372/1
+Closed without merging.

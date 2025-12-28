@@ -1,15 +1,23 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/limine: switch to UKI from bzImage
-Date: Fri, 19 Dec 2025 20:13:33 +0000
-Message-ID: <413039.c3676440460@nixpkgs.nixlore.dev>
-In-Reply-To: <413039@nixpkgs.nixlore.dev>
-References: <413039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nice-dcv-client: 2021.2.3797 -> 2024.0.8004
+Date: Sun, 28 Dec 2025 21:03:01 +0000
+Message-ID: <412817.c3695046743@nixpkgs.nixlore.dev>
+In-Reply-To: <412817@nixpkgs.nixlore.dev>
+References: <412817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413039#issuecomment-3676440460
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412817#issuecomment-3695046743
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR adding UKI support (#471408) is now ready for review, feedback is appreciated.
+Hey, would you mind updating to `2025.0.8846-1`? Thanks! I also had to add these libraries
+```nix
+        ffmpeg_7.lib # instead of ffmpeg.lib
+        nspr
+        nss
+        at-spi2-atk
+        libxcomposite
+        libgbm
+```

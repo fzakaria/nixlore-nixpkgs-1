@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hardware: add ST-Link udev rules
-Date: Sat, 27 Dec 2025 23:56:35 +0000
-Message-ID: <371538.rc2649387537@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 20:31:25 +0000
+Message-ID: <371538.rc2649913220@nixpkgs.nixlore.dev>
 In-Reply-To: <371538.rc2649262175@nixpkgs.nixlore.dev>
 References: <371538@nixpkgs.nixlore.dev> <371538.rc2649262175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371538#discussion_r2649387537
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371538#discussion_r2649913220
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      default = "plugdev";
 > +      example = "nobody";
 
-I'll probably just remove the example then.
+Go ahead, that works great.

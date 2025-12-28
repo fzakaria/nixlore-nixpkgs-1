@@ -1,8 +1,8 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.sphinx-bootstrap-theme: init at 0.8.1
-Date: Sun, 28 Dec 2025 23:45:24 +0000
-Message-ID: <421149.closed.1766965524@nixpkgs.nixlore.dev>
+Date: Sun, 28 Dec 2025 23:45:30 +0000
+Message-ID: <421149.reopened.1766965530@nixpkgs.nixlore.dev>
 In-Reply-To: <421149@nixpkgs.nixlore.dev>
 References: <421149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

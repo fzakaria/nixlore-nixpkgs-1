@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "joshuakb2" <joshuakb2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zen-browser: init at 1.23.4b
-Date: Sun, 28 Dec 2025 20:40:45 +0000
-Message-ID: <363992.c3695032764@nixpkgs.nixlore.dev>
-In-Reply-To: <363992@nixpkgs.nixlore.dev>
-References: <363992@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox breaks with kernel 6.12
+Date: Mon, 29 Dec 2025 18:19:36 +0000
+Message-ID: <363887.c3697189046@nixpkgs.nixlore.dev>
+In-Reply-To: <363887@nixpkgs.nixlore.dev>
+References: <363887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#issuecomment-3695032764
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363887#issuecomment-3697189046
+X-GitHub-Login: joshuakb2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on this again! I can't seem to find a way where I can apply patches directly from source zenbrowser and surfer. Does any zen maintainer in a comment can tell me the steps that surfer goes through, because in order to get this out it needs to not rely on surfer? 
-
-CC @mr-cheffy
+This issue is fixed for me as of today on `nixos-unstable`. I took `boot.kernelParams = [ "kvm.enable_virt_at_load=0" ];` out of my config and VirtualBox works fine. Just mentioning in case others are dealing with this issue and find this thread.

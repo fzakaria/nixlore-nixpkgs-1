@@ -1,21 +1,15 @@
-From: "bana-io" <bana-io@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bubblewrap:
-Date: Sat, 20 Dec 2025 21:47:44 +0000
-Message-ID: <399300.c3678145770@nixpkgs.nixlore.dev>
-In-Reply-To: <399300@nixpkgs.nixlore.dev>
-References: <399300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/checkmk-agent: init module, checkmk-agent: init at 2.5.0
+Date: Mon, 29 Dec 2025 16:13:56 +0000
+Message-ID: <399463.c3696937533@nixpkgs.nixlore.dev>
+In-Reply-To: <399463@nixpkgs.nixlore.dev>
+References: <399463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399300#issuecomment-3678145770
-X-GitHub-Login: bana-io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#issuecomment-3696937533
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try:
-
-```sh
-echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
-```
-
-I was experiencing, I think, the same error.
+Rebased to master, updated version to `v2.4.0p12-1`

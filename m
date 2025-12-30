@@ -1,29 +1,29 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
-Date: Tue, 30 Dec 2025 22:36:57 +0000
-Message-ID: <415364.rc2654080619@nixpkgs.nixlore.dev>
-In-Reply-To: <415364.rc2653089051@nixpkgs.nixlore.dev>
-References: <415364@nixpkgs.nixlore.dev> <415364.rc2653089051@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 22:37:58 +0000
+Message-ID: <415364.rc2654084533@nixpkgs.nixlore.dev>
+In-Reply-To: <415364.rc2653083357@nixpkgs.nixlore.dev>
+References: <415364@nixpkgs.nixlore.dev> <415364.rc2653083357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2654080619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2654084533
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/diastatic-malt/default.nix b/pkgs/development/python-modules/diastatic-malt/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/python-modules/scipy-openblas32/default.nix b/pkgs/development/python-modules/scipy-openblas32/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +  dependencies = [
-> +    astunparse
-> +    gast
-> +    termcolor
-> +  ];
-> +
-> +  pythonImportsCheck = [ "malt" ];
-> +
+> +    changelog = "https://github.com/MacPython/openblas-libs/releases/tag/${version}";
+> +    description = "Provides OpenBLAS for python packaging";
+> +    homepage = "https://github.com/MacPython/openblas-libs";
+> +    license = lib.licenses.bsd2;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ];
 
-> Pytests are broken for this because they depend on removed package imp.
+> Is it not better to not include these when they are not tested properly? I only did prefetch.
 
-Let's turn testing on and selectively disable the tests that use imp.
+Aleksanaa and I are both on the Darwin team, we can test and supply feedback. Let's remove this linux-only restriction.

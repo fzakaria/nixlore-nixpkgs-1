@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix run nixpkgs#kmail fails to launch -- The Email program encountered a fatal error and will terminate now. The error was: Unable to obtain agent type ''.
-Date: Wed, 26 Nov 2025 18:55:19 +0000
-Message-ID: <266565.c3582782363@nixpkgs.nixlore.dev>
-In-Reply-To: <266565@nixpkgs.nixlore.dev>
-References: <266565@nixpkgs.nixlore.dev>
+Subject: Re: Packages that where maintained by @svenkeidel need new maintainers
+Date: Tue, 30 Dec 2025 05:56:27 +0000
+Message-ID: <266901.c3698387403@nixpkgs.nixlore.dev>
+In-Reply-To: <266901@nixpkgs.nixlore.dev>
+References: <266901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266565#issuecomment-3582782363
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266901#issuecomment-3698387403
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have akonadi and pim disabled on my system. Please provide patches if you would like this to be addressed.
+pig has a new release after 8yrs https://pig.apache.org/releases.html#15+Sep%2C+2025%3A+release+0.18.0+available

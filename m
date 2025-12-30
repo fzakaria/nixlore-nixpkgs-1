@@ -1,17 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
-Date: Mon, 29 Dec 2025 22:43:09 +0000
-Message-ID: <415364.r3616844366@nixpkgs.nixlore.dev>
-In-Reply-To: <415364@nixpkgs.nixlore.dev>
-References: <415364@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 14:06:42 +0000
+Message-ID: <415364.rc2653083357@nixpkgs.nixlore.dev>
+In-Reply-To: <415364.patch.7e76c59860c4@nixpkgs.nixlore.dev>
+References: <415364@nixpkgs.nixlore.dev> <415364.patch.7e76c59860c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#pullrequestreview-3616844366
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2653083357
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/scipy-openblas32/default.nix b/pkgs/development/python-modules/scipy-openblas32/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    changelog = "https://github.com/MacPython/openblas-libs/releases/tag/${version}";
+> +    description = "Provides OpenBLAS for python packaging";
+> +    homepage = "https://github.com/MacPython/openblas-libs";
+> +    license = lib.licenses.bsd2;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ];
 
-One commit per added/changed file please. See other notes inline, please.
+Darwin?

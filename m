@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Anderssorby" <Anderssorby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
-Date: Tue, 30 Dec 2025 14:10:48 +0000
-Message-ID: <415364.rc2653091039@nixpkgs.nixlore.dev>
-In-Reply-To: <415364.patch.9a6664318337@nixpkgs.nixlore.dev>
-References: <415364@nixpkgs.nixlore.dev> <415364.patch.9a6664318337@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 14:26:16 +0000
+Message-ID: <415364.rc2653120579@nixpkgs.nixlore.dev>
+In-Reply-To: <415364.rc2653085438@nixpkgs.nixlore.dev>
+References: <415364@nixpkgs.nixlore.dev> <415364.rc2653085438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2653091039
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2653120579
+X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/autoray/default.nix b/pkgs/development/python-modules/autoray/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/development/python-modules/pennylane/default.nix b/pkgs/development/python-modules/pennylane/default.nix
+> @@ -0,0 +1,91 @@
 > [...]
-> +
-> +  build-system = [
-> +    hatchling
-> +    hatch-vcs
+> +    tomlkit
+> +    typing-extensions
+> +    packaging
+> +    diastatic-malt
+> +    numpy
 > +  ];
 > +
-> +  doCheck = true;
-> +
+> +  disabledTestPaths = [
 
-Still not resolved
+A lot of the tests are breaking since it is not compatible with jax 0.8 only 0.6.0. I could package 0.6.0 to fix this. Also the test suite is very computationally intensive.

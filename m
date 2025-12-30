@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
-Date: Tue, 30 Dec 2025 14:06:42 +0000
-Message-ID: <415364.rc2653083357@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 14:07:18 +0000
+Message-ID: <415364.rc2653084579@nixpkgs.nixlore.dev>
 In-Reply-To: <415364.patch.7e76c59860c4@nixpkgs.nixlore.dev>
 References: <415364@nixpkgs.nixlore.dev> <415364.patch.7e76c59860c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2653083357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2653084579
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/scipy-openblas32/default.nix b/pkgs/development/python-modules/scipy-openblas32/default.nix
 > @@ -0,0 +1,49 @@
 > [...]
-> +    changelog = "https://github.com/MacPython/openblas-libs/releases/tag/${version}";
-> +    description = "Provides OpenBLAS for python packaging";
-> +    homepage = "https://github.com/MacPython/openblas-libs";
-> +    license = lib.licenses.bsd2;
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
+> +buildPythonPackage rec {
+> +  pname = "scipy-openblas32";
+> +  version = "0.3.30.359.2";
+> +  format = "wheel";
+> +
+> +  src =
+> +    fetchurl
+> +      {
 
-Darwin?
+Please document the difficulty in building them from source

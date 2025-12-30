@@ -1,27 +1,15 @@
-From: "Anderssorby" <Anderssorby@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
-Date: Tue, 30 Dec 2025 15:36:52 +0000
-Message-ID: <415364.rc2653259341@nixpkgs.nixlore.dev>
-In-Reply-To: <415364.rc2653083357@nixpkgs.nixlore.dev>
-References: <415364@nixpkgs.nixlore.dev> <415364.rc2653083357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_nvim-treesitter_`master`_branch_=E2=86=92_`?= =?utf-8?q?main=3F`_branch?=
+Date: Tue, 30 Dec 2025 19:27:39 +0000
+Message-ID: <415438.closed.1767122859@nixpkgs.nixlore.dev>
+In-Reply-To: <415438@nixpkgs.nixlore.dev>
+References: <415438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2653259341
-X-GitHub-Login: Anderssorby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415438
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scipy-openblas32/default.nix b/pkgs/development/python-modules/scipy-openblas32/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    changelog = "https://github.com/MacPython/openblas-libs/releases/tag/${version}";
-> +    description = "Provides OpenBLAS for python packaging";
-> +    homepage = "https://github.com/MacPython/openblas-libs";
-> +    license = lib.licenses.bsd2;
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
-
-Is it not better to not include these when they are not tested properly? I only did prefetch.
+Closed.

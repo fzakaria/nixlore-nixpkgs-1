@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "spike314" <spike314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM fails to launch Plasma wayland session
-Date: Sat, 20 Dec 2025 04:22:53 +0000
-Message-ID: <355533.closed.1766204573@nixpkgs.nixlore.dev>
-In-Reply-To: <355533@nixpkgs.nixlore.dev>
-References: <355533@nixpkgs.nixlore.dev>
+Subject: Re: Package request: STM32CubeProgrammer
+Date: Tue, 30 Dec 2025 05:53:38 +0000
+Message-ID: <355181.c3698383491@nixpkgs.nixlore.dev>
+In-Reply-To: <355181@nixpkgs.nixlore.dev>
+References: <355181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355533
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355181#issuecomment-3698383491
+X-GitHub-Login: spike314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi. @cainanmahar, @MarcelRobitaille ,
+
+Thanks a bunch.  I was getting by using it without the gui, but having the gui working is much better.

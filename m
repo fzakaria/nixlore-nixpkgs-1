@@ -1,19 +1,15 @@
-From: "apyrgio" <apyrgio@users.noreply.github.com>
+From: "BrainWart" <BrainWart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: dangerzone
-Date: Mon, 15 Dec 2025 13:27:55 +0000
-Message-ID: <343002.c3655654019@nixpkgs.nixlore.dev>
-In-Reply-To: <343002@nixpkgs.nixlore.dev>
-References: <343002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: add packages.lock.json support
+Date: Tue, 30 Dec 2025 00:56:02 +0000
+Message-ID: <342670.c3697950169@nixpkgs.nixlore.dev>
+In-Reply-To: <342670@nixpkgs.nixlore.dev>
+References: <342670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343002#issuecomment-3655654019
-X-GitHub-Login: apyrgio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342670#issuecomment-3697950169
+X-GitHub-Login: BrainWart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, I just found out about this issue. Ok, heads up for anyone that wants to package Dangerzone (thanks!) and stumbles on this issue:
-
-We've recently ditched the `image-id` check, and instead we're verifying container images using Sigstore, and an embedded `cosign` binary. Don't know if it's better or worse, but we're happy to collaborate with anyone who wants to package our project in NixOS. We're not well-versed in NixOS, but we can assist NixOS users who want to commit time to that.
-
-Feel free to get in touch in our [issue tracker](https://labyrinth.zone/notice/B1FMKVwHPvqb9nJMKu).
+I don't have time for this at the moment. If someone else would like to take it on, that would be cool. I don't see any real evidence that more Nix packages are using .NET package lock files though.

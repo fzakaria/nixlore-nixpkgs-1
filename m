@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] glibc: 2.40-66 -> 2.42-47
-Date: Tue, 30 Dec 2025 14:34:01 +0000
-Message-ID: <379542.c3699533359@nixpkgs.nixlore.dev>
+Date: Tue, 30 Dec 2025 15:50:51 +0000
+Message-ID: <379542.c3699768829@nixpkgs.nixlore.dev>
 In-Reply-To: <379542@nixpkgs.nixlore.dev>
 References: <379542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542#issuecomment-3699533359
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542#issuecomment-3699768829
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and started a new evaluation. Would like to get this done this time.
+re qemu termios2 thing: having seen no movement upstream, presumably due to the holidays, i'd say let's not block glibc 2.42 on the qemu thing. affected users can hold off from upgrading.
 
-I'll keep an eye on the QEMU termios topic, let's hope it moves again after the holidays...
+if it's somehow not looking like it's getting handled upstream in time for 26.05 then i'm going to start worrying

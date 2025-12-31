@@ -1,13 +1,13 @@
-From: "neoSnakex34" <neoSnakex34@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
-Date: Wed, 31 Dec 2025 16:58:35 +0000
-Message-ID: <388679.rc2655656659@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 17:05:12 +0000
+Message-ID: <388679.rc2655665565@nixpkgs.nixlore.dev>
 In-Reply-To: <388679.rc2136057166@nixpkgs.nixlore.dev>
 References: <388679@nixpkgs.nixlore.dev> <388679.rc2136057166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#discussion_r2655656659
-X-GitHub-Login: neoSnakex34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#discussion_r2655665565
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      joyfulcat
 > +    ];
 
-@SirWrexes would be really nice to be enlightened about the reason for that thumbs down
+Hi, I could but i am not using this package so i doubt about my legitimacy to do such a thing :sweat_smile: Also my initial review was done very early so the derivation has changed a ton since :eyes:

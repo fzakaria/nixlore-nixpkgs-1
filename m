@@ -1,12 +1,12 @@
 From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/httpd: add logging related options
-Date: Wed, 31 Dec 2025 02:49:17 +0000
-Message-ID: <332935.rc2654677157@nixpkgs.nixlore.dev>
+Date: Wed, 31 Dec 2025 02:53:35 +0000
+Message-ID: <332935.rc2654680363@nixpkgs.nixlore.dev>
 In-Reply-To: <332935.patch.cbcc071f1c53@nixpkgs.nixlore.dev>
 References: <332935@nixpkgs.nixlore.dev> <332935.patch.cbcc071f1c53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332935#discussion_r2654677157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332935#discussion_r2654680363
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +    LogFormat "%{User-agent}i" agent
 > +    ${optionalString (cfg.logFormat == "custom") "LogFormat \"${cfg.comstomLogFormat}\" custom"}
 
-typo: `comstom` -> `custom`
+This needs some sort of escaping. As it is now if I set 
+
+```nix
+customLogFormat = ''The X-Forwarded-For header was "%{X-Forwarded-For}", and here's some other stuff in quotes: "%l %u %t"'';
+```
+
+it will produce a syntactically invalid config.
+
+Sorry I didn't catch this on the first review.

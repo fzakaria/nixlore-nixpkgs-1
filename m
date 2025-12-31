@@ -1,15 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-sitter-grammars: refactor grammar sources
-Date: Wed, 17 Dec 2025 17:31:00 +0000
-Message-ID: <408414.merged.1765992660@nixpkgs.nixlore.dev>
-In-Reply-To: <408414@nixpkgs.nixlore.dev>
-References: <408414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
+Date: Wed, 31 Dec 2025 08:12:26 +0000
+Message-ID: <408290.c3701699400@nixpkgs.nixlore.dev>
+In-Reply-To: <408290@nixpkgs.nixlore.dev>
+References: <408290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408414
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#issuecomment-3701699400
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99038392792a0c3d035066c51c7cccf563bf67c0.
+The pr has landed at some point https://nixpkgs-tracker.ocfox.me/?pr=403971
+
+EDIT: its now `versionCheckKeepEnvironment = [ "HOME" ];`
+
+new version is 1.10.0
+
+I got a working derivation here, https://github.com/phanirithvij/terminaltrove-flake/commit/b774672ad5e2cec83c01efab294b5a8ae8c33762

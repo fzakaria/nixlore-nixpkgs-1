@@ -1,13 +1,13 @@
-From: "Anderssorby" <Anderssorby@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
-Date: Wed, 31 Dec 2025 11:36:11 +0000
-Message-ID: <415364.rc2655258054@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jan 2026 19:24:48 +0000
+Message-ID: <415364.rc2656564322@nixpkgs.nixlore.dev>
 In-Reply-To: <415364.rc2653087172@nixpkgs.nixlore.dev>
 References: <415364@nixpkgs.nixlore.dev> <415364.rc2653087172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2655258054
-X-GitHub-Login: Anderssorby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2656564322
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false; # Tests are very time consuming
 
-There are many tests that depend on pennylane-lightning and I have not packaged that yet. Wanted to do it in a separate PR.
+I recommend packaging `pennylane-lightning` in here *or* disabling that block of tests with a note.
+
+UPDATE: `pennylane` lists `pennylane-lightning` in its requirements, so you'll need to package it in here. Are you having trouble with a circular dependency?

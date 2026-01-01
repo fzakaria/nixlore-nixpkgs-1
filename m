@@ -1,15 +1,27 @@
-From: "FireyFly" <FireyFly@users.noreply.github.com>
+From: "emiliobarradas" <emiliobarradas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jadx -- kotlin-dsl 4.5.0 missing from deps.json
-Date: Thu, 01 Jan 2026 12:21:29 +0000
-Message-ID: <342162.closed.1767270089@nixpkgs.nixlore.dev>
-In-Reply-To: <342162@nixpkgs.nixlore.dev>
-References: <342162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ninjabrain-bot: init at 1.5.1
+Date: Thu, 01 Jan 2026 18:05:02 +0000
+Message-ID: <342187.rc2656525358@nixpkgs.nixlore.dev>
+In-Reply-To: <342187.rc2638029772@nixpkgs.nixlore.dev>
+References: <342187@nixpkgs.nixlore.dev> <342187.rc2638029772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342162
-X-GitHub-Login: FireyFly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342187#discussion_r2656525358
+X-GitHub-Login: emiliobarradas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ni/ninjabrain-bot/package.nix b/pkgs/by-name/ni/ninjabrain-bot/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  copyDesktopItems,
+> +  fetchFromGitHub,
+> +  jre ? pkgs.jre,
+> +  lib,
+> +  makeDesktopItem,
+> +  makeWrapper,
+> +  maven,
+> +  pkgs,
+
+Updated

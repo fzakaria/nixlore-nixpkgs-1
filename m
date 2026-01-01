@@ -1,19 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] php85: init at 8.5.1
-Date: Mon, 22 Dec 2025 23:20:26 +0000
-Message-ID: <422308.c3684516577@nixpkgs.nixlore.dev>
-In-Reply-To: <422308@nixpkgs.nixlore.dev>
-References: <422308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard-go: clean up, use versionCheckHook
+Date: Thu, 01 Jan 2026 04:21:59 +0000
+Message-ID: <422334.c3703247838@nixpkgs.nixlore.dev>
+In-Reply-To: <422334@nixpkgs.nixlore.dev>
+References: <422334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422308#issuecomment-3684516577
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422334#issuecomment-3703247838
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right, it's the headers making the difference.
+## `nixpkgs-review` result
 
-IMHO we're holding this wrong then: like, why have a "package" for something that's not supposed to be its own package? Sure, header-only libraries are a thing, but `ext-uri` isn't header-only: https://github.com/php/php-src/tree/php-8.5.1/ext/uri/uriparser
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If we need it anyways by default, what's the reason for not making this part of `pkgs.php` itself?
+Command: `nixpkgs-review`
+Commit: `b8762938bc3e0614bfadf8e9c0e96d2da59ca03b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wireguard-go

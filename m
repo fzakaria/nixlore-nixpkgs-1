@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-qmljs: init
-Date: Thu, 18 Dec 2025 18:30:54 +0000
-Message-ID: <420833.merged.1766082654@nixpkgs.nixlore.dev>
-In-Reply-To: <420833@nixpkgs.nixlore.dev>
-References: <420833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-optimise: run with lower priority
+Date: Fri, 02 Jan 2026 16:19:58 +0000
+Message-ID: <420721.r3623469110@nixpkgs.nixlore.dev>
+In-Reply-To: <420721@nixpkgs.nixlore.dev>
+References: <420721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420833
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420721#pullrequestreview-3623469110
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17c769c44436b708cc2a2507d6f3f96ee4eb6d58.
+Approved.
+
+Seems reasonable and the diff LGTM.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>

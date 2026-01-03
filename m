@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghidra-extensions.ghidra-delinker-extension: 0.5.1 -> 0.7.0
-Date: Sat, 03 Jan 2026 04:07:52 +0000
-Message-ID: <424848.rc2658698148@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 04:08:15 +0000
+Message-ID: <424848.rc2658698253@nixpkgs.nixlore.dev>
 In-Reply-To: <424848.patch.3295e5b2d8f0@nixpkgs.nixlore.dev>
 References: <424848@nixpkgs.nixlore.dev> <424848.patch.3295e5b2d8f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424848#discussion_r2658698148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424848#discussion_r2658698253
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/default.nix b/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/default.nix
 > @@ -1,23 +1,37 @@
 > [...]
-> +    ./local-binary-file-toolkit.patch
 > +  ];
 > +
 >    postPatch = ''
@@ -23,7 +22,8 @@ Content-Transfer-Encoding: 8bit
 >        --replace-fail '"''${getGitHash()}"' '"v${finalAttrs.version}"'
 > +
 > +    substituteInPlace build.gradle \
+> +      --replace-fail '"/path/to/bft"' '"${binary-file-toolkit}"'
 
 ```suggestion
-      --replace-fail '"''${getGitHash()}"' '"v${finalAttrs.version}"' \
+      --replace-fail '"@binary-file-toolkit@"' '"${binary-file-toolkit}"'
 ```

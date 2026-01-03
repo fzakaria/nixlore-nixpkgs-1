@@ -1,15 +1,17 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/multipath: etc_prefix not configured correctly
-Date: Sat, 03 Jan 2026 01:01:31 +0000
-Message-ID: <385022.c3706557001@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 12:20:00 +0000
+Message-ID: <385022.c3707018496@nixpkgs.nixlore.dev>
 In-Reply-To: <385022@nixpkgs.nixlore.dev>
 References: <385022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385022#issuecomment-3706557001
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385022#issuecomment-3707018496
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not stale, still relevant in 25.11
+Huh, I forgot this issue exists. I will submit a PR with my fix from above after my vacation.
+
+Unfortunately the netapp where this was used with FC has since been decommissioned so I can't reproduce this directly anymore.

@@ -1,13 +1,13 @@
-From: "Anderssorby" <Anderssorby@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.pennylane: init at 0.43.2
-Date: Fri, 02 Jan 2026 08:53:34 +0000
-Message-ID: <415364.rc2657087054@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 20:13:45 +0000
+Message-ID: <415364.rc2659125132@nixpkgs.nixlore.dev>
 In-Reply-To: <415364.rc2653087172@nixpkgs.nixlore.dev>
 References: <415364@nixpkgs.nixlore.dev> <415364.rc2653087172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2657087054
-X-GitHub-Login: Anderssorby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415364#discussion_r2659125132
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false; # Tests are very time consuming
 
-Yes, there are many circular dependencies
+From the documentation:
+> Consider the packages A and B that depend on each other. When packaging B, a solution is to override package A not to depend on B as an input. The same should also be done when packaging A.
+
+How? Use `pythonRemoveDeps` then drop that package from the inputs list.

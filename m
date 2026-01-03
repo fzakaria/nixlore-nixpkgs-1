@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamcmd: support x86_64-darwin
-Date: Sat, 13 Dec 2025 02:07:59 +0000
-Message-ID: <394695.merged.1765591679@nixpkgs.nixlore.dev>
-In-Reply-To: <394695@nixpkgs.nixlore.dev>
-References: <394695@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins: transitive dependencies are not added in the check environment
+Date: Sat, 03 Jan 2026 22:18:29 +0000
+Message-ID: <394939.c3707407350@nixpkgs.nixlore.dev>
+In-Reply-To: <394939@nixpkgs.nixlore.dev>
+References: <394939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394695
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394939#issuecomment-3707407350
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96872bcc3e7af352ce8f926672ea141b6f312ee4.
+~~Related https://github.com/NixOS/nixpkgs/issues/352742~~
+
+EDIT: I linked the wrong one: https://github.com/NixOS/nixpkgs/issues/477599

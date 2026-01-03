@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] glibc: 2.40-66 -> 2.42-47
-Date: Sat, 03 Jan 2026 20:26:10 +0000
-Message-ID: <379542.c3707332924@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jan 2026 21:19:30 +0000
+Message-ID: <379542.r3624565177@nixpkgs.nixlore.dev>
 In-Reply-To: <379542@nixpkgs.nixlore.dev>
 References: <379542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542#issuecomment-3707332924
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379542#pullrequestreview-3624565177
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, more fixes could be done during `staging-next`, as usual.  And people with issues could often consider switching to 25.11 for the time being, as -unstable hasn't diverged that much.
+Approved.
+
+Only regarding glibc changes (didn't review package fixes/removals)
+
+Would prefer removals not to be included in this PR but wouldn't oppose for this to be merged as is either and any issues being addressed during staging/staging-next cycles.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

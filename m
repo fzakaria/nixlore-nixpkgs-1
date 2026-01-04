@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] cohttp: 5.3.1 -> 6.2.0 and init cohttp-eio
-Date: Sat, 03 Jan 2026 20:17:59 +0000
-Message-ID: <411517.rc2659129096@nixpkgs.nixlore.dev>
-In-Reply-To: <411517.patch.7bbc4475d8ee@nixpkgs.nixlore.dev>
-References: <411517@nixpkgs.nixlore.dev> <411517.patch.7bbc4475d8ee@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 11:43:32 +0000
+Message-ID: <411517.rc2659603623@nixpkgs.nixlore.dev>
+In-Reply-To: <411517.rc2659129096@nixpkgs.nixlore.dev>
+References: <411517@nixpkgs.nixlore.dev> <411517.rc2659129096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411517#discussion_r2659129096
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411517#discussion_r2659603623
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  patches = [ ./conduit.patch ];
 
-Should the `conduit.patch` file be removed?
+Good point. removed

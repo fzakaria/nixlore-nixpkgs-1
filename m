@@ -1,15 +1,15 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "clhodapp" <clhodapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `security.acme` requires too strict assertions.
-Date: Wed, 24 Dec 2025 21:40:31 +0000
-Message-ID: <370825.c3690528794@nixpkgs.nixlore.dev>
-In-Reply-To: <370825@nixpkgs.nixlore.dev>
-References: <370825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libbluray: fix withJava, withAACS, withBDplus
+Date: Sun, 04 Jan 2026 11:08:27 +0000
+Message-ID: <370686.c3707986167@nixpkgs.nixlore.dev>
+In-Reply-To: <370686@nixpkgs.nixlore.dev>
+References: <370686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370825#issuecomment-3690528794
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370686#issuecomment-3707986167
+X-GitHub-Login: clhodapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any missing features that are required to open a PR? If necessary, I can help you out @m1cr0man !
+@amarshall Note that this rebuilds many thousands of packages, so it's probably not going to get merged unless you target it at the `staging` branch

@@ -1,15 +1,19 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-car: init at 2.16.0
-Date: Sun, 04 Jan 2026 02:23:33 +0000
-Message-ID: <423507.r3624634905@nixpkgs.nixlore.dev>
-In-Reply-To: <423507@nixpkgs.nixlore.dev>
-References: <423507@nixpkgs.nixlore.dev>
+Subject: Re: rawtherapee: cannot open DNG files
+Date: Sun, 04 Jan 2026 19:49:23 +0000
+Message-ID: <423413.c3708371334@nixpkgs.nixlore.dev>
+In-Reply-To: <423413@nixpkgs.nixlore.dev>
+References: <423413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423507#pullrequestreview-3624634905
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423413#issuecomment-3708371334
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I grabbed a `.dng` file from https://github.com/f-spot/raw-samples/blob/master/DNG/RAW_LEICA_M8.DNG , and it renders:
+
+https://github.com/user-attachments/assets/bc55842f-8f33-4924-ad31-9d9a14ac1738
+
+Have you tried version 5.12?

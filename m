@@ -1,27 +1,19 @@
-From: "tsandrini" <tsandrini@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prometheus-mktxp-exporter NixOS module init + mktxp bump
-Date: Sat, 03 Jan 2026 22:55:45 +0000
-Message-ID: <422550.rc2659197138@nixpkgs.nixlore.dev>
-In-Reply-To: <422550.rc2659157084@nixpkgs.nixlore.dev>
-References: <422550@nixpkgs.nixlore.dev> <422550.rc2659157084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cxt: init at 0.1.0
+Date: Sun, 04 Jan 2026 14:22:55 +0000
+Message-ID: <422547.c3708129981@nixpkgs.nixlore.dev>
+In-Reply-To: <422547@nixpkgs.nixlore.dev>
+References: <422547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422550#discussion_r2659197138
-X-GitHub-Login: tsandrini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422547#issuecomment-3708129981
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mktxp.nix b/nixos/modules/services/monitoring/prometheus/exporters/mktxp.nix
-> @@ -0,0 +1,586 @@
-> [...]
-> +
-> +  };
-> +
-> +  serviceOpts = {
-> +    # NOTE: mktxp unfortunately does not support passing a custom
-> +    # configuration file or a custom config directory, it always reads what is
-> +    # present in $HOME/mktxp/mktxp.conf, so we populate a dynamics user's
-> +    # home directory with a symlink to the pure store configuration file.
+This package fails to satisfy our [packaging guidelines](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package), specifically:
 
-It seems like they added this support in 1.2.16 (https://github.com/akpw/mktxp/releases/tag/v1.2.16), up until recently this flag was present, but wasn't doing anything and `$HOME/mktxp/mktxp.conf` was used forcefully, hence my comment. I will try to bump this again and clean it up, hopefully for the last time :pray:
+> * Is the package ready for general use? We don't want to include projects that are too immature or are going to be abandoned immediately. In case of doubt, check with upstream.
+
+Feel free to reopen this PR or create a new one if you disagree or once the project becomes more established.

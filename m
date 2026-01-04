@@ -1,15 +1,28 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos: replace 'text' with structured PAM rules
-Date: Sun, 04 Jan 2026 12:09:25 +0000
-Message-ID: <420889.c3708029752@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jan 2026 22:37:48 +0000
+Message-ID: <420889.c3708489773@nixpkgs.nixlore.dev>
 In-Reply-To: <420889@nixpkgs.nixlore.dev>
 References: <420889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420889#issuecomment-3708029752
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420889#issuecomment-3708489773
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, replacing strings with structured data is always welcome. But this is a rather large change, so it's hard to review. Would it be possible to include tests beyond `pam-file-contents` to verify that there's been no change of _any_ of the rules from the target branch? Or could you provide commands to easily compare the complete before and after?
+I have pushed a second branch ([`pam_use_rules_option_explained`](https://github.com/NixOS/nixpkgs/compare/master...Majiir:nixpkgs:pam_use_rules_option_explained)) which breaks apart the last commit into more easily reviewed steps. Some of these steps are performed by regex replacement, so you can inspect the regex or a sample of the diff and have confidence in the whole commit. Other changes were done manually, but these are easier to review by hand. The two branches are identical ([diff](https://github.com/Majiir/nixpkgs/compare/pam_use_rules_option..pam_use_rules_option_explained)). The smaller steps are not always valid states, but it should show the transformation clearly.
+
+For comparing the generated files, I often do something like this:
+
+```
+git checkout master
+nixos-rebuild build
+mv result result-old
+git checkout with-pam-patch
+nixos-rebuild build
+diff -r result-old/etc/pam.d result/etc/pam.d
+```
+
+Some changes are expected, since the structured rules produce PAM files with a different format than the manual `text`. But aside from whitespace, comments and module paths, the rules should be identical.

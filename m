@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildPython*: support fixed-point arguments
-Date: Sun, 04 Jan 2026 20:57:30 +0000
-Message-ID: <271387.c3708419501@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jan 2026 13:58:03 +0000
+Message-ID: <271387.c3710525856@nixpkgs.nixlore.dev>
 In-Reply-To: <271387@nixpkgs.nixlore.dev>
 References: <271387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271387#issuecomment-3708419501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271387#issuecomment-3710525856
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #476950
+Thanks everyone for making this happen! I'm thrilled. Documentation was missing here, and I suggest adding it in:
+
+- https://github.com/NixOS/nixpkgs/pull/477149
+
+Also, please see issue:
+
+- https://github.com/NixOS/nixpkgs/issues/477098

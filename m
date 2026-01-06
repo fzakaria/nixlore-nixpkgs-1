@@ -1,17 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/kmscon: prevents entering the desktop environment
-Date: Fri, 02 Jan 2026 20:36:04 +0000
-Message-ID: <385497.c3706186212@nixpkgs.nixlore.dev>
-In-Reply-To: <385497@nixpkgs.nixlore.dev>
-References: <385497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
+Date: Tue, 06 Jan 2026 14:57:12 +0000
+Message-ID: <385143.c3715020751@nixpkgs.nixlore.dev>
+In-Reply-To: <385143@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385497#issuecomment-3706186212
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-3715020751
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for the record, kmscon has to NOT hold the GPU hostage.
-
-rn i am with my pr that fixes the package & module. if hwaccel is false then you shouldn't worry about it. Seats won't get messed up anymore hopefully
+Perhaps we need a note of the risk in the documentation for the `system.autoUpgrade.enable`, as well as a recommendation to have some sort of monitoring for failed auto-upgrades?

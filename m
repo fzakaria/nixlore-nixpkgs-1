@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kicad-testing: 9.0-2025-02-21 -> 9.0-2026-01-05
-Date: Fri, 12 Dec 2025 08:26:26 +0000
-Message-ID: <285247.c3645453283@nixpkgs.nixlore.dev>
+Date: Tue, 06 Jan 2026 08:00:32 +0000
+Message-ID: <285247.c3713583120@nixpkgs.nixlore.dev>
 In-Reply-To: <285247@nixpkgs.nixlore.dev>
 References: <285247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285247#issuecomment-3645453283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285247#issuecomment-3713583120
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -50,7 +50,7 @@ kicad-testing-small
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/4dalhqgj44khrm0q766cpnd0qycm1g2v-kicad-testing-9.0-2025-12-11 \
+nix-store -r /nix/store/am1zk1sfq42b5b5psjdkq4wygjrr129m-kicad-testing-9.0-2026-01-05 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -62,16 +62,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A kicad-testing https://github.com/r-ryantm/nixpkgs/archive/fb5554f4b83b1658ea2ef06b0f3fc1f76960a01f.tar.gz
+nix-build -A kicad-testing https://github.com/r-ryantm/nixpkgs/archive/8a7b9dc859aef77e0e9c59efa71686bbed07be99.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/fb5554f4b83b1658ea2ef06b0f3fc1f76960a01f#kicad-testing
+nix build github:r-ryantm/nixpkgs/8a7b9dc859aef77e0e9c59efa71686bbed07be99#kicad-testing
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/4dalhqgj44khrm0q766cpnd0qycm1g2v-kicad-testing-9.0-2025-12-11
-ls -la /nix/store/4dalhqgj44khrm0q766cpnd0qycm1g2v-kicad-testing-9.0-2025-12-11/bin
+ls -la /nix/store/am1zk1sfq42b5b5psjdkq4wygjrr129m-kicad-testing-9.0-2026-01-05
+ls -la /nix/store/am1zk1sfq42b5b5psjdkq4wygjrr129m-kicad-testing-9.0-2026-01-05/bin
 ```
 ---
 
@@ -89,7 +89,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `fb5554f4b83b1658ea2ef06b0f3fc1f76960a01f`
+Commit: `8a7b9dc859aef77e0e9c59efa71686bbed07be99`
 
 ---
 ### `x86_64-linux`

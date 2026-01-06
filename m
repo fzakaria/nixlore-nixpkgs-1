@@ -1,70 +1,27 @@
-From: "Mx2uller" <Mx2uller@users.noreply.github.com>
+From: "xdevs23" <xdevs23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Foldingathome ROCM GPU Support
-Date: Sat, 20 Dec 2025 12:18:20 +0000
-Message-ID: <304868.c3677778232@nixpkgs.nixlore.dev>
-In-Reply-To: <304868@nixpkgs.nixlore.dev>
-References: <304868@nixpkgs.nixlore.dev>
+Subject: Re: mongodb build requires a lot more memory than before
+Date: Tue, 06 Jan 2026 23:47:43 +0000
+Message-ID: <305015.c3716757333@nixpkgs.nixlore.dev>
+In-Reply-To: <305015@nixpkgs.nixlore.dev>
+References: <305015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304868#issuecomment-3677778232
-X-GitHub-Login: Mx2uller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305015#issuecomment-3716757333
+X-GitHub-Login: xdevs23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, 
-not sure if my problem is related to this. I was able to run folding on both  CPU and GPU when running fah-client directly with only this in my config:
-```
-{ config, pkgs, ... }:
-{
-  #Enable OpenCl
-  hardware.amdgpu.opencl.enable = true;
+I'm also seeing high amount of memory use, along very long build times even on an 8C/16T CPU at 100% use.
 
-  #Enable FAH
-  environment.systemPackages = [ pkgs.fahclient ];
-}
-```
+> Any solution? My local network Unifi controller is _quite_ underpowered (4 cores, 8GB RAM, 64GB SSD, bare-metal). It seems unlikely that it would be able to build mongodb by itself - the last attempt ran out of disk space, and was OOM-killed before that.
+>
+> How would I go about building it on a more powerful, same architecture, same nixOS version system, and re-using the binaries?
+>
+> I have a flake-based setup for all my machines, and one of my machines has 64GB RAM, 2TB SSD, and has no problem building Mongo.
 
-but then I found that there is option for foldingathome, but when I enabled it, my WUs were dumped and re downloaded and machine logs outputted errors like this:
-`19:35:58:E :WU30:The folding core did not produce any log output. This indicates that the core is not functional on your system. Check for missing libraries or GPU drivers. Make a post about your issue on https://foldingforum.org/ to get more help.
-`
-I went back to directly running fah-client, but now I tried to find what is the problem when enabling foldingathome option. So I made simple module for folding like this:
+You can use --target-host if SSH is enabled:
 ```
-{ pkgs, lib, config, ... }:
-
-with lib;
-
-let
-  cfg = config.services.fah;
-in {
-  options.services.fah = {
-    enable = mkEnableOption "Enable fah service.";    
-  };
-    
-  config = mkIf cfg.enable {
-      systemd.services.fah = {
-        description = "fah service.";
-        wantedBy = [ "multi-user.target"];
-
-        serviceConfig = {
-          ExecStart = "${pkgs.fahclient}/bin/fah-client";
-          Restart = "on-failure";
-        };
-      };
-  };
-}
+nixos-rebuild --flake .#<hostname> --target-host <user>@<host> --sudo --ask-sudo-password switch
 ```
-with this I completed 4 WUs on CPU and GPU overnight, so I went and checked foldingathome module to see what it is doing differently. I copied  module to my config directory and then imported it to config. Enabling it  same thing happens, WUs are dumped and then downloaded. By removing  `DynamicUser = true` from `serviceConfig`  I was able to use foldingathome module without errors. I am not knowledgeable about this but according to [this](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html?__goaway_challenge=meta-refresh&__goaway_id=d407625b7c83d7fc0c3b89791c11b4f7&__goaway_referer=https%3A%2F%2Fduckduckgo.com%2F) `DynamicUser = true` created temporary user at runtime for this service, and maybe fah cant run properly under that user. Anyway by removing or commenting out  `DynamicUser = true` foldingathome module became usable on my system.
-My system:
-```
-Operating System: NixOS 25.11
-KDE Plasma Version: 6.5.4
-KDE Frameworks Version: 6.20.0
-Qt Version: 6.10.1
-Kernel Version: 6.17.12 (64-bit)
-Graphics Platform: Wayland
-Processors: 32 × AMD Ryzen 9 5900XT 16-Core Processor
-Memory: 32 GiB of RAM (31,2 GiB usable)
-Graphics Processor: AMD Radeon Graphics
-Manufacturer: ASUS
-```
+Otherwise you might want to explore A/B updates via systemd-sysupdate.

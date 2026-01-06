@@ -1,15 +1,15 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel_7: aarch64-darwin build broken with enableNixHacks, necessary for buildBazelPackage
-Date: Sun, 21 Dec 2025 03:53:14 +0000
-Message-ID: <390395.c3678421355@nixpkgs.nixlore.dev>
-In-Reply-To: <390395@nixpkgs.nixlore.dev>
-References: <390395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] colmap: 3.9.1 -> 3.11.1, poselib: init at 2.0.4
+Date: Tue, 06 Jan 2026 16:27:51 +0000
+Message-ID: <390412.c3715368741@nixpkgs.nixlore.dev>
+In-Reply-To: <390412@nixpkgs.nixlore.dev>
+References: <390412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390395#issuecomment-3678421355
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390412#issuecomment-3715368741
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was trying to package tcmalloc and i ran into this issue. I also can't use bazel_8 because of https://github.com/NixOS/nixpkgs/issues/446225
+Superseded by https://github.com/NixOS/nixpkgs/pull/438672. Thank you @chpatrick for picking this up!

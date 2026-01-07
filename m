@@ -1,19 +1,19 @@
-From: "different-error" <different-error@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Sun, 04 Jan 2026 16:34:25 +0000
-Message-ID: <406725.c3708231592@nixpkgs.nixlore.dev>
-In-Reply-To: <406725@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitnet: init at 0-unstable-2025-06-03
+Date: Wed, 07 Jan 2026 12:49:08 +0000
+Message-ID: <406745.c3718715273@nixpkgs.nixlore.dev>
+In-Reply-To: <406745@nixpkgs.nixlore.dev>
+References: <406745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-3708231592
-X-GitHub-Login: different-error
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406745#issuecomment-3718715273
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some nits. Tested successful connection using the GUI.
+This was never merged, which is a pity! 
 
-While progress with meshnet continues, seeing that including it would cause this PR to increase significantly in size, I think we should PR the current changes without meshnet support and include meshnet in the next PR.
+Also, there is a new version released exactly 12 days after the version used in this PR. 
 
-I presently intend to break this PR into smaller, newer ones to facilitate review.
+If there is no reason for blocking this, I would suggest to update & merge! (Or merge as-is and let others update the package)

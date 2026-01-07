@@ -1,15 +1,15 @@
-From: "joshbuker" <joshbuker@users.noreply.github.com>
+From: "Saiv46" <Saiv46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend/resume loop on GNOME with `hardware.nvidia.powerManagement` enabled
-Date: Sat, 06 Dec 2025 01:49:28 +0000
-Message-ID: <336723.c3619166207@nixpkgs.nixlore.dev>
-In-Reply-To: <336723@nixpkgs.nixlore.dev>
-References: <336723@nixpkgs.nixlore.dev>
+Subject: Re: Package request: legacy-launcher
+Date: Wed, 07 Jan 2026 12:49:24 +0000
+Message-ID: <336763.c3718716264@nixpkgs.nixlore.dev>
+In-Reply-To: <336763@nixpkgs.nixlore.dev>
+References: <336763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336723#issuecomment-3619166207
-X-GitHub-Login: joshbuker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336763#issuecomment-3718716264
+X-GitHub-Login: Saiv46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still running into this issue, not stale.
+@turikhay Are we allowed to build and package your launcher?

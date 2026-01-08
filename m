@@ -1,15 +1,27 @@
 From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] socalabs-papu: init at 1.2.0
-Date: Thu, 08 Jan 2026 14:05:33 +0000
-Message-ID: <376524.c3724030822@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 14:08:17 +0000
+Message-ID: <376524.c3724042552@nixpkgs.nixlore.dev>
 In-Reply-To: <376524@nixpkgs.nixlore.dev>
 References: <376524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376524#issuecomment-3724030822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376524#issuecomment-3724042552
 X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 1.2.0
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `3e313a927197f3ac885f3f0faf1a583d9b3e443e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- socalabs-papu

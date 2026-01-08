@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: fix StartupWMClass/icon
-Date: Sun, 21 Dec 2025 14:30:12 +0000
-Message-ID: <373539.closed.1766327412@nixpkgs.nixlore.dev>
-In-Reply-To: <373539@nixpkgs.nixlore.dev>
-References: <373539@nixpkgs.nixlore.dev>
+Subject: Re: 1password cli stuck on read
+Date: Thu, 08 Jan 2026 08:21:43 +0000
+Message-ID: <373415.c3722744054@nixpkgs.nixlore.dev>
+In-Reply-To: <373415@nixpkgs.nixlore.dev>
+References: <373415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373539
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373415#issuecomment-3722744054
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I just tried 8.11.22 and the issue seems to have been fixed :+1:

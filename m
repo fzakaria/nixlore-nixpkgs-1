@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-sn76489: init at 1.1.0
-Date: Thu, 08 Jan 2026 20:40:28 +0000
-Message-ID: <376530.rc2673827043@nixpkgs.nixlore.dev>
-In-Reply-To: <376530.patch.2716d54694d4@nixpkgs.nixlore.dev>
-References: <376530@nixpkgs.nixlore.dev> <376530.patch.2716d54694d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-voc: init at 1.1.0
+Date: Thu, 08 Jan 2026 20:41:01 +0000
+Message-ID: <376541.rc2673828644@nixpkgs.nixlore.dev>
+In-Reply-To: <376541.patch.fb6965872648@nixpkgs.nixlore.dev>
+References: <376541@nixpkgs.nixlore.dev> <376541.patch.fb6965872648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376530#discussion_r2673827043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376541#discussion_r2673828644
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/socalabs-sn76489/package.nix b/pkgs/by-name/so/socalabs-sn76489/package.nix
-> @@ -0,0 +1,154 @@
+> diff --git a/pkgs/by-name/so/socalabs-voc/package.nix b/pkgs/by-name/so/socalabs-voc/package.nix
+> @@ -0,0 +1,160 @@
 > [...]
-> +    owner = "FigBug";
-> +    repo = "SN76489";
-> +    tag = "v${version}";
-> +    hash = "sha256-m+bmS2ZTA4yH1+UTow+wMYugx/VloPCHEQJp1P6pxvc=";
-> +    fetchSubmodules = true;
-> +    preFetch = ''
-> +      # can't clone using ssh
-> +      # https://github.com/jg-rp/python-jsonpath/pull/122
+> +      mkdir -p $out/lib/vst
+> +      cp -r Voc_artefacts/Release/VST/libVoc.so $out/lib/vst
+> +    ''}
+> +
+> +    cp -r Voc_artefacts/Release/LV2/Voc.lv2 $out/lib/lv2
+> +    cp -r Voc_artefacts/Release/VST3/Voc.vst3 $out/lib/vst3
+> +
+> +    install -Dm755 Voc_artefacts/Release/Standalone/Voc $out/bin
 
-How is that PR relevant to this project? Is it a peer dep of some submodule here https://github.com/FigBug/SN76489/blob/master/.gitmodules ?
+```suggestion
+    install -Dm555 Voc_artefacts/Release/Standalone/Voc $out/bin
+```

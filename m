@@ -1,15 +1,15 @@
-From: "Saiv46" <Saiv46@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: legacy-launcher
-Date: Wed, 07 Jan 2026 12:49:24 +0000
-Message-ID: <336763.c3718716264@nixpkgs.nixlore.dev>
-In-Reply-To: <336763@nixpkgs.nixlore.dev>
-References: <336763@nixpkgs.nixlore.dev>
+Subject: Re: Suspend/resume loop on GNOME with `hardware.nvidia.powerManagement` enabled
+Date: Thu, 08 Jan 2026 14:06:32 +0000
+Message-ID: <336723.c3724034685@nixpkgs.nixlore.dev>
+In-Reply-To: <336723@nixpkgs.nixlore.dev>
+References: <336723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336763#issuecomment-3718716264
-X-GitHub-Login: Saiv46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336723#issuecomment-3724034685
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turikhay Are we allowed to build and package your launcher?
+Workaround: https://github.com/7mind/nix-config/blob/ef8bb9e07d868bb8fc95b196a10016aea6ed9cc9/modules/nixos/power-suspend-quirks.nix#L60

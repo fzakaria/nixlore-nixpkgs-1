@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] socalabs-voc: init at 1.1.0
-Date: Thu, 08 Jan 2026 09:08:45 +0000
-Message-ID: <376541.c3722911950@nixpkgs.nixlore.dev>
-In-Reply-To: <376541@nixpkgs.nixlore.dev>
-References: <376541@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 10:10:57 +0000
+Message-ID: <376541.rc2671736782@nixpkgs.nixlore.dev>
+In-Reply-To: <376541.patch.fb6965872648@nixpkgs.nixlore.dev>
+References: <376541@nixpkgs.nixlore.dev> <376541.patch.fb6965872648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376541#issuecomment-3722911950
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376541#discussion_r2671736782
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/so/socalabs-voc/package.nix b/pkgs/by-name/so/socalabs-voc/package.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeBool "JUCE_COPY_PLUGIN_AFTER_BUILD" false)
+> +    "--preset ninja-gcc"
+> +  ];
+> +
+> +  patchPhase = ''
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2724
+```suggestion
+  postPatch = ''
+```
+`patchPhase` should never be overriden, otherwise the `patches` list will not work as intended.

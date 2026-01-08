@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] socalabs-papu: init at 1.2.0
-Date: Thu, 08 Jan 2026 09:08:43 +0000
-Message-ID: <376524.c3722911831@nixpkgs.nixlore.dev>
-In-Reply-To: <376524@nixpkgs.nixlore.dev>
-References: <376524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-sn76489: init at 1.1.0
+Date: Thu, 08 Jan 2026 09:08:44 +0000
+Message-ID: <376530.c3722911874@nixpkgs.nixlore.dev>
+In-Reply-To: <376530@nixpkgs.nixlore.dev>
+References: <376530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376524#issuecomment-3722911831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376530#issuecomment-3722911874
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

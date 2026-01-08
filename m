@@ -1,18 +1,18 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socalabs-voc: init at 1.1.0
-Date: Thu, 08 Jan 2026 10:10:57 +0000
-Message-ID: <376541.rc2671736782@nixpkgs.nixlore.dev>
-In-Reply-To: <376541.patch.fb6965872648@nixpkgs.nixlore.dev>
-References: <376541@nixpkgs.nixlore.dev> <376541.patch.fb6965872648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-sn76489: init at 1.1.0
+Date: Thu, 08 Jan 2026 10:12:21 +0000
+Message-ID: <376530.rc2671741686@nixpkgs.nixlore.dev>
+In-Reply-To: <376530.patch.2716d54694d4@nixpkgs.nixlore.dev>
+References: <376530@nixpkgs.nixlore.dev> <376530.patch.2716d54694d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376541#discussion_r2671736782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376530#discussion_r2671741686
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/socalabs-voc/package.nix b/pkgs/by-name/so/socalabs-voc/package.nix
+> diff --git a/pkgs/by-name/so/socalabs-sn76489/package.nix b/pkgs/by-name/so/socalabs-sn76489/package.nix
 > @@ -0,0 +1,168 @@
 > [...]
 > +  ];
@@ -27,4 +27,4 @@ Content-Transfer-Encoding: 8bit
 ```suggestion
   postPatch = ''
 ```
-`patchPhase` should never be overriden, otherwise the `patches` list will not work as intended.
+The `patchPhase` itself should never be overriden.

@@ -1,15 +1,15 @@
-From: "geodic" <geodic@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tabby-terminal: init at 1.0.233
-Date: Wed, 07 Jan 2026 20:55:37 +0000
-Message-ID: <425256.c3720757258@nixpkgs.nixlore.dev>
-In-Reply-To: <425256@nixpkgs.nixlore.dev>
-References: <425256@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_session-desktop_1.15.2_=E2=86=92_1.16.3?=
+Date: Thu, 08 Jan 2026 08:30:04 +0000
+Message-ID: <425380.c3722776471@nixpkgs.nixlore.dev>
+In-Reply-To: <425380@nixpkgs.nixlore.dev>
+References: <425380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425256#issuecomment-3720757258
-X-GitHub-Login: geodic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425380#issuecomment-3722776471
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @ecotechie , I believe the most up-to-date place to discuss this would be over at #439818 as @dtomvan made an auto-update script that would make maintenance of this package light-years easier. I have also posted a few comments on that thread concerning the future of this PR, but until nix maintainers approve it, we cannot move any further.
+This package seems to have been updated in https://github.com/NixOS/nixpkgs/commit/42363e5193ebd1c35ad5c7796c0a2f2ea49f506b. The package is now at version `1.17.5`. Closing as completed.

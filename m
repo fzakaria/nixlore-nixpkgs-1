@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "0xc1c4da" <0xc1c4da@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: use more shared libs
-Date: Wed, 07 Jan 2026 20:01:01 +0000
-Message-ID: <401454.c3720553706@nixpkgs.nixlore.dev>
-In-Reply-To: <401454@nixpkgs.nixlore.dev>
-References: <401454@nixpkgs.nixlore.dev>
+Subject: Re: qt6: build failures on cross compile with mingw hosts due to libglvnd
+Date: Thu, 08 Jan 2026 16:09:28 +0000
+Message-ID: <401503.c3724582858@nixpkgs.nixlore.dev>
+In-Reply-To: <401503@nixpkgs.nixlore.dev>
+References: <401503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401454#issuecomment-3720553706
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/401503#issuecomment-3724582858
+X-GitHub-Login: 0xc1c4da
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nodejs_20.passthru.tests nodejs_22.passthru.tests nodejs_24.passthru.tests nodejs_25.passthru.tests
+This builds now under #478115

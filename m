@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/nebula: Become maintainer and make some minor tweaks
-Date: Sun, 28 Dec 2025 13:05:47 +0000
-Message-ID: <315388.r3614676424@nixpkgs.nixlore.dev>
-In-Reply-To: <315388@nixpkgs.nixlore.dev>
-References: <315388@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: guide for using `let in` vs `rec` vs `finalAttrs`
+Date: Thu, 08 Jan 2026 14:33:49 +0000
+Message-ID: <315337.c3724151881@nixpkgs.nixlore.dev>
+In-Reply-To: <315337@nixpkgs.nixlore.dev>
+References: <315337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315388#pullrequestreview-3614676424
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315337#issuecomment-3724151881
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changes lgtm. Could you rebase?
+Is there a made mind yet about to use `finalAttrs` over rec? Because I read some stuff about people are still not sure to A. use finalAttrs instead of rec and B. understanding there is `overrideAttrs` vs `override` on `finalAttrs`.

@@ -1,21 +1,15 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: passt not in service path
-Date: Sun, 21 Dec 2025 06:27:30 +0000
-Message-ID: <400643.c3678511548@nixpkgs.nixlore.dev>
-In-Reply-To: <400643@nixpkgs.nixlore.dev>
-References: <400643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystalline: 0.15.0 -> 0.17.1 with added updateScript
+Date: Thu, 08 Jan 2026 17:34:50 +0000
+Message-ID: <400558.c3724938010@nixpkgs.nixlore.dev>
+In-Reply-To: <400558@nixpkgs.nixlore.dev>
+References: <400558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400643#issuecomment-3678511548
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400558#issuecomment-3724938010
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-systemd.services.libvirtd.path = [
-    pkgs.qemu
-    pkgs.netcat
-    pkgs.passt
-];
-```
+Apologies for never getting around to this. I no longer use Crystal(line) and wasn't comfortable with pushing the `updateScript` when I first looked at this. If you're still interested in this package, feel free to replace me in the maintainers list.

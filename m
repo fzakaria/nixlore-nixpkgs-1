@@ -1,27 +1,15 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] socalabs-papu: init at 1.2.0
-Date: Thu, 08 Jan 2026 21:41:52 +0000
-Message-ID: <376524.c3725959656@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jan 2026 21:56:37 +0000
+Message-ID: <376524.merged.1767909397@nixpkgs.nixlore.dev>
 In-Reply-To: <376524@nixpkgs.nixlore.dev>
 References: <376524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376524#issuecomment-3725959656
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376524
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `1cd83581ef8d85dd4e29cca4dcff808bf5c1f075`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- socalabs-papu
+Merged into master as cafe78b963b438ebb1ec0786e0bb8152e5849f7b.

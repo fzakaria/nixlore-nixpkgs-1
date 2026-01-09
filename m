@@ -1,19 +1,45 @@
-From: "PartlyAwesome" <PartlyAwesome@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_posy-cursors_xcursor_=E2=86=92_svg/hyprcurs?= =?utf-8?q?or?=
-Date: Sun, 23 Nov 2025 19:14:27 +0000
-Message-ID: <382985.c3568253087@nixpkgs.nixlore.dev>
-In-Reply-To: <382985@nixpkgs.nixlore.dev>
-References: <382985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-disk: init 2.3.2
+Date: Fri, 09 Jan 2026 19:01:56 +0000
+Message-ID: <382799.c3730209735@nixpkgs.nixlore.dev>
+In-Reply-To: <382799@nixpkgs.nixlore.dev>
+References: <382799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382985#issuecomment-3568253087
-X-GitHub-Login: PartlyAwesome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382799#issuecomment-3730209735
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! I don't know where best is to comment this, on the PR or here, so forgive me if this is the wrong place.
+## `nixpkgs-review` result
 
-The PR seems to be for hyprcursor, but I think it would also be useful to include the plasma scalable cursor in pkgs also. I have, with thorough copy-paste of your own mkDerivation code, packaged this in my own config here: [posy-scalable.nix](https://github.com/PartlyAwesome/nixos/blob/master/hosts/common/home/posy-scalable.nix).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Don't know best practice for nixpkgs, but happy to create a PR myself to include the linked code, or it be used in whatever way is applicable.
+Command: `nixpkgs-review pr 382799`
+Commit: [`6ec5c5bb265d1ff94703dd24f08c6b539529ba6f`](https://github.com/NixOS/nixpkgs/commit/6ec5c5bb265d1ff94703dd24f08c6b539529ba6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ec5c5bb265d1ff94703dd24f08c6b539529ba6f..pull/382799/head))
+Merge: [`fffa3ed5b4f037079e59b245ed6a5bdec73c257c`](https://github.com/NixOS/nixpkgs/commit/fffa3ed5b4f037079e59b245ed6a5bdec73c257c)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/20862098927
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-disk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-disk
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*

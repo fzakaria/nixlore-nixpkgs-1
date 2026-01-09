@@ -1,15 +1,20 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] router: add updateScript and testVersion
-Date: Sat, 15 Nov 2025 23:55:58 +0000
-Message-ID: <336943.c3537121041@nixpkgs.nixlore.dev>
-In-Reply-To: <336943@nixpkgs.nixlore.dev>
-References: <336943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expresslrs-configurator: init at 1.7.11
+Date: Fri, 09 Jan 2026 18:30:19 +0000
+Message-ID: <337022.r3645110880@nixpkgs.nixlore.dev>
+In-Reply-To: <337022@nixpkgs.nixlore.dev>
+References: <337022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336943#issuecomment-3537121041
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337022#pullrequestreview-3645110880
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Changes requested.
+
+The app fails to launch with the same error
+```
+Error: ENOENT, devices not found in /nix/store/45v4f9qzhyfkj0b4m5r9bzhll8c5686g-expresslrs-configurator-1.7.11/share/expresslrs-configurator/resources/app.asar
+```

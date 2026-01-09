@@ -1,29 +1,17 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ocamlPackages.hardcaml: init at v0.17
-Date: Thu, 08 Jan 2026 15:37:06 +0000
-Message-ID: <337528.c3724430125@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jan 2026 18:53:28 +0000
+Message-ID: <337528.c3730183144@nixpkgs.nixlore.dev>
 In-Reply-To: <337528@nixpkgs.nixlore.dev>
 References: <337528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337528#issuecomment-3724430125
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337528#issuecomment-3730183144
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm not too well versed in the Jane street packaging so I would love @vbgl to shime in.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 337528`
-Commit: `dfeac5e402ee9c1ffaa00f56c16e6a1dc3e25c2a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ocamlPackages.hardcaml (ocamlPackages.janeStreet.hardcaml)
-- ocamlPackages.hardcaml_waveterm (ocamlPackages.janeStreet.hardcaml_waveterm)
-- ocamlPackages.notty_async (ocamlPackages.janeStreet.notty_async)
+But the commit and PR should be `ocamlPackages.hardcaml: init at v0.17`

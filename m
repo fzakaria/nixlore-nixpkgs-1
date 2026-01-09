@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.nsd.vscode-epics: init at 1.1.0
-Date: Sun, 21 Dec 2025 13:45:11 +0000
-Message-ID: <355941.merged.1766324711@nixpkgs.nixlore.dev>
-In-Reply-To: <355941@nixpkgs.nixlore.dev>
-References: <355941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docmost: init at 0.5.0
+Date: Fri, 09 Jan 2026 12:47:13 +0000
+Message-ID: <355762.c3728773388@nixpkgs.nixlore.dev>
+In-Reply-To: <355762@nixpkgs.nixlore.dev>
+References: <355762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355941
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355762#issuecomment-3728773388
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdebce31492e188c18b6cbd508b5002994273b0e.
+You can copy the change to your nixpkgs fork, incorporate the suggested changes and create a new PR.

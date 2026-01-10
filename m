@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix-prefetch-scripts: add nix-prefetch-fossil
-Date: Fri, 09 Jan 2026 12:32:28 +0000
-Message-ID: <407091.c3728727608@nixpkgs.nixlore.dev>
-In-Reply-To: <407091@nixpkgs.nixlore.dev>
-References: <407091@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.gitsigns-nvim: missing `plugin` directory
+Date: Sat, 10 Jan 2026 11:36:35 +0000
+Message-ID: <407318.c3732493649@nixpkgs.nixlore.dev>
+In-Reply-To: <407318@nixpkgs.nixlore.dev>
+References: <407318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407091#issuecomment-3728727608
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407318#issuecomment-3732493649
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben you wanna do the merge conflict?
+2.0 is released. This can be closed with the next lua/plugins update.

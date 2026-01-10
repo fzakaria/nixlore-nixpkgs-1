@@ -1,15 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: telepresence2: package build incomplete
-Date: Sun, 04 Jan 2026 17:03:16 +0000
-Message-ID: <424252.closed.1767546196@nixpkgs.nixlore.dev>
-In-Reply-To: <424252@nixpkgs.nixlore.dev>
-References: <424252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/rustical: init module
+Date: Sat, 10 Jan 2026 03:51:42 +0000
+Message-ID: <424188.rc2678290163@nixpkgs.nixlore.dev>
+In-Reply-To: <424188.rc2443370766@nixpkgs.nixlore.dev>
+References: <424188@nixpkgs.nixlore.dev> <424188.rc2443370766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424252
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424188#discussion_r2678290163
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/tests/rustical.nix b/nixos/tests/rustical.nix
+> @@ -0,0 +1,20 @@
+> +{ ... }:
+> +{
+> +  name = "rustical";
+
+Should I do that in a separate PR?

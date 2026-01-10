@@ -1,15 +1,38 @@
-From: "clhodapp" <clhodapp@users.noreply.github.com>
+From: "DArtagan" <DArtagan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libbluray: fix withJava, withAACS, withBDplus
-Date: Tue, 06 Jan 2026 08:56:10 +0000
-Message-ID: <370686.c3713769455@nixpkgs.nixlore.dev>
-In-Reply-To: <370686@nixpkgs.nixlore.dev>
-References: <370686@nixpkgs.nixlore.dev>
+Subject: Re: syncoid service not working out of the box
+Date: Sat, 10 Jan 2026 00:28:28 +0000
+Message-ID: <370689.c3731131872@nixpkgs.nixlore.dev>
+In-Reply-To: <370689@nixpkgs.nixlore.dev>
+References: <370689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370686#issuecomment-3713769455
-X-GitHub-Login: clhodapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370689#issuecomment-3731131872
+X-GitHub-Login: DArtagan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright! What it is actually missing is not stuff from `libbluray-awt-j2se`, but rather stuff from the Java standard library that's stripped from `jdk21_headless`. So `jdk21_headless` is fine at compile time, but it needs the full `jdk21` at runtime. Plus it still needs `LIBBLURAY_CP=${libbluray-full}/share/java/libbluray-j2se-${libbluray-full.version}.jar`. That's allowed menus to load on several test BR discs.
+For fellow travelers: the work-around I settled on was to add the remote host's server key (`/etc/ssh/ssh_host_ed25519_key.pub`) to the local openssh service:
+```
+    openssh = {
+      enable = true;
+      knownHosts = {
+        "truenas".publicKey = "ssh-ed25519 AAAA.....xyz";
+      };
+    };
+    syncoid = {
+      enable = true;
+      commonArgs = [
+        "--no-sync-snap"
+        "--no-privilege-elevation"
+      ];
+      sshKey = config.sops.secrets."users/syncoid/ssh_private_key".path;
+      commands = {
+        truenas = {
+          recursive = true;
+          source = "backup-user@truenas:rpool/storage";
+          target = "rpool/foreign-backups/truenas/storage";
+        };
+      };
+    };
+```

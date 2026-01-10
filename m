@@ -1,24 +1,17 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: Add security.pam.fprintd.enable option
-Date: Fri, 09 Jan 2026 20:24:08 +0000
-Message-ID: <405034.rc2677524133@nixpkgs.nixlore.dev>
-In-Reply-To: <405034.patch.c5e05b628d92@nixpkgs.nixlore.dev>
-References: <405034@nixpkgs.nixlore.dev> <405034.patch.c5e05b628d92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
+Date: Sat, 10 Jan 2026 11:54:26 +0000
+Message-ID: <404864.c3732505734@nixpkgs.nixlore.dev>
+In-Reply-To: <404864@nixpkgs.nixlore.dev>
+References: <404864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405034#discussion_r2677524133
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#issuecomment-3732505734
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -1784,6 +1784,20 @@ in
->        };
->      };
->  
-> +    security.pam.fprintd = {
+@Skyb0rg007 I know it's been months but we haven't got around to it...
 
-I am not sure about the name, maybe `security.pam.fprintAuthDefault`, but I am unsure if it's better, maybe some has a better idea. This indicates that this option enabled will cause all pam module to use `pam_fprintd.so`.
-
-Also it should be mentioned in description.
+Basically a lot of the structs are used in the syscall ABI and so are defined in some uapi headers and have stable ABI, so they could just be grabbed from (essentially) `linuxHeaders`... but then we ran into other problems with this approach. Long story short it's harder than we thought

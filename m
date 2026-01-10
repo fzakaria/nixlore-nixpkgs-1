@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "ppvnf" <ppvnf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dawarich: init at 0.37.3, nixos/dawarich: init
-Date: Tue, 06 Jan 2026 16:49:31 +0000
-Message-ID: <423867.c3715461478@nixpkgs.nixlore.dev>
-In-Reply-To: <423867@nixpkgs.nixlore.dev>
-References: <423867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/espanso: provide required capabilities for espanso-wayland
+Date: Sat, 10 Jan 2026 11:32:00 +0000
+Message-ID: <423931.c3732490504@nixpkgs.nixlore.dev>
+In-Reply-To: <423931@nixpkgs.nixlore.dev>
+References: <423931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423867#issuecomment-3715461478
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423931#issuecomment-3732490504
+X-GitHub-Login: ppvnf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the list of queues available on sidekiq
+thx for fixing it. home-manager is still broken so I have opened an issue over there

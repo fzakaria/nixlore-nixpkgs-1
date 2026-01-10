@@ -1,12 +1,12 @@
 From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/services.resolved: Move to systemd tooling
-Date: Thu, 08 Jan 2026 02:38:31 +0000
-Message-ID: <416720.rc2670663554@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jan 2026 05:09:25 +0000
+Message-ID: <416720.rc2678329936@nixpkgs.nixlore.dev>
 In-Reply-To: <416720.rc2667013511@nixpkgs.nixlore.dev>
 References: <416720@nixpkgs.nixlore.dev> <416720.rc2667013511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416720#discussion_r2670663554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416720#discussion_r2678329936
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      '';
 > +      extraConfig = mkOption {
 
-I mean I don't think it should be kept if settings would do everything extraConfig did but better :p
+cc: @delliottxyz what do you think?

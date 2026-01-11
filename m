@@ -1,17 +1,15 @@
-From: "weiren2" <weiren2@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ffmpeg tests fail with gcc.arch set
-Date: Mon, 05 Jan 2026 02:03:35 +0000
-Message-ID: <398625.c3708694409@nixpkgs.nixlore.dev>
-In-Reply-To: <398625@nixpkgs.nixlore.dev>
-References: <398625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] void-editor: init at 1.9.30001
+Date: Sun, 11 Jan 2026 14:09:29 +0000
+Message-ID: <398996.c3734604014@nixpkgs.nixlore.dev>
+In-Reply-To: <398996@nixpkgs.nixlore.dev>
+References: <398996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398625#issuecomment-3708694409
-X-GitHub-Login: weiren2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398996#issuecomment-3734604014
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be related to a recent GCC bug (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=121256) that has been fixed.
-
-I ran into the same issue last month with `gcc.arch` set to `znver3` (iirc it was compiling with GCC 14.2.0), but with the recent GCC 15 update it seems I can build ffmpeg without bypassing these tests in my overlay.
+Void editor havent got any commits in 5 moths and doesnt support any new models, so i think we should call it dead. If there will be new activity feel free to coment and i'll reopen this pr

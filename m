@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] g-golf: init at 0.8.5
-Date: Thu, 08 Jan 2026 09:05:44 +0000
-Message-ID: <410234.rc2671514636@nixpkgs.nixlore.dev>
-In-Reply-To: <410234@nixpkgs.nixlore.dev>
-References: <410234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic-utils: init
+Date: Sun, 11 Jan 2026 08:45:53 +0000
+Message-ID: <410283.c3734254285@nixpkgs.nixlore.dev>
+In-Reply-To: <410283@nixpkgs.nixlore.dev>
+References: <410283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410234#discussion_r2671514636
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410283#issuecomment-3734254285
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guile-cairo-next/package.nix b/pkgs/by-name/gu/guile-cairo-next/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  automake,
-> +  texinfo,
-> +  gettext,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "guile-cairo-next";
-> +  version = "1.11.2-next";
-
-Please check versioning scheme: https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
+Judging from reactions and the lack of PR updates it seems like the current consensus is that this team is not needed at the moment so I'll close this PR.

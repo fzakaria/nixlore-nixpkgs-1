@@ -1,15 +1,27 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "Thomas131" <Thomas131@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrpp: 1.1.0 -> 1.2.1
-Date: Thu, 08 Jan 2026 08:23:15 +0000
-Message-ID: <420930.c3722750951@nixpkgs.nixlore.dev>
-In-Reply-To: <420930@nixpkgs.nixlore.dev>
-References: <420930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] networkmanager: drop hard dependency on openconnect and cleanup plugin handling
+Date: Sun, 11 Jan 2026 15:00:19 +0000
+Message-ID: <421042.rc2679677575@nixpkgs.nixlore.dev>
+In-Reply-To: <421042.patch.312015eaafbc@nixpkgs.nixlore.dev>
+References: <421042@nixpkgs.nixlore.dev> <421042.patch.312015eaafbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420930#issuecomment-3722750951
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042#discussion_r2679677575
+X-GitHub-Login: Thomas131
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package seems to have been updated in https://github.com/NixOS/nixpkgs/commit/c5413c6277ee682cd04bafd3f87802bcb447a85b. The package is now at version `1.2.1-unstable-2025-10-09`. This PR can be closed.
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -220,30 +225,37 @@ in
+> [...]
+>            in
+>            types.listOf networkManagerPluginPackage;
+>          default = [ ];
+> -        description = ''
+> -          List of NetworkManager plug-ins to enable.
+> -          Some plug-ins are enabled by the NetworkManager module by default.
+> +        example = literalExpression ''
+> +          [
+
+Sorry, I am a total noob. Should the example include the `with pkgs;` ? Took me quite a while to figure out.

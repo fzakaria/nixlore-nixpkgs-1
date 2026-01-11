@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Searxng rework, searxng: 0-unstable-2025-07-08 -> 0-unstable-2025-07-11
-Date: Wed, 07 Jan 2026 20:50:02 +0000
-Message-ID: <346777.c3720730584@nixpkgs.nixlore.dev>
-In-Reply-To: <346777@nixpkgs.nixlore.dev>
-References: <346777@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Graphite
+Date: Sun, 11 Jan 2026 10:00:18 +0000
+Message-ID: <346762.closed.1768125618@nixpkgs.nixlore.dev>
+In-Reply-To: <346762@nixpkgs.nixlore.dev>
+References: <346762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346777#issuecomment-3720730584
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346762
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, but I maintain the module and the test. In any case, you should at least ping the maintainer before touching the list, I'd say.
+Closed.

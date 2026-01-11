@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "azzz23" <azzz23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.resolved: Move to systemd tooling
-Date: Sat, 10 Jan 2026 23:21:06 +0000
-Message-ID: <416720.r3647270566@nixpkgs.nixlore.dev>
-In-Reply-To: <416720@nixpkgs.nixlore.dev>
-References: <416720@nixpkgs.nixlore.dev>
+Subject: Re: docker: home-assistant container fails to probe zigbee usb coordinator
+Date: Sun, 11 Jan 2026 13:43:44 +0000
+Message-ID: <416817.c3734574097@nixpkgs.nixlore.dev>
+In-Reply-To: <416817@nixpkgs.nixlore.dev>
+References: <416817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416720#pullrequestreview-3647270566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416817#issuecomment-3734574097
+X-GitHub-Login: azzz23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I found the issue. Disabling rootless docker with `nixos-rebuild switch`  and/or reloading docker with `systemctl` isn't enough. OS has to be restarted to take effect.

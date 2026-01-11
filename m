@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] networkmanager: drop hard dependency on openconnect and cleanup plugin handling
-Date: Sun, 11 Jan 2026 17:57:28 +0000
-Message-ID: <421042.rc2679986093@nixpkgs.nixlore.dev>
-In-Reply-To: <421042.rc2679677575@nixpkgs.nixlore.dev>
-References: <421042@nixpkgs.nixlore.dev> <421042.rc2679677575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] atar: init at 0.1.25
+Date: Sun, 11 Jan 2026 21:16:32 +0000
+Message-ID: <420955.c3735871949@nixpkgs.nixlore.dev>
+In-Reply-To: <420955@nixpkgs.nixlore.dev>
+References: <420955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421042#discussion_r2679986093
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420955#issuecomment-3735871949
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -220,30 +225,37 @@ in
-> [...]
->            in
->            types.listOf networkManagerPluginPackage;
->          default = [ ];
-> -        description = ''
-> -          List of NetworkManager plug-ins to enable.
-> -          Some plug-ins are enabled by the NetworkManager module by default.
-> +        example = literalExpression ''
-> +          [
-
-Yes, it should. https://github.com/NixOS/nixpkgs/pull/479104
+As discussed above the project is too immature for inclusion. I'll close it now but feel free to reopen or create a new PR if it becomes more established.

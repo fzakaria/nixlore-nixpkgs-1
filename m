@@ -1,17 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
-Date: Sat, 10 Jan 2026 11:54:26 +0000
-Message-ID: <404864.c3732505734@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jan 2026 21:11:17 +0000
+Message-ID: <404864.c3735853614@nixpkgs.nixlore.dev>
 In-Reply-To: <404864@nixpkgs.nixlore.dev>
 References: <404864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#issuecomment-3732505734
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#issuecomment-3735853614
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Skyb0rg007 I know it's been months but we haven't got around to it...
-
-Basically a lot of the structs are used in the syscall ABI and so are defined in some uapi headers and have stable ABI, so they could just be grabbed from (essentially) `linuxHeaders`... but then we ran into other problems with this approach. Long story short it's harder than we thought
+No worries! I just wanted to make sure the status and difficulties were documented to not discourage others from attempting a solution.

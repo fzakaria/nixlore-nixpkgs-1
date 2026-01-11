@@ -1,15 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pter: init at 3.20.1
-Date: Wed, 07 Jan 2026 13:30:03 +0000
-Message-ID: <419544.closed.1767792603@nixpkgs.nixlore.dev>
-In-Reply-To: <419544@nixpkgs.nixlore.dev>
-References: <419544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-lmstudio: init at 0.2.1
+Date: Sun, 11 Jan 2026 11:09:16 +0000
+Message-ID: <419464.c3734408675@nixpkgs.nixlore.dev>
+In-Reply-To: <419464@nixpkgs.nixlore.dev>
+References: <419464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419544
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419464#issuecomment-3734408675
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@philiptaron I am not sure how and when I can get any comment from Simon Willison on this matter, he seems very hard to get ahold of. Perhaps because I am not the original author of that pull request and thus cannot use the GitHub re-request review feature? In any way, is there a way forward that does not depend on @simonw doing some work first?

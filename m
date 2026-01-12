@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] check-meta.nix: Add package warnings
-Date: Fri, 09 Jan 2026 21:04:52 +0000
-Message-ID: <338267.closed.1767992692@nixpkgs.nixlore.dev>
-In-Reply-To: <338267@nixpkgs.nixlore.dev>
-References: <338267@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libuv
+Date: Mon, 12 Jan 2026 02:01:00 +0000
+Message-ID: <338114.c3736643166@nixpkgs.nixlore.dev>
+In-Reply-To: <338114@nixpkgs.nixlore.dev>
+References: <338114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338267
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338114#issuecomment-3736643166
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Resolved in bcachefs for >1y now.

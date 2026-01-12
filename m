@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tristanheaven" <tristanheaven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] highscore: init at 0-unstable-2026-01-01
-Date: Sat, 03 Jan 2026 09:57:34 +0000
-Message-ID: <368431.merged.1767434254@nixpkgs.nixlore.dev>
-In-Reply-To: <368431@nixpkgs.nixlore.dev>
-References: <368431@nixpkgs.nixlore.dev>
+Subject: Re: Configuring TLP maximum battery charge and then removing that cap keeps the cap in place
+Date: Mon, 12 Jan 2026 21:23:31 +0000
+Message-ID: <368451.c3740544560@nixpkgs.nixlore.dev>
+In-Reply-To: <368451@nixpkgs.nixlore.dev>
+References: <368451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368431
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368451#issuecomment-3740544560
+X-GitHub-Login: tristanheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d001ec4fd9338874ebf7ea7a391f69757523736a.
+The cap would stay as battery charge thresholds are written to hardware-specific persistent storage.
+
+See https://linrunner.de/tlp/faq/battery.html#faq-how-to-disable-thresholds

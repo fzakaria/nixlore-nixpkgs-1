@@ -1,27 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "ChanceHarrison" <ChanceHarrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Sun, 11 Jan 2026 07:07:22 +0000
-Message-ID: <376299.rc2679292134@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.rc2654471605@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.rc2654471605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.brother-ql: 0.11.2 -> 0.11.3
+Date: Mon, 12 Jan 2026 10:31:41 +0000
+Message-ID: <376235.c3737863450@nixpkgs.nixlore.dev>
+In-Reply-To: <376235@nixpkgs.nixlore.dev>
+References: <376235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2679292134
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376235#issuecomment-3737863450
+X-GitHub-Login: ChanceHarrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -502,6 +502,142 @@ Changes can include workarounds or bug fixes to existing PNPM issues.
-> [...]
-> +    runHook postBuild
-> +  '';
-> +}
-> +```
-> +
-> +#### Additional Bun Commands and settings {#javascript-bun-extraCommands}
-> +
-> +If you require setting an additional Bun configuration setting (such as `--dry-run` or similar),
-
-It could honestly just be something like a sed command or something else to change dep versions and the like.
+https://github.com/LunarEclipse363/brother_ql_next/pull/13 should make the build no longer fail for Python 3.13

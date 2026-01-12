@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocqPackages.mathcomp: init at 2.5.0
-Date: Mon, 12 Jan 2026 14:12:56 +0000
-Message-ID: <413917.merged.1768227176@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jan 2026 14:20:20 +0000
+Message-ID: <413917.c3738789969@nixpkgs.nixlore.dev>
 In-Reply-To: <413917@nixpkgs.nixlore.dev>
 References: <413917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413917
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413917#issuecomment-3738789969
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce6991855c25bfd07d240f30780192a0aaa495e9.
+Thanks

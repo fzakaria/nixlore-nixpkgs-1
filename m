@@ -1,23 +1,23 @@
-From: "carsonhenrich" <carsonhenrich@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: document iwd and connman in the NixOS manual
-Date: Mon, 22 Dec 2025 16:52:20 +0000
-Message-ID: <357481.c3682906676@nixpkgs.nixlore.dev>
-In-Reply-To: <357481@nixpkgs.nixlore.dev>
-References: <357481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh-tpm-agent: init
+Date: Tue, 13 Jan 2026 23:40:45 +0000
+Message-ID: <357437.c3747034285@nixpkgs.nixlore.dev>
+In-Reply-To: <357437@nixpkgs.nixlore.dev>
+References: <357437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357481#issuecomment-3682906676
-X-GitHub-Login: carsonhenrich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357437#issuecomment-3747034285
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One thing that I feel should be mentioned in the doc is that with networking.networkmanager.wifi.backend = "iwd"; ,
-> networking.networkmanager.wifi.macAddress does not seem to take effect anymore.
+Hi @arunoruto,
 
-Working on making the switch from wpa_supplicant now and saw this warning in the wiki (You are a lifesaver). 
+Thanks for starting this PR,
 
-I'm curious if it would be helpful to warning if the `networking.networkmanager.wifi.backend` and
-`networking.networkmanager.wifi.macAddress` options are set accordingly. While my workflow almost always involves checking the wiki I could see scenarios where the increased visibility could save someone a headache.
+You are currently waiting on feedback on testing this PR and reviews ?
 
-Happy to help out on this issue, if desired.
+Are you planning on adding the module tests too, as you've mentioned them in the PR ?
+
+I just want to understand if there is anything I can do to help land this PR, as this module would be helpful for me.

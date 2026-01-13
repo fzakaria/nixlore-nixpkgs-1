@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] live555: 2024.09.20 -> 2026.01.12
-Date: Wed, 31 Dec 2025 22:06:42 +0000
-Message-ID: <421237.c3702959660@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 03:53:49 +0000
+Message-ID: <421237.c3741762333@nixpkgs.nixlore.dev>
 In-Reply-To: <421237@nixpkgs.nixlore.dev>
 References: <421237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421237#issuecomment-3702959660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421237#issuecomment-3741762333
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,16 +33,16 @@ meta.changelog for live555 is: http://www.live555.com/liveMedia/public/changelog
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2025.12.26 with grep in /nix/store/mfdpy61q7v59dbvlqnfw1ji4pi5ff8s3-live555-2025.12.26
-- found 2025.12.26 in filename of file in /nix/store/mfdpy61q7v59dbvlqnfw1ji4pi5ff8s3-live555-2025.12.26
+- found 2026.01.12 with grep in /nix/store/nzgwfjiviq5ix4jx9zlqiqgba242jd9q-live555-2026.01.12
+- found 2026.01.12 in filename of file in /nix/store/nzgwfjiviq5ix4jx9zlqiqgba242jd9q-live555-2026.01.12
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-89 total rebuild path(s)
+90 total rebuild path(s)
 
-89 package rebuild(s)
+90 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -101,7 +101,7 @@ obs-studio-plugins.obs-move-transition
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/mfdpy61q7v59dbvlqnfw1ji4pi5ff8s3-live555-2025.12.26 \
+nix-store -r /nix/store/nzgwfjiviq5ix4jx9zlqiqgba242jd9q-live555-2026.01.12 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -113,16 +113,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A live555 https://github.com/r-ryantm/nixpkgs/archive/5f162d93cd8877828a299fdfa92ba33994e8f3d1.tar.gz
+nix-build -A live555 https://github.com/r-ryantm/nixpkgs/archive/5d6e2c610c8c0cccd9c028eb54fde40f074ef9de.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/5f162d93cd8877828a299fdfa92ba33994e8f3d1#live555
+nix build github:r-ryantm/nixpkgs/5d6e2c610c8c0cccd9c028eb54fde40f074ef9de#live555
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/mfdpy61q7v59dbvlqnfw1ji4pi5ff8s3-live555-2025.12.26
-ls -la /nix/store/mfdpy61q7v59dbvlqnfw1ji4pi5ff8s3-live555-2025.12.26/bin
+ls -la /nix/store/nzgwfjiviq5ix4jx9zlqiqgba242jd9q-live555-2026.01.12
+ls -la /nix/store/nzgwfjiviq5ix4jx9zlqiqgba242jd9q-live555-2026.01.12/bin
 ```
 ---
 
@@ -140,15 +140,16 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `5f162d93cd8877828a299fdfa92ba33994e8f3d1`
+Commit: `5d6e2c610c8c0cccd9c028eb54fde40f074ef9de`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :x: 3 packages failed to build:
 
+- castero
+- castero.dist
 - obs-studio-plugins.obs-color-monitor
-- obs-studio-plugins.obs-vertical-canvas
 
   :white_check_mark: 101 packages built:
 
@@ -161,8 +162,6 @@ Commit: `5f162d93cd8877828a299fdfa92ba33994e8f3d1`
 - arcan.lib
 - arcan.man
 - cantata
-- castero
-- castero.dist
 - cat9-wrapped
 - ctune
 - durden-wrapped
@@ -217,6 +216,7 @@ Commit: `5f162d93cd8877828a299fdfa92ba33994e8f3d1`
 - obs-studio-plugins.obs-mute-filter
 - obs-studio-plugins.obs-noise
 - obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-plugin-countdown
 - obs-studio-plugins.obs-recursion-effect
 - obs-studio-plugins.obs-replay-source
 - obs-studio-plugins.obs-retro-effects
@@ -233,6 +233,7 @@ Commit: `5f162d93cd8877828a299fdfa92ba33994e8f3d1`
 - obs-studio-plugins.obs-transition-table
 - obs-studio-plugins.obs-tuna
 - obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
 - obs-studio-plugins.obs-vintage-filter
 - obs-studio-plugins.obs-vkcapture
 - obs-studio-plugins.obs-vnc

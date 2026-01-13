@@ -1,17 +1,19 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpiod: add option to enable dbus-based tools (gpio-manager + gpiocli)
-Date: Tue, 13 Jan 2026 17:32:26 +0000
-Message-ID: <425547.r3657005453@nixpkgs.nixlore.dev>
-In-Reply-To: <425547@nixpkgs.nixlore.dev>
-References: <425547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] xfox: init at 1.0.0
+Date: Tue, 13 Jan 2026 19:23:52 +0000
+Message-ID: <425528.c3746055035@nixpkgs.nixlore.dev>
+In-Reply-To: <425528@nixpkgs.nixlore.dev>
+References: <425528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425547#pullrequestreview-3657005453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425528#issuecomment-3746055035
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+As per the [pkgs readme](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package):
 
-The closure size increases from 52.7 MiB to 78.54 MIB so that's a noticeable change. Still I think it's better to enable it by default.
+> We don't want to include projects that are too immature or are going to be abandoned immediately.
+
+I'll close this PR but feel free to reopen or create a new one if the project becomes more established.

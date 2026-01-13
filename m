@@ -1,15 +1,29 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_session-desktop_1.15.2_=E2=86=92_1.16.3?=
-Date: Thu, 08 Jan 2026 08:30:04 +0000
-Message-ID: <425380.closed.1767861004@nixpkgs.nixlore.dev>
-In-Reply-To: <425380@nixpkgs.nixlore.dev>
-References: <425380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpiod: add option to enable dbus-based tools (gpio-manager + gpiocli)
+Date: Tue, 13 Jan 2026 17:26:55 +0000
+Message-ID: <425547.rc2687391817@nixpkgs.nixlore.dev>
+In-Reply-To: <425547.patch.b4faedbe7913@nixpkgs.nixlore.dev>
+References: <425547@nixpkgs.nixlore.dev> <425547.patch.b4faedbe7913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425380
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425547#discussion_r2687391817
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/li/libgpiod/package.nix b/pkgs/by-name/li/libgpiod/package.nix
+> @@ -25,9 +28,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +      libgudev
+> +      glib
+> +    ];
+> +
+>    configureFlags = [
+>      "--enable-tools=${if enable-tools then "yes" else "no"}"
+>      "--enable-bindings-cxx"
+> +    "--enable-dbus=${if enable-dbus then "yes" else "no"}"
+
+```suggestion
+    (lib.enableFeature enable-dbus "dbus")
+```

@@ -1,13 +1,13 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitnet: init at 0-unstable-2025-06-03
-Date: Mon, 12 Jan 2026 19:26:01 +0000
-Message-ID: <406745.rc2683586547@nixpkgs.nixlore.dev>
-In-Reply-To: <406745.patch.c2f08a9f944d@nixpkgs.nixlore.dev>
-References: <406745@nixpkgs.nixlore.dev> <406745.patch.c2f08a9f944d@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jan 2026 09:57:24 +0000
+Message-ID: <406745.rc2685681052@nixpkgs.nixlore.dev>
+In-Reply-To: <406745.rc2683586547@nixpkgs.nixlore.dev>
+References: <406745@nixpkgs.nixlore.dev> <406745.rc2683586547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406745#discussion_r2683586547
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406745#discussion_r2685681052
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wrapProgram $out/bin/llama-cli \
 > +      --add-flags "-m ${modelRepo}"
 
-Isn't it a bit weird that you force this model? What if I want to use bitnet to run other model such as https://huggingface.co/jpacifico/Aramis-2B-BitNet-b1.58-i2s-GGUF?
-
-Wouldn't it make more sense to just package bitnet, and let the user choose the model?
+That's totally on point, probably it shouldn't be forcing a model.

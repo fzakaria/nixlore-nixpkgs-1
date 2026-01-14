@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: generate static executables when isStatic
-Date: Mon, 15 Dec 2025 09:20:45 +0000
-Message-ID: <390021.c3654595436@nixpkgs.nixlore.dev>
-In-Reply-To: <390021@nixpkgs.nixlore.dev>
-References: <390021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexio: 1.0-RC1 -> 1.1, remove python2
+Date: Wed, 14 Jan 2026 04:13:00 +0000
+Message-ID: <389883.c3747611467@nixpkgs.nixlore.dev>
+In-Reply-To: <389883@nixpkgs.nixlore.dev>
+References: <389883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390021#issuecomment-3654595436
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389883#issuecomment-3747611467
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you clarify whether that was closed because it was not needed anymore? Aka does makeBinaryWrapper work without this for cross/static to freebsd now?
-
-Edit: Oh, I see now that this has been superseded by that other PR.
+- #479927

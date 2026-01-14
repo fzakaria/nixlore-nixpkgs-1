@@ -1,16 +1,16 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llm-lmstudio: init at 0.2.1
-Date: Tue, 13 Jan 2026 21:50:02 +0000
-Message-ID: <419464.c3746724473@nixpkgs.nixlore.dev>
-In-Reply-To: <419464@nixpkgs.nixlore.dev>
-References: <419464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-session: properly update all environment variables for session
+Date: Wed, 14 Jan 2026 14:42:22 +0000
+Message-ID: <419493.c3749889512@nixpkgs.nixlore.dev>
+In-Reply-To: <419493@nixpkgs.nixlore.dev>
+References: <419493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419464#issuecomment-3746724473
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419493#issuecomment-3749889512
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caused minor `llm.tests` eval failure as this package does not expose `tests` attribute. Proposed a possible fix as:
-- https://github.com/NixOS/nixpkgs/pull/479832
+Sorry about the late reply on this PR. I got a little busy. I have opened https://github.com/pop-os/cosmic-session/pull/180 upstream.
+cc: @nyabinary

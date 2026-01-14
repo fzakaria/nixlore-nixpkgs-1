@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: calibre-web: kobo support broken
-Date: Sun, 28 Dec 2025 17:57:55 +0000
-Message-ID: <405974.c3694923598@nixpkgs.nixlore.dev>
-In-Reply-To: <405974@nixpkgs.nixlore.dev>
-References: <405974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synology-drive-client 3.5.1-16101 -> 3.5.2-16111
+Date: Wed, 14 Jan 2026 19:04:51 +0000
+Message-ID: <405773.c3751146536@nixpkgs.nixlore.dev>
+In-Reply-To: <405773@nixpkgs.nixlore.dev>
+References: <405773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405974#issuecomment-3694923598
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405773#issuecomment-3751146536
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened a proposed fix here: https://github.com/NixOS/nixpkgs/pull/474850
+Closed by https://github.com/NixOS/nixpkgs/pull/474063

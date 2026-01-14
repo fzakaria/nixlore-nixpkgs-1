@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfium-binaries: 7363 -> 7643
-Date: Wed, 07 Jan 2026 23:58:46 +0000
-Message-ID: <397006.c3721321094@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 15:42:27 +0000
+Message-ID: <397006.c3750175532@nixpkgs.nixlore.dev>
 In-Reply-To: <397006@nixpkgs.nixlore.dev>
 References: <397006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3721321094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3750175532
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7363...chromium%2F7616)
+- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7363...chromium%2F7630)
 
 ###### Impact
 
@@ -33,16 +33,16 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7616 with grep in /nix/store/4grnrq7big4mb7wsq49yhdx58iljsikv-pdfium-binaries-7616
-- found 7616 in filename of file in /nix/store/4grnrq7big4mb7wsq49yhdx58iljsikv-pdfium-binaries-7616
+- found 7630 with grep in /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630
+- found 7630 in filename of file in /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-34 total rebuild path(s)
+39 total rebuild path(s)
 
-34 package rebuild(s)
+39 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -72,9 +72,14 @@ python313Packages.pdfplumber
 python313Packages.pypdfium2
 python313Packages.unstructured-inference
 python313Packages.zebrafy
+python314Packages.docling
+python314Packages.docling-jobkit
+python314Packages.docling-mcp
+python314Packages.docling-serve
 python314Packages.layoutparser
 python314Packages.pdfplumber
 python314Packages.pypdfium2
+python314Packages.unstructured-inference
 python314Packages.zebrafy
 saber
 tocpdf
@@ -85,7 +90,7 @@ unstructured-api
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/4grnrq7big4mb7wsq49yhdx58iljsikv-pdfium-binaries-7616 \
+nix-store -r /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -97,16 +102,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/961c9a8fff7c47f25aa527aa4585de57ed38e52f.tar.gz
+nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/c3fbd8fbe7c96c47a2da16d436f7d6613dcfda85.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/961c9a8fff7c47f25aa527aa4585de57ed38e52f#pdfium-binaries
+nix build github:r-ryantm/nixpkgs/c3fbd8fbe7c96c47a2da16d436f7d6613dcfda85#pdfium-binaries
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/4grnrq7big4mb7wsq49yhdx58iljsikv-pdfium-binaries-7616
-ls -la /nix/store/4grnrq7big4mb7wsq49yhdx58iljsikv-pdfium-binaries-7616/bin
+ls -la /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630
+ls -la /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630/bin
 ```
 ---
 
@@ -124,16 +129,22 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `961c9a8fff7c47f25aa527aa4585de57ed38e52f`
+Commit: `c3fbd8fbe7c96c47a2da16d436f7d6613dcfda85`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :x: 7 packages failed to build:
 
 - docuseal
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
+- python314Packages.pdfplumber
+- python314Packages.pdfplumber.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
 
-  :white_check_mark: 34 packages built:
+  :white_check_mark: 30 packages built:
 
 - bluebubbles
 - bluebubbles.debug
@@ -155,10 +166,6 @@ Commit: `961c9a8fff7c47f25aa527aa4585de57ed38e52f`
 - python313Packages.unstructured-inference.dist
 - python313Packages.zebrafy
 - python313Packages.zebrafy.dist
-- python314Packages.layoutparser
-- python314Packages.layoutparser.dist
-- python314Packages.pdfplumber
-- python314Packages.pdfplumber.dist
 - python314Packages.pypdfium2
 - python314Packages.pypdfium2.dist
 - python314Packages.zebrafy

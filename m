@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "ChocolateLoverRaj" <ChocolateLoverRaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rollo-x1038: init at 1.8.4
-Date: Tue, 13 Jan 2026 21:33:39 +0000
-Message-ID: <424852.c3746667629@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 00:42:20 +0000
+Message-ID: <424852.c3747168376@nixpkgs.nixlore.dev>
 In-Reply-To: <424852@nixpkgs.nixlore.dev>
 References: <424852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424852#issuecomment-3746667629
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424852#issuecomment-3747168376
+X-GitHub-Login: ChocolateLoverRaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I actually don't have this printer anymore because I returned it
-
-Arw you still interested in packaging and maintaining this driver in nixpkgs then? If not then please close the PR.
+I already tested that this works, but I don't want to maintain future updates for it because I can't test them. So if I should close this then I will.

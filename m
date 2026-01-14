@@ -1,15 +1,18 @@
-From: "ChocolateLoverRaj" <ChocolateLoverRaj@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rollo-x1038: init at 1.8.4
-Date: Wed, 14 Jan 2026 00:42:20 +0000
-Message-ID: <424852.c3747168376@nixpkgs.nixlore.dev>
+Date: Wed, 14 Jan 2026 16:21:38 +0000
+Message-ID: <424852.c3750376367@nixpkgs.nixlore.dev>
 In-Reply-To: <424852@nixpkgs.nixlore.dev>
 References: <424852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424852#issuecomment-3747168376
-X-GitHub-Login: ChocolateLoverRaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424852#issuecomment-3750376367
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already tested that this works, but I don't want to maintain future updates for it because I can't test them. So if I should close this then I will.
+From the [pkgs readme](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package):
+
+>* Are you willing to maintain the package? You should care enough about the package to be willing to keep it up and running for at least one complete Nixpkgs' release life-cycle.
+>    * In case you are not able to maintain the package you wrote, you can seek someone to fill that role, effectively adopting the package.

@@ -1,29 +1,17 @@
-From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] i18n.inputMethod.ibus: add waylandFrontend option
-Date: Thu, 15 Jan 2026 14:35:34 +0000
-Message-ID: <384689.c3755183269@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jan 2026 14:55:55 +0000
+Message-ID: <384689.c3755264133@nixpkgs.nixlore.dev>
 In-Reply-To: <384689@nixpkgs.nixlore.dev>
 References: <384689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384689#issuecomment-3755183269
-X-GitHub-Login: Andrew15-5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384689#issuecomment-3755264133
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I currently have
+Looks like for gnome - `is_gnome()` - it doesn't warn for either env vars being set or being launched from outside the DE so that'd explain why it doesn't notify for you.
 
-```nix
-  environment.variables = {
-    GTK_IM_MODULE = lib.mkForce "";
-  };
-```
-
-And no popup in GNOME. Almost a year with no issues.
-
----
-
-If this thing doesn't work, then it's the problem with all input methods. Though, the only one with the workaround is `fcitx5`. Here and in home-manager modules.
-
-So, I think it's better to open a general issue rather than discussing this directly in the PR.
+Commented here because I tested this with intent to approve/merge and then found it to not work :p

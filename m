@@ -1,26 +1,44 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] i18n.inputMethod.ibus: add waylandFrontend option
-Date: Thu, 15 Jan 2026 20:23:57 +0000
-Message-ID: <384689.c3756714025@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jan 2026 23:02:29 +0000
+Message-ID: <384689.r3668009751@nixpkgs.nixlore.dev>
 In-Reply-To: <384689@nixpkgs.nixlore.dev>
 References: <384689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384689#issuecomment-3756714025
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384689#pullrequestreview-3668009751
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> though that might break other WMs if the system contains them as well.
+Approved.
 
-Yeah it's really unclear to me how this can work well on systems with multiple sessions types installed. It doesn't fit well with having a flag in the OS module.
+I do not like this but this is probably the only backportable ~~solution~~ something.
 
-| Desktop Environment | Should set GTK/QT_IM_MODULE env var | Should use ibusAutostart | Should be started by DE |
-|---------------------|------------------------------|-------------------|---------------|
-| GNOME | No | No | Yes |
-| Plasma Wayland | No | No | Yes |
-| Sway | IDK? | Yes? | No |
-| i3 | Yes | Yes | No |
+After this is merged, we can try removing the `GTK_IM_MODULE` completely in favour of [Fcitx wiki suggestions](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#GTK_IM_MODULE):
 
-Combining this PR with #480471 should be sufficient for plasma wayland or gnome, it won't leave a good solution for people mixing session types though.
+1. Adding RFC 42-style NixOS module for GTK Settings (`/etc/gtk-x.0/settings.ini`)
+2. Setting `programs.gtkX.settings.gtk-im-module = "ibus";`
+3. Setting 
+    ```nix
+    {
+      programs.dconf.profiles.user.databases = [
+        {
+          settings."org/gnome/settings-daemon/plugins/xsettings" = {
+            overrides = [
+              (lib.gvariant.mkDictionaryEntry "Gtk/IMModule" (lib.gvariant.mkVariant "ibus"))
+            ];
+          };
+        }
+      ];
+    }
+    ```
+
+    This is not mergeable but hopefully overriding it should be rare.
+
+Then we would need to test it thoroughly with GTK 2, 3 and 4 apps on X desktop, in Wayland WM, in GNOME Shell and ran through XWayland.
+
+Maybe there are some cursed non-GTK projects using the environment variable but they deserve to burn. Especially interested in how the settings interact (are they merged?) with `settings.ini` in home dir.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

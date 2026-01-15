@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ninjabrain-bot: init at 1.5.1
-Date: Thu, 15 Jan 2026 08:18:52 +0000
-Message-ID: <342187.rc2693395807@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jan 2026 08:19:56 +0000
+Message-ID: <342187.rc2693399314@nixpkgs.nixlore.dev>
 In-Reply-To: <342187.rc2671546419@nixpkgs.nixlore.dev>
 References: <342187@nixpkgs.nixlore.dev> <342187.rc2671546419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342187#discussion_r2693395807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342187#discussion_r2693399314
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-Including the patch is fine, but you can fetch it via `fetchpatch`, since it was already committed to the main branch upstream. That way we don't need to carry the file in Nixpkgs.
+Alternatively you could just bump the version to `1.5.1-unstable-XXXX`, aka use the latest commit on their main branch instead of the test.

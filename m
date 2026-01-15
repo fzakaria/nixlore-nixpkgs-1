@@ -1,17 +1,17 @@
-From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] i18n.inputMethod.ibus: add waylandFrontend option
-Date: Thu, 15 Jan 2026 16:50:31 +0000
-Message-ID: <384689.c3755850467@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jan 2026 20:08:36 +0000
+Message-ID: <384689.c3756661692@nixpkgs.nixlore.dev>
 In-Reply-To: <384689@nixpkgs.nixlore.dev>
 References: <384689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384689#issuecomment-3755850467
-X-GitHub-Login: Andrew15-5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384689#issuecomment-3756661692
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does that mention supposed to work?
+I wanted to remove this ages ago since it is detrimental on GNOME but never gotten around to finding if it does not break other WMs. Enabling `waylandFrontend` in `gnome.nix` might be a good compromise, even though that might break other WMs if the system contains them as well.
 
-TBH, GNOME is almost always a special one (hence why I want to switch when I get time). It looks pretty slick, but has way too many quirk that I have to deal with, no matter the distro or version. (some of those are Wayland-only.) So it's not too surprising that here it also has a unique behavior.
+Alternately, we might be able to use `user-environment-generators` but not sure if that works well on NixOS.

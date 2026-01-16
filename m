@@ -1,15 +1,15 @@
-From: "otisdog8" <otisdog8@users.noreply.github.com>
+From: "fpf3" <fpf3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amazing-marvin: init at 1.66.2
-Date: Tue, 13 Jan 2026 01:56:10 +0000
-Message-ID: <388330.c3741417958@nixpkgs.nixlore.dev>
-In-Reply-To: <388330@nixpkgs.nixlore.dev>
-References: <388330@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: efivar
+Date: Fri, 16 Jan 2026 16:50:54 +0000
+Message-ID: <388309.c3760927105@nixpkgs.nixlore.dev>
+In-Reply-To: <388309@nixpkgs.nixlore.dev>
+References: <388309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388330#issuecomment-3741417958
-X-GitHub-Login: otisdog8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388309#issuecomment-3760927105
+X-GitHub-Login: fpf3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all, sorry for the delay. I updated to the newest version of Amazing Marvin and applied the feedback.
+I don't understand why we even need EFI by default (for the sd card installer). Or most of these filesystems, for that matter (of which, ZFS is also broken and has been for years). If I'm building an SD card image, it's pretty safe to assume that I'm doing it for an SBC that runs U-Boot or similar, and I'm going to be using ext4 and maybe vfat.

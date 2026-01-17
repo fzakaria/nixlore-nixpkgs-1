@@ -1,18 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: pkgsCross.mingwW64.bash
-Date: Sat, 17 Jan 2026 15:06:16 +0000
-Message-ID: <333338.c3763981322@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 19:08:45 +0000
+Message-ID: <333338.c3764218887@nixpkgs.nixlore.dev>
 In-Reply-To: <333338@nixpkgs.nixlore.dev>
 References: <333338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333338#issuecomment-3763981322
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333338#issuecomment-3764218887
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would like to assign myself to this issue, because I might try and have a go at fixing this issue.
-
-IIRC maintainers can manage assignments.
-I assigned you but you can unassign yourself if the attempt fails
+First let's get building a mingw of nix before I can work on this. Needs https://github.com/msys2/MINGW-packages/pull/22499

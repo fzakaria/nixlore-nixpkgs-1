@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vulkan-cts: --deqp-vk-library-path=... unreliable (sensitive to LD_LIBRARY_PATH).
-Date: Sat, 13 Dec 2025 20:27:44 +0000
-Message-ID: <333523.closed.1765657664@nixpkgs.nixlore.dev>
-In-Reply-To: <333523@nixpkgs.nixlore.dev>
-References: <333523@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.mingwW64.bash
+Date: Sat, 17 Jan 2026 01:08:26 +0000
+Message-ID: <333338.c3762433547@nixpkgs.nixlore.dev>
+In-Reply-To: <333338@nixpkgs.nixlore.dev>
+References: <333338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333338#issuecomment-3762433547
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I would like to assign myself to this issue, because I might try and have a go at fixing this issue.

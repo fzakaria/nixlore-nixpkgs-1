@@ -1,17 +1,17 @@
-From: "delliottxyz" <delliottxyz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/services.resolved: Move to systemd tooling
-Date: Wed, 14 Jan 2026 11:12:44 +0000
-Message-ID: <416720.c3749047181@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jan 2026 00:35:46 +0000
+Message-ID: <416720.c3762371461@nixpkgs.nixlore.dev>
 In-Reply-To: <416720@nixpkgs.nixlore.dev>
 References: <416720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416720#issuecomment-3749047181
-X-GitHub-Login: delliottxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416720#issuecomment-3762371461
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great!
+This broke systemd initrd when the host doesn't use resolved, because options are implicitly set when `services.resolved.enable` is enabled, but not when its enabled for initrd.
 
-Thanks for the help of everyone involved getting this over the line.
+Defaults should never be set in config section. If you want defaults created nested options.

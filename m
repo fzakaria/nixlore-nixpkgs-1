@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turntable: init at 0.3.3
-Date: Sat, 20 Dec 2025 02:27:04 +0000
-Message-ID: <414463.c3677242222@nixpkgs.nixlore.dev>
-In-Reply-To: <414463@nixpkgs.nixlore.dev>
-References: <414463@nixpkgs.nixlore.dev>
+Subject: Re: mnist: src is no longer available
+Date: Sun, 18 Jan 2026 16:50:06 +0000
+Message-ID: <414486.c3765487101@nixpkgs.nixlore.dev>
+In-Reply-To: <414486@nixpkgs.nixlore.dev>
+References: <414486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414463#issuecomment-3677242222
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414486#issuecomment-3765487101
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.4.0 is out :3
+I think we need dvc or something similar to be a consistently archived/pinned source. That was the whole point of ipfs integration like 7 years ago... never happened though.

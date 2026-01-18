@@ -1,15 +1,15 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [enhancement] New category for sourceProvenance: machineGenerated
-Date: Tue, 06 Jan 2026 22:14:18 +0000
-Message-ID: <335487.c3716559159@nixpkgs.nixlore.dev>
-In-Reply-To: <335487@nixpkgs.nixlore.dev>
-References: <335487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusesoc: 2.2.1 -> 2.3
+Date: Sun, 18 Jan 2026 18:55:10 +0000
+Message-ID: <335102.closed.1768762510@nixpkgs.nixlore.dev>
+In-Reply-To: <335102@nixpkgs.nixlore.dev>
+References: <335102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335487#issuecomment-3716559159
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335102
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been thinking about source provenance for `buildNpmPackage`, and happend upon this issue. Since npm hosts transpiled/minified packages, all packages built using `buildNpmPackage` should be tagged as `sourceProvenance = [ lib.sourceTypes.binaryBytecode ];`, right? Based on a quick random sample, virtually no packages built using `buildNpmPackage` do that.
+Closed without merging.

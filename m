@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: disable hardening option "relro" on aarch64
-Date: Sat, 17 Jan 2026 17:57:04 +0000
-Message-ID: <424233.merged.1768672624@nixpkgs.nixlore.dev>
-In-Reply-To: <424233@nixpkgs.nixlore.dev>
-References: <424233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/deluge: fix null coercion when using `delugePassword`
+Date: Sun, 18 Jan 2026 04:38:20 +0000
+Message-ID: <424537.c3764901577@nixpkgs.nixlore.dev>
+In-Reply-To: <424537@nixpkgs.nixlore.dev>
+References: <424537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424233
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424537#issuecomment-3764901577
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 273112d0b4d204a3ebf1ef34a159dd6137be3320.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6288

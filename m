@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "terrorbyte" <terrorbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/deluge: fix null coercion when using `delugePassword`
-Date: Sun, 18 Jan 2026 04:38:20 +0000
-Message-ID: <424537.c3764901577@nixpkgs.nixlore.dev>
-In-Reply-To: <424537@nixpkgs.nixlore.dev>
-References: <424537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foks: init at 0.1.7
+Date: Mon, 19 Jan 2026 19:41:41 +0000
+Message-ID: <424406.rc2705901573@nixpkgs.nixlore.dev>
+In-Reply-To: <424406.rc2694263042@nixpkgs.nixlore.dev>
+References: <424406@nixpkgs.nixlore.dev> <424406.rc2694263042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424537#issuecomment-3764901577
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424406#discussion_r2705901573
+X-GitHub-Login: terrorbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/fo/foks-server/package.nix b/pkgs/by-name/fo/foks-server/package.nix
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6288
+done.

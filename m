@@ -1,15 +1,15 @@
-From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spyder python3.11.9 can't find spyder_kernels module
-Date: Sat, 13 Dec 2025 22:25:00 +0000
-Message-ID: <334077.closed.1765664700@nixpkgs.nixlore.dev>
-In-Reply-To: <334077@nixpkgs.nixlore.dev>
-References: <334077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrplay: 3.07.1 -> 3.15.2
+Date: Mon, 19 Jan 2026 00:21:39 +0000
+Message-ID: <334459.c3765930863@nixpkgs.nixlore.dev>
+In-Reply-To: <334459@nixpkgs.nixlore.dev>
+References: <334459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334077
-X-GitHub-Login: AchmadFathoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334459#issuecomment-3765930863
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This has conflicts with #445178 and #472818, and needs a rebase.

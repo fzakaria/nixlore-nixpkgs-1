@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: Allow running Haskell tests as passthru.tests
-Date: Wed, 07 Jan 2026 10:39:33 +0000
-Message-ID: <305958.c3718273617@nixpkgs.nixlore.dev>
-In-Reply-To: <305958@nixpkgs.nixlore.dev>
-References: <305958@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: knightos-scas on darwin due to missing reference to strcasecmp
+Date: Tue, 20 Jan 2026 19:37:10 +0000
+Message-ID: <305818.c3774608891@nixpkgs.nixlore.dev>
+In-Reply-To: <305818@nixpkgs.nixlore.dev>
+References: <305818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305958#issuecomment-3718273617
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305818#issuecomment-3774608891
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Appears sensible to me. Have you already experimented on a few packages whether the separate test works?
+Pending upstream fix https://github.com/KnightOS/scas/pull/72

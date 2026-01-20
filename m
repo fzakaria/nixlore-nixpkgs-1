@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sudo systemctl soft-reboot` doesnt work
-Date: Sun, 18 Jan 2026 12:24:38 +0000
-Message-ID: <341564.reopened.1768739078@nixpkgs.nixlore.dev>
-In-Reply-To: <341564@nixpkgs.nixlore.dev>
-References: <341564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openpnp: init at 2.0
+Date: Tue, 20 Jan 2026 12:13:09 +0000
+Message-ID: <341563.closed.1768911189@nixpkgs.nixlore.dev>
+In-Reply-To: <341563@nixpkgs.nixlore.dev>
+References: <341563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341564
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341563
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

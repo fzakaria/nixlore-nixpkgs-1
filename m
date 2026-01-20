@@ -1,15 +1,15 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ducker: init at 0.0.3
-Date: Sun, 30 Nov 2025 07:52:30 +0000
-Message-ID: <323004.closed.1764489150@nixpkgs.nixlore.dev>
-In-Reply-To: <323004@nixpkgs.nixlore.dev>
-References: <323004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/mpd: Add a settings option per RFC42
+Date: Tue, 20 Jan 2026 01:29:39 +0000
+Message-ID: <322766.c3770637124@nixpkgs.nixlore.dev>
+In-Reply-To: <322766@nixpkgs.nixlore.dev>
+References: <322766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323004
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322766#issuecomment-3770637124
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/pull/456989 .

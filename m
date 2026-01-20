@@ -1,15 +1,20 @@
-From: "ChanceHarrison" <ChanceHarrison@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.brother-ql: 0.11.2 -> 0.11.3
-Date: Mon, 12 Jan 2026 10:31:41 +0000
-Message-ID: <376235.c3737863450@nixpkgs.nixlore.dev>
-In-Reply-To: <376235@nixpkgs.nixlore.dev>
-References: <376235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: allow user to provide version info
+Date: Tue, 20 Jan 2026 23:41:11 +0000
+Message-ID: <376435.c3775457661@nixpkgs.nixlore.dev>
+In-Reply-To: <376435@nixpkgs.nixlore.dev>
+References: <376435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376235#issuecomment-3737863450
-X-GitHub-Login: ChanceHarrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376435#issuecomment-3775457661
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/LunarEclipse363/brother_ql_next/pull/13 should make the build no longer fail for Python 3.13
+Hi hello hey hiyaa hiiiii
+@rafaelrc7
+@herberteuler
+
+
+You might also want to take a look at #378480

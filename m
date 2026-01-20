@@ -1,30 +1,17 @@
-From: "altano" <altano@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: borgbackup: consider optionally initializing repo on activation rather than archive creation
-Date: Sat, 13 Dec 2025 12:52:43 +0000
-Message-ID: <356386.c3649384835@nixpkgs.nixlore.dev>
-In-Reply-To: <356386@nixpkgs.nixlore.dev>
-References: <356386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-android-debloater: allow darwin
+Date: Tue, 20 Jan 2026 20:06:07 +0000
+Message-ID: <356117.c3774715967@nixpkgs.nixlore.dev>
+In-Reply-To: <356117@nixpkgs.nixlore.dev>
+References: <356117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356386#issuecomment-3649384835
-X-GitHub-Login: altano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356117#issuecomment-3774715967
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just hit this surprising behavior. I agree that default should be running this service on activation.
+@HannesGitH you can mark it as broken on `x86_64-darwin`. See also:
 
-Here was my workaround:
-
-```nix
-    # Ensure repository directories are created on activation (not just boot)
-    # The upstream borgbackup module creates services but only runs them on boot
-    # We trigger them during activation so deploys work without rebooting
-    system.activationScripts.borgbackup-ensure-repos = lib.stringAfter [ "users" ] ''
-      ${lib.concatStringsSep "\n" (
-        lib.mapAttrsToList (name: repoCfg: ''
-          ${config.systemd.package}/bin/systemctl start borgbackup-repo-${name}.service || true
-        '') config.services.borgbackup.repos
-      )}
-    '';
-```
+https://github.com/NixOS/nixpkgs/blob/39ab216a13ec3387a27cf74a87e089b4d4f3f9a1/doc/release-notes/rl-2511.section.md?plain=1#L20-L25

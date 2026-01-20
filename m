@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Another call for Darwin maintainers
-Date: Mon, 19 Jan 2026 17:52:40 +0000
-Message-ID: <323144.c3769547623@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jan 2026 11:25:47 +0000
+Message-ID: <323144.c3772394610@nixpkgs.nixlore.dev>
 In-Reply-To: <323144@nixpkgs.nixlore.dev>
 References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-3769547623
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-3772394610
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requesting to join.
+I would like to be removed as I do not have access to any mac anymore

@@ -1,19 +1,18 @@
-From: "RafaelKr" <RafaelKr@users.noreply.github.com>
+From: "schromp" <schromp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Wed, 21 Jan 2026 06:19:38 +0000
-Message-ID: <354032.c3776390294@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 11:33:27 +0000
+Message-ID: <354032.c3777603549@nixpkgs.nixlore.dev>
 In-Reply-To: <354032@nixpkgs.nixlore.dev>
 References: <354032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-3776390294
-X-GitHub-Login: RafaelKr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-3777603549
+X-GitHub-Login: schromp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not terribly happy with the multi-user situation in netbird right now, most features are only available on their cloud version.
+i have resolved the merge conflicts aswell as tested 0.63.0 yesterday. (going to do 0.64 today i guess)
+Any way i can have access to this PR to update it or should i create a new one?
 
-@TheRealGramdalf Could you elaborate on what you mean with the multi-user situation? We're currently evaluating using netbird in an enterprise environment.
-
-BTW with version 0.64.0 (released yesterday) coturn is not required anymore: https://github.com/netbirdio/netbird/releases/tag/v0.64.0
+Btw ive been running netbird based on this PR for about 5 months now

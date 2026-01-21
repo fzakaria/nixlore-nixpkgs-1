@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdfium-binaries: 7363 -> 7643
-Date: Wed, 14 Jan 2026 15:42:27 +0000
-Message-ID: <397006.c3750175532@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 00:35:56 +0000
+Message-ID: <397006.c3775588132@nixpkgs.nixlore.dev>
 In-Reply-To: <397006@nixpkgs.nixlore.dev>
 References: <397006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3750175532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397006#issuecomment-3775588132
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7363...chromium%2F7630)
+- [Compare changes on GitHub](https://github.com/bblanchon/pdfium-binaries/compare/chromium%2F7363...chromium%2F7643)
 
 ###### Impact
 
@@ -33,8 +33,8 @@ meta.homepage for pdfium-binaries is: https://github.com/bblanchon/pdfium-binari
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7630 with grep in /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630
-- found 7630 in filename of file in /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630
+- found 7643 with grep in /nix/store/k8hqfrmwc3cln9yaq9xf61l8nlfn65p0-pdfium-binaries-7643
+- found 7643 in filename of file in /nix/store/k8hqfrmwc3cln9yaq9xf61l8nlfn65p0-pdfium-binaries-7643
 
 ---
 
@@ -90,7 +90,7 @@ unstructured-api
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630 \
+nix-store -r /nix/store/k8hqfrmwc3cln9yaq9xf61l8nlfn65p0-pdfium-binaries-7643 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -102,16 +102,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/c3fbd8fbe7c96c47a2da16d436f7d6613dcfda85.tar.gz
+nix-build -A pdfium-binaries https://github.com/r-ryantm/nixpkgs/archive/cdc8993d0bcd060c4b01b60d3f27c178f11f00b2.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/c3fbd8fbe7c96c47a2da16d436f7d6613dcfda85#pdfium-binaries
+nix build github:r-ryantm/nixpkgs/cdc8993d0bcd060c4b01b60d3f27c178f11f00b2#pdfium-binaries
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630
-ls -la /nix/store/cf1kf3sbqph076jg8g704q5gbzrq1nrv-pdfium-binaries-7630/bin
+ls -la /nix/store/k8hqfrmwc3cln9yaq9xf61l8nlfn65p0-pdfium-binaries-7643
+ls -la /nix/store/k8hqfrmwc3cln9yaq9xf61l8nlfn65p0-pdfium-binaries-7643/bin
 ```
 ---
 
@@ -129,22 +129,16 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `c3fbd8fbe7c96c47a2da16d436f7d6613dcfda85`
+Commit: `cdc8993d0bcd060c4b01b60d3f27c178f11f00b2`
 
 ---
 ### `x86_64-linux`
 
-  :x: 7 packages failed to build:
+  :x: 1 package failed to build:
 
 - docuseal
-- python314Packages.layoutparser
-- python314Packages.layoutparser.dist
-- python314Packages.pdfplumber
-- python314Packages.pdfplumber.dist
-- python314Packages.unstructured-inference
-- python314Packages.unstructured-inference.dist
 
-  :white_check_mark: 30 packages built:
+  :white_check_mark: 36 packages built:
 
 - bluebubbles
 - bluebubbles.debug
@@ -166,8 +160,14 @@ Commit: `c3fbd8fbe7c96c47a2da16d436f7d6613dcfda85`
 - python313Packages.unstructured-inference.dist
 - python313Packages.zebrafy
 - python313Packages.zebrafy.dist
+- python314Packages.layoutparser
+- python314Packages.layoutparser.dist
+- python314Packages.pdfplumber
+- python314Packages.pdfplumber.dist
 - python314Packages.pypdfium2
 - python314Packages.pypdfium2.dist
+- python314Packages.unstructured-inference
+- python314Packages.unstructured-inference.dist
 - python314Packages.zebrafy
 - python314Packages.zebrafy.dist
 - saber
@@ -183,10 +183,3 @@ Commit: `c3fbd8fbe7c96c47a2da16d436f7d6613dcfda85`
 
 > [!TIP]
 > As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc

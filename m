@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.modules: init `mkAliasDefinitionsWith`; simplify `doRename`; add `withLocation`
-Date: Sun, 18 Jan 2026 21:45:43 +0000
-Message-ID: <405317.c3765780261@nixpkgs.nixlore.dev>
-In-Reply-To: <405317@nixpkgs.nixlore.dev>
-References: <405317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turborepo-remote-cache: init at 2.6.1, nixos/turborepo-remote-cache: init
+Date: Wed, 21 Jan 2026 00:39:57 +0000
+Message-ID: <405218.c3775596635@nixpkgs.nixlore.dev>
+In-Reply-To: <405218@nixpkgs.nixlore.dev>
+References: <405218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405317#issuecomment-3765780261
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405218#issuecomment-3775596635
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth are you able to take a second look?
+The package (but not a NixOS module) has been added in #423686.

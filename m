@@ -1,21 +1,19 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "RafaelKr" <RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Fri, 16 Jan 2026 19:26:30 +0000
-Message-ID: <354032.c3761476864@nixpkgs.nixlore.dev>
+Date: Wed, 21 Jan 2026 06:19:38 +0000
+Message-ID: <354032.c3776390294@nixpkgs.nixlore.dev>
 In-Reply-To: <354032@nixpkgs.nixlore.dev>
 References: <354032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-3761476864
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-3776390294
+X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm curious, do you use something else or do you not need a self hosted VPN anymore? I'm not terribly happy with the multi-user situation in netbird right now, most features are only available on their cloud version.
+> I'm not terribly happy with the multi-user situation in netbird right now, most features are only available on their cloud version.
 
-I've switched to firezone. Their network model seems to fit my use-case better.
+@TheRealGramdalf Could you elaborate on what you mean with the multi-user situation? We're currently evaluating using netbird in an enterprise environment.
 
-> Assuming I don't end up switching as well I could probably pick that up, but not sure when I'll have time. Is it mostly just resolving merge conflicts or does it need release notes and upgrade documentation as well?
-
-I think it should just be merge conflicts, as far as I can tell.
+BTW with version 0.64.0 (released yesterday) coturn is not required anymore: https://github.com/netbirdio/netbird/releases/tag/v0.64.0

@@ -1,37 +1,96 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "m-kuzmin" <m-kuzmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] suwayomi-server: refactor; suwayomi-webui: init at 20251230.01
-Date: Wed, 21 Jan 2026 13:24:21 +0000
-Message-ID: <404187.rc2712564417@nixpkgs.nixlore.dev>
-In-Reply-To: <404187.rc2711977225@nixpkgs.nixlore.dev>
-References: <404187@nixpkgs.nixlore.dev> <404187.rc2711977225@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/modules/services/networking/cloudflared-managed.nix
+Date: Thu, 22 Jan 2026 00:57:05 +0000
+Message-ID: <404270.c3781922329@nixpkgs.nixlore.dev>
+In-Reply-To: <404270@nixpkgs.nixlore.dev>
+References: <404270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404187#discussion_r2712564417
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404270#issuecomment-3781922329
+X-GitHub-Login: m-kuzmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/suwayomi-server.nix b/nixos/modules/services/web-apps/suwayomi-server.nix
-> @@ -15,6 +15,30 @@ let
-> [...]
-> +  );
-> +
-> +  is2605 = lib.versionAtLeast config.system.stateVersion "26.05";
-> +  serverConf =
-> +    if is2605 then
-> +      "${cfg.dataDir}/server.conf"
-> +    else
-> +      "${cfg.dataDir}/.local/share/Tachidesk/server.conf";
+I am glad that someone else has requested this. I have a couple of things I would like to add here.
 
-I think you misunderstand how the state version works.. Here's an excerpt:
+First of all, we could make this a parametrized service since the only thing we need to supply is the token value. The value itself would live in a file that we could look up using the `%i` parameter. Secondly, we could enable the user to supply the token using systemd-creds.
 
-> For example, if NixOS version XX.YY ships with AwesomeDB version N by default, and is then
-        upgraded to version XX.YY+1, which ships AwesomeDB version N+1, the existing databases
-        may no longer be compatible, causing applications to fail, or even leading to data loss.
->
-> The `stateVersion` mechanism avoids this situation by making the default version of such packages
-        conditional on the first version of NixOS you've installed (encoded in `stateVersion`), instead of
-        simply always using the latest one.
+Below is an example service I generated using ChatGPT. It works without any issues on a test domain, but may not be ideal for nixpkgs. Ideally, this would be integrated into the regular `services.cloudflared` option set.
+```nix
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
+  cfg = config.services.cloudflared-token;
+in {
+  options.services.cloudflared-token = {
+    enable = lib.mkEnableOption "cloudflared token-based tunnels";
 
-https://search.nixos.org/options?channel=unstable&show=system.stateVersion&query=stateVersion
+    package = lib.mkOption {
+      type = lib.types.package;
+      default = pkgs.cloudflared;
+      description = "cloudflared package to use";
+    };
+
+    instances = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.submodule ({name, ...}: {
+        options = {
+          enable = lib.mkOption {
+            type = lib.types.bool;
+            default = true;
+            description = "Whether to enable this cloudflared instance";
+          };
+
+          description = lib.mkOption {
+            type = lib.types.str;
+            default = "Cloudflare Tunnel (${name})";
+            description = "systemd service description";
+          };
+        };
+      }));
+
+      default = {};
+      description = ''
+        Declarative cloudflared tunnel instances.
+
+        Each attribute name corresponds to the systemd instance name:
+        cloudflared-token@<name>.service
+      '';
+    };
+  };
+
+  config = lib.mkIf cfg.enable {
+    systemd.services."cloudflared-token@" = {
+      after = ["network-online.target"];
+      wants = ["network-online.target"];
+
+      serviceConfig = {
+        Type = "simple";
+
+        ExecStart = ''
+          ${pkgs.findutils}/bin/xargs -a ''${CREDENTIALS_DIRECTORY}/token ${cfg.package}/bin/cloudflared tunnel run --token
+        '';
+
+        Restart = "on-failure";
+        RestartSec = 5;
+
+        LoadCredentialEncrypted = "token:/etc/credstore.encrypted/cloudflared-token.service/%i.token";
+      };
+    };
+
+    systemd.targets.multi-user.wants = lib.mkMerge (
+      lib.mapAttrsToList
+      (
+        name: inst:
+          lib.mkIf inst.enable
+          ["cloudflared-token@${name}.service"]
+      )
+      cfg.instances
+    );
+  };
+}
+
+```

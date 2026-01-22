@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "mobsenpai" <mobsenpai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/xen: init guest-agent module
-Date: Thu, 22 Jan 2026 02:19:44 +0000
-Message-ID: <341129.c3782132736@nixpkgs.nixlore.dev>
-In-Reply-To: <341129@nixpkgs.nixlore.dev>
-References: <341129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-g14: init at 6.10.9
+Date: Thu, 22 Jan 2026 21:06:56 +0000
+Message-ID: <341338.c3786686036@nixpkgs.nixlore.dev>
+In-Reply-To: <341338@nixpkgs.nixlore.dev>
+References: <341338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341129#issuecomment-3782132736
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341338#issuecomment-3786686036
+X-GitHub-Login: mobsenpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should try and get this to work with nixos-facter, too. Xen is the only major virtualisation type that it doesn't support yet.
+What happend with this? I still see rog control center complain about asus-armoury driver. I read somewhere that its being included in mainline linux kernel v6.19. Is this true, and will this get ported to nixos as well?

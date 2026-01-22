@@ -1,20 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "fin444" <fin444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.wrapFish: document with doc-comments
-Date: Thu, 22 Jan 2026 11:57:15 +0000
-Message-ID: <351645.r3692073400@nixpkgs.nixlore.dev>
-In-Reply-To: <351645@nixpkgs.nixlore.dev>
-References: <351645@nixpkgs.nixlore.dev>
+Subject: Re: Gwenview does not open AVIF or JXL anymore
+Date: Thu, 22 Jan 2026 15:48:37 +0000
+Message-ID: <351863.c3785139184@nixpkgs.nixlore.dev>
+In-Reply-To: <351863@nixpkgs.nixlore.dev>
+References: <351863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351645#pullrequestreview-3692073400
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351863#issuecomment-3785139184
+X-GitHub-Login: fin444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Nice change overall. I can only judge on the documentation format, though. Trusting you on the content itself.
-
-I found some minor fixes in the abstract header.
-Let me know if you want to add them. Otherwise this seems good to merge :+1:
+`qimgv` apparently needs [specific plugins not in nixpkgs](https://github.com/easymodo/qimgv?tab=readme-ov-file#additional-image-formats) to open those formats. I'm curious why it was able to do so previously, then.

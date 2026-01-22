@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msgpack-tools: 0.6 -> 1.0-unstable-2021-09-12
-Date: Fri, 09 Jan 2026 12:55:57 +0000
-Message-ID: <372840.closed.1767963357@nixpkgs.nixlore.dev>
-In-Reply-To: <372840@nixpkgs.nixlore.dev>
-References: <372840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-initrd: use closureInfo again
+Date: Thu, 22 Jan 2026 22:14:52 +0000
+Message-ID: <372931.c3787015263@nixpkgs.nixlore.dev>
+In-Reply-To: <372931@nixpkgs.nixlore.dev>
+References: <372931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372840
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372931#issuecomment-3787015263
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Proposed a minor cleanup to drop no longer used `toValidStoreName` as:
+- https://github.com/NixOS/nixpkgs/pull/482823

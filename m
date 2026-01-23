@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terminusdb: init at 12.0.2
-Date: Fri, 23 Jan 2026 16:35:06 +0000
-Message-ID: <303209.rc2721976824@nixpkgs.nixlore.dev>
-In-Reply-To: <303209.patch.d06e443656b9@nixpkgs.nixlore.dev>
-References: <303209@nixpkgs.nixlore.dev> <303209.patch.d06e443656b9@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 16:35:17 +0000
+Message-ID: <303209.r3698465167@nixpkgs.nixlore.dev>
+In-Reply-To: <303209@nixpkgs.nixlore.dev>
+References: <303209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303209#discussion_r2721976824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303209#pullrequestreview-3698465167
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/terminusdb/package.nix b/pkgs/by-name/te/terminusdb/package.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    (with rustPlatform; [
-> +      cargoSetupHook
-> +      bindgenHook
-> +    ])
-> +    cargo
-> +    protobuf
-> +    libclang
-
-You are sure libclang does not need to go to buildInputs? Maybe we should set strictDeps?
+otherwise LGTM

@@ -1,15 +1,25 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gwenview does not open AVIF or JXL anymore
-Date: Fri, 23 Jan 2026 11:43:29 +0000
-Message-ID: <351863.closed.1769168609@nixpkgs.nixlore.dev>
-In-Reply-To: <351863@nixpkgs.nixlore.dev>
-References: <351863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.wrapFish: document with doc-comments
+Date: Fri, 23 Jan 2026 19:39:58 +0000
+Message-ID: <351645.rc2722585026@nixpkgs.nixlore.dev>
+In-Reply-To: <351645.rc2716587637@nixpkgs.nixlore.dev>
+References: <351645@nixpkgs.nixlore.dev> <351645.rc2716587637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351863
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351645#discussion_r2722585026
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/shells/fish/wrapper.nix b/pkgs/shells/fish/wrapper.nix
+> @@ -6,6 +6,93 @@
+>  }:
+>  
+>  lib.makeOverridable (
+> +  /**
+> +    Create a wrapped fish shell binary with some plugins, completions,
+> +    configuration snippets and functions sourced from the given paths.
+> +    This provides a convenient way to test fish plugins and scripts
+
+TBH I have never used `wrapFish` either, the first sentence is mostly copied from the docs.

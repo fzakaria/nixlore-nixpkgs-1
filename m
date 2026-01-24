@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "rossabaker" <rossabaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glycin-loaders: replace `glycinPathsPatch` with setup hook
-Date: Mon, 19 Jan 2026 04:58:12 +0000
-Message-ID: <364572.closed.1768798692@nixpkgs.nixlore.dev>
-In-Reply-To: <364572@nixpkgs.nixlore.dev>
-References: <364572@nixpkgs.nixlore.dev>
+Subject: Re: systemd thinks RTC is in local TZ, but it appears not to be
+Date: Sat, 24 Jan 2026 23:52:47 +0000
+Message-ID: <364925.c3795711772@nixpkgs.nixlore.dev>
+In-Reply-To: <364925@nixpkgs.nixlore.dev>
+References: <364925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364572
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364925#issuecomment-3795711772
+X-GitHub-Login: rossabaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have the same problem with waybar when my time is `America/Indiana/Indianapolis`, but it works if I set it to `America/Indianapolis` or other two-component time zones.

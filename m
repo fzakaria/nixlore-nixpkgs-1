@@ -1,15 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onlyoffice-documentserver: cannot print or create PDF
-Date: Fri, 23 Jan 2026 10:57:50 +0000
-Message-ID: <385236.c3789673313@nixpkgs.nixlore.dev>
-In-Reply-To: <385236@nixpkgs.nixlore.dev>
-References: <385236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stegsolve: 1.3 -> 1.3.1
+Date: Sat, 24 Jan 2026 17:21:34 +0000
+Message-ID: <385223.r3702174799@nixpkgs.nixlore.dev>
+In-Reply-To: <385223@nixpkgs.nixlore.dev>
+References: <385223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385236#issuecomment-3789673313
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385223#pullrequestreview-3702174799
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we have improved things in the fonts area in https://github.com/NixOS/nixpkgs/pull/481367 - I would be curious if this problem persists after that change
+Approved.
+
+Thank you so much! So sorry it took so long :((
+
+Reviewed-by: emilytrau <emilytrau@users.noreply.github.com>

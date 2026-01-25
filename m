@@ -1,15 +1,17 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synology-drive-client 3.5.1-16101 -> 3.5.2-16111
-Date: Wed, 14 Jan 2026 19:04:51 +0000
-Message-ID: <405773.closed.1768417491@nixpkgs.nixlore.dev>
-In-Reply-To: <405773@nixpkgs.nixlore.dev>
-References: <405773@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: klipper
+Date: Sun, 25 Jan 2026 18:52:40 +0000
+Message-ID: <405661.c3797083793@nixpkgs.nixlore.dev>
+In-Reply-To: <405661@nixpkgs.nixlore.dev>
+References: <405661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405773
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/405661#issuecomment-3797083793
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I ended up re-generating the config from an up to date checkout of the klipper repo
+
+it built successfully, but I haven't yet tried the firmware on real hardware

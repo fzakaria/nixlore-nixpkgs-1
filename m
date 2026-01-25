@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "Nadim147c" <Nadim147c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: add `extraCompletionPackages` option
-Date: Wed, 21 Jan 2026 07:05:04 +0000
-Message-ID: <420941.c3776506695@nixpkgs.nixlore.dev>
-In-Reply-To: <420941@nixpkgs.nixlore.dev>
-References: <420941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers: add writeGo[Bin]
+Date: Sun, 25 Jan 2026 16:06:10 +0000
+Message-ID: <420707.c3796875057@nixpkgs.nixlore.dev>
+In-Reply-To: <420707@nixpkgs.nixlore.dev>
+References: <420707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420941#issuecomment-3776506695
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420707#issuecomment-3796875057
+X-GitHub-Login: Nadim147c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+This does not handle external dependencies.

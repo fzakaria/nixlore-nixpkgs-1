@@ -1,21 +1,17 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "dbeecham" <dbeecham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/luksroot: add timeout option for devices
-Date: Sun, 25 Jan 2026 06:23:40 +0000
-Message-ID: <359882.c3796075132@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 08:36:49 +0000
+Message-ID: <359882.c3796205446@nixpkgs.nixlore.dev>
 In-Reply-To: <359882@nixpkgs.nixlore.dev>
 References: <359882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359882#issuecomment-3796075132
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359882#issuecomment-3796205446
+X-GitHub-Login: dbeecham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why a timeout of 1s on the reads? Wouldn't something like `read -t ${device.timeout} | timeout` work just the same? Or using `timeout`?
+I don't know what I meant when I wrote that. I guess I was confused about the way the timeout is written; as chunks of 1 second timeouts. But in whichever case, the change is welcomed. My LUKS machine is no longer with me, unfortunately, so I can't help much.
 
-The 1s timeout existed before this change. Those loops are waiting for *either*
-- user finishes typing password and presses enter, or
-- decrypted device appears due to some other process
-
-so it checks once every second by using a timeout of 1s
+Thanks for the contribution!

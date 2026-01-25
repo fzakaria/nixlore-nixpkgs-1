@@ -1,15 +1,15 @@
-From: "fpf3" <fpf3@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: efivar
-Date: Fri, 16 Jan 2026 19:25:06 +0000
-Message-ID: <388309.c3761472659@nixpkgs.nixlore.dev>
-In-Reply-To: <388309@nixpkgs.nixlore.dev>
-References: <388309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Sun, 25 Jan 2026 01:26:30 +0000
+Message-ID: <388463.c3795800777@nixpkgs.nixlore.dev>
+In-Reply-To: <388463@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388309#issuecomment-3761472659
-X-GitHub-Login: fpf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-3795800777
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-idk if that's exactly what I'm getting at. Like, why would we even default to having efivar with aarch64? How many aarch64 systems use UEFI in practice? How many systems that boot from an SD card are going to need ZFS support? Practically none, right?
+@Jappie3 What do you think? Are we good to go?

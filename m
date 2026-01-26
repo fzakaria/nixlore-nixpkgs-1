@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] qt5: cross compile with a clean separation of build and host binaries
-Date: Mon, 19 Jan 2026 10:49:37 +0000
-Message-ID: <267311.c3767686595@nixpkgs.nixlore.dev>
-In-Reply-To: <267311@nixpkgs.nixlore.dev>
-References: <267311@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Flutter Flake
+Date: Mon, 26 Jan 2026 07:18:27 +0000
+Message-ID: <267263.c3798193988@nixpkgs.nixlore.dev>
+In-Reply-To: <267263@nixpkgs.nixlore.dev>
+References: <267263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311#issuecomment-3767686595
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267263#issuecomment-3798193988
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eryngion are you still interested in this? I'd like to help this get merged. In https://github.com/NixOS/nixpkgs/pull/447041#issuecomment-3767675664 I laid out my motivation for improving the closure size of cross compiled `qt6.qtbase`, and I think that changes here could be adopted to Qt6.
+The wiki is maintained by the community, and we do not have the resources to keep it in check.
+
+Please refer to the Dart and Flutter sections in the Nixpkgs manual. If you feel that something important is missing, open an issue or PR.

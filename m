@@ -1,15 +1,15 @@
-From: "MaxWipfli" <MaxWipfli@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: klayout segfault
-Date: Tue, 13 Jan 2026 08:43:23 +0000
-Message-ID: <343946.c3742887391@nixpkgs.nixlore.dev>
-In-Reply-To: <343946@nixpkgs.nixlore.dev>
-References: <343946@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_6.0?=
+Date: Mon, 26 Jan 2026 07:33:18 +0000
+Message-ID: <343877.closed.1769412798@nixpkgs.nixlore.dev>
+In-Reply-To: <343877@nixpkgs.nixlore.dev>
+References: <343877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343946#issuecomment-3742887391
-X-GitHub-Login: MaxWipfli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343877
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed on both `nixos-unstable` and `nixos-25.11`, so the issue can be closed.
+Closed as a duplicate.

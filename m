@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] intel-npu-driver: init at 1.26.0
-Date: Tue, 23 Dec 2025 05:16:48 +0000
-Message-ID: <382756.c3685142865@nixpkgs.nixlore.dev>
-In-Reply-To: <382756@nixpkgs.nixlore.dev>
-References: <382756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set prefetch-npm-deps link correctly
+Date: Mon, 26 Jan 2026 15:46:09 +0000
+Message-ID: <382764.c3800289661@nixpkgs.nixlore.dev>
+In-Reply-To: <382764@nixpkgs.nixlore.dev>
+References: <382764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382756#issuecomment-3685142865
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382764#issuecomment-3800289661
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm guessing this is outdated by now, as the link currently works fine for me: https://nixos.org/manual/nixpkgs/unstable/#javascript-buildNpmPackage-prefetch-npm-deps
 
-https://discourse.nixos.org/t/backport-a-bunch-of-merged-prs-into-release-25-11/73583/1
+EDIT: or maybe you were using GitHub directly? I don't think that's the indented way to use that file

@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mortymacs" <mortymacs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty-themes: 0-unstable-2024-08-14 -> 0-unstable-2025-10-24
-Date: Sat, 15 Nov 2025 13:51:40 +0000
-Message-ID: <338691.closed.1763214700@nixpkgs.nixlore.dev>
-In-Reply-To: <338691@nixpkgs.nixlore.dev>
-References: <338691@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cato
+Date: Mon, 26 Jan 2026 16:07:36 +0000
+Message-ID: <338964.c3800394599@nixpkgs.nixlore.dev>
+In-Reply-To: <338964@nixpkgs.nixlore.dev>
+References: <338964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338691
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338964#issuecomment-3800394599
+X-GitHub-Login: mortymacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi,
+
+I'm not sure if it needs to be part of the package, but due to my last issue "Invalid country limitations" where Cato client needed to have write access to the path "/opt/cato/config", I have to follow these step to make it work:
+
+```
+sudo mkdir -p /opt/cato/config/
+chown -R root:cato-client /opt/cato/
+```
+
+It seems this path is hard-coded, and I couldn't find any flag to change it to my desired path.
+
+If you think it's necessary, I can prepare a patch for the package.
+
+Cheers,
+Morteza

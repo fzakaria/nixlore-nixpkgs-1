@@ -1,26 +1,15 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ply: 2.1.1+ -> 2.4.0
-Date: Sun, 25 Jan 2026 16:57:32 +0000
-Message-ID: <404981.c3796953302@nixpkgs.nixlore.dev>
-In-Reply-To: <404981@nixpkgs.nixlore.dev>
-References: <404981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
+Date: Mon, 26 Jan 2026 18:40:05 +0000
+Message-ID: <404864.c3801120853@nixpkgs.nixlore.dev>
+In-Reply-To: <404864@nixpkgs.nixlore.dev>
+References: <404864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404981#issuecomment-3796953302
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#issuecomment-3801120853
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Selftests succeed again with the added patch.
-
-```
-Verifying kernel config (/proc/config.gz)... OK
-Ensuring that debugfs is mounted... OK
-Verifying kprobe... OK
-Verifying tracepoint... OK
-Verifying special... OK
-Verifying interval... OK
-```
-
-@Mic92 @mbbx6spp can we get this merged?
+@emilazy @dramforever is there any more information you could share that might help somebody else carry your systemd change forward?  What were the other problems you encountered?  Are they blockers for that approach?

@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "speelbarrow" <speelbarrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vintagestory: modernize
-Date: Thu, 15 Jan 2026 08:46:59 +0000
-Message-ID: <420002.rc2693477653@nixpkgs.nixlore.dev>
-In-Reply-To: <420002.patch.cdfe9595794d@nixpkgs.nixlore.dev>
-References: <420002@nixpkgs.nixlore.dev> <420002.patch.cdfe9595794d@nixpkgs.nixlore.dev>
+Subject: Re: godot: not available on darwin platform
+Date: Tue, 27 Jan 2026 03:18:11 +0000
+Message-ID: <419753.c3802850411@nixpkgs.nixlore.dev>
+In-Reply-To: <419753@nixpkgs.nixlore.dev>
+References: <419753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420002#discussion_r2693477653
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419753#issuecomment-3802850411
+X-GitHub-Login: speelbarrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-
-(Not a blocker.)
-
-Passing `runtimeLibs` as a list via `passthru` and join it with another attribute (`runtimeLibraryPath`) enhances (preserves) its overridability while ensuring the use of the library outputs.
+Any reason not to just use the .app bundles that Godot provides a mirror for? Seems like it would be a lot easier than building from source in this instance. Would be happy to implement if it'd be satisfactory.

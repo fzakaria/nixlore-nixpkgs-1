@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "RocketRene" <RocketRene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: Support mounting images with more than 16 layers (#392421)
-Date: Thu, 01 Jan 2026 21:38:05 +0000
-Message-ID: <392422.c3704133878@nixpkgs.nixlore.dev>
-In-Reply-To: <392422@nixpkgs.nixlore.dev>
-References: <392422@nixpkgs.nixlore.dev>
+Subject: Re: Yaak: launches to blank window on AMD hardware
+Date: Tue, 27 Jan 2026 21:08:37 +0000
+Message-ID: <392063.c3807543662@nixpkgs.nixlore.dev>
+In-Reply-To: <392063@nixpkgs.nixlore.dev>
+References: <392063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392422#issuecomment-3704133878
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392063#issuecomment-3807543662
+X-GitHub-Login: RocketRene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not rebase your PR, so used the nixpkgs checkout you must have used as well.
+I have the same issue also on NixOs and 13th Gen Intel Core  i5-13600K

@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "valentinegb" <valentinegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] godot: add darwin support
-Date: Tue, 27 Jan 2026 18:29:15 +0000
-Message-ID: <420528.r3712810493@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 19:06:16 +0000
+Message-ID: <420528.c3806990422@nixpkgs.nixlore.dev>
 In-Reply-To: <420528@nixpkgs.nixlore.dev>
 References: <420528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420528#pullrequestreview-3712810493
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420528#issuecomment-3806990422
+X-GitHub-Login: valentinegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 62604 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Tested commit b035559ec9af (which is a few pushes behind, sorry) on a 2020 M1 MacBook Air with macOS 26.2 (25C56) with no error! Was able to open the project manager and open an existing project just fine. I will note though that no app bundle was produced, instead a Linux desktop file was produced, which is not useful on Mac.

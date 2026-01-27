@@ -1,15 +1,27 @@
-From: "igor-ramazanov" <igor-ramazanov@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/headplane: init module, 0.6.1
-Date: Tue, 27 Jan 2026 01:58:07 +0000
-Message-ID: <398667.c3802662887@nixpkgs.nixlore.dev>
-In-Reply-To: <398667@nixpkgs.nixlore.dev>
-References: <398667@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 08:20:41 +0000
+Message-ID: <398667.rc2730801133@nixpkgs.nixlore.dev>
+In-Reply-To: <398667.patch.aee6662b429c@nixpkgs.nixlore.dev>
+References: <398667@nixpkgs.nixlore.dev> <398667.patch.aee6662b429c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#issuecomment-3802662887
-X-GitHub-Login: igor-ramazanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#discussion_r2730801133
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cheriimoya @Pamplemousse @0xda157 Sorry for tagging, can you take another look, please? If there's anything else left to change
+> diff --git a/nixos/modules/services/networking/headplane.nix b/nixos/modules/services/networking/headplane.nix
+> @@ -0,0 +1,428 @@
+> [...]
+> +  );
+> +in
+> +{
+> +  options.services.headplane = {
+> +    enable = mkEnableOption "Headplane";
+> +    package = mkPackageOption pkgs "headplane" { };
+> +
+> +    debug = mkOption {
+
+could use mkenableoption here

@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vvenc: remove lib output on darwin - which has a cycle with out
-Date: Tue, 27 Jan 2026 08:14:04 +0000
-Message-ID: <419951.c3803742364@nixpkgs.nixlore.dev>
-In-Reply-To: <419951@nixpkgs.nixlore.dev>
-References: <419951@nixpkgs.nixlore.dev>
+Subject: Re: godot: not available on darwin platform
+Date: Tue, 27 Jan 2026 12:54:35 +0000
+Message-ID: <419753.c3805073975@nixpkgs.nixlore.dev>
+In-Reply-To: <419753@nixpkgs.nixlore.dev>
+References: <419753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419951#issuecomment-3803742364
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419753#issuecomment-3805073975
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this error, and Hydra also builds it successfully on both Darwin arches.
+I'd personally rather put the effort into getting the existing packages working (#420528).  I'll get that rebased and try to get it compiling again, but I need people who can do some debugging to test it on macos.

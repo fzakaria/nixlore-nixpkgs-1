@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fwts: 25.09.00 -> 26.01.00
-Date: Fri, 28 Nov 2025 13:10:47 +0000
-Message-ID: <362231.c3589297927@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 04:49:51 +0000
+Message-ID: <362231.c3803102253@nixpkgs.nixlore.dev>
 In-Reply-To: <362231@nixpkgs.nixlore.dev>
 References: <362231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362231#issuecomment-3589297927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362231#issuecomment-3803102253
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for fwts is: https://wiki.ubuntu.com/FirmwareTestSuite
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 25.11.00 with grep in /nix/store/c58znahxb68q8wi6fgjwp1mh5g1p5y97-fwts-25.11.00
-- found 25.11.00 in filename of file in /nix/store/c58znahxb68q8wi6fgjwp1mh5g1p5y97-fwts-25.11.00
+- found 26.01.00 with grep in /nix/store/935p661lx1g6cvb3wkyds2spasl3vmzw-fwts-26.01.00
+- found 26.01.00 in filename of file in /nix/store/935p661lx1g6cvb3wkyds2spasl3vmzw-fwts-26.01.00
 
 ---
 
@@ -50,7 +50,7 @@ linuxKernel.packages.linux_5_15.fwts-efi-runtime
 linuxKernel.packages.linux_6_1.fwts-efi-runtime
 linuxKernel.packages.linux_6_12.fwts-efi-runtime
 linuxKernel.packages.linux_6_12_hardened.fwts-efi-runtime
-linuxKernel.packages.linux_6_17.fwts-efi-runtime
+linuxKernel.packages.linux_6_18.fwts-efi-runtime
 linuxKernel.packages.linux_6_6.fwts-efi-runtime
 linuxKernel.packages.linux_hardened.fwts-efi-runtime
 linuxKernel.packages.linux_lqx.fwts-efi-runtime
@@ -71,7 +71,7 @@ linuxPackages_zen.fwts-efi-runtime
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/c58znahxb68q8wi6fgjwp1mh5g1p5y97-fwts-25.11.00 \
+nix-store -r /nix/store/935p661lx1g6cvb3wkyds2spasl3vmzw-fwts-26.01.00 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -83,16 +83,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A fwts https://github.com/r-ryantm/nixpkgs/archive/99a6a5395298dc3719496c9ab4cdfeab2e1d321a.tar.gz
+nix-build -A fwts https://github.com/r-ryantm/nixpkgs/archive/85f9e4a4b067582cd3fead19a3059802a9e98220.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/99a6a5395298dc3719496c9ab4cdfeab2e1d321a#fwts
+nix build github:r-ryantm/nixpkgs/85f9e4a4b067582cd3fead19a3059802a9e98220#fwts
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/c58znahxb68q8wi6fgjwp1mh5g1p5y97-fwts-25.11.00
-ls -la /nix/store/c58znahxb68q8wi6fgjwp1mh5g1p5y97-fwts-25.11.00/bin
+ls -la /nix/store/935p661lx1g6cvb3wkyds2spasl3vmzw-fwts-26.01.00
+ls -la /nix/store/935p661lx1g6cvb3wkyds2spasl3vmzw-fwts-26.01.00/bin
 ```
 ---
 
@@ -110,25 +110,28 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `99a6a5395298dc3719496c9ab4cdfeab2e1d321a`
+Commit: `85f9e4a4b067582cd3fead19a3059802a9e98220`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :x: 11 packages failed to build:
 
-- fwts
 - linuxKernel.packages.linux_5_10.fwts-efi-runtime
 - linuxKernel.packages.linux_5_15.fwts-efi-runtime
 - linuxKernel.packages.linux_6_1.fwts-efi-runtime
 - linuxKernel.packages.linux_6_12.fwts-efi-runtime
 - linuxKernel.packages.linux_hardened.fwts-efi-runtime (linuxKernel.packages.linux_6_12_hardened.fwts-efi-runtime)
-- linuxKernel.packages.linux_6_17.fwts-efi-runtime
+- linuxKernel.packages.linux_6_18.fwts-efi-runtime
 - linuxKernel.packages.linux_6_6.fwts-efi-runtime
 - linuxKernel.packages.linux_lqx.fwts-efi-runtime
 - linuxKernel.packages.linux_xanmod.fwts-efi-runtime
 - linuxKernel.packages.linux_xanmod_latest.fwts-efi-runtime (linuxKernel.packages.linux_xanmod_stable.fwts-efi-runtime)
 - linuxKernel.packages.linux_zen.fwts-efi-runtime
+
+  :white_check_mark: 1 package built:
+
+- fwts
 
 ---
 
@@ -138,10 +141,3 @@ cc @tadfisher for [testing](https://github.com/nix-community/nixpkgs-update/blob
 
 > [!TIP]
 > As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc

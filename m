@@ -1,20 +1,17 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: winetricks: not working on WoW64 wine build, detection mechanism fails due to wrapper scripts
-Date: Fri, 16 Jan 2026 10:31:44 +0000
-Message-ID: <338367.c3759333790@nixpkgs.nixlore.dev>
-In-Reply-To: <338367@nixpkgs.nixlore.dev>
-References: <338367@nixpkgs.nixlore.dev>
+Subject: Re: Enhancement: syncthing w/ CAP_CHOWN and CAP_FOWNER
+Date: Tue, 27 Jan 2026 01:17:45 +0000
+Message-ID: <338485.c3802572129@nixpkgs.nixlore.dev>
+In-Reply-To: <338485@nixpkgs.nixlore.dev>
+References: <338485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338367#issuecomment-3759333790
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338485#issuecomment-3802572129
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you are looking for at least some way to run winetricks, you can download the latest winetricks. `wget "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks"` And manually edit it in the **winetricks_get_file_arch() function** set `_W_ob_output="3e"` for x86_64
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This is what I've been using:
-```
-WINE_BIN=$(dirname $(readlink $(which wine)))/.wine /path/to/latest/winetricks
-```
+https://discourse.nixos.org/t/syncthing-unable-to-get-permission-to-work/74673/3

@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "elf-pavlik" <elf-pavlik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mDNS .local addresses are not resolved by system (nsswitch)
-Date: Fri, 05 Dec 2025 16:32:33 +0000
-Message-ID: <281445.closed.1764952353@nixpkgs.nixlore.dev>
-In-Reply-To: <281445@nixpkgs.nixlore.dev>
-References: <281445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualisation: add support for podman pods
+Date: Thu, 29 Jan 2026 02:46:49 +0000
+Message-ID: <281403.c3815117284@nixpkgs.nixlore.dev>
+In-Reply-To: <281403@nixpkgs.nixlore.dev>
+References: <281403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281445
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281403#issuecomment-3815117284
+X-GitHub-Login: elf-pavlik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is that really it to get podman pods working?

@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fido2-manage: 0-unstable-2025-06-06 -> 0-unstable-2026-05-22
-Date: Thu, 15 Jan 2026 22:55:00 +0000
-Message-ID: <424964.c3757277598@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 07:00:26 +0000
+Message-ID: <424964.c3815847742@nixpkgs.nixlore.dev>
 In-Reply-To: <424964@nixpkgs.nixlore.dev>
 References: <424964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424964#issuecomment-3757277598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424964#issuecomment-3815847742
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for fido2-manage is: https://github.com/token2/fido2-manage
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/token2/fido2-manage/compare/4fc6a4e0d905dcc2a7bfee70232a0398e9e4b45d...23625ee006936f049587e8acec1b04c715477b2c)
+- [Compare changes on GitHub](https://github.com/token2/fido2-manage/compare/4fc6a4e0d905dcc2a7bfee70232a0398e9e4b45d...9be076ce4b5a878201d0bec9b23c459afdf53846)
 
 ###### Impact
 
@@ -33,7 +33,7 @@ meta.homepage for fido2-manage is: https://github.com/token2/fido2-manage
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0-unstable-2026-01-13 in filename of file in /nix/store/sa2qdszn94643b3b6x949j8ljj6j6020-fido2-manage-0-unstable-2026-01-13
+- found 0-unstable-2026-01-27 in filename of file in /nix/store/smd98d8bs6jcvl36pplf4a3725l9q6jh-fido2-manage-0-unstable-2026-01-27
 
 ---
 
@@ -52,7 +52,7 @@ fido2-manage
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/sa2qdszn94643b3b6x949j8ljj6j6020-fido2-manage-0-unstable-2026-01-13 \
+nix-store -r /nix/store/smd98d8bs6jcvl36pplf4a3725l9q6jh-fido2-manage-0-unstable-2026-01-27 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -64,16 +64,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A fido2-manage https://github.com/r-ryantm/nixpkgs/archive/f1b085b769ba3ce0ae2ccb008283d4c4a27143cf.tar.gz
+nix-build -A fido2-manage https://github.com/r-ryantm/nixpkgs/archive/3debba7f4cfb7393501f7308f0849755981f94fb.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/f1b085b769ba3ce0ae2ccb008283d4c4a27143cf#fido2-manage
+nix build github:r-ryantm/nixpkgs/3debba7f4cfb7393501f7308f0849755981f94fb#fido2-manage
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/sa2qdszn94643b3b6x949j8ljj6j6020-fido2-manage-0-unstable-2026-01-13
-ls -la /nix/store/sa2qdszn94643b3b6x949j8ljj6j6020-fido2-manage-0-unstable-2026-01-13/bin
+ls -la /nix/store/smd98d8bs6jcvl36pplf4a3725l9q6jh-fido2-manage-0-unstable-2026-01-27
+ls -la /nix/store/smd98d8bs6jcvl36pplf4a3725l9q6jh-fido2-manage-0-unstable-2026-01-27/bin
 ```
 ---
 
@@ -91,7 +91,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `f1b085b769ba3ce0ae2ccb008283d4c4a27143cf`
+Commit: `3debba7f4cfb7393501f7308f0849755981f94fb`
 
 ---
 ### `x86_64-linux`
@@ -108,10 +108,3 @@ cc @Srylax for [testing](https://github.com/nix-community/nixpkgs-update/blob/ma
 
 > [!TIP]
 > As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc

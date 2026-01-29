@@ -1,15 +1,15 @@
-From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
+From: "nyukuru" <nyukuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i18n.inputMethod.ibus: add waylandFrontend option
-Date: Sun, 18 Jan 2026 20:28:57 +0000
-Message-ID: <384689.c3765712728@nixpkgs.nixlore.dev>
-In-Reply-To: <384689@nixpkgs.nixlore.dev>
-References: <384689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] melonloader-installer: init at 4.3.0
+Date: Thu, 29 Jan 2026 23:08:45 +0000
+Message-ID: <384656.c3820869972@nixpkgs.nixlore.dev>
+In-Reply-To: <384656@nixpkgs.nixlore.dev>
+References: <384656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384689#issuecomment-3765712728
-X-GitHub-Login: Andrew15-5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384656#issuecomment-3820869972
+X-GitHub-Login: nyukuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, is it worth doing the same for home-manager, like https://github.com/nix-community/home-manager/pull/5431?
+@WillemToorenburgh what is that status of this?

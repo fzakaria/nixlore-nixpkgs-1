@@ -1,15 +1,15 @@
-From: "Nadim147c" <Nadim147c@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: add writeGo[Bin]
-Date: Sun, 25 Jan 2026 16:06:10 +0000
-Message-ID: <420707.c3796875057@nixpkgs.nixlore.dev>
-In-Reply-To: <420707@nixpkgs.nixlore.dev>
-References: <420707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrpp: 1.1.0 -> 1.2.1
+Date: Fri, 30 Jan 2026 22:52:48 +0000
+Message-ID: <420930.closed.1769813568@nixpkgs.nixlore.dev>
+In-Reply-To: <420930@nixpkgs.nixlore.dev>
+References: <420930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420707#issuecomment-3796875057
-X-GitHub-Login: Nadim147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420930
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not handle external dependencies.
+Closed without merging.

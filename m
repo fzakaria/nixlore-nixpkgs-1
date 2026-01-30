@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-initrd: use closureInfo again
-Date: Thu, 22 Jan 2026 22:14:52 +0000
-Message-ID: <372931.c3787015263@nixpkgs.nixlore.dev>
-In-Reply-To: <372931@nixpkgs.nixlore.dev>
-References: <372931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryfs: 0.11.4 -> 1.0.1
+Date: Fri, 30 Jan 2026 21:48:18 +0000
+Message-ID: <372862.c3825927287@nixpkgs.nixlore.dev>
+In-Reply-To: <372862@nixpkgs.nixlore.dev>
+References: <372862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372931#issuecomment-3787015263
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372862#issuecomment-3825927287
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed a minor cleanup to drop no longer used `toValidStoreName` as:
-- https://github.com/NixOS/nixpkgs/pull/482823
+Done in #443822.

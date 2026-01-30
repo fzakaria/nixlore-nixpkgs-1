@@ -1,48 +1,23 @@
-From: "justanotherariel" <justanotherariel@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: melonDS: fails to resolve audio backends when launched on NixOS due to missing `pipewire-0.3` symbols
-Date: Sat, 24 Jan 2026 23:37:56 +0000
-Message-ID: <409850.c3795701197@nixpkgs.nixlore.dev>
-In-Reply-To: <409850@nixpkgs.nixlore.dev>
-References: <409850@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.dolphin: File associations do not work on window managers other than Plasma 6
+Date: Fri, 30 Jan 2026 22:46:31 +0000
+Message-ID: <409986.c3826168101@nixpkgs.nixlore.dev>
+In-Reply-To: <409986@nixpkgs.nixlore.dev>
+References: <409986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409850#issuecomment-3795701197
-X-GitHub-Login: justanotherariel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409986#issuecomment-3826168101
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For other QT package mainainers, this fixed it for my package (obsbot camera control):
-```nix
-{ lib
-, stdenv
-, makeWrapper
-, ...
-}:
-
-stdenv.mkDerivation rec {
-  pname = "obsbot-camera-control";
-  version = "1.1.2";
-
-  src = ...;
-
-  nativeBuildInputs = [
-    makeWrapper
-  ];
-
-  buildInputs = ...;
-  cmakeFlags = ...;
-
-  qtWrapperArgs = [
-    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pipewire ]}"
-  ];
-
-  installPhase = ...;
-
-  meta = ...;
-  };
-}
+I confirm 
 ```
-In summary, add `makeWrapper` to the nativeBuildInputs and add `qtWrapperArgs = ["--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pipewire ]}"];`.
+  # Fix Dolphin file associations on non-Plasma desktop environments
+  # https://github.com/NixOS/nixpkgs/issues/409986
+  environment.etc."xdg/menus/applications.menu".source =
+    "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+```
 
-Thanks to https://github.com/NixOS/nixpkgs/issues/432137#issuecomment-3502613506 for the hint.
+workaround works for me on 25.11

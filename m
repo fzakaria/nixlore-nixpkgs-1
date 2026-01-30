@@ -1,15 +1,27 @@
-From: "Nexucis" <Nexucis@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/perses: init
-Date: Fri, 30 Jan 2026 10:12:47 +0000
-Message-ID: <411771.c3822933129@nixpkgs.nixlore.dev>
-In-Reply-To: <411771@nixpkgs.nixlore.dev>
-References: <411771@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 15:14:45 +0000
+Message-ID: <411771.rc2746752751@nixpkgs.nixlore.dev>
+In-Reply-To: <411771.rc2532646927@nixpkgs.nixlore.dev>
+References: <411771@nixpkgs.nixlore.dev> <411771.rc2532646927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#issuecomment-3822933129
-X-GitHub-Login: Nexucis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#discussion_r2746752751
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fooker do you know if you can address these last comments ? It would be so cool to see this PR merge, and thank you so much for supporting Perses and helping the project to be spread across distribution
+> diff --git a/pkgs/by-name/pe/perses/package.nix b/pkgs/by-name/pe/perses/package.nix
+> @@ -118,6 +119,12 @@ buildGoModule (finalAttrs: {
+> [...]
+>      updateScript = ./update.sh;
+>  
+> +    tests.nixos = nixosTests.openssh.extendNixOS {
+> +      module = {
+> +        services.perses.package = finalAttrs.finalPackage;
+> +      };
+> +    };
+> +
+
+Right. Fixed.

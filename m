@@ -1,37 +1,32 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] archi: build from source
-Date: Fri, 30 Jan 2026 13:12:41 +0000
-Message-ID: <360270.c3823682521@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 15:12:09 +0000
+Message-ID: <360270.c3824249040@nixpkgs.nixlore.dev>
 In-Reply-To: <360270@nixpkgs.nixlore.dev>
 References: <360270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360270#issuecomment-3823682521
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360270#issuecomment-3824249040
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bluescreen303 @paumr
+Hi, sorry for the delayed response (i was at a conference/traveling).
 
-I have read https://github.com/archimatetool/archi/issues/1202 too
+I also took the time to inquire about the reasoning & to communicate the case in regards of nixpkgs,
+sadly submitting the comment errored out, since upstream removed the parent-issue (which was the official inquiry by the homebrew maintainers).
+As you can see in the other referenced homebrew discussion, all other statements/comments were removed by upstream too.
 
-I think [Phillipus](https://github.com/Phillipus) has been deeply annoyed by other third party packagers in the past, notably by issues raised to him due to bad packaging, wasting his time
+I assumed that might have been the heat of the moment, and planned on confirming this with upstream at the beginning of January,
+this is when i was greeted with this mail:
 
-Also they does not seem to be against third party packaging, but against any of his time being wasted by them when it is not of his responsibility.
-Since nixpkgs users are usually way more astute about how software, Linux, and packaging works in average compared to other distributions, we might add a "Report any packaging issue to NixOS/nixpkgs instead of upstream archimatetool/archi"
+https://github.com/user-attachments/assets/53ac91dc-3112-4176-a662-786c442e2034
 
-Also from him:
+As a result and considering the timeline of the events, I concluded that there might be a deeper cause than "failed damage control".
+Thus, personally, I decided not to invest more of my free-time on this project & started the migration to another stack.
 
->> So it makes sense that some relatively stable/predictable URL scheme for fetching the package would be highly appreciated.
-> 
-> I will do that if it's possible. But note this - sometimes the download links will change. Recently my ISP was getting hammered leading to error 500 for extended periods. I had to change the link URLs.
-
-So technically, building from source would be preferable (well, it is the case even without the URL occasional change problem, but it is even more so then)
-
-Also @paumr :
-
-> This was initially not merged, since it sadly was not reproducible (means the hash changed with each build).
-
-Do you have clues about why it was not reproducible?
-Is it unfixable?
+@Malix-Labs :
+Regarding your question:
+I do not think that it is unfixable. As a result of this PR & some debugging sessions i concluded that the correct approach would be to improve the upstream build-chain (pom.xml) & to mainline it (or worst case, apply them in the patchphase).
+You might also want to look into the packaging of eclipse in nixpkgs.

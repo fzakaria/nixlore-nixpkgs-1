@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JordanTheToaster" <JordanTheToaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: budgie-extras
-Date: Mon, 18 Aug 2025 11:16:35 +0000
-Message-ID: <342609.c3196228636@nixpkgs.nixlore.dev>
-In-Reply-To: <342609@nixpkgs.nixlore.dev>
-References: <342609@nixpkgs.nixlore.dev>
+Subject: Re: How to deal with license compliance?
+Date: Sat, 31 Jan 2026 18:03:14 +0000
+Message-ID: <342570.c3828939355@nixpkgs.nixlore.dev>
+In-Reply-To: <342570@nixpkgs.nixlore.dev>
+References: <342570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342609#issuecomment-3196228636
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342570#issuecomment-3828939355
+X-GitHub-Login: JordanTheToaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for opening this package request. Unfortunately, in order to mitigate the unsustainable growth of unmaintained packages, Nixpkgs is no longer using package requests to coordinate new package additions.
-
-This change has the benefit of decreasing future maintainer burden on the long term, and was implemented after several contributors reached a consensus. You can read more about this on Pull Request [391926](https://www.github.com/NixOS/nixpkgs/issues/391926) and Issue [425040](https://www.github.com/NixOS/nixpkgs/issues/425040).
-
-That said, **we encourage you to [contribute](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) this package as a Pull Request yourself** - should you need any help during packaging, feel free to reach out on [Matrix](https://matrix.to/#/#dev:nixos.org) or [Discourse](https://discourse.nixos.org/c/dev/14). You are also welcome to open custom _Tracking_ issues if you would like the assistance of other volunteers in packaging a software ecosystem.
+Duckstation is now actively blocking building on NixOS and seems to have added an additional restriction for packaging on their license after this commit https://github.com/stenzek/duckstation/commit/b20c2b281f7bb3bb2ac0f7cf2d12a3668f7351e9

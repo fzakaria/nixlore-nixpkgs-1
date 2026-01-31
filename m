@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aeron: 1.44.1 -> 1.47.4
-Date: Fri, 30 Jan 2026 22:38:57 +0000
-Message-ID: <406595.closed.1769812737@nixpkgs.nixlore.dev>
-In-Reply-To: <406595@nixpkgs.nixlore.dev>
-References: <406595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minizip-ng: 4.0.9 -> 4.1.0
+Date: Sat, 31 Jan 2026 19:20:52 +0000
+Message-ID: <406607.c3829128605@nixpkgs.nixlore.dev>
+In-Reply-To: <406607@nixpkgs.nixlore.dev>
+References: <406607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406595
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406607#issuecomment-3829128605
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`nixpkgs-review` reveals no new failures, macos 14 x86_64 & nixos x86_64.

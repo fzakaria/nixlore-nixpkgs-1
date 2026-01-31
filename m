@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qpdf: 12.2.0 -> 12.3.2
-Date: Sat, 24 Jan 2026 05:02:49 +0000
-Message-ID: <405477.c3793821935@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2026 04:06:07 +0000
+Message-ID: <405477.c3827415820@nixpkgs.nixlore.dev>
 In-Reply-To: <405477@nixpkgs.nixlore.dev>
 References: <405477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405477#issuecomment-3793821935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405477#issuecomment-3827415820
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -35,16 +35,16 @@ meta.changelog for qpdf is: https://qpdf.readthedocs.io/en/12.3/release-notes.ht
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 12.3.1 with grep in /nix/store/w2ww6aj2ril6c8q656xvvbhw1r7d31y7-qpdf-12.3.1-bin
-- found 12.3.1 in filename of file in /nix/store/w2ww6aj2ril6c8q656xvvbhw1r7d31y7-qpdf-12.3.1-bin
+- found 12.3.2 with grep in /nix/store/ycqh2d4l5mccspsbyly81bml8cx561k7-qpdf-12.3.2-bin
+- found 12.3.2 in filename of file in /nix/store/ycqh2d4l5mccspsbyly81bml8cx561k7-qpdf-12.3.2-bin
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-2765 total rebuild path(s)
+2766 total rebuild path(s)
 
-2765 package rebuild(s)
+2766 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -103,7 +103,7 @@ crewai
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/w2ww6aj2ril6c8q656xvvbhw1r7d31y7-qpdf-12.3.1-bin \
+nix-store -r /nix/store/ycqh2d4l5mccspsbyly81bml8cx561k7-qpdf-12.3.2-bin \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -115,16 +115,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A qpdf https://github.com/r-ryantm/nixpkgs/archive/ce845102441edebae21e5e2375efc24aaf870c6f.tar.gz
+nix-build -A qpdf https://github.com/r-ryantm/nixpkgs/archive/921f3de49e014b025168967d8e3612a41090820d.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/ce845102441edebae21e5e2375efc24aaf870c6f#qpdf
+nix build github:r-ryantm/nixpkgs/921f3de49e014b025168967d8e3612a41090820d#qpdf
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/w2ww6aj2ril6c8q656xvvbhw1r7d31y7-qpdf-12.3.1-bin
-ls -la /nix/store/w2ww6aj2ril6c8q656xvvbhw1r7d31y7-qpdf-12.3.1-bin/bin
+ls -la /nix/store/ycqh2d4l5mccspsbyly81bml8cx561k7-qpdf-12.3.2-bin
+ls -la /nix/store/ycqh2d4l5mccspsbyly81bml8cx561k7-qpdf-12.3.2-bin/bin
 ```
 ---
 

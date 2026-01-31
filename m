@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] google-chrome: rm google-chrome.desktop
-Date: Thu, 29 Jan 2026 23:42:00 +0000
-Message-ID: <408304.c3820962322@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2026 03:28:31 +0000
+Message-ID: <408304.c3827345319@nixpkgs.nixlore.dev>
 In-Reply-To: <408304@nixpkgs.nixlore.dev>
 References: <408304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408304#issuecomment-3820962322
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408304#issuecomment-3827345319
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think its has been fixed on master 26.05.20260129.80a1865
+Looks like it still exists on latest nixos-unstable: `/nix/store/fqa2a38i47j8flarripkny6mm6z1mv35-google-chrome-144.0.7559.109`.

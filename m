@@ -1,13 +1,13 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Sun, 01 Feb 2026 18:09:33 +0000
-Message-ID: <376299.rc2751745200@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
+Date: Sun, 01 Feb 2026 18:22:49 +0000
+Message-ID: <376299.rc2751779366@nixpkgs.nixlore.dev>
+In-Reply-To: <376299.rc2751745200@nixpkgs.nixlore.dev>
+References: <376299@nixpkgs.nixlore.dev> <376299.rc2751745200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2751745200
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2751779366
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  ${lib.escapeShellArgs installFlags} \
 > +                  --frozen-lockfile
 
-`bun install` produces `*.npm` files inside `$BUN_INSTALL_CACHE_DIR` which differs from one install to another.
+This has been made aware, but there is not real fix.

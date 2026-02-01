@@ -1,21 +1,47 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.grub2_coreboot: init
-Date: Tue, 08 Dec 2026 15:54:35 +0000
-Message-ID: <265418.c7522549803@nixpkgs.nixlore.dev>
-In-Reply-To: <265418@nixpkgs.nixlore.dev>
-References: <265418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcovr: 8.4 -> 8.9
+Date: Sun, 01 Feb 2026 01:49:05 +0000
+Message-ID: <485804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265418#issuecomment-7522549803
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485804
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260201014905.YYvgdSdS6_yo6j796hDPvdeV9DNzGStUqRsI0zS9gvE@z>
 
-nixpkgs-vet fails on
-```
-- Attribute `grub2_coreboot` is a new package with `__structuredAttrs` unset or set to `false`.
-  Please enable `__structuredAttrs = true;` in pkgs/by-name/gr/grub2_coreboot/package.nix.
- (https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166)
-```
-but I don't think this is applicable / makes sense here.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485804
+base-commit: 194be9793aace1a698f219b916ff90af21a83be1

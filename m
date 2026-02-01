@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] temurin-bin: add version 25 (early access)
-Date: Tue, 13 Jan 2026 09:32:56 +0000
-Message-ID: <368598.closed.1768296776@nixpkgs.nixlore.dev>
-In-Reply-To: <368598@nixpkgs.nixlore.dev>
-References: <368598@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: trickle
+Date: Sun, 01 Feb 2026 17:13:45 +0000
+Message-ID: <368974.c3831464590@nixpkgs.nixlore.dev>
+In-Reply-To: <368974@nixpkgs.nixlore.dev>
+References: <368974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368598
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368974#issuecomment-3831464590
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by #434711, can we close this now?

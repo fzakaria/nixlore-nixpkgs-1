@@ -1,18 +1,24 @@
-From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
+From: "bornav" <bornav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Proxies to Bypass Censorship
-Date: Thu, 29 Jan 2026 19:28:08 +0000
-Message-ID: <287770.c3819824517@nixpkgs.nixlore.dev>
-In-Reply-To: <287770@nixpkgs.nixlore.dev>
-References: <287770@nixpkgs.nixlore.dev>
+Subject: Re: k3s: GPU Passthrough for Nvidia / AMD / Intel
+Date: Sun, 01 Feb 2026 08:25:10 +0000
+Message-ID: <288037.c3830608715@nixpkgs.nixlore.dev>
+In-Reply-To: <288037@nixpkgs.nixlore.dev>
+References: <288037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287770#issuecomment-3819824517
-X-GitHub-Login: KiruyaMomochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288037#issuecomment-3830608715
+X-GitHub-Login: bornav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if I should mention here or create a new issue, but sing-box will add naiveproxy outbound support in v1.13 by integrating libcronet. I have managed (almost vibed) to build it following gn flags form [cmd_build.go](https://github.com/SagerNet/cronet-go/blob/main/cmd/build-naive/cmd_build.go).
+@Xnyle Coming back to this, after months tried to retry using the "new" approach again, with all the old configs from back when i was trying it out, and seems to be working now(no clue why it was not working before).
 
-Here is my libcronet package definition, fell free to take it or modify if you need:
-[packages/libcronet-naive/default.nix](https://github.com/KiruyaMomochi/nix/blob/main/packages/libcronet-naive/default.nix)
+There is an annoying issue however with this approach, when restarting the node
+all pods that have nvidia-gpu resource are left in broken state and restarted, restarted ones work but there is leftover with `UnexpectedAdmissionError`
+
+https://github.com/user-attachments/assets/5bf33467-8e21-4ec0-9dc6-ff402d85bb72
+
+Message:          Pod was rejected: Allocate failed due to no healthy devices present; cannot allocate unhealthy devices nvidia.com/gpu-all, which is unexpected
+
+so i think something is still not entirely stable as admissionerror should not happen

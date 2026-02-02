@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: linux-tkg
-Date: Wed, 24 Sep 2025 16:13:41 +0000
-Message-ID: <287189.closed.1758730421@nixpkgs.nixlore.dev>
-In-Reply-To: <287189@nixpkgs.nixlore.dev>
-References: <287189@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hardened: some packages checks fail in nix build
+Date: Mon, 02 Feb 2026 22:17:14 +0000
+Message-ID: <287194.c3837609110@nixpkgs.nixlore.dev>
+In-Reply-To: <287194@nixpkgs.nixlore.dev>
+References: <287194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287194#issuecomment-3837609110
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I've created related PR that fixes this issue, let's hope it gets merged :)

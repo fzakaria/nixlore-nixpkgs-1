@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sapling: 0.2.20240718 -> 0.2.20250521
-Date: Fri, 30 Jan 2026 22:43:23 +0000
-Message-ID: <416822.closed.1769813003@nixpkgs.nixlore.dev>
-In-Reply-To: <416822@nixpkgs.nixlore.dev>
-References: <416822@nixpkgs.nixlore.dev>
+Subject: Re: ruby pkgs: Source locally installed gems is ignoring because it is missing extensions
+Date: Mon, 02 Feb 2026 15:29:14 +0000
+Message-ID: <416743.c3835880384@nixpkgs.nixlore.dev>
+In-Reply-To: <416743@nixpkgs.nixlore.dev>
+References: <416743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416822
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416743#issuecomment-3835880384
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I still have this issue on 25.11, would it be worth to backport this to stable?

@@ -1,36 +1,41 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Mon, 02 Feb 2026 14:03:29 +0000
-Message-ID: <376299.rc2754501190@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 23:57:17 +0000
+Message-ID: <376299.rc2756512338@nixpkgs.nixlore.dev>
+In-Reply-To: <376299.rc2751745200@nixpkgs.nixlore.dev>
+References: <376299@nixpkgs.nixlore.dev> <376299.rc2751745200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2754501190
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2756512338
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/bu/bun/hooks/default.nix b/pkgs/by-name/bu/bun/hooks/default.nix
-> @@ -0,0 +1,107 @@
+> @@ -0,0 +1,93 @@
 > [...]
 > +
-> +                runHook postInstall
-> +            '';
+> +              ${preInstall}
 > +
-> +          dontConfigure = args'.dontConfigure or true;
-> +          dontFixup = args'.dontFixup or true;
-> +
-> +          inherit outputHash outputHashAlgo;
+> +              bun install \
+> +                  --force \
+> +                  ${lib.escapeShellArgs (lib.map (package: "--filter=${package}") workspaces)} \
+> +                  ${lib.escapeShellArgs installFlags} \
+> +                  --frozen-lockfile
 
-I would recommend splitting the fetching into a seperate FOD.
+Soooo, I did a little testing myself, and I replaced the timestamp bytes inside the manifest by 0s:
+```
+for manifest in $(ls $BUN_INSTALL_CACHE_DIR/*.npm); 
+  printf '\x00\x00\x00\x00' | dd of="$manifest" count=4 seek=96 bs=1 conv=notrunc
+done
+```
 
-Keeping the FOD logic as minimal as possible to avoid caching problems. Ideally decouple from the `bun` binary, or add invalidation logic.
+As bun needs to know the timestamp because it will not accept any cache which is outside the range of `[minimum-release-age - 7 days, minimum-release-age]` (after checking the code of bun), it needs to be reintroduced into the manifests when building the package:
+```
+    for manifest in $(ls $BUN_INSTALL_CACHE_DIR/*.npm); do
+      echo -ne $(printf '%x' $(($(date +%s) + 300)) | tac -rs .... | sed 's/../\\x&/g') | dd of="$manifest" count=4 seek=96 bs=1 conv=notrunc
+    done
+```
 
-Lessons learned from the deno fetcher PR, which got reverted due to this concern raised.
-https://github.com/NixOS/nixpkgs/pull/407434
-
-The problem:
-
-If anything changes in a future `bun` binary nixpkgs binary-cache caches FODs with outputHashes that people cannot reproduce locally anymore. Since they are always substituted in CI and for most people. It will likely go unnoticed.
+It does not have any issues with mismatch FOD anymore, but I don't really know if this method will be accepted by nixpkgs...

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leo-lang: init at 3.4.0
-Date: Tue, 03 Feb 2026 12:44:00 +0000
-Message-ID: <378105.merged.1770122640@nixpkgs.nixlore.dev>
-In-Reply-To: <378105@nixpkgs.nixlore.dev>
-References: <378105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snarkos: 2.2.7 -> 4.13.1
+Date: Tue, 03 Feb 2026 20:59:24 +0000
+Message-ID: <378092.c3843652958@nixpkgs.nixlore.dev>
+In-Reply-To: <378092@nixpkgs.nixlore.dev>
+References: <378092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378105
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378092#issuecomment-3843652958
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c585cf68ffb9a128ecdc9896875d964a7c10e066.
+This looks good, can you run a nixpkgs-review when you have a moment?

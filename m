@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Tue, 03 Feb 2026 00:46:37 +0000
-Message-ID: <376299.rc2756630870@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 01:55:25 +0000
+Message-ID: <376299.rc2756786011@nixpkgs.nixlore.dev>
 In-Reply-To: <376299.rc2751745200@nixpkgs.nixlore.dev>
 References: <376299@nixpkgs.nixlore.dev> <376299.rc2751745200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2756630870
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2756786011
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                  ${lib.escapeShellArgs installFlags} \
 > +                  --frozen-lockfile
 
-I don't see why this wouldn't be accepted. It seems like the best course of action.
+To be fair it does really seem clean use the of an arbritary dd command which I am uncomfortable with.
+
+I want to request @winterqt to double check this, because I feel uncomfortable reviewing these's commands.

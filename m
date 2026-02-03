@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simpleBluez: 0.7.3 -> 0.12.1
-Date: Thu, 01 Jan 2026 22:44:13 +0000
-Message-ID: <354266.c3704198259@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 22:01:12 +0000
+Message-ID: <354266.c3843906490@nixpkgs.nixlore.dev>
 In-Reply-To: <354266@nixpkgs.nixlore.dev>
 References: <354266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354266#issuecomment-3704198259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354266#issuecomment-3843906490
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for simpleBluez is: https://github.com/OpenBluetoothToolbox/Simple
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/simpleble/simpleble/releases/tag/v0.10.4)
+- [Release on GitHub](https://github.com/simpleble/simpleble/releases/tag/v0.11.0)
 
-- [Compare changes on GitHub](https://github.com/OpenBluetoothToolbox/SimpleBLE/compare/v0.7.3...v0.10.4)
+- [Compare changes on GitHub](https://github.com/OpenBluetoothToolbox/SimpleBLE/compare/v0.7.3...v0.11.0)
 
 ###### Impact
 
@@ -35,7 +35,7 @@ meta.homepage for simpleBluez is: https://github.com/OpenBluetoothToolbox/Simple
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.10.4 in filename of file in /nix/store/l3llizjdv948hq52mg74xrhnfc0n711s-simpleBluez-0.10.4
+- found 0.11.0 in filename of file in /nix/store/5ji4ix9kpf9psjvlsa2m16n48141iic7-simpleBluez-0.11.0
 
 ---
 
@@ -55,7 +55,7 @@ zmkBATx
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/l3llizjdv948hq52mg74xrhnfc0n711s-simpleBluez-0.10.4 \
+nix-store -r /nix/store/5ji4ix9kpf9psjvlsa2m16n48141iic7-simpleBluez-0.11.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -67,16 +67,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A simpleBluez https://github.com/r-ryantm/nixpkgs/archive/89bf1def296881adab5b36b8c69f00b55d9bdea4.tar.gz
+nix-build -A simpleBluez https://github.com/r-ryantm/nixpkgs/archive/0118fb64c8875b3e88c9ada5ff20c18049388661.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/89bf1def296881adab5b36b8c69f00b55d9bdea4#simpleBluez
+nix build github:r-ryantm/nixpkgs/0118fb64c8875b3e88c9ada5ff20c18049388661#simpleBluez
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/l3llizjdv948hq52mg74xrhnfc0n711s-simpleBluez-0.10.4
-ls -la /nix/store/l3llizjdv948hq52mg74xrhnfc0n711s-simpleBluez-0.10.4/bin
+ls -la /nix/store/5ji4ix9kpf9psjvlsa2m16n48141iic7-simpleBluez-0.11.0
+ls -la /nix/store/5ji4ix9kpf9psjvlsa2m16n48141iic7-simpleBluez-0.11.0/bin
 ```
 ---
 
@@ -94,7 +94,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `89bf1def296881adab5b36b8c69f00b55d9bdea4`
+Commit: `0118fb64c8875b3e88c9ada5ff20c18049388661`
 
 ---
 ### `x86_64-linux`
@@ -116,10 +116,3 @@ cc @aciceri for [testing](https://github.com/nix-community/nixpkgs-update/blob/m
 
 > [!TIP]
 > As a maintainer, if your package is located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this update using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc

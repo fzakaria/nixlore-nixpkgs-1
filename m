@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/mpd: Add a settings option per RFC42
-Date: Tue, 20 Jan 2026 01:29:39 +0000
-Message-ID: <322766.closed.1768872579@nixpkgs.nixlore.dev>
-In-Reply-To: <322766@nixpkgs.nixlore.dev>
-References: <322766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] friction-graphics: init at 1.0.0-rc.3
+Date: Tue, 03 Feb 2026 06:18:56 +0000
+Message-ID: <322957.c3839300890@nixpkgs.nixlore.dev>
+In-Reply-To: <322957@nixpkgs.nixlore.dev>
+References: <322957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322766
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322957#issuecomment-3839300890
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+so close and yet so far away

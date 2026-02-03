@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stegsolve: 1.3 -> 1.3.1
-Date: Sat, 24 Jan 2026 17:26:49 +0000
-Message-ID: <385223.merged.1769275609@nixpkgs.nixlore.dev>
-In-Reply-To: <385223@nixpkgs.nixlore.dev>
-References: <385223@nixpkgs.nixlore.dev>
+Subject: Re: onlyoffice-documentserver: cannot print or create PDF
+Date: Tue, 03 Feb 2026 08:20:25 +0000
+Message-ID: <385236.c3839792287@nixpkgs.nixlore.dev>
+In-Reply-To: <385236@nixpkgs.nixlore.dev>
+References: <385236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385223
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385236#issuecomment-3839792287
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a71df366c878845231c61cc106542151e89d09ff.
+I'm going to close this for now due to lack of activity, but feel free to comment/reopen when you see the problem on recent versions!

@@ -1,27 +1,15 @@
-From: "anstylian" <anstylian@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] leo-lang: init at 3.4.0
-Date: Tue, 03 Feb 2026 11:58:28 +0000
-Message-ID: <378105.rc2758720608@nixpkgs.nixlore.dev>
-In-Reply-To: <378105.rc2758432613@nixpkgs.nixlore.dev>
-References: <378105@nixpkgs.nixlore.dev> <378105.rc2758432613@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 12:44:00 +0000
+Message-ID: <378105.merged.1770122640@nixpkgs.nixlore.dev>
+In-Reply-To: <378105@nixpkgs.nixlore.dev>
+References: <378105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378105#discussion_r2758720608
-X-GitHub-Login: anstylian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378105
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/leo-lang/package.nix b/pkgs/by-name/le/leo-lang/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    "--skip=cli::cli::tests::relaxed_shadowing_run_test"
-> +    "--skip=cli::cli::tests::relaxed_struct_shadowing_run_test"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Functional, statically-typed programming language built for writing private applications";
-> +    homepage = "https://github.com/ProvableHQ/leo";
-> +    changelog = "https://github.com/ProvableHQ/leo/releases/tag/${finalAttrs.version}";
-
-done, thanks
+Merged into master as c585cf68ffb9a128ecdc9896875d964a7c10e066.

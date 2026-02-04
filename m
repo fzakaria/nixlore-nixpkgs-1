@@ -1,27 +1,15 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/headplane: init module, 0.6.1
-Date: Tue, 27 Jan 2026 08:20:41 +0000
-Message-ID: <398667.rc2730801133@nixpkgs.nixlore.dev>
-In-Reply-To: <398667.patch.aee6662b429c@nixpkgs.nixlore.dev>
-References: <398667@nixpkgs.nixlore.dev> <398667.patch.aee6662b429c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pygobject: 3.50.0 -> 3.52.3
+Date: Wed, 04 Feb 2026 07:22:14 +0000
+Message-ID: <398860.c3845782902@nixpkgs.nixlore.dev>
+In-Reply-To: <398860@nixpkgs.nixlore.dev>
+References: <398860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#discussion_r2730801133
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398860#issuecomment-3845782902
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headplane.nix b/nixos/modules/services/networking/headplane.nix
-> @@ -0,0 +1,428 @@
-> [...]
-> +  );
-> +in
-> +{
-> +  options.services.headplane = {
-> +    enable = mkEnableOption "Headplane";
-> +    package = mkPackageOption pkgs "headplane" { };
-> +
-> +    debug = mkOption {
-
-could use mkenableoption here
+Updated in 8d6735db2bb0cf27781006739384596bbe12dd8a.

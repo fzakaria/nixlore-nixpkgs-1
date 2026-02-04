@@ -1,37 +1,15 @@
-From: "wjkoh" <wjkoh@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: dotnetCorePackages.dotnet_8.vmr.x86_64-darwin
-Date: Wed, 04 Feb 2026 06:47:18 +0000
-Message-ID: <294088.c3845681468@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 14:28:27 +0000
+Message-ID: <294088.c3847789802@nixpkgs.nixlore.dev>
 In-Reply-To: <294088@nixpkgs.nixlore.dev>
 References: <294088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294088#issuecomment-3845681468
-X-GitHub-Login: wjkoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294088#issuecomment-3847789802
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up removing `marksman` and `pre-commit` from my flake as they were introducing the troublesome `dotnet` dependency. I've replaced them with **markdown-oxide** (a Rust-based LSP) and **Lefthook** respectively.
-
-To ensure `dotnet` doesn't creep back in, I've added a strict enforcement check in `flake.nix`. You can verify that the configuration is clean by running:
-
-```bash
-nix flake check
-```
-
-The check works by inspecting the full dependency graph of the system closure and failing if any `.NET` runtime is found:
-
-```nix
-no-dotnet = pkgs.runCommand "check-no-dotnet" {
-  nativeBuildInputs = [pkgs.gnugrep];
-  exportReferencesGraph = ["graph" target];
-} ''
-  if grep -q "dotnet" graph; then
-    echo "Error: 'dotnet' found in the closure of ${system} configuration!"
-    grep "dotnet" graph
-    exit 1
-  fi
-  touch $out
-'';
-```
+The aarch64-darwin builds being unavailable in the binary cache on master/unstable may have been caused by a transient build failure, which succeeded after a restart.  Lets leave this issue to track the rosetta problem.  Please @ me on a new issue if you have other trouble with the dotnet packages.

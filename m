@@ -1,21 +1,19 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "l-raider" <l-raider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.bind: Run named-checkconf on config file
-Date: Mon, 26 Jan 2026 23:11:54 +0000
-Message-ID: <389406.c3802198588@nixpkgs.nixlore.dev>
-In-Reply-To: <389406@nixpkgs.nixlore.dev>
-References: <389406@nixpkgs.nixlore.dev>
+Subject: Re: `steam`: Steam doesn't work with gamemode
+Date: Wed, 04 Feb 2026 22:08:02 +0000
+Message-ID: <389142.c3849991675@nixpkgs.nixlore.dev>
+In-Reply-To: <389142@nixpkgs.nixlore.dev>
+References: <389142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389406#issuecomment-3802198588
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389142#issuecomment-3849991675
+X-GitHub-Login: l-raider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only thing I appear to see in my logs is this:
+Do we know the impact of the error message "gamemodeauto: dlopen failed - libgamemode.so: cannot open shared object file: No such file or directory"?
 
-```
-usage: named-checkconf [-achijklvz] [-p [-x]] [-t directory] [named.conf]
-```
+I can't really see that it affect anything since gamemode does what it is supposed to, changes cpu governor, renice the game process etc...
 
-I don't feel I have a strange configuration. So not sure how well this is actually working. It seems to not do anything, and I managed to break my config a few times too many already.
+Might it be safe to ignore the error?

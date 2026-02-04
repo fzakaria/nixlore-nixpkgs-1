@@ -1,19 +1,17 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: "BaelfireNightshd" <BaelfireNightshd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs_22 on darwin
-Date: Thu, 18 Dec 2025 00:17:51 +0000
-Message-ID: <350410.c3667676897@nixpkgs.nixlore.dev>
-In-Reply-To: <350410@nixpkgs.nixlore.dev>
-References: <350410@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ddclient: race condition (in systemd?)
+Date: Wed, 04 Feb 2026 18:34:15 +0000
+Message-ID: <350408.c3849099078@nixpkgs.nixlore.dev>
+In-Reply-To: <350408@nixpkgs.nixlore.dev>
+References: <350408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350410#issuecomment-3667676897
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350408#issuecomment-3849099078
+X-GitHub-Login: BaelfireNightshd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something looks a little strange:
+> I am still facing this issue with 25.05. It seems to occur every time I have larger updates. Also, while looking into other packages and issues I found the same problem for `glance` here: [#409348](https://github.com/NixOS/nixpkgs/issues/409348)
 
-https://github.com/NixOS/nixpkgs/pull/445791 was merged but has a CI build for darwin that still hasn't started and that would likely fail if it ran due to failing tests as per above. I'm also hitting this issue on 25.11.
-
-https://github.com/NixOS/nixpkgs/runs/51233385998
+In that thread in October (after you replied), someone realized that you can fix it by having `systemd.services.<service_name>.serviceConfig.Restart = "on-failure";` in the config. Would it be possible to implement this in the ddclient nix package?

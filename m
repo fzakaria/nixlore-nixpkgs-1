@@ -1,17 +1,27 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "JulesdeCube" <JulesdeCube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/perses: init
-Date: Sat, 31 Jan 2026 14:57:35 +0000
-Message-ID: <411771.c3828673005@nixpkgs.nixlore.dev>
-In-Reply-To: <411771@nixpkgs.nixlore.dev>
-References: <411771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nebius: init at 0.12.64
+Date: Thu, 05 Feb 2026 11:09:24 +0000
+Message-ID: <411625.rc2768473605@nixpkgs.nixlore.dev>
+In-Reply-To: <411625.patch.fa7a75a14582@nixpkgs.nixlore.dev>
+References: <411625@nixpkgs.nixlore.dev> <411625.patch.fa7a75a14582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411771#issuecomment-3828673005
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411625#discussion_r2768473605
+X-GitHub-Login: JulesdeCube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @fooker do you know if you can address these last comments ? It would be so cool to see this PR merge, and thank you so much for supporting Perses and helping the project to be spread across distribution
+> diff --git a/pkgs/by-name/ne/nebius/package.nix b/pkgs/by-name/ne/nebius/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  installShellFiles,
+> +  buildPackages,
+> +  withShellCompletions ? stdenv.hostPlatform.emulatorAvailable buildPackages,
+> +  # tests
+> +  testers,
+> +}:
+> +let
+> +  version = "0.12.64";
 
-@Nexucis I've followed your proposal and it looks like tests have passed. Thanks for the support.
+this version is now quite old (latest is `0.12.167`)

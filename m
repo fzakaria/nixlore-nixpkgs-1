@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: zmk-studio
-Date: Sun, 25 Jan 2026 01:54:15 +0000
-Message-ID: <352442.closed.1769306055@nixpkgs.nixlore.dev>
-In-Reply-To: <352442@nixpkgs.nixlore.dev>
-References: <352442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] starsector: refactor, initial modding infrastructure
+Date: Fri, 06 Feb 2026 05:45:17 +0000
+Message-ID: <352214.closed.1770356717@nixpkgs.nixlore.dev>
+In-Reply-To: <352214@nixpkgs.nixlore.dev>
+References: <352214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352442
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352214
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

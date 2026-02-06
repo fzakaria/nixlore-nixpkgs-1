@@ -1,23 +1,19 @@
-From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vanilla cryptsetup doesn't have access to systemd-cryptsetup plugins (FIDO2, pkcs11, tpm2))
-Date: Fri, 06 Feb 2026 01:42:20 +0000
-Message-ID: <265366.c3857373078@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 01:46:41 +0000
+Message-ID: <265366.c3857388314@nixpkgs.nixlore.dev>
 In-Reply-To: <265366@nixpkgs.nixlore.dev>
 References: <265366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265366#issuecomment-3857373078
-X-GitHub-Login: SaltedFishesNG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265366#issuecomment-3857388314
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@colemickens](https://github.com/colemickens) FYI, we're trying to tackle this now. The problem we're running into is closure size since we have to include systemd in the closure of cryptsetup now (and, notably, it's used in initrds that don't include systemd). Would a separate cryptsetupWithSystemd package to solve this work?
+> BTW，because this is done via RPATH only, systemd is not pulled into cryptsetup’s closure, and initrds without systemd are unaffected.
 
-I think a separate cryptsetupWithSystemd package may be redundant here.
+Oh, very good to know. If that's the case, I retract my suggestion (though I still want to check it for references just in case) since I think technically Nix may still detect the path in $out and add it?
 
-I just thought about it for a moment. Since `withLuks2ExternalTokens ? !stdenv.hostPlatform.isStatic`, perhaps it could be changed to `withLuks2ExternalTokens ? (!stdenv.hostPlatform.isStatic && ???.isMinimal）`
-
-BTW，because this is done via RPATH only, systemd is not pulled into cryptsetup’s closure, and initrds without systemd are unaffected.
-
-I’m not entirely sure under which circumstances disabling withLuks2ExternalTokens would be preferable, so ...
+In any case I'll check in more detail when the new PR is up 👍

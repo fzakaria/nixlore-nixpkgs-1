@@ -1,19 +1,15 @@
-From: "kraftnix" <kraftnix@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karma: 0.115 -> 0.119
-Date: Tue, 13 Jan 2026 08:48:43 +0000
-Message-ID: <265185.c3742915110@nixpkgs.nixlore.dev>
-In-Reply-To: <265185@nixpkgs.nixlore.dev>
-References: <265185@nixpkgs.nixlore.dev>
+Subject: Re: vanilla cryptsetup doesn't have access to systemd-cryptsetup plugins (FIDO2, pkcs11, tpm2))
+Date: Fri, 06 Feb 2026 01:10:07 +0000
+Message-ID: <265366.c3857253530@nixpkgs.nixlore.dev>
+In-Reply-To: <265366@nixpkgs.nixlore.dev>
+References: <265366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265185#issuecomment-3742915110
-X-GitHub-Login: kraftnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265366#issuecomment-3857253530
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I stumbled across this as `karma` builds are now broken on unstable.
-
-I have an overlay that fixes it for `0.122`.
-
-Is there a reason this PR never got merged?
+@colemickens FYI, we're trying to tackle this now. The problem we're running into is closure size since we have to include systemd in the closure of cryptsetup now (and, notably, it's used in initrds that don't include systemd). Would a separate cryptsetupWithSystemd package to solve this work?

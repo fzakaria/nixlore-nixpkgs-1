@@ -1,8 +1,8 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: nvidia-x11-565.77-6.13
-Date: Fri, 06 Feb 2026 09:23:19 +0000
-Message-ID: <375730.reopened.1770369799@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 09:23:23 +0000
+Message-ID: <375730.closed.1770369803@nixpkgs.nixlore.dev>
 In-Reply-To: <375730@nixpkgs.nixlore.dev>
 References: <375730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.

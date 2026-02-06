@@ -1,24 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add home-assistant-custom-components:bose-homeassistant
-Date: Fri, 06 Feb 2026 04:22:46 +0000
-Message-ID: <421114.c3857876507@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 04:22:47 +0000
+Message-ID: <421114.closed.1770351767@nixpkgs.nixlore.dev>
 In-Reply-To: <421114@nixpkgs.nixlore.dev>
 References: <421114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421114#issuecomment-3857876507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421114
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your interest in packaging new software in Nixpkgs. Unfortunately, to mitigate the unsustainable growth of unmaintained packages, **Nixpkgs is no longer accepting package requests** via Issues.
-
-As a [volunteer community][community], we are always open to new contributors. If you wish to see this package in Nixpkgs, **we encourage you to [contribute] it yourself**, via a Pull Request. Anyone can [become a package maintainer][maintainers]! You can find language-specific packaging information in the [Nixpkgs Manual][nixpkgs]. Should you need any help, please reach out to the community on [Matrix] or [Discourse].
-
-[community]: https://nixos.org/community
-[contribute]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
-[maintainers]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixpkgs]: https://nixos.org/manual/nixpkgs/unstable/
-[Matrix]: https://matrix.to/#/#dev:nixos.org
-[Discourse]: https://discourse.nixos.org/c/dev/14
+Closed as not planned.

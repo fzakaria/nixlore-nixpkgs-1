@@ -1,21 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
-Date: Sat, 13 Dec 2025 11:03:13 +0000
-Message-ID: <330917.c3649217447@nixpkgs.nixlore.dev>
-In-Reply-To: <330917@nixpkgs.nixlore.dev>
-References: <330917@nixpkgs.nixlore.dev>
+Subject: Re: Multimonitor on wayland CRASHES (Nvidia/PRIME)
+Date: Sat, 07 Feb 2026 12:07:05 +0000
+Message-ID: <331013.c3864380200@nixpkgs.nixlore.dev>
+In-Reply-To: <331013@nixpkgs.nixlore.dev>
+References: <331013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#issuecomment-3649217447
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331013#issuecomment-3864380200
+X-GitHub-Login: SpiderUnderUrBed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From reading recent comments, I see this was closed because of confusion and there was nothing wrong with the PR itself. I would really love to see this in nixpkgs, so is the original author @drakon64 willing to continue working on this? 
-> 
-> 
-> 
-> I would do it myself, but I have no experience with kernels or low-level stuff
-
-I believe it was closed because we don't want more downstream kernels.
+I think I opened this issue around the time when I had tried making a custom theme in nix, as in it would pull a bunch of files and put them in kde theme related directories, and by playing around with all of that, I was no longer able to run wayland, removing that fixed it, i might have had another wayland issue in the past, I cant recall too well, but this was the likely cause, and regardless it is fixed now.

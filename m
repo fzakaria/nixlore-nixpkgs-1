@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_apache-airflow_2.7.3_=E2=86=92_2.10.5?=
-Date: Wed, 07 Jan 2026 14:09:33 +0000
-Message-ID: <387022.closed.1767794973@nixpkgs.nixlore.dev>
-In-Reply-To: <387022@nixpkgs.nixlore.dev>
-References: <387022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passage: add getopt to PATH
+Date: Sat, 07 Feb 2026 18:13:46 +0000
+Message-ID: <386850.c3865024750@nixpkgs.nixlore.dev>
+In-Reply-To: <386850@nixpkgs.nixlore.dev>
+References: <386850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387022
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386850#issuecomment-3865024750
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by:
+
+ - #477217

@@ -1,23 +1,23 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sabnzbd: module settings, secrets management
-Date: Sun, 08 Feb 2026 20:02:19 +0000
-Message-ID: <416165.rc2779771444@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 20:02:29 +0000
+Message-ID: <416165.rc2779771665@nixpkgs.nixlore.dev>
 In-Reply-To: <416165.patch.938def762c07@nixpkgs.nixlore.dev>
 References: <416165@nixpkgs.nixlore.dev> <416165.patch.938def762c07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2779771444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2779771665
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -84,7 +84,7 @@ in
->        tor = 35;
->        cups = 36;
->        foldingathome = 37;
-> -      sabnzbd = 38;
-> +      #sabnzbd = 38; # dropped in 25.11
+> @@ -570,7 +570,7 @@ in
+>        lambdabot = 191;
+>        asterisk = 192;
+>        plex = 193;
+> -      sabnzbd = 194;
+> +      #sabnzbd = 194; # dropped in 25.11
 
 25.11 -> 26.05

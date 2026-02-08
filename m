@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv/generic/setup.sh: extract Make logic
-Date: Wed, 21 Jan 2026 09:28:29 +0000
-Message-ID: <298838.r3686187670@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 15:23:01 +0000
+Message-ID: <298838.c3867396715@nixpkgs.nixlore.dev>
 In-Reply-To: <298838@nixpkgs.nixlore.dev>
 References: <298838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298838#pullrequestreview-3686187670
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298838#issuecomment-3867396715
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are merge conflicts again in singularity. @ShamrockLee the changes here look good in principal. IIRC I wanted to be able to do the same thing you've done here for singularity. The PR looks generally good to me, but docs need to be added.
+This is good, this would be especially good if some of the make logic was moved to a makes setup hook like the ninja setup hook.

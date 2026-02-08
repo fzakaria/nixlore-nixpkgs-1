@@ -1,15 +1,23 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_stuntrally_2.7_=E2=86=92_3.3?=
-Date: Tue, 03 Feb 2026 18:46:12 +0000
-Message-ID: <416166.closed.1770144372@nixpkgs.nixlore.dev>
-In-Reply-To: <416166@nixpkgs.nixlore.dev>
-References: <416166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sabnzbd: module settings, secrets management
+Date: Sun, 08 Feb 2026 20:02:19 +0000
+Message-ID: <416165.rc2779771444@nixpkgs.nixlore.dev>
+In-Reply-To: <416165.patch.938def762c07@nixpkgs.nixlore.dev>
+References: <416165@nixpkgs.nixlore.dev> <416165.patch.938def762c07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416166
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2779771444
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -84,7 +84,7 @@ in
+>        tor = 35;
+>        cups = 36;
+>        foldingathome = 37;
+> -      sabnzbd = 38;
+> +      #sabnzbd = 38; # dropped in 25.11
+
+25.11 -> 26.05

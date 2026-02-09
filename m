@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] friction-graphics: init at 1.0.0-rc.3
-Date: Tue, 03 Feb 2026 06:18:56 +0000
-Message-ID: <322957.c3839300890@nixpkgs.nixlore.dev>
-In-Reply-To: <322957@nixpkgs.nixlore.dev>
-References: <322957@nixpkgs.nixlore.dev>
+Subject: Re: gitlab does not start
+Date: Mon, 09 Feb 2026 17:51:17 +0000
+Message-ID: <323011.closed.1770659477@nixpkgs.nixlore.dev>
+In-Reply-To: <323011@nixpkgs.nixlore.dev>
+References: <323011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322957#issuecomment-3839300890
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323011
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so close and yet so far away
+Closed.

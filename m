@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mimalloc: portability improvements
-Date: Mon, 09 Feb 2026 20:59:38 +0000
-Message-ID: <415633.c3873825832@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 21:02:17 +0000
+Message-ID: <415633.c3873840598@nixpkgs.nixlore.dev>
 In-Reply-To: <415633@nixpkgs.nixlore.dev>
 References: <415633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415633#issuecomment-3873825832
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415633#issuecomment-3873840598
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-ci you might be interested in a bunch of failing PR workflows around the same time, for example https://github.com/NixOS/nixpkgs/actions/runs/21837954377 from this PR. These all fail due to some rate limiting issue, which is interesting, because the response headers also clearly say that there are massive numbers of requests still allowed.
-
-It seems to have resolved itself by now, not sure whether this came up before and anyone is aware.
+The issue is on GitHub's side. I have seen checkouts fail on some other projects' CIs and also got ratelimited myself a few times in the web UI over the last few hours.

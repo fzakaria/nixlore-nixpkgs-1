@@ -1,25 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv/generic/setup.sh: extract Make logic
-Date: Mon, 09 Feb 2026 20:43:42 +0000
-Message-ID: <298838.c3873749185@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 21:19:51 +0000
+Message-ID: <298838.c3873924237@nixpkgs.nixlore.dev>
 In-Reply-To: <298838@nixpkgs.nixlore.dev>
 References: <298838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298838#issuecomment-3873749185
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298838#issuecomment-3873924237
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > scriptConfigure means "configure with script" and
->
-> But what script is that referring to?
->
-> > the existing `cmakeConfigurePhase`
->
-> There is no Script here...
-
-Well... I mean `${configureScript}`, which is usually the script in the source called `configure`.
-
-~or we could call it `configureConfigure`...~
+Hmm well I still find your naming not intuitive so maybe we can wait for @Ericson2314 to give their opinion. This shouldn't be a blocker though, so I pushed my documentation suggestion (with `scriptConfigure` in the meantime). It has to be reviewed anyway so I'll wait for your reply on it.

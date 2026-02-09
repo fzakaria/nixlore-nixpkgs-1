@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv/generic/setup.sh: extract Make logic
-Date: Mon, 09 Feb 2026 19:08:53 +0000
-Message-ID: <298838.c3873399755@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 19:08:59 +0000
+Message-ID: <298838.c3873399870@nixpkgs.nixlore.dev>
 In-Reply-To: <298838@nixpkgs.nixlore.dev>
 References: <298838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298838#issuecomment-3873399755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298838#issuecomment-3873399870
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

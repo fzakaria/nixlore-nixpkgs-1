@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vdr: 2.6.9 -> 2.8.1
-Date: Tue, 27 Jan 2026 05:22:51 +0000
-Message-ID: <368522.c3803180414@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 07:18:55 +0000
+Message-ID: <368522.c3875794340@nixpkgs.nixlore.dev>
 In-Reply-To: <368522@nixpkgs.nixlore.dev>
 References: <368522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368522#issuecomment-3803180414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368522#issuecomment-3875794340
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for vdr is: https://www.tvdr.de/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.7.8 with grep in /nix/store/4sy98sgh45h52jnb99gm37j73kxxg10j-vdr-2.7.8
-- found 2.7.8 in filename of file in /nix/store/4sy98sgh45h52jnb99gm37j73kxxg10j-vdr-2.7.8
+- found 2.7.9 with grep in /nix/store/fica77n8a7l9mwnygm3z126jylci7xd8-vdr-2.7.9
+- found 2.7.9 in filename of file in /nix/store/fica77n8a7l9mwnygm3z126jylci7xd8-vdr-2.7.9
 
 ---
 
@@ -70,7 +70,7 @@ wrapVdr
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/4sy98sgh45h52jnb99gm37j73kxxg10j-vdr-2.7.8 \
+nix-store -r /nix/store/fica77n8a7l9mwnygm3z126jylci7xd8-vdr-2.7.9 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -82,16 +82,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A vdr https://github.com/r-ryantm/nixpkgs/archive/6e49ee3999d0a09700eeccd120ea03d245cab255.tar.gz
+nix-build -A vdr https://github.com/r-ryantm/nixpkgs/archive/8d935c7549e387a7866767482628eb60dbbe3c8b.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/6e49ee3999d0a09700eeccd120ea03d245cab255#vdr
+nix build github:r-ryantm/nixpkgs/8d935c7549e387a7866767482628eb60dbbe3c8b#vdr
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/4sy98sgh45h52jnb99gm37j73kxxg10j-vdr-2.7.8
-ls -la /nix/store/4sy98sgh45h52jnb99gm37j73kxxg10j-vdr-2.7.8/bin
+ls -la /nix/store/fica77n8a7l9mwnygm3z126jylci7xd8-vdr-2.7.9
+ls -la /nix/store/fica77n8a7l9mwnygm3z126jylci7xd8-vdr-2.7.9/bin
 ```
 ---
 
@@ -109,7 +109,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `6e49ee3999d0a09700eeccd120ea03d245cab255`
+Commit: `8d935c7549e387a7866767482628eb60dbbe3c8b`
 
 ---
 ### `x86_64-linux`

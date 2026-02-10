@@ -1,15 +1,17 @@
-From: "pilonsi" <pilonsi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: LTspice
-Date: Wed, 31 Dec 2025 17:01:07 +0000
-Message-ID: <277711.c3702520195@nixpkgs.nixlore.dev>
-In-Reply-To: <277711@nixpkgs.nixlore.dev>
-References: <277711@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.pyside6: Include missing wheels and scripts
+Date: Tue, 10 Feb 2026 20:42:23 +0000
+Message-ID: <277849.c3880605456@nixpkgs.nixlore.dev>
+In-Reply-To: <277849@nixpkgs.nixlore.dev>
+References: <277849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277711#issuecomment-3702520195
-X-GitHub-Login: pilonsi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277849#issuecomment-3880605456
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have made a Flake that builds a LTspice package that contains a matched working wine + LTspice version (with a static url, so no hash changes), a desktop entry with icon and a nice wrapper script that manages install and initial setup: https://codeberg.org/pilonsi/flake-ltspice/
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/python-library-pyside6-with-nixld/75208/1

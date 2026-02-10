@@ -1,15 +1,15 @@
-From: "AnthonyEnr1quez" <AnthonyEnr1quez@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: Screen recording permission requires granting bash the same permission
-Date: Sat, 07 Feb 2026 13:31:57 +0000
-Message-ID: <404782.c3864514672@nixpkgs.nixlore.dev>
-In-Reply-To: <404782@nixpkgs.nixlore.dev>
-References: <404782@nixpkgs.nixlore.dev>
+Subject: Re: teamviewer: incoming connection (Windows -> NixOS) doesn't work
+Date: Tue, 10 Feb 2026 11:09:18 +0000
+Message-ID: <404645.closed.1770721758@nixpkgs.nixlore.dev>
+In-Reply-To: <404645@nixpkgs.nixlore.dev>
+References: <404645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404782#issuecomment-3864514672
-X-GitHub-Login: AnthonyEnr1quez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404645
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still an issue for me. It also seemed to have gotten harder to give bash those permissions in macOS 26.
+Closed.

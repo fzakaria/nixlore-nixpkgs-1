@@ -1,12 +1,12 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix kmscon module
-Date: Thu, 12 Feb 2026 08:10:12 +0000
-Message-ID: <391574.rc2797320206@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 08:10:16 +0000
+Message-ID: <391574.rc2797320535@nixpkgs.nixlore.dev>
 In-Reply-To: <391574.rc2779928948@nixpkgs.nixlore.dev>
 References: <391574@nixpkgs.nixlore.dev> <391574.rc2779928948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#discussion_r2797320206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#discussion_r2797320535
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

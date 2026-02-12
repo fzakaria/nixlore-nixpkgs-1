@@ -1,27 +1,17 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-car: init at 2.16.0
-Date: Thu, 12 Feb 2026 15:30:36 +0000
-Message-ID: <423507.rc2799550822@nixpkgs.nixlore.dev>
-In-Reply-To: <423507.rc2659270924@nixpkgs.nixlore.dev>
-References: <423507@nixpkgs.nixlore.dev> <423507.rc2659270924@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 16:33:22 +0000
+Message-ID: <423507.c3891984745@nixpkgs.nixlore.dev>
+In-Reply-To: <423507@nixpkgs.nixlore.dev>
+References: <423507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423507#discussion_r2799550822
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423507#issuecomment-3891984745
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-car/package.nix b/pkgs/by-name/go/go-car/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Content addressable archive utility";
-> +    homepage = "https://github.com/ipld/go-car/cmd";
+Could you update the PR title?
 
-Yea you are right
+`go-car: init at 2.16.0`

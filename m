@@ -1,13 +1,13 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix kmscon module
-Date: Thu, 12 Feb 2026 08:10:16 +0000
-Message-ID: <391574.rc2797320535@nixpkgs.nixlore.dev>
+Date: Thu, 12 Feb 2026 15:01:56 +0000
+Message-ID: <391574.rc2799394471@nixpkgs.nixlore.dev>
 In-Reply-To: <391574.rc2779928948@nixpkgs.nixlore.dev>
 References: <391574@nixpkgs.nixlore.dev> <391574.rc2779928948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#discussion_r2797320535
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#discussion_r2799394471
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 >  
 >      systemd.services."kmsconvt@" = {
 
-OK, why did you open a new PR? This one can be closed then?
+> Why is that? You can just load the service from the package and then set additional settings in the nixos module, or unset and reset. We do that in so many places.
 
-I'm traveling today, so I'll probably only be able to try out the other PR tomorrow.
+Because you'd have to edit kmscon@vt.service.in, or edit it a posteriori.

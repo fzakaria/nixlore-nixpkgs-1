@@ -1,15 +1,15 @@
-From: "voronind-com" <voronind-com@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Nautilus not recognizing hardware keys for SFTP.
-Date: Sun, 28 Dec 2025 08:20:05 +0000
-Message-ID: <304647.c3694562158@nixpkgs.nixlore.dev>
-In-Reply-To: <304647@nixpkgs.nixlore.dev>
-References: <304647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: add `openssl_1_1` dependency
+Date: Thu, 12 Feb 2026 13:13:48 +0000
+Message-ID: <304581.c3890889654@nixpkgs.nixlore.dev>
+In-Reply-To: <304581@nixpkgs.nixlore.dev>
+References: <304581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304647#issuecomment-3694562158
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304581#issuecomment-3890889654
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer use Gnome and Nautilus. Can somebody else confirm this is still an issue?
+It's using `openssl` version 3 since https://github.com/NixOS/nixpkgs/pull/399269.

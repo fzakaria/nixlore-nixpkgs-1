@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "w9n" <w9n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: licenses: composite licenses
-Date: Sat, 06 Dec 2025 10:46:19 +0000
-Message-ID: <283706.c3619901564@nixpkgs.nixlore.dev>
-In-Reply-To: <283706@nixpkgs.nixlore.dev>
-References: <283706@nixpkgs.nixlore.dev>
+Subject: Re: Several issues with `cinny` and `cinny-desktop`
+Date: Fri, 13 Feb 2026 13:44:55 +0000
+Message-ID: <283756.c3897331843@nixpkgs.nixlore.dev>
+In-Reply-To: <283756@nixpkgs.nixlore.dev>
+References: <283756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283706#issuecomment-3619901564
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283756#issuecomment-3897331843
+X-GitHub-Login: w9n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some work on this in #468378
+ https://github.com/cinnyapp/cinny/issues/1869 seems fixed

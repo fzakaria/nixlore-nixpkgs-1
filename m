@@ -1,30 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
-Date: Fri, 13 Feb 2026 13:25:03 +0000
-Message-ID: <404864.c3897233861@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 14:35:22 +0000
+Message-ID: <404864.c3897552493@nixpkgs.nixlore.dev>
 In-Reply-To: <404864@nixpkgs.nixlore.dev>
 References: <404864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#issuecomment-3897233861
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#issuecomment-3897552493
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Summarizing a conversation that happened in NixOS systemd on Matrix](https://matrix.to/#/%21SsuQHVzf59iBgk6YIm%3A0upti.me/%24FYSzc-rTrV40R1Xjn02PoR81Vjmoz0qEi_0Z_7pSkA4?via=nixos.org&via=matrix.org&via=tchncs.de):
+FWIW I think it's >100 and just GitHub capping the results. I have not verified but believe that `pkgs.systemd` is `staging` size even if you don't rebuild minimal/libs. If so, it cannot depend on any existing kernel package as things stand.
 
-systemd upstream will not change their mind as mentioned above. After talking and looking at the options again with those who raised a concern, here are the current conclusions.
+After further discussion on Matrix and some thought I believe we should do a treewide to fix all dependencies on `pkgs.systemd` to use the libs package (preferably with `libsystemd` and `libudev` split outputs, if we are going to introduce many more users, as the conflation causes contributor confusion and portability issues at present), move `systemd` into `linuxPackages`,  make NixOS fetch it from the kernel package set, and turn `pkgs.systemd` into a warning alias that can't be used in-tree.
 
-@emilazy @dramforever @alyssais accepts the compromise of either of these options:
+This produces the best results for build closures, the Hydra/cache waste is minimal and "honest" with regards to the pitfalls of what upstream is committed to, and will improve the dependencies situation throughout the tree.
 
-- `inherit (linuxPackages_latest) ebpf-headers` and feeding these headers to systemd. This induces an extra kernel rebuild for bootstrapping and cross compilation to the latest Linux kernel version in the tree.
-- `linuxPackages.systemd` (i.e. a systemd per kernel version) and feeding the headers induced by `linuxPackages.kernel` to that systemd. This induces `#nr of kernel in tree` extra rebuilds of systemd which are known [to take 6 minutes](https://hydra.nixos.org/build/319823096). The output of systemd is not a particularly large one neither.
+Caveats:
 
-Important notes:
+* Anything that depends on `pkgs.systemd` to e.g. get the path to `systemctl(1)` won't be able to do that any more. That's fine; that ought to be late-bound anyway.
 
-- systemd will not make BPF a dependency in `libsystemd`, there's no cyclical dependency concern in the future.
-- systemd will introduce CO-RE queries once a breakage will occur but will not deal with it until it's proven to be an actual problem. Other projects' problems are not considered valid because systemd does not have the same usage.
-- Upgrading systemd at runtime seems still supported for now, but if we move it under `linuxPackages.systemd`, there's a possible miscommunication about it being able to upgrade.
+* If we depend on `pkgs.systemd` at build time for things like configuration verification, that adds a bonus kernel build to uncached cross scenarios. Probably acceptable, and the "ideal" solution in that case would be to improve the modularization of the systemd build (which is admittedly a perennial problem).
 
-The last solution seems preferred because it save up rebuilds for people who may be doing things with limited resources and pushes the (limited) churn on Hydra [except for the fact that there's 100 consumers of systemd in nixpkgs](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+%22systemd%2C%22+path%3Apkgs&type=code) which may just want libsystemd actually.
+The only alternative I can see, if I'm not wrong about the rebuild numbers, is to build a kernel from `linuxHeaders.src` *just* to extract BTF information from it. I think that's a bit silly, and it will mean that people doing cross or not using the cache have to build two kernels for every NixOS system purely because of misdeclared dependencies. So I believe we should do the treewide.

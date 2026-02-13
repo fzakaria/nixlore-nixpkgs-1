@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "jakobkukla" <jakobkukla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sabnzbd: module settings, secrets management
-Date: Wed, 11 Feb 2026 15:32:17 +0000
-Message-ID: <416165.rc2793951774@nixpkgs.nixlore.dev>
+Date: Fri, 13 Feb 2026 18:36:09 +0000
+Message-ID: <416165.rc2805560796@nixpkgs.nixlore.dev>
 In-Reply-To: <416165.rc2791738296@nixpkgs.nixlore.dev>
 References: <416165@nixpkgs.nixlore.dev> <416165.rc2791738296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2793951774
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416165#discussion_r2805560796
+X-GitHub-Login: jakobkukla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      stateDir = mkOption {
 
-This is an old module (2010, from the SVN era of the NixOS repository...), hence why this "old-school" option.
+I actually use the stateDir variables and I don't like that they are hardcoded most of the time. Say I wanted all my media related services to be in /var/lib/media. Then I can just backup this folder on its own and be done with it.
 
-It could probably be removed with an explanation of how to use bind mounts to replace it.
+I get that bind-mounts will give you more freedom in this regard. But application state data should live in /var/lib and adding a bind mount as a user is easy. Changing a hardcoded stateDir on the other hand is quite ugly.

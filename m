@@ -1,15 +1,15 @@
-From: "AlexNabokikh" <AlexNabokikh@users.noreply.github.com>
+From: "hubbaredneck" <hubbaredneck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-6.2.3.2056: Schedule shows no events
-Date: Tue, 06 Jan 2026 05:36:51 +0000
-Message-ID: <347874.c3713182495@nixpkgs.nixlore.dev>
-In-Reply-To: <347874@nixpkgs.nixlore.dev>
-References: <347874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Flatpak: NixOS-integrated Flatpak package management
+Date: Fri, 13 Feb 2026 14:00:24 +0000
+Message-ID: <347605.c3897398786@nixpkgs.nixlore.dev>
+In-Reply-To: <347605@nixpkgs.nixlore.dev>
+References: <347605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347874#issuecomment-3713182495
-X-GitHub-Login: AlexNabokikh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347605#issuecomment-3897398786
+X-GitHub-Login: hubbaredneck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flatpak's version works fine with SSO, it must be problem on your side
+Hopefully this get approved and merged, nixos + flatpak is such a powerful combo for linux desktops.

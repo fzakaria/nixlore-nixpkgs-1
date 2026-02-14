@@ -1,15 +1,15 @@
-From: "w9n" <w9n@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Several issues with `cinny` and `cinny-desktop`
-Date: Fri, 13 Feb 2026 13:44:55 +0000
-Message-ID: <283756.c3897331843@nixpkgs.nixlore.dev>
+Date: Sat, 14 Feb 2026 01:17:41 +0000
+Message-ID: <283756.c3900375105@nixpkgs.nixlore.dev>
 In-Reply-To: <283756@nixpkgs.nixlore.dev>
 References: <283756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283756#issuecomment-3897331843
-X-GitHub-Login: w9n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283756#issuecomment-3900375105
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- https://github.com/cinnyapp/cinny/issues/1869 seems fixed
+Yes, this should have all been fixed by: https://github.com/NixOS/nixpkgs/pull/381087

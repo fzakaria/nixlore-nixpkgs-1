@@ -1,15 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab does not start
-Date: Mon, 09 Feb 2026 17:51:17 +0000
-Message-ID: <323011.closed.1770659477@nixpkgs.nixlore.dev>
-In-Reply-To: <323011@nixpkgs.nixlore.dev>
-References: <323011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] friction-graphics: init at 1.0.0-rc.3
+Date: Sat, 14 Feb 2026 07:34:58 +0000
+Message-ID: <322957.c3901317893@nixpkgs.nixlore.dev>
+In-Reply-To: <322957@nixpkgs.nixlore.dev>
+References: <322957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323011
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322957#issuecomment-3901317893
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@socksy not a blocker but doesn't it build with more modern fffmpeg?

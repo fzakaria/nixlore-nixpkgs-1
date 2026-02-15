@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-car: init at 2.16.0
-Date: Sun, 15 Feb 2026 17:14:34 +0000
-Message-ID: <423507.c3904850488@nixpkgs.nixlore.dev>
-In-Reply-To: <423507@nixpkgs.nixlore.dev>
-References: <423507@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 17:16:14 +0000
+Message-ID: <423507.rc2809723187@nixpkgs.nixlore.dev>
+In-Reply-To: <423507.rc2809650810@nixpkgs.nixlore.dev>
+References: <423507@nixpkgs.nixlore.dev> <423507.rc2809650810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423507#issuecomment-3904850488
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423507#discussion_r2809723187
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/go/go-car/package.nix b/pkgs/by-name/go/go-car/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  buildInputs = [ libpcap ];
+> +
+> +  ldflags = [ "-s" ];
+> +
+> +  meta = {
+> +    description = "Content addressable archive utility";
+> +    homepage = "https://github.com/ipld/go-car";
+> +    changelog = "${finalAttrs.meta.homepage}/releases/tag/${finalAttrs.src.tag}";
 
-https://discourse.nixos.org/t/should-ipfs-be-used-as-a-source-for-fetchurl-in-nixpkgs/16312/24
+done

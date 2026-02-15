@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.radicale-infcloud: fix radicale >=3.2 compatibility
-Date: Sun, 15 Feb 2026 15:03:37 +0000
-Message-ID: <379017.closed.1771167817@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 15:03:41 +0000
+Message-ID: <379017.reopened.1771167821@nixpkgs.nixlore.dev>
 In-Reply-To: <379017@nixpkgs.nixlore.dev>
 References: <379017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

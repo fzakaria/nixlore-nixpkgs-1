@@ -1,20 +1,19 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "endorama" <endorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docopts: install shell helper script
-Date: Tue, 10 Feb 2026 16:33:25 +0000
-Message-ID: <379864.c3879143915@nixpkgs.nixlore.dev>
+Date: Sun, 15 Feb 2026 23:48:27 +0000
+Message-ID: <379864.c3905520245@nixpkgs.nixlore.dev>
 In-Reply-To: <379864@nixpkgs.nixlore.dev>
 References: <379864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379864#issuecomment-3879143915
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379864#issuecomment-3905520245
+X-GitHub-Login: endorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing, since the script calls the docpots binary directly, e.g. here: https://github.com/docopt/docopts/blob/master/docopts.sh#L158, it should use the store path, and not rely on `PATH`. I think you either need to [`resolve`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/misc/resholve/README.md) this or otherwise patch it out, because if you don't, conceivably, it might use whatever the user has in `PATH` instead of this package's docopts. It also implicitly depends on `awk` in the same way, so a similar argument applies there.
+Thanks @con-f-use for the review!
 
-So the changes I'd request @endorama:
+The 775 permissions are for sure an oversight. Will amend to 444.
 
-- [ ] Remove the executable bit on `docopts.sh`
-- [ ] Patch `docopt.sh` to use store-paths for the `awk` and `docopts` executables
+Regarding replacing binary paths I had a look at resholve but I don't think my nix knowledge is enough to use it. It also forces to use `ALLOW_INSECURE` in builds due to python 2.7 and I'm not that happy about it. I'm proceeding with a postInstall script that replaces all occurrences, as that is simpler to understand. Shoudl have something to test by end of week.

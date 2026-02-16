@@ -1,15 +1,15 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "zax71" <zax71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_speed=5Fdreams_2.3.0-r8786_=E2=86=92_2.4.2?=
-Date: Tue, 03 Feb 2026 18:27:25 +0000
-Message-ID: <420839.closed.1770143245@nixpkgs.nixlore.dev>
-In-Reply-To: <420839@nixpkgs.nixlore.dev>
-References: <420839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sacnview: init at 2.1.3
+Date: Mon, 16 Feb 2026 16:05:50 +0000
+Message-ID: <420973.closed.1771257950@nixpkgs.nixlore.dev>
+In-Reply-To: <420973@nixpkgs.nixlore.dev>
+References: <420973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420839
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420973
+X-GitHub-Login: zax71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

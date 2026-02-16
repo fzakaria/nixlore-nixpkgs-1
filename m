@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix LightDM being unable to launch UWSM wayland sessions
-Date: Wed, 11 Feb 2026 23:08:04 +0000
-Message-ID: <398809.c3887741318@nixpkgs.nixlore.dev>
-In-Reply-To: <398809@nixpkgs.nixlore.dev>
-References: <398809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soularr: init at 0-unstable-2025-04-14
+Date: Mon, 16 Feb 2026 22:45:37 +0000
+Message-ID: <399031.c3910814124@nixpkgs.nixlore.dev>
+In-Reply-To: <399031@nixpkgs.nixlore.dev>
+References: <399031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398809#issuecomment-3887741318
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399031#issuecomment-3910814124
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[github is not generally working...](https://mrshu.github.io/github-statuses/), so i rebased this locally on master and successfully built nixosTests.lightdm and nixosTests.lightdm-sway on both x86_64-linux and aarch64-linux :+1:
+Hi ! 
+I'd like to this work. Do you want to refresh your PR or should I ? 
+A simple module with a systemd-timer, freeform settings and replace-secret for the keys would great. I can do that afterward.

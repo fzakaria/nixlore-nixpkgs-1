@@ -1,13 +1,13 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix kmscon module
-Date: Thu, 12 Feb 2026 18:39:58 +0000
-Message-ID: <391574.rc2800484546@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 17:05:24 +0000
+Message-ID: <391574.rc2818087239@nixpkgs.nixlore.dev>
 In-Reply-To: <391574.rc2779928948@nixpkgs.nixlore.dev>
 References: <391574@nixpkgs.nixlore.dev> <391574.rc2779928948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#discussion_r2800484546
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#discussion_r2818087239
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >      systemd.services."kmsconvt@" = {
 
-Yes indeed, that's what I meant, I didn't notice that the new PR is by a different author.
-
-I'll have a look at it tomorrow.
-
-@hustlerone are you OK with this? Attribution was maintained in the new PR for your commit that was cherry-picked from here.
+yes go ahead

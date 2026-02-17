@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: add xdg-utils to fhsenv
-Date: Tue, 10 Feb 2026 21:24:02 +0000
-Message-ID: <423959.c3880789349@nixpkgs.nixlore.dev>
-In-Reply-To: <423959@nixpkgs.nixlore.dev>
-References: <423959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cibuildwheel: init at 4.2.0
+Date: Tue, 17 Feb 2026 23:03:15 +0000
+Message-ID: <423815.c3917523201@nixpkgs.nixlore.dev>
+In-Reply-To: <423815@nixpkgs.nixlore.dev>
+References: <423815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423959#issuecomment-3880789349
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423815#issuecomment-3917523201
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cant-open-external-links-from-steam-proton/75171/2
+updated to latest version. CI seems to be acting up (?), sooo

@@ -1,8 +1,8 @@
 From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cibuildwheel: init at 4.2.0
-Date: Tue, 17 Feb 2026 23:03:17 +0000
-Message-ID: <423815.closed.1771369397@nixpkgs.nixlore.dev>
+Date: Tue, 17 Feb 2026 23:03:19 +0000
+Message-ID: <423815.reopened.1771369399@nixpkgs.nixlore.dev>
 In-Reply-To: <423815@nixpkgs.nixlore.dev>
 References: <423815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

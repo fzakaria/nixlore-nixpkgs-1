@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simpleBluez: 0.7.3 -> 0.12.1
-Date: Tue, 03 Feb 2026 22:01:12 +0000
-Message-ID: <354266.c3843906490@nixpkgs.nixlore.dev>
+Date: Wed, 18 Feb 2026 11:57:33 +0000
+Message-ID: <354266.c3920413672@nixpkgs.nixlore.dev>
 In-Reply-To: <354266@nixpkgs.nixlore.dev>
 References: <354266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354266#issuecomment-3843906490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354266#issuecomment-3920413672
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for simpleBluez is: https://github.com/OpenBluetoothToolbox/Simple
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/simpleble/simpleble/releases/tag/v0.11.0)
+- [Release on GitHub](https://github.com/simpleble/simpleble/releases/tag/v0.12.1)
 
-- [Compare changes on GitHub](https://github.com/OpenBluetoothToolbox/SimpleBLE/compare/v0.7.3...v0.11.0)
+- [Compare changes on GitHub](https://github.com/OpenBluetoothToolbox/SimpleBLE/compare/v0.7.3...v0.12.1)
 
 ###### Impact
 
@@ -35,7 +35,7 @@ meta.homepage for simpleBluez is: https://github.com/OpenBluetoothToolbox/Simple
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.11.0 in filename of file in /nix/store/5ji4ix9kpf9psjvlsa2m16n48141iic7-simpleBluez-0.11.0
+- found 0.12.1 in filename of file in /nix/store/fpcd82b3w9qrr9zkaziznqis3frim1ri-simpleBluez-0.12.1
 
 ---
 
@@ -55,7 +55,7 @@ zmkBATx
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/5ji4ix9kpf9psjvlsa2m16n48141iic7-simpleBluez-0.11.0 \
+nix-store -r /nix/store/fpcd82b3w9qrr9zkaziznqis3frim1ri-simpleBluez-0.12.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -67,16 +67,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A simpleBluez https://github.com/r-ryantm/nixpkgs/archive/0118fb64c8875b3e88c9ada5ff20c18049388661.tar.gz
+nix-build -A simpleBluez https://github.com/r-ryantm/nixpkgs/archive/cf5e2d8d1dbe00c00fc55279f16742edc535747a.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/0118fb64c8875b3e88c9ada5ff20c18049388661#simpleBluez
+nix build github:r-ryantm/nixpkgs/cf5e2d8d1dbe00c00fc55279f16742edc535747a#simpleBluez
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/5ji4ix9kpf9psjvlsa2m16n48141iic7-simpleBluez-0.11.0
-ls -la /nix/store/5ji4ix9kpf9psjvlsa2m16n48141iic7-simpleBluez-0.11.0/bin
+ls -la /nix/store/fpcd82b3w9qrr9zkaziznqis3frim1ri-simpleBluez-0.12.1
+ls -la /nix/store/fpcd82b3w9qrr9zkaziznqis3frim1ri-simpleBluez-0.12.1/bin
 ```
 ---
 
@@ -94,7 +94,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `0118fb64c8875b3e88c9ada5ff20c18049388661`
+Commit: `cf5e2d8d1dbe00c00fc55279f16742edc535747a`
 
 ---
 ### `x86_64-linux`

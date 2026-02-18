@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clevis: fix luks support
-Date: Wed, 11 Feb 2026 20:26:18 +0000
-Message-ID: <382585.merged.1770841578@nixpkgs.nixlore.dev>
-In-Reply-To: <382585@nixpkgs.nixlore.dev>
-References: <382585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.helium: init at 5.1.1
+Date: Wed, 18 Feb 2026 21:32:07 +0000
+Message-ID: <382605.c3923329623@nixpkgs.nixlore.dev>
+In-Reply-To: <382605@nixpkgs.nixlore.dev>
+References: <382605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382585
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382605#issuecomment-3923329623
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 614d7f6300a252f2d45e0cdc489d685fd3dceda0.
+replaced by: https://github.com/NixOS/nixpkgs/pull/474865

@@ -1,17 +1,17 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/containers: mtu setting for veths
-Date: Thu, 15 Jan 2026 13:07:31 +0000
-Message-ID: <406339.c3754709630@nixpkgs.nixlore.dev>
-In-Reply-To: <406339@nixpkgs.nixlore.dev>
-References: <406339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cddl: 0.12.9 -> 0.12.11
+Date: Thu, 19 Feb 2026 00:15:38 +0000
+Message-ID: <406456.r3822841189@nixpkgs.nixlore.dev>
+In-Reply-To: <406456@nixpkgs.nixlore.dev>
+References: <406456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406339#issuecomment-3754709630
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406456#pullrequestreview-3822841189
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick rebase.
+Approved.
 
-By the way this has been in production on my systems for almost a year, I think it's safe to merge ^^
+Reviewed-by: qweered <qweered@users.noreply.github.com>

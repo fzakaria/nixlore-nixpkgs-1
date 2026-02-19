@@ -1,27 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix kmscon module
-Date: Tue, 17 Feb 2026 17:05:24 +0000
-Message-ID: <391574.rc2818087239@nixpkgs.nixlore.dev>
-In-Reply-To: <391574.rc2779928948@nixpkgs.nixlore.dev>
-References: <391574@nixpkgs.nixlore.dev> <391574.rc2779928948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-of-theseus: init at 0-unstable-2023-02-13
+Date: Thu, 19 Feb 2026 05:17:11 +0000
+Message-ID: <391587.c3924745078@nixpkgs.nixlore.dev>
+In-Reply-To: <391587@nixpkgs.nixlore.dev>
+References: <391587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#discussion_r2818087239
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391587#issuecomment-3924745078
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
-> @@ -80,35 +86,60 @@ in
-> [...]
->    config = mkIf cfg.enable {
-> -    systemd.packages = [ cfg.package ];
-> +    meta.maintainers = with lib.maintainers; [ hustlerone ];
-> +    systemd.packages = [
-> +      cfg.package
-> +    ];
->  
->      systemd.services."kmsconvt@" = {
-
-yes go ahead
+Please rebase your commits

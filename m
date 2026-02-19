@@ -1,15 +1,15 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "alichraghi" <alichraghi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cibuildwheel: init at 4.2.0
-Date: Tue, 17 Feb 2026 23:03:19 +0000
-Message-ID: <423815.reopened.1771369399@nixpkgs.nixlore.dev>
-In-Reply-To: <423815@nixpkgs.nixlore.dev>
-References: <423815@nixpkgs.nixlore.dev>
+Subject: Re: strawberry: crash when selecting a file
+Date: Thu, 19 Feb 2026 18:31:02 +0000
+Message-ID: <423623.c3929096181@nixpkgs.nixlore.dev>
+In-Reply-To: <423623@nixpkgs.nixlore.dev>
+References: <423623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423815
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423623#issuecomment-3929096181
+X-GitHub-Login: alichraghi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+i can reproduce this issue on both `25.11` and `unstable`

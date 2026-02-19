@@ -1,28 +1,17 @@
-From: "treyfortmuller" <treyfortmuller@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.tailscale: tailscaled-autoconnect.service fails with extraUpFlags --login-server
-Date: Mon, 05 Jan 2026 00:10:20 +0000
-Message-ID: <399578.c3708560665@nixpkgs.nixlore.dev>
-In-Reply-To: <399578@nixpkgs.nixlore.dev>
-References: <399578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xf86-{input,video}-*: remove darwin exclusions
+Date: Thu, 19 Feb 2026 14:51:01 +0000
+Message-ID: <399650.r3826400815@nixpkgs.nixlore.dev>
+In-Reply-To: <399650@nixpkgs.nixlore.dev>
+References: <399650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399578#issuecomment-3708560665
-X-GitHub-Login: treyfortmuller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399650#pullrequestreview-3826400815
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same issue as OP today, didn't expect the behavior `escapeShellArgs` with respect to elements of this list which have spaces in them:
+Approved.
 
-```
-nix-repl> lib.escapeShellArgs [ "--ssh" "--hostname foobar" "--operator my-user" ]
-"--ssh '--hostname foobar' '--operator my-user'"
-```
-
-causes the following error from `tailscale up`
-
-```
-flag provided but not defined: -hostname my-user
-``` 
-
-Agreed there's not really a bug here, lets just update the `example` for the `extraUpFlags` options to include a multi-word argument?
+Reviewed-by: qweered <qweered@users.noreply.github.com>

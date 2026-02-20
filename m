@@ -1,16 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jsimonetti" <jsimonetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.relaxBuildSystemRequiresHook: init
-Date: Mon, 09 Feb 2026 17:17:18 +0000
-Message-ID: <331315.c3872915332@nixpkgs.nixlore.dev>
-In-Reply-To: <331315@nixpkgs.nixlore.dev>
-References: <331315@nixpkgs.nixlore.dev>
+Subject: Re: inetutils ping concurrent usage gives DUP! errors
+Date: Fri, 20 Feb 2026 14:15:41 +0000
+Message-ID: <331182.c3935098359@nixpkgs.nixlore.dev>
+In-Reply-To: <331182@nixpkgs.nixlore.dev>
+References: <331182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331315#issuecomment-3872915332
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331182#issuecomment-3935098359
+X-GitHub-Login: jsimonetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sr.ht/~gotmax23/tomcli/ looks like it might be suitable for this
-https://tomcli.gtmx.me/
+Still relevant

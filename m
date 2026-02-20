@@ -1,15 +1,15 @@
-From: "powwu" <powwu@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archlinux-logout: init at 24.04-01
-Date: Tue, 17 Feb 2026 16:19:00 +0000
-Message-ID: <412499.c3915652272@nixpkgs.nixlore.dev>
-In-Reply-To: <412499@nixpkgs.nixlore.dev>
-References: <412499@nixpkgs.nixlore.dev>
+Subject: Re: nixos/restic: Run prune and check in separate systemd services
+Date: Fri, 20 Feb 2026 13:17:32 +0000
+Message-ID: <412106.c3934482988@nixpkgs.nixlore.dev>
+In-Reply-To: <412106@nixpkgs.nixlore.dev>
+References: <412106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412499#issuecomment-3915652272
-X-GitHub-Login: powwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412106#issuecomment-3934482988
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed for lack of upstream development (archived)
+Hi, I've been working on solving this and a bunch of related issues: https://github.com/NixOS/nixpkgs/pull/492460

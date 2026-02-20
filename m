@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages_12.cutensor_1_{3,4,5}: build broken
-Date: Wed, 17 Dec 2025 01:04:42 +0000
-Message-ID: <276594.closed.1765933482@nixpkgs.nixlore.dev>
-In-Reply-To: <276594@nixpkgs.nixlore.dev>
-References: <276594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shairport-sync: fix dbus support
+Date: Fri, 20 Feb 2026 01:21:38 +0000
+Message-ID: <276693.c3931046680@nixpkgs.nixlore.dev>
+In-Reply-To: <276693@nixpkgs.nixlore.dev>
+References: <276693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276594
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276693#issuecomment-3931046680
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@vs49688 the linked PR got merged. Can we update this PR to use the example files?

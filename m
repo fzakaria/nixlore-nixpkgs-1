@@ -1,15 +1,16 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-utils: make substitutions more robust, fix build on musl
-Date: Mon, 09 Feb 2026 18:06:23 +0000
-Message-ID: <359141.closed.1770660383@nixpkgs.nixlore.dev>
-In-Reply-To: <359141@nixpkgs.nixlore.dev>
-References: <359141@nixpkgs.nixlore.dev>
+Subject: Re: fetchCargoVendor fails for duplicate versions of same crate
+Date: Sat, 21 Feb 2026 18:31:32 +0000
+Message-ID: <359340.c3939214486@nixpkgs.nixlore.dev>
+In-Reply-To: <359340@nixpkgs.nixlore.dev>
+References: <359340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359141
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359340#issuecomment-3939214486
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed via https://github.com/NixOS/nixpkgs/pull/387337 (merged into staging)
+See https://nixpk.gs/pr-tracker.html?pr=387337 for progress towards reaching master.

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: Duplicate icon in plasma with URL Handler tag if .local/share/plasma-systemmonitor/overview.page exists.
-Date: Sat, 14 Feb 2026 21:13:07 +0000
-Message-ID: <391341.closed.1771103587@nixpkgs.nixlore.dev>
-In-Reply-To: <391341@nixpkgs.nixlore.dev>
-References: <391341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitfourchette: init at 1.2.1
+Date: Sat, 21 Feb 2026 21:57:23 +0000
+Message-ID: <391076.rc2836710317@nixpkgs.nixlore.dev>
+In-Reply-To: <391076.patch.d0a2c88e9cc5@nixpkgs.nixlore.dev>
+References: <391076@nixpkgs.nixlore.dev> <391076.patch.d0a2c88e9cc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391341
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391076#discussion_r2836710317
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
+
+Please update to 1.6.0

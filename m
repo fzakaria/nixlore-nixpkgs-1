@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-automounts: might cause orphaned mount units -> inhibiting switch generations
-Date: Fri, 20 Feb 2026 16:30:59 +0000
-Message-ID: <398523.closed.1771605059@nixpkgs.nixlore.dev>
-In-Reply-To: <398523@nixpkgs.nixlore.dev>
-References: <398523@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: libglvnd vs libGL vs libGLX vs libGLU vs mesa
+Date: Sat, 21 Feb 2026 21:02:04 +0000
+Message-ID: <398473.c3939485313@nixpkgs.nixlore.dev>
+In-Reply-To: <398473@nixpkgs.nixlore.dev>
+References: <398473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398523
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398473#issuecomment-3939485313
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+still important

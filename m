@@ -1,19 +1,17 @@
-From: "aMOPel" <aMOPel@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: invidious: Stopped working with inv-sig-helper?
-Date: Thu, 19 Feb 2026 16:38:26 +0000
-Message-ID: <415116.c3928420708@nixpkgs.nixlore.dev>
-In-Reply-To: <415116@nixpkgs.nixlore.dev>
-References: <415116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: add extraArgs to wrapper script
+Date: Sat, 21 Feb 2026 20:27:59 +0000
+Message-ID: <415272.r3835944402@nixpkgs.nixlore.dev>
+In-Reply-To: <415272@nixpkgs.nixlore.dev>
+References: <415272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415116#issuecomment-3928420708
-X-GitHub-Login: aMOPel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415272#pullrequestreview-3835944402
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Like I mentioned above, you can’t currently package deno packages in nixpkgs. Current PR along those lines is https://github.com/NixOS/nixpkgs/pull/453904.
+Approved.
 
-I made a separate repo for the `buildDenoPackage` now, since I don't expect this to ever get merged into nixpkgs due to nobody reviewing my code.
-
-https://github.com/aMOPel/deno2nix
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

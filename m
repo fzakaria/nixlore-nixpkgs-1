@@ -1,13 +1,13 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Sun, 22 Feb 2026 11:16:29 +0000
-Message-ID: <376299.rc2837624921@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
+Date: Sun, 22 Feb 2026 12:15:28 +0000
+Message-ID: <376299.rc2837704284@nixpkgs.nixlore.dev>
+In-Reply-To: <376299.rc2837624921@nixpkgs.nixlore.dev>
+References: <376299@nixpkgs.nixlore.dev> <376299.rc2837624921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2837624921
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2837704284
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +              tar --sort=name \
 
-Why should we use tar here? What factors can affect FOD if non-tar compressed content is used directly?
+It doesn't really have an effect on the end results. The main advantage as stated  by @Eveeifyeve is to reduce the FOD size.
+
+I personally have a few mixed feelings as tar-compressing really takes a lot of compute on especially large dep-trees and takes forever on cross emulation. It also makes nix file based deduplication impossible.

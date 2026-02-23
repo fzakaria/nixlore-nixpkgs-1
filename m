@@ -1,13 +1,13 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Mon, 23 Feb 2026 03:51:16 +0000
-Message-ID: <376299.rc2838978045@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 06:41:23 +0000
+Message-ID: <376299.rc2839295004@nixpkgs.nixlore.dev>
+In-Reply-To: <376299.rc2838978045@nixpkgs.nixlore.dev>
+References: <376299@nixpkgs.nixlore.dev> <376299.rc2838978045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2838978045
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2839295004
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp -Tr "$bunDepsCopy" "$BUN_INSTALL_CACHE_DIR"
 > +    chmod -R +w "$BUN_INSTALL_CACHE_DIR"
 
-Why exactly are we creating 2 copies of the unpacked FOD? Couldn't we just unpack into a temp dir and point BUN_INSTALL_CACHE_DIR at it?
+It needs to first unpack the deps to $bunDeps and then next line stripes the hash before it can be copied to the BUN_INSTALL_CACHE_DIR.

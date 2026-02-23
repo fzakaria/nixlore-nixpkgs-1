@@ -1,13 +1,13 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "JustArchi" <JustArchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ArchiSteamFarm: add --no-config-migrate run argument
-Date: Mon, 23 Feb 2026 03:12:20 +0000
-Message-ID: <287674.rc2838907392@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 08:15:34 +0000
+Message-ID: <287674.rc2839550987@nixpkgs.nixlore.dev>
 In-Reply-To: <287674.rc1494477163@nixpkgs.nixlore.dev>
 References: <287674@nixpkgs.nixlore.dev> <287674.rc1494477163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287674#discussion_r2838907392
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287674#discussion_r2839550987
+X-GitHub-Login: JustArchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,20 +20,10 @@ Content-Transfer-Encoding: 8bit
 > -            ExecStart = "${lib.getExe cfg.package} --no-restart --process-required --service --system-required --path ${cfg.dataDir}";
 > +            ExecStart = "${lib.getExe cfg.package} --no-config-migrate --no-restart --process-required --service --system-required --path ${cfg.dataDir}";
 
-I've been thinking about this since Archi's comment, and taking a second look at the service code, I have some thoughts on this.
+The primary reason why ASF has the support only for latest stable is due to the foundation it's based on: it's third-party tool for Steam platform which I do not control. Steam is breaking stuff on usual basis, older versions are only more and more broken as the same time goes on, and at one point Valve changed so much that **all** ASF versions, latest stable as well as every single one ever released before, were broken to the point even logging in was impossible. Imagine now you intend to support that version for the upcoming 6 months, I don't know how, through a miracle perhaps.
 
-> My advice would be to consider whether this is read-only input
+Of course you could backport a hotfix, a patch or whatever, that's understandable and how pretty much every single project operates. I'm ignoring for a second such "fix" could affect the whole program codebase including its dependencies, because that was the case with the issue I mentioned above, so it's not a patch, it's completely new untested release.
 
-The problem is, right now, the configs generated with `services.archisteamfarm.bots` are symlinked from the nix store, which **is** supposed to be read-only. The purpose of this PR was to prevent ASF from modifying the file inside the nix store, since that seems to a problem for nix. However, the issue with this currently is that there seems be a major push-pull between balancing Nix's declarative nature and immutable store with ASF's stateful configs and migration process.
+The thing is, ASF also has maintenance burden, there's mostly one guy doing stuff there (me) - fixing the problem first and foremost is an issue, supporting older versions is just not viable because like in the case mentioned above, I'd need to hotfix every single ASF release in the last 6 months, just because somebody perhaps is using that version somewhere else. This is why I was striking for some kind of balance and the current release cycle, in my opinion at least, matches that balance and offers reliable software in stable releases, as well as appropriate testing and preparation for upcoming changes in form of pre-releases for advanced users.
 
-Honestly, there does also seem to be a bit of a philosophy issue happening as well. ASF uses a "latest only support" model and doesn't provide non-breaking guarantees past a few releases, whereas Nix's reproducibility tries to support older builds more consistently, and has non-breaking guarantees for each 6-month stable release. This isn't entirely unique (IIRC, MongoDB has a similar non-breaking guarantee, and it's well supported in Nix), but it is something that does require attention.
-
-I have a few ideas that could be used to fix this specific issue, though (listed in order that *I* think would be prefered):
-
-1. Replace the symbolic links currently used in the setup script with copies, such as what we do with ASF.json. This would allow us to keep migration enabled without affecting the copies in the Nix store. With this, we could also create a tool / logging that notes any changes migration makes to the config file (excluding formatting changes) that can be used to check for potential upgrade issues.
-2. We could add config validation to the Nix script, [similar to what Nix already does for Networkd configs](https://github.com/NixOS/nixpkgs/blob/f21ad3a79abfeeb6332b57886c28fd956a656b33/nixos/modules/system/boot/networkd.nix#L16). That way, when config values get renamed upstream, we can add our own warnings / errors indicating how users need to update their own configs to handle the migrations. This would ***significantly*** increase the maintenance work here, as it would require nixpkgs to keep up with each upstream update (which I've noticed has also been an issue for Networkd here, which is a significantly more used package), so as great of an option this is for Nix, it's probably not practical.
-3. Add an option like `services.archisteamfarm.config-migration` to let the end-user control whether they want to enable migration. This would let users decide whether to enable it or disable it themselves. This would then be combined with an assert (or if combined with option 1, a warning) if both migration is enabled and bots are specified.
-
-Let me know if you have any thoughts / feedback on these ideas. There's also the original idea of making migration simply conditional on not using declaritive bots, which is probably also still worth considering (though may need to be documented to avoid confusion when combined with non-declarative bots). I'll look to update this PR based on all of this when I have time.
-
-Also, side note: does migration also impact `IPC.config`? If so, then we should also handle that with this PR, which will affect which options will be practical to use.
+Everybody is welcome to use whatever version they deem as wanted, but unfortunately from my experience, running obsolete ASF version will sooner or later just break on its own, only when and whether in part or entirely is the question, this is also why updates are optional, yet enabled by default, because it's just not really viable otherwise.

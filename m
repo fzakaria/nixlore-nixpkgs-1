@@ -1,13 +1,13 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Mon, 23 Feb 2026 15:38:14 +0000
-Message-ID: <376299.rc2841544788@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 15:50:36 +0000
+Message-ID: <376299.rc2841612553@nixpkgs.nixlore.dev>
 In-Reply-To: <376299.rc2838978045@nixpkgs.nixlore.dev>
 References: <376299@nixpkgs.nixlore.dev> <376299.rc2838978045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2841544788
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2841612553
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp -Tr "$bunDepsCopy" "$BUN_INSTALL_CACHE_DIR"
 > +    chmod -R +w "$BUN_INSTALL_CACHE_DIR"
 
-It supposed to be unpacking to `$bunDeps`. The reason as to why it's not is because it doesn't have a root dir. Please have a look at @getchoo review if your unsure.
+Which do you mean?

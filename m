@@ -1,13 +1,13 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Mon, 23 Feb 2026 15:50:36 +0000
-Message-ID: <376299.rc2841612553@nixpkgs.nixlore.dev>
+Date: Mon, 23 Feb 2026 16:25:09 +0000
+Message-ID: <376299.rc2841794075@nixpkgs.nixlore.dev>
 In-Reply-To: <376299.rc2838978045@nixpkgs.nixlore.dev>
 References: <376299@nixpkgs.nixlore.dev> <376299.rc2838978045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2841612553
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2841794075
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    cp -Tr "$bunDepsCopy" "$BUN_INSTALL_CACHE_DIR"
 > +    chmod -R +w "$BUN_INSTALL_CACHE_DIR"
 
-Which do you mean?
+> Which do you mean?
+
+https://matrix.to/#/!CTCrFzsBPYmDLmrja4:0upti.me/$3zxkPY-g4_kIsRKc3F8NLO1l5pkte495X4zPWYkvn2U?via=nixos.org&via=matrix.org&via=tchncs.de

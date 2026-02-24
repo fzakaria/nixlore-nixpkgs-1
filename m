@@ -1,19 +1,23 @@
 From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docopts: install shell helper script
-Date: Tue, 24 Feb 2026 21:10:32 +0000
-Message-ID: <379864.rc2849567394@nixpkgs.nixlore.dev>
-In-Reply-To: <379864.patch.7247c01979b6@nixpkgs.nixlore.dev>
-References: <379864@nixpkgs.nixlore.dev> <379864.patch.7247c01979b6@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 21:11:59 +0000
+Message-ID: <379864.c3954754441@nixpkgs.nixlore.dev>
+In-Reply-To: <379864@nixpkgs.nixlore.dev>
+References: <379864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379864#discussion_r2849567394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379864#issuecomment-3954754441
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docopts/package.nix b/pkgs/by-name/do/docopts/package.nix
+There's a [way to test](https://ryantm.github.io/nixpkgs/builders/testers/#tester-equalContents),or `installCheckPhase` / `checkPhase`. You can just source it in a script, call the script in an appropriate way but not have any of the deps in PATH and then see if it fails.
 
-`patchShebangs` ...
+----
 
-But I don't think you need to patch `#!/usr/bin/env bash` at all, because it's not callable anymore anyway and because it's debatable if the user actually wants their own bash on call. Doesn't hurt either, though 🤷.
+https://github.com/NixOS/nixpkgs/compare/master...con-f-use:nixpkgs:docopts_sh_store_paths <--- this is my alternative version of your changeset. Don't know if it's better, but it fails harder and earlier, if something in `docopts.sh` changed, and the problem with a bunch of lines of bash, as in your PR, is that they tend to have unforseen and hard to pinpoint bugs.
+
+----
+
+Edit: Just to be clear, we don't need to overthink this. I'll give my approval after that one comment about checking for new dependencies on update is added. The rest is just academical extra credit.

@@ -1,15 +1,15 @@
-From: "vimlinuz" <vimlinuz@users.noreply.github.com>
+From: "theneosloth" <theneosloth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: normcap doesn't work correctly on aarch64-darwin
-Date: Tue, 20 Jan 2026 12:10:59 +0000
-Message-ID: <353029.reopened.1768911059@nixpkgs.nixlore.dev>
-In-Reply-To: <353029@nixpkgs.nixlore.dev>
-References: <353029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tclPackages.jimlib: init at 0.16.0
+Date: Tue, 24 Feb 2026 01:18:10 +0000
+Message-ID: <352558.closed.1771895890@nixpkgs.nixlore.dev>
+In-Reply-To: <352558@nixpkgs.nixlore.dev>
+References: <352558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353029
-X-GitHub-Login: vimlinuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352558
+X-GitHub-Login: theneosloth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

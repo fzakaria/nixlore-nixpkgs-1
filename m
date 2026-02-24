@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qmllint hook 3: the hookening
-Date: Mon, 23 Feb 2026 12:41:47 +0000
-Message-ID: <318190.rc2840666469@nixpkgs.nixlore.dev>
-In-Reply-To: <318190.patch.3bf79057217f@nixpkgs.nixlore.dev>
-References: <318190@nixpkgs.nixlore.dev> <318190.patch.3bf79057217f@nixpkgs.nixlore.dev>
+Date: Tue, 24 Feb 2026 07:53:54 +0000
+Message-ID: <318190.rc2845133841@nixpkgs.nixlore.dev>
+In-Reply-To: <318190.rc2840666469@nixpkgs.nixlore.dev>
+References: <318190@nixpkgs.nixlore.dev> <318190.rc2840666469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318190#discussion_r2840666469
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318190#discussion_r2845133841
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +if [ -z "${dontQmlLint-}" ]; then
 > +    postInstallCheckHooks+=('qmlLintCheck')
 
-Should we make sure to only add it once? Maybe propagatedBuildInputs or so could trigger that it is added multiple times?
+Added a guard.

@@ -1,15 +1,15 @@
-From: "GBember01" <GBember01@users.noreply.github.com>
+From: "NikZapp" <NikZapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kvantum theming broken on qt5
-Date: Thu, 15 Jan 2026 01:53:13 +0000
-Message-ID: <355277.c3752495344@nixpkgs.nixlore.dev>
-In-Reply-To: <355277@nixpkgs.nixlore.dev>
-References: <355277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bindiff: 8-unstable-2024-11-11, binexport: 12-unstable-2024-11-01
+Date: Tue, 24 Feb 2026 12:29:13 +0000
+Message-ID: <355232.c3951427022@nixpkgs.nixlore.dev>
+In-Reply-To: <355232@nixpkgs.nixlore.dev>
+References: <355232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355277#issuecomment-3752495344
-X-GitHub-Login: GBember01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355232#issuecomment-3951427022
+X-GitHub-Login: NikZapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! any solution to this for now? I'm having the same issue on hyprland
+any updates on this package?

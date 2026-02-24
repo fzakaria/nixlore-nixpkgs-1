@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "dpk" <dpk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Modular services
-Date: Thu, 05 Feb 2026 14:06:36 +0000
-Message-ID: <372170.c3853891874@nixpkgs.nixlore.dev>
-In-Reply-To: <372170@nixpkgs.nixlore.dev>
-References: <372170@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: racket
+Date: Tue, 24 Feb 2026 22:53:44 +0000
+Message-ID: <372197.closed.1771973624@nixpkgs.nixlore.dev>
+In-Reply-To: <372197@nixpkgs.nixlore.dev>
+References: <372197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372170#issuecomment-3853891874
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372197
+X-GitHub-Login: dpk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just what i needed. hallucinated init system.
+Closed.

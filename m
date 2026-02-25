@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: add boot.isVM option
-Date: Tue, 24 Feb 2026 21:49:12 +0000
-Message-ID: <390897.c3954923972@nixpkgs.nixlore.dev>
-In-Reply-To: <390897@nixpkgs.nixlore.dev>
-References: <390897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add supermicro fan control
+Date: Wed, 25 Feb 2026 00:02:33 +0000
+Message-ID: <390801.rc2850128678@nixpkgs.nixlore.dev>
+In-Reply-To: <390801.patch.19dfe08906a7@nixpkgs.nixlore.dev>
+References: <390801@nixpkgs.nixlore.dev> <390801.patch.19dfe08906a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390897#issuecomment-3954923972
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390801#discussion_r2850128678
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/hardware/smfc.nix b/nixos/modules/hardware/smfc.nix
+> @@ -0,0 +1,171 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +with lib;
 
-https://discourse.nixos.org/t/qemu-documentation-reorganisation/74890/6
+```suggestion
+
+```
+This is not longer considered good practise.

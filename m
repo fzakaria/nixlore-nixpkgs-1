@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add supermicro fan control
-Date: Wed, 25 Feb 2026 00:02:33 +0000
-Message-ID: <390801.rc2850128678@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 00:02:41 +0000
+Message-ID: <390801.rc2850128978@nixpkgs.nixlore.dev>
 In-Reply-To: <390801.patch.19dfe08906a7@nixpkgs.nixlore.dev>
 References: <390801@nixpkgs.nixlore.dev> <390801.patch.19dfe08906a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390801#discussion_r2850128678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390801#discussion_r2850128978
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/hardware/smfc.nix b/nixos/modules/hardware/smfc.nix
 > @@ -0,0 +1,171 @@
-> +{
-> +  config,
-> +  lib,
+> [...]
 > +  pkgs,
 > +  ...
 > +}:
 > +with lib;
+> +let
+> +  cfg = config.hardware.smfc;
+> +in
+> +let
 
 ```suggestion
-
 ```
-This is not longer considered good practise.

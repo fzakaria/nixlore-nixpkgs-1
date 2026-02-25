@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add supermicro fan control
-Date: Wed, 25 Feb 2026 00:13:15 +0000
-Message-ID: <390801.rc2850154282@nixpkgs.nixlore.dev>
+Date: Wed, 25 Feb 2026 00:13:25 +0000
+Message-ID: <390801.rc2850154734@nixpkgs.nixlore.dev>
 In-Reply-To: <390801.patch.19dfe08906a7@nixpkgs.nixlore.dev>
 References: <390801@nixpkgs.nixlore.dev> <390801.patch.19dfe08906a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390801#discussion_r2850154282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390801#discussion_r2850154734
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/hardware/smfc.nix b/nixos/modules/hardware/smfc.nix
 > @@ -0,0 +1,171 @@
 > [...]
-> +          # for AMD
-> +          # hwmon_path=/sys/bus/pci/drivers/k10temp/0000*/hwmon/hwmon*/temp1_input
-> +        }
-> +      '';
-> +    };
-> +    hdZone = mkOption {
-> +      description = "List of controllers with their configurations.";
-> +      type = types.attrs;
+> +
+> +  config = mkIf cfg.enable {
+> +    # environment.etc."smfc/smfc.conf".text
+> +    # smConfig = pkgs.writeText "smfc.conf" (lib.generators.toINI {
+> +    #   mkKeyValue = k: v:
+> +    #     let mkKeyValue = mkKeyValueDefault { inherit mkValueString; } " = " k;
+> +    #     in concatStringsSep "\n" (map (kv: "\t" + mkKeyValue kv) (toList v));
+> +    # } {
 
-same
+```suggestion
+```

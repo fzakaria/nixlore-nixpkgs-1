@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kate: split `kate` and `kwrite`
-Date: Fri, 06 Feb 2026 05:46:31 +0000
-Message-ID: <410708.closed.1770356791@nixpkgs.nixlore.dev>
-In-Reply-To: <410708@nixpkgs.nixlore.dev>
-References: <410708@nixpkgs.nixlore.dev>
+Subject: Re: How do we deal with AI-generated issues?
+Date: Wed, 25 Feb 2026 21:34:51 +0000
+Message-ID: <410741.c3962235568@nixpkgs.nixlore.dev>
+In-Reply-To: <410741@nixpkgs.nixlore.dev>
+References: <410741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/410708
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410741#issuecomment-3962235568
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/proposal-to-have-an-ai-usage-policy/75650/3

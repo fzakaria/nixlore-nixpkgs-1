@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doc: Address huge size of nixpkgs repo & `.git/` & how to offset that
-Date: Mon, 23 Feb 2026 14:23:07 +0000
-Message-ID: <423262.c3945061494@nixpkgs.nixlore.dev>
-In-Reply-To: <423262@nixpkgs.nixlore.dev>
-References: <423262@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: verapdf
+Date: Wed, 25 Feb 2026 09:59:51 +0000
+Message-ID: <423208.c3958120462@nixpkgs.nixlore.dev>
+In-Reply-To: <423208@nixpkgs.nixlore.dev>
+References: <423208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423262#issuecomment-3945061494
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423208#issuecomment-3958120462
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update it, it's a wiki, doesn't need anyone's permission.
+Closing this issue as verapdf currently builds without failures. Pull request #463234 introduced a fix intended to prevent the recurring hash mismatches in the Maven dependencies. Please feel free to reopen this issue if the non-deterministic output hashes resurface.

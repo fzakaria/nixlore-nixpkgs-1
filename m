@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mastodon: chroot into mastodon home directory to prevent error
-Date: Fri, 20 Feb 2026 01:04:45 +0000
-Message-ID: <392447.closed.1771549485@nixpkgs.nixlore.dev>
-In-Reply-To: <392447@nixpkgs.nixlore.dev>
-References: <392447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.fzf-lua: fix flaky test
+Date: Wed, 25 Feb 2026 22:14:54 +0000
+Message-ID: <392232.c3962417209@nixpkgs.nixlore.dev>
+In-Reply-To: <392232@nixpkgs.nixlore.dev>
+References: <392232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392447
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392232#issuecomment-3962417209
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+is this resolved/shall we close ?

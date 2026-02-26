@@ -1,13 +1,13 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frescobaldi: 3.3.0 -> 4.0.3
-Date: Wed, 18 Feb 2026 20:45:55 +0000
-Message-ID: <421911.closed.1771447555@nixpkgs.nixlore.dev>
-In-Reply-To: <421911@nixpkgs.nixlore.dev>
-References: <421911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-mongodb-exporter: add missing gssapi support
+Date: Thu, 26 Feb 2026 21:16:59 +0000
+Message-ID: <421721.closed.1772140619@nixpkgs.nixlore.dev>
+In-Reply-To: <421721@nixpkgs.nixlore.dev>
+References: <421721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421911
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421721
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

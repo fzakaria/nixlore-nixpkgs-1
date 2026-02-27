@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] turborepo-remote-cache: init at 2.6.1, nixos/turborepo-remote-cache: init
-Date: Fri, 27 Feb 2026 22:31:20 +0000
-Message-ID: <405218.closed.1772231480@nixpkgs.nixlore.dev>
+Date: Fri, 27 Feb 2026 22:31:21 +0000
+Message-ID: <405218.reopened.1772231481@nixpkgs.nixlore.dev>
 In-Reply-To: <405218@nixpkgs.nixlore.dev>
 References: <405218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

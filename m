@@ -1,35 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sane-backends: 1.2.1 -> 1.3.1
-Date: Sun, 14 Dec 2025 17:25:27 +0000
-Message-ID: <328459.rc2617343342@nixpkgs.nixlore.dev>
-In-Reply-To: <328459.rc1690322885@nixpkgs.nixlore.dev>
-References: <328459@nixpkgs.nixlore.dev> <328459.rc1690322885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add function to generate a config file with out of band values
+Date: Fri, 27 Feb 2026 22:08:02 +0000
+Message-ID: <328472.c3975367406@nixpkgs.nixlore.dev>
+In-Reply-To: <328472@nixpkgs.nixlore.dev>
+References: <328472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328459#discussion_r2617343342
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328472#issuecomment-3975367406
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/sane/backends/default.nix b/pkgs/applications/graphics/sane/backends/default.nix
-> @@ -1,57 +1,89 @@
-> [...]
-> -      url = "https://raw.githubusercontent.com/void-linux/void-packages/4b97cd2fb4ec38712544438c2491b6d7d5ab334a/srcpkgs/sane/patches/sane-desc-cross.patch";
-> -      sha256 = "sha256-y6BOXnOJBSTqvRp6LwAucqaqv+OLLyhCS/tXfLpnAPI=";
-> -    })
-> -  ];
-> -
->    postPatch = ''
-> +    # Do not create lock dir in install phase
-> +    sed -i '/^install-lockpath:/!b;n;c\       # pass' backend/Makefile.am
-
-experimentally it removes the line following install-lockpath
-
-```
-$  echo $'context\ninstall-lockpath: dependency\n\trule\ncontext' | sed '/^install-lockpath:/!b;n;c\ '
-context
-install-lockpath: dependency
- 
-context
-```
+I still intend to add this... one day. But this PR is admittedly too big!

@@ -1,15 +1,15 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.dtrace: init at 411
-Date: Sat, 07 Feb 2026 09:15:38 +0000
-Message-ID: <392918.closed.1770455738@nixpkgs.nixlore.dev>
-In-Reply-To: <392918@nixpkgs.nixlore.dev>
-References: <392918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: allow the use of a token file
+Date: Fri, 27 Feb 2026 15:55:30 +0000
+Message-ID: <392769.c3973700329@nixpkgs.nixlore.dev>
+In-Reply-To: <392769@nixpkgs.nixlore.dev>
+References: <392769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392918
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769#issuecomment-3973700329
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Made #491792 which would also make it possible to hand over the token withoit it landing in the store when using flakes.

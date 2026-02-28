@@ -1,27 +1,33 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vencloud: init at 0.0.1; nixos/vencloud: init
-Date: Sat, 17 Jan 2026 21:38:35 +0000
-Message-ID: <374132.rc2701644580@nixpkgs.nixlore.dev>
-In-Reply-To: <374132.rc2701504609@nixpkgs.nixlore.dev>
-References: <374132@nixpkgs.nixlore.dev> <374132.rc2701504609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-ofi-nccl: new package at 1.13.2
+Date: Sat, 28 Feb 2026 23:46:29 +0000
+Message-ID: <374089.rc2868028163@nixpkgs.nixlore.dev>
+In-Reply-To: <374089.patch.3f808a879ce9@nixpkgs.nixlore.dev>
+References: <374089@nixpkgs.nixlore.dev> <374089.patch.3f808a879ce9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374132#discussion_r2701644580
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374089#discussion_r2868028163
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/vencloud.nix b/nixos/modules/services/web-servers/vencloud.nix
-> @@ -0,0 +1,214 @@
+> diff --git a/pkgs/by-name/aw/aws-ofi-nccl/package.nix b/pkgs/by-name/aw/aws-ofi-nccl/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +            type = types.str;
-> +            example = "/path/to/pepper_secret_file";
-> +            description = ''
-> +              The pepper secrets file for hashing secrets
+> +}:
 > +
-> +              To generate the pepper secret use `openssl rand -hex 64`.
-> +            '';
-> +          };
+> +stdenv.mkDerivation {
+> +  name = "aws-ofi-nccl";
+> +  src = fetchFromGitHub {
+> +    owner = "aws";
+> +    repo = "aws-ofi-nccl";
+> +    rev = "v1.13.2-aws";
 
-Yes it is have a look at https://github.com/Vencord/Vencloud/blob/d215e872782adfde0d25558d1fcb3343d26eac94/.env.example#L22-L27
+outdated, could you bump to [v1.18.0](https://github.com/aws/aws-ofi-nccl/releases/tag/v1.18.0)
+
+also, please use tag instead of rev
+
+```suggestion
+    tag = "v1.13.2-aws";
+```

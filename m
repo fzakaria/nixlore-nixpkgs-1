@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mathutils: fix on python 3.13
-Date: Wed, 25 Feb 2026 22:55:58 +0000
-Message-ID: <383701.c3962625751@nixpkgs.nixlore.dev>
-In-Reply-To: <383701@nixpkgs.nixlore.dev>
-References: <383701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeus-cli: init at 1.6.7
+Date: Sat, 28 Feb 2026 08:16:12 +0000
+Message-ID: <383699.c3976649376@nixpkgs.nixlore.dev>
+In-Reply-To: <383699@nixpkgs.nixlore.dev>
+References: <383699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383701#issuecomment-3962625751
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383699#issuecomment-3976649376
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI: https://pypi.org/project/mathutils/ has since been updated and shouldn't need to be patched.
-
-Thanks for the heads up.
-I opened https://github.com/NixOS/nixpkgs/pull/494180.
-
-In the future, could you please tag the release commit on the GitLab project? That would help with packaging. Thanks in advance :)
+closing as i no longer own any Amazfit hardware/plan to maintain this

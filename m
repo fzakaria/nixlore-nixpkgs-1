@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.trace: 0.5 -> 0.12
-Date: Fri, 13 Feb 2026 02:00:44 +0000
-Message-ID: <296123.c3894398673@nixpkgs.nixlore.dev>
+Date: Sat, 28 Feb 2026 06:10:11 +0000
+Message-ID: <296123.c3976483849@nixpkgs.nixlore.dev>
 In-Reply-To: <296123@nixpkgs.nixlore.dev>
 References: <296123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296123#issuecomment-3894398673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296123#issuecomment-3976483849
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for ocamlPackages.trace is: https://c-cube.github.io/ocaml-trace/
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/ocaml-tracing/ocaml-trace/releases/tag/v0.11)
+- [Release on GitHub](https://github.com/ocaml-tracing/ocaml-trace/releases/tag/v0.12)
 
-- [Compare changes on GitHub](https://github.com/c-cube/ocaml-trace/compare/v0.5...v0.11)
+- [Compare changes on GitHub](https://github.com/c-cube/ocaml-trace/compare/v0.5...v0.12)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for ocamlPackages.trace is: https://c-cube.github.io/ocaml-trace/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.11 with grep in /nix/store/3ma8i3bycm6lna6dz37avrwkhh3zd70b-ocaml5.3.0-trace-0.11
-- found 0.11 in filename of file in /nix/store/3ma8i3bycm6lna6dz37avrwkhh3zd70b-ocaml5.3.0-trace-0.11
+- found 0.12 with grep in /nix/store/bqd77dsbd2b9zn93dlkpnn3wwxv7d94w-ocaml5.4.0-trace-0.12
+- found 0.12 in filename of file in /nix/store/bqd77dsbd2b9zn93dlkpnn3wwxv7d94w-ocaml5.4.0-trace-0.12
 
 ---
 
@@ -66,7 +66,7 @@ ocamlPackages_latest.trace-tef
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/3ma8i3bycm6lna6dz37avrwkhh3zd70b-ocaml5.3.0-trace-0.11 \
+nix-store -r /nix/store/bqd77dsbd2b9zn93dlkpnn3wwxv7d94w-ocaml5.4.0-trace-0.12 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -78,16 +78,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A ocamlPackages.trace https://github.com/r-ryantm/nixpkgs/archive/b369267f7a9c860c5f043626c004588c41027906.tar.gz
+nix-build -A ocamlPackages.trace https://github.com/r-ryantm/nixpkgs/archive/69dd6370381b26ad786706d20b9af14ef0fa0633.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/b369267f7a9c860c5f043626c004588c41027906#ocamlPackages.trace
+nix build github:r-ryantm/nixpkgs/69dd6370381b26ad786706d20b9af14ef0fa0633#ocamlPackages.trace
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/3ma8i3bycm6lna6dz37avrwkhh3zd70b-ocaml5.3.0-trace-0.11
-ls -la /nix/store/3ma8i3bycm6lna6dz37avrwkhh3zd70b-ocaml5.3.0-trace-0.11/bin
+ls -la /nix/store/bqd77dsbd2b9zn93dlkpnn3wwxv7d94w-ocaml5.4.0-trace-0.12
+ls -la /nix/store/bqd77dsbd2b9zn93dlkpnn3wwxv7d94w-ocaml5.4.0-trace-0.12/bin
 ```
 ---
 
@@ -105,12 +105,12 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `b369267f7a9c860c5f043626c004588c41027906`
+Commit: `69dd6370381b26ad786706d20b9af14ef0fa0633`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 6 packages built:
 
 - ocamlPackages.dolmen_lsp
 - ocamlPackages.linol
@@ -118,12 +118,6 @@ Commit: `b369267f7a9c860c5f043626c004588c41027906`
 - ocamlPackages.linol-lwt
 - ocamlPackages.trace
 - ocamlPackages.trace-tef
-- ocamlPackages_latest.dolmen_lsp
-- ocamlPackages_latest.linol
-- ocamlPackages_latest.linol-eio
-- ocamlPackages_latest.linol-lwt
-- ocamlPackages_latest.trace
-- ocamlPackages_latest.trace-tef
 
 ---
 

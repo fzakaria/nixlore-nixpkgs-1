@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: allow the use of a token file
-Date: Fri, 27 Feb 2026 15:55:30 +0000
-Message-ID: <392769.c3973700329@nixpkgs.nixlore.dev>
-In-Reply-To: <392769@nixpkgs.nixlore.dev>
-References: <392769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-drops-miner: init at 0-unstable-2025-3-24
+Date: Sun, 01 Mar 2026 00:20:23 +0000
+Message-ID: <392653.c3978691377@nixpkgs.nixlore.dev>
+In-Reply-To: <392653@nixpkgs.nixlore.dev>
+References: <392653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769#issuecomment-3973700329
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392653#issuecomment-3978691377
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made #491792 which would also make it possible to hand over the token withoit it landing in the store when using flakes.
+could you update/rebase this PR to get new artifacts?
+
+Also, it's been a while and `15-unstable-2026-02-15` is available if you wanna bump

@@ -1,23 +1,27 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: winetricks: not working on WoW64 wine build, detection mechanism fails due to wrapper scripts
-Date: Sat, 21 Feb 2026 16:33:34 +0000
-Message-ID: <338367.c3939059219@nixpkgs.nixlore.dev>
-In-Reply-To: <338367@nixpkgs.nixlore.dev>
-References: <338367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quakejs: init at 0-unstable-2019-03-26
+Date: Sun, 01 Mar 2026 00:26:21 +0000
+Message-ID: <338177.rc2868058520@nixpkgs.nixlore.dev>
+In-Reply-To: <338177.patch.c00de7b2ac35@nixpkgs.nixlore.dev>
+References: <338177@nixpkgs.nixlore.dev> <338177.patch.c00de7b2ac35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338367#issuecomment-3939059219
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338177#discussion_r2868058520
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If you are looking for at least some way to run winetricks, you can download the latest winetricks. `wget "https://raw.githubusercontent.com/Winetricks/winetricks/master/src/winetricks"` And manually edit it in the **winetricks_get_file_arch() function** set `_W_ob_output="3e"` for x86_64
-> 
-> This is what I've been using:
-> 
-> ```
-> WINE_BIN=$(dirname $(readlink $(which wine)))/.wine /path/to/latest/winetricks
-> ```
+> diff --git a/nixos/modules/services/web-servers/quakejs.nix b/nixos/modules/services/web-servers/quakejs.nix
+> @@ -0,0 +1,213 @@
+> [...]
+> +        StateDirectory = [ "quakejs" ];
+> +        Type = "simple";
+> +        DynamicUser = true;
+> +      };
+> +      preStart = ''
+> +        mkdir -p /var/lib/quakejs/base/baseq3
+> +        cp ${pkgs.writeText "server.cfg" cfg.dedicated-server.extraConfig} /var/lib/quakejs/base/baseq3/server.cfg
+> +      '';
 
-Thanks! This worked for me when using the latest version of winetricks on unstable
+Please use tmpfiles for this instead.

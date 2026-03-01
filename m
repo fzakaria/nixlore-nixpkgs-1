@@ -1,17 +1,28 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] qt5: cross compile with a clean separation of build and host binaries
-Date: Tue, 10 Feb 2026 08:22:56 +0000
-Message-ID: <267311.c3876085620@nixpkgs.nixlore.dev>
-In-Reply-To: <267311@nixpkgs.nixlore.dev>
-References: <267311@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_martin:_0.9.1_=E2=86=92_1.4.0?=
+Date: Sun, 01 Mar 2026 14:59:20 +0000
+Message-ID: <267315.c3980173807@nixpkgs.nixlore.dev>
+In-Reply-To: <267315@nixpkgs.nixlore.dev>
+References: <267315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311#issuecomment-3876085620
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267315#issuecomment-3980173807
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also the checks are exploding on me for the second day: yesterday it was formatting that I can't get out of `nixfmt 1.2.0` locally and today it's some non-existing changes to the files I didn't touch. Could the latter be related to ` python3Packages` in commit messages?
+## `nixpkgs-review` result
 
-Hopefully these issues will be fixed by the time we reach to this PR again. Let's focus on #487372 in the meantime (I'm marking this one as a draft :pray:).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 267315`
+Commit: `24e8227d880c2e69509fc26ec4769b0111589477`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- martin
+- nixpkgs-manual

@@ -1,15 +1,20 @@
-From: "blokyk" <blokyk@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: fix usage of update-deps script without bwrap
-Date: Tue, 03 Feb 2026 13:42:16 +0000
-Message-ID: <418576.c3841407012@nixpkgs.nixlore.dev>
-In-Reply-To: <418576@nixpkgs.nixlore.dev>
-References: <418576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitfocus-companion: init at 4.3.4
+Date: Sun, 01 Mar 2026 05:07:47 +0000
+Message-ID: <418848.c3979117779@nixpkgs.nixlore.dev>
+In-Reply-To: <418848@nixpkgs.nixlore.dev>
+References: <418848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418576#issuecomment-3841407012
-X-GitHub-Login: blokyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#issuecomment-3979117779
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @dotlambda, I'm not author but I was wondering if you could re-review this since the commits have been rewritten? This bit me recently when debugging some gradle stuff, so it'd be great if it could be fixed since it's a very simple change :)
+Awesome!
+
+Two questions:
+
+1. Is this ready to merge at all? Is there anything outstanding?
+2. Is there a module for this? AIUI, this is a service that should be running all the time if you want it to manage your stream decks, right?

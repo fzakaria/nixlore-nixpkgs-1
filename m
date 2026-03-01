@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/upower: fix service not auto-starting
-Date: Sun, 01 Mar 2026 02:14:41 +0000
-Message-ID: <420045.rc2868218428@nixpkgs.nixlore.dev>
-In-Reply-To: <420045.patch.15fe436b5752@nixpkgs.nixlore.dev>
-References: <420045@nixpkgs.nixlore.dev> <420045.patch.15fe436b5752@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2026 10:11:54 +0000
+Message-ID: <420045.rc2868763162@nixpkgs.nixlore.dev>
+In-Reply-To: <420045.rc2868218428@nixpkgs.nixlore.dev>
+References: <420045@nixpkgs.nixlore.dev> <420045.rc2868218428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420045#discussion_r2868218428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420045#discussion_r2868763162
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,7 +19,9 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    systemd.services.upower.wantedBy = [ "graphical.target" ];
 
-```suggestion
-    systemd.services.upower.wantedBy = [ "default.target" ];
+The upstream systemd unit has:
+
 ```
-in case it is used headless for any reason
+[Install]
+WantedBy=graphical.target
+```

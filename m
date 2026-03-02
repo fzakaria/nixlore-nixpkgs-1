@@ -1,15 +1,17 @@
-From: "blemouzy" <blemouzy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] advance-touch: init at 1.0.2
-Date: Sun, 01 Mar 2026 10:08:03 +0000
-Message-ID: <418493.closed.1772359683@nixpkgs.nixlore.dev>
-In-Reply-To: <418493@nixpkgs.nixlore.dev>
-References: <418493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/karakeep: expose meilisearch dumpless upgrades
+Date: Mon, 02 Mar 2026 12:37:56 +0000
+Message-ID: <418146.c3984150864@nixpkgs.nixlore.dev>
+In-Reply-To: <418146@nixpkgs.nixlore.dev>
+References: <418146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418493
-X-GitHub-Login: blemouzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418146#issuecomment-3984150864
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2834

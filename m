@@ -1,15 +1,15 @@
-From: "lzszt" <lzszt@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbreak haskellPackages.monomer-hagrid
-Date: Wed, 14 Jan 2026 06:21:41 +0000
-Message-ID: <356936.closed.1768371701@nixpkgs.nixlore.dev>
-In-Reply-To: <356936@nixpkgs.nixlore.dev>
-References: <356936@nixpkgs.nixlore.dev>
+Subject: Re: Plasma + Microsoft Edge: install site as app - fails to launch "Could not find the program"
+Date: Mon, 02 Mar 2026 16:07:08 +0000
+Message-ID: <356815.closed.1772467628@nixpkgs.nixlore.dev>
+In-Reply-To: <356815@nixpkgs.nixlore.dev>
+References: <356815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356936
-X-GitHub-Login: lzszt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356815
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

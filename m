@@ -1,17 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/suricata: update default rule sources; add rule updater timer
-Date: Sun, 01 Mar 2026 09:27:24 +0000
-Message-ID: <396934.r3871781844@nixpkgs.nixlore.dev>
-In-Reply-To: <396934@nixpkgs.nixlore.dev>
-References: <396934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: ignore WireGuard interfaces
+Date: Mon, 02 Mar 2026 06:53:01 +0000
+Message-ID: <396836.r3874393379@nixpkgs.nixlore.dev>
+In-Reply-To: <396836@nixpkgs.nixlore.dev>
+References: <396836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396934#pullrequestreview-3871781844
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396836#pullrequestreview-3874393379
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+It makes sense to me. I tested with `nixosTests.wireguard` and `dhcpcd.tests`, everything looks good.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

@@ -1,29 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "neutralinsomniac" <neutralinsomniac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Mon, 23 Feb 2026 16:25:09 +0000
-Message-ID: <376299.rc2841794075@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.rc2838978045@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.rc2838978045@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crashdump: kexec unrecognized option on raspberry pi
+Date: Mon, 02 Mar 2026 01:57:31 +0000
+Message-ID: <376525.c3981595855@nixpkgs.nixlore.dev>
+In-Reply-To: <376525@nixpkgs.nixlore.dev>
+References: <376525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2841794075
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376525#issuecomment-3981595855
+X-GitHub-Login: neutralinsomniac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh b/pkgs/by-name/bu/bun/hooks/bun-config-hook.sh
-> @@ -0,0 +1,55 @@
-> [...]
-> +    echo "Configuring bun store"
-> +
-> +    HOME=$(mktemp -d)
-> +    BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-> +    export HOME BUN_INSTALL_CACHE_DIR
-> +
-> +    cp -Tr "$bunDepsCopy" "$BUN_INSTALL_CACHE_DIR"
-> +    chmod -R +w "$BUN_INSTALL_CACHE_DIR"
-
-> Which do you mean?
-
-https://matrix.to/#/!CTCrFzsBPYmDLmrja4:0upti.me/$3zxkPY-g4_kIsRKc3F8NLO1l5pkte495X4zPWYkvn2U?via=nixos.org&via=matrix.org&via=tchncs.de
+fwiw, I'm running into this issue as well

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "picarica" <picarica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixpkgs: merge lists inside config
-Date: Sun, 01 Mar 2026 02:11:03 +0000
-Message-ID: <368051.closed.1772331063@nixpkgs.nixlore.dev>
-In-Reply-To: <368051@nixpkgs.nixlore.dev>
-References: <368051@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] OneAPI Packages
+Date: Mon, 02 Mar 2026 13:03:52 +0000
+Message-ID: <367722.c3984275282@nixpkgs.nixlore.dev>
+In-Reply-To: <367722@nixpkgs.nixlore.dev>
+References: <367722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368051
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367722#issuecomment-3984275282
+X-GitHub-Login: picarica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+do you need help with testing/building pacakges? how can i contribute, i am running nixos 25.11 and have intel arc B580, i noticed lack of openai support, i was using gentoo before and i have some experience of writing ebuild packages.

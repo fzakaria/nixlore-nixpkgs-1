@@ -1,19 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gemstash: add `package` option
-Date: Sun, 01 Mar 2026 00:15:53 +0000
-Message-ID: <392135.r3870916422@nixpkgs.nixlore.dev>
-In-Reply-To: <392135@nixpkgs.nixlore.dev>
-References: <392135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/config/sysctl: set options from nested set, as they become available
+Date: Tue, 03 Mar 2026 15:15:36 +0000
+Message-ID: <392127.c3991732591@nixpkgs.nixlore.dev>
+In-Reply-To: <392127@nixpkgs.nixlore.dev>
+References: <392127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392135#pullrequestreview-3870916422
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392127#issuecomment-3991732591
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm!
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Rebased to resolve merge conflicts, updated.

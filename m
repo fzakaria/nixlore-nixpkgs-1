@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basicswap: init at 0.14.3
-Date: Tue, 06 Jan 2026 21:51:37 +0000
-Message-ID: <297134.rc2666409296@nixpkgs.nixlore.dev>
-In-Reply-To: <297134.patch.e49163e2aaad@nixpkgs.nixlore.dev>
-References: <297134@nixpkgs.nixlore.dev> <297134.patch.e49163e2aaad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Tue, 03 Mar 2026 04:26:18 +0000
+Message-ID: <297434.c3988577817@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297134#discussion_r2666409296
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-3988577817
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/basicswap/package.nix b/pkgs/by-name/ba/basicswap/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  ];
-> +
-> +  dependencies = with python3Packages; [
-> +    coincurve-anonswap
-> +    wheel
-> +    pyzmq
-> +    protobuf
-> +    sqlalchemy_1_4
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You have to use `python3Packages.overrideScope` instead.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6502

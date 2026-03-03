@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/xen: declarative `libxenlight`, part I
-Date: Sat, 07 Feb 2026 06:21:02 +0000
-Message-ID: <363388.closed.1770445262@nixpkgs.nixlore.dev>
-In-Reply-To: <363388@nixpkgs.nixlore.dev>
-References: <363388@nixpkgs.nixlore.dev>
+Subject: Re: Odoo 17 can't generate PDF for print in Manufacturing
+Date: Tue, 03 Mar 2026 12:21:49 +0000
+Message-ID: <363387.c3990659925@nixpkgs.nixlore.dev>
+In-Reply-To: <363387@nixpkgs.nixlore.dev>
+References: <363387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363388
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363387#issuecomment-3990659925
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Related: https://github.com/odoo/odoo/pull/200494

@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/config: correct hashedPasswordFile doc
-Date: Wed, 04 Mar 2026 00:58:49 +0000
-Message-ID: <403825.closed.1772585929@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 00:58:54 +0000
+Message-ID: <403825.reopened.1772585934@nixpkgs.nixlore.dev>
 In-Reply-To: <403825@nixpkgs.nixlore.dev>
 References: <403825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

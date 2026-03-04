@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcpat: init at 1.3.0
-Date: Sun, 01 Mar 2026 18:52:08 +0000
-Message-ID: <384907.c3980768834@nixpkgs.nixlore.dev>
-In-Reply-To: <384907@nixpkgs.nixlore.dev>
-References: <384907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
+Date: Wed, 04 Mar 2026 00:55:00 +0000
+Message-ID: <384728.rc2881240946@nixpkgs.nixlore.dev>
+In-Reply-To: <384728.rc2867957100@nixpkgs.nixlore.dev>
+References: <384728@nixpkgs.nixlore.dev> <384728.rc2867957100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384907#issuecomment-3980768834
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#discussion_r2881240946
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/xa/xash3d-fwgs/package.nix b/pkgs/by-name/xa/xash3d-fwgs/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "xash3d-fwgs";
+> +  version = "0-unstable-2026-02-25";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "FWGS";
+> +    repo = "xash3d-fwgs";
+> +    fetchSubmodules = true;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2832
+It would be nice to remove them to not accidental use them.

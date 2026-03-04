@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graalvm-ce: jdk detection fails for IDE's
-Date: Sat, 10 Jan 2026 21:17:09 +0000
-Message-ID: <347440.closed.1768079829@nixpkgs.nixlore.dev>
-In-Reply-To: <347440@nixpkgs.nixlore.dev>
-References: <347440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onlyoffice: add allowLocalConnections option
+Date: Wed, 04 Mar 2026 09:44:50 +0000
+Message-ID: <347209.c3996393436@nixpkgs.nixlore.dev>
+In-Reply-To: <347209@nixpkgs.nixlore.dev>
+References: <347209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347440
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347209#issuecomment-3996393436
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@bobberb Are you still working on this PR and will rebase it to be able to merge or do we need to open a new one based on yours?

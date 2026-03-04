@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
-Date: Wed, 04 Mar 2026 00:55:00 +0000
-Message-ID: <384728.rc2881240946@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 01:37:19 +0000
+Message-ID: <384728.rc2881347096@nixpkgs.nixlore.dev>
 In-Reply-To: <384728.rc2867957100@nixpkgs.nixlore.dev>
 References: <384728@nixpkgs.nixlore.dev> <384728.rc2867957100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#discussion_r2881240946
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#discussion_r2881347096
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "xash3d-fwgs";
 > +    fetchSubmodules = true;
 
-It would be nice to remove them to not accidental use them.
+Some of submodules actually are needed, but we can't clone partly them. So I've filtered out vendored libraries via `filterSourceWith`

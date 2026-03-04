@@ -1,13 +1,13 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
-Date: Wed, 04 Mar 2026 16:09:59 +0000
-Message-ID: <384728.rc2884687892@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2026 17:06:27 +0000
+Message-ID: <384728.rc2884999899@nixpkgs.nixlore.dev>
 In-Reply-To: <384728.rc2867957100@nixpkgs.nixlore.dev>
 References: <384728@nixpkgs.nixlore.dev> <384728.rc2867957100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#discussion_r2884687892
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#discussion_r2884999899
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "xash3d-fwgs";
 > +    fetchSubmodules = true;
 
-It looks like the eval CI does not like `filterSourceWith` for some reason. One alternative is to replace `fetchSubmodules` with `postCheckout` script that only fetches the necessary ones. This would also save some bandwidth. An example of this can be found in `rpcs3` package:
-
-https://github.com/NixOS/nixpkgs/blob/8c809a146a140c5c8806f13399592dbcb1bb5dc4/pkgs/by-name/rp/rpcs3/package.nix#L59-L64
+Yeah, that's working. Thanks!
+I also tried to replace `libbacktrace` with nix one, but the compilation was failed. So `libbacktrace` is still vendored

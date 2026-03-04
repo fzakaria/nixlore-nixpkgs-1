@@ -1,27 +1,27 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
-Date: Wed, 04 Mar 2026 01:37:19 +0000
-Message-ID: <384728.rc2881347096@nixpkgs.nixlore.dev>
-In-Reply-To: <384728.rc2867957100@nixpkgs.nixlore.dev>
-References: <384728@nixpkgs.nixlore.dev> <384728.rc2867957100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpat: init at 1.3.0
+Date: Wed, 04 Mar 2026 02:27:59 +0000
+Message-ID: <384907.rc2881460365@nixpkgs.nixlore.dev>
+In-Reply-To: <384907.patch.ba8ec9a36d0f@nixpkgs.nixlore.dev>
+References: <384907@nixpkgs.nixlore.dev> <384907.patch.ba8ec9a36d0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#discussion_r2881347096
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384907#discussion_r2881460365
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xa/xash3d-fwgs/package.nix b/pkgs/by-name/xa/xash3d-fwgs/package.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/by-name/mc/mcpat/package.nix b/pkgs/by-name/mc/mcpat/package.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +stdenv.mkDerivation {
-> +  pname = "xash3d-fwgs";
-> +  version = "0-unstable-2026-02-25";
+> +  + lib.optionalString (!stdenv.hostPlatform.isx86) ''
+> +    substituteInPlace mcpat.mk \
+> +      --replace-fail "-msse2 -mfpmath=sse" ""
+> +  '';
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "FWGS";
-> +    repo = "xash3d-fwgs";
-> +    fetchSubmodules = true;
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make -f makefile
 
-Some of submodules actually are needed, but we can't clone partly them. So I've filtered out vendored libraries via `filterSourceWith`
+Please use makeFlags to also preserve the default -j

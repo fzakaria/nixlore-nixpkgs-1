@@ -1,34 +1,20 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: guide for using `let in` vs `rec` vs `finalAttrs`
-Date: Thu, 05 Mar 2026 18:43:34 +0000
-Message-ID: <315337.c4006962718@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2026 21:26:33 +0000
+Message-ID: <315337.c4007899389@nixpkgs.nixlore.dev>
 In-Reply-To: <315337@nixpkgs.nixlore.dev>
 References: <315337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315337#issuecomment-4006962718
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315337#issuecomment-4007899389
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a made mind yet about to use `finalAttrs` over rec? Because I read some stuff about people are still not sure to A. use finalAttrs instead of rec and B. understanding there is `overrideAttrs` vs `override` on `finalAttrs`.
 
-Looking at some recently merged pull requests, I'd say that the way to go is to use `finalAttrs` instead of `rec`. 
+We should be cautious of encouraging blind use of one specific pattern, as each pattern has subtly semantic differences. Ideally, people should be selecting the right tool for the job; deciding whether to inherit the "current" value from the "local" fixpoint (`let` and `rec`) or react to the "final" override value (`finalAttrs` fixpoint).
 
-Here are some of the PRs I saw, all merged 2 weeks ago:
-1. https://github.com/NixOS/nixpkgs/pull/489110
-2. https://github.com/NixOS/nixpkgs/pull/493141
-3. https://github.com/NixOS/nixpkgs/pull/491660
+When supported, `finalAttrs` should be the go to, because reacting to overridden values is usually more useful and intuitive.
 
-The 3rd pull request was opened specifically because Lix now emits a warning when dynamic attrs are used in rec attrsets, like so:
-
-```nix
-rec {
-  # ...
-
-  ${if stdenv.isDarwin then "hardeningDisable" else null} = [ "format" ];
-}
-```
-
-I'm not sure how common this pattern is in nixpkgs...
+In cases where a "local" fixpoint is more appropriate, using `let  in` or `lib.fix` should be preferred over `rec`. Other than extremely trivial cases, perhaps. While `rec` is often most concise, it is often more confusing and it has similar footguns to `with`.

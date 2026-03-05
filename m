@@ -1,28 +1,27 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xash3d-fwgs: init at 0-unstable-2026-02-25
-Date: Wed, 04 Mar 2026 17:06:27 +0000
-Message-ID: <384728.rc2884999899@nixpkgs.nixlore.dev>
-In-Reply-To: <384728.rc2867957100@nixpkgs.nixlore.dev>
-References: <384728@nixpkgs.nixlore.dev> <384728.rc2867957100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpat: init at 1.3.0
+Date: Thu, 05 Mar 2026 06:10:42 +0000
+Message-ID: <384907.c4002493479@nixpkgs.nixlore.dev>
+In-Reply-To: <384907@nixpkgs.nixlore.dev>
+References: <384907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384728#discussion_r2884999899
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384907#issuecomment-4002493479
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xa/xash3d-fwgs/package.nix b/pkgs/by-name/xa/xash3d-fwgs/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  pname = "xash3d-fwgs";
-> +  version = "0-unstable-2026-02-25";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "FWGS";
-> +    repo = "xash3d-fwgs";
-> +    fetchSubmodules = true;
+## `nixpkgs-review` result
 
-Yeah, that's working. Thanks!
-I also tried to replace `libbacktrace` with nix one, but the compilation was failed. So `libbacktrace` is still vendored
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 384907`
+Commit: `ba8ec9a36d0f210d5aa1ec81ce18767a2a54f75d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcpat

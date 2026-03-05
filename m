@@ -1,17 +1,15 @@
-From: "mpleune-prattmiller" <mpleune-prattmiller@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: support NIX_SSL_CERT_FILE as an impureEnvVar
-Date: Thu, 12 Feb 2026 19:20:00 +0000
-Message-ID: <303307.c3892923400@nixpkgs.nixlore.dev>
-In-Reply-To: <303307@nixpkgs.nixlore.dev>
-References: <303307@nixpkgs.nixlore.dev>
+Subject: Re: plasma6 lock-screen: virtual keyboard not working
+Date: Thu, 05 Mar 2026 08:36:15 +0000
+Message-ID: <303526.c4003308635@nixpkgs.nixlore.dev>
+In-Reply-To: <303526@nixpkgs.nixlore.dev>
+References: <303526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303307#issuecomment-3892923400
-X-GitHub-Login: mpleune-prattmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303526#issuecomment-4003308635
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran down the whole rabbit hole here, after being confused why most packages built fine behind my corp internet, until finally I ran into ssl cert errors when I used fetchurl with an overridden src and fake hash. Suddenly, no `--insecure` is passed to curl, and instead of the normal "hey hash is wrong, here is what we got", you get a ssl error. I think fetchurl needs to be patched still to properly respect NIX_SSL_CERT_FILE when hashs are set with fakeHash.
-
-Putting this comment here before creating a full issue because it will be some time before I collect enough documentation to open a proper issue.
+I just tried the new plasma keyboard (selected as Virtual Keyboard instead of Maliit) of Plasma6 (with Wayland) and the on-screen keyboard still is not showing up on the initial login screen, when I click the button on the lower left. In the lock screen it is still showing up (like Maliit did).

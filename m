@@ -1,15 +1,15 @@
-From: "karlbeecken" <karlbeecken@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/invoiceplane: Don't force http with Caddy
-Date: Sun, 01 Mar 2026 10:55:51 +0000
-Message-ID: <371205.c3979743923@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2026 22:31:12 +0000
+Message-ID: <371205.merged.1772749872@nixpkgs.nixlore.dev>
 In-Reply-To: <371205@nixpkgs.nixlore.dev>
 References: <371205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371205#issuecomment-3979743923
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371205
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stumbled upon the same problem, really a strange decision – thanks for patching this!
+Merged into master as 8d709f66c3e0063a8419a7cc2a2be2b80fc91dc6.

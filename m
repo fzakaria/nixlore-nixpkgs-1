@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/suricata: update default rule sources; add rule updater timer
-Date: Sun, 08 Mar 2026 00:12:03 +0000
-Message-ID: <396934.reopened.1772928723@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2026 00:22:39 +0000
+Message-ID: <396934.merged.1772929359@nixpkgs.nixlore.dev>
 In-Reply-To: <396934@nixpkgs.nixlore.dev>
 References: <396934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as e1e3e457a1c685c76bb5df8439c243ea6ae36a3f.

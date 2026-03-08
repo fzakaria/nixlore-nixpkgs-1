@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "ziqolu-cmd" <ziqolu-cmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pony-corral: running `corral` exits with SIGILL
-Date: Tue, 24 Feb 2026 02:31:00 +0000
-Message-ID: <414174.closed.1771900260@nixpkgs.nixlore.dev>
-In-Reply-To: <414174@nixpkgs.nixlore.dev>
-References: <414174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wikiman: package sources
+Date: Sun, 08 Mar 2026 05:25:40 +0000
+Message-ID: <414346.c4018384790@nixpkgs.nixlore.dev>
+In-Reply-To: <414346@nixpkgs.nixlore.dev>
+References: <414346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414174
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414346#issuecomment-4018384790
+X-GitHub-Login: ziqolu-cmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Cook.

@@ -1,15 +1,15 @@
-From: "gui-wf" <gui-wf@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot sign in to Slack
-Date: Fri, 27 Feb 2026 15:48:57 +0000
-Message-ID: <301893.c3973668741@nixpkgs.nixlore.dev>
-In-Reply-To: <301893@nixpkgs.nixlore.dev>
-References: <301893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kicost: init at 1.1.18
+Date: Sun, 08 Mar 2026 13:10:05 +0000
+Message-ID: <301782.c4019025502@nixpkgs.nixlore.dev>
+In-Reply-To: <301782@nixpkgs.nixlore.dev>
+References: <301782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301893#issuecomment-3973668741
-X-GitHub-Login: gui-wf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301782#issuecomment-4019025502
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR with the systemic fix: https://github.com/NixOS/nixpkgs/pull/494847
+If I understand correctly, this pull request has not been processed for over a year. I will therefore close it.

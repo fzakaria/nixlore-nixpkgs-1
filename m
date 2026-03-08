@@ -1,77 +1,93 @@
-From: "bernborgess" <bernborgess@users.noreply.github.com>
+From: "brightprogrammer" <brightprogrammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix qt6 quick projects by also linking missing metatypes jsons
-Date: Thu, 29 Jan 2026 15:58:30 +0000
-Message-ID: <298345.c3818593024@nixpkgs.nixlore.dev>
-In-Reply-To: <298345@nixpkgs.nixlore.dev>
-References: <298345@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dynamorio
+Date: Sun, 08 Mar 2026 00:05:48 +0000
+Message-ID: <298415.c4017703543@nixpkgs.nixlore.dev>
+In-Reply-To: <298415@nixpkgs.nixlore.dev>
+References: <298415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298345#issuecomment-3818593024
-X-GitHub-Login: bernborgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298415#issuecomment-4017703543
+X-GitHub-Login: brightprogrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just another change that I had to make, inspired by [clearcmos](https://github.com/clearcmos/nixos/blob/main/shells/qt6-simc.nix)
+Hi! I've recently begun using NixOS, and I'm absolutely in love with it. I recently setup a project that uses DynamoRIO and I spent whole day today learning about flakes and how to add external packages in my nix dev shell. Here is the flake that I came  up with for a project that includes dynamorio.
 
 ```nix
 {
-  inputs.nixpkgs.url = "github:nixos/nixpkgs";
-
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+  };
   outputs =
     { self, nixpkgs }:
     let
-      pkgs = nixpkgs.legacyPackages.x86_64-linux;
-      qtEnv = pkgs.qt6.env "qt6-simc-${pkgs.qt6.qtbase.version}" [
-        # qt6.full has been removed. Please use individual packages instead.
-        # List of packages retrived from
-        # https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-6/default.nix
-        pkgs.qt6.qtbase
-        pkgs.qt6.qtwebengine
-        pkgs.qt6.qttools
-        pkgs.qt6.qtdeclarative
-        pkgs.qt6.qt5compat
-        pkgs.qt6.qtwebchannel
-        pkgs.qt6.qtpositioning
-      ];
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+
+      # For dynamic instrumentation
+      # At the time of writing this flake, dynamorio is not packaged in NixOS
+      dynamorio = pkgs.stdenv.mkDerivation {
+        name = "dynamorio";
+        version = "11.91";
+        src = pkgs.fetchFromGitHub {
+          owner = "DynamoRIO";
+          repo = "dynamorio";
+          rev = "475a52253907f47ffa321735f756e39b48decaad";
+          hash = "sha256-6zDkU4IeCFaZPPhxpw/XXJE45MuSmvpqGZY0YirlLkA=";
+          fetchSubmodules = true;
+        };
+        nativeBuildInputs = with pkgs; [
+          cmake
+          ninja
+          perl
+          makeWrapper
+        ];
+
+        buildInputs = with pkgs; [
+          zlib
+          libunwind
+          snappy
+          lz4
+          xxHash
+        ];
+        cmakeFlags = [
+          "-DCMAKE_BUILD_TYPE=Release"
+        ];
+
+        postInstall = ''
+          # Wrap drrun to pass -root so correct root path is selected
+          # By default drrun expects to be executed fromt the project root where it was actually built
+          # Or either it expects to have been installed through an official release package
+          # In this case it's none of that, but we must not forget my friend! WE ARE ON NIX!!
+          wrapProgram $out/bin64/drrun --add-flags "-root $out"
+
+          # A simple symbolic link to make all binaries available in PATH
+          # stdenv.mkDerivation expects all binaries to be in in $our/bin, but DynamoRIO installs at $out/bin64
+          ln -sv $out/bin64 $out/bin
+        '';
+      };
     in
     {
-      devShells.x86_64-linux.default = pkgs.mkShell {
-        buildInputs = with pkgs; [
-          qtEnv
-          qt6.qtbase
+      # make available dynamorio as a package in this flake
+      # can also add default package as this tool if we want later on
+      # the code for that will be much similar to that of dynamorio, except that src will be "."
+      packages.${system} = {
+        dynamorio = dynamorio;
+      };
 
-          cmake
-          gnumake
-          gcc
-          gdb
-
-          qtcreator
-
-          # this is for the shellhook portion
-          qt6.wrapQtAppsHook
-          makeWrapper
-          bashInteractive
-        ];
-        # set the environment variables that Qt apps expect
-        shellHook = ''
-          export QT_QPA_PLATFORM=wayland
-          bashdir=$(mktemp -d)
-          makeWrapper "$(type -p bash)" "$bashdir/bash" "''${qtWrapperArgs[@]}"
-          exec "$bashdir/bash"
-
-          echo "Entering Qt6 development environment"
-
-          # Set up Qt6 library paths for linking
-          export QT_PLUGIN_PATH="${qtEnv}/lib/qt-6/plugins"
-          export QML_IMPORT_PATH="${qtEnv}/lib/qt-6/qml"
-          export QT_QPA_PLATFORM_PLUGIN_PATH="${qtEnv}/lib/qt-6/plugins/platforms"
-
-          # Additional Qt6 library paths
-          export PKG_CONFIG_PATH="${qtEnv}/lib/pkgconfig:$PKG_CONFIG_PATH"
-        '';
+      # create a dev shell with all required packages
+      devShells.${system} = {
+        default = pkgs.mkShell {
+          packages = with pkgs; [
+            dynamorio
+            meson
+            ninja
+          ];
+        };
       };
     };
 }
 ```
-Note that without the QML_IMPORT_PATH the editor would always get confused over standard imports like "Window"
+
+I don't know whether the `dynamorio` part of the flake matches the standard followed in nixpkgs. I would absolutely love if I can get the `dynamorio` part only merged as a derivation  in nixpkgs so that it can me marked as added. Although the above code is only tested on `x86_64-linux` system, I think this can be a good start :-)

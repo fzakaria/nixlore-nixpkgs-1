@@ -1,17 +1,15 @@
-From: "bmrips" <bmrips@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bt-dualboot: init at 1.0.1
-Date: Wed, 25 Feb 2026 08:05:54 +0000
-Message-ID: <404468.c3957510709@nixpkgs.nixlore.dev>
-In-Reply-To: <404468@nixpkgs.nixlore.dev>
-References: <404468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests.openssh: write a test for CVE-2025-32728
+Date: Mon, 09 Mar 2026 08:29:20 +0000
+Message-ID: <404319.closed.1773044960@nixpkgs.nixlore.dev>
+In-Reply-To: <404319@nixpkgs.nixlore.dev>
+References: <404319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404468#issuecomment-3957510709
-X-GitHub-Login: bmrips
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404319
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The package is working, and I don't dual boot or use Windows that much, so I can't test the module But overall it seems good to me
-
-Thank you for your review! I have been running this module for more than a year and it works for me.
+Closed without merging.

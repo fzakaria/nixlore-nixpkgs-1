@@ -1,17 +1,15 @@
-From: "aMOPel" <aMOPel@users.noreply.github.com>
+From: "robertjakub" <robertjakub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Feat/build deno package
-Date: Thu, 19 Feb 2026 16:43:46 +0000
-Message-ID: <407434.c3928449306@nixpkgs.nixlore.dev>
-In-Reply-To: <407434@nixpkgs.nixlore.dev>
-References: <407434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-6_2: init at 6.2.5
+Date: Tue, 10 Mar 2026 21:31:47 +0000
+Message-ID: <407143.c4034604086@nixpkgs.nixlore.dev>
+In-Reply-To: <407143@nixpkgs.nixlore.dev>
+References: <407143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407434#issuecomment-3928449306
-X-GitHub-Login: aMOPel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407143#issuecomment-4034604086
+X-GitHub-Login: robertjakub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a separate repo for the `buildDenoPackage` now, since I don't expect the new PR to ever get merged into nixpkgs due to nobody reviewing my code.
-
-https://github.com/aMOPel/deno2nix
+this version will be EOL on April 28, 2026. I think, we can drop all previous versions.

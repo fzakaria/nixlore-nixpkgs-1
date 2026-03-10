@@ -1,13 +1,13 @@
-From: "wgordon17" <wgordon17@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jinja2-git-dir: init at 0.5.0
-Date: Tue, 10 Mar 2026 00:08:12 +0000
-Message-ID: <406748.rc2908584325@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2026 13:11:35 +0000
+Message-ID: <406748.rc2911649169@nixpkgs.nixlore.dev>
 In-Reply-To: <406748.rc2908218130@nixpkgs.nixlore.dev>
 References: <406748@nixpkgs.nixlore.dev> <406748.rc2908218130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406748#discussion_r2908584325
-X-GitHub-Login: wgordon17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406748#discussion_r2911649169
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # Tests require a git repo
 
-That's correct...if this package is installed in a place that's _not_ an existing git repository, then 2 of my tests would fail
+Hmmm, we normally try to avoid packaging personal projects. This one falls under that. You are the main developer and the project has 0 stars.
 
-- https://github.com/gordon-code/jinja2-git-dir/blob/main/tests/test_jinja2_git_dir.py#L18
-- https://github.com/gordon-code/jinja2-git-dir/blob/main/tests/test_jinja2_git_dir.py#L160
+So if I follow the guidelines told to me, I would need to reject the PR.

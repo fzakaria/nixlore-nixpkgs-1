@@ -1,15 +1,15 @@
-From: "jokatzke" <jokatzke@users.noreply.github.com>
+From: "robertjakub" <robertjakub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.dlib
-Date: Wed, 04 Mar 2026 08:47:10 +0000
-Message-ID: <424045.c3996110501@nixpkgs.nixlore.dev>
-In-Reply-To: <424045@nixpkgs.nixlore.dev>
-References: <424045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-6_3: init at 6.3.2
+Date: Tue, 10 Mar 2026 21:35:05 +0000
+Message-ID: <423783.c4034618718@nixpkgs.nixlore.dev>
+In-Reply-To: <423783@nixpkgs.nixlore.dev>
+References: <423783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424045#issuecomment-3996110501
-X-GitHub-Login: jokatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423783#issuecomment-4034618718
+X-GitHub-Login: robertjakub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer relevant; seems to be fixed in 25.11
+this version will be EOL on June 30, 2026.  can you upgrade to 6.3.10 (released 6 days ago)

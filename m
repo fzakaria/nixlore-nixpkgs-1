@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatus: 5.17.0 -> 5.18.1
-Date: Fri, 30 Jan 2026 22:44:51 +0000
-Message-ID: <414946.closed.1769813091@nixpkgs.nixlore.dev>
-In-Reply-To: <414946@nixpkgs.nixlore.dev>
-References: <414946@nixpkgs.nixlore.dev>
+Subject: Re: neocmakelsp: miss dependency cmake
+Date: Wed, 11 Mar 2026 20:42:52 +0000
+Message-ID: <414811.closed.1773261772@nixpkgs.nixlore.dev>
+In-Reply-To: <414811@nixpkgs.nixlore.dev>
+References: <414811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414946
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414811
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

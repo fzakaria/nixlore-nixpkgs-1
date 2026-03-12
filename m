@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing KDE Plasma 6 breaks existing GNOME installation
-Date: Sat, 20 Dec 2025 04:41:02 +0000
-Message-ID: <333747.closed.1766205662@nixpkgs.nixlore.dev>
-In-Reply-To: <333747@nixpkgs.nixlore.dev>
-References: <333747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: Support `system.nix` by default
+Date: Thu, 12 Mar 2026 15:11:59 +0000
+Message-ID: <333788.c4047545847@nixpkgs.nixlore.dev>
+In-Reply-To: <333788@nixpkgs.nixlore.dev>
+References: <333788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333747
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333788#issuecomment-4047545847
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm continuing this PR and #389487 (that also stalled) in #493229.

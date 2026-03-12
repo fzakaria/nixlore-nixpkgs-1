@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "robertjakub" <robertjakub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olm: add more information to `knownVulnerabilities`
-Date: Thu, 26 Feb 2026 00:05:27 +0000
-Message-ID: <336828.c3963012600@nixpkgs.nixlore.dev>
-In-Reply-To: <336828@nixpkgs.nixlore.dev>
-References: <336828@nixpkgs.nixlore.dev>
+Subject: Re: Graylog rootPasswordSha2 never works, no login possible
+Date: Thu, 12 Mar 2026 17:31:16 +0000
+Message-ID: <336972.c4048643356@nixpkgs.nixlore.dev>
+In-Reply-To: <336972@nixpkgs.nixlore.dev>
+References: <336972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336828#issuecomment-3963012600
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336972#issuecomment-4048643356
+X-GitHub-Login: robertjakub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/jitsi-meet-flagged-insecure/75653/4
+as mentioned in https://github.com/NixOS/nixpkgs/issues/336972#issuecomment-2308523054 - current implementation lacks the possibilty to pass secrets as files.

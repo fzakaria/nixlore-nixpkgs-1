@@ -1,15 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmware: baseImageSize -> virtualisation.diskSize
-Date: Thu, 26 Feb 2026 20:30:43 +0000
-Message-ID: <381216.merged.1772137843@nixpkgs.nixlore.dev>
-In-Reply-To: <381216@nixpkgs.nixlore.dev>
-References: <381216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_pgvecto-rs_0.3.0_=E2=86=92_0.4.0?=
+Date: Sat, 14 Mar 2026 15:05:23 +0000
+Message-ID: <381551.closed.1773500723@nixpkgs.nixlore.dev>
+In-Reply-To: <381551@nixpkgs.nixlore.dev>
+References: <381551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381216
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381551
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dbb691a220dace80d3da98214b6694d0d0605a3.
+Closed.

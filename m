@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "0xdsqr" <0xdsqr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neocmakelsp: miss dependency cmake
-Date: Wed, 11 Mar 2026 20:42:52 +0000
-Message-ID: <414811.closed.1773261772@nixpkgs.nixlore.dev>
-In-Reply-To: <414811@nixpkgs.nixlore.dev>
-References: <414811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs/build-support/node: add fetchBunDeps and bun build hooks
+Date: Sat, 14 Mar 2026 17:42:58 +0000
+Message-ID: <414837.closed.1773510178@nixpkgs.nixlore.dev>
+In-Reply-To: <414837@nixpkgs.nixlore.dev>
+References: <414837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414811
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414837
+X-GitHub-Login: 0xdsqr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.

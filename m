@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klassy: init at 6.4.breeze6.4.0
-Date: Thu, 15 Jan 2026 23:12:28 +0000
-Message-ID: <318772.merged.1768518748@nixpkgs.nixlore.dev>
-In-Reply-To: <318772@nixpkgs.nixlore.dev>
-References: <318772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iperf2 2.2.0 update
+Date: Sat, 14 Mar 2026 02:02:04 +0000
+Message-ID: <318618.c4059154163@nixpkgs.nixlore.dev>
+In-Reply-To: <318618@nixpkgs.nixlore.dev>
+References: <318618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318772
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318618#issuecomment-4059154163
+X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3ad931de83c1bd7d98840e5e6c8f50b327ea666.
+Closing: superseded by #378166 which has been merged.

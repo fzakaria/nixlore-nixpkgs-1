@@ -1,15 +1,15 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.buildEnv: support extending NIX_PYTHONPATH
-Date: Fri, 07 Nov 2025 08:40:31 +0000
-Message-ID: <261801.c3501318395@nixpkgs.nixlore.dev>
-In-Reply-To: <261801@nixpkgs.nixlore.dev>
-References: <261801@nixpkgs.nixlore.dev>
+Subject: Re: OpenTracing should be dropped
+Date: Sun, 15 Mar 2026 13:21:19 +0000
+Message-ID: <261927.c4062978311@nixpkgs.nixlore.dev>
+In-Reply-To: <261927@nixpkgs.nixlore.dev>
+References: <261927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261801#issuecomment-3501318395
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261927#issuecomment-4062978311
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conflicts solved. This is still relevant IMHO.
+I feel everything is now down thanks to https://github.com/NixOS/nixpkgs/pull/499983. The package is still in haskell, but https://github.com/NixOS/cabal2nix/pull/667 will fix this.

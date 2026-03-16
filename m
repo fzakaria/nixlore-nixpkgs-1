@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sledtool: init at 0.1.3
-Date: Sun, 08 Mar 2026 01:24:22 +0000
-Message-ID: <398402.merged.1772933062@nixpkgs.nixlore.dev>
-In-Reply-To: <398402@nixpkgs.nixlore.dev>
-References: <398402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] feat(node-packages): verdaccio
+Date: Mon, 16 Mar 2026 16:48:11 +0000
+Message-ID: <398441.r3955272080@nixpkgs.nixlore.dev>
+In-Reply-To: <398441@nixpkgs.nixlore.dev>
+References: <398441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398402
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398441#pullrequestreview-3955272080
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43bb63ae0475135c44caa94993c6e9475c491338.
+Approved.
+
+Reviewed-by: ibizaman <ibizaman@users.noreply.github.com>

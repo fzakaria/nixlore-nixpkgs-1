@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.specfile: init at 0.32.6
-Date: Fri, 13 Feb 2026 16:53:36 +0000
-Message-ID: <358631.closed.1771001616@nixpkgs.nixlore.dev>
-In-Reply-To: <358631@nixpkgs.nixlore.dev>
-References: <358631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] common-updater-scripts: update-source-version option to update SOURCE_DATE_EPOCH
+Date: Mon, 16 Mar 2026 14:14:54 +0000
+Message-ID: <358569.c4067976333@nixpkgs.nixlore.dev>
+In-Reply-To: <358569@nixpkgs.nixlore.dev>
+References: <358569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358631
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358569#issuecomment-4067976333
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing this up since it got pretty stale

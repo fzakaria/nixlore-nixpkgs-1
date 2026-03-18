@@ -1,15 +1,15 @@
-From: "PollastreGH" <PollastreGH@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtkhash: add support for caja, nautilus, nemo, thunar
-Date: Mon, 16 Feb 2026 23:04:48 +0000
-Message-ID: <322626.c3910872042@nixpkgs.nixlore.dev>
-In-Reply-To: <322626@nixpkgs.nixlore.dev>
-References: <322626@nixpkgs.nixlore.dev>
+Subject: Re: Package r8125 should not be marked broken
+Date: Wed, 18 Mar 2026 11:30:42 +0000
+Message-ID: <322855.closed.1773833442@nixpkgs.nixlore.dev>
+In-Reply-To: <322855@nixpkgs.nixlore.dev>
+References: <322855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322626#issuecomment-3910872042
-X-GitHub-Login: PollastreGH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322855
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be very greatly appreciated! Being able to have this built into the file-manager would be very convenient. ^_^
+Closed.

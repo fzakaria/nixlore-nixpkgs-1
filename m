@@ -1,15 +1,15 @@
-From: "korken89" <korken89@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-testing-small: 9.0-2025-02-21 -> 9.0-2026-01-08
-Date: Thu, 08 Jan 2026 12:47:08 +0000
-Message-ID: <280181.closed.1767876428@nixpkgs.nixlore.dev>
-In-Reply-To: <280181@nixpkgs.nixlore.dev>
-References: <280181@nixpkgs.nixlore.dev>
+Subject: Re: Make services.resolved.dnssec accept booleans
+Date: Thu, 19 Mar 2026 04:51:05 +0000
+Message-ID: <280550.closed.1773895865@nixpkgs.nixlore.dev>
+In-Reply-To: <280550@nixpkgs.nixlore.dev>
+References: <280550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280181
-X-GitHub-Login: korken89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280550
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

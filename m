@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixosTests.openssh: write a test for CVE-2025-32728
-Date: Mon, 09 Mar 2026 08:29:20 +0000
-Message-ID: <404319.closed.1773044960@nixpkgs.nixlore.dev>
-In-Reply-To: <404319@nixpkgs.nixlore.dev>
-References: <404319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suwayomi-server: refactor; suwayomi-webui: init at 20251230.01
+Date: Thu, 19 Mar 2026 19:09:13 +0000
+Message-ID: <404187.c4092649502@nixpkgs.nixlore.dev>
+In-Reply-To: <404187@nixpkgs.nixlore.dev>
+References: <404187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404319
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404187#issuecomment-4092649502
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Everything is fixed now. Really this time haha

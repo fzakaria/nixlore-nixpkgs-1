@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: systemd hardening in NixOS
-Date: Sat, 07 Feb 2026 17:59:22 +0000
-Message-ID: <377827.c3864985816@nixpkgs.nixlore.dev>
-In-Reply-To: <377827@nixpkgs.nixlore.dev>
-References: <377827@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pulumi
+Date: Sat, 21 Mar 2026 13:21:27 +0000
+Message-ID: <377789.c4103330920@nixpkgs.nixlore.dev>
+In-Reply-To: <377789@nixpkgs.nixlore.dev>
+References: <377789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377827#issuecomment-3864985816
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377789#issuecomment-4103330920
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really convinced that a default-deny option would make things more maintainable. It does reduce the boilerplate, but it hides what exactly is being done to the service, and most services need tailoring anyways. So, you ends up with a lot of settings anyway.
+`pulumi` now builds on hydra, including on `aarch64-linux` for channel `nixos-25.05`

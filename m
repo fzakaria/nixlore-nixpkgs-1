@@ -1,17 +1,15 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/headplane: init module, 0.6.1
-Date: Wed, 18 Mar 2026 14:09:59 +0000
-Message-ID: <398667.r3968135498@nixpkgs.nixlore.dev>
-In-Reply-To: <398667@nixpkgs.nixlore.dev>
-References: <398667@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security/wrappers: pam may fail if one of the security wrappers has incorrect capabilities set
+Date: Sun, 22 Mar 2026 21:20:28 +0000
+Message-ID: <398934.c4107009430@nixpkgs.nixlore.dev>
+In-Reply-To: <398934@nixpkgs.nixlore.dev>
+References: <398934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#pullrequestreview-3968135498
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398934#issuecomment-4107009430
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cheriimoya <cheriimoya@users.noreply.github.com>
+Just ran into this and was very confused why login was totally broken. Opened PR to add build-time verification https://github.com/NixOS/nixpkgs/pull/502310

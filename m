@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "happy-river" <happy-river@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] command-not-found: disable by default, simplify, document
-Date: Sat, 14 Mar 2026 14:57:30 +0000
-Message-ID: <416425.c4060675763@nixpkgs.nixlore.dev>
-In-Reply-To: <416425@nixpkgs.nixlore.dev>
-References: <416425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/virtualisation/linode-image: Refer to disks by label
+Date: Mon, 23 Mar 2026 19:28:44 +0000
+Message-ID: <416192.c4113167896@nixpkgs.nixlore.dev>
+In-Reply-To: <416192@nixpkgs.nixlore.dev>
+References: <416192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416425#issuecomment-4060675763
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416192#issuecomment-4113167896
+X-GitHub-Login: happy-river
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@illustris @cyntheticfox Can you please review this?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6551
+See also #495116.

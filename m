@@ -1,17 +1,15 @@
-From: "kappke" <kappke@users.noreply.github.com>
+From: "xhalo32" <xhalo32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tibia_10.90_=E2=86=9215.00.249ccc?=
-Date: Sat, 21 Mar 2026 11:08:30 +0000
-Message-ID: <407208.c4103103451@nixpkgs.nixlore.dev>
-In-Reply-To: <407208@nixpkgs.nixlore.dev>
-References: <407208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixiefairy: init at 0.2.5
+Date: Mon, 23 Mar 2026 23:04:01 +0000
+Message-ID: <407446.c4114276355@nixpkgs.nixlore.dev>
+In-Reply-To: <407446@nixpkgs.nixlore.dev>
+References: <407446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407208#issuecomment-4103103451
-X-GitHub-Login: kappke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407446#issuecomment-4114276355
+X-GitHub-Login: xhalo32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey! For those who are still looking for an easy way out, I made this simple Flake that runs the official binaries downloaded from CipSoft's website. 
-
-https://github.com/kappke/tibia-nix
+I guess this is not up to the standard required by nixpkgs. If someone finds this useful, feel free to reach out. Closing for now.

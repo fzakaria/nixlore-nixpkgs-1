@@ -1,15 +1,15 @@
-From: "remi-dupre" <remi-dupre@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dstask: 0.26 -> 0.27 & shell completion
-Date: Wed, 11 Mar 2026 10:07:56 +0000
-Message-ID: <388299.closed.1773223676@nixpkgs.nixlore.dev>
-In-Reply-To: <388299@nixpkgs.nixlore.dev>
-References: <388299@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: package failing with GCC 14
+Date: Tue, 24 Mar 2026 00:58:39 +0000
+Message-ID: <388196.closed.1774313919@nixpkgs.nixlore.dev>
+In-Reply-To: <388196@nixpkgs.nixlore.dev>
+References: <388196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388299
-X-GitHub-Login: remi-dupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388196
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

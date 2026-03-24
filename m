@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.luv: 0.5.12 -> 0.5.14
-Date: Thu, 26 Feb 2026 01:21:27 +0000
-Message-ID: <307255.closed.1772068887@nixpkgs.nixlore.dev>
-In-Reply-To: <307255@nixpkgs.nixlore.dev>
-References: <307255@nixpkgs.nixlore.dev>
+Subject: Re: protonvpn-gui: timeout
+Date: Tue, 24 Mar 2026 04:08:33 +0000
+Message-ID: <307462.c4115261024@nixpkgs.nixlore.dev>
+In-Reply-To: <307462@nixpkgs.nixlore.dev>
+References: <307462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307255
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-4115261024
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Setting `services.resolved.enable = false;` fixes the issue for me, but this is not a good permanent solution.
+Enabling resolved breaks it, even if `networking.networkmanager.dns = "systemd-resolved"` is set.

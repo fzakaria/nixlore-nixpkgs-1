@@ -1,27 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foldit: init at 52
-Date: Mon, 23 Mar 2026 03:33:44 +0000
-Message-ID: <390321.rc2972666142@nixpkgs.nixlore.dev>
-In-Reply-To: <390321.rc2971883497@nixpkgs.nixlore.dev>
-References: <390321@nixpkgs.nixlore.dev> <390321.rc2971883497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaiasky: init at 3.7.1
+Date: Tue, 24 Mar 2026 09:54:25 +0000
+Message-ID: <390356.rc2980340053@nixpkgs.nixlore.dev>
+In-Reply-To: <390356.rc2017489018@nixpkgs.nixlore.dev>
+References: <390356@nixpkgs.nixlore.dev> <390356.rc2017489018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390321#discussion_r2972666142
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390356#discussion_r2980340053
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foldit/package.nix b/pkgs/by-name/fo/foldit/package.nix
-> @@ -0,0 +1,202 @@
-> [...]
-> +
-> +  stdenv = stdenvNoCC;
-> +
-> +  hotUpdates = (lib.importJSON ./hot-updates.json).${stdenv.hostPlatform.system} or { };
-> +  versions = hotUpdates.versions or { };
-> +  version = builtins.toString versions.release_id or 0;
-> +  components = versions.components;
-> +  componentHashes = hotUpdates.hashes;
+> diff --git a/pkgs/by-name/ga/gaiasky/package.nix b/pkgs/by-name/ga/gaiasky/package.nix
 
-Alright. I think the correct way is to have `hotUpdates` with `or { }`, but `version` and `componentHashes` with `or throw`. I am marking the conversation as resolved.
+We have https://nixos.org/manual/nixpkgs/unstable/#gradle now. Can you give it a try?

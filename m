@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openra depends on insecure dotnet-runtime-wrapped-6.0.36
-Date: Mon, 23 Feb 2026 06:06:24 +0000
-Message-ID: <360335.closed.1771826784@nixpkgs.nixlore.dev>
-In-Reply-To: <360335@nixpkgs.nixlore.dev>
-References: <360335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warewulf: init at 4.5.8
+Date: Wed, 25 Mar 2026 21:36:49 +0000
+Message-ID: <360400.closed.1774474609@nixpkgs.nixlore.dev>
+In-Reply-To: <360400@nixpkgs.nixlore.dev>
+References: <360400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360335
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360400
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

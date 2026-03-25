@@ -1,13 +1,13 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "vaisriv" <vaisriv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linphone: Add LDAP support
-Date: Fri, 20 Mar 2026 11:39:36 +0000
-Message-ID: <418469.closed.1774006776@nixpkgs.nixlore.dev>
-In-Reply-To: <418469@nixpkgs.nixlore.dev>
-References: <418469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fastf1: init at 3.6.0
+Date: Wed, 25 Mar 2026 21:39:17 +0000
+Message-ID: <418309.closed.1774474757@nixpkgs.nixlore.dev>
+In-Reply-To: <418309@nixpkgs.nixlore.dev>
+References: <418309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418469
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418309
+X-GitHub-Login: vaisriv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "johnnywalker" <johnnywalker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support GZIP compressed EC2 user data
-Date: Tue, 24 Mar 2026 22:13:52 +0000
-Message-ID: <290336.closed.1774390432@nixpkgs.nixlore.dev>
-In-Reply-To: <290336@nixpkgs.nixlore.dev>
-References: <290336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/ec2-metadata-fetcher: decompress EC2 user data if compressed
+Date: Wed, 25 Mar 2026 02:50:32 +0000
+Message-ID: <290346.c4122769525@nixpkgs.nixlore.dev>
+In-Reply-To: <290346@nixpkgs.nixlore.dev>
+References: <290346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290336
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290346#issuecomment-4122769525
+X-GitHub-Login: johnnywalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks @philiptaron ! I like the support for additional compression types. Hopefully this will prevent some headaches for years to come!

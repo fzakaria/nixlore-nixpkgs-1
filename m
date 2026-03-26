@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rustic: Mount command not working
-Date: Thu, 12 Mar 2026 20:38:36 +0000
-Message-ID: <408706.closed.1773347916@nixpkgs.nixlore.dev>
-In-Reply-To: <408706@nixpkgs.nixlore.dev>
-References: <408706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomadnet: init alias
+Date: Thu, 26 Mar 2026 16:53:37 +0000
+Message-ID: <408761.closed.1774544017@nixpkgs.nixlore.dev>
+In-Reply-To: <408761@nixpkgs.nixlore.dev>
+References: <408761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408706
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408761
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

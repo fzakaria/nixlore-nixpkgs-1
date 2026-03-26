@@ -1,13 +1,13 @@
-From: "luleyleo" <luleyleo@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ory: 0.3.4 -> v1.1.0
-Date: Wed, 18 Mar 2026 17:22:54 +0000
-Message-ID: <403778.closed.1773854574@nixpkgs.nixlore.dev>
-In-Reply-To: <403778@nixpkgs.nixlore.dev>
-References: <403778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: Add enable option
+Date: Thu, 26 Mar 2026 08:15:55 +0000
+Message-ID: <403687.closed.1774512955@nixpkgs.nixlore.dev>
+In-Reply-To: <403687@nixpkgs.nixlore.dev>
+References: <403687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403778
-X-GitHub-Login: luleyleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403687
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

@@ -1,22 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: allow duplicated dependencies
-Date: Sat, 21 Feb 2026 18:29:25 +0000
-Message-ID: <387337.c3939212115@nixpkgs.nixlore.dev>
-In-Reply-To: <387337@nixpkgs.nixlore.dev>
-References: <387337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
+Date: Thu, 26 Mar 2026 10:37:21 +0000
+Message-ID: <387274.rc2993893616@nixpkgs.nixlore.dev>
+In-Reply-To: <387274.patch.c3fcdfde109b@nixpkgs.nixlore.dev>
+References: <387274@nixpkgs.nixlore.dev> <387274.patch.c3fcdfde109b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337#issuecomment-3939212115
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387274#discussion_r2993893616
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Holy... this actually got merged.
+> diff --git a/nixos/modules/services/matrix/matrix-authentication-service.nix b/nixos/modules/services/matrix/matrix-authentication-service.nix
+> @@ -0,0 +1,435 @@
+> [...]
+> +            type = types.str;
+> +            default = "";
+> +            description = ''
+> +              Corresponds to the server_name in the Synapse configuration file.
+> +            '';
+> +          };
+> +          matrix.secret = mkOption {
+> +            type = types.str;
 
-For the record: since this is not exactly backportable (in its current form), packages in stable still need to use the `$cargoDepsCopy/pname-version` instead of `$cargoDepsCopy/*/pname-version` in their patches. So look out for this when backporting changes in the touched packages.
-
-Also, packages that do patching to their lockfiles and also want to backport version updates probably have to carry the patches until 25.11 goes EOL.
-
-*I can imagine making a followup PR that adds a stable-branch-only flag to the fetcher that could opt in to the new behaviour on stable, too.
-But I'll not work on it unless there is a demand for it.*
+This should allow (and be defaulted to) `null`. With the current implementation, `secret` will be an empty string in the config and will override the value provided by `secret_path`, which will break the connection to synapse.

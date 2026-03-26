@@ -1,13 +1,13 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switcheroo: 2.2.0 -> 2.4.0
-Date: Mon, 23 Mar 2026 16:54:42 +0000
-Message-ID: <412046.closed.1774284882@nixpkgs.nixlore.dev>
-In-Reply-To: <412046@nixpkgs.nixlore.dev>
-References: <412046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] femtolisp: rename to streetlisp
+Date: Thu, 26 Mar 2026 16:53:37 +0000
+Message-ID: <411840.closed.1774544017@nixpkgs.nixlore.dev>
+In-Reply-To: <411840@nixpkgs.nixlore.dev>
+References: <411840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412046
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411840
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

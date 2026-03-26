@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing extra tools for Ark in Plasma 6
-Date: Tue, 11 Nov 2025 18:26:28 +0000
-Message-ID: <311240.c3518232330@nixpkgs.nixlore.dev>
-In-Reply-To: <311240@nixpkgs.nixlore.dev>
-References: <311240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.metaphlan: init at 4.1.0
+Date: Thu, 26 Mar 2026 08:53:10 +0000
+Message-ID: <311463.c4132786466@nixpkgs.nixlore.dev>
+In-Reply-To: <311463@nixpkgs.nixlore.dev>
+References: <311463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311240#issuecomment-3518232330
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463#issuecomment-4132786466
+X-GitHub-Login: artur-sannikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can just add those tools to `environment.systemPackages` and it'll work.
+@Pandapip1 any news?
+
+I'm planning to package MetaPlAn as a Python application, which seems more appropriate. This is not a development package like `pandas` but as standalone end-user application.

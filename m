@@ -1,21 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Include Haskell packages documentation only if documentation.doc.enable is set
-Date: Thu, 08 Jan 2026 20:06:56 +0000
-Message-ID: <316768.c3725555663@nixpkgs.nixlore.dev>
-In-Reply-To: <316768@nixpkgs.nixlore.dev>
-References: <316768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
+Date: Fri, 27 Mar 2026 13:01:16 +0000
+Message-ID: <317026.rc3000872510@nixpkgs.nixlore.dev>
+In-Reply-To: <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
+References: <317026@nixpkgs.nixlore.dev> <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316768#issuecomment-3725555663
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r3000872510
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ight, i wanted to file a ticket about the GHC wrapper and just realized your issue is already about it.
+> diff --git a/pkgs/by-name/in/install-grub-ng/src/builder/install.rs b/pkgs/by-name/in/install-grub-ng/src/builder/install.rs
 
-A couple of words on NixOS: `buildEnv`, which builds the system path, only accepts extra outputs to link, it doesn't filter out an output not supplied in `extraOutputsToInstall`. By default, NixOS links "man", "doc" and "info", but it doesn't filter out the rest. You always can explicitly install a `PACKAGE.doc` even with `documentation.doc.enable = false` (which adds "doc" to `environment.extraOutputsToInstall`).
-
-TLDR: your problem is that `ghc.withPackages` always installs documentation
-
-Possible solution: don't install compilers/interpreters globally, keep them in devshells only
+This needs the same adjustments as done to the perl script done in #495788.

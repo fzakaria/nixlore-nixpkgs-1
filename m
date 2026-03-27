@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samsung-unified-linux-driver_1_00_36: drop; samsung-unified-linux-driver_1_00_39: init at 1.00.39
-Date: Wed, 25 Mar 2026 21:36:24 +0000
-Message-ID: <388490.closed.1774474584@nixpkgs.nixlore.dev>
-In-Reply-To: <388490@nixpkgs.nixlore.dev>
-References: <388490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Fri, 27 Mar 2026 09:12:07 +0000
+Message-ID: <388463.c4141196081@nixpkgs.nixlore.dev>
+In-Reply-To: <388463@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388490
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-4141196081
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+closing since #500892 got merged

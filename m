@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/openvpn3: fix netcfg.systemd_resolved option
-Date: Thu, 26 Mar 2026 15:24:34 +0000
-Message-ID: <396940.rc2995796894@nixpkgs.nixlore.dev>
-In-Reply-To: <396940.patch.9dba89a9d0c8@nixpkgs.nixlore.dev>
-References: <396940@nixpkgs.nixlore.dev> <396940.patch.9dba89a9d0c8@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2026 10:51:59 +0000
+Message-ID: <396940.rc3000297927@nixpkgs.nixlore.dev>
+In-Reply-To: <396940.rc2995796894@nixpkgs.nixlore.dev>
+References: <396940@nixpkgs.nixlore.dev> <396940.rc2995796894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940#discussion_r2995796894
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940#discussion_r3000297927
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    openvscode-server = runTest ./openvscode-server.nix;
 > +  openvpn3 = handleTest ./openvpn3 { };
 
-New tests must use runTest
+Great! Fixed it

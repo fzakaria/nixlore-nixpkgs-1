@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Reputable2772" <Reputable2772@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cisco-secure-client: init at 5.1.6.103
-Date: Wed, 25 Mar 2026 21:36:10 +0000
-Message-ID: <390345.closed.1774474570@nixpkgs.nixlore.dev>
-In-Reply-To: <390345@nixpkgs.nixlore.dev>
-References: <390345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaiasky: init at 3.7.1
+Date: Fri, 27 Mar 2026 13:47:42 +0000
+Message-ID: <390356.rc3001110344@nixpkgs.nixlore.dev>
+In-Reply-To: <390356.rc2017489018@nixpkgs.nixlore.dev>
+References: <390356@nixpkgs.nixlore.dev> <390356.rc2017489018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390345
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390356#discussion_r3001110344
+X-GitHub-Login: Reputable2772
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ga/gaiasky/package.nix b/pkgs/by-name/ga/gaiasky/package.nix
+
+It is built from source now.

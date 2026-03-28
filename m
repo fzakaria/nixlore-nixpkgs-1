@@ -1,17 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "confusedalex" <confusedalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msp430-newlib: Fix building for platform
-Date: Sat, 28 Feb 2026 23:21:58 +0000
-Message-ID: <364557.c3978524401@nixpkgs.nixlore.dev>
-In-Reply-To: <364557@nixpkgs.nixlore.dev>
-References: <364557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ask-mai: init at 0.19.0
+Date: Sat, 28 Mar 2026 12:29:05 +0000
+Message-ID: <365024.closed.1774700945@nixpkgs.nixlore.dev>
+In-Reply-To: <365024@nixpkgs.nixlore.dev>
+References: <365024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364557#issuecomment-3978524401
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365024
+X-GitHub-Login: confusedalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think https://github.com/NixOS/nixpkgs/pull/482814 solves this if it was a problem
-
-Can we close it?
+Closed without merging.

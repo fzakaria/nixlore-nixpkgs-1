@@ -1,15 +1,17 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "undefined-moe" <undefined-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gemini-cli-nightly: init at 0.1.9-unstable-2025-07-08
-Date: Fri, 20 Mar 2026 23:34:08 +0000
-Message-ID: <423498.closed.1774049648@nixpkgs.nixlore.dev>
-In-Reply-To: <423498@nixpkgs.nixlore.dev>
-References: <423498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.27.2 -> 0.28.2
+Date: Sun, 29 Mar 2026 13:24:53 +0000
+Message-ID: <423375.r4026779116@nixpkgs.nixlore.dev>
+In-Reply-To: <423375@nixpkgs.nixlore.dev>
+References: <423375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423498
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423375#pullrequestreview-4026779116
+X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: undefined-moe <undefined-moe@users.noreply.github.com>

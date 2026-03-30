@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildImage: accept meta attribute
-Date: Sat, 28 Mar 2026 17:10:44 +0000
-Message-ID: <405516.closed.1774717844@nixpkgs.nixlore.dev>
-In-Reply-To: <405516@nixpkgs.nixlore.dev>
-References: <405516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libiscsi: 1.20.0 -> 1.20.3
+Date: Mon, 30 Mar 2026 06:30:33 +0000
+Message-ID: <405555.merged.1774852233@nixpkgs.nixlore.dev>
+In-Reply-To: <405555@nixpkgs.nixlore.dev>
+References: <405555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405516
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405555
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-nixos as 144befea2901f5b44df994316648e599d5aef111.

@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tclPackages.vectcl,tclPackages.tcl-opencl: init
-Date: Tue, 03 Mar 2026 14:42:51 +0000
-Message-ID: <379191.merged.1772548971@nixpkgs.nixlore.dev>
-In-Reply-To: <379191@nixpkgs.nixlore.dev>
-References: <379191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fex: init module
+Date: Mon, 30 Mar 2026 10:36:12 +0000
+Message-ID: <379544.rc3008954196@nixpkgs.nixlore.dev>
+In-Reply-To: <379544.patch.d351564da017@nixpkgs.nixlore.dev>
+References: <379544@nixpkgs.nixlore.dev> <379544.patch.d351564da017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379191
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379544#discussion_r3008954196
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56fb60f423ff54aa948973d69d7100848931c1da.
+> diff --git a/nixos/modules/virtualisation/fex.nix b/nixos/modules/virtualisation/fex.nix
+> @@ -0,0 +1,337 @@
+> +{ config, pkgs, lib, utils, ... }:
+
+No NixOS VM test, new modules that touch `boot.binfmt.registrations` and `nix.settings` should have a test in `nixos/tests/`

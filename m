@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclPackages.tcl-lmdb: init at 0.5.0
-Date: Tue, 03 Mar 2026 13:30:30 +0000
-Message-ID: <403399.merged.1772544630@nixpkgs.nixlore.dev>
-In-Reply-To: <403399@nixpkgs.nixlore.dev>
-References: <403399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add nodePackages.openapi-typescript
+Date: Mon, 30 Mar 2026 01:29:48 +0000
+Message-ID: <403154.c4151585391@nixpkgs.nixlore.dev>
+In-Reply-To: <403154@nixpkgs.nixlore.dev>
+References: <403154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403399
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403154#issuecomment-4151585391
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85793c2d6082df6cc5594571bb855c6d5530f231.
+nodePackages has been removed, if you are interested in still contributing this package, please consult the documentation linked above.

@@ -1,19 +1,19 @@
-From: "chessai-ar" <chessai-ar@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lib/make-disk-image.nix: fix to reserve correct number of inodes
-Date: Tue, 10 Mar 2026 19:51:34 +0000
-Message-ID: <295874.c4034036031@nixpkgs.nixlore.dev>
-In-Reply-To: <295874@nixpkgs.nixlore.dev>
-References: <295874@nixpkgs.nixlore.dev>
+Subject: Re: `meta.position` specification is not overridable via `<pkg>.overrideAttrs` overriding
+Date: Mon, 30 Mar 2026 17:52:33 +0000
+Message-ID: <295907.c4156973008@nixpkgs.nixlore.dev>
+In-Reply-To: <295907@nixpkgs.nixlore.dev>
+References: <295907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295874#issuecomment-4034036031
-X-GitHub-Login: chessai-ar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295907#issuecomment-4156973008
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I updated your work [here](https://github.com/awakesecurity/nixpkgs/pull/280/changes), tested it, and it works for my use case
-> 
-> Thanks @chessai-ar for catching this. I updated the PR with your changes (with some minor rephrasing in comments/logging for consistency, hope you don't mind).
+I think this can be closed because overriding `pos` is the answer, right?
 
-Awesome, yeah! I like your logging better. Would love if this got merged.
+To be honest, I think we should've used `pos` from the start instead of `meta.position`. It is just something that I don't think should be put in `meta`. Also `meta.mainProgram` should also not be put in `meta`.
+
+And the attr pos of `meta.maintainers` may be a better default value of `pos`?

@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stats: build from source
-Date: Mon, 30 Mar 2026 05:20:50 +0000
-Message-ID: <333546.rc3007597364@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 05:59:50 +0000
+Message-ID: <333546.rc3007713543@nixpkgs.nixlore.dev>
 In-Reply-To: <333546.rc3006827290@nixpkgs.nixlore.dev>
 References: <333546@nixpkgs.nixlore.dev> <333546.rc3006827290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333546#discussion_r3007597364
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333546#discussion_r3007713543
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Flatten nested xcassets groups (actool reimplementation doesn't handle subdirectories)
 
-Thanks a lot!
+Merged now

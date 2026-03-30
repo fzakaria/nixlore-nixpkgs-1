@@ -1,15 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `security.acme` requires too strict assertions.
-Date: Mon, 16 Feb 2026 18:18:47 +0000
-Message-ID: <370825.c3909907667@nixpkgs.nixlore.dev>
-In-Reply-To: <370825@nixpkgs.nixlore.dev>
-References: <370825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdfposter: drop dependency on pypdf2
+Date: Mon, 30 Mar 2026 06:51:25 +0000
+Message-ID: <370757.c4152687747@nixpkgs.nixlore.dev>
+In-Reply-To: <370757@nixpkgs.nixlore.dev>
+References: <370757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370825#issuecomment-3909907667
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370757#issuecomment-4152687747
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, sorry I have been AWOL. @mweinelt has covered this in #489983 🙂
+reolved by https://github.com/NixOS/nixpkgs/pull/504658

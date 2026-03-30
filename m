@@ -1,47 +1,45 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/i18n: LANGUAGE is not processed properly
-Date: Sun, 29 Mar 2026 23:26:45 +0000
-Message-ID: <409306.c4151305317@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2026 16:06:47 +0000
+Message-ID: <409306.c4156212004@nixpkgs.nixlore.dev>
 In-Reply-To: <409306@nixpkgs.nixlore.dev>
 References: <409306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409306#issuecomment-4151305317
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409306#issuecomment-4156212004
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened #504742 and then closed it as not planned after [a comment](https://github.com/NixOS/nixpkgs/issues/504742#issuecomment-4151005845) from @0n-s and as a duplicate (somewhat) of this issue
+> I do not know to which extent does `LANGUAGE` not rely on any installed locale,
 
-I came to the same conclusion of @gravndal :
-> `LANGUAGE` really can't be trivially parsed into a list of valid locales. Even if you write some function that's a perfect one-to-one match with gettext's behaviour, you also need to encode historic data about locales that have at some point been renamed (however rare that is)
+According to my observations (e.g. the GNOME Settings example I provided in my comment, try it yourself!) and my knowledge of the purviews of both gettext and libc in program localization, gettext doesn't depend on locales at all unless we're talking about non-universal charsets, which I'll write about in a moment.
 
-However, I think it is a reasonable implementation.
+[Gettext docs on LANGUAGE](https://www.gnu.org/software/gettext/manual/html_node/The-LANGUAGE-variable.html) state that LANG needs to be set for other system libraries to localize properly. To understand why they say this, we need to understand what gettext does, and what libc locales do:
 
-I'm thinking of making it parse the `LANGUAGE` value and to install for each, if valid, every locales that could be matched as per https://www.gnu.org/software/gettext/manual/html_node/The-LANGUAGE-variable.html, which would mean in my understanding at maximum all whose prefix match (i.e. `i18n.extraLocaleSettings.LANGUAGE = "en:fr"` would install `en_*` and `fr_*`)
+- gettext performs translation of program strings, e.g. "Sticky Keys" becomes "Touches rémanentes". It does this through gettext files (usually called NLS) installed with the program.
+- locales perform aspects like localizing time and date formats, telephone numbers, names, and so on. See [**locale(7)**](https://man7.org/linux/man-pages/man7/locale.7.html) to understand their entire purview. The only thing there that might matter is that the locale specifies what "yes" and "no" are in the respective language.
 
-The alternative to installing `en_*` and `fr_*` would be to actually call `gettext` with each parsed element and determine which exact locale it expects
+Basically, the gettext docs tell you to set LANG so e.g. your time format is 12-hour in the US locale. But that's not a necessity at all. If you live in the US and want addresses and time formats localized to what they would be there, while having your programs be in Bulgarian, then that works perfectly fine, even if you don't have a Bulgarian locale. If this doesn't make sense to you, read the above bullet points again.
 
-This implementation could also share parts with a warning mechanism which would raise a warning if the algorithm couldn't match any locale with one or more of the parsed `LANGUAGE` value
+gettext explains a lot of this in more detail [here](https://www.gnu.org/software/gettext/manual/gettext.html#Aspects), but there's a couple of issues with it that make it a bit too surgical for the vast majority of people (again, virtually nobody has to care about charsets in the context of localization any more, among other things…). I've mostly summarized the relevant aspects above.
 
-If accepted, I could reopen #504742
+Conclusion being: the present situation is fine. I mostly wrote this out to clarify all the details to those who might be unsure of that.
 
----
+Now, the charset. Unless you use a non-Unicode locale charset, you can stop reading; I predict this will be of use to precisely 0 people. [This](https://www.gnu.org/software/gettext/manual/html_node/Charset-conversion.html) says that gettext will convert the translated messages from their source encoding (basically always UTF-8) to the encoding of your LC\_CTYPE. Sometimes this is impossible. You can't recode e.g. Bulgarian into Latin-1. But this goes well beyond gettext. Every program that depends on iconv to the current locale needs that to not be misconfigured, and it's not really a good idea to tie that to gettext.
 
-However, https://github.com/NixOS/nixpkgs/issues/504742#issuecomment-4151005845 from @0n-s :
-
-> LANGUAGE, strictly speaking, doesn't have anything to do with locales (as in, the locale functionality of the C library). It is used by the gettext library to specify languages, but it works perfectly well without it since it doesn't depend on having the locale available in the C library.
+> but if it doesn't in any case, then my suggestion is pointless and the current implementation is good as is **but** `extraLocaleSettings.documentation` :
 > 
-> E.g. if you are on GNOME, you can open a Czech-translated version of Settings, regardless of whether you have a Czech locale installed, like so:
-> ```
-> LANGUAGE='cs:en_GB:en_US' gnome-control-center
-> ```
+> [nixpkgs/nixos/modules/config/i18n.nix](https://github.com/NixOS/nixpkgs/blob/7a71fd422935cf6ea2b302b6056bce67c4d55cc8/nixos/modules/config/i18n.nix#L100-L104)
 > 
-> In the previous discussion on this I mentioned that a matching locale for LC\_CTYPE must be provided, but that was just me misreading gettext docs.
+> Lines 100 to 104 in [7a71fd4](/NixOS/nixpkgs/commit/7a71fd422935cf6ea2b302b6056bce67c4d55cc8)
+>            Note that if the [`LANGUAGE` 
+>            key](https://www.gnu.org/software/gettext/manual/html_node/The-LANGUAGE-variable.html) 
+>            is used in this option, it is ignored when computing the locales 
+>            required to be installed, because the possible values of this key are 
+>            more diverse and flexible then the others. 
+> 
+> Would benefit from a precision
 
-I do not know to which extent does `LANGUAGE` not rely on any installed locale, but if it doesn't in any case, then my suggestion is pointless and the current implementation is good as is **but** `extraLocaleSettings.documentation` :
-
-https://github.com/NixOS/nixpkgs/blob/7a71fd422935cf6ea2b302b6056bce67c4d55cc8/nixos/modules/config/i18n.nix#L100-L104
-
-Would benefit from a precision
+I would like to agree, but I'm not sure how much that could be done without having to reiterate all the info in my explanation above, and it's probably better to improve the upstream gettext docs and link to that instead. But if anyone wants to do that, I will say: the present comment is incomplete, not wrong. Indeed, LANGUAGE can be things for which no locale exists, like en@shaw.

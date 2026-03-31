@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/openrazer: allow to configure packages
-Date: Tue, 31 Mar 2026 16:06:56 +0000
-Message-ID: <394300.rc3016884579@nixpkgs.nixlore.dev>
-In-Reply-To: <394300.patch.31ee0ef9843e@nixpkgs.nixlore.dev>
-References: <394300@nixpkgs.nixlore.dev> <394300.patch.31ee0ef9843e@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2026 19:25:17 +0000
+Message-ID: <394300.rc3017876194@nixpkgs.nixlore.dev>
+In-Reply-To: <394300.rc3016884579@nixpkgs.nixlore.dev>
+References: <394300@nixpkgs.nixlore.dev> <394300.rc3016884579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394300#discussion_r3016884579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394300#discussion_r3017876194
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            config.boot.kernelPackages.openrazer
 > +          '';
 
-```suggestion
-          defaultText = lib.literalExpression "config.boot.kernelPackages.openrazer";
-```
+What's the motivation behind this suggestion?

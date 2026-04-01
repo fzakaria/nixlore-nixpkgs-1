@@ -1,18 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MadeInShineA" <MadeInShineA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add support for soft-reboot
-Date: Sun, 18 Jan 2026 12:28:15 +0000
-Message-ID: <309911.c3765239698@nixpkgs.nixlore.dev>
-In-Reply-To: <309911@nixpkgs.nixlore.dev>
-References: <309911@nixpkgs.nixlore.dev>
+Subject: Re: Zed Editor package can't use language servers
+Date: Wed, 01 Apr 2026 22:28:02 +0000
+Message-ID: <309662.c4173333509@nixpkgs.nixlore.dev>
+In-Reply-To: <309662@nixpkgs.nixlore.dev>
+References: <309662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309911#issuecomment-3765239698
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309662#issuecomment-4173333509
+X-GitHub-Login: MadeInShineA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is missing for this to move forward?
+> @yatesco just read the thread. I've posted a config that worked both before and after that PR if you have a flake.nix for your project that provides rust-analyzer. (essentially by running `nix develop` as part of the r-a command)
 
-1. the old perl implementation of switch-to-configuration is replaced with a rust implementation
-2. lack of integration tests
+Which thread are speaking about ? 
+
+I also have the issue that starting zed from inside my direnv nix shell works fine, but opening the zed editor itself and have it itself open the workspace doesn't give it access to my nix shell lsps

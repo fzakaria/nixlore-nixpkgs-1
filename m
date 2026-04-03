@@ -1,794 +1,327 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] lib.attrsets: add helpers for nested attribute sets
-Date: Fri, 03 Apr 2026 16:53:29 +0000
-Message-ID: <506343.patch.0905f0a1c103@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] lib: add module system extensions for contracts
+Date: Fri, 03 Apr 2026 16:53:30 +0000
+Message-ID: <506343.patch.ced954a53cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/0905f0a1c103ab73a992fda1b2ff36e2b67710d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/ced954a53cd3a3983d8d0dae11b21e9ba25e5b10
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `lib.types.nestedAttrsOf`, as a nested attribute set of a given type.
+Adds module system helper functions intended to facilitate contracts:
 
-Further add functions in `lib.attrsets` to process values of this type:
+- `lib.evalOption`: evaluate config in the context of an option,
+  which allows using the type checks (and calculated options) of the
+  module system as a function, e.g. for use in `lib`.
 
-- `isNestedAttrsLeaf`
-- `mapNestedAttrsWith`
-- `mapNestedAttrs'`
-- `concatMapNestedAttrsWith`
-- `concatMapNestedAttrs'`
+Further adds two functions intended to facilitate extending submodule options/types,
+so as to resolve contracts' challenge of deduplicating
+types that may differ largely in overriding `default` values.
 
-Note that recursion over this type may either require all or any of the
-leaf types to be present.
-
-While this type and its helpers are generic in function,
-these will later be used for abstracting overc
-variable-depth nested attrsets used in name-spacing for contract instances.
-In that particular use-case, we may only presume for
-part of the leaf type's keys to be present.
+- `lib.extendOption`: extend a submodule option with overrides
+- `lib.extendSubmodule`: extend a submodule type with overrides
 
 Signed-off-by: cinereal <cinereal@riseup.net>
 ---
- lib/attrsets.nix                              | 219 ++++++++++++++++++
- lib/default.nix                               |   5 +
- lib/modules.nix                               |  43 ++++
- lib/tests/misc.nix                            | 210 +++++++++++++++++
- lib/tests/modules.sh                          |   5 +
- .../declare-nested-attrs-misshapen.nix        |  22 ++
- .../modules/declare-nested-attrs-unsound.nix  |  17 ++
- lib/tests/modules/declare-nested-attrs.nix    |  16 ++
- lib/tests/modules/types.nix                   |   1 +
- lib/types.nix                                 |  99 ++++++++
- 10 files changed, 637 insertions(+)
- create mode 100644 lib/tests/modules/declare-nested-attrs-misshapen.nix
- create mode 100644 lib/tests/modules/declare-nested-attrs-unsound.nix
- create mode 100644 lib/tests/modules/declare-nested-attrs.nix
+ lib/default.nix                       |   3 +
+ lib/modules.nix                       | 150 ++++++++++++++++++++++++++
+ lib/tests/modules.sh                  |   4 +
+ lib/tests/modules/evalOption.nix      |  29 +++++
+ lib/tests/modules/extendOption.nix    |  21 ++++
+ lib/tests/modules/extendSubmodule.nix |  21 ++++
+ 6 files changed, 228 insertions(+)
+ create mode 100644 lib/tests/modules/evalOption.nix
+ create mode 100644 lib/tests/modules/extendOption.nix
+ create mode 100644 lib/tests/modules/extendSubmodule.nix
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 989e21157113..7501b4817df2 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -2261,4 +2261,223 @@ rec {
-       ) intersection;
-     in
-     (x // y) // mask;
-+
-+  /**
-+    Determine whether a value is a leaf node when traversing a `nestedAttrsOf elemType` structure.
-+
-+    `isNestedAttrsLeaf :: ((String -> Bool) -> [String] -> Bool) -> OptionType -> Any -> Bool`
-+
-+    For scalar element types (e.g. `int`, `str`), uses the type's `.check`.
-+    For submodule types, given their native type check works only after merge,
-+    instead check key presence, controlled by `predicate` (`lib.any` or `lib.all`)
-+    depending on whether the element submodule should allow additional keys.
-+
-+    # Inputs
-+
-+    `predicate`
-+
-+    : 1\. A predicate combinator: `lib.any` treats a value as a leaf if *any* key matches a declared option; `lib.all` requires *all* keys to match
-+
-+    `elemType`
-+
-+    : 2\. The element option type of the `nestedAttrsOf` structure
-+
-+    `v`
-+
-+    : 3\. The value to test
-+
-+    # Example
-+
-+    ```nix
-+    let
-+      elementType = types.submodule { options.result = mkOption { type = types.int; }; };
-+    in
-+      isNestedAttrsLeaf lib.any elementType { result = 1; }
-+      # => true
-+      isNestedAttrsLeaf lib.any elementType { a.b = { result = 1; }; }
-+      # => false (intermediate attrset, no key matches "result")
-+    ```
-+  */
-+  isNestedAttrsLeaf =
-+    predicate: elemType: v:
-+    let
-+      # Top-level option names of the element type, used to detect leaves.
-+      # Mirrors the heuristic in `nestedAttrsOf.merge`.
-+      elemOptAttrs = elemType.getSubOptions [ ];
-+    in
-+    if elemOptAttrs == { } then
-+      elemType.check v
-+    else
-+      lib.isAttrs v && predicate (k: elemOptAttrs ? ${k}) (lib.attrNames v);
-+
-+  /**
-+    Map a function over all leaves in a `nestedAttrsOf` structure.
-+
-+    `mapNestedAttrsWith :: ((String -> Bool) -> [String] -> Bool) -> nestedAttrsOf a -> (a -> b) -> nestedAttrsOf a -> nestedAttrsOf b`
-+
-+    Traverses the nested attribute set recursively, applying `fn` only at leaf
-+    values as determined by `isNestedAttrsLeaf predicate`. Intermediate attrset
-+    nodes are preserved as-is in the output structure.
-+
-+    # Inputs
-+
-+    `predicate`
-+
-+    : 1\. Leaf-detection combinator: `lib.any` or `lib.all`
-+
-+    `type`
-+
-+    : 2\. A `nestedAttrsOf` option type whose element type identifies leaves
-+
-+    `fn`
-+
-+    : 3\. Function applied to each leaf value
-+
-+    `value`
-+
-+    : 4\. The nested attribute set (or leaf) to traverse
-+
-+    # Example
-+
-+    ```nix
-+    mapNestedAttrsWith lib.any (types.nestedAttrsOf types.int) (x: x * 2) { a.b = 1; a.c = 3; d = 5; }
-+    # => { a.b = 2; a.c = 6; d = 10; }
-+    ```
-+  */
-+  mapNestedAttrsWith =
-+    predicate:
-+    let
-+      recurse =
-+        type: fn: value:
-+        if isNestedAttrsLeaf predicate type.nestedTypes.elemType value then
-+          fn value
-+        else
-+          mapAttrs (_: recurse type fn) value;
-+    in
-+    recurse;
-+
-+  /**
-+    Map a function over all leaves in a `nestedAttrsOf` structure, preserving the structure.
-+
-+    `mapNestedAttrs' :: nestedAttrsOf a -> (a -> b) -> nestedAttrsOf a -> nestedAttrsOf b`
-+
-+    Traverses the nested attribute set recursively,
-+    applying `fn` only at leaf values.
-+    Intermediate attrset nodes are preserved as-is.
-+    For submodule element types allowing additional keys,
-+    while presuming no key of the nestred attrset structure is contained in the element submodule type.
-+
-+    # Inputs
-+
-+    `type`
-+
-+    : 1\. A `nestedAttrsOf` option type whose element type identifies leaves
-+
-+    `fn`
-+
-+    : 2\. Function applied to each leaf value; result replaces the leaf in the output
-+
-+    `value`
-+
-+    : 3\. The nested attribute set to traverse
-+
-+    # Example
-+
-+    ```nix
-+    mapNestedAttrs' (types.nestedAttrsOf types.int) (x: x * 2) { a.b = 1; a.c = 3; d = 5; }
-+    # => { a.b = 2; a.c = 6; d = 10; }
-+    ```
-+  */
-+  mapNestedAttrs' = mapNestedAttrsWith lib.any;
-+
-+  /**
-+    Like `concatMapNestedAttrs'`, but with a configurable leaf-detection predicate.
-+
-+    `concatMapNestedAttrsWith :: ((String -> Bool) -> [String] -> Bool) -> nestedAttrsOf elemType -> ([String] -> elemType -> AttrSet b) -> nestedAttrsOf elemType -> AttrSet b`
-+
-+    The `predicate` argument controls how submodule-typed leaves are detected from
-+    intermediate namespace attrsets: pass `lib.any` (used by `concatMapNestedAttrs'`)
-+    to treat a value as a leaf if *any* of its keys is a declared option of the element
-+    type, or `lib.all` to require *all* keys to match.
-+
-+    # Inputs
-+
-+    `predicate`
-+
-+    : 1\. Leaf-detection combinator: `lib.any` or `lib.all`
-+
-+    `type`
-+
-+    : 2\. A `nestedAttrsOf` option type whose element type identifies leaves
-+
-+    `fn`
-+
-+    : 3\. Function called at each leaf: receives the path (list of strings) and leaf value, returns an attrset
-+
-+    `attrs`
-+
-+    : 4\. The nested attribute set to traverse
-+
-+    # Example
-+
-+    ```nix
-+    concatMapNestedAttrsWith lib.all (nestedAttrsOf (submodule { options.result = mkOption { type = int; }; }))
-+      (path: v: { ${concatStringsSep "." path} = v.result; })
-+      { a.b = { result = 1; }; a.c = { result = 2; }; }
-+    # => { "a.b" = 1; "a.c" = 2; }
-+    ```
-+  */
-+  concatMapNestedAttrsWith =
-+    predicate: type: fn:
-+    let
-+      recurse =
-+        path: attrs:
-+        lib.concatMapAttrs (
-+          name: v:
-+          if isNestedAttrsLeaf predicate type.nestedTypes.elemType v then
-+            fn (path ++ [ name ]) v
-+          else
-+            recurse (path ++ [ name ]) v
-+        ) attrs;
-+    in
-+    recurse [ ];
-+
-+  /**
-+    Like `concatMapAttrs`, but recurses into nested attribute sets, calling `fn`
-+    only at leaves as determined by the element type of the given `nestedAttrsOf` type.
-+
-+    The function `fn` receives the full path (as a list of strings) to the leaf
-+    and the leaf value, and must return an attribute set to be merged into the result.
-+
-+    Leaf detection mirrors `nestedAttrsOf.merge`: for simple element types (e.g. `int`)
-+    `elemType.check` is used directly; for submodule element types (whose `check = isAttrs`
-+    cannot distinguish leaves from intermediate nodes) a value is treated as a leaf when
-+    all of its keys are declared options of the element type.
-+
-+    `concatMapNestedAttrs' :: nestedAttrsOf elemType -> ([String] -> elemType -> AttrSet b) -> nestedAttrsOf elemType -> AttrSet b`
-+
-+    # Inputs
-+
-+    `type`
-+
-+    : 1\. A `nestedAttrsOf` option type whose element type identifies leaves
-+
-+    `fn`
-+
-+    : 2\. Function called at each leaf: receives the path (list of strings) and leaf value, returns an attrset
-+
-+    `attrs`
-+
-+    : 3\. The nested attribute set to traverse
-+
-+    # Example
-+
-+    ```nix
-+    concatMapNestedAttrs' (nestedAttrsOf (submodule { options.result = mkOption { type = int; }; }))
-+      (path: v: { ${concatStringsSep "." path} = v.result; })
-+      { a.b = { result = 1; }; a.c = { result = 2; }; }
-+    # => { "a.b" = 1; "a.c" = 2; }
-+    ```
-+  */
-+  concatMapNestedAttrs' = concatMapNestedAttrsWith lib.any;
- }
 diff --git a/lib/default.nix b/lib/default.nix
-index c7bc8d04be75..7b6a8a308c9b 100644
+index 7b6a8a308c9b..f9637f7b7ca1 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
-@@ -264,6 +264,11 @@ let
-         isAttrs
-         intersectAttrs
-         removeAttrs
-+        isNestedAttrsLeaf
-+        mapNestedAttrs'
-+        mapNestedAttrsWith
-+        concatMapNestedAttrsWith
-+        concatMapNestedAttrs'
+@@ -488,6 +488,9 @@ let
          ;
-       inherit (self.lists)
-         singleton
+       inherit (self.modules)
+         evalModules
++        evalOption
++        extendOption
++        extendSubmodule
+         setDefaultModuleLocation
+         unifyModuleSyntax
+         applyModuleArgsIfFunction
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 61c70b391604..6048d533e181 100644
+index 6048d533e181..de060d88db77 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1638,6 +1638,48 @@ let
-         inherit highestPrio;
-       };
+@@ -2519,6 +2519,153 @@ let
+     config = lib.importTOML file;
+   };
  
 +  /**
-+    Run the module-system property pipeline (`mkMerge` / `mkIf`
-+    discharging followed by `mkOverride` priority filtering) on a list
-+    of definitions.
++    Evaluate a configuration in the context of a corresponding module system option.
 +
-+    Intended for option types that handle their own per-leaf priority
-+    composition - e.g. tree-shaped types like `nestedAttrsOf` whose
-+    `merge` walks into sub-paths that the top-level pipeline (run by
-+    `mergeDefinitions`) doesn't reach. Returns the same shape as
-+    `filterOverrides'`: a `values` list of definitions stripped of
-+    their override wrappers, plus the surviving `highestPrio`.
-+
-+    `lib.modules.applyLeafProperties :: [{ file; value }] -> { values; highestPrio }`
++    lib.evalOption :: option -> attrs -> attrs
 +
 +    # Inputs
 +
-+    `defs`
++    `option`
 +
-+    : 1\. List of `{ file, value }` definitions for one logical leaf.
++    : 1\. Module system option in which to evaluate the configuration
++
++    `conf`
++
++    : 2\. Configuration to evaluate within the option
 +
 +    # Example
 +
 +    ```nix
-+    # Inside an option type's `merge`:
-+    let
-+      processed = lib.modules.applyLeafProperties subDefs;
-+    in
-+    elemType.merge loc processed.values
++    lib.evalOption
++      (lib.mkOption {
++        default = { };
++        type = lib.types.submodule {
++          options.foo = lib.mkOption { type = lib.types.int; };
++        };
++      })
++      { foo = 1; }
++    # => { foo = 1; }
 +    ```
 +  */
-+  applyLeafProperties =
-+    defs:
-+    filterOverrides' (
-+      concatMap (
-+        d:
-+        map (v: {
-+          inherit (d) file;
-+          value = v;
-+        }) (dischargeProperties d.value)
-+      ) defs
-+    );
-+
-   /**
-     Sort a list of properties.  The sort priority of a property is
-     defaultOrderPriority by default, but can be overridden by wrapping the property
-@@ -2644,6 +2686,7 @@ private
-   #       are just needed by types.nix, but are not meant to be consumed
-   #       externally.
-   inherit
-+    applyLeafProperties
-     defaultOrderPriority
-     defaultOverridePriority
-     doRename
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index e44bf7cee071..8f2e5a91bad5 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -82,6 +82,11 @@ let
-     makeIncludePath
-     makeOverridable
-     mapAttrs
-+    isNestedAttrsLeaf
-+    mapNestedAttrsWith
-+    mapNestedAttrs'
-+    concatMapNestedAttrs'
-+    concatMapNestedAttrsWith
-     mapAttrsToListRecursive
-     mapAttrsToListRecursiveCond
-     mapCartesianProduct
-@@ -2381,6 +2386,211 @@ runTests {
-     };
-   };
- 
-+  # mapNestedAttrsWith: flat input (no nesting) - fn applied directly to each value
-+  testMapNestedAttrsFlat = {
-+    expr = mapNestedAttrsWith lib.any (types.nestedAttrsOf types.int) (x: x * 2) {
-+      a = 1;
-+      b = 3;
-+    };
-+    expected = {
-+      a = 2;
-+      b = 6;
-+    };
-+  };
-+
-+  # mapNestedAttrsWith: nested input - fn applied only at leaves, attrset nodes preserved
-+  testMapNestedAttrsNested = {
-+    expr = mapNestedAttrsWith lib.any (types.nestedAttrsOf types.int) (x: x * 2) {
-+      a.b = 1;
-+      a.c = 3;
-+      d = 5;
-+    };
-+    expected = {
-+      a.b = 2;
-+      a.c = 6;
-+      d = 10;
-+    };
-+  };
-+
-+  # mapNestedAttrsWith: empty input
-+  testMapNestedAttrsEmpty = {
-+    expr = mapNestedAttrsWith lib.any (types.nestedAttrsOf types.int) (x: x + 1) { };
-+    expected = { };
-+  };
-+
-+  # mapNestedAttrs': flat input - equivalent to mapNestedAttrsWith lib.any
-+  testMapNestedAttrsFlat' = {
-+    expr = mapNestedAttrs' (types.nestedAttrsOf types.int) (x: x * 2) {
-+      a = 1;
-+      b = 3;
-+    };
-+    expected = {
-+      a = 2;
-+      b = 6;
-+    };
-+  };
-+
-+  # mapNestedAttrs': nested input - structure preserved, apply `fn` only at leaves
-+  testMapNestedAttrsNested' = {
-+    expr = mapNestedAttrs' (types.nestedAttrsOf types.int) (x: x * 2) {
-+      a.b = 1;
-+      a.c = 3;
-+      d = 5;
-+    };
-+    expected = {
-+      a.b = 2;
-+      a.c = 6;
-+      d = 10;
-+    };
-+  };
-+
-+  # mapNestedAttrs': multiple siblings at same level all transformed
-+  testMapNestedAttrsSiblings' = {
-+    expr =
-+      let
-+        elementType = types.submodule { options.v = lib.mkOption { type = types.int; }; };
-+      in
-+      mapNestedAttrs' (types.nestedAttrsOf elementType) (x: x.v) {
-+        ns.a.v = 1;
-+        ns.b.v = 2;
-+        ns.c.v = 3;
-+      };
-+    expected = {
-+      ns.a = 1;
-+      ns.b = 2;
-+      ns.c = 3;
-+    };
-+  };
-+
-+  # concatMapNestedAttrs': flat input - fn receives single-element path and leaf value
-+  testConcatMapNestedAttrsFlat = {
-+    expr =
-+      concatMapNestedAttrs' (types.nestedAttrsOf types.int)
-+        (path: x: { ${lib.concatStringsSep "." path} = x * 2; })
++  evalOption =
++    option: conf:
++    (evalModules {
++      modules = [
 +        {
-+          a = 1;
-+          b = 3;
++          options.opt = option;
++          config.opt = conf;
++        }
++      ];
++    }).config.opt;
++
++  /**
++    Extend a (sub-)module option with a set of overrides.
++
++    lib.extendOption :: attrs -> option -> option
++
++    # Inputs
++
++    `overrides`
++
++    : 1\. A (recursive) attrset of fields to add to the option
++
++    `opt`
++
++    : 2\. Option to extend with `overrides`
++
++    # Example
++
++    ```nix
++    lib.extendOption
++      { bar.default = 10; }
++      (lib.mkOption {
++        type = lib.types.submodule {
++          options.bar = lib.mkOption { type = lib.types.int; };
 +        };
-+    expected = {
-+      a = 2;
-+      b = 6;
-+    };
-+  };
-+
-+  # concatMapNestedAttrs': nested input - fn receives full path list and leaf value, result is flat
-+  testConcatMapNestedAttrsNested = {
-+    expr =
-+      concatMapNestedAttrs' (types.nestedAttrsOf types.int)
-+        (path: x: { ${lib.concatStringsSep "." path} = x; })
-+        {
-+          a.b = 1;
-+          a.c = 2;
-+          d = 3;
-+        };
-+    expected = {
-+      "a.b" = 1;
-+      "a.c" = 2;
-+      d = 3;
-+    };
-+  };
-+
-+  # concatMapNestedAttrs': empty input
-+  testConcatMapNestedAttrsEmpty' = {
-+    expr = concatMapNestedAttrs' (types.nestedAttrsOf types.int) (path: x: {
-+      ${lib.head path} = x;
-+    }) { };
-+    expected = { };
-+  };
-+
-+  # isNestedAttrsLeaf: scalar type - leaf detected by elemType.check
-+  testIsNestedAttrsLeafScalar = {
-+    expr = isNestedAttrsLeaf lib.any types.int 42;
-+    expected = true;
-+  };
-+
-+  # isNestedAttrsLeaf: scalar type - non-leaf (attrset where int expected)
-+  testIsNestedAttrsLeafScalarNonLeaf = {
-+    expr = isNestedAttrsLeaf lib.any types.int { a = 1; };
-+    expected = false;
-+  };
-+
-+  # isNestedAttrsLeaf: submodule type with lib.any - leaf when any key matches declared option
-+  testIsNestedAttrsLeafSubmoduleAny = {
-+    expr =
-+      let
-+        elementType = types.submodule { options.foo = lib.mkOption { type = types.int; }; };
-+      in
-+      isNestedAttrsLeaf lib.any elementType {
-+        foo = 1;
-+        extra = "x";
-+      };
-+    expected = true;
-+  };
-+
-+  # isNestedAttrsLeaf: submodule type with lib.all - non-leaf when not all keys match declared options
-+  testIsNestedAttrsLeafSubmoduleAllFalse = {
-+    expr =
-+      let
-+        elementType = types.submodule { options.foo = lib.mkOption { type = types.int; }; };
-+      in
-+      isNestedAttrsLeaf lib.all elementType {
-+        foo = 1;
-+        extra = "x";
-+      };
-+    expected = false;
-+  };
-+
-+  # isNestedAttrsLeaf: submodule type - intermediate attrset not a leaf (no keys match)
-+  testIsNestedAttrsLeafSubmoduleIntermediate = {
-+    expr =
-+      let
-+        elementType = types.submodule { options.foo = lib.mkOption { type = types.int; }; };
-+      in
-+      isNestedAttrsLeaf lib.any elementType {
-+        a.foo = 1;
-+      };
-+    expected = false;
-+  };
-+
-+  # concatMapNestedAttrsWith: lib.all predicate - only detects leaves where all keys match declared options
-+  testConcatMapNestedAttrsWithAll = {
-+    expr =
-+      let
-+        elementType = types.submodule { options.foo = lib.mkOption { type = types.int; }; };
-+      in
-+      concatMapNestedAttrsWith lib.all (types.nestedAttrsOf elementType)
-+        (path: v: { ${lib.concatStringsSep "." path} = v.foo; })
-+        {
-+          a = {
-+            b.foo = 1;
-+            c.foo = 2;
-+          };
-+        };
-+    expected = {
-+      "a.b" = 1;
-+      "a.c" = 2;
-+    };
-+  };
-+
-+  # concatMapNestedAttrsWith: lib.any predicate - detects leaves even with extra keys alongside declared options
-+  testConcatMapNestedAttrsWithAny = {
-+    expr =
-+      let
-+        elementType = types.submodule { options.foo = lib.mkOption { type = types.int; }; };
-+      in
-+      concatMapNestedAttrsWith lib.any (types.nestedAttrsOf elementType)
-+        (path: v: { ${lib.concatStringsSep "." path} = v.foo; })
-+        {
-+          a = {
-+            foo = 1;
-+            extra = "x";
-+          };
-+        };
-+    expected = {
-+      a = 1;
-+    };
-+  };
-+
-   testFilterAttrs = {
-     expr = filterAttrs (n: v: n != "a" && (v.hello or false) == true) {
-       a.hello = true;
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 05e8eec11c4f..807260cb36e8 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -448,6 +448,11 @@ checkConfigOutput '^"hello"$' config.packageInvalidIdentifier.pname ./declare-mk
- checkConfigOutput '^"pkgs\.\\"123\\"\.\\"with\\\\\\"quote\\"\.hello"$' options.packageInvalidIdentifier.defaultText.text ./declare-mkPackageOption.nix
- checkConfigOutput '^"pkgs\.\\"123\\"\.\\"with\\\\\\"quote\\"\.hello"$' options.packageInvalidIdentifierExample.example.text ./declare-mkPackageOption.nix
- 
-+# Check nestedAttrsOf
-+checkConfigOutput '^3$' config.value.b.d.e ./declare-nested-attrs.nix
-+checkConfigError 'A definition for option .* is not of type .*' config.value.b.f ./declare-nested-attrs-unsound.nix
-+checkConfigError 'expected an attribute set with keys from \[request, result\]' config.value.consumer ./declare-nested-attrs-misshapen.nix
-+
- # submoduleWith
- 
- ## specialArgs should work
-diff --git a/lib/tests/modules/declare-nested-attrs-misshapen.nix b/lib/tests/modules/declare-nested-attrs-misshapen.nix
-new file mode 100644
-index 000000000000..5f74092abc06
---- /dev/null
-+++ b/lib/tests/modules/declare-nested-attrs-misshapen.nix
-@@ -0,0 +1,22 @@
-+{ lib, ... }:
-+{
-+  options.value = lib.mkOption {
-+    type = lib.types.nestedAttrsOf (
-+      lib.types.submodule {
-+        options = {
-+          request = lib.mkOption {
-+            type = lib.types.int;
-+            default = 0;
-+          };
-+          result = lib.mkOption {
-+            type = lib.types.int;
-+            default = 0;
-+          };
-+        };
++      })
++    ```
++  */
++  extendOption =
++    overrides: opt:
++    let
++      inherit (opt) type;
++      isSubmodule = lib.isOptionType type && type.name == "submodule";
++      # (deduplicated) keys from submodules to iterate over
++      # we don't need the values, but attrset offers O(1) containment checks
++      subOptions = optionalAttrs isSubmodule (
++        lib.attrsets.mergeAttrsList (map (mod: mod.options or { }) type.getSubModules)
++      );
++      subOverrides = lib.filterAttrs (k: _: subOptions ? ${k}) overrides;
++      directOverrides = lib.filterAttrs (k: _: !(subOptions ? ${k})) overrides;
++    in
++    mkOption (
++      # re-wrap existing option attributes
++      (removeAttrs opt [ "_type" ])
++      # if we are annotating something that isn't a sub-module,
++      # just override relevant attributes on the option
++      // directOverrides
++      # to annotate a sub-module, presume we should just annotate its sub-options,
++      # which we iterate over to reconstruct with relevant annotations.
++      // optionalAttrs isSubmodule {
++        default = { };
++        type = lib.types.submoduleWith (
++          # meta we will not change
++          type.functor.payload
++          # modules are the parameter that will change as per our overrides
++          // {
++            modules = [
++              {
++                options = mapAttrs (
++                  k: _:
++                  let
++                    # option for the attribute in question: for now presume just one sub-module had it
++                    attrOpt = (head (filter (m: (m.options or { }) ? ${k}) type.getSubModules)).options.${k};
++                    # any overrides for the attribute in question
++                    attrOverrides = subOverrides.${k} or { };
++                  in
++                  # recurse until we have no more overrides to annotate the option with
++                  if attrOverrides != { } then extendOption attrOverrides attrOpt else attrOpt
++                ) subOptions;
++              }
++            ];
++          }
++        );
 +      }
 +    );
++
++  /**
++    Extend a (sub-)module type with a set of overrides.
++
++    lib.extendSubmodule :: attrs -> optionType -> optionType
++
++    # Inputs
++
++    `overrides`
++
++    : 1\. A (recursive) attrset of fields to add to the option
++
++    `mod`
++
++    : 2\. A (sub-)module type to extend with `overrides`
++
++    # Example
++
++    ```nix
++    lib.extendSubmodule
++      { bar.default = 10; }
++      (lib.types.submodule {
++        options.bar = lib.mkOption { type = lib.types.int; };
++      })
++    ```
++  */
++  extendSubmodule =
++    overrides: mod:
++    (extendOption overrides (mkOption {
++      default = { };
++      type = mod;
++    })).type;
++
+   private =
+     mapAttrs
+       (
+@@ -2691,7 +2838,10 @@ private
+     defaultOverridePriority
+     doRename
+     evalModules
++    evalOption
+     evalOptionValue # for use by lib.types
++    extendOption
++    extendSubmodule
+     filterOverrides
+     filterOverrides'
+     fixMergeModules
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 807260cb36e8..adfb8fc45dfe 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -805,6 +805,10 @@ checkConfigOutput '^true$' config.viaConfig ./mkDefinition.nix
+ checkConfigOutput '^true$' config.mkMerge ./mkDefinition.nix
+ checkConfigOutput '^true$' config.mkForce ./mkDefinition.nix
+ 
++checkConfigOutput '2' config.bar.baz ./evalOption.nix
++checkConfigError 'not of type' config.foo.boo.bar ./extendOption.nix
++checkConfigError 'not of type' config.foo.boo.bar ./extendSubmodule.nix
++
+ # specialArgs._class
+ checkConfigOutput '"nixos"' config.nixos.config.foo ./specialArgs-class.nix
+ checkConfigOutput '"bar"' config.conditionalImportAsNixos.config.foo ./specialArgs-class.nix
+diff --git a/lib/tests/modules/evalOption.nix b/lib/tests/modules/evalOption.nix
+new file mode 100644
+index 000000000000..d3c4ae0f60c5
+--- /dev/null
++++ b/lib/tests/modules/evalOption.nix
+@@ -0,0 +1,29 @@
++{ lib, ... }:
++let
++  inherit (lib) mkOption types;
++in
++{
++  options.bar = mkOption {
++    default =
++      lib.evalOption
++        (mkOption {
++          default = { };
++          type = types.submodule (
++            { config, ... }:
++            {
++              options = {
++                foo = mkOption {
++                  type = types.int;
++                };
++                baz = mkOption {
++                  default = config.foo + 1;
++                };
++              };
++            }
++          );
++        })
++        {
++          foo = 1;
++        };
++  };
++}
+diff --git a/lib/tests/modules/extendOption.nix b/lib/tests/modules/extendOption.nix
+new file mode 100644
+index 000000000000..b69db158067c
+--- /dev/null
++++ b/lib/tests/modules/extendOption.nix
+@@ -0,0 +1,21 @@
++{ lib, ... }:
++{
++  options.foo =
++    lib.extendOption
++      {
++        boo.bar.default = "baz";
++      }
++      (
++        lib.mkOption {
++          default = { };
++          type = lib.types.submodule {
++            options.boo = lib.mkOption {
++              default = { };
++              type = lib.types.submodule {
++                options.bar = lib.mkOption { type = lib.types.int; };
++              };
++            };
++          };
++        }
++      );
++}
+diff --git a/lib/tests/modules/extendSubmodule.nix b/lib/tests/modules/extendSubmodule.nix
+new file mode 100644
+index 000000000000..cf2700881244
+--- /dev/null
++++ b/lib/tests/modules/extendSubmodule.nix
+@@ -0,0 +1,21 @@
++{ lib, ... }:
++{
++  options.foo = lib.mkOption {
 +    default = { };
-+  };
-+  # Misshapen: scalar where an attrset `{ request = ...; result = ...; }` was expected.
-+  config.value.consumer = 1;
-+}
-diff --git a/lib/tests/modules/declare-nested-attrs-unsound.nix b/lib/tests/modules/declare-nested-attrs-unsound.nix
-new file mode 100644
-index 000000000000..4cc3ff23035e
---- /dev/null
-+++ b/lib/tests/modules/declare-nested-attrs-unsound.nix
-@@ -0,0 +1,17 @@
-+{ lib, ... }:
-+
-+{
-+  options = {
-+    value = lib.mkOption {
-+      type = lib.types.nestedAttrsOf lib.types.int;
-+      default = {
-+        a = 1;
-+        b = {
-+          c = 2;
-+          d.e = 3;
-+          f = "4";
-+        };
-+      };
-+    };
++    type =
++      lib.extendSubmodule
++        {
++          boo.bar.default = "baz";
++        }
++        (
++          lib.types.submodule {
++            options.boo = lib.mkOption {
++              default = { };
++              type = lib.types.submodule {
++                options.bar = lib.mkOption { type = lib.types.int; };
++              };
++            };
++          }
++        );
 +  };
 +}
-diff --git a/lib/tests/modules/declare-nested-attrs.nix b/lib/tests/modules/declare-nested-attrs.nix
-new file mode 100644
-index 000000000000..c10b357a2cee
---- /dev/null
-+++ b/lib/tests/modules/declare-nested-attrs.nix
-@@ -0,0 +1,16 @@
-+{ lib, ... }:
-+
-+{
-+  options = {
-+    value = lib.mkOption {
-+      type = lib.types.nestedAttrsOf lib.types.int;
-+      default = {
-+        a = 1;
-+        b = {
-+          c = 2;
-+          d.e = 3;
-+        };
-+      };
-+    };
-+  };
-+}
-diff --git a/lib/tests/modules/types.nix b/lib/tests/modules/types.nix
-index 64a3cfa4abb6..4431cf77cd98 100644
---- a/lib/tests/modules/types.nix
-+++ b/lib/tests/modules/types.nix
-@@ -544,6 +544,7 @@ in
-       # json & toml
-       assert json.description == "JSON value";
-       assert toml.description == "TOML value";
-+      assert (types.nestedAttrsOf types.int).description == "nested attribute set of signed integer";
-       # done
-       "ok";
-   };
-diff --git a/lib/types.nix b/lib/types.nix
-index 7bc536e52af7..090d2904f9ef 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -2658,6 +2658,105 @@ rec {
-       nestedTypes.finalType = finalType;
-     };
- 
-+  # `nestedAttrsOf elemType`: an attribute set nested to arbitrary depth whose
-+  # leaves are of `elemType`. Namespace nodes recurse; leaves delegate to
-+  # `elemType.merge`, so the element type owns how duplicate definitions at one
-+  # leaf combine. A leaf that must tolerate agreeing duplicates simply uses an
-+  # element type whose `merge` does so (e.g. `mergeEqualOption` instead of `raw`'s
-+  # `mergeOneOption`) -- the nested type stays generic and hard-codes no duplicate
-+  # handling of its own.
-+  nestedAttrsOf =
-+    elemType:
-+    let
-+      self = lib.types.mkOptionType {
-+        name = "nestedAttrsOf";
-+        description = "nested attribute set of ${elemType.description}";
-+        descriptionClass = "composite";
-+        nestedTypes.elemType = elemType;
-+        check =
-+          value: elemType.check value || (lib.isAttrs value && lib.all self.check (lib.attrValues value));
-+
-+        # Merge a list of definitions at a given location.
-+        merge =
-+          loc: defs:
-+          let
-+            # Collect all attribute names mentioned across every definition.
-+            allNames = lib.unique (lib.concatMap (def: lib.attrNames def.value) defs);
-+
-+            # Top-level option names of the element type, used to detect leaves.
-+            elemOptAttrs = elemType.getSubOptions [ ];
-+
-+            mergeAttr =
-+              name:
-+              let
-+                # Narrow to the definitions that actually set this attribute,
-+                # then run the module-system property pipeline on them so
-+                # per-leaf priority wrappers
-+                # (`mkOverride`/`mkDefault`/`mkOptionDefault`/`mkMerge`/`mkIf`)
-+                # compose like they do at the top of an option. Without this,
-+                # a tree-level `mkOptionDefault someTree` from one module is
-+                # wiped out entirely by a normal-priority leaf override from
-+                # another, and callers have to compose with
-+                # `lib.recursiveUpdate` themselves.
-+                rawSubDefs = lib.concatMap (
-+                  def:
-+                  lib.optional (def.value ? ${name}) {
-+                    inherit (def) file;
-+                    value = def.value.${name};
-+                  }
-+                ) defs;
-+                subDefs = (lib.modules.applyLeafProperties rawSubDefs).values;
-+
-+                # Decide whether to recurse or delegate to the element type.
-+                # We consider a value a leaf if its keys match the element type's known options.
-+                # Otherwise it is an intermediate namespace attrset and we recurse.
-+                # This is a way to cope with submodule types, as their `check` function accepts any attrset.
-+                # While it would be nice to check their elements' types as well,
-+                # the elements' types would only be available after merge.
-+                isLeafLike = d: lib.all (k: elemOptAttrs ? ${k}) (lib.attrNames d.value);
-+                goDeeper = lib.all (d: lib.isAttrs d.value && !isLeafLike d) subDefs;
-+
-+                # When the element type is a structured submodule (has known options)
-+                # and a definition supplies a non-attrset, non-path value, throw a
-+                # clear error instead of letting submodule.merge try to import it as
-+                # a module path, which produces cryptic "doesn't represent an absolute
-+                # path" or "No such file or directory" messages.
-+                misshapen =
-+                  if elemOptAttrs == { } then
-+                    null
-+                  else
-+                    lib.findFirst (d: !lib.isAttrs d.value && !builtins.isPath d.value) null subDefs;
-+              in
-+              if misshapen != null then
-+                throw ''
-+                  In `${lib.options.showOption (loc ++ [ name ])}` (from ${misshapen.file}):
-+                  expected an attribute set with keys from [${
-+                    lib.concatStringsSep ", " (lib.filter (k: k != "_module") (lib.attrNames elemOptAttrs))
-+                  }],
-+                  but got a ${builtins.typeOf misshapen.value}.
-+                  This usually means a level of nesting is missing — the body was written directly at the parent path instead of being wrapped under one of the expected keys.
-+                ''
-+              else if goDeeper then
-+                self.merge (loc ++ [ name ]) subDefs
-+              else
-+                elemType.merge (loc ++ [ name ]) subDefs;
-+          in
-+          lib.genAttrs allNames mergeAttr;
-+
-+        # Forward sub-option/module machinery to the element type so that
-+        # tooling (e.g. `nixos-option`) can still introspect leaf values.
-+        getSubOptions = prefix: elemType.getSubOptions (prefix ++ [ "<name>" ]);
-+        getSubModules = elemType.getSubModules;
-+        substSubModules = m: nestedAttrsOf (elemType.substSubModules m);
-+
-+        # Standard functor so the type integrates with lib.types combinators.
-+        functor = (lib.types.defaultFunctor "nestedAttrsOf") // {
-+          wrapped = elemType;
-+        };
-+      };
-+    in
-+    self;
-+
-   /**
-     Augment the given type with an additional type check function.
- 

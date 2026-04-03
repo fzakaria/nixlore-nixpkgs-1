@@ -1,383 +1,349 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] nixos/doc/manual: document the contracts system
-Date: Fri, 03 Apr 2026 16:53:44 +0000
-Message-ID: <506343.patch.c1c9898392dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] lib/contracts: add defaultProviderName
+Date: Fri, 03 Apr 2026 16:53:45 +0000
+Message-ID: <506343.patch.0744204c8782@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/c1c9898392dc66284fae01f56ce6493054240722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/0744204c8782a70fe41839f273022de5898f6c86
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a chapter covering motivation, consumer/provider patterns,
-provider selection, adding a new contract type, chaining, cross-node
-contracts, and renames. Add it to `nav.json` and
-register the section anchors in `redirects.json`.
+Also collapses the `byRef`/`byName` test groups in
+`contracts-provider-selection.nix` into a single shared `by`
+contract type and switches the file to consume `mkProviderType`
+via `lib.contract.forModule`.
 
-Assisted-by: Claude:claude-fable-5-2
+Assisted-by: Claude:claude-opus-4-7[1m]
 ---
- nixos/doc/manual/development/contracts.md     | 279 ++++++++++++++++++
- nixos/doc/manual/nav.json                     |   4 +
- nixos/doc/manual/redirects.json               |  30 ++
- .../manual/release-notes/rl-2705.section.md   |   4 +
- 4 files changed, 317 insertions(+)
- create mode 100644 nixos/doc/manual/development/contracts.md
+ lib/services/lib.nix                          | 36 +++++---
+ lib/tests/modules.sh                          | 15 ++-
+ .../modules/contracts-provider-selection.nix  | 92 ++++++++++++++-----
+ nixos/doc/manual/development/contracts.md     |  5 +-
+ 4 files changed, 109 insertions(+), 39 deletions(-)
 
-diff --git a/nixos/doc/manual/development/contracts.md b/nixos/doc/manual/development/contracts.md
-new file mode 100644
-index 000000000000..ae485f0e4138
---- /dev/null
-+++ b/nixos/doc/manual/development/contracts.md
-@@ -0,0 +1,279 @@
-+# Contracts {#contracts}
+diff --git a/lib/services/lib.nix b/lib/services/lib.nix
+index 7338471cada7..d76f2ef27ad5 100644
+--- a/lib/services/lib.nix
++++ b/lib/services/lib.nix
+@@ -78,7 +78,7 @@ let
+         acc // lib.mapAttrs (_: def: { inherit (def) meta interface; }) service.contractDefinitions
+       ) { } (lib.attrValues baseEvaluated);
+ 
+-      # Aggregate `want`/`providers`/`defaultProvider` per type across all peers,
++      # Aggregate `want`/`providers`/`defaultProviderName` per type across all peers,
+       # then resolve via the contracts module's own logic. `want` is nested under
+       # each service's slot name to match the `results.<slot>.*` structure.
+       joint =
+@@ -98,11 +98,12 @@ let
+                 contracts = lib.mapAttrs (
+                   contractType: _:
+                   let
+-                    # `want` and `defaultProvider` come from `baseEvaluated` (no upstream)
++                    # `want` and `defaultProvider[Name]` come from `baseEvaluated` (no upstream)
+                     # so that collecting them does not force `joint` resolution.
+                     perServiceBase = lib.mapAttrsToList (serviceName: service: {
+                       inherit serviceName;
+                       want = service.contracts.${contractType}.want or { };
++                      defaultProviderName = service.contracts.${contractType}.defaultProviderName or null;
+                     }) baseEvaluated;
+                     # `providers` come from `evaluated` (with upstream) so provider instances
+                     # see all consumers' requests when resolving results. Laziness breaks the
+@@ -111,18 +112,23 @@ let
+                     perServiceEval = lib.mapAttrsToList (serviceName: service: {
+                       providers = service.contracts.${contractType}.providers or { };
+                     }) evaluated;
+-                    # Detect services that set `defaultProvider` directly. In `baseEvaluated`
+-                    # (no upstream injection), `defaultProvider` is non-null only when the user
+-                    # assigned it explicitly. Detection uses `baseEvaluated`; the VALUE is read
+-                    # from `evaluated` so the provider module's `module.value` reflects
+-                    # upstream-seeded requests. This does not create a cycle because `evaluated`
+-                    # does not seed `defaultProvider` from `joint` (only `requests` and `results`
+-                    # are seeded): the service's own `defaultProvider = providers.increment`
+-                    # assignment resolves locally within `evaluated` using its seeded `requests`.
++                    defaultProviderName = lib.filter (e: e.defaultProviderName != null) perServiceBase;
++                    # Detect services that set `defaultProvider` directly (not via `defaultProviderName`).
++                    # In `baseEvaluated` (no upstream injection), `defaultProvider` is non-null
++                    # only when the user assigned it explicitly. Exclude services that already
++                    # set `defaultProviderName` (handled above) to avoid double-counting.
++                    # Detection uses `baseEvaluated`; the VALUE is read from `evaluated` so the
++                    # provider module's `module.value` reflects upstream-seeded requests. This
++                    # does not create a cycle because `evaluated` does not seed `defaultProvider`
++                    # from `joint` (only `requests` and `results` are seeded): the service's own
++                    # `defaultProvider = providers.increment` assignment resolves locally within
++                    # `evaluated` using its seeded `requests`.
+                     perServiceDefaultProvider = lib.filter (e: e.detected) (
+                       lib.mapAttrsToList (serviceName: service: {
+                         inherit serviceName;
+-                        detected = service.contracts.${contractType}.defaultProvider or null != null;
++                        detected =
++                          service.contracts.${contractType}.defaultProviderName or null == null
++                          && service.contracts.${contractType}.defaultProvider or null != null;
+                       }) baseEvaluated
+                     );
+                   in
+@@ -130,6 +136,14 @@ let
+                     want = lib.listToAttrs (map (e: lib.nameValuePair e.serviceName e.want) perServiceBase);
+                     providers = lib.foldl' (acc: e: acc // e.providers) { } perServiceEval;
+                   }
++                  // lib.optionalAttrs (defaultProviderName != [ ]) {
++                    defaultProviderName =
++                      assert lib.assertMsg (lib.length defaultProviderName == 1)
++                        "evalServices: multiple services declared `defaultProviderName` for `${contractType}`: ${
++                          lib.concatMapStringsSep ", " (e: e.serviceName) defaultProviderName
++                        }";
++                      (lib.head defaultProviderName).defaultProviderName;
++                  }
+                   // lib.optionalAttrs (perServiceDefaultProvider != [ ]) {
+                     defaultProvider =
+                       assert lib.assertMsg (lib.length perServiceDefaultProvider == 1)
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 0e247a3219c0..4c6168653127 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -911,8 +911,10 @@ checkConfigOutput '^6$' config.contracts.basic.results.consumer.x.value ./contra
+ # contracts: provider selection mechanisms
+ # byRef: non-overridden instance falls back to defaultProvider (increment: 5 + 1 = 6)
+ checkConfigOutput '^6$' config.result.default ./contracts-provider-selection.nix
+-# byRef: per-instance override (double: 5 * 2 = 10)
++# by reference: per-instance override (double: 5 * 2 = 10)
+ checkConfigOutput '^10$' config.result.override ./contracts-provider-selection.nix
++# by name: defaultProviderName enum (increment: 5 + 1 = 6)
++checkConfigOutput '^6$' config.result.by ./contracts-provider-selection.nix
+ # instances-only routing: a leaf routed via an `instances` override resolves
+ # even with no defaultProvider (increment: 5 + 1 = 6)
+ checkConfigOutput '^6$' config.result.instancesOnly ./contracts-provider-selection.nix
+@@ -920,9 +922,18 @@ checkConfigOutput '^6$' config.result.instancesOnly ./contracts-provider-selecti
+ checkConfigError 'contracts\.noProvider: an instance is .want.ed but routed to no provider' config.contracts.noProvider.results.consumer.unrouted.value ./contracts-provider-selection.nix
+ # duplicate `instances` leaf definitions (mergeableRaw): two modules routing the
+ # same leaf to the same provider collapse (5 + 1 = 6), including references built
+-# from independent thunks; a genuine two-provider conflict at one leaf throws.
++# from independent thunks.
+ checkConfigOutput '^6$' config.result.dupAgree ./contracts-provider-selection.nix
+ checkConfigOutput '^6$' config.result.dupAgreeThunks ./contracts-provider-selection.nix
++# a genuine two-provider conflict at one leaf still throws: forcing the routed
++# slice reads the doubly-defined `module.loc`, where `mergeEqualOption` errors.
++checkConfigError 'conflicting definition values' config.contracts.dupConflict.providerRequests.increment ./contracts-provider-selection.nix
++# providerRequests: each provider's slice gathers only the requests routed to it
++# (default increment gets every instance but the `consumer.fast` override; double gets only it).
++checkConfigOutput '^"instance,slow"$' config.routed.increment ./contracts-provider-selection.nix
++checkConfigOutput '^"fast"$' config.routed.double ./contracts-provider-selection.nix
++# the routed slice mirrors `requests`, so request values survive
++checkConfigOutput '^"5"$' config.routed.incrementValue ./contracts-provider-selection.nix
+ 
+ # contracts: deployer write at a `providerOptions` leaf must not mask consumer wants
+ # (regression for the `_requests` re-application at `mkDefault` in mkProviderType).
+diff --git a/lib/tests/modules/contracts-provider-selection.nix b/lib/tests/modules/contracts-provider-selection.nix
+index e864314c7acc..2315a66e0e05 100644
+--- a/lib/tests/modules/contracts-provider-selection.nix
++++ b/lib/tests/modules/contracts-provider-selection.nix
+@@ -2,8 +2,9 @@
+ # - instances-only routing: a `want` leaf routed via a per-instance `instances`
+ #   override resolves even with no `defaultProvider` set; a sibling leaf routed
+ #   by neither a default nor an override stays unrouted (per-leaf routing)
+-# - byRef: `defaultProvider` reference for the default + a per-instance
++# - by reference: `defaultProvider` reference for the default + a per-instance
+ #   override at one `instances` leaf (the other falls through to the default)
++# - by name: `defaultProviderName` enum
+ {
+   lib,
+   config,
+@@ -33,13 +34,18 @@ let
+     };
+   };
+ 
+-  evaluated = lib.evalOption (mkOption { type = lib.contract.definitionType; }) arithmeticInterface;
+-  inherit (evaluated) _mkProviderType;
++  # evaluated = lib.evalOption (mkOption { type = lib.contract.definitionType; }) arithmeticInterface;
++  # Uses the raw `_mkProviderType` rather than the `forModule` wrapper because
++  # the single `services.increment.arithmetic` option absorbs requests from
++  # three sibling contract types (`noProvider`, `by`) via
++  # `lib.mkMerge` below; the wrapped form would pre-bind one contract's
++  # `_requests`, which would be wrong for the other two.
++  inherit (lib.contract.forModule config) arithmetic;
+ 
+   mkProvider =
+     f:
+     mkOption {
+-      type = _mkProviderType {
++      type = arithmetic.mkProviderType {
+         fulfill =
+           { value }:
+           {
+@@ -71,9 +77,7 @@ in
+     # `module.value` thunk) still collapse -- the merge fires at the scalar
+     # sub-leaves under `nestedAttrsOf` recursion, where identical references are
+     # equal. This is the real combined-node case a byte-identity check would
+-    # spuriously reject. (The genuine-conflict case -- two DIFFERENT providers at
+-    # one leaf, which still throws -- is exercised by `dupConflict` once routing
+-    # forces `module.loc`; added alongside `defaultProviderName`.)
++    # spuriously reject.
+     ({ config, ... }: {
+       contracts.dupAgree.instances.consumer.thunky = {
+         inherit (config.contracts.dupAgree.providers.increment) module;
+@@ -84,6 +88,19 @@ in
+         inherit (config.contracts.dupAgree.providers.increment) module;
+       };
+     })
 +
-+A *contract* is a typed interface between a *consumer* and a *provider* of a resource. The consumer declares what it needs (a `request`); the provider declares how it fulfills any such request (a `result`). Both sides talk to a shared option tree, `config.contracts.<type>`, instead of to each other directly. This decouples the consumer from any particular implementation: as long as the contract type matches, any provider can satisfy any consumer.
++    # 3. genuine conflict: two DIFFERENT providers at one leaf still throws -- the
++    # merge tolerates agreement, not disagreement. The conflict is on `module.loc`
++    # (the field routing reads), so forcing `dupConflict.providerRequests`
++    # triggers it. Asserted by demanding that path directly (not via an exposed
++    # `attrsOf`-typed attr, whose type check would force the error into unrelated
++    # assertions) -- same isolation pattern as `noProvider`'s `unrouted`.
++    ({ config, ... }: {
++      contracts.dupConflict.instances.consumer.x = config.contracts.dupConflict.providers.increment;
++    })
++    ({ config, ... }: {
++      contracts.dupConflict.instances.consumer.x = config.contracts.dupConflict.providers.double;
++    })
+   ];
+ 
+   options.services.increment.arithmetic = mkProvider (v: v + 1);
+@@ -93,38 +110,45 @@ in
+     type = types.attrsOf types.int;
+   };
+ 
++  # Routing view: which consumer instances each provider's `providerRequests`
++  # slice gathers (sorted, dot-joined), and a request value carried through it.
++  options.routed = mkOption {
++    type = types.attrsOf types.str;
++  };
 +
-+Status: in development. This functionality is new in NixOS 26.05, and significant changes should be expected. Feedback is welcome in <https://github.com/NixOS/nixpkgs/pull/506343>.
+   config = {
+     # Additional contract types sharing the arithmetic interface.
++    contractDefinitions.noProvider = arithmeticInterface;
++    contractDefinitions.by = arithmeticInterface;
+     # `dupAgree`/`dupConflict` exercise duplicate `instances` leaf definitions:
+     # `mergeableRaw` (via `mergeEqualOption`) collapses agreeing duplicates and
+     # still throws on a genuine conflict.
+-    contractDefinitions = lib.genAttrs [
+-      "noProvider"
+-      "byRef"
+-      "dupAgree"
+-    ] (_: arithmeticInterface);
++    contractDefinitions.dupAgree = arithmeticInterface;
++    contractDefinitions.dupConflict = arithmeticInterface;
+ 
+     # -- Providers: feed requests, compute results --
+ 
+     services.increment.arithmetic = lib.mkMerge [
+-      config.contracts.byRef.requests
++      config.contracts.by.requests
+       config.contracts.noProvider.requests
+       # dupConflict needs no wiring: its error fires during `instances` merge,
+       # before provider computation, and laziness keeps it from affecting the
+       # other assertions (same pattern as `noProvider`'s `unrouted`).
+       config.contracts.dupAgree.requests
+     ];
+-    services.double.arithmetic = config.contracts.byRef.requests;
++    services.double.arithmetic = config.contracts.by.requests;
+ 
+     # Register providers.
+-    contracts.byRef.providers.increment.module = options.services.increment.arithmetic;
+-    contracts.byRef.providers.double.module = options.services.double.arithmetic;
++    contracts.by.providers.increment.module = options.services.increment.arithmetic;
++    contracts.by.providers.double.module = options.services.double.arithmetic;
+     # `noProvider` gets a registered provider but no `defaultProvider`, so its
+     # leaves are only routed by explicit `instances` overrides.
+     contracts.noProvider.providers.increment.module = options.services.increment.arithmetic;
+-    # Both providers registered for the duplicate-merge contract type.
++    # Both providers registered for the duplicate-merge contract types.
+     contracts.dupAgree.providers.increment.module = options.services.increment.arithmetic;
+     contracts.dupAgree.providers.double.module = options.services.double.arithmetic;
++    contracts.dupConflict.providers.increment.module = options.services.increment.arithmetic;
++    contracts.dupConflict.providers.double.module = options.services.double.arithmetic;
+ 
+     # -- Consumers --
+ 
+@@ -134,29 +158,35 @@ in
+     contracts.noProvider.want.consumer.unrouted.request.value = 5;
+     contracts.noProvider.instances.consumer.routed = config.contracts.noProvider.providers.increment;
+     # Two instances under one consumer so the override only touches one of them.
+-    contracts.byRef.want.consumer.fast.request.value = 5;
+-    contracts.byRef.want.consumer.slow.request.value = 5;
++    contracts.by.want.consumer.fast.request.value = 5;
++    contracts.by.want.consumer.slow.request.value = 5;
++    contracts.by.want.consumer.instance.request.value = 5;
+ 
+     # Duplicate-merge consumers: each `want` leaf is routed by two modules (see
+     # the `imports` below). `x` uses `value = 5` so a collapsed route yields 6.
+     contracts.dupAgree.want.consumer.x.request.value = 5;
+     contracts.dupAgree.want.consumer.thunky.request.value = 5;
++    contracts.dupConflict.want.consumer.x.request.value = 5;
+ 
+     # -- Provider selection --
+ 
+-    # byRef: defaultProvider reference picks "increment" for everything
++    # by: defaultProvider reference picks "increment" for everything
+     # (so `slow` -> 6), and a per-instance override at `consumer.fast`
+     # picks "double" (5 * 2 = 10) by reading the provider's instance at
+     # the matching path. Per-leaf priority handling in `nestedAttrsOf`
+     # lets the override compose against the `defaultProvider`-derived
+     # tree without `recursiveUpdate`.
+-    contracts.byRef.defaultProvider = config.contracts.byRef.providers.increment;
+-    contracts.byRef.instances.consumer.fast = config.contracts.byRef.providers.double;
++    contracts.by.defaultProvider = config.contracts.by.providers.increment;
++    contracts.by.instances.consumer.fast = config.contracts.by.providers.double;
 +
-+The motivating example is secrets. A web app may need a password file owned by a specific user with `0400` permissions; it shouldn't have to know whether that file was produced by [`agenix`](https://github.com/ryantm/agenix), [`sops-nix`](https://github.com/Mic92/sops-nix), or written out at activation time. With a `fileSecrets` contract, the web app declares the request (owner, mode, etc.) and reads the resulting `result.path`; switching providers becomes a one-line `defaultProvider` change.
++    # by: set defaultProviderName to "increment" (5 + 1 = 6)
++    contracts.by.defaultProviderName = "increment";
+ 
+     # -- Collect results --
+     result = {
+-      default = config.contracts.byRef.results.consumer.slow.value;
+-      override = config.contracts.byRef.results.consumer.fast.value;
++      default = config.contracts.by.results.consumer.slow.value;
++      override = config.contracts.by.results.consumer.fast.value;
++      by = config.contracts.by.results.consumer.instance.value;
+       # instances-only routing: resolves via the `instances` override despite
+       # `noProvider` having no `defaultProvider` (5 + 1 = 6).
+       instancesOnly = config.contracts.noProvider.results.consumer.routed.value;
+@@ -167,5 +197,19 @@ in
+       # distinct thunks agree: independently-built references still collapse.
+       dupAgreeThunks = config.contracts.dupAgree.results.consumer.thunky.value;
+     };
 +
-+The same machinery works in [Home Manager](https://github.com/nix-community/home-manager) and any other module system that imports the generic contracts module.
-+
-+## Concepts {#contracts-concepts}
-+
-+For each contract type, `config.contracts.<type>` exposes:
-+
-+- `want.<consumer>.<...>`: entries declared by consumers, each carrying a `request` (typed by the contract's interface) and (once fulfilled) a `result`.
-+- `requests`: read-side view of `want`, with everything except canonical request fields stripped. Providers read this.
-+- `providers.<name>`: registered providers (see below).
-+- `defaultProvider`: pick which provider fulfills `want` entries when no per-instance override is set.
-+- `instances`: the resolved provider for each consumer/option pair (defaults to `defaultProvider`).
-+- `results.<consumer>.<...>`: the read-side view of `instances`, with `request` fields stripped. Consumers read this.
-+
-+Contract type definitions live in `lib/contracts/definitions/`; the registry is `lib.contracts`. NixOS auto-seeds `config.contractDefinitions` from there, and other module systems can do the same by importing `lib.contract.module` and setting `config.contractDefinitions = lib.contracts`.
-+
-+## Consumers {#contracts-consumers}
-+
-+A consumer registers entries under `contracts.<type>.want` and reads from `contracts.<type>.results`.
-+
-+```nix
-+# nixos/modules/services/web-apps/stash.nix
-+{ lib, config, ... }:
-+let
-+  cfg = config.services.stash;
-+  inherit (lib.contract.forModule config) fileSecrets;
-+in
-+{
-+  options.services.stash = {
-+    passwordFile = lib.mkOption {
-+      type = lib.types.nullOr (
-+        fileSecrets.mkContract [ "stash" "passwordFile" ] {
-+          request = {
-+            owner.default = cfg.user;
-+            group.default = cfg.group;
-+          };
-+        }
++    # -- providerRequests routing --
++    # `increment` is the default, so it gathers every instance except the
++    # `consumer.fast` override; `double` gathers only that override. Each
++    # provider's slice mirrors `requests`, so the request values survive.
++    routed = {
++      increment = lib.concatStringsSep "," (
++        lib.sort (a: b: a < b) (lib.attrNames config.contracts.by.providerRequests.increment.consumer)
 +      );
++      double = lib.concatStringsSep "," (
++        lib.sort (a: b: a < b) (lib.attrNames config.contracts.by.providerRequests.double.consumer)
++      );
++      incrementValue = toString config.contracts.by.providerRequests.increment.consumer.slow.request.value;
 +    };
-+  };
-+
-+  config = {
-+    contracts.fileSecrets.want.stash = lib.mapAttrs (_: v: lib.mkIf (lib.contract.isInstance v) v) {
-+      inherit (cfg) passwordFile;
-+    };
-+  };
-+}
-+```
-+
-+The consumer sends its full option to `want`. The contracts module reads only the `request` of each entry, thus a `result` that comes from `results` does not cause infinite recursion.
-+
-+The default of the option is `null`, thus the consumer sends no request until the user sets the option. The user then selects a provider and sets the option:
-+
-+```nix
-+{ config, ... }:
-+{
-+  contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
-+  services.stash.passwordFile = { };
-+  testing.hardcoded-secret.fileSecrets.stash.passwordFile.content = "MyPassword";
-+}
-+```
-+
-+If no provider is selected, the evaluation of the `result` fails with an error that tells which option to set. A `result` that the user defines replaces the default.
-+
-+`mkContract` returns a `submodule` type with the contract's `request` and `result` fields. Its first argument is the path of the option in `want`, here `[ "stash" "passwordFile" ]`. The default of each `result` field comes from `results` at this path. A consumer whose `want` is on another node uses `contractDefinitions.<type>._mkContract`, which sets no default for the `result`. `nestedAttrsOf` lets `want` be flat (`want.stash.secret`), grouped (`want.stash.db.primary`), or arbitrarily deep — `results` mirrors the same structure.
-+
-+## Providers {#contracts-providers}
-+
-+A provider implements `mkProviderType` and registers itself under `contracts.<type>.providers.<name>`.
-+
-+```nix
-+# nixos/modules/testing/hardcoded-secret.nix (excerpt)
-+{
-+  config,
-+  lib,
-+  options,
-+  pkgs,
-+  ...
-+}:
-+let
-+  inherit (lib.contract.forModule config) fileSecrets;
-+in
-+{
-+  options.testing.hardcoded-secret = lib.mkOption {
-+    type = lib.types.submodule {
-+      options.fileSecrets = lib.mkOption {
-+        default = config.contracts.fileSecrets.providerRequests.hardcoded-secret;
-+        defaultText = lib.literalExpression "config.contracts.fileSecrets.providerRequests.hardcoded-secret";
-+        type = fileSecrets.mkProviderType {
-+          overrides.request = {
-+            owner.default = "root";
-+            group.default = "root";
-+          };
-+          providerOptions.content = lib.mkOption { type = lib.types.str; };
-+          fulfill' =
-+            { name, ... }:
-+            {
-+              path = "/run/hardcodedsecrets/${name}";
-+            };
-+        };
-+      };
-+    };
-+  };
-+
-+  config.contracts.fileSecrets.providers.hardcoded-secret.module = options.testing.hardcoded-secret;
-+}
-+```
-+
-+`mkProviderType { fulfill, ... }` produces a `nestedAttrsOf submodule` type whose entries each have `request`, `result`, and any `providerOptions` declared on the provider. `fulfill` (`request -> result`) or its lower-level variant `fulfill'` (`{ request, name } -> result`) computes the result from the request at `mkDefault` priority.
-+
-+A provider's option `default` is its own slice of [`providerRequests`](#contracts-provider-selection) (`config.contracts.<type>.providerRequests.<name>`), the requests routed to that provider, rather than the whole `requests` tree. A non-selected provider's option is then empty, so any side-effects it gates on a non-empty option stay dormant.
-+
-+`providers.<name>` stores `{ module, contract? }`:
-+
-+- `module` is the provider's *option set* (typically `options.services.<service>`), so downstream tooling can introspect `.loc`/`.type` for GUI generation, schema export, etc.
-+- `contract` is the path within `module.value` that holds the contract instances. It defaults to `[ "<contract-type>" ]` if `module.value` has that attribute (the conventional sub-option naming), and to `[ ]` when `module` itself is the contract-typed option.
-+
-+For lib-only providers that don't need a wrapping submodule, the option is itself the contract option:
-+
-+```nix
-+{
-+  lib,
-+  config,
-+  options,
-+  ...
-+}:
-+{
-+  options.services.increment.arithmetic = lib.mkOption {
-+    type = config.contracts.arithmetic.mkProviderType {
-+      fulfill =
-+        { value }:
-+        {
-+          value = value + 1;
-+        };
-+    };
-+  };
-+  config.contracts.arithmetic.providers.increment.module = options.services.increment.arithmetic;
-+}
-+```
-+
-+The `contract` path is inferred as `[ ]` here, since `module.value` has no `.arithmetic` attribute.
-+
-+## Provider Selection {#contracts-provider-selection}
-+
-+A consumer's request is fulfilled by exactly one provider per instance. There are two ways to pick one:
-+
-+- `contracts.<type>.defaultProvider = config.contracts.<type>.providers."<name>"` — by reference (e.g. for renamed contracts where the name changed).
-+- `contracts.<type>.instances."<consumer>"."<option>" = config.contracts.<type>.providers."<name>"` — per-instance override, written as a provider reference (`{ module, contract? }`); `resolvedInstances` resolves it to the provider's instance at the matching path, and `providerRequests` resolves it to that provider's name. GUIs read references as typed values rather than opaque ones.
-+
-+If none of the three is set and any consumer reads `results`, evaluation fails with `contracts.<type>.defaultProvider is unset`.
-+
-+Per-instance overrides compose against the `defaultProvider`-derived tree without `lib.recursiveUpdate`: `nestedAttrsOf` runs priority filtering at each leaf, so a `mkDefault` / `mkOptionDefault`-priority default at one path is preserved when another module sets a normal-priority override at a sibling path.
-+
-+`contracts.<type>.providerRequests."<name>"` exposes the `requests` tree filtered to the leaves routed to `<name>` (honoring all three selection mechanisms above). A provider's option `default` reads its own slice so it gathers only its routed requests; see [Providers](#contracts-providers).
-+
-+## Adding a Contract Type {#contracts-new-type}
-+
-+A contract type lives under `lib/contracts/definitions/` and exposes `meta` plus an `interface` of `request` and `result` options:
-+
-+```nix
-+# lib/contracts/definitions/my-contract.nix
-+{ lib, ... }:
-+let
-+  inherit (lib) mkOption types;
-+in
-+{
-+  meta = {
-+    description = "What this contract is for.";
-+    maintainers = with lib.maintainers; [
-+      # ...
-+    ];
-+  };
-+  interface = {
-+    request.someInput = mkOption { type = types.str; };
-+    result.someOutput = mkOption { type = types.str; };
-+  };
-+}
-+```
-+
-+Register it in `lib/contracts/definitions/default.nix`:
-+
-+```nix
-+lib.mapAttrs
-+  (
-+    _: path:
-+    lib.evalOption (lib.mkOption { type = lib.contract.definitionType; }) (import path { inherit lib; })
-+  )
-+  {
-+    fileSecrets = ./file-secrets.nix;
-+    myContract = ./my-contract.nix;
-+  }
-+```
-+
-+User-defined contract types — added directly to `config.contractDefinitions.<name>` rather than to nixpkgs — are also picked up automatically.
-+
-+## Chaining {#contracts-chaining}
-+
-+Providers can themselves be consumers. A `databaseConnection` provider can consume `fileSecrets` for credentials:
-+
-+```nix
-+{
-+  lib,
-+  config,
-+  options,
-+  ...
-+}:
-+{
-+  options.services.pgProvider.databaseConnection = lib.mkOption {
-+    type = dbContract.mkProviderType {
-+      fulfill =
-+        { dbName }:
-+        {
-+          connectionString = "postgresql:///${dbName}?password_file=${config.contracts.fileSecrets.results.pgProvider.credential.path}";
-+        };
-+    };
-+  };
-+
-+  config = {
-+    contracts.databaseConnection.providers.pgProvider.module =
-+      options.services.pgProvider.databaseConnection;
-+    contracts.fileSecrets.want.pgProvider.credential = {
-+      request = {
-+        owner = "postgres";
-+        group = "postgres";
-+      };
-+    };
-+  };
-+}
-+```
-+
-+Nix's lazy evaluation resolves the chain automatically — no explicit ordering is needed.
-+
-+## Cross-Node Contracts {#contracts-cross-node}
-+
-+A contract spanning two NixOS nodes has no shared `config.contracts`. Evaluate the contract once in a shared `let` block and inject the resolved value into each node:
-+
-+```nix
-+{ lib, ... }:
-+let
-+  shared =
-+    (lib.evalModules {
-+      modules = [
-+        ./arithmetic-contract.nix
-+        consumerModule
-+        providerModule
-+      ];
-+    }).config;
-+  resultValue = shared.contracts.arithmetic.results.consumer.operation.value;
-+in
-+{
-+  nodes.consumer = {
-+    imports = [
-+      ./arithmetic-contract.nix
-+      consumerModule
-+    ];
-+    environment.etc."result".text = toString resultValue;
-+  };
-+  nodes.provider = providerConfig;
-+}
-+```
-+
-+Because contracts are an evaluation-time mechanism, this produces the value at derivation-build time; each node sees its slice as a literal.
-+
-+## Versioning and Renames {#contracts-renames}
-+
-+Renaming a request option is done with an alias module in `interface.extraImports.request`; the `requests` view filters aliases out so providers only see the canonical name. Renaming a contract type can't use `mkRenamedOptionModule` (`contracts` is one submodule-typed option), so it's done by declaring the deprecated type alongside the new one and emitting a `warnings` entry when the old `want` is non-empty. See the corresponding tests under `lib/tests/modules/contracts-{rename-warning,contract-rename}.nix` for the patterns.
-+
-+## Reference {#contracts-reference}
-+
-+- Generic module: [`lib/contracts/module.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/contracts/module.nix)
-+- NixOS wrapper: [`nixos/modules/contracts/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/contracts/default.nix)
-+- Test reference: [`lib/tests/modules/contracts-*.nix`](https://github.com/NixOS/nixpkgs/tree/master/lib/tests/modules) and [`nixos/tests/contracts/`](https://github.com/NixOS/nixpkgs/tree/master/nixos/tests/contracts)
-diff --git a/nixos/doc/manual/nav.json b/nixos/doc/manual/nav.json
-index d956c6028d5a..fbefab338c07 100644
---- a/nixos/doc/manual/nav.json
-+++ b/nixos/doc/manual/nav.json
-@@ -461,6 +461,10 @@
-         {
-           "id": "modular-services",
-           "file": "development/modular-services.md"
-+        },
-+        {
-+          "id": "contracts",
-+          "file": "development/contracts.md"
-         }
-       ]
-     },
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index aa2d684b0652..4c6e1173617b 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -3115,5 +3115,35 @@
-   ],
-   "module-contracts": [
-     "index.html#module-contracts"
-+  ],
-+  "contracts": [
-+    "index.html#contracts"
-+  ],
-+  "contracts-concepts": [
-+    "index.html#contracts-concepts"
-+  ],
-+  "contracts-consumers": [
-+    "index.html#contracts-consumers"
-+  ],
-+  "contracts-providers": [
-+    "index.html#contracts-providers"
-+  ],
-+  "contracts-provider-selection": [
-+    "index.html#contracts-provider-selection"
-+  ],
-+  "contracts-new-type": [
-+    "index.html#contracts-new-type"
-+  ],
-+  "contracts-chaining": [
-+    "index.html#contracts-chaining"
-+  ],
-+  "contracts-cross-node": [
-+    "index.html#contracts-cross-node"
-+  ],
-+  "contracts-renames": [
-+    "index.html#contracts-renames"
-+  ],
-+  "contracts-reference": [
-+    "index.html#contracts-reference"
-   ]
+   };
  }
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 7165d778fb33..1bb05d21fed0 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -41,6 +41,10 @@
+diff --git a/nixos/doc/manual/development/contracts.md b/nixos/doc/manual/development/contracts.md
+index ae485f0e4138..125d416e5c6d 100644
+--- a/nixos/doc/manual/development/contracts.md
++++ b/nixos/doc/manual/development/contracts.md
+@@ -15,7 +15,7 @@ For each contract type, `config.contracts.<type>` exposes:
+ - `want.<consumer>.<...>`: entries declared by consumers, each carrying a `request` (typed by the contract's interface) and (once fulfilled) a `result`.
+ - `requests`: read-side view of `want`, with everything except canonical request fields stripped. Providers read this.
+ - `providers.<name>`: registered providers (see below).
+-- `defaultProvider`: pick which provider fulfills `want` entries when no per-instance override is set.
++- `defaultProvider` / `defaultProviderName`: pick which provider fulfills `want` entries when no per-instance override is set.
+ - `instances`: the resolved provider for each consumer/option pair (defaults to `defaultProvider`).
+ - `results.<consumer>.<...>`: the read-side view of `instances`, with `request` fields stripped. Consumers read this.
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+@@ -149,8 +149,9 @@ The `contract` path is inferred as `[ ]` here, since `module.value` has no `.ari
  
-+- A new [contracts](#contracts) system lets services declare typed `request`/`result` interfaces, with consumers and providers wired through `config.contracts.<type>` rather than to each other directly.
-+  Provider entries carry `module` references to the underlying option set, so GUI tooling can derive JSON schemas from them.
-+  Currently ships one contract type, `fileSecrets`, with a `hardcoded-secret` test provider; the `services.stash` module is the first consumer.
-+
- - Cinnamon has been updated to 6.8, please check the [upstream announcement](https://www.linuxmint.com/rel_adrien_whatsnew.php) for more details.
-   - The software rendering session (cinnamon2d) has been removed.
-   - `clockenstein` replaces `gnome-calendar`, `unfold` replaces `file-roller`, `velocitty` replaces `gnome-terminal`, and `cinnamon-screenshot` replaces `gnome-screenshot`.
+ ## Provider Selection {#contracts-provider-selection}
+ 
+-A consumer's request is fulfilled by exactly one provider per instance. There are two ways to pick one:
++A consumer's request is fulfilled by exactly one provider per instance. There are three ways to pick one:
+ 
++- `contracts.<type>.defaultProviderName = "<name>"` — by name (an enum over the registered providers).
+ - `contracts.<type>.defaultProvider = config.contracts.<type>.providers."<name>"` — by reference (e.g. for renamed contracts where the name changed).
+ - `contracts.<type>.instances."<consumer>"."<option>" = config.contracts.<type>.providers."<name>"` — per-instance override, written as a provider reference (`{ module, contract? }`); `resolvedInstances` resolves it to the provider's instance at the matching path, and `providerRequests` resolves it to that provider's name. GUIs read references as typed values rather than opaque ones.
+ 

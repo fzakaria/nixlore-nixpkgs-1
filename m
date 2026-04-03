@@ -1,460 +1,81 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "cinereal" <kiara.grouwstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] lib/services: add `evalServices` and contracts integration for modular services
-Date: Fri, 03 Apr 2026 16:53:39 +0000
-Message-ID: <506343.patch.528c58c9e590@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] lib/contracts: route file-secrets behaviorTest through want
+Date: Fri, 03 Apr 2026 16:53:40 +0000
+Message-ID: <506343.patch.27fe10ee0530@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/528c58c9e5905e5892133db4488d089906669344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/27fe10ee053058f412b374af805f829d63e65e1e
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `lib/contracts/module.nix`: remove `readOnly` from `requests`/`results` so
-  `mkForce` seeding works; extend `results` description with modular consumer
-  and bridge path examples
-- `lib/services/lib.nix`: add `evalServices` for peer-to-peer contract
-  resolution across a service set (no parent NixOS context required); update
-  `configure` to accept `contracts`/`upstreamContractDefinitions` and seed
-  each service's `contracts.*` via an upstream seed module
-- `lib/services/service.nix`: import `lib.contract.module`; propagate
-  `contractDefinitions` and scoped `contracts.*` (results, defaultProvider)
-  to sub-services via direct injection
----
- lib/services/lib.nix                          | 275 +++++++++++++++++-
- lib/services/service.nix                      |  27 ++
- .../arithmetic-increment-provider.nix         |  32 ++
- 3 files changed, 329 insertions(+), 5 deletions(-)
- create mode 100644 nixos/tests/contracts/arithmetic-increment-provider.nix
+The `behaviorTest` framework used to write directly to the provider
+option at a caller-supplied `providerRoot`. That bypassed the
+canonical consumer `want` flow and made the test machinery hostile
+to the leaf-priority handling that `nestedAttrsOf` performs on
+provider-side instances.
 
-diff --git a/lib/services/lib.nix b/lib/services/lib.nix
-index 886c1babc899..7338471cada7 100644
---- a/lib/services/lib.nix
-+++ b/lib/services/lib.nix
-@@ -6,6 +6,183 @@ let
-     showOption
-     types
-     ;
-+  /**
-+    Jointly evaluate a set of modular services so their contracts resolve against each other.
-+
-+    Contract resolution is peer-to-peer across the `services` set.
-+    As such, this is compatible with environments without a parent evaluation context (e.g. OCI).
-+
-+    Each service must import the contract-type modules it uses. The helper unions
-+    contract type definitions across the peer set and handles `want`/`provider` aggregation.
-+
-+    A service that wants to be the default provider for a contract type sets
-+    `contracts.<type>.defaultProvider` in its own module.
-+    If multiple services declare a default for the same type, evaluation fails.
-+
-+    lib.services.evalServices :: { services: AttrSet } -> AttrSet
-+
-+    # Inputs
-+
-+    `services`
-+
-+    : 1\. An attrset mapping service slot names (strings) to service modules or lists of
-+      modules. The slot name is each service's identity for contract resolution
-+      (`want` entries are nested under it in the joint namespace).
-+
-+    # Example
-+
-+    ```nix
-+    let
-+      portable-lib = import <nixpkgs/lib/services/lib.nix> { inherit lib; };
-+      result = portable-lib.evalServices {
-+        services = {
-+          consumer = ./consumer-service.nix;
-+          provider = ./provider-service.nix;
-+        };
-+      };
-+    in
-+    result.contracts.myContract.results.consumer.myOption.someField
-+    ```
-+  */
-+  evalServices =
-+    { services }:
-+    let
-+      toModules = v: if lib.isList v then v else [ v ];
-+
-+      baseModules =
-+        name: serviceModules:
-+        toModules serviceModules
-+        ++ [
-+          (lib.modules.importApply ./service.nix {
-+            pkgs = throw "evalServices: pkgs is not available in this evaluation context";
-+          })
-+          { _module.args.name = name; }
-+        ];
-+
-+      # Per-service configs without upstream seeding. Used for joint computation
-+      # (`want`/`providers`/`contractDefinitions`) so that accessing these write-side
-+      # options does not create a dependency on the joint contracts being resolved.
-+      baseEvaluated = lib.mapAttrs (
-+        name: serviceModules:
-+        (lib.evalModules {
-+          class = "service";
-+          modules = baseModules name serviceModules;
-+        }).config
-+      ) services;
-+
-+      # Union of contract type definitions declared across the peer set.
-+      # Each service must import the contract-type modules it uses so that
-+      # `contractDefinitions` is populated without depending on `joint`.
-+      jointContractDefinitions = lib.foldl' (
-+        acc: service:
-+        acc // lib.mapAttrs (_: def: { inherit (def) meta interface; }) service.contractDefinitions
-+      ) { } (lib.attrValues baseEvaluated);
-+
-+      # Aggregate `want`/`providers`/`defaultProvider` per type across all peers,
-+      # then resolve via the contracts module's own logic. `want` is nested under
-+      # each service's slot name to match the `results.<slot>.*` structure.
-+      joint =
-+        (lib.evalModules {
-+          modules = [
-+            lib.contract.module
-+            {
-+              options.meta = lib.mkOption {
-+                type = lib.types.attrs;
-+                default = { };
-+              };
-+            }
-+            { contractDefinitions = jointContractDefinitions; }
-+            (
-+              { config, ... }:
-+              {
-+                contracts = lib.mapAttrs (
-+                  contractType: _:
-+                  let
-+                    # `want` and `defaultProvider` come from `baseEvaluated` (no upstream)
-+                    # so that collecting them does not force `joint` resolution.
-+                    perServiceBase = lib.mapAttrsToList (serviceName: service: {
-+                      inherit serviceName;
-+                      want = service.contracts.${contractType}.want or { };
-+                    }) baseEvaluated;
-+                    # `providers` come from `evaluated` (with upstream) so provider instances
-+                    # see all consumers' requests when resolving results. Laziness breaks the
-+                    # apparent mutual dependency: `joint.requests` is computed from `want`
-+                    # (`baseEvaluated`) and never forces `joint.instances` or `joint.results`.
-+                    perServiceEval = lib.mapAttrsToList (serviceName: service: {
-+                      providers = service.contracts.${contractType}.providers or { };
-+                    }) evaluated;
-+                    # Detect services that set `defaultProvider` directly. In `baseEvaluated`
-+                    # (no upstream injection), `defaultProvider` is non-null only when the user
-+                    # assigned it explicitly. Detection uses `baseEvaluated`; the VALUE is read
-+                    # from `evaluated` so the provider module's `module.value` reflects
-+                    # upstream-seeded requests. This does not create a cycle because `evaluated`
-+                    # does not seed `defaultProvider` from `joint` (only `requests` and `results`
-+                    # are seeded): the service's own `defaultProvider = providers.increment`
-+                    # assignment resolves locally within `evaluated` using its seeded `requests`.
-+                    perServiceDefaultProvider = lib.filter (e: e.detected) (
-+                      lib.mapAttrsToList (serviceName: service: {
-+                        inherit serviceName;
-+                        detected = service.contracts.${contractType}.defaultProvider or null != null;
-+                      }) baseEvaluated
-+                    );
-+                  in
-+                  {
-+                    want = lib.listToAttrs (map (e: lib.nameValuePair e.serviceName e.want) perServiceBase);
-+                    providers = lib.foldl' (acc: e: acc // e.providers) { } perServiceEval;
-+                  }
-+                  // lib.optionalAttrs (perServiceDefaultProvider != [ ]) {
-+                    defaultProvider =
-+                      assert lib.assertMsg (lib.length perServiceDefaultProvider == 1)
-+                        "evalServices: multiple services declared `defaultProvider` for `${contractType}`: ${
-+                          lib.concatMapStringsSep ", " (e: e.serviceName) perServiceDefaultProvider
-+                        }";
-+                      (evaluated.${(lib.head perServiceDefaultProvider).serviceName})
-+                      .contracts.${contractType}.defaultProvider;
-+                  }
-+                ) config.contractDefinitions;
-+              }
-+            )
-+          ];
-+        }).config;
-+
-+      # Per-service configs, evaluated lazily. Each service's `contracts.*` is
-+      # seeded from the joint resolution so it reads results by option name directly
-+      # (no manual prefix). The seed propagates `requests` and `results` from the
-+      # joint resolution; `defaultProvider` is intentionally NOT seeded so that
-+      # services which set `defaultProvider = providers.<name>` can be read from
-+      # `evaluated` in the `perServiceDefaultProvider` block above without creating
-+      # a cycle (seeding `defaultProvider` from `joint` would depend on `evaluated`
-+      # which would depend on `joint` again). Write-side options (`want`, `providers`)
-+      # also remain local to each service.
-+      #
-+      # Enumerated over `jointContractDefinitions` (not `joint.contracts`) so that
-+      # key enumeration does not force joint resolution.
-+      evaluated = lib.mapAttrs (
-+        name: serviceModules:
-+        (lib.evalModules {
-+          class = "service";
-+          modules = baseModules name serviceModules ++ [
-+            {
-+              config.contracts = lib.mapAttrs (contractType: _: {
-+                requests = lib.mkForce joint.contracts.${contractType}.requests;
-+                results = lib.mkForce (joint.contracts.${contractType}.results.${name} or { });
-+                # Seed the joint routing so a provider whose option `default`
-+                # reads `providerRequests.<self>` gathers the requests routed
-+                # to it. The provider registration (`providers`) is local to
-+                # the service, but routing lives in the joint eval; depends on
-+                # `joint` only (not `evaluated`), so it is cycle-safe like
-+                # `requests`.
-+                providerRequests = lib.mkForce joint.contracts.${contractType}.providerRequests;
-+              }) jointContractDefinitions;
-+            }
-+          ];
-+        }).config
-+      ) services;
-+    in
-+    {
-+      services = evaluated;
-+      contracts = joint.contracts;
-+    };
- 
-   flattenMapServicesConfigToList =
-     f: loc: config:
-@@ -40,8 +217,8 @@ let
- 
-     Each containing system (NixOS, ...) calls `configure` to
-     obtain a `serviceSubmodule` type for its services option. The returned submodule
--    includes the portable service base and any service-manager-specific modules
--    passed via `extraRootModules`.
-+    includes the portable service base, contract integration, and any
-+    service-manager-specific modules passed via `extraRootModules`.
- 
-     **Implementing for a new system** (e.g. home-manager, nix-darwin):
- 
-@@ -56,16 +233,22 @@ let
-         extraRootModules = [
-           ./launchd-service.nix    # launchd-specific options (plist generation, etc.)
-         ];
-+        inherit (config) contracts;
-+        upstreamContractDefinitions = config.contractDefinitions;
-       };
-     in
+Switch the framework to declare its request at
+`contracts.fileSecrets.want.<wantPath>.request` (a normal consumer
+write) and read the resolved result back from
+`contracts.fileSecrets.results.<wantPath>`. Callers now pass a
+`wantPath` rooted under `want`, not the full provider-option path.
+
+Assisted-by: Claude:claude-opus-4-7[1m]
+---
+ lib/contracts/definitions/file-secrets.nix | 25 ++++++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
+
+diff --git a/lib/contracts/definitions/file-secrets.nix b/lib/contracts/definitions/file-secrets.nix
+index 2d2c1844296f..33a50cc8860a 100644
+--- a/lib/contracts/definitions/file-secrets.nix
++++ b/lib/contracts/definitions/file-secrets.nix
+@@ -56,7 +56,7 @@ in
+   behaviorTest =
      {
-+      imports = [
-+        ./contracts-bridge.nix   # collects want/providers from services (see below)
-+      ];
-+
-       options.services = lib.mkOption {
-         type = lib.types.attrsOf modularServiceConfiguration.serviceSubmodule;
-         default = { };
-       };
- 
-       config = {
--        # Convert service tree -> launchd plists, assertions, etc.
-+        # Convert service tree → launchd plists, assertions, etc.
-         # (analogous to how NixOS converts to systemd units)
-         launchd.agents = ...;
-         assertions = ...;
-@@ -74,6 +257,22 @@ let
-     }
-     ```
- 
-+    The bridge module auto-nests each service's `contracts.<type>.want` entries under
-+    the service's tree path, then collects them (along with `providers`) into the
-+    containing system's contract namespace. This prevents collisions between
-+    independent services. See `nixos/modules/system/service/nixos-contracts-bridge.nix`
-+    for the reference.
-+
-+    Services set `contracts.<type>.want`:
-+
-+    ```nix
-+    contracts.fileSecrets.want = { inherit (cfg) mySecret; };
-+    cfg.mySecret.result = config.contracts.fileSecrets.results.mySecret;
-+    ```
-+
-+    The bridge handles namespacing transparently.
-+    Contract state propagates automatically to sub-services at any nesting depth.
-+
-     lib.services.configure :: AttrSet -> { serviceSubmodule :: SubmoduleType }
- 
-     # Inputs
-@@ -103,6 +302,16 @@ let
- 
-     : 4\. Fixed module arguments provided alongside `extraRootModules`.
- 
-+    `contracts`
-+
-+    : 5\. The containing system's `config.contracts` - injected into each service's
-+    `contracts.*` options so services can read aggregated results and `defaultProvider`.
-+
-+    `upstreamContractDefinitions`
-+
-+    : 6\. The containing system's `config.contractDefinitions` - propagated into
-+    each service's module system so user-defined contract types are available.
-+
-     # Output
- 
-     An attribute set.
-@@ -115,11 +324,62 @@ let
-       baseModules ? [ (lib.importService { pkgs = serviceManagerPkgs; }) ],
-       extraRootModules ? [ ],
-       extraRootSpecialArgs ? { },
-+      contracts ? { },
-+      # All NixOS-level contract type definitions (meta + interface), so services
-+      # can use `contracts.<type>.*` for both lib-level and user-defined contract types.
-+      upstreamContractDefinitions ? { },
+       name,
+-      providerRoot,
++      wantPath,
+       extraModules ? [ ],
      }:
-     let
-+      # Seeds the service's module system with upstream contract state.
-+      #
-+      # Injects resolved `results` and `defaultProvider` from the containing system
-+      # directly into each service's `contracts.*` options. Results are scoped
-+      # to this service's namespace so the service can read results via just the
-+      # option name (no manual prefix needed).
-+      #
-+      # Write-side options (`want`, `providers`) remain local to the service.
-+      # The system's contracts bridge reads these and lifts them to the containing system.
-+      # A reference implementation for the NixOS case may be found at
-+      # `nixos/modules/system/service/contracts-bridge.nix`.
-+      upstreamSeedModule =
-+        {
-+          lib,
-+          name,
-+          config,
-+          ...
-+        }:
-+        {
-+          config = {
-+
-+            # Propagate contract type definitions so user-defined types are available.
-+            # `mkDefault` lets service-declared definitions take precedence when present.
-+            contractDefinitions = lib.mkDefault (
-+              lib.mapAttrs (_: contract: {
-+                inherit (contract) meta interface;
-+              }) upstreamContractDefinitions
-+            );
-+
-+            # Inject read-side contract options from the containing system,
-+            # scoped to this service's namespace so the service can read
-+            # results via just the option name (no manual prefix needed).
-+            # Enumerate over the service's own `contractDefinitions` (not the full upstream
-+            # set) so we only inject for types the service actually declares — avoids
-+            # setting undeclared options and the error-message cycle that would follow.
-+            contracts = lib.mapAttrs (contractType: _: {
-+              requests = lib.mkForce contracts.${contractType}.requests;
-+              results = lib.mkForce (contracts.${contractType}.results.${name} or { });
-+              defaultProvider = lib.mkForce contracts.${contractType}.defaultProvider;
-+              # Routing from the containing system, so a provider whose option
-+              # `default` reads `providerRequests.<self>` gathers its routed
-+              # requests (the provider registration is local to the service).
-+              providerRequests = lib.mkForce contracts.${contractType}.providerRequests;
-+            }) config.contractDefinitions;
-+
-+          };
-+        };
-       serviceSubmodule = types.submoduleWith {
-         class = "service";
--        modules = baseModules ++ extraRootModules;
-+        modules = baseModules ++ [ upstreamSeedModule ] ++ extraRootModules;
-         specialArgs = extraRootSpecialArgs;
-       };
-     in
-@@ -128,5 +388,10 @@ let
-     };
- in
- {
--  inherit getWarnings getAssertions configure;
-+  inherit
-+    getWarnings
-+    getAssertions
-+    configure
-+    evalServices
-+    ;
- }
-diff --git a/lib/services/service.nix b/lib/services/service.nix
-index b344075e4c33..26856918d69b 100644
---- a/lib/services/service.nix
-+++ b/lib/services/service.nix
-@@ -1,6 +1,18 @@
- # Non-module arguments
- # These are separate from the module arguments to avoid implicit dependencies.
- # This makes service modules self-contains, allowing mixing of Nixpkgs versions.
-+#
-+# Portable service base module - imported into every modular service's module system.
-+#
-+# Defines the core service interface (`process.argv`, sub-`services`, `configData`)
-+# and imports the contracts module. This is system-agnostic: it works regardless of
-+# whether the containing system is NixOS, home-manager, or similar systems.
-+#
-+# Contract state propagates from parent services to sub-services automatically,
-+# with `contracts.*.results` scoped to each service's own entries via direct injection.
-+#
-+# Service-manager-specific options (systemd units, launchd plists, etc.) are added
-+# via `extraRootModules` in `lib/services/lib.nix`'s `configure` function, not here.
- { pkgs }:
+     {
+@@ -89,11 +89,15 @@ in
+           };
  
- # The module
-@@ -45,6 +57,7 @@ in
-     ../modules/generic/meta-maintainers.nix
-     ../modules/generic/assertions.nix
-     (lib.modules.importApply ./config-data.nix { inherit pkgs; })
-+    lib.contract.module
-   ];
-   options = {
-     services = mkOption {
-@@ -52,6 +65,20 @@ in
-         types.submoduleWith {
-           modules = [
-             (lib.modules.importApply ./service.nix { inherit pkgs; })
-+            # Propagate contract state to sub-services, scoping results
-+            # so sub-service results are accessible via just the option name.
-+            (
-+              { name, ... }:
-+              {
-+                config = {
-+                  inherit (config) contractDefinitions;
-+                  contracts = lib.mapAttrs (contractType: _: {
-+                    results = lib.mkForce (config.contracts.${contractType}.results.${name} or { });
-+                    defaultProvider = lib.mkForce config.contracts.${contractType}.defaultProvider;
-+                  }) config.contractDefinitions;
-+                };
-+              }
-+            )
-           ];
-         }
-       );
-diff --git a/nixos/tests/contracts/arithmetic-increment-provider.nix b/nixos/tests/contracts/arithmetic-increment-provider.nix
-new file mode 100644
-index 000000000000..f5e0371097d3
---- /dev/null
-+++ b/nixos/tests/contracts/arithmetic-increment-provider.nix
-@@ -0,0 +1,32 @@
-+# Modular service provider for the arithmetic contract: returns request.value + 1.
-+# Pure provider with no default-selection opinion -- consumers select the default themselves.
-+# Shared across contract tests that need an increment provider as a modular service.
-+{
-+  lib,
-+  config,
-+  options,
-+  ...
-+}:
-+let
-+  inherit (lib) mkOption;
-+  inherit (config.contracts) arithmetic;
-+in
-+{
-+  _class = "service";
-+  imports = [ ./arithmetic-contract.nix ];
-+  options.arithmetic = mkOption {
-+    description = "Arithmetic contract instances fulfilled by this increment provider.";
-+    default = arithmetic.providerRequests.increment;
-+    type = arithmetic.mkProviderType {
-+      fulfill =
-+        { value }:
-+        {
-+          value = value + 1;
-+        };
-+    };
-+  };
-+  config = {
-+    contracts.arithmetic.providers.increment.module = options.arithmetic;
-+    process.argv = [ "/run/current-system/sw/bin/true" ];
-+  };
-+}
+           config = lib.mkMerge [
+-            (lib.setAttrByPath providerRoot {
+-              request = {
+-                inherit (config.test) owner group mode;
+-              };
+-            })
++            (lib.setAttrByPath (
++              [
++                "contracts"
++                "fileSecrets"
++                "want"
++              ]
++              ++ wantPath
++              ++ [ "request" ]
++            ) { inherit (config.test) owner group mode; })
+             (lib.mkIf (config.test.owner != "root") {
+               users.users.${config.test.owner}.isNormalUser = true;
+             })
+@@ -107,7 +111,14 @@ in
+         { nodes, ... }:
+         let
+           cfg = nodes.machine;
+-          inherit (lib.getAttrFromPath providerRoot nodes.machine) result;
++          result = lib.getAttrFromPath (
++            [
++              "contracts"
++              "fileSecrets"
++              "results"
++            ]
++            ++ wantPath
++          ) nodes.machine;
+         in
+         ''
+           owner = machine.succeed("stat -c '%U' ${result.path}").strip()

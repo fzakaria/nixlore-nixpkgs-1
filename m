@@ -1,27 +1,34 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gaiasky: init at 3.7.1
-Date: Sun, 29 Mar 2026 10:10:49 +0000
-Message-ID: <390356.rc3005982185@nixpkgs.nixlore.dev>
-In-Reply-To: <390356.patch.ee19f70a5003@nixpkgs.nixlore.dev>
-References: <390356@nixpkgs.nixlore.dev> <390356.patch.ee19f70a5003@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2026 11:27:19 +0000
+Message-ID: <390356.c4183084753@nixpkgs.nixlore.dev>
+In-Reply-To: <390356@nixpkgs.nixlore.dev>
+References: <390356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390356#discussion_r3005982185
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390356#issuecomment-4183084753
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gaiasky/package.nix b/pkgs/by-name/ga/gaiasky/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +  meta = {
-> +    description = "Open source 3D universe visualization software for desktop and VR with support for more than a billion objects.";
-> +    homepage = "https://gaiasky.space";
-> +    changelog = "https://codeberg.org/gaiasky/gaiasky/releases/tag/${finalAttrs.version}";
-> +    license = lib.licenses.mpl20;
-> +    maintainers = with lib.maintainers; [ reputable2772 ];
-> +    platforms = [
-> +      "x86_64-linux"
+## `nixpkgs-review` result
 
-Also add a comment why no aarch64-linux.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 390356`
+Commit: [`929f7870cfba13cba0bb5b0481cced7515144105`](https://github.com/NixOS/nixpkgs/commit/929f7870cfba13cba0bb5b0481cced7515144105) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/929f7870cfba13cba0bb5b0481cced7515144105..pull/390356/head))
+Merge: [`e57a56453a0231f6207d7131d563f220aa280215`](https://github.com/NixOS/nixpkgs/commit/e57a56453a0231f6207d7131d563f220aa280215)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/23944538878
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gaiasky
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*

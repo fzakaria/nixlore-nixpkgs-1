@@ -1,108 +1,342 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] contracts: init
-Date: Fri, 03 Apr 2026 16:53:27 +0000
-Message-ID: <506343@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] hardcoded-secret: init with contract for secrets
+Date: Fri, 03 Apr 2026 16:53:28 +0000
+Message-ID: <506343.patch.03aa44f13c2f@nixpkgs.nixlore.dev>
+In-Reply-To: <506343@nixpkgs.nixlore.dev>
+References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/03aa44f13c2f9156f35413d950fc6d6b8f9b8a5b
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260403165327.qBdtuwdZTFPixe5kZdlRVn-HJIXUg-GBCR-fjBcuuoY@z>
 
-Implements contracts (https://github.com/NixOS/rfcs/pull/189). This work builds on the work of @ibizaman (and [earlier work](https://github.com/fricklerhandwerk/module-interfaces) by @fricklerhandwerk).
+This initial change demonstrates the concept of a contract:
+an expectation as verified by a test (here: `fileSecrets` test),
+that may be fulfilled by a provider (in our example here: `hardcoded-secret`).
 
-Closes https://github.com/NixOS/rfcs/pull/189.
+This simple example demonstrates that at their core, contracts do not
+technically require any machinery: without the test,
+our `hardcoded-secret` 'contract provider' module would still just work:
 
-For more information, see the [manual chapter](https://github.com/KiaraGrouwstra/nixpkgs/blob/contracts-automated/nixos/doc/manual/development/contracts.md) or the [options reference](https://kiaragrouwstra.github.io/contracts/options.html#opt-contractTypes).
+This just uses existing NixOS machinery of options, types
+(with those of the abstract expectation in this change still left implicit:
+the interface used by the test to verify expected behavior), and tests.
 
-Supersedes: https://github.com/NixOS/nixpkgs/pull/432529, https://github.com/NixOS/nixpkgs/pull/485453, https://github.com/NixOS/nixpkgs/pull/495303, https://github.com/NixOS/nixpkgs/pull/500287.
-
-Disclaimer: I used a coding agent to get the work to this state.
-
-## Use cases
-
-- [abstract over alternative providers](https://shb.skarabox.com/contracts.html#contracts-why), whether between:
-    - implementations (e.g. sops vs age for secrets)
-    - NixOS-based vs external instances of the same service (where for the NixOS-based one we could automate configuring it as per consumer needs)
-- make consumer-side logic more upstreamable by decoupling it from downstream use
-
-## Contents
-
-A contract lets a consumer request a resource, for example a secret file, without a dependency on one specific provider. The consumer sends a `request`, and the provider sends back a `response`.
-
-- `lib.contracts`: the contract types of nixpkgs. This PR adds one contract type, `fileSecrets` (`request`: `mode`, `owner`, `group`; `response`: `path`). Each contract type has `meta` and an `interface` module. It also has `mkContract` (the option type for a consumer), `mkProviderType` (the option type for a provider) and `requestAliases` (to rename `request` options).
-- `lib.contract.module`: the routing module. It can be imported into each module system. For each contract type it has these options:
-  - `contracts.<type>.want`: the requests of the consumers, at `want.<consumer>.<option>`, nested to any depth.
-  - `contracts.<type>.providers.<name>`: where to find the provider option of each provider: `module` (the options of the provider) and `contract` (the path of the provider option in `module`, by default the name of the contract type). With `module`, a tool can also find the other options of the provider, for example to make a configuration form.
-  - `contracts.<type>.defaultProvider` or `contracts.<type>.defaultProviderName`: the provider that gets the requests.
-  - `contracts.<type>.instances`: the provider of each request. This replaces `defaultProvider` for one request.
-  - `contracts.<type>.providerRequests`: the requests that each provider must fulfill.
-  - `contracts.<type>.results`: the `request` and the `response` of each entry in `want`.
-- `nixos/modules/contracts`: imports the routing module into NixOS.
-- `nixos/modules/testing/hardcoded-secret.nix`: a `fileSecrets` provider for tests. It is not safe for production.
-- `services.stash`: the first consumer. Its secret options accept a path or a contract. Contracts are opt-in: the user sets the `response` from `results`.
-- `lib.types.nestedAttrsOf` and nested helpers in `lib.attrsets`, for the nested `want` entries.
-- A manual chapter, module tests in `lib/tests/modules.sh`, and NixOS tests in `nixosTests.contracts`. One module test shows contracts across two nodes.
-
-## Differences from the RFC
-
-1. **Topology: point-to-point vs aggregated:** In the RFC, each consumer links directly to one provider (`consumer.provider = config.services.restic...`), and the provider links back to the consumer (`provider.consumer = config.services.nextcloud...`). Here, consumers send their requests to `contracts.<type>.want`, and providers register in `contracts.<type>.providers`. `defaultProvider` selects the provider for all requests, and `instances` can select a different provider for one request. Thus the links go in one direction only, and the "dual link" problem of the RFC does not occur.
-1. **Not only NixOS:** The RFC is for NixOS only. `lib/contracts/module.nix` does not use NixOS options, so that other systems can use contracts, for example home-manager, nix-darwin or NixBSD.
-1. **Contract types separate from contracts:** The RFC declares contracts in `contracts.<name>` with `deferredModule` types. Here, the contract types (`contractTypes`) are separate from the requests (`contracts`). The contract types of nixpkgs are in `lib.contracts`, thus documentation builds in the sandbox can use them. Projects outside nixpkgs can add contract types in `config.contractTypes` (without this documentation).
-1. **Naming: input/output vs request/response:** The RFC uses `input` and `output`. This PR uses `request` and `response`. These names show the direction: a consumer requests, and a provider responds. `request` is also the name in [SelfHostBlocks](https://github.com/ibizaman/selfhostblocks).
-
-## Tests to run on changes
-
-- `bash lib/tests/modules.sh`
-- `nix-build -A nixosTests.contracts`
-- `nix-build -A stash.passthru.tests.stash`
-- `nix-build nixos/release.nix -A manualHTML.x86_64-linux`
-
-## Next steps
-
-These changes are not breaking, thus they can come after this PR:
-
-- [x] more real-life experience with the implementation - functionality here has been tested at [fediversity](https://git.fediversity.eu/fediversity/fediversity/)
-- [ ] [modular services](https://nixos.org/manual/nixos/stable/#modular-services) support, with the same API as NixOS modules. This also helps to port NixOS modules that have more than one service (https://github.com/NixOS/nixpkgs/pull/490688).
-- [ ] [optional feature support in a contract](https://github.com/KiaraGrouwstra/nixpkgs/compare/contracts-automated...KiaraGrouwstra:nixpkgs:contracts-tags), as suggested [on discourse](https://discourse.nixos.org/t/pre-rfc-decouple-services-using-structured-typing/58257/43) (I am not sure about this yet)
-- [ ] support for more systems ([home-manager](https://github.com/nix-community/home-manager/compare/master...KiaraGrouwstra:home-manager:contracts), ...)
-- [ ] more contract types (for example this [draft](https://github.com/KiaraGrouwstra/nixpkgs/compare/contracts-automated...contracts-new-types))
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Assisted-by: Claude:claude-opus-5-5
-
+What this achieves is also just things the module system does:
+given the options, one may put info in, which may generate
+configuration, as well as lead to calculated options yielding
+information one may take back out again.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/506343
-base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/testing/hardcoded-secret.nix    | 127 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   3 +
+ nixos/tests/contracts/default.nix             |   4 +
+ .../filesecrets/hardcoded-secret.nix          |  29 ++++
+ nixos/tests/contracts/filesecrets/test.nix    |  89 ++++++++++++
+ 6 files changed, 253 insertions(+)
+ create mode 100644 nixos/modules/testing/hardcoded-secret.nix
+ create mode 100644 nixos/tests/contracts/default.nix
+ create mode 100644 nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+ create mode 100644 nixos/tests/contracts/filesecrets/test.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 149e80a60f7a..d84d32b4cf2c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -2112,6 +2112,7 @@
+   ./tasks/stratis.nix
+   ./tasks/swraid.nix
+   ./tasks/trackpoint.nix
++  ./testing/hardcoded-secret.nix
+   ./testing/service-runner.nix
+   ./virtualisation/amazon-options.nix
+   ./virtualisation/appvm.nix
+diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
+new file mode 100644
+index 000000000000..f553576868aa
+--- /dev/null
++++ b/nixos/modules/testing/hardcoded-secret.nix
+@@ -0,0 +1,127 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.testing.hardcoded-secret;
++
++  inherit (lib) mapAttrs' mkOption nameValuePair;
++  inherit (lib.types)
++    attrsOf
++    str
++    submodule
++    ;
++  inherit (pkgs) writeText;
++in
++{
++  options.testing.hardcoded-secret = mkOption {
++    default = { };
++    description = ''
++      Hardcoded file secrets. These should only be used in tests.
++
++      They aim to replace the usage of pkgs.writeText in NixOS VM tests
++      as those make the file world readable
++      while this module set runtime permissions on the file.
++      This makes the tests more accurate, ensuring the permissions
++      set by the contract consumer are correct.
++    '';
++    example = lib.literalExpression ''
++      {
++        mySecret = {
++          input = {
++            user = "me";
++            mode = "0400";
++          };
++          content = "My Secret";
++        };
++      }
++    '';
++    type = attrsOf (
++      submodule (
++        { name, ... }:
++        {
++          options = {
++            input = mkOption {
++              description = "Input of the contract for file secrets.";
++              type = lib.types.submodule {
++                options = {
++                  mode = mkOption {
++                    description = ''
++                      Mode the secret file must have.
++                    '';
++                    type = str;
++                    default = "0400";
++                  };
++
++                  owner = mkOption {
++                    description = ''
++                      Linux user that must own the secret file.
++                    '';
++                    type = str;
++                    default = "root";
++                  };
++
++                  group = mkOption {
++                    description = ''
++                      Linux group that must own the secret file.
++                    '';
++                    type = str;
++                    default = "root";
++                  };
++                };
++              };
++            };
++
++            output = mkOption {
++              description = "Output of the contract for file secrets.";
++              default = { };
++              type = lib.types.submodule {
++                options = {
++                  path = mkOption {
++                    type = str;
++                    description = ''
++                      Path to the file containing the secret generated out of band.
++
++                      This path will exist after deploying to a target host,
++                      it is not available through the nix store.
++                    '';
++                    default = "/run/hardcodedsecrets/${name}";
++                  };
++                };
++              };
++            };
++
++            content = mkOption {
++              type = str;
++              description = ''
++                Content of the secret as a string.
++
++                This will be stored in the nix store and should only be used for testing or maybe in dev.
++              '';
++            };
++          };
++        }
++      )
++    );
++  };
++
++  config = {
++    system.activationScripts = mapAttrs' (
++      n: cfg':
++      let
++        source = writeText "hardcodedsecret_${n}_content" cfg'.content;
++
++        inherit (cfg') input output;
++      in
++      nameValuePair "hardcodedsecret_${n}" ''
++        mkdir -p "$(dirname "${output.path}")"
++        touch "${output.path}"
++        chmod ${input.mode} "${output.path}"
++        chown ${input.owner}:${input.group} "${output.path}"
++        cp ${source} "${output.path}"
++      ''
++    ) cfg;
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 20e00e396f2c..410849ae7ce0 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -491,6 +491,9 @@ in
+   containers-restart_networking = runTest ./containers-restart_networking.nix;
+   containers-tmpfs = runTest ./containers-tmpfs.nix;
+   containers-unified-hierarchy = runTest ./containers-unified-hierarchy.nix;
++  contracts = import ./contracts {
++    inherit runTest;
++  };
+   convos = runTest ./convos.nix;
+   coredns = runTest ./coredns.nix;
+   corerad = runTest ./corerad.nix;
+diff --git a/nixos/tests/contracts/default.nix b/nixos/tests/contracts/default.nix
+new file mode 100644
+index 000000000000..548829012fc8
+--- /dev/null
++++ b/nixos/tests/contracts/default.nix
+@@ -0,0 +1,4 @@
++{ runTest }:
++{
++  filesecrets-hardcoded-secret = runTest ./filesecrets/hardcoded-secret.nix;
++}
+diff --git a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+new file mode 100644
+index 000000000000..e90cadb767bd
+--- /dev/null
++++ b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+@@ -0,0 +1,29 @@
++args@{
++  lib,
++  config,
++  pkgs,
++  ...
++}:
++let
++  test = import ./test.nix args;
++in
++test {
++  name = "contracts-secrets-hardcoded-secret";
++  providerRoot = [
++    "testing"
++    "hardcoded-secret"
++    "mysecret"
++  ];
++  extraModules = [
++    ../../../modules/testing/hardcoded-secret.nix
++    (
++      { config, ... }:
++      {
++        testing.hardcoded-secret.mysecret.content = config.test.content;
++      }
++    )
++  ];
++}
++// {
++  meta.maintainers = [ lib.maintainers.ibizaman ];
++}
+diff --git a/nixos/tests/contracts/filesecrets/test.nix b/nixos/tests/contracts/filesecrets/test.nix
+new file mode 100644
+index 000000000000..00d2bdf251df
+--- /dev/null
++++ b/nixos/tests/contracts/filesecrets/test.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  config,
++  pkgs,
++  ...
++}:
++let
++  inherit (lib) getAttrFromPath setAttrByPath;
++  inherit (lib) mkOption types;
++in
++{
++  name,
++  providerRoot,
++  extraModules ? [ ],
++}:
++{
++  name = "contracts_filesecrets_${name}";
++
++  nodes.machine =
++    { config, ... }:
++    {
++      imports = extraModules;
++
++      options.test = {
++        owner = mkOption {
++          type = types.str;
++          default = "root";
++        };
++
++        group = mkOption {
++          type = types.str;
++          default = "root";
++        };
++
++        mode = mkOption {
++          type = types.str;
++          default = "0400";
++        };
++
++        content = mkOption {
++          type = types.str;
++          default = "a super secret secret!";
++        };
++      };
++
++      config = lib.mkMerge [
++        (setAttrByPath providerRoot {
++          input = {
++            inherit (config.test) owner group mode;
++          };
++        })
++        (lib.mkIf (config.test.owner != "root") {
++          users.users.${config.test.owner}.isNormalUser = true;
++        })
++        (lib.mkIf (config.test.group != "root") {
++          users.groups.${config.test.group} = { };
++        })
++      ];
++    };
++
++  testScript =
++    { nodes, ... }:
++    let
++      cfg = nodes.machine;
++      inherit (getAttrFromPath providerRoot nodes.machine) output;
++    in
++    ''
++      owner = machine.succeed("stat -c '%U' ${output.path}").strip()
++      print(f"Got owner {owner}")
++      if owner != "${cfg.test.owner}":
++          raise Exception(f"Owner should be '${cfg.test.owner}' but got '{owner}'")
++
++      group = machine.succeed("stat -c '%G' ${output.path}").strip()
++      print(f"Got group {group}")
++      if group != "${cfg.test.group}":
++          raise Exception(f"Group should be '${cfg.test.group}' but got '{group}'")
++
++      mode = str(int(machine.succeed("stat -c '%a' ${output.path}").strip()))
++      print(f"Got mode {mode}")
++      wantedMode = str(int("${cfg.test.mode}"))
++      if mode != wantedMode:
++          raise Exception(f"Mode should be '{wantedMode}' but got '{mode}'")
++
++      content = machine.succeed("cat ${output.path}").strip()
++      print(f"Got content {content}")
++      if content != "${cfg.test.content}":
++          raise Exception(f"Content should be '${cfg.test.content}' but got '{content}'")
++    '';
++}

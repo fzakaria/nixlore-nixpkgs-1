@@ -1,21 +1,20 @@
-From: "bjackman" <bjackman@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ddclient: race condition (in systemd?)
-Date: Thu, 12 Feb 2026 10:17:56 +0000
-Message-ID: <350408.c3889975310@nixpkgs.nixlore.dev>
-In-Reply-To: <350408@nixpkgs.nixlore.dev>
-References: <350408@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: yarn2nix
+Date: Fri, 03 Apr 2026 11:48:35 +0000
+Message-ID: <350341.c4183150812@nixpkgs.nixlore.dev>
+In-Reply-To: <350341@nixpkgs.nixlore.dev>
+References: <350341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350408#issuecomment-3889975310
-X-GitHub-Login: bjackman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350341#issuecomment-4183150812
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding a note from the thread above: this workaround seems to do the job for me:
+`yarn2nix` is being removed in:
 
-```nix
-  systemd.services.ddclient.after = [ "nss-user-lookup.target" ];
-```
+- https://github.com/NixOS/nixpkgs/pull/493108
+- https://github.com/NixOS/nixpkgs/issues/324246
 
-As I noted in the Discourse thread, based on my reading of the systemd docs, I don't think that is the "correct" fix though. I think it probably just hides the "real" ordering issue by delaying ddclient startup.
+Please report any issues with `yarn{Config,Build}Hook` and `fetchYarnDeps` in a new issue.

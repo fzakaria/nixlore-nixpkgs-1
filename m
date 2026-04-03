@@ -1,161 +1,336 @@
-From: "cinereal" <kiara.grouwstra@gmail.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] lib/contracts: factor `mkBehaviorTest` helper
-Date: Fri, 03 Apr 2026 16:53:41 +0000
-Message-ID: <506343.patch.635aac53e666@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] nixos/modules/testing/hardcoded-secret: switch to contracts
+Date: Fri, 03 Apr 2026 16:53:42 +0000
+Message-ID: <506343.patch.41f02356a2b6@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/635aac53e666960161038de8afb2410a3821b462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/41f02356a2b6cbf97e5e374f71a9d966b30bdb36
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extract the contract-name prefix, want-path wiring, and result
-extraction from `behaviorTest` into a reusable `lib.contract.mkBehaviorTest`
-helper parameterized by `contractName`, `testName`, and `wantPath`.
+Rewrites `testing.hardcoded-secret` onto `mkProviderType` so it is a
+proper `fileSecrets` provider rather than a bespoke implementation.
+Adds `nixos/tests/contracts/arithmetic-contract.nix` — a reusable
+module that registers the `arithmetic` contract type for NixOS tests.
 
-Refactor the file-secrets `behaviorTest` to call the helper, leaving
-only per-contract pieces (test options, request shape, nodeModule,
-testScript body) inline.
+Uses a per-secret systemd oneshot service rather than an activation
+script: activation scripts cannot reliably order against
+`systemd-sysusers.service` (both land in `sysinit.target` without an
+explicit dependency edge), so `chown` in an activation script silently
+fails when the target user is created by sysusers.
+- `after = ["systemd-sysusers.service" "nixos-activation.service"]`
+  ensures both user creation paths have completed before the file is
+  written.
+- `before = ["multi-user.target"]` ensures the secret is in place
+  before any normal service starts.
+- `requires/after` injected into the consumer service provide an
+  explicit dependency edge for services that start before
+  `multi-user.target` is fully reached.
 
-Assisted-by: Claude:claude-opus-4-7[1m]
+Assisted-by: Claude:claude-sonnet-4-6
 ---
- lib/contracts/definitions/file-secrets.nix | 31 +++--------
- lib/contracts/helpers.nix                  | 63 ++++++++++++++++++++++
- 2 files changed, 70 insertions(+), 24 deletions(-)
+ nixos/modules/testing/hardcoded-secret.nix    | 174 +++++++++---------
+ nixos/tests/contracts/arithmetic-contract.nix |  25 +++
+ .../filesecrets/hardcoded-secret.nix          |  26 +--
+ 3 files changed, 125 insertions(+), 100 deletions(-)
+ create mode 100644 nixos/tests/contracts/arithmetic-contract.nix
 
-diff --git a/lib/contracts/definitions/file-secrets.nix b/lib/contracts/definitions/file-secrets.nix
-index 33a50cc8860a..d3898b0d0c61 100644
---- a/lib/contracts/definitions/file-secrets.nix
-+++ b/lib/contracts/definitions/file-secrets.nix
-@@ -59,13 +59,13 @@ in
-       wantPath,
-       extraModules ? [ ],
-     }:
--    {
--      name = "contracts_filesecrets_${name}";
--      nodes.machine =
-+    lib.contract.mkBehaviorTest {
-+      contractName = "fileSecrets";
-+      testName = name;
-+      inherit wantPath extraModules;
-+      nodeModule =
-         { config, ... }:
-         {
--          imports = extraModules;
--
-           options.test = {
-             owner = mkOption {
-               type = str;
-@@ -89,15 +89,6 @@ in
-           };
+diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
+index f553576868aa..e6156a6b639b 100644
+--- a/nixos/modules/testing/hardcoded-secret.nix
++++ b/nixos/modules/testing/hardcoded-secret.nix
+@@ -1,23 +1,27 @@
+ {
+   config,
+   lib,
++  options,
+   pkgs,
+   ...
+ }:
+ let
+   cfg = config.testing.hardcoded-secret;
  
-           config = lib.mkMerge [
--            (lib.setAttrByPath (
--              [
--                "contracts"
--                "fileSecrets"
--                "want"
--              ]
--              ++ wantPath
--              ++ [ "request" ]
--            ) { inherit (config.test) owner group mode; })
-             (lib.mkIf (config.test.owner != "root") {
-               users.users.${config.test.owner}.isNormalUser = true;
-             })
-@@ -106,19 +97,11 @@ in
-             })
-           ];
+-  inherit (lib) mapAttrs' mkOption nameValuePair;
++  inherit (lib)
++    mkOption
++    ;
+   inherit (lib.types)
+-    attrsOf
+     str
+     submodule
+     ;
+   inherit (pkgs) writeText;
++  contract = "fileSecrets";
++  providerName = "hardcoded-secret";
++  inherit (lib.contract.forModule config) fileSecrets;
+ in
+ {
+   options.testing.hardcoded-secret = mkOption {
+-    default = { };
+     description = ''
+       Hardcoded file secrets. These should only be used in tests.
+ 
+@@ -27,73 +31,36 @@ in
+       This makes the tests more accurate, ensuring the permissions
+       set by the contract consumer are correct.
+     '';
+-    example = lib.literalExpression ''
+-      {
+-        mySecret = {
+-          input = {
+-            user = "me";
+-            mode = "0400";
+-          };
+-          content = "My Secret";
++    type = submodule (hardcoded-secret: {
++      options = {
++        directory = mkOption {
++          description = "The directory to store the secrets at.";
++          type = str;
++          default = "/run/hardcodedsecrets";
          };
+-      }
+-    '';
+-    type = attrsOf (
+-      submodule (
+-        { name, ... }:
+-        {
+-          options = {
+-            input = mkOption {
+-              description = "Input of the contract for file secrets.";
+-              type = lib.types.submodule {
+-                options = {
+-                  mode = mkOption {
+-                    description = ''
+-                      Mode the secret file must have.
+-                    '';
+-                    type = str;
+-                    default = "0400";
+-                  };
 -
-+      requestOf = config: { inherit (config.test) owner group mode; };
-       testScript =
--        { nodes, ... }:
-+        { result, nodes }:
-         let
-           cfg = nodes.machine;
--          result = lib.getAttrFromPath (
--            [
--              "contracts"
--              "fileSecrets"
--              "results"
--            ]
--            ++ wantPath
--          ) nodes.machine;
-         in
-         ''
-           owner = machine.succeed("stat -c '%U' ${result.path}").strip()
-diff --git a/lib/contracts/helpers.nix b/lib/contracts/helpers.nix
-index 7066d6a9a4c2..91d5fd10dfbb 100644
---- a/lib/contracts/helpers.nix
-+++ b/lib/contracts/helpers.nix
-@@ -119,4 +119,67 @@
-           ) contract.interface.result;
-       }
-     );
+-                  owner = mkOption {
+-                    description = ''
+-                      Linux user that must own the secret file.
+-                    '';
+-                    type = str;
+-                    default = "root";
+-                  };
+-
+-                  group = mkOption {
+-                    description = ''
+-                      Linux group that must own the secret file.
+-                    '';
+-                    type = str;
+-                    default = "root";
+-                  };
++        ${contract} = mkOption {
++          description = ''
++            Instances of the fileSecrets contract, including secret content and contract request/result.
++          '';
++          example = lib.literalExpression ''
++            {
++              my.secret = {
++                request = {
++                  owner = "me";
++                  mode = "0400";
+                 };
++                content = "My Secret";
+               };
++            }
++          '';
++          default = config.contracts.${contract}.providerRequests.${providerName};
++          defaultText = lib.literalExpression "config.contracts.${contract}.providerRequests.${providerName}";
++          type = fileSecrets.mkProviderType {
++            overrides.request = {
++              owner.default = "root";
++              group.default = "root";
+             };
+-
+-            output = mkOption {
+-              description = "Output of the contract for file secrets.";
+-              default = { };
+-              type = lib.types.submodule {
+-                options = {
+-                  path = mkOption {
+-                    type = str;
+-                    description = ''
+-                      Path to the file containing the secret generated out of band.
+-
+-                      This path will exist after deploying to a target host,
+-                      it is not available through the nix store.
+-                    '';
+-                    default = "/run/hardcodedsecrets/${name}";
+-                  };
+-                };
+-              };
+-            };
+-
+-            content = mkOption {
++            providerOptions.content = mkOption {
+               type = str;
+               description = ''
+                 Content of the secret as a string.
+@@ -101,27 +68,68 @@ in
+                 This will be stored in the nix store and should only be used for testing or maybe in dev.
+               '';
+             };
++            fulfill' =
++              { name, ... }:
++              {
++                path = "${hardcoded-secret.config.directory}/${name}";
++              };
+           };
+-        }
+-      )
+-    );
++        };
++      };
++    });
+   };
+ 
+   config = {
+-    system.activationScripts = mapAttrs' (
+-      n: cfg':
+-      let
+-        source = writeText "hardcodedsecret_${n}_content" cfg'.content;
++    contracts.${contract}.providers.hardcoded-secret.module = options.testing.hardcoded-secret;
+ 
+-        inherit (cfg') input output;
+-      in
+-      nameValuePair "hardcodedsecret_${n}" ''
+-        mkdir -p "$(dirname "${output.path}")"
+-        touch "${output.path}"
+-        chmod ${input.mode} "${output.path}"
+-        chown ${input.owner}:${input.group} "${output.path}"
+-        cp ${source} "${output.path}"
+-      ''
+-    ) cfg;
++    systemd.services = lib.mkMerge [
++      # Oneshot services that materialize each secret after users and sysusers are ready.
++      (lib.concatMapNestedAttrs'
++        (options.testing.hardcoded-secret.type.getSubOptions [ ]).${contract}.type
++        (
++          path: cfg':
++          let
++            name = lib.concatStringsSep "_" path;
++            source = writeText "hardcodedsecret_${name}_content" cfg'.content;
++            inherit (cfg') request result;
++          in
++          {
++            "hardcoded-secret-${name}" = {
++              description = "Materialize hardcoded test secret ${name}";
++              wantedBy = [ "multi-user.target" ];
++              before = [ "multi-user.target" ];
++              after = [
++                "systemd-sysusers.service"
++                "nixos-activation.service"
++              ];
++              serviceConfig = {
++                Type = "oneshot";
++                RemainAfterExit = true;
++              };
++              script = ''
++                install -D -m ${request.mode} -o ${request.owner} -g ${request.group} \
++                  ${source} "${result.path}"
++              '';
++            };
++          }
++        )
++        cfg.${contract}
++      )
 +
-+  /**
-+    Generic skeleton for a contract `behaviorTest`.
-+
-+    Abstracts the contract-name prefix, want-path wiring, and result extraction,
-+    leaving only per-contract pieces (test options, request shape, nodeConfig,
-+    testScript body) to the caller.
-+
-+    lib.contract.mkBehaviorTest :: { contractName, testName, wantPath, ... } -> NixOSTest
-+
-+    # Arguments
-+
-+    - `contractName`: attrset key under `config.contracts` (e.g. `"fileSecrets"`)
-+    - `testName`: test-name suffix; produces `contracts_<contractName>_<testName>`
-+    - `wantPath`: attr-path list into `contracts.<contractName>.want`
-+    - `extraModules`: extra NixOS modules for the test machine (optional, default `[]`)
-+    - `nodeModule`: NixOS module that defines per-contract `options` and their config
-+      (e.g. `options.test.*`, user/group autocreation)
-+    - `requestOf`: `config -> request` - derive the contract request attrset from
-+      the evaluated node config
-+    - `testScript`: `{ result, nodes } -> string` - return the Python test script;
-+      `result` is the already-resolved result attrset for `wantPath`
-+  */
-+  mkBehaviorTest =
-+    {
-+      contractName,
-+      testName,
-+      wantPath,
-+      extraModules ? [ ],
-+      nodeModule,
-+      requestOf,
-+      testScript,
-+    }:
-+    {
-+      name = "contracts_${contractName}_${testName}";
-+      nodes.machine =
-+        { config, ... }:
++      # Make each top-level consumer service wait for all its secret services.
++      # Assumes secrets are keyed as `<appName>.<secretName>` matching `<appName>.service`.
++      (lib.mapAttrs (
++        appName: appSecrets:
++        let
++          secretSvcs = lib.mapAttrsToList (
++            secretName: _: "hardcoded-secret-${appName}_${secretName}.service"
++          ) appSecrets;
++        in
 +        {
-+          imports = extraModules ++ [ nodeModule ];
-+          config = lib.setAttrByPath (
-+            [
-+              "contracts"
-+              contractName
-+              "want"
-+            ]
-+            ++ wantPath
-+            ++ [ "request" ]
-+          ) (requestOf config);
-+        };
-+      testScript =
-+        { nodes, ... }:
-+        testScript {
-+          result = lib.getAttrFromPath (
-+            [
-+              "contracts"
-+              contractName
-+              "results"
-+            ]
-+            ++ wantPath
-+          ) nodes.machine;
-+          inherit nodes;
-+        };
-+    };
++          after = secretSvcs;
++          requires = secretSvcs;
++        }
++      ) cfg.${contract})
++    ];
+   };
  }
+diff --git a/nixos/tests/contracts/arithmetic-contract.nix b/nixos/tests/contracts/arithmetic-contract.nix
+new file mode 100644
+index 000000000000..36ee8ddcf503
+--- /dev/null
++++ b/nixos/tests/contracts/arithmetic-contract.nix
+@@ -0,0 +1,25 @@
++# Defines the `arithmetic` contract type for use in contract tests.
++# This module can be imported in both NixOS tests and bare lib.evalModules tests
++# (the latter must also import `nixos/modules/contracts/default.nix` separately).
++{ lib, ... }:
++let
++  inherit (lib) mkOption types;
++in
++{
++  config.contractDefinitions.arithmetic = {
++    meta = {
++      description = "A contract for arithmetic operations, used for testing.";
++      maintainers = [ ];
++    };
++    interface = {
++      request.value = mkOption {
++        description = "Input value.";
++        type = types.int;
++      };
++      result.value = mkOption {
++        description = "Output value.";
++        type = types.int;
++      };
++    };
++  };
++}
+diff --git a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+index e90cadb767bd..bef88255f758 100644
+--- a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
++++ b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
+@@ -1,29 +1,21 @@
+-args@{
++{
+   lib,
+-  config,
+-  pkgs,
+   ...
+ }:
+-let
+-  test = import ./test.nix args;
+-in
+-test {
+-  name = "contracts-secrets-hardcoded-secret";
+-  providerRoot = [
+-    "testing"
+-    "hardcoded-secret"
+-    "mysecret"
+-  ];
++{
++  meta.maintainers = [ lib.maintainers.ibizaman ];
++}
++// lib.contracts.fileSecrets.behaviorTest {
++  name = "hardcoded-secret";
++  wantPath = [ "mysecret" ];
+   extraModules = [
+     ../../../modules/testing/hardcoded-secret.nix
+     (
+       { config, ... }:
+       {
+-        testing.hardcoded-secret.mysecret.content = config.test.content;
++        contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
++        testing.hardcoded-secret.fileSecrets."mysecret".content = config.test.content;
+       }
+     )
+   ];
+ }
+-// {
+-  meta.maintainers = [ lib.maintainers.ibizaman ];
+-}

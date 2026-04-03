@@ -1,336 +1,254 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] nixos/modules/testing/hardcoded-secret: switch to contracts
-Date: Fri, 03 Apr 2026 16:53:42 +0000
-Message-ID: <506343.patch.41f02356a2b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] stash: migrate secrets to the fileSecrets contract
+Date: Fri, 03 Apr 2026 16:53:43 +0000
+Message-ID: <506343.patch.404c9bbff6c5@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/41f02356a2b6cbf97e5e374f71a9d966b30bdb36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/404c9bbff6c55d13a2ecdc23d880aefd5525ef6d
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rewrites `testing.hardcoded-secret` onto `mkProviderType` so it is a
-proper `fileSecrets` provider rather than a bespoke implementation.
-Adds `nixos/tests/contracts/arithmetic-contract.nix` — a reusable
-module that registers the `arithmetic` contract type for NixOS tests.
+Add `secretOptionType`, a `oneOf [ path contractSecretsType ]`, for the three secret options. The contract type comes from `fileSecrets.mkContract [ "stash" name ]`, thus the default of each `result` comes from `config.contracts.fileSecrets.results.stash.<name>`. The startup script uses `lib.contract.isInstance` to select between a plain path and a contract result.
 
-Uses a per-secret systemd oneshot service rather than an activation
-script: activation scripts cannot reliably order against
-`systemd-sysusers.service` (both land in `sysinit.target` without an
-explicit dependency edge), so `chown` in an activation script silently
-fails when the target user is created by sysusers.
-- `after = ["systemd-sysusers.service" "nixos-activation.service"]`
-  ensures both user creation paths have completed before the file is
-  written.
-- `before = ["multi-user.target"]` ensures the secret is in place
-  before any normal service starts.
-- `requires/after` injected into the consumer service provide an
-  explicit dependency edge for services that start before
-  `multi-user.target` is fully reached.
+Rename `jwtSecretKeyFile`/`sessionStoreKeyFile` to `jwtSecretKey`/`sessionStoreKey`. `mkRenamedOptionModule` keeps the old names, with a deprecation warning.
 
-Assisted-by: Claude:claude-sonnet-4-6
+Send `passwordFile`, `jwtSecretKey` and `sessionStoreKey` to `contracts.fileSecrets.want.stash` when they are contract instances, so that a provider can fulfill them. `jwtSecretKey` and `sessionStoreKey` default to `{ }`, thus a user with a fileSecrets provider does not have to set them.
+
+Assisted-by: Claude:claude-opus-4-8
+Assisted-by: Claude:claude-fable-5-2
 ---
- nixos/modules/testing/hardcoded-secret.nix    | 174 +++++++++---------
- nixos/tests/contracts/arithmetic-contract.nix |  25 +++
- .../filesecrets/hardcoded-secret.nix          |  26 +--
- 3 files changed, 125 insertions(+), 100 deletions(-)
- create mode 100644 nixos/tests/contracts/arithmetic-contract.nix
+ nixos/modules/services/web-apps/stash.nix |  57 ++++++++++--
+ nixos/tests/stash.nix                     | 101 ++++++++++++----------
+ 2 files changed, 102 insertions(+), 56 deletions(-)
 
-diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
-index f553576868aa..e6156a6b639b 100644
---- a/nixos/modules/testing/hardcoded-secret.nix
-+++ b/nixos/modules/testing/hardcoded-secret.nix
-@@ -1,23 +1,27 @@
- {
-   config,
-   lib,
-+  options,
-   pkgs,
-   ...
- }:
- let
-   cfg = config.testing.hardcoded-secret;
- 
--  inherit (lib) mapAttrs' mkOption nameValuePair;
-+  inherit (lib)
-+    mkOption
-+    ;
-   inherit (lib.types)
--    attrsOf
-     str
-     submodule
+diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
+index e4e1c65d0932..f66e009d4b92 100644
+--- a/nixos/modules/services/web-apps/stash.nix
++++ b/nixos/modules/services/web-apps/stash.nix
+@@ -16,6 +16,7 @@ let
+     toUpper
+     types
      ;
-   inherit (pkgs) writeText;
-+  contract = "fileSecrets";
-+  providerName = "hardcoded-secret";
 +  inherit (lib.contract.forModule config) fileSecrets;
- in
- {
-   options.testing.hardcoded-secret = mkOption {
--    default = { };
-     description = ''
-       Hardcoded file secrets. These should only be used in tests.
  
-@@ -27,73 +31,36 @@ in
-       This makes the tests more accurate, ensuring the permissions
-       set by the contract consumer are correct.
-     '';
--    example = lib.literalExpression ''
--      {
--        mySecret = {
--          input = {
--            user = "me";
--            mode = "0400";
--          };
--          content = "My Secret";
-+    type = submodule (hardcoded-secret: {
-+      options = {
-+        directory = mkOption {
-+          description = "The directory to store the secrets at.";
-+          type = str;
-+          default = "/run/hardcodedsecrets";
-         };
--      }
--    '';
--    type = attrsOf (
--      submodule (
--        { name, ... }:
--        {
--          options = {
--            input = mkOption {
--              description = "Input of the contract for file secrets.";
--              type = lib.types.submodule {
--                options = {
--                  mode = mkOption {
--                    description = ''
--                      Mode the secret file must have.
--                    '';
--                    type = str;
--                    default = "0400";
--                  };
--
--                  owner = mkOption {
--                    description = ''
--                      Linux user that must own the secret file.
--                    '';
--                    type = str;
--                    default = "root";
--                  };
--
--                  group = mkOption {
--                    description = ''
--                      Linux group that must own the secret file.
--                    '';
--                    type = str;
--                    default = "root";
--                  };
-+        ${contract} = mkOption {
-+          description = ''
-+            Instances of the fileSecrets contract, including secret content and contract request/result.
-+          '';
-+          example = lib.literalExpression ''
-+            {
-+              my.secret = {
-+                request = {
-+                  owner = "me";
-+                  mode = "0400";
-                 };
-+                content = "My Secret";
-               };
-+            }
-+          '';
-+          default = config.contracts.${contract}.providerRequests.${providerName};
-+          defaultText = lib.literalExpression "config.contracts.${contract}.providerRequests.${providerName}";
-+          type = fileSecrets.mkProviderType {
-+            overrides.request = {
-+              owner.default = "root";
-+              group.default = "root";
-             };
--
--            output = mkOption {
--              description = "Output of the contract for file secrets.";
--              default = { };
--              type = lib.types.submodule {
--                options = {
--                  path = mkOption {
--                    type = str;
--                    description = ''
--                      Path to the file containing the secret generated out of band.
--
--                      This path will exist after deploying to a target host,
--                      it is not available through the nix store.
--                    '';
--                    default = "/run/hardcodedsecrets/${name}";
--                  };
--                };
--              };
--            };
--
--            content = mkOption {
-+            providerOptions.content = mkOption {
-               type = str;
-               description = ''
-                 Content of the secret as a string.
-@@ -101,27 +68,68 @@ in
-                 This will be stored in the nix store and should only be used for testing or maybe in dev.
-               '';
-             };
-+            fulfill' =
-+              { name, ... }:
-+              {
-+                path = "${hardcoded-secret.config.directory}/${name}";
-+              };
-           };
--        }
--      )
--    );
+   cfg = config.services.stash;
+ 
+@@ -366,8 +367,36 @@ let
+             done
+           '';
+     };
++
++  secretOptionType =
++    name:
++    let
++      contractSecretsType = fileSecrets.mkContract [ "stash" name ] {
++        request = {
++          owner.default = cfg.user;
++          group.default = cfg.group;
 +        };
 +      };
-+    });
-   };
- 
-   config = {
--    system.activationScripts = mapAttrs' (
--      n: cfg':
--      let
--        source = writeText "hardcodedsecret_${n}_content" cfg'.content;
-+    contracts.${contract}.providers.hardcoded-secret.module = options.testing.hardcoded-secret;
- 
--        inherit (cfg') input output;
--      in
--      nameValuePair "hardcodedsecret_${n}" ''
--        mkdir -p "$(dirname "${output.path}")"
--        touch "${output.path}"
--        chmod ${input.mode} "${output.path}"
--        chown ${input.owner}:${input.group} "${output.path}"
--        cp ${source} "${output.path}"
--      ''
--    ) cfg;
-+    systemd.services = lib.mkMerge [
-+      # Oneshot services that materialize each secret after users and sysusers are ready.
-+      (lib.concatMapNestedAttrs'
-+        (options.testing.hardcoded-secret.type.getSubOptions [ ]).${contract}.type
-+        (
-+          path: cfg':
-+          let
-+            name = lib.concatStringsSep "_" path;
-+            source = writeText "hardcodedsecret_${name}_content" cfg'.content;
-+            inherit (cfg') request result;
-+          in
-+          {
-+            "hardcoded-secret-${name}" = {
-+              description = "Materialize hardcoded test secret ${name}";
-+              wantedBy = [ "multi-user.target" ];
-+              before = [ "multi-user.target" ];
-+              after = [
-+                "systemd-sysusers.service"
-+                "nixos-activation.service"
-+              ];
-+              serviceConfig = {
-+                Type = "oneshot";
-+                RemainAfterExit = true;
-+              };
-+              script = ''
-+                install -D -m ${request.mode} -o ${request.owner} -g ${request.group} \
-+                  ${source} "${result.path}"
-+              '';
-+            };
-+          }
-+        )
-+        cfg.${contract}
-+      )
-+
-+      # Make each top-level consumer service wait for all its secret services.
-+      # Assumes secrets are keyed as `<appName>.<secretName>` matching `<appName>.service`.
-+      (lib.mapAttrs (
-+        appName: appSecrets:
-+        let
-+          secretSvcs = lib.mapAttrsToList (
-+            secretName: _: "hardcoded-secret-${appName}_${secretName}.service"
-+          ) appSecrets;
-+        in
-+        {
-+          after = secretSvcs;
-+          requires = secretSvcs;
-+        }
-+      ) cfg.${contract})
++    in
++    types.oneOf [
++      types.path
++      contractSecretsType
 +    ];
-   };
- }
-diff --git a/nixos/tests/contracts/arithmetic-contract.nix b/nixos/tests/contracts/arithmetic-contract.nix
-new file mode 100644
-index 000000000000..36ee8ddcf503
---- /dev/null
-+++ b/nixos/tests/contracts/arithmetic-contract.nix
-@@ -0,0 +1,25 @@
-+# Defines the `arithmetic` contract type for use in contract tests.
-+# This module can be imported in both NixOS tests and bare lib.evalModules tests
-+# (the latter must also import `nixos/modules/contracts/default.nix` separately).
-+{ lib, ... }:
-+let
-+  inherit (lib) mkOption types;
-+in
-+{
-+  config.contractDefinitions.arithmetic = {
-+    meta = {
-+      description = "A contract for arithmetic operations, used for testing.";
-+      maintainers = [ ];
-+    };
-+    interface = {
-+      request.value = mkOption {
-+        description = "Input value.";
-+        type = types.int;
-+      };
-+      result.value = mkOption {
-+        description = "Output value.";
-+        type = types.int;
-+      };
-+    };
-+  };
-+}
-diff --git a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
-index e90cadb767bd..bef88255f758 100644
---- a/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
-+++ b/nixos/tests/contracts/filesecrets/hardcoded-secret.nix
-@@ -1,29 +1,21 @@
--args@{
-+{
-   lib,
--  config,
--  pkgs,
-   ...
- }:
--let
--  test = import ./test.nix args;
--in
--test {
--  name = "contracts-secrets-hardcoded-secret";
--  providerRoot = [
--    "testing"
--    "hardcoded-secret"
--    "mysecret"
--  ];
-+{
-+  meta.maintainers = [ lib.maintainers.ibizaman ];
-+}
-+// lib.contracts.fileSecrets.behaviorTest {
-+  name = "hardcoded-secret";
-+  wantPath = [ "mysecret" ];
-   extraModules = [
-     ../../../modules/testing/hardcoded-secret.nix
-     (
-       { config, ... }:
-       {
--        testing.hardcoded-secret.mysecret.content = config.test.content;
-+        contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
-+        testing.hardcoded-secret.fileSecrets."mysecret".content = config.test.content;
++
++  inherit (lib.contract) isInstance;
+ in
+ {
++  imports = [
++    (lib.mkRenamedOptionModule
++      [ "services" "stash" "jwtSecretKeyFile" ]
++      [ "services" "stash" "jwtSecretKey" ]
++    )
++    (lib.mkRenamedOptionModule
++      [ "services" "stash" "sessionStoreKeyFile" ]
++      [ "services" "stash" "sessionStoreKey" ]
++    )
++  ];
++
+   meta = {
+     buildDocsInSandbox = false;
+     maintainers = with lib.maintainers; [ DrakeTDL ];
+@@ -418,7 +447,7 @@ in
+       };
+ 
+       passwordFile = mkOption {
+-        type = types.nullOr types.path;
++        type = types.nullOr (secretOptionType "passwordFile");
+         default = null;
+         example = "/path/to/password/file";
+         description = ''
+@@ -431,13 +460,15 @@ in
+         '';
+       };
+ 
+-      jwtSecretKeyFile = mkOption {
+-        type = types.path;
++      jwtSecretKey = mkOption {
++        type = secretOptionType "jwtSecretKey";
+         description = "Path to file containing a secret used to sign JWT tokens.";
++        default = { };
+       };
+-      sessionStoreKeyFile = mkOption {
+-        type = types.path;
++      sessionStoreKey = mkOption {
++        type = secretOptionType "sessionStoreKey";
+         description = "Path to file containing a secret for session store.";
++        default = { };
+       };
+ 
+       mutableSettings = mkOption {
+@@ -473,6 +504,10 @@ in
        }
-     )
-   ];
- }
--// {
--  meta.maintainers = [ lib.maintainers.ibizaman ];
--}
+     ];
+ 
++    contracts.fileSecrets.want.stash = lib.mapAttrs (_: v: mkIf (isInstance v) v) {
++      inherit (cfg) passwordFile jwtSecretKey sessionStoreKey;
++    };
++
+     services.stash.settings = {
+       username = mkIf (cfg.username != null) cfg.username;
+       plugins_path = mkIf (!cfg.mutablePlugins) cfg.plugins;
+@@ -514,9 +549,15 @@ in
+               install -d ${cfg.settings.generated}
+               if [[ -z "${toString cfg.mutableSettings}" || ! -f ${cfg.dataDir}/config.yml ]]; then
+                 env \
+-                  password=$(< ${cfg.passwordFile}) \
+-                  jwtSecretKeyFile=$(< ${cfg.jwtSecretKeyFile}) \
+-                  sessionStoreKeyFile=$(< ${cfg.sessionStoreKeyFile}) \
++                  password=$(< ${
++                    if isInstance cfg.passwordFile then cfg.passwordFile.result.path else cfg.passwordFile
++                  }) \
++                  jwtSecretKeyFile=$(< ${
++                    if isInstance cfg.jwtSecretKey then cfg.jwtSecretKey.result.path else cfg.jwtSecretKey
++                  }) \
++                  sessionStoreKeyFile=$(< ${
++                    if isInstance cfg.sessionStoreKey then cfg.sessionStoreKey.result.path else cfg.sessionStoreKey
++                  }) \
+                   ${lib.getExe pkgs.yq-go} '
+                     .jwt_secret_key = strenv(jwtSecretKeyFile) |
+                     .session_store_key = strenv(sessionStoreKeyFile) |
+diff --git a/nixos/tests/stash.nix b/nixos/tests/stash.nix
+index 838a5e8a43c6..da0f19ed3806 100644
+--- a/nixos/tests/stash.nix
++++ b/nixos/tests/stash.nix
+@@ -9,61 +9,66 @@ import ./make-test-python.nix (
+     name = "stash";
+     meta.maintainers = pkgs.stash.meta.maintainers;
+ 
+-    nodes.machine = {
+-      services.stash = {
+-        inherit dataDir;
+-        enable = true;
++    nodes.machine =
++      { config, ... }:
++      {
++        services.stash = {
++          inherit dataDir;
++          enable = true;
+ 
+-        username = "test";
+-        passwordFile = pkgs.writeText "stash-password" "MyPassword";
++          username = "test";
+ 
+-        jwtSecretKeyFile = pkgs.writeText "jwt_secret_key" "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+-        sessionStoreKeyFile = pkgs.writeText "session_store_key" "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
++          plugins =
++            let
++              src = pkgs.fetchFromGitHub {
++                owner = "stashapp";
++                repo = "CommunityScripts";
++                rev = "9b6fac4934c2fac2ef0859ea68ebee5111fc5be5";
++                hash = "sha256-PO3J15vaA7SD4r/LyHlXjnpaeYAN9Q++O94bIWdz7OA=";
++              };
++            in
++            [
++              (pkgs.runCommand "stashNotes" { inherit src; } ''
++                mkdir -p $out/plugins
++                cp -r $src/plugins/stashNotes $out/plugins/stashNotes
++              '')
++              (pkgs.runCommand "Theme-Plex" { inherit src; } ''
++                mkdir -p $out/plugins
++                cp -r $src/themes/Theme-Plex $out/plugins/Theme-Plex
++              '')
++            ];
+ 
+-        plugins =
+-          let
+-            src = pkgs.fetchFromGitHub {
+-              owner = "stashapp";
+-              repo = "CommunityScripts";
+-              rev = "9b6fac4934c2fac2ef0859ea68ebee5111fc5be5";
+-              hash = "sha256-PO3J15vaA7SD4r/LyHlXjnpaeYAN9Q++O94bIWdz7OA=";
+-            };
+-          in
+-          [
+-            (pkgs.runCommand "stashNotes" { inherit src; } ''
+-              mkdir -p $out/plugins
+-              cp -r $src/plugins/stashNotes $out/plugins/stashNotes
+-            '')
+-            (pkgs.runCommand "Theme-Plex" { inherit src; } ''
+-              mkdir -p $out/plugins
+-              cp -r $src/themes/Theme-Plex $out/plugins/Theme-Plex
+-            '')
+-          ];
++          mutableScrapers = true;
++          scrapers =
++            let
++              src = pkgs.fetchFromGitHub {
++                owner = "stashapp";
++                repo = "CommunityScrapers";
++                rev = "2ece82d17ddb0952c16842b0775274bcda598d81";
++                hash = "sha256-AEmnvM8Nikhue9LNF9dkbleYgabCvjKHtzFpMse4otM=";
++              };
++            in
++            [
++              (pkgs.runCommand "FTV" { inherit src; } ''
++                mkdir -p $out/scrapers/FTV
++                cp -r $src/scrapers/FTV.yml $out/scrapers/FTV
++              '')
++            ];
+ 
+-        mutableScrapers = true;
+-        scrapers =
+-          let
+-            src = pkgs.fetchFromGitHub {
+-              owner = "stashapp";
+-              repo = "CommunityScrapers";
+-              rev = "2ece82d17ddb0952c16842b0775274bcda598d81";
+-              hash = "sha256-AEmnvM8Nikhue9LNF9dkbleYgabCvjKHtzFpMse4otM=";
+-            };
+-          in
+-          [
+-            (pkgs.runCommand "FTV" { inherit src; } ''
+-              mkdir -p $out/scrapers/FTV
+-              cp -r $src/scrapers/FTV.yml $out/scrapers/FTV
+-            '')
+-          ];
++          settings = {
++            inherit host port;
+ 
+-        settings = {
+-          inherit host port;
+-
+-          stash = [ { path = "/srv"; } ];
++            stash = [ { path = "/srv"; } ];
++          };
++          passwordFile = { };
++        };
++        contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
++        testing.hardcoded-secret.fileSecrets.stash = {
++          passwordFile.content = "MyPassword";
++          jwtSecretKey.content = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
++          sessionStoreKey.content = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+         };
+       };
+-    };
+ 
+     testScript = ''
+       machine.wait_for_unit("stash.service")

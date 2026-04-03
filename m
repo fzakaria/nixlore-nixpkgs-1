@@ -1,285 +1,376 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] lib/services: add portable reload signaling (reloadSignal/reloadCommand/notificationProtocol)
-Date: Fri, 03 Apr 2026 16:53:47 +0000
-Message-ID: <506343.patch.f0b0d23f04c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] nixos/stash: set the default `result` from `results`
+Date: Fri, 03 Apr 2026 16:53:48 +0000
+Message-ID: <506343.patch.f0b1766fed00@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/f0b0d23f04c1097ab119f9231ae2908d83a874d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/f0b1766fed0063de57405a38a1d18f523a69e1ce
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add portable reload options to the service interface following the upstream
-`#535695`/`#540857` design:
+The contract options of `stash` set the default of `result.path` in their type, from `contracts.fileSecrets.results`. Thus the default stays when the user defines a part of an option, for example only `request.mode`. A user who selects a provider sets only `services.stash.passwordFile = { };`, and does not connect the `result`. A `result` that the user defines replaces the default.
 
-- `process.reloadSignal`: the signal name to send for a graceful reload.
-- `process.reloadCommand`: the full reload command line; derives from
-  `reloadSignal` at `mkDefault` priority (`kill -<signal> $MAINPID`).
-- `notificationProtocol`: a submodule with `systemd`/`s6` readiness bools;
-  the systemd `Type` becomes `notify` when `notificationProtocol.systemd`.
+The module sends only the options that have a contract to `contracts.fileSecrets.want`. An option that has a path does not send an empty request, which a default provider cannot evaluate.
 
-The conflict assertion between `reloadSignal` and an explicit `reloadCommand`
-is gated on `options.process.reloadCommand.highestPrio`, so the `mkDefault`
-derivation does not trip it. The systemd layer wires `ExecReload` from
-`systemd.mainExecReload`, which defaults to `process.reloadCommand` verbatim
-so specifiers like $MAINPID survive.
+Use this form in the manual and in the `stash` test. Add tests in `lib/tests/modules.sh` for the default, for a manual `result`, for the error when there is no provider, and for a consumer that sends no request.
 
-Assisted-by: Claude:claude-opus-4-8
+Assisted-by: Claude:claude-fable-5-2
 ---
- lib/services/service.nix                      | 64 ++++++++++++++++++-
- lib/services/test.nix                         | 42 +++++++++++-
- .../system/service/systemd/service.nix        | 41 +++++++++++-
- 3 files changed, 143 insertions(+), 4 deletions(-)
+ lib/contracts/module.nix                      |  22 ++--
+ lib/tests/modules.sh                          |  11 ++
+ .../contracts-result-default-no-request.nix   |   9 ++
+ .../modules/contracts-result-default.nix      | 103 ++++++++++++++++++
+ nixos/doc/manual/development/contracts.md     |  25 ++++-
+ nixos/modules/services/web-apps/stash.nix     |  28 ++---
+ nixos/tests/stash.nix                         |   2 +-
+ 7 files changed, 169 insertions(+), 31 deletions(-)
+ create mode 100644 lib/tests/modules/contracts-result-default-no-request.nix
+ create mode 100644 lib/tests/modules/contracts-result-default.nix
 
-diff --git a/lib/services/service.nix b/lib/services/service.nix
-index 07fd9673f6e7..d84c3d591f51 100644
---- a/lib/services/service.nix
-+++ b/lib/services/service.nix
-@@ -4,7 +4,8 @@
- #
- # Portable service base module - imported into every modular service's module system.
- #
--# Defines the core service interface (`process.argv`, sub-`services`, `configData`)
-+# Defines the core service interface (`process.argv`, `process.reloadSignal`,
-+# `process.reloadCommand`, `notificationProtocol`, sub-`services`, `configData`)
- # and imports the contracts module. This is system-agnostic: it works regardless of
- # whether the containing system is NixOS, home-manager, or similar systems.
- #
-@@ -19,6 +20,7 @@
- {
-   lib,
-   config,
+diff --git a/lib/contracts/module.nix b/lib/contracts/module.nix
+index ecebbfc80779..5f9bbc17db1b 100644
+--- a/lib/contracts/module.nix
++++ b/lib/contracts/module.nix
+@@ -422,7 +422,6 @@ in
+                       { lib, ... }:
+                       let
+                         inherit (lib.contracts) ${contractName};
+-                        inherit (config.contracts.${contractName}.results."<consumer>") <instance>;
+                       in
+                       {
+                         options = {
+@@ -437,11 +436,13 @@ in
+                               services."<provider>".${contractName}."<consumer>"."<instance>"."<attr>" = ...;
+                               ```
+                             ${"'"}';
+-                            default.result = <instance>;
+-                            defaultText = lib.literalExpression ${"'"}'
+-                              { result = config.contracts.${contractName}.results."<consumer>"."<instance>"; }
+-                            ${"'"}';
++                            default = { };
+                             type = ${contractName}.mkContract {
++                              # The user can define a part of the option, and this default stays.
++                              result."<attr>" = {
++                                default = config.contracts.${contractName}.results."<consumer>"."<instance>"."<attr>";
++                                defaultText = lib.literalExpression "config.contracts.${contractName}.results.\"<consumer>\".\"<instance>\".\"<attr>\"";
++                              };
+                               request = {
+                                 # "<attr>".default = ...;
+                               };
+@@ -555,7 +556,6 @@ in
+                       { lib, config, ... }:
+                       let
+                         inherit (lib.contracts) ${contractName};
+-                        inherit (config.contracts.${contractName}.results."<consumer>") <option>;
+                       in
+                       {
+                         options.services."<consumer>"."<option>" = lib.mkOption {
+@@ -569,11 +569,13 @@ in
+                             services."<provider>".${contractName}."<consumer>"."<option>"."<attr>" = ...;
+                             ```
+                           ${"'"}';
+-                          default.result = <option>;
+-                          defaultText = lib.literalExpression ${"'"}'
+-                            { result = config.contracts.${contractName}.results."<consumer>"."<option>"; }
+-                          ${"'"}';
++                          default = { };
+                           type = ${contractName}.mkContract {
++                            # The user can define a part of the option, and this default stays.
++                            result."<attr>" = {
++                              default = config.contracts.${contractName}.results."<consumer>"."<option>"."<attr>";
++                              defaultText = lib.literalExpression "config.contracts.${contractName}.results.\"<consumer>\".\"<option>\".\"<attr>\"";
++                            };
+                             request = {
+                               # "<attr>".default = ...;
+                             };
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 20f9d9f5220d..8eda63eec8e8 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -928,6 +928,17 @@ checkConfigOutput '^12$' config.contracts.wantForwarding.results.consumer.instan
+ # contracts: mkContract propagates request option defaults via extendSubmodule
+ checkConfigOutput '^42$' config.result ./contracts-mkcontract.nix
+ 
++# contracts: a consumer sends its full options to `want`, and sets the default of each `result` from `results`
++checkConfigOutput '^6$' config.consumer.routed.result.value ./contracts-result-default.nix
++# a partial definition of an option keeps the default `result`
++checkConfigOutput '^43$' config.consumer.partial.result.value ./contracts-result-default.nix
++# a `result` that the user defines replaces the default, with and without a provider
++checkConfigOutput '^100$' config.consumer.manual.result.value ./contracts-result-default.nix
++checkConfigOutput '^100$' config.consumer.unrouted.result.value ./contracts-result-default.nix
++checkConfigError 'contracts\.number: an instance is .want.ed but routed to no provider' config.consumer.noProvider.result.value ./contracts-result-default.nix
++# a consumer whose options all have a path or `null` sends no request to the default provider
++STRICT_EVAL=1 checkConfigOutput '^{}$' config.increment ./contracts-result-default.nix ./contracts-result-default-no-request.nix
++
+ # contracts: varying nesting depths in want (flat, grouped, deeply nested)
+ checkConfigOutput '^2$' config.contracts.arithmetic.results.myapp.simple.value ./contracts-nesting-consumer.nix
+ checkConfigOutput '^11$' config.contracts.arithmetic.results.myapp.db.primary.value ./contracts-nesting-consumer.nix
+diff --git a/lib/tests/modules/contracts-result-default-no-request.nix b/lib/tests/modules/contracts-result-default-no-request.nix
+new file mode 100644
+index 000000000000..bed8bb33e80f
+--- /dev/null
++++ b/lib/tests/modules/contracts-result-default-no-request.nix
+@@ -0,0 +1,9 @@
++# No options consume contracts, so the default provider gets no request.
++{ config, lib, ... }:
++{
++  consumer = lib.genAttrs [ "routed" "partial" "manual" "unrouted" "noProvider" ] (
++    _: lib.mkForce null
++  );
++
++  contracts.number.defaultProvider = config.contracts.number.providers.increment;
++}
+diff --git a/lib/tests/modules/contracts-result-default.nix b/lib/tests/modules/contracts-result-default.nix
+new file mode 100644
+index 000000000000..7517c6cc264c
+--- /dev/null
++++ b/lib/tests/modules/contracts-result-default.nix
+@@ -0,0 +1,103 @@
++# A consumer sends its full contract options to `want`, and sets the default of each `result` from `results`.
++# Thus the user sets only the `request`.
++{
++  config,
++  lib,
 +  options,
-   ...
- }:
- let
-@@ -77,6 +79,66 @@ in
-           a shell script or `importas` from `pkgs.execline`.
-         '';
-       };
++  ...
++}:
 +
-+      reloadSignal = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = "HUP";
-+        description = ''
-+          Configures the reload signal to send to the service manager.
-+        '';
-+      };
++let
++  inherit (lib) mkOption types;
++  inherit (config.contracts) number;
 +
-+      reloadCommand = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = lib.literalExpression ''"''${pkgs.coreutils}/bin/kill -HUP $MAINPID"'';
-+        description = ''
-+          Command used for reloading in the underlying service manager to reload.
-+        '';
-+      };
-     };
++  consumerOption =
++    name:
++    mkOption {
++      type = types.nullOr (
++        types.either types.path (
++          config.contractDefinitions.number.mkContract {
++            request.value.default = 42;
++            result.value.default = number.results.app.${name}.value;
++          }
++        )
++      );
++      default = null;
++    };
++in
++{
++  imports = [ lib.contract.module ];
 +
-+    notificationProtocol = mkOption {
-+      type = types.submodule {
-+        options = {
-+          systemd = mkOption {
-+            default = false;
-+            example = true;
-+            description = "Whether the service supports systemd-notify.";
-+            type = lib.types.bool;
-+          };
-+          s6 = mkOption {
-+            default = false;
-+            example = true;
-+            description = "Whether the service supports s6-notify.";
-+            type = lib.types.bool;
-+          };
-+        };
++  options = {
++    meta = mkOption {
++      type = types.attrs;
++      default = { };
++    };
++
++    consumer = lib.genAttrs [
++      "routed"
++      "partial"
++      "manual"
++      "unrouted"
++      "noProvider"
++      "path"
++      "unset"
++    ] consumerOption;
++
++    increment = mkOption {
++      type = number.mkProviderType {
++        fulfill = request: { value = request.value + 1; };
 +      };
-+      description = ''
-+        Notification protocol that this service supports with the underlying service manager.
-+      '';
++      default = number.providerRequests.increment;
 +    };
 +  };
 +
 +  config = {
-+    assertions = [
-+      {
-+        # `reloadSignal` derives `reloadCommand` at `mkDefault` priority below, so a
-+        # conflict only exists when the user *also* set `reloadCommand` explicitly.
-+        # An explicit (non-`mkDefault`) definition has `defaultOverridePriority`.
-+        assertion =
-+          !(
-+            config.process.reloadSignal != null
-+            && options.process.reloadCommand.highestPrio <= lib.modules.defaultOverridePriority
-+          );
-+        message = "reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
-+      }
-+    ];
-+
-+    process.reloadCommand = lib.mkIf (config.process.reloadSignal != null) (
-+      lib.mkDefault "${pkgs.coreutils}/bin/kill -${config.process.reloadSignal} $MAINPID"
-+    );
-   };
- }
-diff --git a/lib/services/test.nix b/lib/services/test.nix
-index 65d05ceb39e9..43b3a55c3381 100644
---- a/lib/services/test.nix
-+++ b/lib/services/test.nix
-@@ -110,9 +110,15 @@ let
-                 "/usr/bin/echo"
-                 "hello"
-               ];
-+              reloadSignal = null;
-+              reloadCommand = null;
-             };
-             services = { };
-             assertions = [
-+              {
-+                assertion = true;
-+                message = "reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
-+              }
-               {
-                 assertion = false;
-                 message = "you can't enable this for that reason";
-@@ -128,14 +134,23 @@ let
-                 "${dummyPkg "cowsay.sh"}"
-                 "world"
-               ];
-+              reloadSignal = null;
-+              reloadCommand = null;
-             };
-             services = { };
--            assertions = [ ];
-+            assertions = [
-+              {
-+                assertion = true;
-+                message = "reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
-+              }
-+            ];
-             warnings = [ ];
-           };
-           service3 = {
-             process = {
-               argv = [ "/bin/false" ];
-+              reloadSignal = null;
-+              reloadCommand = null;
-             };
-             services.exclacow = {
-               process = {
-@@ -143,9 +158,15 @@ let
-                   "${dummyPkg "cowsay-ng"}/bin/cowsay"
-                   "!"
-                 ];
-+                reloadSignal = null;
-+                reloadCommand = null;
-               };
-               services = { };
-               assertions = [
-+                {
-+                  assertion = true;
-+                  message = "reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
-+                }
-                 {
-                   assertion = false;
-                   message = "you can't enable this for such reason";
-@@ -153,7 +174,12 @@ let
-               ];
-               warnings = [ "The `bar' service is deprecated and will go away soon!" ];
-             };
--            assertions = [ ];
-+            assertions = [
-+              {
-+                assertion = true;
-+                message = "reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
-+              }
-+            ];
-             warnings = [ ];
-           };
-         };
-@@ -166,6 +192,10 @@ let
- 
-     assert
-       portable-lib.getAssertions [ "service1" ] exampleEval.config.services.service1 == [
-+        {
-+          assertion = true;
-+          message = "in service1: reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
-+        }
-         {
-           message = "in service1: you can't enable this for that reason";
-           assertion = false;
-@@ -178,6 +208,14 @@ let
-       ];
-     assert
-       portable-lib.getAssertions [ "service3" ] exampleEval.config.services.service3 == [
-+        {
-+          assertion = true;
-+          message = "in service3: reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
-+        }
-+        {
-+          assertion = true;
-+          message = "in service3.services.exclacow: reloadSignal conflicts with reloadCommand. Please either use reloadSignal or reloadCommand.";
-+        }
-         {
-           message = "in service3.services.exclacow: you can't enable this for such reason";
-           assertion = false;
-diff --git a/nixos/modules/system/service/systemd/service.nix b/nixos/modules/system/service/systemd/service.nix
-index 5fdf70c53b08..c98265232588 100644
---- a/nixos/modules/system/service/systemd/service.nix
-+++ b/nixos/modules/system/service/systemd/service.nix
-@@ -113,6 +113,44 @@ in
-       defaultText = lib.literalExpression "config.systemd.lib.escapeSystemdExecArgs config.process.argv";
-     };
- 
-+    systemd.mainExecReload = mkOption {
-+      description = ''
-+        Main command line for systemd's ExecReload with systemd's specifier and
-+        environment variable substitution enabled.
-+
-+        This option sets the primary ExecReload entry. Additional ExecReload entries
-+        can be added via `systemd.service.serviceConfig.ExecReload` with `lib.mkBefore`
-+        or `lib.mkAfter`.
-+
-+        This option allows you to use systemd specifiers like `%n` (unit name),
-+        `%i` (instance), `%t` (runtime directory), and environment variables using
-+        `''${VAR}` syntax in your command line.
-+
-+        By default, it is set to {option}`process.reloadCommand` when specified, or an
-+        empty string otherwise. Because {option}`process.reloadCommand` is already a
-+        command line (not an argument list), it is used verbatim so that references
-+        like `$MAINPID` are preserved.
-+
-+        To extend {option}`process.reloadCommand` with systemd specifiers, you can append
-+        to the command line:
-+
-+        ```nix
-+        systemd.mainExecReload =
-+          config.process.reloadCommand + " --systemd-unit %n";
-+        ```
-+
-+        This pattern allows you to pass the unit name (or other systemd specifiers)
-+        as additional arguments.
-+
-+        See {manpage}`systemd.service(5)` (section "COMMAND LINES") for details on
-+        variable substitution and {manpage}`systemd.unit(5)` (section "SPECIFIERS")
-+        for available specifiers like `%n`, `%i`, `%t`.
-+      '';
-+      type = types.nullOr types.str;
-+      default = if config.process.reloadCommand != null then config.process.reloadCommand else "";
-+      defaultText = lib.literalExpression "config.process.reloadCommand";
++    contractDefinitions.number = {
++      meta = {
++        description = "A number.";
++        maintainers = [ ];
++      };
++      interface = {
++        request.value = mkOption {
++          description = "Input value.";
++          type = types.int;
++        };
++        result.value = mkOption {
++          description = "Output value.";
++          type = types.int;
++        };
++      };
 +    };
 +
-     systemd.services = mkOption {
-       description = ''
-         This module configures systemd services, with the notable difference that their unit names will be prefixed with the abstract service name.
-@@ -170,7 +208,8 @@ in
-       # TODO description;
-       wantedBy = lib.mkDefault [ "multi-user.target" ];
-       serviceConfig = {
--        Type = lib.mkDefault "simple";
-+        ExecReload = config.systemd.mainExecReload;
-+        Type = lib.mkDefault (if config.notificationProtocol.systemd then "notify" else "simple");
-         Restart = lib.mkDefault "always";
-         RestartSec = lib.mkDefault "5";
-         ExecStart = [
++    consumer = {
++      routed.request.value = 5;
++      partial = { };
++      manual = {
++        request.value = 1;
++        result.value = 100;
++      };
++      unrouted = {
++        request.value = 1;
++        result.value = 100;
++      };
++      noProvider.request.value = 1;
++      path = "/some/path";
++    };
++
++    contracts.number = {
++      want.app = lib.mapAttrs (_: v: lib.mkIf (lib.contract.isInstance v) v) config.consumer;
++      providers.increment = {
++        module = options.increment;
++        contract = [ ];
++      };
++      instances = lib.mkIf (number.defaultProvider == null) {
++        app = {
++          routed = number.providers.increment;
++          partial = number.providers.increment;
++          manual = number.providers.increment;
++        };
++      };
++    };
++  };
++}
+diff --git a/nixos/doc/manual/development/contracts.md b/nixos/doc/manual/development/contracts.md
+index ec559656861f..04e90b50702a 100644
+--- a/nixos/doc/manual/development/contracts.md
++++ b/nixos/doc/manual/development/contracts.md
+@@ -30,13 +30,17 @@ A consumer registers entries under `contracts.<type>.want` and reads from `contr
+ { lib, config, ... }:
+ let
+   cfg = config.services.stash;
+-  inherit (contracts) fileSecrets;
++  inherit (lib.contracts) fileSecrets;
+ in
+ {
+   options.services.stash = {
+     passwordFile = lib.mkOption {
+       type = lib.types.nullOr (
+         fileSecrets.mkContract {
++          result.path = {
++            default = config.contracts.fileSecrets.results.stash.passwordFile.path;
++            defaultText = lib.literalExpression "config.contracts.fileSecrets.results.stash.passwordFile.path";
++          };
+           request = {
+             owner.default = cfg.user;
+             group.default = cfg.group;
+@@ -47,15 +51,28 @@ in
+   };
+ 
+   config = {
+-    contracts.fileSecrets.want.stash = {
++    contracts.fileSecrets.want.stash = lib.mapAttrs (_: v: lib.mkIf (lib.contract.isInstance v) v) {
+       inherit (cfg) passwordFile;
+     };
+-
+-    services.stash.passwordFile.result = config.contracts.fileSecrets.results.stash.passwordFile;
+   };
+ }
+ ```
+ 
++The consumer sends its full option to `want`. The contracts module reads only the `request` of each entry, thus a `result` that comes from `results` does not cause infinite recursion.
++
++The default of the option is `null`, thus the consumer sends no request until the user sets the option. The user then selects a provider and sets the option:
++
++```nix
++{ config, ... }:
++{
++  contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
++  services.stash.passwordFile = { };
++  testing.hardcoded-secret.fileSecrets.stash.passwordFile.content = "MyPassword";
++}
++```
++
++If no provider is selected, the evaluation of the `result` fails with an error that tells which option to set. A `result` that the user defines replaces the default.
++
+ `mkContract` returns a `submodule` type with the contract's `request` and `result` fields. `nestedAttrsOf` lets `want` be flat (`want.stash.secret`), grouped (`want.stash.db.primary`), or arbitrarily deep — `results` mirrors the same structure.
+ 
+ ## Providers {#contracts-providers}
+diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
+index ce4f1add6af5..8586a7c1b29f 100644
+--- a/nixos/modules/services/web-apps/stash.nix
++++ b/nixos/modules/services/web-apps/stash.nix
+@@ -18,7 +18,6 @@ let
+     types
+     ;
+   inherit (contracts) fileSecrets;
+-  inherit (config.contracts.fileSecrets.results.stash) jwtSecretKey sessionStoreKey;
+ 
+   cfg = config.services.stash;
+ 
+@@ -371,8 +370,13 @@ let
+     };
+ 
+   secretOptionType =
++    name:
+     let
+       contractSecretsType = fileSecrets.mkContract {
++        result.path = {
++          default = config.contracts.fileSecrets.results.stash.${name}.path;
++          defaultText = literalExpression "config.contracts.fileSecrets.results.stash.${name}.path";
++        };
+         request = {
+           owner.default = cfg.user;
+           group.default = cfg.group;
+@@ -448,7 +452,7 @@ in
+       };
+ 
+       passwordFile = mkOption {
+-        type = types.nullOr secretOptionType;
++        type = types.nullOr (secretOptionType "passwordFile");
+         default = null;
+         example = "/path/to/password/file";
+         description = ''
+@@ -462,20 +466,14 @@ in
+       };
+ 
+       jwtSecretKey = mkOption {
+-        type = secretOptionType;
++        type = secretOptionType "jwtSecretKey";
+         description = "Path to file containing a secret used to sign JWT tokens.";
+-        default.result = jwtSecretKey;
+-        defaultText = ''
+-          { result = config.contracts.fileSecrets.results.stash.jwtSecretKey; }
+-        '';
++        default = { };
+       };
+       sessionStoreKey = mkOption {
+-        type = secretOptionType;
++        type = secretOptionType "sessionStoreKey";
+         description = "Path to file containing a secret for session store.";
+-        default.result = sessionStoreKey;
+-        defaultText = ''
+-          { result = config.contracts.fileSecrets.results.stash.sessionStoreKey; }
+-        '';
++        default = { };
+       };
+ 
+       mutableSettings = mkOption {
+@@ -511,10 +509,8 @@ in
+       }
+     ];
+ 
+-    contracts.fileSecrets.want.stash = {
+-      passwordFile = if isInstance cfg.passwordFile then cfg.passwordFile else { };
+-      jwtSecretKey = if isInstance cfg.jwtSecretKey then cfg.jwtSecretKey else { };
+-      sessionStoreKey = if isInstance cfg.sessionStoreKey then cfg.sessionStoreKey else { };
++    contracts.fileSecrets.want.stash = lib.mapAttrs (_: v: mkIf (isInstance v) v) {
++      inherit (cfg) passwordFile jwtSecretKey sessionStoreKey;
+     };
+ 
+     services.stash.settings = {
+diff --git a/nixos/tests/stash.nix b/nixos/tests/stash.nix
+index 364ae5803c2f..da0f19ed3806 100644
+--- a/nixos/tests/stash.nix
++++ b/nixos/tests/stash.nix
+@@ -60,7 +60,7 @@ import ./make-test-python.nix (
+ 
+             stash = [ { path = "/srv"; } ];
+           };
+-          passwordFile.result = config.contracts.fileSecrets.results.stash.passwordFile;
++          passwordFile = { };
+         };
+         contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
+         testing.hardcoded-secret.fileSecrets.stash = {

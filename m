@@ -1,41 +1,31 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatic `finalAttrs` pattern migration
-Date: Sat, 07 Feb 2026 09:22:18 +0000
-Message-ID: <293452.c3864015857@nixpkgs.nixlore.dev>
-In-Reply-To: <293452@nixpkgs.nixlore.dev>
-References: <293452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
+Date: Fri, 03 Apr 2026 21:41:57 +0000
+Message-ID: <293498.rc3034504607@nixpkgs.nixlore.dev>
+In-Reply-To: <293498.patch.e47abdbbf6ed@nixpkgs.nixlore.dev>
+References: <293498@nixpkgs.nixlore.dev> <293498.patch.e47abdbbf6ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-3864015857
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#discussion_r3034504607
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rec vs finalAttrs in pkgs/by-name after my prs
-```fish
-$ rg -o '[a-zA-Z]+ rec \{' | cut -d: -f2- | sort | uniq -c | sort -n | tail -n10
-     29 buildPlugin rec {
-     56 buildMavenPackage rec {
-     69 buildDotnetModule rec {
-    121 buildMix rec {
-    136 buildPythonPackage rec {
-    170 buildGoModule rec {
-    201 buildPythonApplication rec {
-    215 buildNpmPackage rec {
-    249 buildRustPackage rec {
-   1337 mkDerivation rec {
-$ rg -o '[a-zA-Z]+ \(finalAttrs: \{' | cut -d: -f2- | sort | uniq -c | sort -n | tail -n10
-     10 buildGraalvmNativeImage (finalAttrs: {
-     12 buildAnkiAddon (finalAttrs: {
-     14 buildNimPackage (finalAttrs: {
-     16 Module (finalAttrs: {
-     29 buildDotnetModule (finalAttrs: {
-    113 buildNpmPackage (finalAttrs: {
-   1046 buildPythonApplication (finalAttrs: {
-   1906 buildRustPackage (finalAttrs: {
-   2168 buildGoModule (finalAttrs: {
-   8898 mkDerivation (finalAttrs: {
-```
+> diff --git a/pkgs/os-specific/darwin/install-binary-package/default.nix b/pkgs/os-specific/darwin/install-binary-package/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    finalAttrs:
+> +    {
+> +      appName ? ".",
+> +      nativeBuildInputs ? [ ],
+> +      ...
+> +    }@args:
+> +    let
+> +      hasPhase = args: phase: if args ? "${phase}" then false else true;
 
-i think a significant chunk of these are unfree packages that I conveniently skipped with my script
+Would you mind explaining the logic behind this `hasPhase` helper function? I mean, why is it `false` when the attribute is present?
+
+If the current semantic is intended, it can be simplified as `hasPhase = args: phase: !(args ? "${phase}")`.
+
+If it actually means `hasPhase = args: phase: args ? "${phase}"`, it is essentially a flipped `hasAttr` and could get in-lined for clarity.

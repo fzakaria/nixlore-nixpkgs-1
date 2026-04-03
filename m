@@ -1,376 +1,520 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/22] nixos/stash: set the default `result` from `results`
-Date: Fri, 03 Apr 2026 16:53:48 +0000
-Message-ID: <506343.patch.f0b1766fed00@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/22] lib/contracts: set the default `result` in `mkContract`
+Date: Fri, 03 Apr 2026 16:53:49 +0000
+Message-ID: <506343.patch.eaca1695b456@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/f0b1766fed0063de57405a38a1d18f523a69e1ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343/commits/eaca1695b456523f5ed3e957d6310f5fcf4cd6ea
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The contract options of `stash` set the default of `result.path` in their type, from `contracts.fileSecrets.results`. Thus the default stays when the user defines a part of an option, for example only `request.mode`. A user who selects a provider sets only `services.stash.passwordFile = { };`, and does not connect the `result`. A `result` that the user defines replaces the default.
+Add `config.contracts.<contract>.mkContract path overrides`. It sets
+the default of each `result` field to the value at `path` in
+`config.contracts.<contract>.results`. Thus a consumer sets only the
+`request`. A `result` field that sets its own `default` keeps it.
+If `path` is not in `results`, evaluation stops with an error that
+names the path.
 
-The module sends only the options that have a contract to `contracts.fileSecrets.want`. An option that has a path does not send an empty request, which a default provider cannot evaluate.
+Rename the plain function to `_mkContract`. Use it for consumers that
+do not have the contracts module, for example cross-node consumers.
+`lib.contract.forModule` gives `mkContract`. If the contracts module is
+not imported, a `result` default that is used gives an error.
 
-Use this form in the manual and in the `stash` test. Add tests in `lib/tests/modules.sh` for the default, for a manual `result`, for the error when there is no provider, and for a consumer that sends no request.
+Use `mkContract` in `nixos/stash`, the chaining test and the docs.
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- lib/contracts/module.nix                      |  22 ++--
- lib/tests/modules.sh                          |  11 ++
- .../contracts-result-default-no-request.nix   |   9 ++
- .../modules/contracts-result-default.nix      | 103 ++++++++++++++++++
- nixos/doc/manual/development/contracts.md     |  25 ++++-
- nixos/modules/services/web-apps/stash.nix     |  28 ++---
- nixos/tests/stash.nix                         |   2 +-
- 7 files changed, 169 insertions(+), 31 deletions(-)
- create mode 100644 lib/tests/modules/contracts-result-default-no-request.nix
- create mode 100644 lib/tests/modules/contracts-result-default.nix
+ lib/contracts/definition-type.nix             | 19 ++---
+ lib/contracts/helpers.nix                     | 59 +++++++++++++++-
+ lib/contracts/module.nix                      | 69 +++++++++++++------
+ lib/tests/modules.sh                          |  8 ++-
+ lib/tests/modules/contracts-mkcontract.nix    |  6 +-
+ .../modules/contracts-result-default.nix      | 19 ++++-
+ nixos/doc/manual/development/contracts.md     | 12 ++--
+ nixos/modules/contracts/default.nix           |  2 +-
+ nixos/modules/services/web-apps/stash.nix     |  9 +--
+ nixos/tests/contracts/chaining.nix            |  5 +-
+ .../contracts/cross-node-modular-services.nix |  2 +-
+ 11 files changed, 151 insertions(+), 59 deletions(-)
 
+diff --git a/lib/contracts/definition-type.nix b/lib/contracts/definition-type.nix
+index 79f6284c1da0..24ff02d94681 100644
+--- a/lib/contracts/definition-type.nix
++++ b/lib/contracts/definition-type.nix
+@@ -73,11 +73,15 @@ submodule (contract: {
+           };
+         };
+     };
+-    mkContract = mkOption {
++    _mkContract = mkOption {
+       description = ''
+         Augment the contract interface's type using a set of overrides.
+ 
+-        `contract.mkContract :: attrs -> optionType`
++        Note that this does not set a default for the `result`.
++        For consumers on the node of the provider, use `config.contracts.<contract>.mkContract` instead,
++        which sets the default of each `result` field from `config.contracts.<contract>.results`.
++
++        `contract._mkContract :: attrs -> optionType`
+ 
+         **Inputs:**
+ 
+@@ -95,13 +99,12 @@ submodule (contract: {
+         {
+           options.foo = mkOption {
+             default = { };
+-            type = config.contractType."<contract>".mkContract
+-              {
+-                bar = {
+-                  default = 10;
+-                  defaultText = "10";
+-                };
++            type = config.contractDefinitions."<contract>"._mkContract {
++              request.bar = {
++                default = 10;
++                defaultText = "10";
+               };
++            };
+           };
+         }
+         ```
+diff --git a/lib/contracts/helpers.nix b/lib/contracts/helpers.nix
+index d12b728c0bc2..12483b3caad7 100644
+--- a/lib/contracts/helpers.nix
++++ b/lib/contracts/helpers.nix
+@@ -20,7 +20,7 @@
+   isInstance = v: lib.isAttrs v && v ? result;
+ 
+   /**
+-    Rebind every contract's `mkProviderType` against a NixOS module's `config`,
++    Rebind every contract's `mkProviderType` and `mkContract` against a NixOS module's `config`,
+     returning an attrset shaped like `lib.contracts` extended with any
+     contracts defined inline on `config.contractDefinitions`.
+ 
+@@ -37,13 +37,18 @@
+     version produces an identical option type shape, only without runtime want
+     forwarding, which is irrelevant to rendered docs.
+ 
++    For each contract, `mkContract` is the bridge `config.contracts.<name>.mkContract`,
++    which sets the default of each `result` field from `config.contracts.<name>.results`.
++    When `config.contracts` is absent, the fallback gives the same `defaultText`,
++    but its `default` fails when evaluated.
++
+     Use this in provider modules to bind one or more contracts at once,
+     including contracts defined inline on `config.contractDefinitions`:
+ 
+     ```nix
+     inherit (lib.contract.forModule config) fileSecrets databaseConnection;
+     # then: type = fileSecrets.mkProviderType { ... };
+-    #       type = databaseConnection.mkProviderType { ... };
++    #       type = databaseConnection.mkContract [ "<consumer>" "<option>" ] { ... };
+     ```
+ 
+     lib.contract.forModule :: moduleConfig -> { <contractName> = contract; ... }
+@@ -58,9 +63,59 @@
+       contract
+       // {
+         mkProviderType = moduleConfig.contracts.${name}.mkProviderType or contract._mkProviderType;
++        mkContract =
++          moduleConfig.contracts.${name}.mkContract or (lib.contract._mkContractAt {
++            inherit contract;
++            contractName = name;
++            results = throw "contracts.${name}: `results` is not available, because the contracts module is not imported.";
++          });
+       }
+     ) contracts;
+ 
++  /**
++    Internal. Make the consumer type of `config.contracts.<contract>.mkContract`.
++
++    For each field of the `result` of the contract interface, set the default
++    to the field at `path` in `results`. A field in `overrides.result` that sets
++    `default` replaces the generated field. Other fields in `overrides.result`
++    extend the generated field.
++
++    lib.contract._mkContractAt :: { contract, contractName, results } -> [ str ] -> attrs -> optionType
++  */
++  _mkContractAt =
++    {
++      contract,
++      contractName,
++      results,
++    }:
++    path: overrides:
++    let
++      pathText = lib.showAttrPath path;
++      userResult = overrides.result or { };
++      leaf =
++        let
++          v = lib.attrByPath path null results;
++        in
++        if v == null then
++          throw "contracts.${contractName}: `results.${pathText}` does not exist. Make sure that the path given to `mkContract` is the path of the option in `contracts.${contractName}.want`."
++        else
++          v;
++      generated = k: {
++        default = leaf.${k};
++        defaultText = lib.literalExpression "config.contracts.${contractName}.results.${pathText}.${k}";
++      };
++    in
++    contract._mkContract (
++      overrides
++      // {
++        result =
++          userResult
++          // lib.mapAttrs (
++            k: _: if (userResult.${k} or { }) ? default then userResult.${k} else generated k // userResult.${k} or { }
++          ) contract.interface.result;
++      }
++    );
++
+   /**
+     Generic skeleton for a contract `behaviorTest`.
+ 
 diff --git a/lib/contracts/module.nix b/lib/contracts/module.nix
-index ecebbfc80779..5f9bbc17db1b 100644
+index 5f9bbc17db1b..9e76bddf18df 100644
 --- a/lib/contracts/module.nix
 +++ b/lib/contracts/module.nix
-@@ -422,7 +422,6 @@ in
-                       { lib, ... }:
-                       let
-                         inherit (lib.contracts) ${contractName};
--                        inherit (config.contracts.${contractName}.results."<consumer>") <instance>;
-                       in
-                       {
-                         options = {
-@@ -437,11 +436,13 @@ in
-                               services."<provider>".${contractName}."<consumer>"."<instance>"."<attr>" = ...;
-                               ```
-                             ${"'"}';
--                            default.result = <instance>;
--                            defaultText = lib.literalExpression ${"'"}'
--                              { result = config.contracts.${contractName}.results."<consumer>"."<instance>"; }
--                            ${"'"}';
-+                            default = { };
-                             type = ${contractName}.mkContract {
-+                              # The user can define a part of the option, and this default stays.
-+                              result."<attr>" = {
-+                                default = config.contracts.${contractName}.results."<consumer>"."<instance>"."<attr>";
-+                                defaultText = lib.literalExpression "config.contracts.${contractName}.results.\"<consumer>\".\"<instance>\".\"<attr>\"";
-+                              };
-                               request = {
-                                 # "<attr>".default = ...;
-                               };
-@@ -555,7 +556,6 @@ in
+@@ -262,12 +262,14 @@ in
                        { lib, config, ... }:
                        let
-                         inherit (lib.contracts) ${contractName};
--                        inherit (config.contracts.${contractName}.results."<consumer>") <option>;
+                         cfg = config.services."<consumer>";
+-                        inherit (lib.contracts) ${contractName};
++                        inherit (lib.contract.forModule config) ${contractName};
                        in
                        {
                          options.services."<consumer>"."<option>" = lib.mkOption {
-@@ -569,11 +569,13 @@ in
-                             services."<provider>".${contractName}."<consumer>"."<option>"."<attr>" = ...;
-                             ```
-                           ${"'"}';
--                          default.result = <option>;
--                          defaultText = lib.literalExpression ${"'"}'
--                            { result = config.contracts.${contractName}.results."<consumer>"."<option>"; }
--                          ${"'"}';
+-                          default = config.contracts.${contractName}.requests;
+-                          type = ${contractName}.mkContract {
 +                          default = { };
-                           type = ${contractName}.mkContract {
-+                            # The user can define a part of the option, and this default stays.
-+                            result."<attr>" = {
-+                              default = config.contracts.${contractName}.results."<consumer>"."<option>"."<attr>";
-+                              defaultText = lib.literalExpression "config.contracts.${contractName}.results.\"<consumer>\".\"<option>\".\"<attr>\"";
-+                            };
++                          # The default of each `result` field comes from
++                          # `config.contracts.${contractName}.results."<consumer>"."<option>"`.
++                          type = ${contractName}.mkContract [ "<consumer>" "<option>" ] {
                              request = {
                                # "<attr>".default = ...;
                              };
+@@ -279,9 +281,6 @@ in
+                           contracts.${contractName}.want."<consumer>" = {
+                             inherit (cfg) <option>;
+                           };
+-
+-                          services."<consumer>"."<option>".result =
+-                            config.contracts.${contractName}.results."<consumer>"."<option>";
+                         };
+                       }
+                       ```
+@@ -419,9 +418,9 @@ in
+                       Used in the consumer like:
+ 
+                       ```nix
+-                      { lib, ... }:
++                      { lib, config, ... }:
+                       let
+-                        inherit (lib.contracts) ${contractName};
++                        inherit (lib.contract.forModule config) ${contractName};
+                       in
+                       {
+                         options = {
+@@ -437,12 +436,10 @@ in
+                               ```
+                             ${"'"}';
+                             default = { };
+-                            type = ${contractName}.mkContract {
+-                              # The user can define a part of the option, and this default stays.
+-                              result."<attr>" = {
+-                                default = config.contracts.${contractName}.results."<consumer>"."<instance>"."<attr>";
+-                                defaultText = lib.literalExpression "config.contracts.${contractName}.results.\"<consumer>\".\"<instance>\".\"<attr>\"";
+-                              };
++                            # The default of each `result` field comes from
++                            # `config.contracts.${contractName}.results."<consumer>"."<instance>"`.
++                            # The user can define a part of the option, and this default stays.
++                            type = ${contractName}.mkContract [ "<consumer>" "<instance>" ] {
+                               request = {
+                                 # "<attr>".default = ...;
+                               };
+@@ -555,7 +552,7 @@ in
+                       ```nix
+                       { lib, config, ... }:
+                       let
+-                        inherit (lib.contracts) ${contractName};
++                        inherit (lib.contract.forModule config) ${contractName};
+                       in
+                       {
+                         options.services."<consumer>"."<option>" = lib.mkOption {
+@@ -570,12 +567,10 @@ in
+                             ```
+                           ${"'"}';
+                           default = { };
+-                          type = ${contractName}.mkContract {
+-                            # The user can define a part of the option, and this default stays.
+-                            result."<attr>" = {
+-                              default = config.contracts.${contractName}.results."<consumer>"."<option>"."<attr>";
+-                              defaultText = lib.literalExpression "config.contracts.${contractName}.results.\"<consumer>\".\"<option>\".\"<attr>\"";
+-                            };
++                          # The default of each `result` field comes from
++                          # `config.contracts.${contractName}.results."<consumer>"."<option>"`.
++                          # The user can define a part of the option, and this default stays.
++                          type = ${contractName}.mkContract [ "<consumer>" "<option>" ] {
+                             request = {
+                               # "<attr>".default = ...;
+                             };
+@@ -671,6 +666,38 @@ in
+                     readOnly = true;
+                     default = args: contractType._mkProviderType (args // { _requests = contract.config.requests; });
+                   };
++                  mkContract = mkOption {
++                    description = ''
++                      Make the type for an option of a consumer of the ${contractName} contract.
++
++                      Note that, for options that must work in the sandbox of the NixOS manual builds,
++                      one should instead use `(lib.contract.forModule config).${contractName}.mkContract`.
++
++                      Unlike `contractDefinitions.${contractName}._mkContract`, sets the default of each
++                      `result` field from `config.contracts.${contractName}.results` at `path`.
++                      Thus the user sets only the `request`.
++
++                      `config.contracts.<contract>.mkContract :: [ str ] -> attrs -> optionType`
++
++                      **Inputs:**
++
++                      `path`
++
++                      : 1\. The path of the option in `contracts.${contractName}.want`, e.g. `[ "<consumer>" "<option>" ]`.
++
++                      `overrides`
++
++                      : 2\. Overrides for `{ request, result }` submodule types (to e.g. add defaults).
++                      A `result` field that sets `default` replaces the default from `results`.
++                    '';
++                    type = types.functionTo (types.functionTo types.optionType);
++                    readOnly = true;
++                    default = lib.contract._mkContractAt {
++                      contract = contractType;
++                      inherit contractName;
++                      inherit (contract.config) results;
++                    };
++                  };
+                 };
+                 # Provide the asserting default for `instances` via config rather
+                 # than on the option itself: the docs build sandbox evaluates option
 diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 20f9d9f5220d..8eda63eec8e8 100755
+index 8eda63eec8e8..a68275a2aad6 100755
 --- a/lib/tests/modules.sh
 +++ b/lib/tests/modules.sh
-@@ -928,6 +928,17 @@ checkConfigOutput '^12$' config.contracts.wantForwarding.results.consumer.instan
- # contracts: mkContract propagates request option defaults via extendSubmodule
+@@ -925,10 +925,10 @@ checkConfigOutput '^"5"$' config.routed.incrementValue ./contracts-provider-sele
+ # (regression for the `_requests` re-application at `mkDefault` in mkProviderType).
+ checkConfigOutput '^12$' config.contracts.wantForwarding.results.consumer.instance.value ./contracts-partial-overrides.nix
+ 
+-# contracts: mkContract propagates request option defaults via extendSubmodule
++# contracts: _mkContract propagates request option defaults via extendSubmodule
  checkConfigOutput '^42$' config.result ./contracts-mkcontract.nix
  
-+# contracts: a consumer sends its full options to `want`, and sets the default of each `result` from `results`
-+checkConfigOutput '^6$' config.consumer.routed.result.value ./contracts-result-default.nix
-+# a partial definition of an option keeps the default `result`
-+checkConfigOutput '^43$' config.consumer.partial.result.value ./contracts-result-default.nix
-+# a `result` that the user defines replaces the default, with and without a provider
-+checkConfigOutput '^100$' config.consumer.manual.result.value ./contracts-result-default.nix
-+checkConfigOutput '^100$' config.consumer.unrouted.result.value ./contracts-result-default.nix
-+checkConfigError 'contracts\.number: an instance is .want.ed but routed to no provider' config.consumer.noProvider.result.value ./contracts-result-default.nix
-+# a consumer whose options all have a path or `null` sends no request to the default provider
-+STRICT_EVAL=1 checkConfigOutput '^{}$' config.increment ./contracts-result-default.nix ./contracts-result-default-no-request.nix
-+
+-# contracts: a consumer sends its full options to `want`, and sets the default of each `result` from `results`
++# contracts: a consumer sends its full options to `want`, and `mkContract` sets the default of each `result` from `results`
+ checkConfigOutput '^6$' config.consumer.routed.result.value ./contracts-result-default.nix
+ # a partial definition of an option keeps the default `result`
+ checkConfigOutput '^43$' config.consumer.partial.result.value ./contracts-result-default.nix
+@@ -938,6 +938,10 @@ checkConfigOutput '^100$' config.consumer.unrouted.result.value ./contracts-resu
+ checkConfigError 'contracts\.number: an instance is .want.ed but routed to no provider' config.consumer.noProvider.result.value ./contracts-result-default.nix
+ # a consumer whose options all have a path or `null` sends no request to the default provider
+ STRICT_EVAL=1 checkConfigOutput '^{}$' config.increment ./contracts-result-default.nix ./contracts-result-default-no-request.nix
++# the path given to `mkContract` must be the path in `want`
++checkConfigError 'contracts\.number: .results\.app\.elsewhere. does not exist' config.mismatched.result.value ./contracts-result-default.nix
++# a `result` default in the overrides of `mkContract` replaces the default from `results`
++checkConfigOutput '^7$' config.overridden.result.value ./contracts-result-default.nix
+ 
  # contracts: varying nesting depths in want (flat, grouped, deeply nested)
  checkConfigOutput '^2$' config.contracts.arithmetic.results.myapp.simple.value ./contracts-nesting-consumer.nix
- checkConfigOutput '^11$' config.contracts.arithmetic.results.myapp.db.primary.value ./contracts-nesting-consumer.nix
-diff --git a/lib/tests/modules/contracts-result-default-no-request.nix b/lib/tests/modules/contracts-result-default-no-request.nix
-new file mode 100644
-index 000000000000..bed8bb33e80f
---- /dev/null
-+++ b/lib/tests/modules/contracts-result-default-no-request.nix
-@@ -0,0 +1,9 @@
-+# No options consume contracts, so the default provider gets no request.
-+{ config, lib, ... }:
-+{
-+  consumer = lib.genAttrs [ "routed" "partial" "manual" "unrouted" "noProvider" ] (
-+    _: lib.mkForce null
-+  );
-+
-+  contracts.number.defaultProvider = config.contracts.number.providers.increment;
-+}
+diff --git a/lib/tests/modules/contracts-mkcontract.nix b/lib/tests/modules/contracts-mkcontract.nix
+index b32faddc2c31..7a9d4ceeb00f 100644
+--- a/lib/tests/modules/contracts-mkcontract.nix
++++ b/lib/tests/modules/contracts-mkcontract.nix
+@@ -1,5 +1,5 @@
+-# Tests that mkContract applies request option overrides correctly.
+-# `mkContract { request = { value.default = 42; }; }` must propagate the
++# Tests that _mkContract applies request option overrides correctly.
++# `_mkContract { request = { value.default = 42; }; }` must propagate the
+ # default through extendSubmodule to the generated option type.
+ {
+   lib,
+@@ -15,7 +15,7 @@ in
+   options = {
+     consumer.myOpt = mkOption {
+       default = { };
+-      type = config.contractDefinitions.arithmetic.mkContract {
++      type = config.contractDefinitions.arithmetic._mkContract {
+         request = {
+           value.default = 42;
+         };
 diff --git a/lib/tests/modules/contracts-result-default.nix b/lib/tests/modules/contracts-result-default.nix
-new file mode 100644
-index 000000000000..7517c6cc264c
---- /dev/null
+index 7517c6cc264c..0ba60652b346 100644
+--- a/lib/tests/modules/contracts-result-default.nix
 +++ b/lib/tests/modules/contracts-result-default.nix
-@@ -0,0 +1,103 @@
-+# A consumer sends its full contract options to `want`, and sets the default of each `result` from `results`.
-+# Thus the user sets only the `request`.
-+{
-+  config,
-+  lib,
-+  options,
-+  ...
-+}:
+@@ -1,4 +1,4 @@
+-# A consumer sends its full contract options to `want`, and sets the default of each `result` from `results`.
++# A consumer sends its full contract options to `want`, and `mkContract` sets the default of each `result` from `results`.
+ # Thus the user sets only the `request`.
+ {
+   config,
+@@ -16,9 +16,8 @@ let
+     mkOption {
+       type = types.nullOr (
+         types.either types.path (
+-          config.contractDefinitions.number.mkContract {
++          number.mkContract [ "app" name ] {
+             request.value.default = 42;
+-            result.value.default = number.results.app.${name}.value;
+           }
+         )
+       );
+@@ -50,6 +49,20 @@ in
+       };
+       default = number.providerRequests.increment;
+     };
 +
-+let
-+  inherit (lib) mkOption types;
-+  inherit (config.contracts) number;
-+
-+  consumerOption =
-+    name:
-+    mkOption {
-+      type = types.nullOr (
-+        types.either types.path (
-+          config.contractDefinitions.number.mkContract {
-+            request.value.default = 42;
-+            result.value.default = number.results.app.${name}.value;
-+          }
-+        )
-+      );
-+      default = null;
-+    };
-+in
-+{
-+  imports = [ lib.contract.module ];
-+
-+  options = {
-+    meta = mkOption {
-+      type = types.attrs;
++    # The path given to `mkContract` is not the path in `want`.
++    mismatched = mkOption {
++      type = number.mkContract [ "app" "elsewhere" ] { };
 +      default = { };
 +    };
 +
-+    consumer = lib.genAttrs [
-+      "routed"
-+      "partial"
-+      "manual"
-+      "unrouted"
-+      "noProvider"
-+      "path"
-+      "unset"
-+    ] consumerOption;
-+
-+    increment = mkOption {
-+      type = number.mkProviderType {
-+        fulfill = request: { value = request.value + 1; };
++    # A `result` field that sets `default` replaces the default from `results`.
++    overridden = mkOption {
++      type = number.mkContract [ "app" "routed" ] {
++        result.value.default = 7;
 +      };
-+      default = number.providerRequests.increment;
++      default = { };
 +    };
-+  };
-+
-+  config = {
-+    contractDefinitions.number = {
-+      meta = {
-+        description = "A number.";
-+        maintainers = [ ];
-+      };
-+      interface = {
-+        request.value = mkOption {
-+          description = "Input value.";
-+          type = types.int;
-+        };
-+        result.value = mkOption {
-+          description = "Output value.";
-+          type = types.int;
-+        };
-+      };
-+    };
-+
-+    consumer = {
-+      routed.request.value = 5;
-+      partial = { };
-+      manual = {
-+        request.value = 1;
-+        result.value = 100;
-+      };
-+      unrouted = {
-+        request.value = 1;
-+        result.value = 100;
-+      };
-+      noProvider.request.value = 1;
-+      path = "/some/path";
-+    };
-+
-+    contracts.number = {
-+      want.app = lib.mapAttrs (_: v: lib.mkIf (lib.contract.isInstance v) v) config.consumer;
-+      providers.increment = {
-+        module = options.increment;
-+        contract = [ ];
-+      };
-+      instances = lib.mkIf (number.defaultProvider == null) {
-+        app = {
-+          routed = number.providers.increment;
-+          partial = number.providers.increment;
-+          manual = number.providers.increment;
-+        };
-+      };
-+    };
-+  };
-+}
+   };
+ 
+   config = {
 diff --git a/nixos/doc/manual/development/contracts.md b/nixos/doc/manual/development/contracts.md
-index ec559656861f..04e90b50702a 100644
+index 04e90b50702a..125d416e5c6d 100644
 --- a/nixos/doc/manual/development/contracts.md
 +++ b/nixos/doc/manual/development/contracts.md
-@@ -30,13 +30,17 @@ A consumer registers entries under `contracts.<type>.want` and reads from `contr
+@@ -30,17 +30,13 @@ A consumer registers entries under `contracts.<type>.want` and reads from `contr
  { lib, config, ... }:
  let
    cfg = config.services.stash;
--  inherit (contracts) fileSecrets;
-+  inherit (lib.contracts) fileSecrets;
+-  inherit (lib.contracts) fileSecrets;
++  inherit (lib.contract.forModule config) fileSecrets;
  in
  {
    options.services.stash = {
      passwordFile = lib.mkOption {
        type = lib.types.nullOr (
-         fileSecrets.mkContract {
-+          result.path = {
-+            default = config.contracts.fileSecrets.results.stash.passwordFile.path;
-+            defaultText = lib.literalExpression "config.contracts.fileSecrets.results.stash.passwordFile.path";
-+          };
+-        fileSecrets.mkContract {
+-          result.path = {
+-            default = config.contracts.fileSecrets.results.stash.passwordFile.path;
+-            defaultText = lib.literalExpression "config.contracts.fileSecrets.results.stash.passwordFile.path";
+-          };
++        fileSecrets.mkContract [ "stash" "passwordFile" ] {
            request = {
              owner.default = cfg.user;
              group.default = cfg.group;
-@@ -47,15 +51,28 @@ in
-   };
+@@ -73,7 +69,7 @@ The default of the option is `null`, thus the consumer sends no request until th
  
-   config = {
--    contracts.fileSecrets.want.stash = {
-+    contracts.fileSecrets.want.stash = lib.mapAttrs (_: v: lib.mkIf (lib.contract.isInstance v) v) {
-       inherit (cfg) passwordFile;
-     };
--
--    services.stash.passwordFile.result = config.contracts.fileSecrets.results.stash.passwordFile;
-   };
- }
- ```
+ If no provider is selected, the evaluation of the `result` fails with an error that tells which option to set. A `result` that the user defines replaces the default.
  
-+The consumer sends its full option to `want`. The contracts module reads only the `request` of each entry, thus a `result` that comes from `results` does not cause infinite recursion.
-+
-+The default of the option is `null`, thus the consumer sends no request until the user sets the option. The user then selects a provider and sets the option:
-+
-+```nix
-+{ config, ... }:
-+{
-+  contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
-+  services.stash.passwordFile = { };
-+  testing.hardcoded-secret.fileSecrets.stash.passwordFile.content = "MyPassword";
-+}
-+```
-+
-+If no provider is selected, the evaluation of the `result` fails with an error that tells which option to set. A `result` that the user defines replaces the default.
-+
- `mkContract` returns a `submodule` type with the contract's `request` and `result` fields. `nestedAttrsOf` lets `want` be flat (`want.stash.secret`), grouped (`want.stash.db.primary`), or arbitrarily deep — `results` mirrors the same structure.
+-`mkContract` returns a `submodule` type with the contract's `request` and `result` fields. `nestedAttrsOf` lets `want` be flat (`want.stash.secret`), grouped (`want.stash.db.primary`), or arbitrarily deep — `results` mirrors the same structure.
++`mkContract` returns a `submodule` type with the contract's `request` and `result` fields. Its first argument is the path of the option in `want`, here `[ "stash" "passwordFile" ]`. The default of each `result` field comes from `results` at this path. A consumer whose `want` is on another node uses `contractDefinitions.<type>._mkContract`, which sets no default for the `result`. `nestedAttrsOf` lets `want` be flat (`want.stash.secret`), grouped (`want.stash.db.primary`), or arbitrarily deep — `results` mirrors the same structure.
  
  ## Providers {#contracts-providers}
+ 
+@@ -89,7 +85,7 @@ A provider implements `mkProviderType` and registers itself under `contracts.<ty
+   ...
+ }:
+ let
+-  inherit (lib.contracts) fileSecrets;
++  inherit (lib.contract.forModule config) fileSecrets;
+ in
+ {
+   options.testing.hardcoded-secret = lib.mkOption {
+diff --git a/nixos/modules/contracts/default.nix b/nixos/modules/contracts/default.nix
+index 2bc93fd74c6c..be6deb21bcab 100644
+--- a/nixos/modules/contracts/default.nix
++++ b/nixos/modules/contracts/default.nix
+@@ -26,7 +26,7 @@
+   meta.doc = ./contracts.md;
+   # Seed nixpkgs-shipped contract types so they appear in `config.contractDefinitions`
+   # alongside any user-defined types.
+-  # Only settable fields are listed here; `_mkProviderType` and `mkContract` are
++  # Only settable fields are listed here; `_mkProviderType` and `_mkContract` are
+   # `readOnly` options whose defaults must not be overridden from config.
+   config.contractDefinitions = lib.mapAttrs (_: contract: {
+     inherit (contract) meta interface behaviorTest;
 diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
-index ce4f1add6af5..8586a7c1b29f 100644
+index 8586a7c1b29f..f66e009d4b92 100644
 --- a/nixos/modules/services/web-apps/stash.nix
 +++ b/nixos/modules/services/web-apps/stash.nix
-@@ -18,7 +18,6 @@ let
+@@ -6,7 +6,6 @@
+ }:
+ let
+   inherit (lib)
+-    contracts
+     getExe
+     literalExpression
+     mkEnableOption
+@@ -17,7 +16,7 @@ let
+     toUpper
      types
      ;
-   inherit (contracts) fileSecrets;
--  inherit (config.contracts.fileSecrets.results.stash) jwtSecretKey sessionStoreKey;
+-  inherit (contracts) fileSecrets;
++  inherit (lib.contract.forModule config) fileSecrets;
  
    cfg = config.services.stash;
  
-@@ -371,8 +370,13 @@ let
-     };
- 
+@@ -372,11 +371,7 @@ let
    secretOptionType =
-+    name:
+     name:
      let
-       contractSecretsType = fileSecrets.mkContract {
-+        result.path = {
-+          default = config.contracts.fileSecrets.results.stash.${name}.path;
-+          defaultText = literalExpression "config.contracts.fileSecrets.results.stash.${name}.path";
-+        };
+-      contractSecretsType = fileSecrets.mkContract {
+-        result.path = {
+-          default = config.contracts.fileSecrets.results.stash.${name}.path;
+-          defaultText = literalExpression "config.contracts.fileSecrets.results.stash.${name}.path";
+-        };
++      contractSecretsType = fileSecrets.mkContract [ "stash" name ] {
          request = {
            owner.default = cfg.user;
            group.default = cfg.group;
-@@ -448,7 +452,7 @@ in
-       };
+diff --git a/nixos/tests/contracts/chaining.nix b/nixos/tests/contracts/chaining.nix
+index 5f1f899348ab..cb9999918642 100644
+--- a/nixos/tests/contracts/chaining.nix
++++ b/nixos/tests/contracts/chaining.nix
+@@ -64,7 +64,7 @@ in
  
-       passwordFile = mkOption {
--        type = types.nullOr secretOptionType;
-+        type = types.nullOr (secretOptionType "passwordFile");
-         default = null;
-         example = "/path/to/password/file";
-         description = ''
-@@ -462,20 +466,14 @@ in
-       };
- 
-       jwtSecretKey = mkOption {
--        type = secretOptionType;
-+        type = secretOptionType "jwtSecretKey";
-         description = "Path to file containing a secret used to sign JWT tokens.";
--        default.result = jwtSecretKey;
--        defaultText = ''
--          { result = config.contracts.fileSecrets.results.stash.jwtSecretKey; }
--        '';
-+        default = { };
-       };
-       sessionStoreKey = mkOption {
--        type = secretOptionType;
-+        type = secretOptionType "sessionStoreKey";
-         description = "Path to file containing a secret for session store.";
--        default.result = sessionStoreKey;
--        defaultText = ''
--          { result = config.contracts.fileSecrets.results.stash.sessionStoreKey; }
--        '';
-+        default = { };
-       };
- 
-       mutableSettings = mkOption {
-@@ -511,10 +509,8 @@ in
-       }
-     ];
- 
--    contracts.fileSecrets.want.stash = {
--      passwordFile = if isInstance cfg.passwordFile then cfg.passwordFile else { };
--      jwtSecretKey = if isInstance cfg.jwtSecretKey then cfg.jwtSecretKey else { };
--      sessionStoreKey = if isInstance cfg.sessionStoreKey then cfg.sessionStoreKey else { };
-+    contracts.fileSecrets.want.stash = lib.mapAttrs (_: v: mkIf (isInstance v) v) {
-+      inherit (cfg) passwordFile jwtSecretKey sessionStoreKey;
-     };
- 
-     services.stash.settings = {
-diff --git a/nixos/tests/stash.nix b/nixos/tests/stash.nix
-index 364ae5803c2f..da0f19ed3806 100644
---- a/nixos/tests/stash.nix
-+++ b/nixos/tests/stash.nix
-@@ -60,7 +60,7 @@ import ./make-test-python.nix (
- 
-             stash = [ { path = "/srv"; } ];
-           };
--          passwordFile.result = config.contracts.fileSecrets.results.stash.passwordFile;
-+          passwordFile = { };
+       options.services.webapp.db = mkOption {
+         description = "Database connection for the webapp.";
+-        type = databaseConnection.mkContract {
++        type = databaseConnection.mkContract [ "webapp" "db" ] {
+           request.dbName.default = "webappdb";
          };
-         contracts.fileSecrets.defaultProvider = config.contracts.fileSecrets.providers.hardcoded-secret;
-         testing.hardcoded-secret.fileSecrets.stash = {
+       };
+@@ -86,9 +86,8 @@ in
+       config = {
+         contractDefinitions.databaseConnection = dbContractDef;
+ 
+-        # Consumer wiring: register want, read result.
++        # Consumer wiring: register want. The default of `result` comes from `results`.
+         contracts.databaseConnection.want.webapp.db = config.services.webapp.db;
+-        services.webapp.db.result = config.contracts.databaseConnection.results.webapp.db;
+ 
+         # Provider wiring: register provider.
+         contracts.databaseConnection.providers.pgProvider.module =
+diff --git a/nixos/tests/contracts/cross-node-modular-services.nix b/nixos/tests/contracts/cross-node-modular-services.nix
+index 4709aa154f8d..789076b19627 100644
+--- a/nixos/tests/contracts/cross-node-modular-services.nix
++++ b/nixos/tests/contracts/cross-node-modular-services.nix
+@@ -23,7 +23,7 @@ let
+       imports = [ arithmeticContract ];
+       options.consumer.operation = lib.mkOption {
+         default.result = config.contracts.arithmetic.results.operation;
+-        type = config.contractDefinitions.arithmetic.mkContract { };
++        type = config.contractDefinitions.arithmetic._mkContract { };
+       };
+       config = {
+         consumer.operation.request.value = 5;

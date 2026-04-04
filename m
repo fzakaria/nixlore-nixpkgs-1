@@ -1,13 +1,13 @@
-From: "randomizedcoder" <randomizedcoder@users.noreply.github.com>
+From: "mahalel" <mahalel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf2 2.2.0 update
-Date: Sat, 14 Mar 2026 02:02:05 +0000
-Message-ID: <318618.closed.1773453725@nixpkgs.nixlore.dev>
-In-Reply-To: <318618@nixpkgs.nixlore.dev>
-References: <318618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] azure-ai-textanalytics: init at 5.3.0
+Date: Sat, 04 Apr 2026 22:59:53 +0000
+Message-ID: <318810.closed.1775343593@nixpkgs.nixlore.dev>
+In-Reply-To: <318810@nixpkgs.nixlore.dev>
+References: <318810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318618
-X-GitHub-Login: randomizedcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318810
+X-GitHub-Login: mahalel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

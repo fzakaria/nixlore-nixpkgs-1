@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OneKey
-Date: Tue, 02 Sep 2025 15:32:34 +0000
-Message-ID: <349065.closed.1756827154@nixpkgs.nixlore.dev>
-In-Reply-To: <349065@nixpkgs.nixlore.dev>
-References: <349065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-lpmd: init at 0.0.8
+Date: Sat, 04 Apr 2026 10:27:55 +0000
+Message-ID: <349198.c4186903590@nixpkgs.nixlore.dev>
+In-Reply-To: <349198@nixpkgs.nixlore.dev>
+References: <349198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349065
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349198#issuecomment-4186903590
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I am interested in completing the work here. A separate PR might come later.
+
+For the configs, I am thinking about something like:
+
+- Ship upstream default config into package drv
+- Manage configs with `services.intel-lpmd.configFiles`. No config generation for now.
+- `configFiles` is an attribute of path. Where name is the name of each config file, value is the path to default config in the package.
+- User can override the path value to override config, or set it to null to manage mutably.

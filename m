@@ -1,8 +1,8 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/phpfpm: Change phpOptions to structural options
-Date: Sun, 05 Apr 2026 09:33:40 +0000
-Message-ID: <318740.closed.1775381620@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2026 09:38:02 +0000
+Message-ID: <318740.reopened.1775381882@nixpkgs.nixlore.dev>
 In-Reply-To: <318740@nixpkgs.nixlore.dev>
 References: <318740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: add logging related options
-Date: Mon, 02 Feb 2026 00:25:51 +0000
-Message-ID: <332935.merged.1769991951@nixpkgs.nixlore.dev>
-In-Reply-To: <332935@nixpkgs.nixlore.dev>
-References: <332935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: provide build support for gccrs
+Date: Mon, 06 Apr 2026 23:21:44 +0000
+Message-ID: <332738.c4195536260@nixpkgs.nixlore.dev>
+In-Reply-To: <332738@nixpkgs.nixlore.dev>
+References: <332738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332935
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332738#issuecomment-4195536260
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a71b78249afad0fb75eb52cee33c90c90d645d4a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/problem-evaluating-gcc-with-langrust-true/76877/1

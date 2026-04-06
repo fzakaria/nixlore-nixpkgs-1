@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retrofe: drop python2
-Date: Wed, 14 Jan 2026 04:13:22 +0000
-Message-ID: <278989.c3747612942@nixpkgs.nixlore.dev>
-In-Reply-To: <278989@nixpkgs.nixlore.dev>
-References: <278989@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect Permissions for mediawiki Uploads
+Date: Mon, 06 Apr 2026 22:43:56 +0000
+Message-ID: <278842.c4195412076@nixpkgs.nixlore.dev>
+In-Reply-To: <278842@nixpkgs.nixlore.dev>
+References: <278842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278989#issuecomment-3747612942
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278842#issuecomment-4195412076
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #479927
+I assume this is stale.

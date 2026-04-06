@@ -1,15 +1,15 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/caddy: add options for ports and openFirewall
-Date: Sun, 04 Jan 2026 11:02:57 +0000
-Message-ID: <344586.c3707978278@nixpkgs.nixlore.dev>
-In-Reply-To: <344586@nixpkgs.nixlore.dev>
-References: <344586@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_rubyPackages.xcodeproj_0.28.2_=E2=86=92_1.2?= =?utf-8?q?5.0?=
+Date: Mon, 06 Apr 2026 20:20:26 +0000
+Message-ID: <344946.closed.1775506826@nixpkgs.nixlore.dev>
+In-Reply-To: <344946@nixpkgs.nixlore.dev>
+References: <344946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344586#issuecomment-3707978278
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344946
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, I can rebase and re-open it. Just wanted to do some clean-up of stale PR's for the new year. I'll try to push something next week.
+Closed.

@@ -1,49 +1,33 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/phpfpm: Change phpOptions to structural options
-Date: Sun, 05 Apr 2026 09:59:32 +0000
-Message-ID: <318740.c4188635873@nixpkgs.nixlore.dev>
-In-Reply-To: <318740@nixpkgs.nixlore.dev>
-References: <318740@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2026 12:13:37 +0000
+Message-ID: <318740.rc3039368837@nixpkgs.nixlore.dev>
+In-Reply-To: <318740.patch.86c99622fd7b@nixpkgs.nixlore.dev>
+References: <318740@nixpkgs.nixlore.dev> <318740.patch.86c99622fd7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318740#issuecomment-4188635873
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318740#discussion_r3039368837
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-has no test
+> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+> @@ -85,9 +90,21 @@ let
+> [...]
+>          phpOptions = mkOption {
+> -          type = types.lines;
+> +          type =
+> +            with types;
+> +            attrsOf (oneOf [
+> +              str
+> +              int
+> +            ]);
 
-- postfixadmin
-- agorakit
-- flarum
-- movim (does not work with nixosTests.movim)
-- nextcloud (does not work with nixosTests.nextcloud)
-- pixelfed (does not work with nixosTests.pixelfed)
-- zabbix
+In the release-notes you claim
 
-test succeeds
+> Supplying the PHP configuration as strings is still supported but will get deprecated in future versions
 
-- roundcube
-- icingaweb2
-- bookstack
-- davis
-- firefly-iii
-- firefly-iii-data-importer
-- matomo
-- moodle
-- privatebin
-- speedtest-tracker
+How is that done when the type here is literally `attrsOf`?
 
-test fails
-
-- zoneminder
-- librenms
-- dokuwiki
-- monica
-- part-db
-- php.*
-
-not yet tested
-
-- castopod
+That being said, I'd like to have one release that gives a loud migration warning. I know people out there having a ton of PHP vhosts deployed in their infrastructure and a window of one month to migrate all of this between two NixOS releases is hardly possible.

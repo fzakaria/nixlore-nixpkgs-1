@@ -1,28 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood-for-transmission: add floodSettings parameter
-Date: Mon, 06 Apr 2026 08:30:22 +0000
-Message-ID: <371241.c4191147278@nixpkgs.nixlore.dev>
-In-Reply-To: <371241@nixpkgs.nixlore.dev>
-References: <371241@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qes (source gone)
+Date: Mon, 06 Apr 2026 16:02:30 +0000
+Message-ID: <371202.c4193347078@nixpkgs.nixlore.dev>
+In-Reply-To: <371202@nixpkgs.nixlore.dev>
+References: <371202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371241#issuecomment-4191147278
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371202#issuecomment-4193347078
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 371241`
-Commit: `a44c86abe985789f27fcad51c1283ad38b3a0168`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- flood-for-transmission
-- nixpkgs-manual
+Dropped by #473109.

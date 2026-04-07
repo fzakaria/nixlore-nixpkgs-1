@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "lemoer" <lemoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_PyTorch_dependency_rocmPackages=5F5_?= =?utf-8?q?=E2=86=92_rocmPackages=5F6?=
-Date: Sat, 14 Mar 2026 19:59:28 +0000
-Message-ID: <383836.closed.1773518368@nixpkgs.nixlore.dev>
-In-Reply-To: <383836@nixpkgs.nixlore.dev>
-References: <383836@nixpkgs.nixlore.dev>
+Subject: Re: inkscape: TexText fail to detect GUI library
+Date: Tue, 07 Apr 2026 13:55:04 +0000
+Message-ID: <384042.c4199493321@nixpkgs.nixlore.dev>
+In-Reply-To: <384042@nixpkgs.nixlore.dev>
+References: <384042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383836
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384042#issuecomment-4199493321
+X-GitHub-Login: lemoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still seems to be an issue to me  on 25.11.

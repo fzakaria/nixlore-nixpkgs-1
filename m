@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: add bash to allow Shell Extension matches
-Date: Wed, 26 Nov 2025 16:27:47 +0000
-Message-ID: <304360.c3582141125@nixpkgs.nixlore.dev>
-In-Reply-To: <304360@nixpkgs.nixlore.dev>
-References: <304360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] justStaticExecutables: Forbid references to GHC
+Date: Thu, 09 Apr 2026 20:41:48 +0000
+Message-ID: <304352.rc3060537993@nixpkgs.nixlore.dev>
+In-Reply-To: <304352.patch.9e9a2f26b4d5@nixpkgs.nixlore.dev>
+References: <304352@nixpkgs.nixlore.dev> <304352.patch.9e9a2f26b4d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304360#issuecomment-3582141125
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304352#discussion_r3060537993
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -682,7 +704,7 @@ stdenv.mkDerivation ({
+>  
+>    passthru = passthru // rec {
+>  
+> -    inherit pname version;
+> +    inherit pname version disallowGhcReference;
 
-https://discourse.nixos.org/t/using-espanso-on-wayland-nixos/55268/7
+Why did we add it to passthru?

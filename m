@@ -1,12 +1,12 @@
 From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tenacity: 9.1.2 -> 9.1.4
-Date: Thu, 09 Apr 2026 16:38:39 +0000
-Message-ID: <403127.c4215879902@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2026 17:06:49 +0000
+Message-ID: <403127.c4216063106@nixpkgs.nixlore.dev>
 In-Reply-To: <403127@nixpkgs.nixlore.dev>
 References: <403127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403127#issuecomment-4215879902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403127#issuecomment-4216063106
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 403127`
-Commit: `702fda80fceaa33a4463606c4632173bfd590012`
+Commit: `ea59c8b2a06e01cf5aae449250fc74834ef03aeb`
 
 ---
 ### `x86_64-linux`

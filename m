@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hydra-menu: init at 0-unstable-2024-06-18
-Date: Mon, 16 Mar 2026 20:36:16 +0000
-Message-ID: <320916.c4070446000@nixpkgs.nixlore.dev>
-In-Reply-To: <320916@nixpkgs.nixlore.dev>
-References: <320916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playdate-sdk: init at 3.1.0
+Date: Fri, 10 Apr 2026 19:30:30 +0000
+Message-ID: <320806.closed.1775849430@nixpkgs.nixlore.dev>
+In-Reply-To: <320806@nixpkgs.nixlore.dev>
+References: <320806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320916#issuecomment-4070446000
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320806
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cool so we just have to wait to see if @edrex updates the PR with the reviews.
+Closed without merging.

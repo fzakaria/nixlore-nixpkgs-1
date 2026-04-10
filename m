@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rhash
-Date: Mon, 06 Apr 2026 21:04:01 +0000
-Message-ID: <390116.closed.1775509441@nixpkgs.nixlore.dev>
-In-Reply-To: <390116@nixpkgs.nixlore.dev>
-References: <390116@nixpkgs.nixlore.dev>
+Subject: Re: sddm-astronaut: module QtMultimedia is not installed
+Date: Fri, 10 Apr 2026 02:56:36 +0000
+Message-ID: <390251.c4219776267@nixpkgs.nixlore.dev>
+In-Reply-To: <390251@nixpkgs.nixlore.dev>
+References: <390251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390116
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390251#issuecomment-4219776267
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/sddm-not-working-again/76863/17

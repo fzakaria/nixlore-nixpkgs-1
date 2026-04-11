@@ -1,22 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] navidrome: introduce plugin infrastructure
-Date: Sat, 11 Apr 2026 14:53:40 +0000
-Message-ID: <424464.rc3068175681@nixpkgs.nixlore.dev>
-In-Reply-To: <424464.patch.68e6fb9603ab@nixpkgs.nixlore.dev>
-References: <424464@nixpkgs.nixlore.dev> <424464.patch.68e6fb9603ab@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2026 16:13:07 +0000
+Message-ID: <424464.rc3068258502@nixpkgs.nixlore.dev>
+In-Reply-To: <424464.rc3068171500@nixpkgs.nixlore.dev>
+References: <424464@nixpkgs.nixlore.dev> <424464.rc3068171500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3068175681
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3068258502
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2820,6 +2820,8 @@ with pkgs;
->  
->    nanoemoji = with python3Packages; toPythonApplication nanoemoji;
->  
-> +  navidromePlugins = recurseIntoAttrs (callPackage ../by-name/na/navidrome/plugins { });
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -51,6 +62,24 @@ in
+> [...]
+> +                  Folder = lib.linkFarm "plugins" [
+> +                    {
+> +                      path = "''\'''${cfg.package}/share/listenbrainz-daily-playlist.ndp";
+> +                      name = "listenbrainz-daily-playlist.ndp";
+> +                    }
+> +                  ];
+> +                '';
+> +              };
 
-Use `makeExtensible` to allow overrides and `packagesFromDirectoryRecursive` to enable auto-calling.
+My thought was that it gave you the flexibility to either:
+1. Use plugins in the package exclusively
+2. Use externally built plugins that aren't in the package so you need to link them yourself.
+Does RO still make sense here? Is that a bad idea?

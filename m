@@ -1,15 +1,15 @@
-From: "srd424" <srd424@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emulated cross-architecture build leaves a broken rust-std derivation on NixOS
-Date: Sat, 14 Mar 2026 08:50:06 +0000
-Message-ID: <297340.c4060089826@nixpkgs.nixlore.dev>
-In-Reply-To: <297340@nixpkgs.nixlore.dev>
-References: <297340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudatext-qt: 1.202.1 -> 1.211.0
+Date: Sat, 11 Apr 2026 08:51:51 +0000
+Message-ID: <297389.closed.1775897511@nixpkgs.nixlore.dev>
+In-Reply-To: <297389@nixpkgs.nixlore.dev>
+References: <297389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297340#issuecomment-4060089826
-X-GitHub-Login: srd424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297389
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just hit this trying to build a deploy-rs-based flake that uses 25.11, so I don't think it's stale. Not 100% sure where the qemu-user binary is being sourced from though ..
+Closed without merging.

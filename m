@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] navidrome: introduce plugin infrastructure
-Date: Sat, 11 Apr 2026 16:13:07 +0000
-Message-ID: <424464.rc3068258502@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2026 16:21:35 +0000
+Message-ID: <424464.rc3068267384@nixpkgs.nixlore.dev>
 In-Reply-To: <424464.rc3068171500@nixpkgs.nixlore.dev>
 References: <424464@nixpkgs.nixlore.dev> <424464.rc3068171500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3068258502
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3068267384
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                '';
 > +              };
 
-My thought was that it gave you the flexibility to either:
-1. Use plugins in the package exclusively
-2. Use externally built plugins that aren't in the package so you need to link them yourself.
-Does RO still make sense here? Is that a bad idea?
+No strong opinion on making it RO. But that means there are multiple places to configure plugins and you can break `services.navidrome.plugins` by setting `Folder` to something else.

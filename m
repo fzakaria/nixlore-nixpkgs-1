@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [WIP] noto-fonts: build from source
-Date: Fri, 27 Feb 2026 11:46:13 +0000
-Message-ID: <331341.c3972500832@nixpkgs.nixlore.dev>
-In-Reply-To: <331341@nixpkgs.nixlore.dev>
-References: <331341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-docker: init at 3.1.1
+Date: Sat, 11 Apr 2026 05:50:12 +0000
+Message-ID: <331359.c4228294527@nixpkgs.nixlore.dev>
+In-Reply-To: <331359@nixpkgs.nixlore.dev>
+References: <331359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341#issuecomment-3972500832
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331359#issuecomment-4228294527
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #484477 now, as this makes use of that hook to install fonts.
+Done in #448686.

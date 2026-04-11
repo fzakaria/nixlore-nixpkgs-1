@@ -1,15 +1,15 @@
-From: "elisaado" <elisaado@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: webkitgtk_4_1: incorrect rendering
-Date: Fri, 03 Apr 2026 20:03:40 +0000
-Message-ID: <367378.c4185002612@nixpkgs.nixlore.dev>
-In-Reply-To: <367378@nixpkgs.nixlore.dev>
-References: <367378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.syne-tune: init at 0.13.0
+Date: Sat, 11 Apr 2026 06:06:04 +0000
+Message-ID: <367353.c4228315099@nixpkgs.nixlore.dev>
+In-Reply-To: <367353@nixpkgs.nixlore.dev>
+References: <367353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367378#issuecomment-4185002612
-X-GitHub-Login: elisaado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367353#issuecomment-4228315099
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that this still seems to be an issue
+Done in #438533.

@@ -1,15 +1,17 @@
-From: "neonvoidx" <neonvoidx@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arduino-ide: program not starting
-Date: Fri, 10 Apr 2026 18:45:07 +0000
-Message-ID: <421018.c4225973180@nixpkgs.nixlore.dev>
-In-Reply-To: <421018@nixpkgs.nixlore.dev>
-References: <421018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos: replace 'text' with structured PAM rules
+Date: Sat, 11 Apr 2026 02:00:17 +0000
+Message-ID: <420889.c4227746286@nixpkgs.nixlore.dev>
+In-Reply-To: <420889@nixpkgs.nixlore.dev>
+References: <420889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421018#issuecomment-4225973180
-X-GitHub-Login: neonvoidx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420889#issuecomment-4227746286
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🪦
+- Rebased.
+- Re-ran the regex procedure, which added changes for `plasma-login-manager`.
+- Added some parens so that `nix fmt` is no longer needed, which should reduce the frequency of merge conflicts.

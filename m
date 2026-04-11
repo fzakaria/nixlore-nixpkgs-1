@@ -1,15 +1,15 @@
-From: "micheljung" <micheljung@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vaultwarden: make state directory configurable
-Date: Sat, 28 Mar 2026 22:09:37 +0000
-Message-ID: <292851.c4148904858@nixpkgs.nixlore.dev>
-In-Reply-To: <292851@nixpkgs.nixlore.dev>
-References: <292851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-hcl: init at 4.3.2
+Date: Sat, 11 Apr 2026 05:34:37 +0000
+Message-ID: <292853.c4228273327@nixpkgs.nixlore.dev>
+In-Reply-To: <292853@nixpkgs.nixlore.dev>
+References: <292853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292851#issuecomment-4148904858
-X-GitHub-Login: micheljung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292853#issuecomment-4228273327
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 https://github.com/NixOS/nixpkgs/pull/318933 did not include this improvement, yet this PR was closed in its favor. Do you know why?
+Done in #323978.

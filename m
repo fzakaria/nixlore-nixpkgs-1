@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pointless: init at 1.11.0-unstable-2024-03-23
-Date: Mon, 24 Nov 2025 14:10:20 +0000
-Message-ID: <360791.closed.1763993420@nixpkgs.nixlore.dev>
-In-Reply-To: <360791@nixpkgs.nixlore.dev>
-References: <360791@nixpkgs.nixlore.dev>
+Subject: Re: Oterm 0.6.1: blank output from AI
+Date: Sat, 11 Apr 2026 19:51:39 +0000
+Message-ID: <360992.c4230077912@nixpkgs.nixlore.dev>
+In-Reply-To: <360992@nixpkgs.nixlore.dev>
+References: <360992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360791
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360992#issuecomment-4230077912
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing due to lack of reply, there have been large updates to CUDA and ollama since this was opened in 2024.

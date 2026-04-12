@@ -1,15 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Bohreromir" <Bohreromir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
-Date: Mon, 23 Feb 2026 22:57:38 +0000
-Message-ID: <404864.c3947809008@nixpkgs.nixlore.dev>
-In-Reply-To: <404864@nixpkgs.nixlore.dev>
-References: <404864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] artisan: build from source
+Date: Sun, 12 Apr 2026 20:27:23 +0000
+Message-ID: <405028.rc3070127744@nixpkgs.nixlore.dev>
+In-Reply-To: <405028.rc2318911956@nixpkgs.nixlore.dev>
+References: <405028@nixpkgs.nixlore.dev> <405028.rc2318911956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864#issuecomment-3947809008
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405028#discussion_r3070127744
+X-GitHub-Login: Bohreromir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I've been working on doing the libsystemd treewide in preparation for this. Sorry it's taking me a while. It is my current active project.
+> diff --git a/pkgs/development/python-modules/yoctopuce/default.nix b/pkgs/development/python-modules/yoctopuce/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    hatchling
+> +  ];
+> +
+> +  pythonImportsCheck = [ "yoctopuce" ];
+> +
+> +  meta = {
+> +    homepage = "https://www.yoctopuce.com/EN/doc/reference/yoctolib-python-EN.html";
+> +    changelog = "https://www.yoctopuce.com/EN/release_notes.php?sessionid=-1&file=YoctoLib.python.57762.zip";
+
+yup, strange url but it is indeed an webpage with the changelog

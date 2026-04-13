@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsrcdump: init at 0-unstable-2023-12-30
-Date: Sun, 01 Mar 2026 02:42:44 +0000
-Message-ID: <412139.r3871145000@nixpkgs.nixlore.dev>
-In-Reply-To: <412139@nixpkgs.nixlore.dev>
-References: <412139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandsifter: init at 1.0.0-unstable-2024-12-13
+Date: Mon, 13 Apr 2026 20:52:34 +0000
+Message-ID: <412335.closed.1776113554@nixpkgs.nixlore.dev>
+In-Reply-To: <412335@nixpkgs.nixlore.dev>
+References: <412335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412139#pullrequestreview-3871145000
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412335
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.

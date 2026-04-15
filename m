@@ -1,17 +1,15 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: "a4blue" <a4blue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.skypilot: 0.8.1 -> 0.10.0, add maintainer, include extras_require
-Date: Sun, 12 Apr 2026 12:05:45 +0000
-Message-ID: <425446.c4231467951@nixpkgs.nixlore.dev>
-In-Reply-To: <425446@nixpkgs.nixlore.dev>
-References: <425446@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_opentracker_2021-08-23_=E2=86=92_2025-04-25?=
+Date: Wed, 15 Apr 2026 18:44:05 +0000
+Message-ID: <425424.c4254576350@nixpkgs.nixlore.dev>
+In-Reply-To: <425424@nixpkgs.nixlore.dev>
+References: <425424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425446#issuecomment-4231467951
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425424#issuecomment-4254576350
+X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> are you still interested in move this forward?
-
-Yeah, I think it would be great to have `sky` fresh and stable in nixpkgs.
+Can be closed since newest Version is already in unstable

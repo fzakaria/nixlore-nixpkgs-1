@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] navidrome: introduce plugin infrastructure
-Date: Wed, 15 Apr 2026 22:04:38 +0000
-Message-ID: <424464.rc3089645831@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 22:25:33 +0000
+Message-ID: <424464.rc3089750676@nixpkgs.nixlore.dev>
 In-Reply-To: <424464.rc3089028154@nixpkgs.nixlore.dev>
 References: <424464@nixpkgs.nixlore.dev> <424464.rc3089028154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3089645831
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3089750676
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  fetchFromGitHub,
 > +  zip,
 
-Huh, sorry. that came out wrong. I was pointing at `stdenv` and `fetchFromGitHub`.
+oh!! apologies will fix!

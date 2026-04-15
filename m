@@ -1,8 +1,8 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: fix discord rich presence by adding dependencie
-Date: Wed, 15 Apr 2026 10:06:03 +0000
-Message-ID: <406879.closed.1776247563@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2026 10:06:08 +0000
+Message-ID: <406879.reopened.1776247568@nixpkgs.nixlore.dev>
 In-Reply-To: <406879@nixpkgs.nixlore.dev>
 References: <406879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

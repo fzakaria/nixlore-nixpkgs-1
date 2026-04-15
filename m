@@ -1,15 +1,15 @@
-From: "confusedalex" <confusedalex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ask-mai: init at 0.19.0
-Date: Sat, 28 Mar 2026 12:29:05 +0000
-Message-ID: <365024.closed.1774700945@nixpkgs.nixlore.dev>
-In-Reply-To: <365024@nixpkgs.nixlore.dev>
-References: <365024@nixpkgs.nixlore.dev>
+Subject: Re: Davinci-Resolve-Studio: Add udev rule for hardware dongle
+Date: Wed, 15 Apr 2026 22:02:19 +0000
+Message-ID: <364646.closed.1776290539@nixpkgs.nixlore.dev>
+In-Reply-To: <364646@nixpkgs.nixlore.dev>
+References: <364646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365024
-X-GitHub-Login: confusedalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364646
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

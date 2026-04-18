@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wishstudio" <wishstudio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/config/sysctl: set options from nested set, as they become available
-Date: Tue, 03 Mar 2026 15:37:05 +0000
-Message-ID: <392127.reopened.1772552225@nixpkgs.nixlore.dev>
-In-Reply-To: <392127@nixpkgs.nixlore.dev>
-References: <392127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.fzf-lua: fix flaky test
+Date: Sat, 18 Apr 2026 15:09:16 +0000
+Message-ID: <392232.c4273969005@nixpkgs.nixlore.dev>
+In-Reply-To: <392232@nixpkgs.nixlore.dev>
+References: <392232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392127
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392232#issuecomment-4273969005
+X-GitHub-Login: wishstudio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+It's been mostly green on hydra for the past half year:
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.lua54Packages.fzf-lua.x86_64-linux/all
+So I think we can safely assume this problem has already been fixed.

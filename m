@@ -1,29 +1,15 @@
-From: "Xelden" <Xelden@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazylibrarian: init at 0-unstable-2025-07-08
-Date: Tue, 14 Apr 2026 01:37:39 +0000
-Message-ID: <423722.rc3076681068@nixpkgs.nixlore.dev>
-In-Reply-To: <423722.rc3035846483@nixpkgs.nixlore.dev>
-References: <423722@nixpkgs.nixlore.dev> <423722.rc3035846483@nixpkgs.nixlore.dev>
+Subject: Re: bottles: text missing in graphical windows
+Date: Sat, 18 Apr 2026 22:45:23 +0000
+Message-ID: <423694.c4274705342@nixpkgs.nixlore.dev>
+In-Reply-To: <423694@nixpkgs.nixlore.dev>
+References: <423694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423722#discussion_r3076681068
-X-GitHub-Login: Xelden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423694#issuecomment-4274705342
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazylibrarian/package.nix b/pkgs/by-name/la/lazylibrarian/package.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +  lib,
-> +  nix-update-script,
-> +  python3Packages,
-> +  calibreSupport ? true,
-> +  ffmpegSupport ? true,
-> +}:
-> +let
-> +  ez_setup = python3Packages.buildPythonPackage rec {
-
-> We should make those proper python packages.
-
-Should I add them as commits on this PR?
+Try `rm -fr ~/.var/app/*/cache/fontconfig`.  This suggestion from https://github.com/NixOS/nixpkgs/issues/345517 helped me resolve [my problem](https://github.com/flathub/com.heroicgameslauncher.hgl/issues/277).

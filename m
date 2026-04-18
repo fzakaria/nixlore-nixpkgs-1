@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmvs: 2.2.0 -> 2.3.0
-Date: Mon, 23 Mar 2026 19:07:12 +0000
-Message-ID: <288492.closed.1774292832@nixpkgs.nixlore.dev>
-In-Reply-To: <288492@nixpkgs.nixlore.dev>
-References: <288492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arftracksat: init at 1.0
+Date: Sat, 18 Apr 2026 21:21:00 +0000
+Message-ID: <288171.c4274585154@nixpkgs.nixlore.dev>
+In-Reply-To: <288171@nixpkgs.nixlore.dev>
+References: <288171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288492
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288171#issuecomment-4274585154
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I believe this was already done in https://github.com/NixOS/nixpkgs/pull/467619 ?

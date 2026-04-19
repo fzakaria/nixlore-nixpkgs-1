@@ -1,15 +1,60 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bottles: text missing in graphical windows
-Date: Sat, 18 Apr 2026 22:45:23 +0000
-Message-ID: <423694.c4274705342@nixpkgs.nixlore.dev>
-In-Reply-To: <423694@nixpkgs.nixlore.dev>
-References: <423694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-github-admonitions-plugin: init at 0.1.1
+Date: Sun, 19 Apr 2026 17:35:23 +0000
+Message-ID: <423828.c4276446623@nixpkgs.nixlore.dev>
+In-Reply-To: <423828@nixpkgs.nixlore.dev>
+References: <423828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423694#issuecomment-4274705342
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423828#issuecomment-4276446623
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try `rm -fr ~/.var/app/*/cache/fontconfig`.  This suggestion from https://github.com/NixOS/nixpkgs/issues/345517 helped me resolve [my problem](https://github.com/flathub/com.heroicgameslauncher.hgl/issues/277).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 423828`
+Commit: `a4b84cb8055dc6572f007a00dd9446d20a5109c3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mkdocs-github-admonitions-plugin
+- python313Packages.mkdocs-github-admonitions-plugin.dist
+- python314Packages.mkdocs-github-admonitions-plugin
+- python314Packages.mkdocs-github-admonitions-plugin.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mkdocs-github-admonitions-plugin
+- python313Packages.mkdocs-github-admonitions-plugin.dist
+- python314Packages.mkdocs-github-admonitions-plugin
+- python314Packages.mkdocs-github-admonitions-plugin.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mkdocs-github-admonitions-plugin
+- python313Packages.mkdocs-github-admonitions-plugin.dist
+- python314Packages.mkdocs-github-admonitions-plugin
+- python314Packages.mkdocs-github-admonitions-plugin.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mkdocs-github-admonitions-plugin
+- python313Packages.mkdocs-github-admonitions-plugin.dist
+- python314Packages.mkdocs-github-admonitions-plugin
+- python314Packages.mkdocs-github-admonitions-plugin.dist

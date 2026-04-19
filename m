@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nim lockfile generation fails: `SIGBUS: Illegal storage access`
-Date: Thu, 02 Apr 2026 17:11:47 +0000
-Message-ID: <308593.c4179258152@nixpkgs.nixlore.dev>
-In-Reply-To: <308593@nixpkgs.nixlore.dev>
-References: <308593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/backport: Add checkboxes for acceptable and unacceptable changes
+Date: Sun, 19 Apr 2026 14:39:54 +0000
+Message-ID: <309032.closed.1776609594@nixpkgs.nixlore.dev>
+In-Reply-To: <309032@nixpkgs.nixlore.dev>
+References: <309032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308593#issuecomment-4179258152
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309032
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will be marking this as a badPlatform for now so I can get the refractor pr out.  We will look into a better solution soon.
+Closed without merging.

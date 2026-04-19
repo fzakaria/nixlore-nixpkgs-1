@@ -1,15 +1,15 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "different-error" <different-error@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: fix discord rich presence by adding dependencie
-Date: Wed, 15 Apr 2026 12:45:11 +0000
-Message-ID: <406879.closed.1776257111@nixpkgs.nixlore.dev>
-In-Reply-To: <406879@nixpkgs.nixlore.dev>
-References: <406879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
+Date: Sun, 19 Apr 2026 14:31:20 +0000
+Message-ID: <406725.c4276117237@nixpkgs.nixlore.dev>
+In-Reply-To: <406725@nixpkgs.nixlore.dev>
+References: <406725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406879
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-4276117237
+X-GitHub-Login: different-error
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated to version 4.5.0

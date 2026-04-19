@@ -1,15 +1,28 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netket: init at 3.21.0
-Date: Mon, 13 Apr 2026 08:11:05 +0000
-Message-ID: <296740.c4234829330@nixpkgs.nixlore.dev>
-In-Reply-To: <296740@nixpkgs.nixlore.dev>
-References: <296740@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2026 19:46:27 +0000
+Message-ID: <296740.rc3107403476@nixpkgs.nixlore.dev>
+In-Reply-To: <296740.patch.4b9ea089ef32@nixpkgs.nixlore.dev>
+References: <296740@nixpkgs.nixlore.dev> <296740.patch.4b9ea089ef32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296740#issuecomment-4234829330
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296740#discussion_r3107403476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test failure of plum on darwin is not reproducible outside nix. I'm guessing some dependencies in their `uv.lock` is outdated?
+> diff --git a/pkgs/development/python-modules/plum-dispatch/default.nix b/pkgs/development/python-modules/plum-dispatch/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    rich
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    mypy
+> +    pyright
+> +    coveralls
+
+```suggestion
+```

@@ -1,15 +1,27 @@
-From: "quiode" <quiode@users.noreply.github.com>
+From: "taylorhoward92" <taylorhoward92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muon-ssh: init at 3.0.0
-Date: Sun, 19 Apr 2026 20:35:54 +0000
-Message-ID: <401886.c4276764397@nixpkgs.nixlore.dev>
-In-Reply-To: <401886@nixpkgs.nixlore.dev>
-References: <401886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gz-math: init at 9.1.0
+Date: Mon, 20 Apr 2026 10:29:41 +0000
+Message-ID: <401753.rc3109970458@nixpkgs.nixlore.dev>
+In-Reply-To: <401753.patch.5c150cdfc914@nixpkgs.nixlore.dev>
+References: <401753@nixpkgs.nixlore.dev> <401753.patch.5c150cdfc914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401886#issuecomment-4276764397
-X-GitHub-Login: quiode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#discussion_r3109970458
+X-GitHub-Login: taylorhoward92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 requested changes have been implemented
+> diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +  ruby,
+> +  swig,
+> +  withPython ? false,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "gz-math";
+> +  version = "9.0.0";
+
+Worth updating to `9.1.0`

@@ -1,16 +1,28 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Sat, 18 Apr 2026 14:15:02 +0000
-Message-ID: <473285.c4273866786@nixpkgs.nixlore.dev>
-In-Reply-To: <473285@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 11:55:27 +0000
+Message-ID: <473285.rc3110417697@nixpkgs.nixlore.dev>
+In-Reply-To: <473285.patch.d8bdb2239bdf@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev> <473285.patch.d8bdb2239bdf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-4273866786
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r3110417697
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260418141502.hEuzVOQE0z6EeZRshNx_h-tT7Yqj2wBGtYyUmeOIShg@z>
+Message-ID: <20260420115527.Td1ZdnPmky5TiTTtdSleCq3hNT7v0idKp7G1HKtlO2c@z>
 
-Squashed a quick fix to add `strictDeps` and `__structuredAttrs` to resolve the `nixpkgs-vet` CI failure.
+> diff --git a/nixos/modules/services/web-apps/jelu.nix b/nixos/modules/services/web-apps/jelu.nix
+> @@ -0,0 +1,273 @@
+> [...]
+> +
+> +    users.groups = lib.mkIf (cfg.group == "jelu") {
+> +      jelu = { };
+> +    };
+> +
+> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+> +
+> +    systemd.tmpfiles.rules = [
+
+Please use the newer tmpfiles.settings option.

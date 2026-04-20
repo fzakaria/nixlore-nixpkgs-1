@@ -1,25 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Fri, 20 Feb 2026 00:20:53 +0000
-Message-ID: <473285.rc2830771323@nixpkgs.nixlore.dev>
-In-Reply-To: <473285.patch.646044c48d41@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev> <473285.patch.646044c48d41@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2026 11:55:27 +0000
+Message-ID: <473285.rc3110417697@nixpkgs.nixlore.dev>
+In-Reply-To: <473285.patch.b502f3e029ad@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev> <473285.patch.b502f3e029ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r2830771323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r3110417697
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260220002053.oTxSi9_T7nreJW0HBR_UshgVkcOJYhaanhtIdrONd7M@z>
+Message-ID: <20260420115527.9laS1SKJhIeW0bs1P6zkq9Jfyvx_k3e1p-y4Md1zQMg@z>
 
-> diff --git a/pkgs/by-name/je/jelu/package.nix b/pkgs/by-name/je/jelu/package.nix
-> @@ -0,0 +1,57 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchurl,
-> +  makeWrapper,
-> +  jre_headless,
+> diff --git a/nixos/modules/services/web-apps/jelu.nix b/nixos/modules/services/web-apps/jelu.nix
+> @@ -0,0 +1,273 @@
+> [...]
+> +
+> +    users.groups = lib.mkIf (cfg.group == "jelu") {
+> +      jelu = { };
+> +    };
+> +
+> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+> +
+> +    systemd.tmpfiles.rules = [
 
-Can we use use jre minimal? You can find the deps with jdeps.
+Please use the newer tmpfiles.settings option.

@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: refactor, support non-crates.io registries
-Date: Mon, 09 Mar 2026 12:34:57 +0000
-Message-ID: <399775.reopened.1773059697@nixpkgs.nixlore.dev>
-In-Reply-To: <399775@nixpkgs.nixlore.dev>
-References: <399775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xf86-{input,video}-*: remove darwin exclusions
+Date: Tue, 21 Apr 2026 12:37:19 +0000
+Message-ID: <399650.merged.1776775039@nixpkgs.nixlore.dev>
+In-Reply-To: <399650@nixpkgs.nixlore.dev>
+References: <399650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399775
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399650
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 9312c55d318c72088f7537f1a67f56f64fc08190.

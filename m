@@ -1,21 +1,19 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] plover: unbork and move to by-name
-Date: Mon, 20 Apr 2026 17:49:41 +0000
-Message-ID: <419593.rc3112614725@nixpkgs.nixlore.dev>
-In-Reply-To: <419593.patch.8a6898ffcf4c@nixpkgs.nixlore.dev>
-References: <419593@nixpkgs.nixlore.dev> <419593.patch.8a6898ffcf4c@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2026 18:39:16 +0000
+Message-ID: <419593.c4290954848@nixpkgs.nixlore.dev>
+In-Reply-To: <419593@nixpkgs.nixlore.dev>
+References: <419593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#discussion_r3112614725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419593#issuecomment-4290954848
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> Well it looks like there's a merge conflict I need to fix now. Adding this back to my backlog.
 
-For the "move to by-name" part of this PR, we could create a reference under `pkgs/by-name` with the [`python3Packages.toPythonApplication` function](https://nixos.org/manual/nixpkgs/stable/#topythonapplication-function).
+It is caused by #483842 moving `pokefinder` to `pkgs/by-name` and dropping the all-packages.nix entry right next to the previous `plover` entry.
 
-Still, we need to think about how to handle backward compatibility. We may want `pkgs.plover` to be the Python application of `python3Packages.plover`, but `plover` used to be a set containing `plover.stable` and `plover.dev`. We might need some `config.allowAliases` tricks under `pkgs.plover.passthru` to expose the deprecated `plover.stable` and `plover.dev`.
-
-This is not a blocker. Thank you for fixing plover, and I look forward to its merge!
+@Pandapip1 May I help resolve it?

@@ -1,24 +1,28 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "hcwf" <hcwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
-Date: Sun, 15 Mar 2026 07:33:23 +0000
-Message-ID: <408290.c4062472600@nixpkgs.nixlore.dev>
-In-Reply-To: <408290@nixpkgs.nixlore.dev>
-References: <408290@nixpkgs.nixlore.dev>
+Subject: Re: synology-drive-client: libdbus-1.so.3 error
+Date: Wed, 22 Apr 2026 17:26:39 +0000
+Message-ID: <408444.c4298562593@nixpkgs.nixlore.dev>
+In-Reply-To: <408444@nixpkgs.nixlore.dev>
+References: <408444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408290#issuecomment-4062472600
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408444#issuecomment-4298562593
+X-GitHub-Login: hcwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As always, the golang binary is fine, when it passes the compiler. 
-Golang binaries are statically linked and dependency free.
-Its the nix E2E test env that fails. 
+Currently running into this issue as well.
 
-https://github.com/phanirithvij/terminaltrove-flake/commit/b774672ad5e2cec83c01efab294b5a8ae8c33762
+Running `synology-drive` gives me the following output:
+`Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
+QApplication: invalid style override passed, ignoring it.
+    Available styles: Windows, Fusion
+debug.message: Cannot find path by key "user_cloud_station_app_path"
+debug.message: Cannot find path by key "user_cloud_station_data_path"
+debug.message: Cannot find path by key "user_cloud_station_working_dir_path"
+debug.message: Cannot find path by key "user_cloud_station_drive_ui_path"`
 
-... still fails tests with some parse/regex errors.
+If I run it with style overrides it fails anyway.
 
-Not sure if E2E tests as a hard requirement for a simple golang cli tui make any sense here at all.
-Functional tests are covered by the product internal / go typical test framework on product side.
+At the beginning I got an error message akin to the one the OP describes, but I tinkered around and now it doesn't appear anymore, just fails to run.

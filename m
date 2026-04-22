@@ -1,13 +1,13 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pulumi
-Date: Sat, 21 Mar 2026 13:21:28 +0000
-Message-ID: <377789.closed.1774099288@nixpkgs.nixlore.dev>
-In-Reply-To: <377789@nixpkgs.nixlore.dev>
-References: <377789@nixpkgs.nixlore.dev>
+Subject: Re: pandoc: `pandoc server` responds `Could not find data file data/data/abbreviations`
+Date: Wed, 22 Apr 2026 13:21:58 +0000
+Message-ID: <377637.closed.1776864118@nixpkgs.nixlore.dev>
+In-Reply-To: <377637@nixpkgs.nixlore.dev>
+References: <377637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377789
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377637
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

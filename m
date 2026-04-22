@@ -1,25 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "tecosaur" <tecosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] navidrome: introduce plugin infrastructure
-Date: Wed, 15 Apr 2026 22:25:33 +0000
-Message-ID: <424464.rc3089750676@nixpkgs.nixlore.dev>
-In-Reply-To: <424464.rc3089028154@nixpkgs.nixlore.dev>
-References: <424464@nixpkgs.nixlore.dev> <424464.rc3089028154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/rustical: init module
+Date: Wed, 22 Apr 2026 03:09:52 +0000
+Message-ID: <424188.c4293265840@nixpkgs.nixlore.dev>
+In-Reply-To: <424188@nixpkgs.nixlore.dev>
+References: <424188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3089750676
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424188#issuecomment-4293265840
+X-GitHub-Login: tecosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/navidrome/plugins/build-plugin.nix b/pkgs/by-name/na/navidrome/plugins/build-plugin.nix
-> @@ -0,0 +1,69 @@
-> +{
-> +  buildGoModule,
-> +  navidrome,
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  zip,
-
-oh!! apologies will fix!
+@poperigby as someone tentatively interested in running Rustical, it would be cool to see this work finished 🙂

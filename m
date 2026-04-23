@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromGitHub: expose tag/release changelogs in meta
-Date: Fri, 17 Apr 2026 21:34:54 +0000
-Message-ID: <383154.c4271443469@nixpkgs.nixlore.dev>
-In-Reply-To: <383154@nixpkgs.nixlore.dev>
-References: <383154@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_open-web-calendar_1.42_=E2=86=92_1.46?=
+Date: Thu, 23 Apr 2026 03:13:15 +0000
+Message-ID: <383089.c4301495528@nixpkgs.nixlore.dev>
+In-Reply-To: <383089@nixpkgs.nixlore.dev>
+References: <383089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383154#issuecomment-4271443469
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383089#issuecomment-4301495528
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt is probably a good authority for whether or not a change like this would be welcomed
+Closing as completed. Package `open-web-calendar` is now at version `1.51` in nixpkgs-unstable (requested `1.46`).

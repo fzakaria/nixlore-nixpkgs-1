@@ -1,25 +1,31 @@
 From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] contracts: init
-Date: Fri, 24 Apr 2026 20:52:23 +0000
-Message-ID: <506343.rc3140232003@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 20:58:57 +0000
+Message-ID: <506343.rc3140258127@nixpkgs.nixlore.dev>
 In-Reply-To: <506343.patch.d569d606f96a@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev> <506343.patch.d569d606f96a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#discussion_r3140232003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#discussion_r3140258127
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260424205223.LqS0aSF3YXUj-RTg0ZqcZy8ohsaMvWFv4fFqHEwgCr4@z>
+Message-ID: <20260424205857.5Lk82oQS11DpMGZuO2ZtLkqCf1cvvVEmuOBQod2SwWA@z>
 
 > diff --git a/nixos/tests/contracts/chaining.nix b/nixos/tests/contracts/chaining.nix
 > @@ -0,0 +1,141 @@
 > +# Tests contract chaining: a provider that is also a consumer.
 > +#
 > +# Chain: webapp <- databaseConnection <- fileSecrets
+> +#
+> +# - `webapp` (consumer): requests a database connection via the
+> +#   `databaseConnection` contract and reads `result.connectionString`.
 
-Maybe the diagram shadows a bit, the information in the next paragraph are very informative, but kinda miss in the diagram. I understand your test setup like this.
+is the `databaseConnection` contract tied to webapp? meaning would `webapp` use the same contract?
+
+Could I for example add this service wiring, next to the wiring up there, on the same machine?
 ```
-webapp <-[databaseConnection]-- pgProvider <--[fileSecret]-- hardcoded-secret
+anotherWebapp <-[databaseConnection]-- pgProvider <--[fileSecret]-- another-hardcoded-secret
+yetanotherWebapp <-[databaseConnection]-- localhostpgProvider
 ```

@@ -1,18 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] contracts: init
-Date: Wed, 08 Apr 2026 13:00:45 +0000
-Message-ID: <506343.c4206407479@nixpkgs.nixlore.dev>
-In-Reply-To: <506343@nixpkgs.nixlore.dev>
-References: <506343@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2026 20:37:30 +0000
+Message-ID: <506343.rc3140172258@nixpkgs.nixlore.dev>
+In-Reply-To: <506343.patch.64e730792d7d@nixpkgs.nixlore.dev>
+References: <506343@nixpkgs.nixlore.dev> <506343.patch.64e730792d7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#issuecomment-4206407479
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#discussion_r3140172258
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260408130045.eBLa1dl-frmEkOGEj_9izX40OcToUebotQcHKNB4QNc@z>
+Message-ID: <20260424203730.47hP5ZH6iTx3mc10xmRisZa7VcZ5SatWmNGM_KlqjOo@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/tests/contracts/chaining.nix b/nixos/tests/contracts/chaining.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +        };
+> +      };
+> +
+> +      config = {
+> +        contractTypes.databaseConnection = dbContractDef;
+> +
+> +        # Consumer wiring: register want, read result.
+> +        contracts.databaseConnection.want.webapp = {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6705
+I find this more readable, espacially when seeing the wiring in the other direction, right after.
+
+```
+contracts.databaseConnection.want.webapp.db = config.services.webapp.db;
+```

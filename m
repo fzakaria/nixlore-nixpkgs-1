@@ -1,19 +1,19 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zen-browser: init at 1.23.4b
-Date: Sat, 25 Apr 2026 10:58:53 +0000
-Message-ID: <363992.rc3141849716@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 11:03:55 +0000
+Message-ID: <363992.rc3141854110@nixpkgs.nixlore.dev>
 In-Reply-To: <363992.rc3141817739@nixpkgs.nixlore.dev>
 References: <363992@nixpkgs.nixlore.dev> <363992.rc3141817739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#discussion_r3141849716
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#discussion_r3141854110
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ze/zen-browser/package.nix b/pkgs/by-name/ze/zen-browser/package.nix
 
-No. Using `updateScript`  on the top-level is correct in this case and should not go to `pasthru`. It's just duplicated in the meta section. So `meta.updateScript` can be removed.
+@Guanran928 I have been reminded of this and I will ask you to do the same here, when you make a comment please try to check the definitions and if it's correct before making a comment.
 
-https://github.com/NixOS/nixpkgs/blob/0c434a538d1e44c23539ad5976771871a9e6bc2a/pkgs/build-support/build-mozilla-mach/default.nix#L6
+I have been reminded about the churn I sadly have done in the past and I don't want to consider myself or seeing someone else doing churn anymore even tho I am 17.

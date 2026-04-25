@@ -1,15 +1,89 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chip-ota-provider-app: init at 2024.7.2
-Date: Sat, 25 Apr 2026 15:03:28 +0000
-Message-ID: <377902.c4319904875@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2026 16:57:08 +0000
+Message-ID: <377902.c4320116407@nixpkgs.nixlore.dev>
 In-Reply-To: <377902@nixpkgs.nixlore.dev>
 References: <377902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377902#issuecomment-4319904875
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377902#issuecomment-4320116407
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should do it
+I got it packaged, but the one matter device I had failed the firmware update.  I'm pretty sure that this is a device side problem, but I don't feel good about opening a PR with a potentially faulty package.
+
+If anyone else has more success this is an updated package:
+
+```nix
+{
+  lib,
+  stdenv,
+  fetchurl,
+  autoPatchelfHook,
+  libnl,
+}:
+
+let
+  srcInfo =
+    {
+      x86_64-linux = {
+        filename = "chip-ota-provider-app-x86-64";
+        hash = "sha256-RVDfevZSnkYgRj0cASf4MOwkBMgXrUxjQ7KeMs7AFE4=";
+      };
+      aarch64-linux = {
+        filename = "chip-ota-provider-app-aarch64";
+        hash = "sha256-4GirbEBQ4j6qbM2pv37M3Et5KiUU4QmMvBK0FM1kqn4=";
+      };
+    }
+    .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
+in
+stdenv.mkDerivation (finalAttrs: {
+  pname = "chip-ota-provider-app";
+  version = "2025.9.0";
+
+  src = fetchurl {
+    url = "https://github.com/home-assistant-libs/matter-linux-ota-provider/releases/download/${finalAttrs.version}/${srcInfo.filename}";
+    hash = srcInfo.hash;
+  };
+
+  dontUnpack = true;
+  dontBuild = true;
+
+  nativeBuildInputs = [ autoPatchelfHook ];
+
+  buildInputs = [
+    libnl
+    stdenv.cc.cc.lib
+  ];
+
+  installPhase = ''
+    runHook preInstall
+
+    install -Dm755 $src $out/bin/chip-ota-provider-app
+
+    runHook postInstall
+  '';
+
+  meta = {
+    description = "Matter OTA (Over-the-Air) firmware update provider application";
+    homepage = "https://github.com/home-assistant-libs/matter-linux-ota-provider";
+    changelog = "https://github.com/home-assistant-libs/matter-linux-ota-provider/releases/tag/${finalAttrs.version}";
+    license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ newam ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
+  };
+})
+```
+
+And it can be added to matter-server to attempt firmware updates.
+
+```nix
+  systemd.services.matter-server.path = [
+    pkgs.chip-ota-provider-app
+  ];
+```

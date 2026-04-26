@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JamesGallicchio" <JamesGallicchio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/config/sysfs: init module
-Date: Wed, 25 Mar 2026 12:17:04 +0000
-Message-ID: <391329.c4126124502@nixpkgs.nixlore.dev>
-In-Reply-To: <391329@nixpkgs.nixlore.dev>
-References: <391329@nixpkgs.nixlore.dev>
+Subject: Re: Feat: support providing a secret file to frp service
+Date: Sun, 26 Apr 2026 20:15:02 +0000
+Message-ID: <391108.c4322907360@nixpkgs.nixlore.dev>
+In-Reply-To: <391108@nixpkgs.nixlore.dev>
+References: <391108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391329#issuecomment-4126124502
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391108#issuecomment-4322907360
+X-GitHub-Login: JamesGallicchio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/working-zswap-configuration-different-from-zram/47804/15
+@henningphan Could you elaborate on why `LoadCredential` was not sufficient for your use case? FRP supports reading the token from a file, but maybe this is a new feature.

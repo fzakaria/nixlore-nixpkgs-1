@@ -1,30 +1,25 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] contracts: init
-Date: Fri, 24 Apr 2026 21:09:23 +0000
-Message-ID: <506343.rc3140303040@nixpkgs.nixlore.dev>
-In-Reply-To: <506343.patch.64e730792d7d@nixpkgs.nixlore.dev>
-References: <506343@nixpkgs.nixlore.dev> <506343.patch.64e730792d7d@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2026 12:56:23 +0000
+Message-ID: <506343.rc3143506195@nixpkgs.nixlore.dev>
+In-Reply-To: <506343.rc3140258127@nixpkgs.nixlore.dev>
+References: <506343@nixpkgs.nixlore.dev> <506343.rc3140258127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#discussion_r3140303040
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#discussion_r3143506195
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260424210923.WdpalXw13a_4iXHmS8h7k3WHTB_IJWUFTJpqp8B8AFI@z>
+Message-ID: <20260426125623.vqd4LdkxKbTVzVQ4W3Z3OZ5NvQEq8O94ai0yjbC-iyM@z>
 
 > diff --git a/nixos/tests/contracts/chaining.nix b/nixos/tests/contracts/chaining.nix
 > @@ -0,0 +1,141 @@
-> [...]
-> +        # Consumer wiring: register want, read result.
-> +        contracts.databaseConnection.want.webapp = {
-> +          inherit (config.services.webapp) db;
-> +        };
-> +        services.webapp.db.result = config.contracts.databaseConnection.results.webapp.db;
-> +
-> +        # Provider wiring: read requests, register provider.
-> +        services.pgProvider.databaseConnection = config.contracts.databaseConnection.requests;
+> +# Tests contract chaining: a provider that is also a consumer.
+> +#
+> +# Chain: webapp <- databaseConnection <- fileSecrets
+> +#
+> +# - `webapp` (consumer): requests a database connection via the
+> +#   `databaseConnection` contract and reads `result.connectionString`.
 
-I don't understand what happens here. 
-Is there any situation where, this option (which is of contract type databaseConnection) has another value as the one you set here?
-Maybe the parameter should be default to this, and be `readonly = true` (https://noogle.dev/f/lib/mkOption/)
+you can, yes

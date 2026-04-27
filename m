@@ -1,24 +1,43 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fex: init module
-Date: Mon, 30 Mar 2026 11:24:10 +0000
-Message-ID: <379544.rc3009174753@nixpkgs.nixlore.dev>
-In-Reply-To: <379544.patch.d351564da017@nixpkgs.nixlore.dev>
-References: <379544@nixpkgs.nixlore.dev> <379544.patch.d351564da017@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2026 02:15:21 +0000
+Message-ID: <379544.c4323743937@nixpkgs.nixlore.dev>
+In-Reply-To: <379544@nixpkgs.nixlore.dev>
+References: <379544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379544#discussion_r3009174753
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379544#issuecomment-4323743937
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -14,6 +14,7 @@
->    range-v3,
->    catch2_3,
->    nasm,
-> +  withThunks ? true,
+Had some time to work on the PR this weekend, and I managed to get Steam to work with a config like the following:
 
-The user-visible name of the feature is called "library forwarding". "Thunks" is legacy terminology dating back to the initial prototype of the feature, but the actual implementation strongly diverged from this.
+```nix
+let
+  x86_64pkgs = import nixpkgs {
+    system = "x86_64-linux";
+    config.allowUnfree = true;
+  };
+in
+{
+  virtualisation.fex = {
+    enable = true;
+    guestPackageSets = [
+      x86_64pkgs
+      x86_64pkgs.pkgsi686Linux
+    ];
+  };
 
-From personal experience, people not already familiar with FEX will have an easier time understanding "library forwarding" than "thunks" as well. If the latter means anything to them at all, they typically associate it with ELF loading or Mono's JIT, which are of course completely unrelated.
+  environment.systemPackages = [
+    x86_64pkgs.steam
+  ];
+}
+```
+
+It's not very stable, it complains about not being able to initialise Vulkan, the frontend crashes and restarts around every 2 minutes, but the backend keeps running, i.e. if you start downloading a game it will keep downloading it. Also games take a very long time to launch. I still need to figure out problems with some of the thunks, e.g. enabling asound breaks steam completely, and the libwayland-client one also seems to be broken. But as a proof of concept, it does work!
+
+~~turns out I had a leftover broken appconfig in my `~/.fex-emu`, after nuking that whole directory Steam runs a lot better and I haven't had it crash at all yet~~ nvm it's still broken :(
+
+https://github.com/user-attachments/assets/c8611498-c57b-4e84-af0d-92a2e687e565

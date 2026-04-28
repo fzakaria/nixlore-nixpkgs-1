@@ -1,17 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
-Date: Wed, 08 Apr 2026 00:17:08 +0000
-Message-ID: <293498.c4202969193@nixpkgs.nixlore.dev>
-In-Reply-To: <293498@nixpkgs.nixlore.dev>
-References: <293498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: build pyzfs Python module
+Date: Tue, 28 Apr 2026 21:00:48 +0000
+Message-ID: <293135.rc3157170705@nixpkgs.nixlore.dev>
+In-Reply-To: <293135.patch.fe0f5b9b95dc@nixpkgs.nixlore.dev>
+References: <293135@nixpkgs.nixlore.dev> <293135.patch.fe0f5b9b95dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#issuecomment-4202969193
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293135#discussion_r3157170705
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wanted to give a heads up that https://github.com/NixOS/nixpkgs/pull/507136 moved `darwin` to a `by-name` hierarchy. The packages in `all-packages.nix` that were in `os-specific/darwin` were moved out. The only exception is the `darwinMinVersionHook`, which I left alone for now.
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
 
-For something like this that’s not a derivation, it can still go in the top-level of the `os-specific/darwin` folder (like `mkAppleDerivation`). Being purely `by-name` is not currently being enforced by nixpkgs-vet.
+```suggestion
+        --replace-fail 'self._ffi.dlopen(self._libname' \
+```

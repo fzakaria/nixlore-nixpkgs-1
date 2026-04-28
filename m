@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "maltuned" <maltuned@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix dylib rpath on darwin
-Date: Sun, 26 Apr 2026 00:27:29 +0000
-Message-ID: <413053.merged.1777163249@nixpkgs.nixlore.dev>
-In-Reply-To: <413053@nixpkgs.nixlore.dev>
-References: <413053@nixpkgs.nixlore.dev>
+Subject: Re: stdenv support for compiling Rust packages and crates with architecture extensions
+Date: Tue, 28 Apr 2026 05:54:47 +0000
+Message-ID: <412763.c4332699034@nixpkgs.nixlore.dev>
+In-Reply-To: <412763@nixpkgs.nixlore.dev>
+References: <412763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413053
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412763#issuecomment-4332699034
+X-GitHub-Login: maltuned
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aacb00bef0c05fc311581b2e0a22f8ee58a7bef.
+Maybe it is better to implement this in `rustc-wrapper` like what `cc-wrapper` does? Some packages don't use `buildRustPackage` for building e.g. Linux kernels.

@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "yadokani389" <yadokani389@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship-sf64: init at 2.0.0
-Date: Mon, 30 Mar 2026 00:18:37 +0000
-Message-ID: <395865.merged.1774829917@nixpkgs.nixlore.dev>
-In-Reply-To: <395865@nixpkgs.nixlore.dev>
-References: <395865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sptlrx: 1.2.2 -> 1.2.3
+Date: Wed, 29 Apr 2026 06:46:49 +0000
+Message-ID: <395692.c4341486760@nixpkgs.nixlore.dev>
+In-Reply-To: <395692@nixpkgs.nixlore.dev>
+References: <395692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395865
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395692#issuecomment-4341486760
+X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e9b0fdaf1e5c49e4e75651425133c229cb99881.
+v1.3.1 has already been merged.

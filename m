@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] navidrome: introduce plugin infrastructure
-Date: Thu, 30 Apr 2026 03:26:55 +0000
-Message-ID: <424464.rc3165452291@nixpkgs.nixlore.dev>
-In-Reply-To: <424464.patch.0541efdcf6cd@nixpkgs.nixlore.dev>
-References: <424464@nixpkgs.nixlore.dev> <424464.patch.0541efdcf6cd@nixpkgs.nixlore.dev>
+Date: Thu, 30 Apr 2026 13:15:18 +0000
+Message-ID: <424464.rc3168174506@nixpkgs.nixlore.dev>
+In-Reply-To: <424464.rc3165452291@nixpkgs.nixlore.dev>
+References: <424464@nixpkgs.nixlore.dev> <424464.rc3165452291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3165452291
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3168174506
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,40 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                type = str;
 > +                defaultText = literalExpression ''$${config.services.navidrome.finalPackage}/share/plugins"'';
 
-Looks like https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3089016285 had a typo?
-
-
-```suggestion
-                defaultText = literalExpression ''"''${config.services.navidrome.finalPackage}/share/plugins"'';
-```
-
-or, arguably simpler:
-
-
-```suggestion
-                defaultText = literalExpression "\"\${config.services.navidrome.finalPackage}/share/plugins\"";
-```
-
----
-
-```nix
-$ nix repl
-
-nix-repl> :p ''$${foo}bar''
-$${foo}bar
-
-nix-repl> :p ''"''${foo}bar"''
-"${foo}bar"
-
-nix-repl> :p "\"\${foo}bar\""
-"${foo}bar"
-```
-
----
-
-FYI if you define `opts = options.services.navidrome` alongside `cfg`, you can also interpolate option paths:
-```nix
-defaultText = literalExpression "\"\${config.${opts.finalPackage}}/share/plugins\"";
-```
-
-In this case that's kinda messy, but it's a nice trick to know.
+Updated the string interpolation but skipped the `opts` interpolation as I understood from your suggestion that was a good to know but maybe not the right thing here. Thanks!

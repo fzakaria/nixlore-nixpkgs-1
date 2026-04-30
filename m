@@ -1,19 +1,63 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PR-based workflow for periodic merges
-Date: Mon, 27 Apr 2026 00:46:54 +0000
-Message-ID: <424345.c4323469526@nixpkgs.nixlore.dev>
-In-Reply-To: <424345@nixpkgs.nixlore.dev>
-References: <424345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] navidrome: introduce plugin infrastructure
+Date: Thu, 30 Apr 2026 03:26:55 +0000
+Message-ID: <424464.rc3165452291@nixpkgs.nixlore.dev>
+In-Reply-To: <424464.patch.0541efdcf6cd@nixpkgs.nixlore.dev>
+References: <424464@nixpkgs.nixlore.dev> <424464.patch.0541efdcf6cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/424345#issuecomment-4323469526
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3165452291
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m no longer sure if the exact mechanism I proposed here is the ideal way to do this, but in light of [GHSA-67f2-674w-6g63](https://github.com/NixOS/nixpkgs/security/advisories/GHSA-67f2-674w-6g63), I do think we ought to do something along these lines, and have added it to https://github.com/NixOS/org/issues/246 accordingly; cc @NixOS/nixpkgs-ci again (to pick up new members).
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -51,6 +87,21 @@ in
+> [...]
+> +                description = "Enable plugins in navidrome (auto-enable if plugins array has plugins)";
+> +              };
+> +              Folder = mkOption {
+> +                default = "${cfg.finalPackage}/share/plugins";
+> +                description = "The folder containing navidrome plugins.";
+> +                readOnly = true;
+> +                type = str;
+> +                defaultText = literalExpression ''$${config.services.navidrome.finalPackage}/share/plugins"'';
 
-The staging branches are the primary merge‐based “development” branches that people can still push to directly, which also led to an accidental push recently. Manual merge conflict resolution commits are opaque, basically never get reviewed, and would be a great place to hide evil stuff. The UX of doing them is also, in my view, pretty clunky, especially the zero‐detail notifications that merges failed in https://github.com/NixOS/nixpkgs/pull/105153.
+Looks like https://github.com/NixOS/nixpkgs/pull/424464#discussion_r3089016285 had a typo?
 
-I have some ideas of varying wildness for how we could reduce or eliminate these merge conflicts arising in the first place, some of which I’ve talked about on Matrix; those might be beneficial for other reasons too. But I’m not terribly picky about what we do here as long as it’s an improvement over the status quo.
+
+```suggestion
+                defaultText = literalExpression ''"''${config.services.navidrome.finalPackage}/share/plugins"'';
+```
+
+or, arguably simpler:
+
+
+```suggestion
+                defaultText = literalExpression "\"\${config.services.navidrome.finalPackage}/share/plugins\"";
+```
+
+---
+
+```nix
+$ nix repl
+
+nix-repl> :p ''$${foo}bar''
+$${foo}bar
+
+nix-repl> :p ''"''${foo}bar"''
+"${foo}bar"
+
+nix-repl> :p "\"\${foo}bar\""
+"${foo}bar"
+```
+
+---
+
+FYI if you define `opts = options.services.navidrome` alongside `cfg`, you can also interpolate option paths:
+```nix
+defaultText = literalExpression "\"\${config.${opts.finalPackage}}/share/plugins\"";
+```
+
+In this case that's kinda messy, but it's a nice trick to know.

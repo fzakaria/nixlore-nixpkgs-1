@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "caseyavila" <caseyavila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openafs: improve CellServDB options and add test
-Date: Mon, 13 Apr 2026 20:44:50 +0000
-Message-ID: <424753.c4239510396@nixpkgs.nixlore.dev>
-In-Reply-To: <424753@nixpkgs.nixlore.dev>
-References: <424753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] wahjam: init at 1.3.1-unstable-2023-05-30
+Date: Fri, 01 May 2026 21:37:53 +0000
+Message-ID: <424674.closed.1777671473@nixpkgs.nixlore.dev>
+In-Reply-To: <424674@nixpkgs.nixlore.dev>
+References: <424674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424753#issuecomment-4239510396
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424674
+X-GitHub-Login: caseyavila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #509724
+Closed without merging.

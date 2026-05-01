@@ -1,15 +1,15 @@
-From: "StealthBadger747" <StealthBadger747@users.noreply.github.com>
+From: "rkjnsn" <rkjnsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/headplane: init module, 0.6.1
-Date: Fri, 01 May 2026 04:23:33 +0000
-Message-ID: <398667.c4357791782@nixpkgs.nixlore.dev>
-In-Reply-To: <398667@nixpkgs.nixlore.dev>
-References: <398667@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ffmpeg tests fail with gcc.arch set
+Date: Fri, 01 May 2026 10:15:21 +0000
+Message-ID: <398625.c4358849525@nixpkgs.nixlore.dev>
+In-Reply-To: <398625@nixpkgs.nixlore.dev>
+References: <398625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#issuecomment-4357791782
-X-GitHub-Login: StealthBadger747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398625#issuecomment-4358849525
+X-GitHub-Login: rkjnsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tale sure! I'll email you.
+Can confirm that applying the [gcc-14 patch](https://gcc.gnu.org/cgit/gcc/patch/?id=97ec33fed5caa8b64ae054b5bb8b122acb390124) from https://gcc.gnu.org/bugzilla/show_bug.cgi?id=121256 fixes it for me on stable 25.11.

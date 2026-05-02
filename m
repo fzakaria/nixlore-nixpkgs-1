@@ -1,29 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mayersj1" <mayersj1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netket: init at 3.21.0
-Date: Sun, 19 Apr 2026 19:47:50 +0000
-Message-ID: <296740.rc3107405316@nixpkgs.nixlore.dev>
-In-Reply-To: <296740.patch.d7303d322df9@nixpkgs.nixlore.dev>
-References: <296740@nixpkgs.nixlore.dev> <296740.patch.d7303d322df9@nixpkgs.nixlore.dev>
+Subject: Re: wireshark-qt fails to build from source
+Date: Sat, 02 May 2026 12:53:23 +0000
+Message-ID: <296804.c4363820640@nixpkgs.nixlore.dev>
+In-Reply-To: <296804@nixpkgs.nixlore.dev>
+References: <296804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296740#discussion_r3107405316
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296804#issuecomment-4363820640
+X-GitHub-Login: mayersj1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netket/default.nix b/pkgs/development/python-modules/netket/default.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +  pname = "netket";
-> +  version = "3.21.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "netket";
-> +    repo = "netket";
-> +    rev = "v${finalAttrs.version}";
+Seeing this again today with wireshark-qt 4.6.5
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+
+error: hash mismatch in fixed-output derivation '/nix/store/3nj5vx6xh93ca6z2pmny3w9xi5hvqh26-source.drv':
+┃          specified: sha256-U30OJ8m+L/EVLN7NrqWNl77IMaO2cnw2N5uWzLVJE30=
+┃             got:    sha256-Zvrwxjp4LK2J3QnxmPxKKrU01YHQvPyp54UWzeGNCjA=

@@ -1,29 +1,30 @@
-From: "tym2k1" <tym2k1@users.noreply.github.com>
+From: "d3v2a" <d3v2a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [25.05] Alt+Arrow suddenly changes TTY
-Date: Fri, 03 Apr 2026 21:22:26 +0000
-Message-ID: <422331.c4185253696@nixpkgs.nixlore.dev>
+Date: Sat, 02 May 2026 17:30:34 +0000
+Message-ID: <422331.c4364353933@nixpkgs.nixlore.dev>
 In-Reply-To: <422331@nixpkgs.nixlore.dev>
 References: <422331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422331#issuecomment-4185253696
-X-GitHub-Login: tym2k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422331#issuecomment-4364353933
+X-GitHub-Login: d3v2a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've encountered a similiar issue when switching from gnome to niri. I made following workaround which works for me:
+After a fresh install without explicitly configuring the greeter, I encountered this issue.
+
+Once I configured the greeter, even setting it to the same default value, the problem went away.
+
+This suggests the issue is not with the greeter itself, but with how LightDM behaves when the greeter is left at its implicit default vs. being explicitly declared in the configuration.
+
 ```nix
-console.keyMap = pkgs.runCommand "patched-keymap" {} ''
-  ${pkgs.ckbcomp}/bin/ckbcomp -layout pl > keymap
-
-  sed -e 's/Decr_Console/VoidSymbol/g' \
-      -e 's/Incr_Console/VoidSymbol/g' \
-      keymap > $out
-'';
+services.xserver.displayManager = {
+  lightdm = {
+    enable = true;
+    greeters = {
+      gtk.enable = true;
+    };
+  };
+};
 ```
-
-but it's incompatible with `console.useXkbConfig = true;`. Seems like the console specific keybinds might overlap with desktop environment (?)
-
-Edit for clarity:
-This is for non-home-manager config so regular NixOS options. Havent tested on home-manager

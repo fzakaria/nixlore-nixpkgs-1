@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "vamega" <vamega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SimpleLogin
-Date: Sat, 02 May 2026 17:35:59 +0000
-Message-ID: <371829.c4364363285@nixpkgs.nixlore.dev>
-In-Reply-To: <371829@nixpkgs.nixlore.dev>
-References: <371829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jesec-rtorrent: 0.9.8-r16 -> 0.9.8-r16-unstable-2023-07-21
+Date: Sun, 03 May 2026 22:30:36 +0000
+Message-ID: <371676.closed.1777847436@nixpkgs.nixlore.dev>
+In-Reply-To: <371676@nixpkgs.nixlore.dev>
+References: <371676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371829#issuecomment-4364363285
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371676
+X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther @davidtannock,@nicokratky, @griffi-gh Got a PR up: #515907, if you'd like to check it?
+Closed without merging.

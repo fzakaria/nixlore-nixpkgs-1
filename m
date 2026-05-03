@@ -1,19 +1,54 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssh: move Kerberos support into a dedicated package
-Date: Fri, 17 Apr 2026 05:20:43 +0000
-Message-ID: <302688.c4265601929@nixpkgs.nixlore.dev>
+Date: Sun, 03 May 2026 16:26:50 +0000
+Message-ID: <302688.c4366627567@nixpkgs.nixlore.dev>
 In-Reply-To: <302688@nixpkgs.nixlore.dev>
 References: <302688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302688#issuecomment-4265601929
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302688#issuecomment-4366627567
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And what do I do with all the other programs that wrap OpenSSH, that don't have an environment variable to override it?
+I use Kerberos to log into machines at work. Those have home directories on NFSv4 with Kerberos, so I can't have passwordless login with SSH keys. Instead for passwordless login I obtain a Kerberos ticket on my local machine and use `GSSAPIAuthentication` to present that ticket to the server.
 
-hmenke@, sorry this impacted your usecases. After 1y, which usecases do you have that are impacted by this?
+In my NixOS configuration I already set
+```nix
+{
+  programs.mosh.package = pkgs.mosh.override {
+    openssh = pkgs.opensshWithKerberos;
+  };
+  programs.ssh.package = pkgs.opensshWithKerberos;
+}
+```
+which means that I am constantly building `mosh` from source again.
 
-I'm open to `pkgs.openssh` having Kerberos, but `services.openssh.package = pkgs.opensshWithoutKerberos`. That way the client would have Kerberos support, but the server wouldn't. This addresses the server security concerns, which keeping Kerberos support for applications that use the client. I've not thought through compatibility issues of this, but just an idea.
+For `pass` I would need a full-blown nixpkgs overlay to replace the `openssh` dependency with a non-broken one. Right now, I always get to see
+
+```console
+$ pass git push
+/home/henri/.ssh/config line 10: Unsupported option "gssapiauthentication"
+/home/henri/.ssh/config line 11: Unsupported option "gssapidelegatecredentials"
+Everything up-to-date
+```
+
+and that even though I use `IgnoreUnknown`, but I guess unknown ≠ unsupported.
+
+```console
+$ cat .ssh/config
+Include ~/.ssh/config.d/*.conf
+
+Host *
+IgnoreUnknown GSSAPIAuthentication,GSSAPIDelegateCredentials
+Compression yes
+ControlMaster auto
+ControlPath ~/.ssh/control-%L%h%p%r.sock
+ControlPersist 600
+ForwardX11 no
+GSSAPIAuthentication yes
+GSSAPIDelegateCredentials no
+ServerAliveCountMax 3
+ServerAliveInterval 300
+```

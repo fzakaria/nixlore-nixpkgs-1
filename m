@@ -1,29 +1,26 @@
-From: "dmitmel" <dmitmel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clangd wrapper script breaks clangd for ARM by adding unwanted x86_64 include paths
-Date: Thu, 25 Dec 2025 21:27:28 +0000
-Message-ID: <348791.c3691757156@nixpkgs.nixlore.dev>
-In-Reply-To: <348791@nixpkgs.nixlore.dev>
-References: <348791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] present: fix crash caused by dependency
+Date: Sun, 03 May 2026 18:19:49 +0000
+Message-ID: <348837.rc3178555586@nixpkgs.nixlore.dev>
+In-Reply-To: <348837.patch.55cabd03a04f@nixpkgs.nixlore.dev>
+References: <348837@nixpkgs.nixlore.dev> <348837.patch.55cabd03a04f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348791#issuecomment-3691757156
-X-GitHub-Login: dmitmel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348837#discussion_r3178555586
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I figured it out. If you want to have GCC, gcc-arm-embedded, clang and clangd to be installed simultaneously on your system, you need to put the following in your NixOS or home-manager configuration:
+> diff --git a/pkgs/misc/present/default.nix b/pkgs/misc/present/default.nix
+> @@ -14,7 +25,7 @@ python3Packages.buildPythonPackage rec {
+>      pyyaml
+>      pyfiglet
+>      asciimatics
+> -    mistune
+> +    mistune_2
 
-```nix
-let
-  getPrio = pkg: pkg.meta.priority or lib.meta.defaultPriority;
-in
-home.packages = with pkgs; [
-  gcc
-  binutils
-  gdb
-  (lib.setPrio (getPrio gcc + 1) clang)
-  (lib.setPrio (getPrio gcc + 1) gcc-arm-embedded)
-  (lib.setPrio (getPrio gcc + 2) libclang)
-];
+```suggestion
+    mistune
 ```
+You should use `overrideScope`: https://github.com/NixOS/nixpkgs/pull/516183

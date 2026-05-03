@@ -1,15 +1,15 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: update version to make `sesh --version` print out correct info
-Date: Wed, 01 Apr 2026 19:26:17 +0000
-Message-ID: <343041.closed.1775071577@nixpkgs.nixlore.dev>
-In-Reply-To: <343041@nixpkgs.nixlore.dev>
-References: <343041@nixpkgs.nixlore.dev>
+Subject: Re: Package: go-neb: it's been discontinued
+Date: Sun, 03 May 2026 17:58:40 +0000
+Message-ID: <342663.c4366803515@nixpkgs.nixlore.dev>
+In-Reply-To: <342663@nixpkgs.nixlore.dev>
+References: <342663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343041
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342663#issuecomment-4366803515
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I had migrated my setup to matrix-altermanager and that worked fine.

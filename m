@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "carlthome" <carlthome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_opentracker_2021-08-23_=E2=86=92_2025-04-25?=
-Date: Wed, 15 Apr 2026 18:55:43 +0000
-Message-ID: <425424.closed.1776279343@nixpkgs.nixlore.dev>
-In-Reply-To: <425424@nixpkgs.nixlore.dev>
-References: <425424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.skypilot: 0.8.1 -> 0.10.0, add maintainer, include extras_require
+Date: Sun, 03 May 2026 15:38:04 +0000
+Message-ID: <425446.c4366533119@nixpkgs.nixlore.dev>
+In-Reply-To: <425446@nixpkgs.nixlore.dev>
+References: <425446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425424
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425446#issuecomment-4366533119
+X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as stale (nixpkgs already updated!)

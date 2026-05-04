@@ -1,15 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration-ng: Could not acquire lock
-Date: Wed, 01 Apr 2026 05:47:18 +0000
-Message-ID: <398370.reopened.1775022438@nixpkgs.nixlore.dev>
-In-Reply-To: <398370@nixpkgs.nixlore.dev>
-References: <398370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] seasonpackarr: add package and module
+Date: Mon, 04 May 2026 17:35:38 +0000
+Message-ID: <398394.c4373116529@nixpkgs.nixlore.dev>
+In-Reply-To: <398394@nixpkgs.nixlore.dev>
+References: <398394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398370
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398394#issuecomment-4373116529
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closing since author isn't interested. Anyone interested in continuing with this can take the code and open a new PR.

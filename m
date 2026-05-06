@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Leha44581" <Leha44581@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add a pyproject.toml at the root to help write valid python scripts in nixpkgs
-Date: Tue, 06 Jan 2026 22:48:14 +0000
-Message-ID: <329519.c3716639342@nixpkgs.nixlore.dev>
-In-Reply-To: <329519@nixpkgs.nixlore.dev>
-References: <329519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Package openfoam-org and add openfoam NixOS module
+Date: Wed, 06 May 2026 15:28:54 +0000
+Message-ID: <329527.c4389605926@nixpkgs.nixlore.dev>
+In-Reply-To: <329527@nixpkgs.nixlore.dev>
+References: <329527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329519#issuecomment-3716639342
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329527#issuecomment-4389605926
+X-GitHub-Login: Leha44581
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this was partly done for nixpkgs-plugin-update https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/nixpkgs-plugin-update/nixpkgs-plugin-update/pyproject.toml . Not exactly for pkgs/applications/editors/vim/plugins/utils/updater.nix
+Is this still being worked on?

@@ -1,15 +1,15 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/checkmk-agent: init module, checkmk-agent: init at 2.5.0
-Date: Tue, 05 May 2026 15:05:40 +0000
-Message-ID: <399463.c4380536236@nixpkgs.nixlore.dev>
-In-Reply-To: <399463@nixpkgs.nixlore.dev>
-References: <399463@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Intermittent nixos test failures due to failing backdoor.service
+Date: Fri, 08 May 2026 14:47:36 +0000
+Message-ID: <399245.c4407353493@nixpkgs.nixlore.dev>
+In-Reply-To: <399245@nixpkgs.nixlore.dev>
+References: <399245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#issuecomment-4380536236
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399245#issuecomment-4407353493
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not on the horizon for me anymore, I have changed employers since this PR was started (and now lack an environment to test/apply this package). @weriomat did want to finish it however afaik.
+[Another example on recent unstable](https://gitlab.com/engmark/root/-/jobs/14268038625)

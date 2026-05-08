@@ -1,143 +1,27 @@
-From: "llyama" <llyama@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation/feature: How to configure GNOME Remote Desktop
-Date: Thu, 07 May 2026 21:49:34 +0000
-Message-ID: <266774.c4401438637@nixpkgs.nixlore.dev>
+Date: Fri, 08 May 2026 11:03:36 +0000
+Message-ID: <266774.c4405906495@nixpkgs.nixlore.dev>
 In-Reply-To: <266774@nixpkgs.nixlore.dev>
 References: <266774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266774#issuecomment-4401438637
-X-GitHub-Login: llyama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266774#issuecomment-4405906495
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm new to NixOS and thought this might be a good learning experience so I made an attempt at automating getting this working.
+@llyama Thanks a lot for your work!
 
-This module extends `services.gnome.gnome-remote-desktop`. It opens the firewall ports and generates certificates if needed. You can turn it on and off independently of the main `gnome-remote-desktop` option, as people may want to use remote assistance.
-```nix
-# gnome-rdp.nix
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+> `grdctl rdp set-credentials ${cfg.headless.username} $RDP_PASS`
 
-let
-  cfg = config.services.gnome.gnome-remote-desktop;
+I fear this might/could cause the password to:
+- end up being visible in the process table
+- and up being logged in the service's journal
 
-  # Runs as `gnome-remote-desktop` user so full path is:
-  # /var/lib/gnome-remote-desktop/.local/share/gnome-remote-desktop/certificates
-  stateDir = "/var/lib/gnome-remote-desktop";
-  certDir = "${stateDir}/.local/share/gnome-remote-desktop/certificates";
-in
-{
-  options.services.gnome.gnome-remote-desktop.headless = {
-    enable = lib.mkOption {
-      type = lib.types.bool;
-      default = false;
-      example = true;
-      description = "Whether to unable multi-user headless login.";
-    };
+But I can't think of a proper fix to this issue right now - I'm not sure whether [`ProtectProc=`](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProtectProc=) might be helpful here?
 
-    username = lib.mkOption {
-      type = lib.types.str;
-      default = "rdp";
-      description = "Username for RDP connection authentication.";
-    };
+> The password file should be readable by gnome-remote-desktop.
 
-    passwordFile = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-      example = "/etc/nixos/secrets/rdp/password";
-      description = ''
-        Path to a file containing the RDP connection password. Ensure it is only readable by user `gnome-remote-desktop`.
-      '';
-    };
-  };
-
-  config = lib.mkIf cfg.enable {
-    networking.firewall = {
-      allowedTCPPorts = [ 3389 ]; # RDP
-      allowedUDPPorts = [ 3389 ]; # RDP
-    };
-
-    environment.etc = lib.mkIf cfg.headless.enable {
-      "gnome-remote-desktop/grd.conf".text = ''
-        [RDP]
-        tls-key=${certDir}/rdp-tls.key
-        tls-cert=${certDir}/rdp-tls.crt
-        enabled=true
-      '';
-    };
-
-    systemd.services = {
-      # Enable gnome remote desktop via RDP
-      # Also enables services.pipewire.enable
-      # This doesn't do enough by itself though
-      # See https://github.com/NixOS/nixpkgs/issues/266774
-      "gnome-remote-desktop" = {
-        wantedBy = [ "graphical.target" ];
-        # Restarts the main service whenever headless mode is enabled/disabled so that
-        # changes to the grd.conf are picked up.
-        restartTriggers = [ "headless-enabled: ${builtins.toString cfg.headless.enable}" ];
-      };
-
-      # New service to ensure certificates and credentials
-      "gnome-remote-desktop-setup" = lib.mkIf cfg.headless.enable {
-        description = "Initialize GNOME Remote Desktop certificates and credentials";
-
-        # Tie this service to the main one
-        before = [ "gnome-remote-desktop.service" ];
-        wantedBy = [ "gnome-remote-desktop.service" ];
-        partOf = [ "gnome-remote-desktop.service" ];
-
-        serviceConfig = {
-          Type = "oneshot";
-          User = "gnome-remote-desktop";
-          Group = "gnome-remote-desktop";
-          StateDirectory = "gnome-remote-desktop";
-          LoadCredential = "rdp_pass:${cfg.headless.passwordFile}";
-        };
-
-        path = with pkgs; [
-          freerdp
-          gnome-remote-desktop
-        ];
-
-        script = ''
-          # Generate certs if missing
-          # TODO: How are these refreshed upon expiry?
-          if [ ! -f "${certDir}/rdp-tls.key" ]; then
-            winpr-makecert -silent -rdp -path "${certDir}" rdp-tls
-            # Certs only readable by gnome-remote-desktop
-            chmod 0600 "${certDir}/rdp-tls.crt" "${certDir}/rdp-tls.key"
-          fi
-
-          if [ -f "$CREDENTIALS_DIRECTORY/rdp_pass" ]; then
-            grdctl rdp set-credentials "${cfg.headless.username}" < "$CREDENTIALS_DIRECTORY/rdp_pass"
-          fi
-        '';
-      };
-    };
-  };
-}
-```
-Usage:
-```nix
-{
-  imports = [
-    ./gnome-rdp.nix
-  ];
-  
-  services.gnome.gnome-remote-desktop = {
-    enable = true;
-    headless = {
-      enable = true;
-      username = "remote";
-      passwordFile = "/etc/nixos/secrets/rdp/password";
-    };
-  };
-}
-```
+You could use [systemd-credentials](https://systemd.io/CREDENTIALS/) to pass `passwordFile` to the unit, then systemd will make the secret accessible within the unit under a fixed path (`$CREDENTIALS_DIRECTORY/your-secret-name`) and the file in your filesystem can be equipped with minimal permissions.

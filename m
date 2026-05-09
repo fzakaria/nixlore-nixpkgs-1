@@ -1,15 +1,15 @@
-From: "vamega" <vamega@users.noreply.github.com>
+From: "Stigstille" <Stigstille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jesec-rtorrent: 0.9.8-r16 -> 0.9.8-r16-unstable-2023-07-21
-Date: Sun, 03 May 2026 22:30:36 +0000
-Message-ID: <371676.closed.1777847436@nixpkgs.nixlore.dev>
-In-Reply-To: <371676@nixpkgs.nixlore.dev>
-References: <371676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wifiman: init at 1.2.8
+Date: Sat, 09 May 2026 23:14:26 +0000
+Message-ID: <371556.c4413924213@nixpkgs.nixlore.dev>
+In-Reply-To: <371556@nixpkgs.nixlore.dev>
+References: <371556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371676
-X-GitHub-Login: vamega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371556#issuecomment-4413924213
+X-GitHub-Login: Stigstille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are we waiting for something to mark this as open?

@@ -1,23 +1,17 @@
-From: "lnk3" <lnk3@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wifiman: init at 1.2.8
-Date: Sun, 10 May 2026 09:02:12 +0000
-Message-ID: <371556.c4414899091@nixpkgs.nixlore.dev>
+Date: Sun, 10 May 2026 09:11:50 +0000
+Message-ID: <371556.c4414918136@nixpkgs.nixlore.dev>
 In-Reply-To: <371556@nixpkgs.nixlore.dev>
 References: <371556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371556#issuecomment-4414899091
-X-GitHub-Login: lnk3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371556#issuecomment-4414918136
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe you, I also saw some other commenters above stating the GUI worked for them.
+I used to include a strace output in the commit but it was removed after ppl reported that Window is working. 
 
-I'll investigate some more, I would like to help in getting this merged.
-
-I can try on sway maybe, but on `niri` this is what I get.
-
-You probably have some dependencies that I don't have, my env is pretty barebone.
-
-Do you have any idea? Perhaps `strace` can help me
+If the force pushed commit in the PR history hasn't been cleared you prob can find one there. At the same time you may also post your output as reference. I can try get one later.

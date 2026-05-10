@@ -1,30 +1,15 @@
-From: "BBArikL" <BBArikL@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openldap: test failure on darwin x86_64
-Date: Tue, 28 Apr 2026 03:07:37 +0000
-Message-ID: <372569.c4332084639@nixpkgs.nixlore.dev>
-In-Reply-To: <372569@nixpkgs.nixlore.dev>
-References: <372569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_git-warp-time:_0.8.4_=E2=86=92_0.8.5?=
+Date: Sun, 10 May 2026 15:51:54 +0000
+Message-ID: <372663.c4415698411@nixpkgs.nixlore.dev>
+In-Reply-To: <372663@nixpkgs.nixlore.dev>
+References: <372663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372569#issuecomment-4332084639
-X-GitHub-Login: BBArikL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372663#issuecomment-4415698411
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had the same issues on my system today. I simply disabled the tests, but openldap is clearly broken in lots of ways if they have so many problems with their test suites.
-
-```nix
-nixpkgs = {
-    config = {
-      # ....
-      packageOverrides = pkgs: {
-        openldap = pkgs.openldap.overrideAttrs {
-          finalAttrs: previousAttrs: {
-            doCheck = false;
-          }
-        );
-      };
-    };
-  };
-```
+Done in #373096.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onlykey: fails to launch on x86_64 linux
-Date: Thu, 07 May 2026 10:47:16 +0000
-Message-ID: <386751.closed.1778150836@nixpkgs.nixlore.dev>
-In-Reply-To: <386751@nixpkgs.nixlore.dev>
-References: <386751@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: valkey
+Date: Mon, 11 May 2026 09:06:46 +0000
+Message-ID: <387010.c4419092376@nixpkgs.nixlore.dev>
+In-Reply-To: <387010@nixpkgs.nixlore.dev>
+References: <387010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386751
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387010#issuecomment-4419092376
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Still fails for 25.11: https://hydra.nixos.org/build/328828827.

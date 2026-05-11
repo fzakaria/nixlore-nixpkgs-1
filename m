@@ -1,17 +1,15 @@
-From: "link2xt" <link2xt@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: atf
-Date: Thu, 07 May 2026 03:26:07 +0000
-Message-ID: <413910.c4393962361@nixpkgs.nixlore.dev>
-In-Reply-To: <413910@nixpkgs.nixlore.dev>
-References: <413910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: style important admonishments
+Date: Mon, 11 May 2026 09:02:02 +0000
+Message-ID: <413975.merged.1778490122@nixpkgs.nixlore.dev>
+In-Reply-To: <413975@nixpkgs.nixlore.dev>
+References: <413975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413910#issuecomment-4393962361
-X-GitHub-Login: link2xt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413975
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is likely resolved by merging https://github.com/NixOS/nixpkgs/pull/510292, similarly to the now closed https://github.com/NixOS/nixpkgs/issues/420029
-
-cc @SuperSandro2000
+Merged into master as 3735f7663837673e96c44e2528019d8aec9434c5.

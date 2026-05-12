@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "adamjames" <adamjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.nireports: init at 23.2.1
-Date: Tue, 05 May 2026 14:17:27 +0000
-Message-ID: <317618.closed.1777990647@nixpkgs.nixlore.dev>
-In-Reply-To: <317618@nixpkgs.nixlore.dev>
-References: <317618@nixpkgs.nixlore.dev>
+Subject: Re: Docker build does not work
+Date: Tue, 12 May 2026 10:08:31 +0000
+Message-ID: <317765.c4429440080@nixpkgs.nixlore.dev>
+In-Reply-To: <317765@nixpkgs.nixlore.dev>
+References: <317765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317618
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317765#issuecomment-4429440080
+X-GitHub-Login: adamjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still an issue for me in 2026.

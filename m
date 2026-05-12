@@ -1,26 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ttlns" <ttlns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] present: fix crash caused by dependency
-Date: Sun, 03 May 2026 18:19:49 +0000
-Message-ID: <348837.rc3178555586@nixpkgs.nixlore.dev>
-In-Reply-To: <348837.patch.55cabd03a04f@nixpkgs.nixlore.dev>
-References: <348837@nixpkgs.nixlore.dev> <348837.patch.55cabd03a04f@nixpkgs.nixlore.dev>
+Subject: Re: edl: package includes proprietary vendor binaries, yet is not marked unfree
+Date: Tue, 12 May 2026 14:20:56 +0000
+Message-ID: <348931.c4431459346@nixpkgs.nixlore.dev>
+In-Reply-To: <348931@nixpkgs.nixlore.dev>
+References: <348931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348837#discussion_r3178555586
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348931#issuecomment-4431459346
+X-GitHub-Login: ttlns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/present/default.nix b/pkgs/misc/present/default.nix
-> @@ -14,7 +25,7 @@ python3Packages.buildPythonPackage rec {
->      pyyaml
->      pyfiglet
->      asciimatics
-> -    mistune
-> +    mistune_2
+> The vast majority of [loaders in the `edl` package](https://github.com/bkerler/Loaders/) are of unknown origin, and were not provided "under license" for use for the project
 
-```suggestion
-    mistune
-```
-You should use `overrideScope`: https://github.com/NixOS/nixpkgs/pull/516183
+There is also an unknown binary executable `fastpwn` packaged with the project.
+
+See https://github.com/bkerler/edl/issues/727

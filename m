@@ -1,30 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/lasuite-drive: init
-Date: Wed, 13 May 2026 20:34:20 +0000
-Message-ID: <409878.c4444995454@nixpkgs.nixlore.dev>
-In-Reply-To: <409878@nixpkgs.nixlore.dev>
-References: <409878@nixpkgs.nixlore.dev>
+Date: Wed, 13 May 2026 20:36:35 +0000
+Message-ID: <409878.rc3237292820@nixpkgs.nixlore.dev>
+In-Reply-To: <409878.patch.63fd999ec40a@nixpkgs.nixlore.dev>
+References: <409878@nixpkgs.nixlore.dev> <409878.patch.63fd999ec40a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409878#issuecomment-4444995454
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409878#discussion_r3237292820
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I deployed the whole system, tested some basic features except WOPI, few remarks:
+> diff --git a/pkgs/by-name/la/lasuite-drive/package.nix b/pkgs/by-name/la/lasuite-drive/package.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +    platforms = lib.platforms.all;
+> +  };
+> +
+> +  mail = callPackage ./mail.nix { inherit src version meta; };
+> +  frontend = callPackage ./frontend.nix { inherit src version meta; };
+> +
+> +  python = python3.override {
+> +    self = python3;
 
-- S3 URL needs to be accessible from the client
-- CORS needs to be carefully set on the S3 side, e.g. if it's Garage, you need to configure the CORS configuration for the S3 URL (either vhost style or path style).
-- If you use private PKI, don't forget to set:
-
-```
-  systemd.services.lasuite-drive.environment = {
-    "AWS_CA_BUNDLE" = "/etc/ssl/certs/ca-bundle.crt";
-    "REQUESTS_CA_BUNDLE" = "/etc/ssl/certs/ca-bundle.crt";
-  };
-```
-
-This is very true for almost all LaSuite apps.
-
-Based on that, I think the PR is ready: WOPI is a more complicated beast and we can always iterate.
+self = python

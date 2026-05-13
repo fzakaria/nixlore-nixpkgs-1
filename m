@@ -1,17 +1,15 @@
-From: "gusgibbon" <gusgibbon@users.noreply.github.com>
+From: "razielgn" <razielgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Package openfoam-org and add openfoam NixOS module
-Date: Fri, 08 May 2026 04:51:47 +0000
-Message-ID: <329527.c4403438729@nixpkgs.nixlore.dev>
-In-Reply-To: <329527@nixpkgs.nixlore.dev>
-References: <329527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openfoam-com: init at 2412 (plus 2406)
+Date: Wed, 13 May 2026 06:46:21 +0000
+Message-ID: <329213.c4438124194@nixpkgs.nixlore.dev>
+In-Reply-To: <329213@nixpkgs.nixlore.dev>
+References: <329213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329527#issuecomment-4403438729
-X-GitHub-Login: gusgibbon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329213#issuecomment-4438124194
+X-GitHub-Login: razielgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this still being worked on?
-
-I'm not currently working on this, however the package worked last I checked. If you want to modify it to use the wrapper technique mentioned above and get this merged feel free to take over.
+I plan on picking it up in a few weeks.

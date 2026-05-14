@@ -1,15 +1,15 @@
-From: "maltuned" <maltuned@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv support for compiling Rust packages and crates with architecture extensions
-Date: Tue, 28 Apr 2026 05:54:47 +0000
-Message-ID: <412763.c4332699034@nixpkgs.nixlore.dev>
-In-Reply-To: <412763@nixpkgs.nixlore.dev>
-References: <412763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nice-dcv-client: 2021.2.3797 -> 2024.0.8004
+Date: Thu, 14 May 2026 15:21:23 +0000
+Message-ID: <412817.c4452052724@nixpkgs.nixlore.dev>
+In-Reply-To: <412817@nixpkgs.nixlore.dev>
+References: <412817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412763#issuecomment-4332699034
-X-GitHub-Login: maltuned
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412817#issuecomment-4452052724
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it is better to implement this in `rustc-wrapper` like what `cc-wrapper` does? Some packages don't use `buildRustPackage` for building e.g. Linux kernels.
+Done in #465012. Sorry to close your first PR :(, let me know if I can help with another!

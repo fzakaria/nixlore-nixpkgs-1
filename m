@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warewulf: init at 4.5.8
-Date: Wed, 25 Mar 2026 21:36:49 +0000
-Message-ID: <360400.closed.1774474609@nixpkgs.nixlore.dev>
-In-Reply-To: <360400@nixpkgs.nixlore.dev>
-References: <360400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: add option neededForBoot
+Date: Fri, 15 May 2026 08:36:20 +0000
+Message-ID: <360092.c4458282604@nixpkgs.nixlore.dev>
+In-Reply-To: <360092@nixpkgs.nixlore.dev>
+References: <360092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360400
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360092#issuecomment-4458282604
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed by https://github.com/NixOS/nixpkgs/pull/481473

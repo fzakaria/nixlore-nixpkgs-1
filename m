@@ -1,13 +1,13 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/lasuite-drive: init
-Date: Sat, 16 May 2026 09:42:43 +0000
-Message-ID: <409878.rc3252617280@nixpkgs.nixlore.dev>
+Date: Sat, 16 May 2026 11:09:11 +0000
+Message-ID: <409878.rc3252713175@nixpkgs.nixlore.dev>
 In-Reply-To: <409878.rc3237411252@nixpkgs.nixlore.dev>
 References: <409878@nixpkgs.nixlore.dev> <409878.rc3237411252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409878#discussion_r3252617280
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409878#discussion_r3252713175
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        "network.target"
 > +      ]
 
-So I guess I should change that to network-online.target?
+Probably.

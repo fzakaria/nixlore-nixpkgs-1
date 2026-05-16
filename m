@@ -1,15 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bindiff: 8-unstable-2024-11-11, binexport: 12-unstable-2024-11-01
-Date: Wed, 25 Feb 2026 04:30:15 +0000
-Message-ID: <355232.c3956692450@nixpkgs.nixlore.dev>
-In-Reply-To: <355232@nixpkgs.nixlore.dev>
-References: <355232@nixpkgs.nixlore.dev>
+Subject: Re: DHCP on network bridges
+Date: Sat, 16 May 2026 18:19:27 +0000
+Message-ID: <355450.c4467727190@nixpkgs.nixlore.dev>
+In-Reply-To: <355450@nixpkgs.nixlore.dev>
+References: <355450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355232#issuecomment-3956692450
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355450#issuecomment-4467727190
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, nobody's reviewed it in a while. I'm down for updating it though.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-connect-two-or-more-nixos-containers-together-their-internet-ports/77674/1

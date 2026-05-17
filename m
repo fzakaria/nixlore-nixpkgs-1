@@ -1,15 +1,15 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrbk: add ssh authorized_keys restrictions
-Date: Thu, 07 May 2026 08:49:14 +0000
-Message-ID: <414531.closed.1778143754@nixpkgs.nixlore.dev>
-In-Reply-To: <414531@nixpkgs.nixlore.dev>
-References: <414531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chart-doc-gen: init at 0.5.0
+Date: Sun, 17 May 2026 22:44:18 +0000
+Message-ID: <414240.c4472740622@nixpkgs.nixlore.dev>
+In-Reply-To: <414240@nixpkgs.nixlore.dev>
+References: <414240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414531
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414240#issuecomment-4472740622
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Actions failing, set __structuredAttrs = true

@@ -1,15 +1,15 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "half-duplex" <half-duplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networking: Update fqdnOrHostName logic to handle empty hostName
-Date: Fri, 01 May 2026 10:46:13 +0000
-Message-ID: <357647.closed.1777632373@nixpkgs.nixlore.dev>
-In-Reply-To: <357647@nixpkgs.nixlore.dev>
-References: <357647@nixpkgs.nixlore.dev>
+Subject: Re: Allow Qt 5 and Qt 6 to coexist
+Date: Mon, 18 May 2026 19:39:35 +0000
+Message-ID: <357619.c4481352051@nixpkgs.nixlore.dev>
+In-Reply-To: <357619@nixpkgs.nixlore.dev>
+References: <357619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357647
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357619#issuecomment-4481352051
+X-GitHub-Login: half-duplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is currently making [scopy](https://github.com/analogdevicesinc/scopy) packaging difficult

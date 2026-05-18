@@ -1,12 +1,12 @@
 From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/rundeck: init
-Date: Mon, 18 May 2026 10:42:56 +0000
-Message-ID: <375846.rc3258230744@nixpkgs.nixlore.dev>
-In-Reply-To: <375846.patch.ea9083e1572b@nixpkgs.nixlore.dev>
-References: <375846@nixpkgs.nixlore.dev> <375846.patch.ea9083e1572b@nixpkgs.nixlore.dev>
+Date: Mon, 18 May 2026 10:43:15 +0000
+Message-ID: <375846.rc3258232709@nixpkgs.nixlore.dev>
+In-Reply-To: <375846.rc3258230744@nixpkgs.nixlore.dev>
+References: <375846@nixpkgs.nixlore.dev> <375846.rc3258230744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r3258230744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r3258232709
 X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                if cfg.database.passwordFile != null then
 > +                  "$(cat ${cfg.database.passwordFile})"
 
-is this a safe way to provide the file to the service? Does it end up in a world-readable file?
+If not, consider using systemd's environment file options instead

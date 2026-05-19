@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: add __structuredAttrs support to setup hooks
-Date: Wed, 06 May 2026 06:26:27 +0000
-Message-ID: <299622.c4385620750@nixpkgs.nixlore.dev>
-In-Reply-To: <299622@nixpkgs.nixlore.dev>
-References: <299622@nixpkgs.nixlore.dev>
+Subject: Re: firefox wrapper: ability to customise autoconfig.js
+Date: Tue, 19 May 2026 02:01:53 +0000
+Message-ID: <299595.closed.1779156113@nixpkgs.nixlore.dev>
+In-Reply-To: <299595@nixpkgs.nixlore.dev>
+References: <299595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622#issuecomment-4385620750
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299595
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The structured CMake `-DKEY=VALUE` entries functionality is being introduced in PR #442017 and its tests in PR #512469. I'd appreciate your feedback!
-- #442017
-- #512469
+Closed.

@@ -1,15 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nice-dcv-client fails
-Date: Fri, 03 Apr 2026 15:52:13 +0000
-Message-ID: <361129.closed.1775231533@nixpkgs.nixlore.dev>
-In-Reply-To: <361129@nixpkgs.nixlore.dev>
-References: <361129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerene-stacker: init at 2024-11-18-1210
+Date: Tue, 19 May 2026 04:32:21 +0000
+Message-ID: <361094.rc3263667533@nixpkgs.nixlore.dev>
+In-Reply-To: <361094.patch.59cf249f688e@nixpkgs.nixlore.dev>
+References: <361094@nixpkgs.nixlore.dev> <361094.patch.59cf249f688e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361129
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361094#discussion_r3263667533
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ze/zerene-stacker/package.nix b/pkgs/by-name/ze/zerene-stacker/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  inherit (platforms.${stdenvNoCC.hostPlatform.system}) prefix hash;
+> +in
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "zerene-stacker";
+> +  version = "2024-11-18-1210";
+
+version `2026-05-04-0750` is out
+
+@pluiedev are you still interested on this?

@@ -1,15 +1,15 @@
-From: "j-pap" <j-pap@users.noreply.github.com>
+From: "NewtonChutney" <NewtonChutney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] framework-plymouth: init at 0-unstable-2021-12-20
-Date: Fri, 24 Apr 2026 23:26:45 +0000
-Message-ID: <396483.closed.1777073205@nixpkgs.nixlore.dev>
-In-Reply-To: <396483@nixpkgs.nixlore.dev>
-References: <396483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Thu, 21 May 2026 06:01:11 +0000
+Message-ID: <396271.c4505236568@nixpkgs.nixlore.dev>
+In-Reply-To: <396271@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396483
-X-GitHub-Login: j-pap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-4505236568
+X-GitHub-Login: NewtonChutney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+hello, what's the status? blocked for a review?

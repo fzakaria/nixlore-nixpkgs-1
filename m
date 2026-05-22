@@ -1,18 +1,21 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: Append PATH in wrapper script
-Date: Tue, 12 May 2026 07:47:28 +0000
-Message-ID: <400665.c4428394942@nixpkgs.nixlore.dev>
-In-Reply-To: <400665@nixpkgs.nixlore.dev>
-References: <400665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/synapse: implement more advanced integration test
+Date: Fri, 22 May 2026 13:09:23 +0000
+Message-ID: <400845.c4518939172@nixpkgs.nixlore.dev>
+In-Reply-To: <400845@nixpkgs.nixlore.dev>
+References: <400845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400665#issuecomment-4428394942
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400845#issuecomment-4518939172
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @TheGlitch76.
+I was told by @emilylange about rust-federation-tester, so I revived this branch and packaged the backend of it.
 
-I’d appreciate if you could review #519232, since it tackles the same issue.
-I think the fix proposed there integrates a bit better, since it tries to be idempotent with the addition to `PATH`.
+cc @networkException 
+
+---
+
+I decided to keep using `matrix-commander`: it seems to have more features I need in comparison to `matrix-commander-rs` (e.g. joining the last invited room) and I haven't found another decent CLI tool for that use-case.

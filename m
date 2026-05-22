@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Greetd PAM service does not include/substack login PAM service
-Date: Sat, 04 Apr 2026 17:10:43 +0000
-Message-ID: <357201.c4187428285@nixpkgs.nixlore.dev>
-In-Reply-To: <357201@nixpkgs.nixlore.dev>
-References: <357201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
+Date: Fri, 22 May 2026 02:40:47 +0000
+Message-ID: <357162.c4514513026@nixpkgs.nixlore.dev>
+In-Reply-To: <357162@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357201#issuecomment-4187428285
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#issuecomment-4514513026
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/auto-unlock-kwallet-with-greetd-login-manager/29195/5
+@tomodachi94 I like the changes in this PR that create a new separate Ant section in the Manual. I think something like that should be done in another documentation-only PR and then maybe this PR can be rebased on top?

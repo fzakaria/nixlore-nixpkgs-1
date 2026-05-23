@@ -1,18 +1,15 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mullvad-vpn: build from source, inherit mullvad version
-Date: Sat, 23 May 2026 10:44:20 +0000
-Message-ID: <414831.c4525086840@nixpkgs.nixlore.dev>
-In-Reply-To: <414831@nixpkgs.nixlore.dev>
-References: <414831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vintagestory: init at 1.20.11
+Date: Sat, 23 May 2026 19:19:09 +0000
+Message-ID: <414845.c4526307963@nixpkgs.nixlore.dev>
+In-Reply-To: <414845@nixpkgs.nixlore.dev>
+References: <414845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414831#issuecomment-4525086840
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414845#issuecomment-4526307963
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated some stuff, 
-its still wip and doesn't currently build since upstream changed their builds, and now builds protobuf binaries in containers, which I didn't get around to reproduce in nix.
-
-I will set the PR as a draft for now!
+Closing for lack of perceived interest...

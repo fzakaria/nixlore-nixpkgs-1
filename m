@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] netboxPlugins.netbox-branching: init at 1.2.1
-Date: Thu, 21 May 2026 15:55:44 +0000
-Message-ID: <382309.rc3282555088@nixpkgs.nixlore.dev>
+Date: Sat, 23 May 2026 13:56:50 +0000
+Message-ID: <382309.rc3292880981@nixpkgs.nixlore.dev>
 In-Reply-To: <382309.rc2003574647@nixpkgs.nixlore.dev>
 References: <382309@nixpkgs.nixlore.dev> <382309.rc2003574647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382309#discussion_r3282555088
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382309#discussion_r3292880981
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    fullName = "PolyForm Shield License 1.0.0";
 > +    free = false;
 
-Now a 404 :(
+Looking at the repo, it looks like the changed the license anyway. I'm going to update it, when it finally works... https://github.com/netboxlabs/netbox-branching?tab=License-1-ov-file#readme

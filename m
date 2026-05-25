@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.syne-tune: init at 0.13.0
-Date: Sat, 11 Apr 2026 06:06:04 +0000
-Message-ID: <367353.closed.1775887564@nixpkgs.nixlore.dev>
-In-Reply-To: <367353@nixpkgs.nixlore.dev>
-References: <367353@nixpkgs.nixlore.dev>
+Subject: Re: texlivePackages: doc containers still not appearing in binary cache
+Date: Mon, 25 May 2026 16:35:26 +0000
+Message-ID: <367072.c4535744576@nixpkgs.nixlore.dev>
+In-Reply-To: <367072@nixpkgs.nixlore.dev>
+References: <367072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367353
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367072#issuecomment-4535744576
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+All texdoc containers are now in cache, thanks to the new `texliveFullWithDocs`.

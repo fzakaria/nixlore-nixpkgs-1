@@ -1,15 +1,19 @@
-From: "yadokani389" <yadokani389@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sptlrx: 1.2.2 -> 1.2.3
-Date: Wed, 29 Apr 2026 06:46:49 +0000
-Message-ID: <395692.closed.1777445209@nixpkgs.nixlore.dev>
-In-Reply-To: <395692@nixpkgs.nixlore.dev>
-References: <395692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waybar: add settings option
+Date: Mon, 25 May 2026 00:06:52 +0000
+Message-ID: <395687.r4353637017@nixpkgs.nixlore.dev>
+In-Reply-To: <395687@nixpkgs.nixlore.dev>
+References: <395687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395692
-X-GitHub-Login: yadokani389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395687#pullrequestreview-4353637017
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Not sure about the changes to `options.programs.waybar.package`, but otherwise looks good to me.
+
+Reviewed-by: FlorianFranzen <FlorianFranzen@users.noreply.github.com>

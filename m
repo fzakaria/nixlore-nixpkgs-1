@@ -1,15 +1,15 @@
-From: "opdavies" <opdavies@users.noreply.github.com>
+From: "tuxmanxd" <tuxmanxd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passmenu-otp: init at 0-unstable-2019-04-21
-Date: Sat, 11 Apr 2026 21:29:14 +0000
-Message-ID: <395028.closed.1775942954@nixpkgs.nixlore.dev>
-In-Reply-To: <395028@nixpkgs.nixlore.dev>
-References: <395028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palera1n: init at 2.0.2
+Date: Tue, 26 May 2026 10:23:40 +0000
+Message-ID: <394580.c4543355097@nixpkgs.nixlore.dev>
+In-Reply-To: <394580@nixpkgs.nixlore.dev>
+References: <394580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395028
-X-GitHub-Login: opdavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394580#issuecomment-4543355097
+X-GitHub-Login: tuxmanxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any updates on this package?

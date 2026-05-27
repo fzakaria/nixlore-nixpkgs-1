@@ -1,17 +1,16 @@
-From: "KirilMihaylov" <KirilMihaylov@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] waterfox: init at 6.5.6
-Date: Mon, 25 May 2026 11:29:53 +0000
-Message-ID: <388679.c4533894594@nixpkgs.nixlore.dev>
-In-Reply-To: <388679@nixpkgs.nixlore.dev>
-References: <388679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: secure admin API
+Date: Wed, 27 May 2026 14:02:53 +0000
+Message-ID: <389055.c4555233447@nixpkgs.nixlore.dev>
+In-Reply-To: <389055@nixpkgs.nixlore.dev>
+References: <389055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388679#issuecomment-4533894594
-X-GitHub-Login: KirilMihaylov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389055#issuecomment-4555233447
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I strongly feel like the derivation should be suffixed with `-bin` akin to other upstream binaries that aren't built on Hydra infrastructure. E.g. `librewolf-bin(-unwrapped)` and `proton-ge-bin` are the two that first come to mind.
-
-This will allow parallel packages in the future that don't ship precompiled binaries but allow customization, like it is now with `librewolf` and `librewolf-bin`.
+this is pretty old
+if i dont open a new one soon feel free to take over :)

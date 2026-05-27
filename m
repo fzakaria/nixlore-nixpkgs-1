@@ -1,27 +1,25 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: services.netbox.plugins
-Date: Mon, 25 May 2026 10:11:42 +0000
-Message-ID: <261522.c4533422144@nixpkgs.nixlore.dev>
+Date: Wed, 27 May 2026 00:31:49 +0000
+Message-ID: <261522.c4550200408@nixpkgs.nixlore.dev>
 In-Reply-To: <261522@nixpkgs.nixlore.dev>
 References: <261522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261522#issuecomment-4533422144
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261522#issuecomment-4550200408
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've added a note about this to the [Wiki](https://wiki.nixos.org/wiki/NetBox#Plugins). On an unrelated note, could we somehow embed the plugin identifier as an attribute for `settings.PLUGINS` inside the derivations for plugins? Maybe as an extra attribute that's passed through. The module could then automatically add the plugin identifier, based on `services.netbox.plugins`, to the settings for a better UX.
+> What do you think about adding options to the netbox module to add plugins in a declarative manner
 
-There are several plugins, that are incompatible with each other (e.g. routing + bgp, security + data flows). What do you think about adding options to the netbox module to add plugins in a declarative manner? This way we could add certain assertions to ensure the combination of plugins does actually work. Also I think it will be easier for new users to understand how to use plugins.
+I think the idea is neat but I'm not too sure about the maintenance side here. It would require either plugin authors or the netbox maintainers to keep somewhat up to date with the incompatibilities. This is not a particular hard task but requires attention and to some extent testing if we want to provide a reliable UX.
 
-example of incompability between security and data flows plugins
-netbox_data_flows.Application.owner: (fields.E304) Reverse accessor 'Owner.application_set' for 'netbox_data_flows.Application.owner' clashes with reverse accessor for 'netbox_security.Application.owner'.
-	HINT: Add or change a related_name argument to the definition for 'netbox_data_flows.Application.owner' or 'netbox_security.Application.owner'.
-netbox_data_flows.Application.tags: (fields.E304) Reverse accessor 'Tag.application_set' for 'netbox_data_flows.Application.tags' clashes with reverse accessor for 'netbox_security.Application.tags'.
-	HINT: Add or change a related_name argument to the definition for 'netbox_data_flows.Application.tags' or 'netbox_security.Application.tags'.
-netbox_security.Application.owner: (fields.E304) Reverse accessor 'Owner.application_set' for 'netbox_security.Application.owner' clashes with reverse accessor for 'netbox_data_flows.Application.owner'.
-	HINT: Add or change a related_name argument to the definition for 'netbox_security.Application.owner' or 'netbox_data_flows.Application.owner'.
-netbox_security.Application.tags: (fields.E304) Reverse accessor 'Tag.application_set' for 'netbox_security.Application.tags' clashes with reverse accessor for 'netbox_data_flows.Application.tags'.
-	HINT: Add or change a related_name argument to the definition for 'netbox_security.Application.tags' or 'netbox_data_flows.Application.tags'.
+---
+
+I could not find a note about your example plugins being incompatible with each other in their documentation at first glance. So presumably this would be dependent on a plugin maintainer knowing about this from experience/testing/bug reports.
+
+If the plugins become compatible with each other in the future, then a maintainer likely won't know about it directly however. This could inconvenience a user later when they want to use both and are blocked by the assertion. This example is a bit contrived though and I'm likely overestimating the effort required and/or actual usage of this.
+
+I personally haven't really encountered incompatible plugins, only some that just didn't work anymore on newer NetBox versions (which NetBox is addressing itself these days).

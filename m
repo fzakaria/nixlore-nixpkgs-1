@@ -1,15 +1,15 @@
-From: "alemonmk" <alemonmk@users.noreply.github.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_code-server_4.91.1_=E2=86=92_4.96.2?=
-Date: Wed, 29 Apr 2026 03:21:11 +0000
-Message-ID: <361349.closed.1777432871@nixpkgs.nixlore.dev>
-In-Reply-To: <361349@nixpkgs.nixlore.dev>
-References: <361349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix dt overlay filter globbing
+Date: Thu, 28 May 2026 22:24:25 +0000
+Message-ID: <361336.closed.1780007065@nixpkgs.nixlore.dev>
+In-Reply-To: <361336@nixpkgs.nixlore.dev>
+References: <361336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361349
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361336
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

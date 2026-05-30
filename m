@@ -1,15 +1,15 @@
-From: "insipx" <insipx@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs: cross-compiling from Mac ARM to Mac ARM fails
-Date: Fri, 29 May 2026 13:45:08 +0000
-Message-ID: <420029.c4575903657@nixpkgs.nixlore.dev>
-In-Reply-To: <420029@nixpkgs.nixlore.dev>
-References: <420029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib/systems: move kernel configuration out of the platform structure
+Date: Sat, 30 May 2026 07:33:15 +0000
+Message-ID: <419895.c4582104056@nixpkgs.nixlore.dev>
+In-Reply-To: <419895@nixpkgs.nixlore.dev>
+References: <419895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420029#issuecomment-4575903657
-X-GitHub-Login: insipx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419895#issuecomment-4582104056
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have to try this out, i exercised the cross to musl and since the error for aarch64 was the same here I assumed the same would fix it. I'll try to submit another patch for aarch64-darwin when i get a chance
+I'd opened a couple of PRs cherry picking single commits from here and I've rebased another nine commits in https://github.com/NixOS/nixpkgs/pull/525860.

@@ -1,15 +1,15 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
-Date: Fri, 27 Mar 2026 13:01:22 +0000
-Message-ID: <317026.r4021018396@nixpkgs.nixlore.dev>
-In-Reply-To: <317026@nixpkgs.nixlore.dev>
-References: <317026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd/boot: Convert sleep.extraConfig to freeform type (RFC42)
+Date: Mon, 01 Jun 2026 05:41:47 +0000
+Message-ID: <316842.c4589864364@nixpkgs.nixlore.dev>
+In-Reply-To: <316842@nixpkgs.nixlore.dev>
+References: <316842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#pullrequestreview-4021018396
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316842#issuecomment-4589864364
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Superseded by #493223

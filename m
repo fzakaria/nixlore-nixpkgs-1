@@ -1,17 +1,15 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trakkr: init at 0.1.7
-Date: Sun, 31 May 2026 08:44:33 +0000
-Message-ID: <386708.c4586207599@nixpkgs.nixlore.dev>
-In-Reply-To: <386708@nixpkgs.nixlore.dev>
-References: <386708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rename virtualglLib to virtualgl
+Date: Mon, 01 Jun 2026 21:04:18 +0000
+Message-ID: <387038.c4596504918@nixpkgs.nixlore.dev>
+In-Reply-To: <387038@nixpkgs.nixlore.dev>
+References: <387038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386708#issuecomment-4586207599
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387038#issuecomment-4596504918
+X-GitHub-Login: corbinwunderlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the unadressed feedback, this got burried in my inbox.
-
-The 2 years without updates are absolutely understandable. And I agree that it's better to not include it as of now.
+I doubt this will ever get merged, so I'll close it.

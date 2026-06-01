@@ -1,15 +1,20 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "arthurrump" <arthurrump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hardened: some packages checks fail in nix build
-Date: Mon, 02 Feb 2026 22:17:14 +0000
-Message-ID: <287194.c3837609110@nixpkgs.nixlore.dev>
-In-Reply-To: <287194@nixpkgs.nixlore.dev>
-References: <287194@nixpkgs.nixlore.dev>
+Subject: Re: Network stopped working after switching from unstable to 23.11
+Date: Mon, 01 Jun 2026 16:03:32 +0000
+Message-ID: <287207.c4594321851@nixpkgs.nixlore.dev>
+In-Reply-To: <287207@nixpkgs.nixlore.dev>
+References: <287207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287194#issuecomment-3837609110
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287207#issuecomment-4594321851
+X-GitHub-Login: arthurrump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created related PR that fixes this issue, let's hope it gets merged :)
+Just hit this issue after upgrading from 25.11 to 26.05. Rollback did indeed not work, and I spent a few hours trying to make configuration changes through a live-rescue disk (because I have things that don't rebuild without an internet connection) and found mullvad as the culprit. And only then did I find this issue, searching for known issues with mullvad explicitly.
+
+Maybe repeating the errors helps others to find this issue:
+
+Destination Port Unreachable
+ping: sendmsg: Operation not permitted

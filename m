@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "benbot" <benbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.formats.toml has large closure
-Date: Sun, 26 Apr 2026 06:58:46 +0000
-Message-ID: <387673.c4321473778@nixpkgs.nixlore.dev>
-In-Reply-To: <387673@nixpkgs.nixlore.dev>
-References: <387673@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaPackages.stable: Pageflip timeout bug in this driver
+Date: Wed, 03 Jun 2026 20:27:02 +0000
+Message-ID: <387969.closed.1780518422@nixpkgs.nixlore.dev>
+In-Reply-To: <387969@nixpkgs.nixlore.dev>
+References: <387969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387673#issuecomment-4321473778
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387969
+X-GitHub-Login: benbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be irrelevant now, `formats.toml` already moved to more compact impls: yj in #510585, then go-toml in #512319
+Closed.

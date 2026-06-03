@@ -1,27 +1,48 @@
-From: "dec05eba" <dec05eba@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gpu-screen-recorder-ui: init at 1.12.2
-Date: Sat, 30 May 2026 12:06:43 +0000
-Message-ID: <369574.rc3328718327@nixpkgs.nixlore.dev>
-In-Reply-To: <369574.rc3328715993@nixpkgs.nixlore.dev>
-References: <369574@nixpkgs.nixlore.dev> <369574.rc3328715993@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jun 2026 06:29:01 +0000
+Message-ID: <369574.c4609695697@nixpkgs.nixlore.dev>
+In-Reply-To: <369574@nixpkgs.nixlore.dev>
+References: <369574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#discussion_r3328718327
-X-GitHub-Login: dec05eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#issuecomment-4609695697
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +  passthru.updateScript = gitUpdater { };
-> +
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
-> +  meta = {
-> +    description = "Fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay";
-> +    homepage = "https://git.dec05eba.com/gpu-screen-recorder-ui/about/";
+## `nixpkgs-review` result
 
-The website does work, it just blocks windows and mac users because of AI spam bots
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 369574`
+Commit: [`ca0dcced40000c45f1ebc72d8830107da74070ff`](https://github.com/NixOS/nixpkgs/commit/ca0dcced40000c45f1ebc72d8830107da74070ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca0dcced40000c45f1ebc72d8830107da74070ff..pull/369574/head))
+Merge: [`75f0fc841304be0232c4b532e9aed22f4a587efc`](https://github.com/NixOS/nixpkgs/commit/75f0fc841304be0232c4b532e9aed22f4a587efc)
+
+Logs: https://github.com/ShadowRZ/nixpkgs-review-gha/actions/runs/26867651386
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- gpu-screen-recorder-notification
+- gpu-screen-recorder-ui
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- gpu-screen-recorder-notification

@@ -1,15 +1,15 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_wasmer_5.0.4_=E2=86=92_6.0.0?=
-Date: Tue, 02 Jun 2026 12:37:29 +0000
-Message-ID: <403981.closed.1780403849@nixpkgs.nixlore.dev>
-In-Reply-To: <403981@nixpkgs.nixlore.dev>
-References: <403981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-kes: Init at 2025-03-12T09-35-18Z
+Date: Wed, 03 Jun 2026 06:44:09 +0000
+Message-ID: <403852.c4609778074@nixpkgs.nixlore.dev>
+In-Reply-To: <403852@nixpkgs.nixlore.dev>
+References: <403852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/403981
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403852#issuecomment-4609778074
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`minio-kes` was deprecated and archived: https://github.com/minio/kes/commit/63649d0ea9be882887631cf315c4655f3c090d8f

@@ -1,13 +1,13 @@
-From: "humaidq" <humaidq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP gollama: init at v1.0.0
-Date: Tue, 12 May 2026 08:51:55 +0000
-Message-ID: <344252.closed.1778575915@nixpkgs.nixlore.dev>
-In-Reply-To: <344252@nixpkgs.nixlore.dev>
-References: <344252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: make wayland/x11 libs dependend on eglPlatform
+Date: Thu, 04 Jun 2026 18:52:11 +0000
+Message-ID: <344318.closed.1780599131@nixpkgs.nixlore.dev>
+In-Reply-To: <344318@nixpkgs.nixlore.dev>
+References: <344318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344252
-X-GitHub-Login: humaidq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

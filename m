@@ -1,15 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foks: init at 0.1.7
-Date: Tue, 02 Jun 2026 03:00:39 +0000
-Message-ID: <424406.c4598329567@nixpkgs.nixlore.dev>
-In-Reply-To: <424406@nixpkgs.nixlore.dev>
-References: <424406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roblox-studio: init at 0.681.0.6810806
+Date: Thu, 04 Jun 2026 18:58:56 +0000
+Message-ID: <424118.rc3358217452@nixpkgs.nixlore.dev>
+In-Reply-To: <424118.patch.a9445f54dc52@nixpkgs.nixlore.dev>
+References: <424118@nixpkgs.nixlore.dev> <424118.patch.a9445f54dc52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424406#issuecomment-4598329567
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/424118#discussion_r3358217452
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[0.1.8](https://github.com/foks-proj/go-foks/releases/tag/v0.1.8) :sweat_smile:
+> diff --git a/pkgs/by-name/ro/roblox-studio/package.nix b/pkgs/by-name/ro/roblox-studio/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    }/version-cbe19a016a4e4b69-RobloxStudioApp.zip";
+> +    hash =
+> +      if (stdenvNoCC.hostPlatform.isAarch64) then
+> +        "sha256-P66gu3cBf634N8TycQ26D1XRngJOsO1FdWR97+QzNhc="
+> +      else
+> +        "sha256-KtErAXWoFXiFdIiIe3mnxMj3fNPUPLGo+F8phlk4l20=";
+> +    stripRoot = false;
+> +  };
+
+Could you use a archive.org to better help reproducibility?

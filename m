@@ -1,13 +1,13 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpt4all-bindings: init at version 3.2.1
-Date: Tue, 03 Mar 2026 10:06:49 +0000
-Message-ID: <340717.closed.1772532409@nixpkgs.nixlore.dev>
-In-Reply-To: <340717@nixpkgs.nixlore.dev>
-References: <340717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: allow passing in cargoDeps
+Date: Thu, 04 Jun 2026 18:54:29 +0000
+Message-ID: <340798.closed.1780599269@nixpkgs.nixlore.dev>
+In-Reply-To: <340798@nixpkgs.nixlore.dev>
+References: <340798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340717
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

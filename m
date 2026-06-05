@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npmHooks.npmInstallHook: resolve symlinks when copying node_modules
-Date: Thu, 30 Apr 2026 15:26:07 +0000
-Message-ID: <333759.c4353791051@nixpkgs.nixlore.dev>
-In-Reply-To: <333759@nixpkgs.nixlore.dev>
-References: <333759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: Support `system.nix` by default
+Date: Fri, 05 Jun 2026 16:34:46 +0000
+Message-ID: <333788.c4633552324@nixpkgs.nixlore.dev>
+In-Reply-To: <333788@nixpkgs.nixlore.dev>
+References: <333788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333759#issuecomment-4353791051
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333788#issuecomment-4633552324
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello all,
-
-I am manually removing files and directories in a `postInstall` hook like in here: https://github.com/NixOS/nixpkgs/pull/515092
-
-Is there a better way to achieve this nowadays ?
+I guess this can be closed now that https://github.com/NixOS/nixpkgs/pull/493229 has been merged? (Btw, thanks to those who worked on this feature!)

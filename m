@@ -1,15 +1,15 @@
-From: "micha4w" <micha4w@users.noreply.github.com>
+From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: Add rememberLastChoice option.
-Date: Fri, 17 Apr 2026 19:32:34 +0000
-Message-ID: <286672.c4270743280@nixpkgs.nixlore.dev>
-In-Reply-To: <286672@nixpkgs.nixlore.dev>
-References: <286672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squawk-chat: init at 0.2.3
+Date: Fri, 05 Jun 2026 04:26:46 +0000
+Message-ID: <286873.closed.1780633606@nixpkgs.nixlore.dev>
+In-Reply-To: <286873@nixpkgs.nixlore.dev>
+References: <286873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286672#issuecomment-4270743280
-X-GitHub-Login: micha4w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286873
+X-GitHub-Login: AnnoyingRain5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the discussed change and made a new PR here: #510984
+Closed without merging.

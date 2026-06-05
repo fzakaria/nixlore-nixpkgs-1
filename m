@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vintagestory: init at 1.20.11
-Date: Sat, 23 May 2026 19:19:09 +0000
-Message-ID: <414845.closed.1779563949@nixpkgs.nixlore.dev>
-In-Reply-To: <414845@nixpkgs.nixlore.dev>
-References: <414845@nixpkgs.nixlore.dev>
+Subject: Re: Feature Request: localized meta
+Date: Fri, 05 Jun 2026 07:16:50 +0000
+Message-ID: <414570.c4629117623@nixpkgs.nixlore.dev>
+In-Reply-To: <414570@nixpkgs.nixlore.dev>
+References: <414570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414845
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414570#issuecomment-4629117623
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Pandapip1 your french is on spot! :)

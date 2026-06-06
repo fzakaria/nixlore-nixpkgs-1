@@ -1,35 +1,25 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: remove usage of pname from all ruby projects, fix typo in coltrane, migrate html-proofer to by-name
-Date: Thu, 28 May 2026 21:41:11 +0000
-Message-ID: <413258.r4385002307@nixpkgs.nixlore.dev>
-In-Reply-To: <413258@nixpkgs.nixlore.dev>
-References: <413258@nixpkgs.nixlore.dev>
+Subject: Re: nixos/console: console font overriden by later boot process
+Date: Sat, 06 Jun 2026 19:59:19 +0000
+Message-ID: <413128.c4640208051@nixpkgs.nixlore.dev>
+In-Reply-To: <413128@nixpkgs.nixlore.dev>
+References: <413128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413258#pullrequestreview-4385002307
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413128#issuecomment-4640208051
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like removing these uses of `rec` but I hope that could be done without adding duplication. Can `bundlerApp` take a finalAttrs function like mkDerivation does, like this?
-
+It's not, I have just tested on NixOS 26.05 and nothing has changed.
+My workaround is still necessary:
 ```nix
-bundlerApp (final: {
-  pname = "fusuma";
-  exes = [ final.pname ];
-  # ...
-})
-```
+  # Workaround of NixOS/nixpkgs#413128
+  systemd.services.reload-systemd-vconsole-setup.serviceConfig.ExecStart =
+    lib.mkForce (pkgs.writeShellScript "reset-console" ''
+      until test -c /dev/dri/card1; do sleep 1; done
+      ${pkgs.systemd}/lib/systemd/systemd-vconsole-setup
+    '');
 
-If it doesn't, how about a let expression?
-
-```nix
-let
-  pname = "fusuma";
-in bundlerApp {
-  inherit pname;
-  exes = [ pname ];
-  # ...
-})
 ```

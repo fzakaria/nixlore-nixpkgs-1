@@ -1,15 +1,15 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fteqw: desktop file, tools, fteqtv, master server, & plugins missing
-Date: Thu, 04 Jun 2026 23:38:53 +0000
-Message-ID: <329805.c4626894411@nixpkgs.nixlore.dev>
-In-Reply-To: <329805@nixpkgs.nixlore.dev>
-References: <329805@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs CI is failling with "429 (Too Many Requests)."
+Date: Sat, 06 Jun 2026 18:29:43 +0000
+Message-ID: <329980.c4639976049@nixpkgs.nixlore.dev>
+In-Reply-To: <329980@nixpkgs.nixlore.dev>
+References: <329980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329805#issuecomment-4626894411
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329980#issuecomment-4639976049
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still not stale, but progress has slowed quite a bit due to large scale work projects. If anyone else wants to take a stab at it, go nuts. I'll continue this summer if not.
+This doesn't seem to be happening for Nixpkgs CI anymore.

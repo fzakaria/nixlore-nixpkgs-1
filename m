@@ -2,7 +2,7 @@ From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fluent-gtk-theme: let user choose icon
 Date: Sat, 06 Jun 2026 17:34:24 +0000
-Message-ID: <409043.closed.1780767264@nixpkgs.nixlore.dev>
+Message-ID: <409043.reopened.1780767264@nixpkgs.nixlore.dev>
 In-Reply-To: <409043@nixpkgs.nixlore.dev>
 References: <409043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

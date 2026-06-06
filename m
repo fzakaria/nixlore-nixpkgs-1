@@ -1,15 +1,15 @@
-From: "bahmrockk" <bahmrockk@users.noreply.github.com>
+From: "dghubble" <dghubble@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Settings/layout is re-ordered when building which causes the frontend to behave different than expected.
-Date: Tue, 28 Oct 2025 05:35:30 +0000
-Message-ID: <321803.c3454670072@nixpkgs.nixlore.dev>
-In-Reply-To: <321803@nixpkgs.nixlore.dev>
-References: <321803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow setting a name for Azure VHD images
+Date: Sat, 06 Jun 2026 14:29:31 +0000
+Message-ID: <321813.closed.1780756171@nixpkgs.nixlore.dev>
+In-Reply-To: <321813@nixpkgs.nixlore.dev>
+References: <321813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321803#issuecomment-3454670072
-X-GitHub-Login: bahmrockk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321813
+X-GitHub-Login: dghubble
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Peronia sorry can't help you, I didn't touch my config since then - and you're right, nested groups were not part of me fighting it :(
+Closed without merging.

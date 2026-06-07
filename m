@@ -1,28 +1,28 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thrive: init at 1.6.0
-Date: Sun, 07 Jun 2026 12:24:12 +0000
-Message-ID: <521762.rc3369337564@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 12:25:57 +0000
+Message-ID: <521762.rc3369339783@nixpkgs.nixlore.dev>
 In-Reply-To: <521762.patch.0b7fdf3ef062@nixpkgs.nixlore.dev>
 References: <521762@nixpkgs.nixlore.dev> <521762.patch.0b7fdf3ef062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r3369337564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r3369339783
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260607122412.pOslgAnZ0qjU-d5n0ELgXVkOu-vR9jBKx_AwXGP8-qU@z>
+Message-ID: <20260607122557.Gats6zi1UlbOBAwmTircQiwdgtn92-72O5eMRpbyUSA@z>
 
 > diff --git a/pkgs/by-name/th/thrive/package.nix b/pkgs/by-name/th/thrive/package.nix
 > @@ -0,0 +1,271 @@
 > [...]
-> +        cmake
-> +        python3
-> +      ]
-> +      ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +        autoPatchelfHook
-> +        writableTmpDirAsHomeHook
-> +      ]
-> +      ++ lib.optional stdenv.hostPlatform.isDarwin writableTmpDirAsHomeHook;
+> +          elements, and scientific inspiration from biology. The source project uses the Godot engine with C#.
+> +        '';
+> +        homepage = "https://revolutionarygamesstudio.com/";
+> +        changelog = "https://github.com/Revolutionary-Games/Thrive/releases/tag/v${finalAttrs.version}";
+> +        license = lib.licenses.gpl3Plus;
+> +        maintainers = with lib.maintainers; [ philocalyst ];
+> +        mainProgram = "thrive";
+> +        platforms = lib.platforms.all;
 
-Maybe we should just add it unconditionally?
+Seems too optimistic, especially since linux only supports x86_64 and aarch64. Maybe just list the supported platforms manually?

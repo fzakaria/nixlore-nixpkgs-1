@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fluent-gtk-theme: let user choose icon
-Date: Sat, 06 Jun 2026 17:34:24 +0000
-Message-ID: <409043.reopened.1780767264@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jun 2026 13:29:22 +0000
+Message-ID: <409043.r4445164383@nixpkgs.nixlore.dev>
 In-Reply-To: <409043@nixpkgs.nixlore.dev>
 References: <409043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409043
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/409043#pullrequestreview-4445164383
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

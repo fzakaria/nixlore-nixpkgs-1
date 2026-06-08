@@ -1,22 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thrive: init at 1.6.0
-Date: Sun, 07 Jun 2026 12:27:29 +0000
-Message-ID: <521762.r4445029346@nixpkgs.nixlore.dev>
-In-Reply-To: <521762@nixpkgs.nixlore.dev>
-References: <521762@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jun 2026 17:46:28 +0000
+Message-ID: <521762.rc3375247004@nixpkgs.nixlore.dev>
+In-Reply-To: <521762.rc3369301622@nixpkgs.nixlore.dev>
+References: <521762@nixpkgs.nixlore.dev> <521762.rc3369301622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#pullrequestreview-4445029346
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r3375247004
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260607122729.gMR9yI0HaQqkyqGekhleFihWYrsTZys_Ub_DPeJMrY4@z>
+Message-ID: <20260608174628.PqsSG7fmAF5r9e4dCXdJuqVBQ2GYtiAkGgeLNh9ihUg@z>
 
-Changes requested.
+> diff --git a/pkgs/by-name/th/thrive/package.nix b/pkgs/by-name/th/thrive/package.nix
+> @@ -0,0 +1,271 @@
+> [...]
+> +    if !stdenv.hostPlatform.isLinux then
+> +      ""
+> +    else if stdenv.hostPlatform.isx86_64 then
+> +      "x86_64"
+> +    else if stdenv.hostPlatform.isAarch64 then
+> +      "arm64"
+> +    else
+> +      throw "thrive: unsupported Linux architecture (${stdenv.hostPlatform.system})";
 
-Doesn't build on `x86_64-linux`
-```
-[ 97%] Linking CXX static library ../../bin/libgodot-cpp.linux.template_release.x86_64.a
-/nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/ar: invalid option -- 'e'
-```
+It is rather confusing, it WOULD be some variant of a linux system if it falls through -- but it's really the same.

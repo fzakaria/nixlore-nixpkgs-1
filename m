@@ -1,30 +1,22 @@
-From: "d3v2a" <d3v2a@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [25.05] Alt+Arrow suddenly changes TTY
-Date: Sat, 02 May 2026 17:30:34 +0000
-Message-ID: <422331.c4364353933@nixpkgs.nixlore.dev>
-In-Reply-To: <422331@nixpkgs.nixlore.dev>
-References: <422331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/backrest: init
+Date: Mon, 08 Jun 2026 07:21:49 +0000
+Message-ID: <422093.rc3371419908@nixpkgs.nixlore.dev>
+In-Reply-To: <422093.patch.69e0aad72ca0@nixpkgs.nixlore.dev>
+References: <422093@nixpkgs.nixlore.dev> <422093.patch.69e0aad72ca0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422331#issuecomment-4364353933
-X-GitHub-Login: d3v2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422093#discussion_r3371419908
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a fresh install without explicitly configuring the greeter, I encountered this issue.
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -32,6 +32,8 @@
+>  
+>  - [tlsrpt-reporter], an application suite to generate and deliver TLSRPT reports. Available as [services.tlsrpt](#opt-services.tlsrpt.enable).
+>  
+> +- [Backrest](https://github.com/garethgeorge/backrest), a web UI and orchestrator for restic backup. Available as [services.backrest](#opt-services.backrest.enable).
 
-Once I configured the greeter, even setting it to the same default value, the problem went away.
-
-This suggests the issue is not with the greeter itself, but with how LightDM behaves when the greeter is left at its implicit default vs. being explicitly declared in the configuration.
-
-```nix
-services.xserver.displayManager = {
-  lightdm = {
-    enable = true;
-    greeters = {
-      gtk.enable = true;
-    };
-  };
-};
-```
+Should now be in 26.05. (New modules are allowed to be backported)

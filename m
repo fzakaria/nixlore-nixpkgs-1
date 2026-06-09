@@ -1,20 +1,17 @@
-From: "spike314" <spike314@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: STM32CubeProgrammer
-Date: Mon, 01 Jun 2026 13:07:40 +0000
-Message-ID: <355181.c4592866892@nixpkgs.nixlore.dev>
-In-Reply-To: <355181@nixpkgs.nixlore.dev>
-References: <355181@nixpkgs.nixlore.dev>
+Subject: Re: DHCP on network bridges
+Date: Tue, 09 Jun 2026 14:19:57 +0000
+Message-ID: <355450.c4660717314@nixpkgs.nixlore.dev>
+In-Reply-To: <355450@nixpkgs.nixlore.dev>
+References: <355450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355181#issuecomment-4592866892
-X-GitHub-Login: spike314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355450#issuecomment-4660717314
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know it has been a while, but I needed to use the CLI, so I threw opencode at it. 
- The CLI tool is working on my machine (Nixos 26.05) using the code on my github here:
-  https://github.com/spike314/stm32cubeprogrammer.nix
+just because there is a workaround does not mean it is fixed :D
 
-I don't use J-link, so I didn't look at that issue raised in the pull request.
-I checked ST Micro website and STM32CubeProgrammer version 2.21.0 is still current, so that is nice.
+what we could do is, add an assertion that if it detects dhcp is tryed to be done on a bridge interface in this setup -> error and point to this issue 🤔

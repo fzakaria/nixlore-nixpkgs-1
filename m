@@ -1,15 +1,15 @@
-From: "tembleking" <tembleking@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chart-doc-gen: init at 0.5.0
-Date: Fri, 22 May 2026 09:59:23 +0000
-Message-ID: <414240.c4517673025@nixpkgs.nixlore.dev>
-In-Reply-To: <414240@nixpkgs.nixlore.dev>
-References: <414240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
+Date: Wed, 10 Jun 2026 01:06:39 +0000
+Message-ID: <414522.c4665528901@nixpkgs.nixlore.dev>
+In-Reply-To: <414522@nixpkgs.nixlore.dev>
+References: <414522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414240#issuecomment-4517673025
-X-GitHub-Login: tembleking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414522#issuecomment-4665528901
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched to `finalAttrs` and squashed into a single commit (a817a19).
+see #513849

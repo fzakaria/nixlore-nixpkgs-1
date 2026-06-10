@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] inngest: init at 1.11.13
-Date: Wed, 10 Jun 2026 01:06:45 +0000
-Message-ID: <414522.reopened.1781053605@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jun 2026 01:06:52 +0000
+Message-ID: <414522.closed.1781053612@nixpkgs.nixlore.dev>
 In-Reply-To: <414522@nixpkgs.nixlore.dev>
 References: <414522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

@@ -1,18 +1,31 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thrive: init at 1.6.0
-Date: Tue, 09 Jun 2026 03:16:01 +0000
-Message-ID: <521762.c4655689020@nixpkgs.nixlore.dev>
-In-Reply-To: <521762@nixpkgs.nixlore.dev>
-References: <521762@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jun 2026 17:03:23 +0000
+Message-ID: <521762.rc3397732459@nixpkgs.nixlore.dev>
+In-Reply-To: <521762.patch.0b7fdf3ef062@nixpkgs.nixlore.dev>
+References: <521762@nixpkgs.nixlore.dev> <521762.patch.0b7fdf3ef062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#issuecomment-4655689020
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r3397732459
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260609031601.vV_j8A5aDRx6YPqbxGcVRxBktmxwvFJ2W_4GLj6aT6M@z>
+Message-ID: <20260611170323.9KvBsygBlzTJyOxduTfXcmU2FwVzyqG5igQwPCrWsdI@z>
 
-Had some issues getting startup through, but it got through -- it'll complain about not finding libraries but ultimately *seems* to get everything together and works fine :)
+> diff --git a/pkgs/by-name/th/thrive/package.nix b/pkgs/by-name/th/thrive/package.nix
+> @@ -0,0 +1,285 @@
+> [...]
+> +        writableTmpDirAsHomeHook
+> +      ]
+> +      ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +        autoPatchelfHook
+> +      ];
+> +
+> +      buildInputs = lib.optionals stdenv.hostPlatform.isLinux (
+> +        map lib.getLib [
 
-Think the linux issue was just me making the lld patch darwin-specific -- but please let me know if you face more errors.
+This shouldn't be necessary (btw, I find it surprising that there are no `buildInputs` for darwin)
+```suggestion
+        [
+```

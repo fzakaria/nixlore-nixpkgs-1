@@ -1,15 +1,15 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlux: init at 0.1.8
-Date: Tue, 09 Jun 2026 15:44:20 +0000
-Message-ID: <420004.closed.1781019860@nixpkgs.nixlore.dev>
-In-Reply-To: <420004@nixpkgs.nixlore.dev>
-References: <420004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib/systems: move kernel configuration out of the platform structure
+Date: Thu, 11 Jun 2026 00:01:34 +0000
+Message-ID: <419895.c4675852147@nixpkgs.nixlore.dev>
+In-Reply-To: <419895@nixpkgs.nixlore.dev>
+References: <419895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420004
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419895#issuecomment-4675852147
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+These commits have been merged in the linked PRs.

@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/console: console font overriden by later boot process
-Date: Sat, 06 Jun 2026 19:59:32 +0000
-Message-ID: <413128.reopened.1780775972@nixpkgs.nixlore.dev>
-In-Reply-To: <413128@nixpkgs.nixlore.dev>
-References: <413128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-user-stars: init at 0-unstable-2021-11-15
+Date: Thu, 11 Jun 2026 21:12:59 +0000
+Message-ID: <413191.rc3399212361@nixpkgs.nixlore.dev>
+In-Reply-To: <413191.rc3138412176@nixpkgs.nixlore.dev>
+References: <413191@nixpkgs.nixlore.dev> <413191.rc3138412176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413128
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413191#discussion_r3399212361
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/gh/gh-user-stars/package.nix b/pkgs/by-name/gh/gh-user-stars/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "korosuke613";
+> +    repo = "gh-user-stars";
+> +    rev = "1829ccdb28159e4924a22e533a5d8b81698dc218";
+> +    hash = "sha256-lXuoBbxd6bViMXpSiDxOoGuLCzrk2YmRotIBjKxmWrA=";
+> +  };
+> +
+> +  propagatedBuildInput = with pkgs; [
+
+Made the change. I hope that's what you meant :)

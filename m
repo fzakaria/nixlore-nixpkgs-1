@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: termshark doesn't use dumpcap wrapper from wireshark module (?)
-Date: Thu, 30 Apr 2026 06:21:28 +0000
-Message-ID: <322121.closed.1777530088@nixpkgs.nixlore.dev>
-In-Reply-To: <322121@nixpkgs.nixlore.dev>
-References: <322121@nixpkgs.nixlore.dev>
+Subject: Re: The Odin compiler is broken
+Date: Sun, 14 Jun 2026 07:14:42 +0000
+Message-ID: <322444.closed.1781421282@nixpkgs.nixlore.dev>
+In-Reply-To: <322444@nixpkgs.nixlore.dev>
+References: <322444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322121
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322444
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

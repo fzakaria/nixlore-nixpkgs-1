@@ -1,39 +1,39 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.proxmox-sdk: init at 0.0.15; python3Packages.netbox-sdk: init at 0.0.13; python3Packages.proxbox-api: init at 0.0.23.post2; netboxPlugins.netbox-proxbox: init at 0.0.27
-Date: Wed, 10 Jun 2026 21:22:08 +0000
-Message-ID: <374518.c4674657256@nixpkgs.nixlore.dev>
-In-Reply-To: <374518@nixpkgs.nixlore.dev>
-References: <374518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-diode: init at 1.19.2
+Date: Sun, 14 Jun 2026 00:06:25 +0000
+Message-ID: <374361.c4700175031@nixpkgs.nixlore.dev>
+In-Reply-To: <374361@nixpkgs.nixlore.dev>
+References: <374361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374518#issuecomment-4674657256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374361#issuecomment-4700175031
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e4d85fb`](https://github.com/Defelo/nixpkgs-review-gha/commit/e4d85fb8b5a01c682542fa455775fee7804edfb0))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-Command: `nixpkgs-review pr 374518`
-Commit: [`84087d7b1b2593124a63d74ef81f45d5a835d7d1`](https://github.com/NixOS/nixpkgs/commit/84087d7b1b2593124a63d74ef81f45d5a835d7d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84087d7b1b2593124a63d74ef81f45d5a835d7d1..pull/374518/head))
-Merge: [`e4c889562cad0446f0bd8258dcd7ad125c171268`](https://github.com/NixOS/nixpkgs/commit/e4c889562cad0446f0bd8258dcd7ad125c171268)
+Command: `nixpkgs-review pr 374361`
+Commit: [`88988c44ea79b135b3bcd6e64c0a29b170f106ed`](https://github.com/NixOS/nixpkgs/commit/88988c44ea79b135b3bcd6e64c0a29b170f106ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/88988c44ea79b135b3bcd6e64c0a29b170f106ed..pull/374361/head))
+Merge: [`0b0a63eaedc241a58eec533456f1f8c1108aec2e`](https://github.com/NixOS/nixpkgs/commit/0b0a63eaedc241a58eec533456f1f8c1108aec2e)
 
 Triggered by @felbinger (26925347)
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/27306691813/attempts/1
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/27482809067/attempts/2
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- netboxPlugins.netbox-proxbox
+- netboxPlugins.netbox-diode-plugin
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- netboxPlugins.netbox-proxbox
+- netboxPlugins.netbox-diode-plugin
 
 ---
 ### `x86_64-darwin`

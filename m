@@ -1,15 +1,21 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "niveK77pur" <niveK77pur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: services.netbox.plugins
-Date: Wed, 27 May 2026 17:16:02 +0000
-Message-ID: <261522.c4556857862@nixpkgs.nixlore.dev>
-In-Reply-To: <261522@nixpkgs.nixlore.dev>
-References: <261522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] supernote-tool: init at 0.4.3; pythonPackages.potracer: init at 0.0.4
+Date: Sun, 14 Jun 2026 18:05:49 +0000
+Message-ID: <261311.c4702593048@nixpkgs.nixlore.dev>
+In-Reply-To: <261311@nixpkgs.nixlore.dev>
+References: <261311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261522#issuecomment-4556857862
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261311#issuecomment-4702593048
+X-GitHub-Login: niveK77pur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right, interoperability between different plugins isn't being tested in the NetBox community. Assertions seam to be too strict for this. Could we develop an integration test to validate plugin compatibility? Most fatal errors happen during database migration, so checking these should catch the majority of issues.
+Hello, just wanted to mention that packaging the currently latest version of 0.7.1 is basically the same as what was proposed for 0.4.3 in this PR! I managed to use `build-system` as opposed to `nativeBuildInputs` for what it's worth (I am no expert with python packaging, I picked this up from [an article online](https://wolfgirl.dev/blog/2025-05-15-packaging-multiple-dependent-python-modules-using-hatch-nix/))
+
+I currently keep the supernote-tool packaging in my nixos configuration: https://github.com/niveK77pur/nixos/commit/0ce80e22aae4a01efc4d88b297f98bd83d0adc29
+
+potrace packaging is taken verbatim from this PR.
+
+@Feyorsh already proposed to open a new PR? I could also try opening a new one to supersede this one?

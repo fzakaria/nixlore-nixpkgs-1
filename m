@@ -1,15 +1,18 @@
-From: "JeffersonBledsoe" <JeffersonBledsoe@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `tensoflow-bin: unsupported configuration: x86_64-darwin_312` / `beets-2.0.0` evaluation error
-Date: Fri, 01 May 2026 13:54:07 +0000
-Message-ID: <356030.closed.1777643647@nixpkgs.nixlore.dev>
-In-Reply-To: <356030@nixpkgs.nixlore.dev>
-References: <356030@nixpkgs.nixlore.dev>
+Subject: Re: Replacing ofBorg with GitHub Actions
+Date: Tue, 16 Jun 2026 19:55:08 +0000
+Message-ID: <355847.c4722872086@nixpkgs.nixlore.dev>
+In-Reply-To: <355847@nixpkgs.nixlore.dev>
+References: <355847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356030
-X-GitHub-Login: JeffersonBledsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-4722872086
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+
+> * (Optional) Rebuilding selected packages for Linux/macOS.
+
+This idea is somewhat resurrected in #506749

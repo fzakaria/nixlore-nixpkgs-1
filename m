@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "behoof4mind" <behoof4mind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.python3Packages.twisted: fix build
-Date: Mon, 13 Apr 2026 17:25:09 +0000
-Message-ID: <331793.closed.1776101109@nixpkgs.nixlore.dev>
-In-Reply-To: <331793@nixpkgs.nixlore.dev>
-References: <331793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubectl-sniff:init at 1.6.2
+Date: Wed, 17 Jun 2026 19:32:22 +0000
+Message-ID: <331587.closed.1781724742@nixpkgs.nixlore.dev>
+In-Reply-To: <331587@nixpkgs.nixlore.dev>
+References: <331587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331793
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331587
+X-GitHub-Login: behoof4mind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

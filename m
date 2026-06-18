@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "parnavh" <parnavh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: libsForQt5.qtwebengine.out
-Date: Thu, 30 Apr 2026 23:45:02 +0000
-Message-ID: <393832.closed.1777592702@nixpkgs.nixlore.dev>
-In-Reply-To: <393832@nixpkgs.nixlore.dev>
-References: <393832@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zitadel: initialization requires admin credentials to create database/role
+Date: Thu, 18 Jun 2026 14:38:56 +0000
+Message-ID: <393873.c4743069465@nixpkgs.nixlore.dev>
+In-Reply-To: <393873@nixpkgs.nixlore.dev>
+References: <393873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393832
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393873#issuecomment-4743069465
+X-GitHub-Login: parnavh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I tried to specify the start command in my pull req. Does it look good? Haven't heard back from anyone regarding the same. New to nixpkgs so idk if I'm supposed to be tagging someone since there are no maintainers for zitadel

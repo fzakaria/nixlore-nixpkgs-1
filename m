@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] selenium-manager: 4.40.0 -> 4.47.0
-Date: Thu, 14 May 2026 10:51:24 +0000
-Message-ID: <394073.c4450018362@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 20:05:51 +0000
+Message-ID: <394073.c4745719590@nixpkgs.nixlore.dev>
 In-Reply-To: <394073@nixpkgs.nixlore.dev>
 References: <394073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394073#issuecomment-4450018362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394073#issuecomment-4745719590
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,19 +31,20 @@ meta.homepage for selenium-manager is: https://github.com/SeleniumHQ/selenium
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.44.0 with grep in /nix/store/qbf80611jw74x7cgghy9fmwjx0nahy93-selenium-manager-4.44.0
-- found 4.44.0 in filename of file in /nix/store/qbf80611jw74x7cgghy9fmwjx0nahy93-selenium-manager-4.44.0
+- found 4.45.0 with grep in /nix/store/7wb78mv1i3n5yd85f6fhw91ygxzgkzb5-selenium-manager-4.45.0
+- found 4.45.0 in filename of file in /nix/store/7wb78mv1i3n5yd85f6fhw91ygxzgkzb5-selenium-manager-4.45.0
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-3458 total rebuild path(s)
+3557 total rebuild path(s)
 
-3458 package rebuild(s)
+3557 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
+adscan
 aider-chat
 aider-chat-full
 aider-chat-with-bedrock
@@ -92,14 +93,13 @@ datatrove
 dbx
 deeptools
 deja-dup
-devpi-client
 ```
 **Instructions to test this update** (click to expand)
 ---
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/qbf80611jw74x7cgghy9fmwjx0nahy93-selenium-manager-4.44.0 \
+nix-store -r /nix/store/7wb78mv1i3n5yd85f6fhw91ygxzgkzb5-selenium-manager-4.45.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -111,16 +111,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A selenium-manager https://github.com/r-ryantm/nixpkgs/archive/e50deec443d037c63e1d56a1758f70007c6bc1f8.tar.gz
+nix-build -A selenium-manager https://github.com/r-ryantm/nixpkgs/archive/ad717e29589afd4701415c8741b4cd4e742e4d3e.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/e50deec443d037c63e1d56a1758f70007c6bc1f8#selenium-manager
+nix build github:r-ryantm/nixpkgs/ad717e29589afd4701415c8741b4cd4e742e4d3e#selenium-manager
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/qbf80611jw74x7cgghy9fmwjx0nahy93-selenium-manager-4.44.0
-ls -la /nix/store/qbf80611jw74x7cgghy9fmwjx0nahy93-selenium-manager-4.44.0/bin
+ls -la /nix/store/7wb78mv1i3n5yd85f6fhw91ygxzgkzb5-selenium-manager-4.45.0
+ls -la /nix/store/7wb78mv1i3n5yd85f6fhw91ygxzgkzb5-selenium-manager-4.45.0/bin
 ```
 ---
 

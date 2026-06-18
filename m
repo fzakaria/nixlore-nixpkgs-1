@@ -1,15 +1,17 @@
-From: "uwekamper" <uwekamper@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: crun-krun
-Date: Thu, 09 Apr 2026 10:16:24 +0000
-Message-ID: <358585.c4213366597@nixpkgs.nixlore.dev>
-In-Reply-To: <358585@nixpkgs.nixlore.dev>
-References: <358585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textblob: add reason for disabled checks
+Date: Thu, 18 Jun 2026 14:56:59 +0000
+Message-ID: <358687.r4526067819@nixpkgs.nixlore.dev>
+In-Reply-To: <358687@nixpkgs.nixlore.dev>
+References: <358687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358585#issuecomment-4213366597
-X-GitHub-Login: uwekamper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358687#pullrequestreview-4526067819
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TerrorJack nice!
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchFromBitBucket: deprecate sha256 attribute
-Date: Thu, 22 Jan 2026 10:21:09 +0000
-Message-ID: <326028.c3783619010@nixpkgs.nixlore.dev>
-In-Reply-To: <326028@nixpkgs.nixlore.dev>
-References: <326028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove .envrc
+Date: Fri, 19 Jun 2026 03:44:42 +0000
+Message-ID: <325793.c4748317763@nixpkgs.nixlore.dev>
+In-Reply-To: <325793@nixpkgs.nixlore.dev>
+References: <325793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326028#issuecomment-3783619010
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#issuecomment-4748317763
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-why was this closed?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/tree-sitter-manager-flake-flake-for-tree-sitter-manager-nvim/78318/10

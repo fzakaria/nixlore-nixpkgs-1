@@ -1,15 +1,17 @@
-From: "cyrneko" <cyrneko@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-desktop login is broken
-Date: Wed, 17 Jun 2026 09:51:12 +0000
-Message-ID: <344911.c4728387948@nixpkgs.nixlore.dev>
-In-Reply-To: <344911@nixpkgs.nixlore.dev>
-References: <344911@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nixos/maybe-finance
+Date: Fri, 19 Jun 2026 07:11:26 +0000
+Message-ID: <344591.c4749320501@nixpkgs.nixlore.dev>
+In-Reply-To: <344591@nixpkgs.nixlore.dev>
+References: <344591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344911#issuecomment-4728387948
-X-GitHub-Login: cyrneko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344591#issuecomment-4749320501
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record, the workaround y'all are looking for is running `systemctl --user restart xdg-desktop-portal.service` once after every login. I'm still investigating why portals are broken in this way exactly in #532476 but for the time being this works.
+If anyone is still subbed to this Issue: @pjrm has gotten the `sure` package https://github.com/NixOS/nixpkgs/pull/506299 implemented and we've been working on a nixos module now: https://github.com/NixOS/nixpkgs/pull/532586
+
+Looking for suggestions / approvals 👍

@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraforming: update all gems to latest versions
-Date: Thu, 14 May 2026 19:03:35 +0000
-Message-ID: <423625.merged.1778785415@nixpkgs.nixlore.dev>
-In-Reply-To: <423625@nixpkgs.nixlore.dev>
-References: <423625@nixpkgs.nixlore.dev>
+Subject: Re: musescore: hang on start screen
+Date: Sat, 20 Jun 2026 11:34:09 +0000
+Message-ID: <423577.c4757574279@nixpkgs.nixlore.dev>
+In-Reply-To: <423577@nixpkgs.nixlore.dev>
+References: <423577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423625
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/423577#issuecomment-4757574279
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3b6aa58056fffe72a3a57a5f4302c5d270854db.
+(Edit: removed stack trace as reported elsewhere) Possibly related crash: https://github.com/NixOS/nixpkgs/issues/526825 / upstream issue: https://github.com/musescore/MuseScore/issues/33015 fix: https://github.com/NixOS/nixpkgs/pull/527918

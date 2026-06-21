@@ -1,27 +1,15 @@
-From: "Kernald" <Kernald@users.noreply.github.com>
+From: "arashgmn" <arashgmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `xdg-desktop-portal.service` started without required environment variables on login
-Date: Mon, 16 Mar 2026 07:14:03 +0000
-Message-ID: <279434.c4065585702@nixpkgs.nixlore.dev>
-In-Reply-To: <279434@nixpkgs.nixlore.dev>
-References: <279434@nixpkgs.nixlore.dev>
+Subject: Re: wpsoffice: bold text rendering issue due to incompatiblility with newer freetype
+Date: Sun, 21 Jun 2026 01:36:42 +0000
+Message-ID: <279314.c4760564593@nixpkgs.nixlore.dev>
+In-Reply-To: <279314@nixpkgs.nixlore.dev>
+References: <279314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279434#issuecomment-4065585702
-X-GitHub-Login: Kernald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279314#issuecomment-4760564593
+X-GitHub-Login: arashgmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a way to automatically restart that service after a session starts:
-
-```
-  systemd.user.services.xdg-desktop-portal-restart = {
-    description = "Restart xdg-desktop-portal after graphical session";
-    wantedBy = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" "xdg-desktop-portal.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.systemd}/bin/systemctl --user restart xdg-desktop-portal.service";
-    };
-  };
-```
+The solution suggested [here](https://slackalaxy.com/2024/08/10/wps-office-bold-fonts-problems/) worked for me.

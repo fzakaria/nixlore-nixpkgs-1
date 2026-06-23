@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "badele" <badele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add linkwarden
-Date: Fri, 27 Mar 2026 00:23:04 +0000
-Message-ID: <297619.closed.1774570984@nixpkgs.nixlore.dev>
-In-Reply-To: <297619@nixpkgs.nixlore.dev>
-References: <297619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diagon: init at 1.1.158
+Date: Tue, 23 Jun 2026 09:38:44 +0000
+Message-ID: <297736.c4777840791@nixpkgs.nixlore.dev>
+In-Reply-To: <297736@nixpkgs.nixlore.dev>
+References: <297736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297736#issuecomment-4777840791
+X-GitHub-Login: badele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What is preventing this PR from being merged ?

@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Wed, 24 Jun 2026 05:24:02 +0000
-Message-ID: <371092.closed.1782278642@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 05:24:03 +0000
+Message-ID: <371092.reopened.1782278643@nixpkgs.nixlore.dev>
 In-Reply-To: <371092@nixpkgs.nixlore.dev>
 References: <371092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

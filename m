@@ -1,15 +1,15 @@
-From: "chopper2000uk" <chopper2000uk@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/opensnitch: add FwOptions.ConfigPath option
-Date: Thu, 11 Jun 2026 11:58:24 +0000
-Message-ID: <418776.closed.1781179104@nixpkgs.nixlore.dev>
-In-Reply-To: <418776@nixpkgs.nixlore.dev>
-References: <418776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitfocus-companion: init at 4.3.4
+Date: Wed, 24 Jun 2026 12:50:25 +0000
+Message-ID: <418848.c4789463901@nixpkgs.nixlore.dev>
+In-Reply-To: <418848@nixpkgs.nixlore.dev>
+References: <418848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/418776
-X-GitHub-Login: chopper2000uk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#issuecomment-4789463901
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks all!

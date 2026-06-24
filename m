@@ -1,17 +1,22 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden-desktop: Biometric login not supported
-Date: Mon, 11 May 2026 23:20:37 +0000
-Message-ID: <371479.c4425938968@nixpkgs.nixlore.dev>
-In-Reply-To: <371479@nixpkgs.nixlore.dev>
-References: <371479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
+Date: Wed, 24 Jun 2026 05:17:52 +0000
+Message-ID: <371092.r4559281477@nixpkgs.nixlore.dev>
+In-Reply-To: <371092@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371479#issuecomment-4425938968
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#pullrequestreview-4559281477
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `~/.mozilla` must already exist before opening bitwarden-desktop, so that bitwarden-desktop can pass it's check to automatically install the native-messaging-hosts file. See code bitwarden code [here](https://github.com/bitwarden/clients/blob/c6169432bb1c157a6ca67ed3c8d40406c0d4bc73/apps/desktop/src/main/native-messaging.main.ts#L183-L210) (it's still the same in main but a little less clear).
-
-I can confirm.  This was supposed to be fixed by https://github.com/NixOS/nixpkgs/pull/425477, but it's actually not, see also https://github.com/NixOS/nixpkgs/issues/347350#issuecomment-4313149990.
+The PR's base branch is set to `staging-nixos`, but 1520 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto dd4c7b49b6afbf128117d0a959bbcc8919eec4ec 2d05f94a89f613a27e037be2595b740aeb145a9b
+  git push --force-with-lease
+  ```

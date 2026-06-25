@@ -1,15 +1,15 @@
-From: "half-duplex" <half-duplex@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow Qt 5 and Qt 6 to coexist
-Date: Mon, 18 May 2026 19:39:35 +0000
-Message-ID: <357619.c4481352051@nixpkgs.nixlore.dev>
-In-Reply-To: <357619@nixpkgs.nixlore.dev>
-References: <357619@nixpkgs.nixlore.dev>
+Subject: Re: Clevis does not decrypt non-root partitions using TPM2 at boot
+Date: Thu, 25 Jun 2026 02:03:35 +0000
+Message-ID: <357755.c4795182671@nixpkgs.nixlore.dev>
+In-Reply-To: <357755@nixpkgs.nixlore.dev>
+References: <357755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357619#issuecomment-4481352051
-X-GitHub-Login: half-duplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357755#issuecomment-4795182671
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is currently making [scopy](https://github.com/analogdevicesinc/scopy) packaging difficult
+Have you tried lanzaboote ?

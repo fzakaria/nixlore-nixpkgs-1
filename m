@@ -1,37 +1,27 @@
-From: "CaueAnjos" <CaueAnjos@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross compiling dotnet does not work
-Date: Sat, 23 May 2026 19:23:38 +0000
-Message-ID: <291773.c4526316841@nixpkgs.nixlore.dev>
-In-Reply-To: <291773@nixpkgs.nixlore.dev>
-References: <291773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolved: drop !UNAVAIL=return
+Date: Thu, 25 Jun 2026 16:49:57 +0000
+Message-ID: <291821.c4802080011@nixpkgs.nixlore.dev>
+In-Reply-To: <291821@nixpkgs.nixlore.dev>
+References: <291821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291773#issuecomment-4526316841
-X-GitHub-Login: CaueAnjos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291821#issuecomment-4802080011
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.NET cross-compilation for Windows feels incomplete. I recently tried cross-compiling a .NET package for Windows. Since .NET itself has good Windows cross-compilation support, I expected this to work more smoothly in Nix.
+I was curious (I don't actually use systemd-resolved for various reasons) and did some digging here: `[tryagain=continue]` tries the _next_ resolver, it doesn't try _retry_.
 
-I managed to get it working, but only with a hacky override:
+This "fix" likely "works" in this case because the fallback `dns` module queries the server configured in `/etc/resolv.conf`. If everything is configured correctly, this will be systemd-resolved's stub resolver. Literally:
 
-```nix id="f3m2k1"
-dotnetPkgWin = let
-  winPkgs = pkgs.pkgsCross.mingwW64;
-in
-  winPkgs.callPackage ./dotnetPkg.nix {
-    inherit (pkgs) dotnetCorePackages buildDotnetModule;
-  };
-```
+> Oh, resolved is overloaded? Let's make our query again with no backoff using a more expensive mechanism (DNS over UDP).
 
-`dotnetPkg.nix` is just a regular `buildDotnetModule`.
+It likely works because the kernel is queuing the UDP packet. But adding more (kernel level!) queues is rarely the right solution.
 
-From what I understand, `dotnetCorePackages` and `buildDotnetModule` are still coming from the host platform instead of the target platform. Is this expected? Am I doing something wrong?
+The `nss-resolve(8)` man page recommends `[!UNAVAIL=return]` because systemd-resolved:
 
-Another thing I noticed: the generated wrapper uses Bash, but Bash is not normally available on Windows. That makes me wonder how Windows support is supposed to work long-term. The package build itself seems solvable, but the wrapper side looks harder. Wouldn’t it make more sense to generate `.bat` wrappers for Windows targets?
-
-I also tried `x86_64-windows`, with similar results.
-
-Related Discourse thread:
-[NixOS Discourse thread](https://discourse.nixos.org/t/net-cross-compilation-for-windows/77739?utm_source=chatgpt.com)
+1. Checks /etc/hosts (no need for the `files` module).
+2. Does upstream DNS queries (no need for the `dns` module).
+3. Performs any required mDNS queries (no need for any mdns/avahi modules).

@@ -1,20 +1,31 @@
 From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/checkmk-agent: init module, checkmk-agent: init at 2.5.0
-Date: Fri, 26 Jun 2026 09:17:31 +0000
-Message-ID: <399463.c4808204437@nixpkgs.nixlore.dev>
-In-Reply-To: <399463@nixpkgs.nixlore.dev>
-References: <399463@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 09:23:24 +0000
+Message-ID: <399463.rc3480410582@nixpkgs.nixlore.dev>
+In-Reply-To: <399463.rc2807342954@nixpkgs.nixlore.dev>
+References: <399463@nixpkgs.nixlore.dev> <399463.rc2807342954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#issuecomment-4808204437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#discussion_r3480410582
 X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is there a reason you extract it from the RPM?
-> 
-> We mainly have RockyLinux hosts monitored by CheckMK and wanted to ensure parity with their agents. The initial rpm source was also our own CheckMK instance and not upstream (to enable agent bakery integrations, however we don't have a license due to other issues yet).
+> diff --git a/pkgs/by-name/ch/checkmk-agent/package.nix b/pkgs/by-name/ch/checkmk-agent/package.nix
+> @@ -0,0 +1,233 @@
+> [...]
+> +  major = "2.4.0p12";
+> +  patch = "-1";
+> +  version = major + patch;
+> +
+> +  # generate commands to copy all binaries from `packages` into `out`
+> +  copyBinaries = (
+> +    packages: out:
+> +    lib.strings.concatMapStringsSep "\n" (p: ''cp ${lib.attrsets.getBin p}/* "${out}"'') packages
 
-I have built a version building the agent from source, see [this](https://git.zib.de/hpc-s-public/checkmk-agent.nix/-/blob/3eafe11bfa05b8aa206997fbfc9f10f59c0714c9/package-rust.nix) commit. I still need to test, once done I will update this PR.
-Furthermore, I would need input whether we want multiple versions at once in nixpkgs. As of 26.06.2026 there are the following versions available for download on the official website: `2.5.0p7`, `2.4.0p32`, `2.3.0p48`, `2.2.0p47`, `2.1.0p49`, `2.0.0p39` where sometimes old versions get updates (in case of CVE's for example).
+I want to propose a different solution, in the package build we set ` wrapProgram $out/bin/check_mk_agent \
+      --set MK_LIBDIR ${toString lib_dir}`, I propose to set `MK_LIBDIR` to e.g. `/var/lib/cmk-agent/plugins` (or in etc) and handle installing plugins inside the module. This would probably be better for rebuilds of the package itself, as changing the plugins would not need a rebuild of the entire package.
+Any thoughts on this approach?
+
+P.S the version built from source now symlinks `p/{*,bin/*}`

@@ -1,12 +1,12 @@
 From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/checkmk-agent: init module, checkmk-agent: init at 2.5.0
-Date: Fri, 26 Jun 2026 09:23:24 +0000
-Message-ID: <399463.rc3480410582@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 09:28:42 +0000
+Message-ID: <399463.rc3480438153@nixpkgs.nixlore.dev>
 In-Reply-To: <399463.rc2807342954@nixpkgs.nixlore.dev>
 References: <399463@nixpkgs.nixlore.dev> <399463.rc2807342954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#discussion_r3480410582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463#discussion_r3480438153
 X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    packages: out:
 > +    lib.strings.concatMapStringsSep "\n" (p: ''cp ${lib.attrsets.getBin p}/* "${out}"'') packages
 
-I want to propose a different solution, in the package build we set ` wrapProgram $out/bin/check_mk_agent \
-      --set MK_LIBDIR ${toString lib_dir}`, I propose to set `MK_LIBDIR` to e.g. `/var/lib/cmk-agent/plugins` (or in etc) and handle installing plugins inside the module. This would probably be better for rebuilds of the package itself, as changing the plugins would not need a rebuild of the entire package.
-Any thoughts on this approach?
+> Above comment is in response to helping me with it (thanks again!) - I agree this is could be better. There's a flake [here](https://github.com/BenediktSeidl/nixos-check_mk_agent-overlay) that just uses `enableSmartPlugin = true;` which would be far nicer, but, it's old and I have no idea if it still works. Some documentation or examples of how to add plugins and local checks would definitely be useful.
 
-P.S the version built from source now symlinks `p/{*,bin/*}`
+I would not package all available plugins separately as the module options are already quite plentiful. My use case does not need any plugins, thus I would not be interested in supporting all plugins.
+Would adding some documentation help?

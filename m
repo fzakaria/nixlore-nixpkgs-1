@@ -1,25 +1,17 @@
 From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Tracking Issue] Sunset scripted initrd and scripted networking
-Date: Fri, 26 Jun 2026 06:33:39 +0000
-Message-ID: <287308.c4806963274@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 07:33:46 +0000
+Message-ID: <287308.c4807337490@nixpkgs.nixlore.dev>
 In-Reply-To: <287308@nixpkgs.nixlore.dev>
 References: <287308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287308#issuecomment-4806963274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287308#issuecomment-4807337490
 X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The discussions at the sprint indicated everyone being happy to maintain `networking.*` as an abstraction. Are you saying `networking.*` should be removed completely? I guess that would be an option as well.
+Also: maybe not having an abstraction is absolutely fine. It does reduce a ton of work if deemed superfluous / a non-goal. It will hide our progress regarding being ready to get rid of scripted networking, though. My estimation is still that we'll need that time to move off it - it just won't be visible. Maybe we need more voices on this to make a decision.
 
-I think there is a place for this kind of abstraction - without having to go overboard with it, to help people bootstrap on / get into NixOS without having to initially decide which network stack to go to and then have the ability for a graceful migration and leveraging the full power of their committed stack when they want to. In my experience this can layer nicely if we don't overcomplicate it.
-
-> > > Are there still plans to remove scripted networking?
-> 
-> > At least the backend.
-> 
-> I think my opinion might have changed a bit in the last year. 🤔
-
-I'm not sure what this means. :)
+@MarcelCoding any input from your side as you started the work on the ifstate module?

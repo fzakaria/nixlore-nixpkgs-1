@@ -2,14 +2,14 @@ From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] cups3: init
 Date: Sun, 28 Jun 2026 21:48:56 +0000
-Message-ID: <313745.c4827496549@nixpkgs.nixlore.dev>
+Message-ID: <313745.closed.1782683336@nixpkgs.nixlore.dev>
 In-Reply-To: <313745@nixpkgs.nixlore.dev>
 References: <313745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313745#issuecomment-4827496549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313745
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Abandoned; if someone would like to fork off of this they should feel welcome to do do.
+Closed without merging.

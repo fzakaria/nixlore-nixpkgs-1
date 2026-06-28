@@ -1,15 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-disk: init 2.3.2
-Date: Thu, 09 Apr 2026 07:57:55 +0000
-Message-ID: <382799.closed.1775721475@nixpkgs.nixlore.dev>
-In-Reply-To: <382799@nixpkgs.nixlore.dev>
-References: <382799@nixpkgs.nixlore.dev>
+Subject: Re: openresty: resty command can not find bin/nginx
+Date: Sun, 28 Jun 2026 22:34:32 +0000
+Message-ID: <383002.closed.1782686072@nixpkgs.nixlore.dev>
+In-Reply-To: <383002@nixpkgs.nixlore.dev>
+References: <383002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382799
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383002
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

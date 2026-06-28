@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quarkdown: init at 1.6.1
-Date: Sat, 13 Jun 2026 19:41:53 +0000
-Message-ID: <422160.rc3408508015@nixpkgs.nixlore.dev>
-In-Reply-To: <422160.rc3408438882@nixpkgs.nixlore.dev>
-References: <422160@nixpkgs.nixlore.dev> <422160.rc3408438882@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 15:36:38 +0000
+Message-ID: <422160.rc3488115454@nixpkgs.nixlore.dev>
+In-Reply-To: <422160.rc3408437003@nixpkgs.nixlore.dev>
+References: <422160@nixpkgs.nixlore.dev> <422160.rc3408437003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422160#discussion_r3408508015
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422160#discussion_r3488115454
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/qu/quarkdown/package.nix b/pkgs/by-name/qu/quarkdown/package.nix
 > @@ -0,0 +1,126 @@
 > [...]
-> +    # "module": "sha256-v/C1GHP4JfDi7Y5B71yPoNGAzU4fYESqtdJ69d5/Iqk=",
-> +    # "pom": "sha256-o1Kp2Kf3hXwTMQTU60+ijNnayF6af08dyWiuYhE9jvA="
-> +    # },
-> +    data = ./deps.json;
-> +  };
-> +  __darwinAllowLocalNetworking = true;
-> +  gradleFlags = [
-> +    # Was in the nixpkgs gradle docs; I'm not going to remove it
+> +
+> +  meta = {
+> +    description = "Modern Markdown-based typesetting system";
+> +    homepage = "https://github.com/iamgio/quarkdown";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ pandapip1 ];
+> +    # Build broken on Darwin (seems to try to do networking)
+> +    # I'm assuming this means the BSDs are also broken
 
-s/Acoreding/According/
+It is already set:
+
+https://github.com/NixOS/nixpkgs/pull/422160/changes#diff-4371edc8aca41ad12e4828c2488ac48841f7cb04fb02d954afce6c55e882ff10R82
+
+Updating comment to specify non-local networking

@@ -1,20 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: guide for using `let in` vs `rec` vs `finalAttrs`
-Date: Thu, 05 Mar 2026 21:26:33 +0000
-Message-ID: <315337.c4007899389@nixpkgs.nixlore.dev>
-In-Reply-To: <315337@nixpkgs.nixlore.dev>
-References: <315337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modules/sysctl: Add documentation for a number of sysctl options
+Date: Sun, 28 Jun 2026 21:44:14 +0000
+Message-ID: <315446.c4827485658@nixpkgs.nixlore.dev>
+In-Reply-To: <315446@nixpkgs.nixlore.dev>
+References: <315446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315337#issuecomment-4007899389
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315446#issuecomment-4827485658
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-We should be cautious of encouraging blind use of one specific pattern, as each pattern has subtly semantic differences. Ideally, people should be selecting the right tool for the job; deciding whether to inherit the "current" value from the "local" fixpoint (`let` and `rec`) or react to the "final" override value (`finalAttrs` fixpoint).
-
-When supported, `finalAttrs` should be the go to, because reacting to overridden values is usually more useful and intuitive.
-
-In cases where a "local" fixpoint is more appropriate, using `let  in` or `lib.fix` should be preferred over `rec`. Other than extremely trivial cases, perhaps. While `rec` is often most concise, it is often more confusing and it has similar footguns to `with`.
+Abandoned; if someone would like to fork off of this they should feel welcome to do do.

@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.hebi-py: init at 2.7.9
-Date: Mon, 29 Jun 2026 12:58:06 +0000
-Message-ID: <351799.c4832857267@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 16:00:18 +0000
+Message-ID: <351799.merged.1782748818@nixpkgs.nixlore.dev>
 In-Reply-To: <351799@nixpkgs.nixlore.dev>
 References: <351799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351799#issuecomment-4832857267
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351799
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed
+Merged into master as fb181d1051851a2adbfa55faa0f59cca8b9de2aa.

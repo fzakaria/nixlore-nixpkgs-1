@@ -1,23 +1,18 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: add ensureUsers.*.passwordFile option
-Date: Mon, 15 Jun 2026 14:39:39 +0000
-Message-ID: <326306.c4709071645@nixpkgs.nixlore.dev>
-In-Reply-To: <326306@nixpkgs.nixlore.dev>
-References: <326306@nixpkgs.nixlore.dev>
+Subject: Re: Module improvement: gitlab-runner settings for individual runners
+Date: Mon, 29 Jun 2026 09:39:03 +0000
+Message-ID: <326256.c4831030735@nixpkgs.nixlore.dev>
+In-Reply-To: <326256@nixpkgs.nixlore.dev>
+References: <326256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326306#issuecomment-4709071645
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326256#issuecomment-4831030735
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there an update on this? or has this effort been discontinued?
+As mentioned by @gabyx, most settings have environment variables that can be placed in `authenticationTokenConfigFile`, `registrationConfigFile` or `environmentVariables`. There's a list in the `gitlab-runner register --help` menu. Taking the examples from this thread:
 
-No update from my side.
-
-The problem is that this builds on the ensureUsers option which is a fragile foundation and the postgres module maintainers (understandably) don't want more to be be built upon it.
-
-Either that foundation needs to be re-done from the ground up (declarative users) or someone needs to show that this particular change will not cause unforeseen breakages and associated maintenance burden in the future.
-
-I personally think that this change is simple enough to not not suddenly explode given that all it does is to unconditionally change the password attribute for each ensured user but I don't have the experience to judge whether that is actually true.
+- `--output-limit`: `$RUNNER_OUTPUT_LIMIT`
+- `--docker-network-mode`: `$DOCKER_NETWORK_MODE`

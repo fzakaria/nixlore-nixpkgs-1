@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: localized meta
-Date: Fri, 05 Jun 2026 07:16:50 +0000
-Message-ID: <414570.c4629117623@nixpkgs.nixlore.dev>
-In-Reply-To: <414570@nixpkgs.nixlore.dev>
-References: <414570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mullvad-vpn: build from source, inherit mullvad version
+Date: Tue, 30 Jun 2026 11:19:20 +0000
+Message-ID: <414831.rc3498294916@nixpkgs.nixlore.dev>
+In-Reply-To: <414831.patch.52678fc9c157@nixpkgs.nixlore.dev>
+References: <414831@nixpkgs.nixlore.dev> <414831.patch.52678fc9c157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414570#issuecomment-4629117623
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414831#discussion_r3498294916
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 your french is on spot! :)
+> diff --git a/pkgs/by-name/mu/mullvad-vpn/package.nix b/pkgs/by-name/mu/mullvad-vpn/package.nix
+> @@ -1,186 +1,104 @@
+> [...]
+> +    inherit (electron.meta) platforms;
+>      maintainers = with lib.maintainers; [
+> -      jackr
+> -      airone01
+> -      sigmasquadron
+> +      Br1ght0ne
+> +      ymarkus
+> +      ataraxiasjel
+
+please keep me as maintainer :)

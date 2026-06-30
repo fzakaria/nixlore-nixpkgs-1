@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Migrate from PCRE to PCRE2
-Date: Wed, 17 Jun 2026 01:35:41 +0000
-Message-ID: <356387.c4725111986@nixpkgs.nixlore.dev>
-In-Reply-To: <356387@nixpkgs.nixlore.dev>
-References: <356387@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: atlauncher
+Date: Tue, 30 Jun 2026 16:44:36 +0000
+Message-ID: <356259.c4845867095@nixpkgs.nixlore.dev>
+In-Reply-To: <356259@nixpkgs.nixlore.dev>
+References: <356259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356387#issuecomment-4725111986
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356259#issuecomment-4845867095
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same pname as `kermit-terminal`, so remains unfixed.
+This was fixed a while back, and more recently, launch4j was removed entirely

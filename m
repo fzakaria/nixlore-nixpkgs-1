@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ragnarwm: drop
-Date: Sat, 16 May 2026 04:06:09 +0000
-Message-ID: <335427.r4302662218@nixpkgs.nixlore.dev>
-In-Reply-To: <335427@nixpkgs.nixlore.dev>
-References: <335427@nixpkgs.nixlore.dev>
+Subject: Re: Notable icon is broken even after reboot
+Date: Tue, 30 Jun 2026 19:42:21 +0000
+Message-ID: <335160.closed.1782848541@nixpkgs.nixlore.dev>
+In-Reply-To: <335160@nixpkgs.nixlore.dev>
+References: <335160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335427#pullrequestreview-4302662218
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335160
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Needs mkRemovedModule
+Closed.

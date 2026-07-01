@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gemstash: add `package` option
-Date: Sun, 31 May 2026 15:43:46 +0000
-Message-ID: <392135.merged.1780242226@nixpkgs.nixlore.dev>
-In-Reply-To: <392135@nixpkgs.nixlore.dev>
-References: <392135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scss-lint: update ffi dependency 1.17.2 -> 1.17.4
+Date: Wed, 01 Jul 2026 18:22:46 +0000
+Message-ID: <392132.r4611902927@nixpkgs.nixlore.dev>
+In-Reply-To: <392132@nixpkgs.nixlore.dev>
+References: <392132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392135
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392132#pullrequestreview-4611902927
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e52ad6d686b6702df2b7e1052d91742c20f7ad59.
+Approved.
+
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>

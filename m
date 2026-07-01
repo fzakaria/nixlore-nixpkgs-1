@@ -1,13 +1,13 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add capacities.io
-Date: Sun, 17 May 2026 12:11:01 +0000
-Message-ID: <365228.closed.1779019861@nixpkgs.nixlore.dev>
-In-Reply-To: <365228@nixpkgs.nixlore.dev>
-References: <365228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: undo split / re-merge library and server
+Date: Wed, 01 Jul 2026 07:18:33 +0000
+Message-ID: <365428.closed.1782890313@nixpkgs.nixlore.dev>
+In-Reply-To: <365428@nixpkgs.nixlore.dev>
+References: <365428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365228
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365428
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

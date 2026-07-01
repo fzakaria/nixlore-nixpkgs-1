@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlivePackages: doc containers still not appearing in binary cache
-Date: Mon, 25 May 2026 16:35:26 +0000
-Message-ID: <367072.closed.1779726926@nixpkgs.nixlore.dev>
-In-Reply-To: <367072@nixpkgs.nixlore.dev>
-References: <367072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/attrsets: remove copies of recurseIntoAttrs, add recurseIntoAttrsIf
+Date: Wed, 01 Jul 2026 17:52:47 +0000
+Message-ID: <367489.c4858646813@nixpkgs.nixlore.dev>
+In-Reply-To: <367489@nixpkgs.nixlore.dev>
+References: <367489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367072
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367489#issuecomment-4858646813
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing due to long-standing merge conflicts with the target branch. Feel free to reopen/rebase if this is still relevant.

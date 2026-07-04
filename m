@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: mark cross as broken, fix cmake invocation
-Date: Fri, 05 Jun 2026 10:50:46 +0000
-Message-ID: <399738.c4630701799@nixpkgs.nixlore.dev>
-In-Reply-To: <399738@nixpkgs.nixlore.dev>
-References: <399738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immersed: add option to open firewall ports and libraries for hardware encoding support
+Date: Sat, 04 Jul 2026 21:18:37 +0000
+Message-ID: <399766.c4883836401@nixpkgs.nixlore.dev>
+In-Reply-To: <399766@nixpkgs.nixlore.dev>
+References: <399766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399738#issuecomment-4630701799
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399766#issuecomment-4883836401
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase and recheck if this PR still applies after the changes done in the last months to ollama.
+Just checking before I merge, @Pandapip1: does your approval still stand, with whatever intent to follow up you may have?

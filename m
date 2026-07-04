@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grayskull: init at 2.9.1
-Date: Sun, 28 Jun 2026 21:56:58 +0000
-Message-ID: <421301.closed.1782683818@nixpkgs.nixlore.dev>
-In-Reply-To: <421301@nixpkgs.nixlore.dev>
-References: <421301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] explo: init at 1.0.1
+Date: Sat, 04 Jul 2026 09:55:14 +0000
+Message-ID: <421299.closed.1783158914@nixpkgs.nixlore.dev>
+In-Reply-To: <421299@nixpkgs.nixlore.dev>
+References: <421299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421301
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421299
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

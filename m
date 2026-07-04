@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sshamble: init at 0.3.9
-Date: Fri, 03 Jul 2026 17:44:25 +0000
-Message-ID: <386304.rc3521264681@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2026 07:04:10 +0000
+Message-ID: <386304.rc3522745507@nixpkgs.nixlore.dev>
 In-Reply-To: <386304.patch.e5bb833e0e3c@nixpkgs.nixlore.dev>
 References: <386304@nixpkgs.nixlore.dev> <386304.patch.e5bb833e0e3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386304#discussion_r3521264681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386304#discussion_r3522745507
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ss/sshamble/package.nix b/pkgs/by-name/ss/sshamble/package.nix
 > @@ -0,0 +1,31 @@
 > [...]
-> +  buildGoModule,
 > +  fetchFromGitHub,
 > +  nix-update-script,
 > +}:
 > +
-> +buildGoModule (rec {
+> +buildGoModule (finalAttrs: {
 > +  pname = "sshamble";
-> +  version = "0.0.5";
+> +  version = "0.3.9";
+> +
 
-The latest release is 0.3.3.
+```suggestion
+
+  __structuredAttrs = true;
+
+```
+To fix the CI failure

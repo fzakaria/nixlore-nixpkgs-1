@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cddl: 0.12.9 -> 0.12.11
-Date: Sat, 04 Jul 2026 17:26:01 +0000
-Message-ID: <406456.closed.1783185961@nixpkgs.nixlore.dev>
+Date: Sat, 04 Jul 2026 17:26:07 +0000
+Message-ID: <406456.reopened.1783185967@nixpkgs.nixlore.dev>
 In-Reply-To: <406456@nixpkgs.nixlore.dev>
 References: <406456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

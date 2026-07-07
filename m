@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gef: by-name + add option to set gdb command
-Date: Wed, 10 Jun 2026 22:00:41 +0000
-Message-ID: <348948.closed.1781128841@nixpkgs.nixlore.dev>
-In-Reply-To: <348948@nixpkgs.nixlore.dev>
-References: <348948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-node-server: init at 1.41.0
+Date: Tue, 07 Jul 2026 15:09:12 +0000
+Message-ID: <348771.c4905302241@nixpkgs.nixlore.dev>
+In-Reply-To: <348771@nixpkgs.nixlore.dev>
+References: <348771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348948
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348771#issuecomment-4905302241
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[copilot-node-server](https://github.com/jfcherng/copilot-node-server) has been replaced by copilot-language-server. Perhaps we can remove this package.

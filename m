@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] percetto: init at 0.1.6
-Date: Mon, 29 Jun 2026 05:26:42 +0000
-Message-ID: <343122.closed.1782710802@nixpkgs.nixlore.dev>
-In-Reply-To: <343122@nixpkgs.nixlore.dev>
-References: <343122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] widevine-cdm: add aarch64 support
+Date: Tue, 07 Jul 2026 20:44:30 +0000
+Message-ID: <343393.c4908599033@nixpkgs.nixlore.dev>
+In-Reply-To: <343393@nixpkgs.nixlore.dev>
+References: <343393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343122
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343393#issuecomment-4908599033
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think it would be great if someone could thread an option to use the nixpkgs-provided widevine through the firefox builders, and have that exposed somewhere in the `programs.firefox` config namespace. Then this should "just work" on aarch64 and amd64 if the option is set.

@@ -1,31 +1,24 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.sdwire: init
-Date: Wed, 08 Jul 2026 09:30:17 +0000
-Message-ID: <404689.rc3542804419@nixpkgs.nixlore.dev>
+Date: Wed, 08 Jul 2026 09:33:08 +0000
+Message-ID: <404689.rc3542822152@nixpkgs.nixlore.dev>
 In-Reply-To: <404689.patch.0ab90ffa4bd6@nixpkgs.nixlore.dev>
 References: <404689@nixpkgs.nixlore.dev> <404689.patch.0ab90ffa4bd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404689#discussion_r3542804419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404689#discussion_r3542822152
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sdwire-cli/default.nix b/pkgs/development/python-modules/sdwire-cli/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  pythonImportsCheck = [ "sdwire" ];
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -15568,6 +15568,10 @@ self: super: with self; {
+>  
+>    sdnotify = callPackage ../development/python-modules/sdnotify { };
+>  
+> +  sdwire = sdwire-cli;
 > +
-> +  meta = with lib; {
-> +    description = "CLI for Badgerd SDWire Devices";
-> +    homepage = "https://github.com/Badger-Embedded/sdwire-cli";
-> +    changelog = "https://github.com/Badger-Embedded/sdwire-cli/releases/tag/${version}";
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ watwea ];
+> +  sdwire-cli = callPackage ../development/python-modules/sdwire-cli { };
 
-```suggestion
-    maintainers = with maintainers; [ watwea ];
-    mainProgram = "sdwire";
-```
-If that is correct
+I think the primary name should be the package name (`sdwire`)

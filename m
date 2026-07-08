@@ -1,15 +1,24 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems.flakeExposed: add loongarch64-linux
-Date: Mon, 06 Jul 2026 16:31:26 +0000
-Message-ID: <402842.c4895211854@nixpkgs.nixlore.dev>
-In-Reply-To: <402842@nixpkgs.nixlore.dev>
-References: <402842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atomic-{cli,browser,server}: init at 0.40.0
+Date: Wed, 08 Jul 2026 09:36:52 +0000
+Message-ID: <402598.rc3542845072@nixpkgs.nixlore.dev>
+In-Reply-To: <402598.patch.d86473738aee@nixpkgs.nixlore.dev>
+References: <402598@nixpkgs.nixlore.dev> <402598.patch.d86473738aee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402842#issuecomment-4895211854
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402598#discussion_r3542845072
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason GHC has not been upstraemed? I was under the impression that loongarch-community was using binaries from debian with the same infrastructure as powerpc64 nixos.
+> diff --git a/pkgs/by-name/at/atomic-browser/package.nix b/pkgs/by-name/at/atomic-browser/package.nix
+> @@ -0,0 +1,54 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  nodejs,
+> +  fetchFromGitHub,
+> +  pnpm_9,
+
+pnpm 9 is planned to be removed #529285

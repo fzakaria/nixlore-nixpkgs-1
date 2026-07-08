@@ -1,17 +1,30 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: add writeGo[Bin]
-Date: Sat, 04 Jul 2026 16:07:38 +0000
-Message-ID: <420707.c4882995211@nixpkgs.nixlore.dev>
-In-Reply-To: <420707@nixpkgs.nixlore.dev>
-References: <420707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] exfetch: init at 1.3.5
+Date: Wed, 08 Jul 2026 15:28:19 +0000
+Message-ID: <420636.rc3545244083@nixpkgs.nixlore.dev>
+In-Reply-To: <420636.patch.2c110d752014@nixpkgs.nixlore.dev>
+References: <420636@nixpkgs.nixlore.dev> <420636.patch.2c110d752014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420707#issuecomment-4882995211
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420636#discussion_r3545244083
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This does not handle external dependencies.
+> diff --git a/pkgs/by-name/ex/exfetch/package.nix b/pkgs/by-name/ex/exfetch/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  crystal,
+> +  fetchFromGitea,
+> +  lib,
+> +}:
+> +
+> +crystal.buildCrystalPackage rec {
+> +  pname = "exfetch";
+> +  version = "1.3.5";
 
-writers is really meant for quick single-file scripts: tiny glue, a one-off CLI, that sort of thing. The moment you need external modules you're dealing with `go.mod`,  vendoring and a `venderHash`, which is exactly what `buildGoModule` exists for.
+```suggestion
+  version = "1.7";
+```
+This is the latest version

@@ -1,17 +1,33 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma-desktop/kwin: kwin crashing on login
-Date: Thu, 18 Jun 2026 00:52:22 +0000
-Message-ID: <420137.c4736831763@nixpkgs.nixlore.dev>
-In-Reply-To: <420137@nixpkgs.nixlore.dev>
-References: <420137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson_202101w: init at 1.0.2
+Date: Thu, 09 Jul 2026 14:01:44 +0000
+Message-ID: <420219.rc3552198729@nixpkgs.nixlore.dev>
+In-Reply-To: <420219.patch.6212eaa047ec@nixpkgs.nixlore.dev>
+References: <420219@nixpkgs.nixlore.dev> <420219.patch.6212eaa047ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420137#issuecomment-4736831763
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420219#discussion_r3552198729
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ep/epson-202101w/package.nix b/pkgs/by-name/ep/epson-202101w/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +
+> +let
+> +  version = "1.0.2";
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "epson-202101w";
+> +  inherit version;
+> +
 
-https://discourse.nixos.org/t/kwin-crash-on-login/78353/1
+```suggestion
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+```
+Required for new packages. LGTM otherwise.

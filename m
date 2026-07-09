@@ -1,15 +1,16 @@
-From: "HirschBerge" <HirschBerge@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] suwayomi-server: refactor; suwayomi-webui: init at 20251230.01
-Date: Mon, 08 Jun 2026 22:07:16 +0000
-Message-ID: <404187.c4653967789@nixpkgs.nixlore.dev>
+Date: Thu, 09 Jul 2026 15:15:40 +0000
+Message-ID: <404187.c4926656135@nixpkgs.nixlore.dev>
 In-Reply-To: <404187@nixpkgs.nixlore.dev>
 References: <404187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404187#issuecomment-4653967789
-X-GitHub-Login: HirschBerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404187#issuecomment-4926656135
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the status of this PR? Are there any blockers?
+There is no blocker on this PR, I think it can be merged as is.
+Though, it is still possible to update to version 2.3.2238.

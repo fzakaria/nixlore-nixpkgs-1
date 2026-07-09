@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bubblejail: init at 0.9.4.1
-Date: Tue, 26 May 2026 20:26:49 +0000
-Message-ID: <373790.c4548515559@nixpkgs.nixlore.dev>
-In-Reply-To: <373790@nixpkgs.nixlore.dev>
-References: <373790@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_python312Packages.uranium_4.12.0_=E2=86=92_?= =?utf-8?q?5.9.0?=
+Date: Thu, 09 Jul 2026 05:43:20 +0000
+Message-ID: <373581.c4921933062@nixpkgs.nixlore.dev>
+In-Reply-To: <373581@nixpkgs.nixlore.dev>
+References: <373581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373790#issuecomment-4548515559
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373581#issuecomment-4921933062
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/sandboxing-firefox-using-firejail-portals-d-bus-pipewire-pulseaudio-webcam/77852/1
+Dropped in #520610

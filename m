@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.httpx: unset SSL_CERT_FILE in hook
-Date: Thu, 25 Jun 2026 14:16:11 +0000
-Message-ID: <395400.c4800289139@nixpkgs.nixlore.dev>
-In-Reply-To: <395400@nixpkgs.nixlore.dev>
-References: <395400@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_python3Packages.kornia-rs_0.1.2_=E2=86=92_0?= =?utf-8?q?.1.8?=
+Date: Thu, 09 Jul 2026 05:48:38 +0000
+Message-ID: <395057.c4921961792@nixpkgs.nixlore.dev>
+In-Reply-To: <395057@nixpkgs.nixlore.dev>
+References: <395057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395400#issuecomment-4800289139
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395057#issuecomment-4921961792
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We changed the logic here: #530503 (still in staging)
-
-Now it will only unset SSL_CERT_FILE if the file does not exist.
+Done in #438844

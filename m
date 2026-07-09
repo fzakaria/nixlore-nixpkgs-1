@@ -1,15 +1,29 @@
-From: "Crdr0122" <Crdr0122@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_zotero-beta_7.0.0-beta.111+b4f6c050e_?= =?utf-8?q?=E2=86=92_7.1-beta.36+1eacc8bbd?=
-Date: Tue, 30 Jun 2026 06:09:58 +0000
-Message-ID: <409023.closed.1782799798@nixpkgs.nixlore.dev>
-In-Reply-To: <409023@nixpkgs.nixlore.dev>
-References: <409023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Add sxwm window manager as a new package
+Date: Thu, 09 Jul 2026 17:11:48 +0000
+Message-ID: <408696.rc3553470355@nixpkgs.nixlore.dev>
+In-Reply-To: <408696.patch.682795a44e7a@nixpkgs.nixlore.dev>
+References: <408696@nixpkgs.nixlore.dev> <408696.patch.682795a44e7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/409023
-X-GitHub-Login: Crdr0122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408696#discussion_r3553470355
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/x11/window-managers/sxwm.nix b/nixos/modules/services/x11/window-managers/sxwm.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +let
+> +
+> +  cfg = config.services.xserver.windowManager.sxwm;
+> +
+> +in
+> +
+> +{
+> +
+
+```suggestion
+  meta.maintainers = [ lib.maintainers.Xano-verse ];
+```

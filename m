@@ -1,29 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/syncthing: Add apiKeyFile option (#401745)
-Date: Wed, 08 Jul 2026 10:33:35 +0000
-Message-ID: <401900.rc3543199386@nixpkgs.nixlore.dev>
-In-Reply-To: <401900.rc3543057332@nixpkgs.nixlore.dev>
-References: <401900@nixpkgs.nixlore.dev> <401900.rc3543057332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.grpc-stubs: init at 1.53.0.5
+Date: Thu, 09 Jul 2026 14:12:44 +0000
+Message-ID: <401836.rc3552277271@nixpkgs.nixlore.dev>
+In-Reply-To: <401836.patch.c912397902c7@nixpkgs.nixlore.dev>
+References: <401836@nixpkgs.nixlore.dev> <401836.patch.c912397902c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401900#discussion_r3543199386
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401836#discussion_r3552277271
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -334,6 +334,25 @@ let
+> diff --git a/pkgs/development/python-modules/grpc-stubs/default.nix b/pkgs/development/python-modules/grpc-stubs/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +          # otherwise the other gui options would get cleared.
-> +          initial_guiConfig=$(echo ${
-> +            lib.escapeShellArg (builtins.toJSON (if cleanedConfig ? gui then cleanedConfig.gui else { }))
-> +          })
-> +          echo $initial_guiConfig \
-> +            | ${jq} --rawfile data ${lib.escapeShellArg cfg.apiKeyFile} '.apiKey = ($data | trim)' \
-> +            | curl --json @- -X PUT ${curlAddressArgs "/rest/config/gui"}
-> +        ''
+> +  ];
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    grpcio
 
-From [here](https://docs.syncthing.net/rest/config.html#rest-config-options-rest-config-ldap-rest-config-gui):
-
-> `GET` returns the respective object, `PUT` replaces the entire object and `PATCH` replaces only the given child objects.
+Why is this not in `dependencies`?

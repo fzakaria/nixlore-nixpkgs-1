@@ -1,15 +1,15 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-node-server: init at 1.41.0
-Date: Tue, 07 Jul 2026 15:09:12 +0000
-Message-ID: <348771.c4905302241@nixpkgs.nixlore.dev>
-In-Reply-To: <348771@nixpkgs.nixlore.dev>
-References: <348771@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cantata
+Date: Fri, 10 Jul 2026 23:56:17 +0000
+Message-ID: <348972.c4940550698@nixpkgs.nixlore.dev>
+In-Reply-To: <348972@nixpkgs.nixlore.dev>
+References: <348972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348771#issuecomment-4905302241
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348972#issuecomment-4940550698
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[copilot-node-server](https://github.com/jfcherng/copilot-node-server) has been replaced by copilot-language-server. Perhaps we can remove this package.
+Now working: https://hydra.nixos.org/build/336878483

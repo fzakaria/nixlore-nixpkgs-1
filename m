@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] psst: 0-unstable-2025-11-16 -> rolling-unstable-2026-08-18
-Date: Wed, 01 Jul 2026 13:03:12 +0000
-Message-ID: <405995.c4855191288@nixpkgs.nixlore.dev>
+Date: Fri, 10 Jul 2026 14:13:19 +0000
+Message-ID: <405995.c4936220170@nixpkgs.nixlore.dev>
 In-Reply-To: <405995@nixpkgs.nixlore.dev>
 References: <405995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405995#issuecomment-4855191288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405995#issuecomment-4936220170
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,7 +23,7 @@ meta.homepage for psst is: https://github.com/jpochyla/psst
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/jpochyla/psst/compare/cae05c43f4aee2c5936375225c4586ea35594835...6267ec1286aebc726f9a62823b1c2568480f7e5f)
+- [Compare changes on GitHub](https://github.com/jpochyla/psst/compare/cae05c43f4aee2c5936375225c4586ea35594835...dbb252510810a8c0b8f2ce3d83cbb018cd70ea7b)
 
 ###### Impact
 
@@ -33,8 +33,8 @@ meta.homepage for psst is: https://github.com/jpochyla/psst
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found rolling-unstable-2026-06-29 with grep in /nix/store/9g1k8a8ygflqcljnn9w27xl2ag70j8sx-psst-rolling-unstable-2026-06-29
-- found rolling-unstable-2026-06-29 in filename of file in /nix/store/9g1k8a8ygflqcljnn9w27xl2ag70j8sx-psst-rolling-unstable-2026-06-29
+- found rolling-unstable-2026-07-09 with grep in /nix/store/kab30q3k5fpknnjpa2161ww9vfj3i8dd-psst-rolling-unstable-2026-07-09
+- found rolling-unstable-2026-07-09 in filename of file in /nix/store/kab30q3k5fpknnjpa2161ww9vfj3i8dd-psst-rolling-unstable-2026-07-09
 
 ---
 
@@ -53,7 +53,7 @@ psst
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/9g1k8a8ygflqcljnn9w27xl2ag70j8sx-psst-rolling-unstable-2026-06-29 \
+nix-store -r /nix/store/kab30q3k5fpknnjpa2161ww9vfj3i8dd-psst-rolling-unstable-2026-07-09 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A psst https://github.com/r-ryantm/nixpkgs/archive/2c9a5cfcf09fad641739d6647379a2c0e605d3f8.tar.gz
+nix-build -A psst https://github.com/r-ryantm/nixpkgs/archive/bcd0b81446b4eef87c14ad88cb51548583226722.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/2c9a5cfcf09fad641739d6647379a2c0e605d3f8#psst
+nix build github:r-ryantm/nixpkgs/bcd0b81446b4eef87c14ad88cb51548583226722#psst
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/9g1k8a8ygflqcljnn9w27xl2ag70j8sx-psst-rolling-unstable-2026-06-29
-ls -la /nix/store/9g1k8a8ygflqcljnn9w27xl2ag70j8sx-psst-rolling-unstable-2026-06-29/bin
+ls -la /nix/store/kab30q3k5fpknnjpa2161ww9vfj3i8dd-psst-rolling-unstable-2026-07-09
+ls -la /nix/store/kab30q3k5fpknnjpa2161ww9vfj3i8dd-psst-rolling-unstable-2026-07-09/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `2c9a5cfcf09fad641739d6647379a2c0e605d3f8`
+Commit: `bcd0b81446b4eef87c14ad88cb51548583226722`
 
 ---
 ### `x86_64-linux`

@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.kanidm.serverSettings.db_path` is read-only
-Date: Tue, 17 Feb 2026 18:54:00 +0000
-Message-ID: <323674.closed.1771354440@nixpkgs.nixlore.dev>
-In-Reply-To: <323674@nixpkgs.nixlore.dev>
-References: <323674@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.streamlit
+Date: Fri, 10 Jul 2026 23:37:46 +0000
+Message-ID: <323727.c4940403121@nixpkgs.nixlore.dev>
+In-Reply-To: <323727@nixpkgs.nixlore.dev>
+References: <323727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323674
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323727#issuecomment-4940403121
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Now working: https://hydra.nixos.org/build/337008400

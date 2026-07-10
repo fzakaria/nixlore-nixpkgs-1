@@ -1,15 +1,15 @@
-From: "Atemo-C" <Atemo-C@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localectl fails to find console keyboard definitions
-Date: Tue, 03 Feb 2026 12:51:20 +0000
-Message-ID: <286283.c3841131861@nixpkgs.nixlore.dev>
-In-Reply-To: <286283@nixpkgs.nixlore.dev>
-References: <286283@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.scikit-learn fails on darwin after scipy 1.12 update
+Date: Fri, 10 Jul 2026 23:12:43 +0000
+Message-ID: <286458.c4940265946@nixpkgs.nixlore.dev>
+In-Reply-To: <286458@nixpkgs.nixlore.dev>
+References: <286458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286283#issuecomment-3841131861
-X-GitHub-Login: Atemo-C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286458#issuecomment-4940265946
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant.
+Works nowadays: https://hydra.nixos.org/build/333092113

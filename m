@@ -1,15 +1,15 @@
-From: "ozone" <ozone@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: foot: bash integration results in undesirable characters (`e]133;C`) before the output of any command in gnome-terminal
-Date: Wed, 01 Jul 2026 11:12:28 +0000
-Message-ID: <374613.c4853749360@nixpkgs.nixlore.dev>
-In-Reply-To: <374613@nixpkgs.nixlore.dev>
-References: <374613@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: slade
+Date: Sat, 11 Jul 2026 00:27:06 +0000
+Message-ID: <374878.c4940729752@nixpkgs.nixlore.dev>
+In-Reply-To: <374878@nixpkgs.nixlore.dev>
+References: <374878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374613#issuecomment-4853749360
-X-GitHub-Login: ozone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374878#issuecomment-4940729752
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @Stebalien !
+Now working: https://hydra.nixos.org/build/337058063

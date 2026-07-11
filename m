@@ -1,22 +1,37 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rename `specialArgs`
-Date: Sat, 27 Jun 2026 16:52:22 +0000
-Message-ID: <410812.c4819355618@nixpkgs.nixlore.dev>
-In-Reply-To: <410812@nixpkgs.nixlore.dev>
-References: <410812@nixpkgs.nixlore.dev>
+Subject: Re: Investigate various Python packages pinned to pre-2020 unstable commits
+Date: Sat, 11 Jul 2026 13:31:53 +0000
+Message-ID: <410837.c4946208481@nixpkgs.nixlore.dev>
+In-Reply-To: <410837@nixpkgs.nixlore.dev>
+References: <410837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410812#issuecomment-4819355618
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410837#issuecomment-4946208481
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As `moduleInputs` may also mean "inputs available to modules (used in this configuration)", this can also be okay IMO. `configurationInputs` also sounds nice, but shifts the focus to the config.
-
-I think the deciding factor between `module…` and `configuration…` is about the intended use of *`specialArgs`*. Because AFAIK & IMO nixpkgs is not really using it (aside to avoid an infinite recursion), I would look at the expected convention for external modules:
-* Are externally provided modules supposed to ask its users to supply required dependencies via `moduleInputs`?
-* Or are those supposed to provide their dependencies themselves? Where a "higher level dependency overwriting system" (e.g. flake `follows` mechanic) would be required if users would like to keep control?
-  * in this scenario, I think `configurationInputs` is better as it concludes that it should only be relied upon by users/devs who can set it (i.e. the ones defining the configuration)
-
-With modules I publish for others to use, I try to follow the second paradigm for making it easier for its users (and because flake `follows` does exist). But for most of my "internal" modules, I do just supply everything I need via `specialArgs`, making it probably harder for others to re-use those modules if they want to, but making it a lot easier for me to make the inputs I need available where I want them.
+[`dpcontracts`](https://github.com/deadpixi/contracts) seems abandoned and has broken tests on Python 3.14:
+```
+_____________________________ [doctest] README.rst _____________________________
+440
+441     >>> import asyncio
+442     >>> @require("`a` is an integer", lambda args: isinstance(args.a, int))
+443     ... @require("`b` is a string", lambda args: isinstance(args.b, str))
+444     ... @require("every member of `c` should be a boolean",
+445     ...          lambda args: all(isinstance(x, bool) for x in args.c))
+446     ... async def func(a, b="Foo", *c):
+447     ...     await asyncio.sleep(1)
+448
+449     >>> asyncio.get_event_loop().run_until_complete(
+UNEXPECTED EXCEPTION: RuntimeError("There is no current event loop in thread 'MainThread'.")
+Traceback (most recent call last):
+  File "<doctest README.rst[75]>", line 1, in <module>
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/asyncio/events.py", line 718, in get_event_loop
+    raise RuntimeError('There is no current event loop in thread %r.'
+                       % threading.current_thread().name)
+RuntimeError: There is no current event loop in thread 'MainThread'.
+/build/source/README.rst:449: UnexpectedException
+```
+It's unfortunately a transitive dependency of nix-alien.

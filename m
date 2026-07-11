@@ -2,14 +2,14 @@ From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: scalapack
 Date: Sat, 11 Jul 2026 00:27:55 +0000
-Message-ID: <377061.c4940734718@nixpkgs.nixlore.dev>
+Message-ID: <377061.closed.1783729675@nixpkgs.nixlore.dev>
 In-Reply-To: <377061@nixpkgs.nixlore.dev>
 References: <377061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377061#issuecomment-4940734718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377061
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now working: https://hydra.nixos.org/build/337056333
+Closed.

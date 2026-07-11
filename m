@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cynthion: build FPGA bitstreams
-Date: Thu, 02 Jul 2026 17:34:08 +0000
-Message-ID: <418303.rc3515020753@nixpkgs.nixlore.dev>
-In-Reply-To: <418303.patch.a8afde469edf@nixpkgs.nixlore.dev>
-References: <418303@nixpkgs.nixlore.dev> <418303.patch.a8afde469edf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discordchatexporter-{cli,desktop}: update to 2.46
+Date: Sat, 11 Jul 2026 01:18:50 +0000
+Message-ID: <418085.c4941068340@nixpkgs.nixlore.dev>
+In-Reply-To: <418085@nixpkgs.nixlore.dev>
+References: <418085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418303#discussion_r3515020753
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418085#issuecomment-4941068340
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sb/sby/package.nix b/pkgs/by-name/sb/sby/package.nix
+The deps.json now exists on master. I will open a pr to bump desktop version.
 
-sby was meanwhile updated to 0.61, so this change needs to be dropped
+Opened  https://github.com/NixOS/nixpkgs/pull/540587
